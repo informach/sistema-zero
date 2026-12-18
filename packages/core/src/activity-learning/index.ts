@@ -1,4 +1,9 @@
 import { z } from 'zod'
+import {
+  arquitetoLessonOf,
+  jogoDaAulaDoArquiteto,
+  paradaDoJogoDoArquiteto,
+} from '../activity-games/arquiteto-basico'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
 import {
   EXAM_DRAWING_HEIGHT,
@@ -8,7 +13,14 @@ import {
   ExamDrawingRefSchema,
   ExamVoiceRefSchema,
 } from '../activity-interactions/explained-answer'
-import { ACTIVITY_JUSTIFICATION_ANSWER_MAX } from '../activity-interactions/question-schemas'
+import {
+  ACTIVITY_CHECK_METHODS,
+  ACTIVITY_ERROR_KINDS,
+  ACTIVITY_JUSTIFICATION_ANSWER_MAX,
+  type ActivityCheckMethod,
+  type ActivityErrorKind,
+  ActivityErrorKindSchema,
+} from '../activity-interactions/question-schemas'
 import { IdentityUuidSchema } from '../identity'
 
 /** These observations describe tasks, never a clinical diagnosis or a mastery certification. */
@@ -168,7 +180,7 @@ export function assessmentSections(total: number): readonly ActivityAssessmentSe
  * questão (3, 4 ou 5, no fim da família: `...:4pts`), cada erro desconta 25% dos pontos dela e o
  * branco vale zero.
  */
-export const CANGURU_SCORING = { base: 24, wrongPenalty: 0.25 } as const
+export const CANGURU_SCORING = { base: 24, higherBase: 30, wrongPenalty: 0.25 } as const
 
 export function canguruQuestionPoints(problemFamilyKey: string | null | undefined): number | null {
   const found = /:(\d{1,2})pts$/.exec(problemFamilyKey ?? '')
@@ -176,19 +188,30 @@ export function canguruQuestionPoints(problemFamilyKey: string | null | undefine
   return points > 0 ? points : null
 }
 
+/**
+ * A base do Canguru: 24 pontos nas provas P e E (e nas adaptadas delas) e 30 nas demais (B, C…),
+ * pela prova na família das questões (`simulado-<faixa>:<prova>:…`).
+ */
+export function canguruBaseOf(problemFamilyKeys: readonly (string | null | undefined)[]): number {
+  return problemFamilyKeys.some((key) => /:(adaptado-)?canguru-[bcjs]:/.test(key ?? ''))
+    ? CANGURU_SCORING.higherBase
+    : CANGURU_SCORING.base
+}
+
 export function canguruScore(
   questions: readonly { outcome: ActivityAssessmentQuestionOutcome; points: number | null }[],
+  base: number = CANGURU_SCORING.base,
 ): { base: number; points: number; maximum: number } | null {
   if (!questions.length || questions.some((question) => question.points === null)) return null
-  let points: number = CANGURU_SCORING.base,
-    maximum: number = CANGURU_SCORING.base
+  let points: number = base,
+    maximum: number = base
   for (const question of questions) {
     const value = question.points ?? 0
     maximum += value
     if (question.outcome === 'correct') points += value
     else if (question.outcome === 'wrong') points -= value * CANGURU_SCORING.wrongPenalty
   }
-  return { base: CANGURU_SCORING.base, points, maximum }
+  return { base, points, maximum }
 }
 
 /**
@@ -237,6 +260,68 @@ export function exploradorLessonOf(skillKey: string | null | undefined): number 
   return lesson > 0 ? lesson : null
 }
 
+/** O que o engano indica, em palavras do adulto e da criança (o player e o relatório usam os mesmos). */
+export const ACTIVITY_ERROR_KIND_LABELS: Readonly<Record<ActivityErrorKind, string>> = {
+  question: 'Respondeu outra pergunta',
+  relation: 'Usou uma relação que não vale',
+  cases: 'Contou casos de menos ou de mais',
+  test: 'Faltou testar no enunciado',
+}
+
+/** Como conferiu, na 3ª pessoa (o relatório do adulto). */
+export const ACTIVITY_CHECK_METHOD_LABELS: Readonly<Record<ActivityCheckMethod, string>> = {
+  back: 'Fez a conta de volta',
+  estimate: 'Estimou',
+  'other-way': 'Fez por outro caminho',
+  case: 'Testou um caso',
+}
+
+/** O prefixo das famílias das provas do Arquiteto, cujo processo é privado por padrão. */
+export const ARQUITETO_SIMULADO_FAMILY_PREFIX = 'simulado-arquiteto:'
+
+/** A aula da questão: a do Explorador (`explorador-aula-NN`) ou a do Arquiteto (`arquiteto-aula-NN`). */
+function lessonOfSkill(skillKey: string | null | undefined): number | null {
+  return exploradorLessonOf(skillKey) ?? arquitetoLessonOf(skillKey)
+}
+
+/**
+ * O plano da prova do Arquiteto, guardado à parte da resposta (`activity_assessment_plans`): a
+ * estratégia (na ordem ou em duas voltas), a meta por trecho e se a criança escolheu mostrar o
+ * processo (como conferiu, o que riscou, o que deixou para verificar) ao responsável.
+ */
+export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
+export const ASSESSMENT_PLAN_GOALS = [30, 38, 45] as const
+const planStrategy = z.enum(ASSESSMENT_PLAN_STRATEGIES)
+const planGoal = z.union([z.literal(30), z.literal(38), z.literal(45)])
+export const ActivityAssessmentPlanInputSchema = z
+  .strictObject({
+    strategy: planStrategy.optional(),
+    goalMinutes: planGoal.optional(),
+    shareProcess: z.boolean().optional(),
+  })
+  .refine(
+    (input) =>
+      input.strategy !== undefined ||
+      input.goalMinutes !== undefined ||
+      input.shareProcess !== undefined,
+    'Diga o que muda no plano.',
+  )
+export type ActivityAssessmentPlanInput = z.infer<typeof ActivityAssessmentPlanInputSchema>
+export const ActivityAssessmentPlanSchema = z.strictObject({
+  attemptId: IdentityUuidSchema,
+  strategy: planStrategy,
+  goalMinutes: planGoal,
+  shareProcess: z.boolean(),
+  updatedAt: z.iso.datetime(),
+})
+export type ActivityAssessmentPlan = z.infer<typeof ActivityAssessmentPlanSchema>
+/** O plano de quem ainda não escolheu (o da abertura do protótipo). */
+export const ASSESSMENT_PLAN_DEFAULT = {
+  strategy: 'two_passes',
+  goalMinutes: 38,
+  shareProcess: false,
+} as const
+
 export const ActivityAssessmentQuestionOutcomeSchema = z.enum([
   'correct',
   'wrong',
@@ -266,6 +351,11 @@ const explainedShape = {
   rubric: z.array(z.string().min(1).max(1_600)).max(6),
   /** O responsável pode dar a nota: item c da 2ª fase da OBMEP, entregue e não em branco. */
   gradable: z.boolean(),
+  /** A nota que a criança se deu depois de revisar com os critérios (Arquiteto); null sem nota. */
+  selfGrade: z
+    .union([z.literal(10), z.literal(6), z.literal(2), z.literal(0)])
+    .nullable()
+    .optional(),
 }
 export const ActivityAssessmentExplainedStoredSchema = z.strictObject({
   ...explainedShape,
@@ -345,13 +435,19 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       clockShown: z.boolean().nullable(),
       /** A nota do responsável na questão explicada (2ª fase da OBMEP: 10, 6, 2 ou 0); null sem nota. */
       grade: z.number().int().min(0).max(10).nullable(),
+      /** Como disse que conferiu (Arquiteto); null sem a marcação ou com o processo guardado. */
+      checkMethod: z.enum(ACTIVITY_CHECK_METHODS).nullable().optional(),
+      /** Riscou a alternativa certa (Arquiteto); null sem riscadas ou com o processo guardado. */
+      struckCorrect: z.boolean().nullable().optional(),
+      /** O que o engano indica (Arquiteto), só quando errou. */
+      errorKind: ActivityErrorKindSchema.nullable().optional(),
       /** A questão explicada, com o que a criança respondeu; null nas outras. */
       explained: explained.nullable(),
     })
     .refine(
       (value) =>
         (value.outcome === 'blank') === (value.answer === null) &&
-        (value.outcome === 'wrong' || value.errorHint === null),
+        (value.outcome === 'wrong' || (value.errorHint === null && !value.errorKind)),
       'A resposta e o que o erro indica precisam combinar com o resultado da questão.',
     )
   const report = z
@@ -392,6 +488,30 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       checkedCorrect: count.nullable(),
       /** Em quantas questões o relógio esteve à vista; null quando a prova não mede. */
       clockShownQuestions: count.nullable(),
+      /** Arquiteto: o acerto por método de conferir; null sem a marcação ou com o processo guardado. */
+      checkMethods: z
+        .array(
+          z.strictObject({
+            method: z.enum(ACTIVITY_CHECK_METHODS),
+            questions: count,
+            correct: count,
+          }),
+        )
+        .max(ACTIVITY_CHECK_METHODS.length)
+        .nullable()
+        .optional(),
+      /** Arquiteto: em quantas questões riscou a certa; null sem riscadas ou com o processo guardado. */
+      struckCorrectQuestions: count.nullable().optional(),
+      /** Arquiteto: as erradas pelo tipo do engano; null quando a prova não traz os tipos. */
+      errorKinds: z
+        .array(z.strictObject({ kind: ActivityErrorKindSchema, questions: count }))
+        .max(ACTIVITY_ERROR_KINDS.length)
+        .nullable()
+        .optional(),
+      /** Arquiteto: a estratégia e a meta por trecho que a criança escolheu. */
+      plan: z.strictObject({ strategy: planStrategy, goalMinutes: planGoal }).nullable().optional(),
+      /** Arquiteto: a criança escolheu mostrar o processo; null nas provas sem processo privado. */
+      processShared: z.boolean().nullable().optional(),
       /** A 2ª fase da OBMEP: itens a e b corrigidos na hora, c pela nota do responsável. */
       obmep: z
         .strictObject({
@@ -440,6 +560,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
 
 export const ActivityAssessmentPracticeSchema = z.strictObject({
   lesson: lessonNumber,
+  /** O número do jogo do Básico, quando difere da aula (Arquiteto); ausente = o da aula. */
+  game: z.number().int().min(1).max(99).optional(),
   title: z.string().min(1).max(200),
   skill: z.string().min(1).max(200).nullable(),
   home: z.string().min(1).max(600),
@@ -480,6 +602,9 @@ export interface ActivityAssessmentStepFact {
   readonly choices: readonly { readonly id: string; readonly label: string }[] | null
   readonly answerId: string | null
   readonly feedbackByChoiceId: Readonly<Record<string, string>> | null
+  /** O tipo do engano de cada errada e os erros típicos da questão de número (Arquiteto). */
+  readonly errorKindByChoiceId?: Readonly<Record<string, string>> | null
+  readonly misreads?: readonly { readonly feedback: string; readonly kind?: string | null }[] | null
   readonly response: {
     readonly result: string
     readonly submitted: boolean
@@ -495,6 +620,11 @@ export interface ActivityAssessmentStepFact {
     readonly checked?: boolean | null
     /** O relógio esteve à vista (Inventor). */
     readonly clockShown?: boolean | null
+    /** Como conferiu e o que riscou (Arquiteto), da última resposta. */
+    readonly checkMethod?: string | null
+    readonly struck?: readonly string[] | null
+    /** A nota que a criança se deu no item c (Arquiteto), do estado da resposta. */
+    readonly selfGrade?: number | null
     /** Numérica entregue em branco (`state.blank`). */
     readonly blank?: boolean | null
   } | null
@@ -525,11 +655,18 @@ const themeOf = (fact: ActivityAssessmentStepFact, number: number) => {
   return clip(theme || fact.title.trim() || `Questão ${number}`, 300)
 }
 
+const isCheckMethod = (value: unknown): value is ActivityCheckMethod =>
+  (ACTIVITY_CHECK_METHODS as readonly unknown[]).includes(value)
+const isErrorKind = (value: unknown): value is ActivityErrorKind =>
+  (ACTIVITY_ERROR_KINDS as readonly unknown[]).includes(value)
+
 function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
+  const struck = fact.response?.struck
+  const method = fact.response?.checkMethod
   const base = {
     number,
     theme: themeOf(fact, number),
-    lesson: exploradorLessonOf(fact.skillKey),
+    lesson: lessonOfSkill(fact.skillKey),
     points: canguruQuestionPoints(fact.problemFamilyKey),
     activeSeconds: measured(fact.response?.activeSeconds, 7_200),
     readAloud: measured(fact.response?.readAloud, 99),
@@ -538,9 +675,20 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
     clockShown: typeof fact.response?.clockShown === 'boolean' ? fact.response.clockShown : null,
     grade:
       typeof fact.grade === 'number' && OBMEP_ITEM_GRADES.includes(fact.grade) ? fact.grade : null,
+    checkMethod: isCheckMethod(method) ? method : null,
+    struckCorrect:
+      Array.isArray(struck) && struck.length && fact.answerId
+        ? struck.includes(fact.answerId)
+        : null,
   }
   const response = fact.response?.submitted ? fact.response : null
-  const blank = { ...base, outcome: 'blank', answer: null, errorHint: null } as const
+  const blank = {
+    ...base,
+    outcome: 'blank',
+    answer: null,
+    errorHint: null,
+    errorKind: null,
+  } as const
   if (fact.kind === 'choice' && fact.choices) {
     const options = fact.choices.filter((choice) => choice.id !== ASSESSMENT_BLANK_CHOICE_ID)
     const letterOf = (id: string | null) => {
@@ -553,9 +701,11 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
       return { ...blank, correctLetter }
     const correct = response.result === 'passed'
     const hint = correct ? '' : (fact.feedbackByChoiceId?.[chosen] ?? '').trim()
+    const kind = correct ? null : fact.errorKindByChoiceId?.[chosen]
     return {
       ...base,
       outcome: correct ? 'correct' : 'wrong',
+      errorKind: isErrorKind(kind) ? kind : null,
       answer: {
         letter: letterOf(chosen),
         text: clip(options.find((choice) => choice.id === chosen)?.label ?? chosen, 1_600),
@@ -568,9 +718,15 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
   const outcome =
     response.result === 'passed' ? 'correct' : response.result === 'recorded' ? 'recorded' : 'wrong'
   const hint = outcome === 'wrong' ? response.feedback.trim() : ''
+  // O erro típico da questão de número é achado pelo porquê que o avaliador devolveu.
+  const kind =
+    outcome === 'wrong'
+      ? fact.misreads?.find((misread) => misread.feedback.trim() === hint)?.kind
+      : null
   return {
     ...base,
     outcome,
+    errorKind: isErrorKind(kind) ? kind : null,
     answer: {
       letter: null,
       text: clip(
@@ -615,12 +771,33 @@ function explainedOf(
       .slice(0, 6)
       .map((line) => clip(line, 1_600)),
     gradable: outcome === 'recorded' && obmepItemOf(fact.problemFamilyKey)?.item === 'c',
+    selfGrade:
+      answered && typeof fact.response?.selfGrade === 'number'
+        ? ((OBMEP_ITEM_GRADES.includes(fact.response.selfGrade) ? fact.response.selfGrade : null) as
+            | 10
+            | 6
+            | 2
+            | 0
+            | null)
+        : null,
   }
 }
 
+/** Os campos do Arquiteto só saem quando existem: o relatório das outras faixas não muda. */
+function withoutEmpty<T extends object, K extends keyof T>(value: T, keys: readonly K[]): T {
+  const copy = { ...value }
+  for (const key of keys) if (copy[key] === null || copy[key] === undefined) delete copy[key]
+  return copy
+}
+const ARQUITETO_QUESTION_FIELDS = ['checkMethod', 'struckCorrect', 'errorKind'] as const
+
 function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
   const question = questionOutcome(fact, number)
-  return { ...question, explained: explainedOf(fact, question.outcome) }
+  const explained = explainedOf(fact, question.outcome)
+  return withoutEmpty(
+    { ...question, explained: explained && withoutEmpty(explained, ['selfGrade'] as const) },
+    ARQUITETO_QUESTION_FIELDS,
+  )
 }
 
 /**
@@ -631,8 +808,38 @@ export function activityAssessmentReport(input: {
   startedAt: string
   completedAt: string
   steps: readonly ActivityAssessmentStepFact[]
+  /** O plano do Arquiteto (`activity_assessment_plans`); ausente nas outras provas. */
+  plan?: {
+    readonly strategy: string
+    readonly goalMinutes: number
+    readonly shareProcess: boolean
+  } | null
 }): ActivityAssessmentStoredReport {
-  const questions = input.steps.map((fact, index) => assessmentQuestion(fact, index + 1))
+  // O processo do Arquiteto é da criança: sem a escolha dela, o responsável não vê como conferiu,
+  // o que riscou nem o que deixou para verificar. Privado por padrão, mesmo sem o plano gravado.
+  const arquiteto =
+    input.steps.length > 0 &&
+    input.steps.every((fact) => fact.problemFamilyKey?.startsWith(ARQUITETO_SIMULADO_FAMILY_PREFIX))
+  const processShared = arquiteto ? (input.plan?.shareProcess ?? false) : null
+  const plan =
+    arquiteto &&
+    input.plan &&
+    (ASSESSMENT_PLAN_STRATEGIES as readonly string[]).includes(input.plan.strategy) &&
+    (ASSESSMENT_PLAN_GOALS as readonly number[]).includes(input.plan.goalMinutes)
+      ? {
+          strategy: input.plan.strategy as (typeof ASSESSMENT_PLAN_STRATEGIES)[number],
+          goalMinutes: input.plan.goalMinutes as (typeof ASSESSMENT_PLAN_GOALS)[number],
+        }
+      : null
+  const questions = input.steps.map((fact, index) => {
+    const question = assessmentQuestion(fact, index + 1)
+    return processShared === false
+      ? withoutEmpty(
+          { ...question, flagged: null, checked: null, checkMethod: null, struckCorrect: null },
+          ['checkMethod', 'struckCorrect'] as const,
+        )
+      : question
+  })
   const tally = (outcome: ActivityAssessmentQuestionOutcome) =>
     questions.filter((question) => question.outcome === outcome).length
   const lessons = [
@@ -648,64 +855,112 @@ export function activityAssessmentReport(input: {
   const reads = questions.flatMap((question) =>
     question.readAloud === null ? [] : [question.readAloud],
   )
-  return ActivityAssessmentReportStoredSchema.parse({
-    format:
-      input.steps.length > 0 &&
-      input.steps.every((fact) =>
-        fact.problemFamilyKey?.startsWith(EXPLORADOR_SIMULADO_FAMILY_PREFIX),
-      )
-        ? 'explorador_simulado'
-        : 'assessment',
-    total: questions.length,
-    correct: tally('correct'),
-    wrong: tally('wrong'),
-    blank: tally('blank'),
-    recorded: tally('recorded'),
-    durationSeconds: Number.isFinite(elapsed) ? Math.max(0, Math.round(elapsed / 1000)) : 0,
-    canguru: canguruScore(questions),
-    questions,
-    practice: lessons.flatMap((lesson) => {
-      const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
-      return stop?.home
-        ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
-        : []
-    }),
-    sections: assessmentSections(questions.length).map((section) => {
-      const part = questions.slice(section.from - 1, section.to)
-      return {
-        ...section,
-        activeSeconds: part.every((question) => question.activeSeconds !== null)
-          ? part.reduce((sum, question) => sum + (question.activeSeconds ?? 0), 0)
+  return ActivityAssessmentReportStoredSchema.parse(
+    withoutEmpty(
+      {
+        format:
+          input.steps.length > 0 &&
+          input.steps.every((fact) =>
+            fact.problemFamilyKey?.startsWith(EXPLORADOR_SIMULADO_FAMILY_PREFIX),
+          )
+            ? 'explorador_simulado'
+            : 'assessment',
+        total: questions.length,
+        correct: tally('correct'),
+        wrong: tally('wrong'),
+        blank: tally('blank'),
+        recorded: tally('recorded'),
+        durationSeconds: Number.isFinite(elapsed) ? Math.max(0, Math.round(elapsed / 1000)) : 0,
+        canguru: canguruScore(
+          questions,
+          canguruBaseOf(input.steps.map((fact) => fact.problemFamilyKey)),
+        ),
+        questions,
+        practice: arquiteto
+          ? lessons.reduce<
+              { lesson: number; game: number; title: string; skill: null; home: string }[]
+            >((list, lesson) => {
+              const game = jogoDaAulaDoArquiteto(lesson)
+              const stop = game ? paradaDoJogoDoArquiteto(game) : null
+              // Várias aulas levam ao mesmo jogo: fica a primeira.
+              if (game && stop && !list.some((item) => item.game === game))
+                list.push({ lesson, game, title: stop.title, skill: null, home: stop.home })
+              return list
+            }, [])
+          : lessons.flatMap((lesson) => {
+              const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
+              return stop?.home
+                ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
+                : []
+            }),
+        sections: assessmentSections(questions.length).map((section) => {
+          const part = questions.slice(section.from - 1, section.to)
+          return {
+            ...section,
+            activeSeconds: part.every((question) => question.activeSeconds !== null)
+              ? part.reduce((sum, question) => sum + (question.activeSeconds ?? 0), 0)
+              : null,
+          }
+        }),
+        readQuestions: reads.length ? reads.filter((value) => value > 0).length : null,
+        readAloudTotal: reads.length ? reads.reduce((sum, value) => sum + value, 0) : null,
+        markedQuestions: questions.some((question) => question.flagged !== null)
+          ? questions.filter((question) => question.flagged === true).length
           : null,
-      }
-    }),
-    readQuestions: reads.length ? reads.filter((value) => value > 0).length : null,
-    readAloudTotal: reads.length ? reads.reduce((sum, value) => sum + value, 0) : null,
-    markedQuestions: questions.some((question) => question.flagged !== null)
-      ? questions.filter((question) => question.flagged === true).length
-      : null,
-    markedCorrect: questions.some((question) => question.flagged !== null)
-      ? questions.filter((question) => question.flagged === true && question.outcome === 'correct')
-          .length
-      : null,
-    checkedQuestions: questions.some((question) => question.checked !== null)
-      ? questions.filter((question) => question.checked === true).length
-      : null,
-    checkedCorrect: questions.some((question) => question.checked !== null)
-      ? questions.filter((question) => question.checked === true && question.outcome === 'correct')
-          .length
-      : null,
-    clockShownQuestions: questions.some((question) => question.clockShown !== null)
-      ? questions.filter((question) => question.clockShown === true).length
-      : null,
-    obmep: obmepSecondPhaseScore(
-      questions.map((question, index) => ({
-        problemFamilyKey: input.steps[index]?.problemFamilyKey ?? null,
-        outcome: question.outcome,
-        grade: question.grade,
-      })),
+        markedCorrect: questions.some((question) => question.flagged !== null)
+          ? questions.filter(
+              (question) => question.flagged === true && question.outcome === 'correct',
+            ).length
+          : null,
+        checkedQuestions: questions.some((question) => question.checked !== null)
+          ? questions.filter((question) => question.checked === true).length
+          : null,
+        checkedCorrect: questions.some((question) => question.checked !== null)
+          ? questions.filter(
+              (question) => question.checked === true && question.outcome === 'correct',
+            ).length
+          : null,
+        clockShownQuestions: questions.some((question) => question.clockShown !== null)
+          ? questions.filter((question) => question.clockShown === true).length
+          : null,
+        checkMethods: questions.some((question) => question.checkMethod)
+          ? ACTIVITY_CHECK_METHODS.flatMap((method) => {
+              const list = questions.filter((question) => question.checkMethod === method)
+              return list.length
+                ? [
+                    {
+                      method,
+                      questions: list.length,
+                      correct: list.filter((question) => question.outcome === 'correct').length,
+                    },
+                  ]
+                : []
+            })
+          : null,
+        struckCorrectQuestions: questions.some(
+          (question) => typeof question.struckCorrect === 'boolean',
+        )
+          ? questions.filter((question) => question.struckCorrect === true).length
+          : null,
+        errorKinds: input.steps.some((fact) => fact.errorKindByChoiceId || fact.misreads?.length)
+          ? ACTIVITY_ERROR_KINDS.flatMap((kind) => {
+              const total = questions.filter((question) => question.errorKind === kind).length
+              return total ? [{ kind, questions: total }] : []
+            })
+          : null,
+        plan,
+        processShared,
+        obmep: obmepSecondPhaseScore(
+          questions.map((question, index) => ({
+            problemFamilyKey: input.steps[index]?.problemFamilyKey ?? null,
+            outcome: question.outcome,
+            grade: question.grade,
+          })),
+        ),
+      },
+      ['checkMethods', 'struckCorrectQuestions', 'errorKinds', 'plan', 'processShared'] as const,
     ),
-  })
+  )
 }
 
 /**
@@ -753,6 +1008,21 @@ export const ActivityAssessmentResultsRevisionSchema = z.strictObject({
     )
     .max(ASSESSMENT_MAX_SECTIONS),
   questions: z.array(ActivityAssessmentResultsQuestionSchema).max(200),
+  /** Arquiteto: as respostas erradas pelo tipo do engano, somadas nas entregas (nunca o processo). */
+  errorKinds: z
+    .array(z.strictObject({ kind: ActivityErrorKindSchema, count }))
+    .max(ACTIVITY_ERROR_KINDS.length)
+    .optional(),
+  /** Arquiteto: as notas que as crianças se deram no item c, somadas nas entregas. */
+  selfGrades: z
+    .array(
+      z.strictObject({
+        grade: z.union([z.literal(10), z.literal(6), z.literal(2), z.literal(0)]),
+        count,
+      }),
+    )
+    .max(4)
+    .optional(),
 })
 export const ActivityAssessmentResultsSchema = z.strictObject({
   revisions: z
@@ -878,6 +1148,26 @@ export function activityAssessmentResultsRevision(input: {
       return { ...section, averageActiveSeconds: average(sums) }
     }),
     questions,
+    ...(() => {
+      const all = reports.flat()
+      const kinds = ACTIVITY_ERROR_KINDS.flatMap((kind) => {
+        const total = all.filter((entry) => entry.question.errorKind === kind).length
+        return total ? [{ kind, count: total }] : []
+      })
+      const grades = ([10, 6, 2, 0] as const).flatMap((grade) => {
+        const total = all.filter(
+          (entry) =>
+            entry.fact.kind === 'justification' &&
+            entry.question.outcome !== 'blank' &&
+            entry.fact.response?.selfGrade === grade,
+        ).length
+        return total ? [{ grade, count: total }] : []
+      })
+      return {
+        ...(kinds.length ? { errorKinds: kinds } : {}),
+        ...(grades.length ? { selfGrades: grades } : {}),
+      }
+    })(),
   })
 }
 

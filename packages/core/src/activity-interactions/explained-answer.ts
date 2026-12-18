@@ -106,3 +106,25 @@ export const ExamVoiceUploadResponseSchema = z.strictObject({
   voice: ExamVoiceRefSchema,
   url: z.url(),
 })
+
+/**
+ * O argumento do item c do Arquiteto em três partes. Cada parte tem um teto que deixa a junção
+ * (com os rótulos) dentro do teto da resposta explicada.
+ */
+export const ACTIVITY_JUSTIFICATION_PART_MAX = 1_300
+export const JUSTIFICATION_PART_LABELS = {
+  claim: 'O que vou mostrar',
+  reason: 'Por quê',
+  check: 'Como conferi',
+} as const
+export type JustificationParts = Readonly<Record<keyof typeof JUSTIFICATION_PART_LABELS, string>>
+
+/** A resposta escrita que junta as partes preenchidas, cada uma com o seu rótulo, uma por linha. */
+export function justificationPartsAnswer(parts: JustificationParts): string {
+  return (Object.keys(JUSTIFICATION_PART_LABELS) as (keyof JustificationParts)[])
+    .flatMap((part) => {
+      const text = parts[part].trim()
+      return text ? [`${JUSTIFICATION_PART_LABELS[part]}: ${text}`] : []
+    })
+    .join('\n')
+}

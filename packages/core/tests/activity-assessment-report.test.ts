@@ -181,7 +181,7 @@ test('outros tipos de questão usam o resumo e a devolutiva registrados pelo ava
 })
 
 test('Canguru: base 24, certa soma os pontos, erro desconta 25% e branco vale zero', () => {
-  expect(CANGURU_SCORING).toEqual({ base: 24, wrongPenalty: 0.25 })
+  expect(CANGURU_SCORING).toEqual({ base: 24, higherBase: 30, wrongPenalty: 0.25 })
   expect(canguruQuestionPoints('simulado-explorador:adaptado-canguru-p:4pts')).toBe(4)
   expect(canguruQuestionPoints('simulado-explorador:mirim-1-fase-1')).toBeNull()
   expect(exploradorLessonOf('explorador-aula-07')).toBe(7)
