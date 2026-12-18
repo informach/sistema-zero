@@ -42,6 +42,51 @@ function fakeFetch(handler: (call: Call) => Response) {
   return calls
 }
 
+const unavailable = () =>
+  Response.json(
+    { error: { code: 'ACTIVITY_UNAVAILABLE', message: 'Tente novamente.' } },
+    { status: 503 },
+  )
+
+test('conclusão após indisponibilidade repete a mesma operação sem reenviar respostas', async () => {
+  const initial = playerView({ missing: [] })
+  const result = playerView({
+    missing: [],
+    attempt: {
+      ...initial.attempt,
+      state: 'completed',
+      completedAt: '2027-02-01T13:01:00Z',
+      completionMode: 'independent',
+    },
+  })
+  let first = true
+  const calls = fakeFetch(() => {
+    if (!first) return Response.json(result)
+    first = false
+    return unavailable()
+  })
+  const api = createActivityPlayerApi('/api/bibliotecas')
+  const view = await api.complete(initial.attempt.id, initial.attempt.version)
+  expect(view.attempt.state).toBe('completed')
+  expect(calls).toHaveLength(2)
+  expect(calls[0]).toMatchObject({
+    url: `/api/bibliotecas/tentativas/${initial.attempt.id}/complete`,
+    method: 'POST',
+    body: { operationId: expect.any(String), expectedVersion: initial.attempt.version },
+  })
+  expect(calls[1]).toEqual(calls[0])
+})
+
+test('conclusão para no segundo 503 e nunca repete uma recusa de acesso', async () => {
+  const api = createActivityPlayerApi('/api/bibliotecas')
+  const calls = fakeFetch(unavailable)
+  await expect(api.complete(PLAYER_IDS.attempt, 2)).rejects.toMatchObject({ status: 503 })
+  expect(calls).toHaveLength(2)
+  const denied = fakeFetch(() => Response.json({ error: { code: 'FORBIDDEN' } }, { status: 403 }))
+  await expect(api.complete(PLAYER_IDS.attempt, 2)).rejects.toMatchObject({ status: 403 })
+  expect(denied).toHaveLength(1)
+})
+
 const PROJECT_TEXT = JSON.stringify({ blocksState: { blocks: { blocks: [] } } })
 const Workspace = ({ onRevision }: { onRevision: (saved: never) => void }) => (
   <button
