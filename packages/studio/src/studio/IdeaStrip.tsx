@@ -36,18 +36,28 @@ function LampIcon() {
   )
 }
 
-function Figure({ id, empty }: { id: string | null; empty: string }) {
+function Figure({
+  id,
+  empty,
+  image,
+}: {
+  id: string | null
+  empty: string
+  image?: string | undefined
+}) {
   const art = id ? cenaReadyArtById(id) : undefined
   return (
     <figure className="sz-idea-figure">
-      {art ? (
+      {image ? (
+        <img src={image} alt="" width={56} height={56} />
+      ) : art ? (
         <img src={svgDataUrl(art.svg)} alt="" width={56} height={56} />
       ) : (
         <span className="sz-idea-figure__empty" aria-hidden="true">
           ?
         </span>
       )}
-      <figcaption>{art ? art.label : empty}</figcaption>
+      <figcaption>{image ? 'Meu desenho' : art ? art.label : empty}</figcaption>
     </figure>
   )
 }
@@ -149,10 +159,10 @@ function IdeaStripLoaded({
       : doneCount === withAction.length
         ? 'Tudo feito'
         : `${doneCount} de ${withAction.length} feitos`
-  // O personagem do palco: o Quem, ou o gato do começo quando o Quem é um desenho ou ficou vazio.
+  // O personagem do palco: o Quem, ou o gato do começo quando o Quem ficou vazio.
   const actorId = actor.replace(/^pronta:/, '')
   const article = faiscaFigureArticle(actorId)
-  const actorName = cenaReadyArtById(actorId)?.label ?? 'gato'
+  const actorName = story.imagens?.quem ? 'desenho' : (cenaReadyArtById(actorId)?.label ?? 'gato')
   const Who = `${capitalize(article)} ${actorName}`
 
   return (
@@ -198,8 +208,8 @@ function IdeaStripLoaded({
         <div id={mainId} className="sz-tool-mission-panel__main">
           <div className="sz-tool-mission-panel__body">
             <section className="sz-idea-stage" aria-label="O palco">
-              <Figure id={story.quem} empty="Quem?" />
-              <Figure id={story.onde} empty="Onde?" />
+              <Figure image={story.imagens?.quem} id={story.quem} empty="Quem?" />
+              <Figure image={story.imagens?.onde} id={story.onde} empty="Onde?" />
             </section>
             <ol className="sz-idea-steps">
               {steps.map(({ step, action, done }) => {

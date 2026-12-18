@@ -14,7 +14,7 @@ import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
 import { FinanceMap } from '@/components/kids/construtor/financeira'
-import { financeLibrary } from '@/components/kids/construtor/financeira-progress'
+import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
 import {
   isConstructorLibrary,
@@ -87,7 +87,7 @@ export function LibraryActivities({
     finance &&
     items &&
     !catalog.page?.hasMore &&
-    items.length === (finance.startsWith('inventor') ? 46 : 44) &&
+    items.length === financeSize(finance) &&
     new Set(items.map((i) => i.title)).size === items.length
   )
     return (

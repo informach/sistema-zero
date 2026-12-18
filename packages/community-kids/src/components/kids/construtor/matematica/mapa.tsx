@@ -76,11 +76,12 @@ export function ConstructorMap({
             localStorage.setItem(key, JSON.stringify(data.book))
           } catch {
             stored = false
+            if (band === 'Realizador') channel.port1.postMessage({ type: 'storageUnavailable' })
           }
           return
         }
         // O diário sai como texto local. O iframe continua sem permissão de download.
-        if (data.type === 'exportDiary' && band === 'Visionário') {
+        if (data.type === 'exportDiary' && (band === 'Visionário' || band === 'Realizador')) {
           if (
             typeof data.text !== 'string' ||
             data.text.length > 20000 ||
@@ -93,7 +94,7 @@ export function ConstructorMap({
           link.href = URL.createObjectURL(
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
-          link.download = `Visionario-${data.game}-registro.txt`
+          link.download = `${band === 'Realizador' ? 'Realizador' : 'Visionario'}-${data.game}-registro.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(link.href), 2000)
           return

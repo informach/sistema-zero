@@ -1,4 +1,5 @@
 import { CENA_ICONS, CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from './icons'
+import { CENA_POSE_TILT } from './pose'
 import { CENA_MAX_STARS } from './stateVocabulary'
 
 /**
@@ -64,6 +65,20 @@ export const cenaStageShellSource = `
   var FONT = 'Nunito, system-ui, sans-serif';
 
   var P = null;
+
+  /** O quadro 2 de um desenho do Pinta com dois quadros (folha), ou o próprio desenho. */
+  function frameRect(name, frame, img) {
+    var meta = META[name] && META[name].sprite;
+    if (!meta || !img || !meta.frameW || !meta.frameH) return null;
+    var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
+    var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
+    // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
+    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
+    return { second: cols * rows >= 2, sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
+  }
+  function poseTilt(a, rect) {
+    return window.__szCenaVivaJeito === 'faisca' && a.frame === 2 && !READY2[a.quem] && !(rect && rect.second) ? /*__SZ_POSE_TILT__*/ 0 : 0;
+  }
 
   function isName(v) { return typeof v === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(v); }
   function imageUrl(name) {
@@ -475,7 +490,6 @@ export const cenaStageShellSource = `
 
   // ---------------------------------------------------------------- som
   var recordings = {};
-  var soundTimers = [];
   /** A fala gravada já com a duração lida (o motor espera a fala acabar antes do próximo bloco). */
   function recordingEntry(name) {
     var url = Object.prototype.hasOwnProperty.call(SOUNDS, name) ? SOUNDS[name] : null;
@@ -500,8 +514,6 @@ export const cenaStageShellSource = `
     Object.keys(recordings).forEach(function (name) {
       try { recordings[name].audio.pause(); recordings[name].audio.currentTime = 0; } catch (e) { /* sem áudio */ }
     });
-    soundTimers.forEach(function (t) { clearTimeout(t); });
-    soundTimers = [];
   }
   // As durações das falas do projeto, lidas antes do primeiro "falar".
   Object.keys(SOUNDS).forEach(function (name) { if (/^fala-[0-9]{1,3}$/.test(name)) recordingEntry(name); });
@@ -537,9 +549,9 @@ export const cenaStageShellSource = `
     notice: showNotice,
     signal: showSignal,
     sound: function (name, kind) {
-      if (kind === 'palma') G.playFx('punch');
-      else if (kind === 'sino') G.playFx('gem');
-      else if (kind === 'bicho') { G.playSound(700, 140); soundTimers.push(setTimeout(function () { G.playSound(520, 220); }, 150)); }
+      if (kind === 'palma') G.playFx('cena-clap');
+      else if (kind === 'sino') G.playFx('cena-bell');
+      else if (kind === 'bicho') G.playFx('cena-chirp');
       return 0;
     },
     note: function (name, note) { G.playNote(NOTE_KEY[note] || 'C', 380); return 0; },
@@ -581,12 +593,14 @@ export const cenaStageShellSource = `
   CV.__palco = VIEW.kind;
   CV.usarPalco(stage);
 })();
-`.replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
-  JSON.stringify({
-    maxStars: CENA_MAX_STARS,
-    counts: CENA_STAR_COUNTS,
-    signals: CENA_SIGNAL_ICONS,
-    'luz-acesa': CENA_ICONS.luzAcesa,
-    'luz-apagada': CENA_ICONS.luzApagada,
-  }),
-)
+`
+  .replace('/*__SZ_POSE_TILT__*/ 0', String((CENA_POSE_TILT * Math.PI) / 180))
+  .replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
+    JSON.stringify({
+      maxStars: CENA_MAX_STARS,
+      counts: CENA_STAR_COUNTS,
+      signals: CENA_SIGNAL_ICONS,
+      'luz-acesa': CENA_ICONS.luzAcesa,
+      'luz-apagada': CENA_ICONS.luzApagada,
+    }),
+  )

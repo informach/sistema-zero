@@ -183,6 +183,7 @@ export function AttemptPlayer({
     mechanic &&
     mechanic !== 'vila' &&
     mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   ) {
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)

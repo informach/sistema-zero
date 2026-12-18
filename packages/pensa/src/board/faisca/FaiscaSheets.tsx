@@ -663,11 +663,14 @@ export function BridgeSheet({
   const whoFigure = faiscaFigure(who?.figure ?? null) ?? faiscaFigure(CENA_FALLBACK_ACTOR_ID)
   const preview =
     whoFigure && place
-      ? `${whoFigure.article} ${whoFigure.name} n${place.article} ${place.name}`
+      ? [
+          who?.image ? 'seu desenho' : `${whoFigure.article} ${whoFigure.name}`,
+          where?.image ? 'no seu cenário' : `n${place.article} ${place.name}`,
+        ].join(' ')
       : 'o palco da sua ideia'
   const hint =
     who?.image || where?.image
-      ? 'No palco 2D, toque no mais para trazer seu desenho do Pinta.'
+      ? 'Seu desenho vai junto para o palco novo.'
       : who?.strokes || where?.strokes
         ? 'Seu desenho fica no Pensa.'
         : ''
@@ -704,10 +707,18 @@ export function BridgeSheet({
             aria-label={`O palco começa com ${preview}`}
           >
             {place ? (
-              <img className="pz-fx-bridge__place" src={svgDataUrl(place.svg)} alt="" />
+              <img
+                className="pz-fx-bridge__place"
+                src={where?.image ?? svgDataUrl(place.svg)}
+                alt=""
+              />
             ) : null}
             {whoFigure ? (
-              <img className="pz-fx-bridge__who" src={svgDataUrl(whoFigure.svg)} alt="" />
+              <img
+                className="pz-fx-bridge__who"
+                src={who?.image ?? svgDataUrl(whoFigure.svg)}
+                alt=""
+              />
             ) : null}
           </div>
           {hint ? <p className="pz-fx-bridge__lead">{hint}</p> : null}

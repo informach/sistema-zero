@@ -1,14 +1,13 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
-import { CENA_VIVA_FAISCA_HINT } from '../src/official-extensions/cena-viva/stageHint'
+import {
+  CENA_VIVA_FAISCA_HINT,
+  CENA_VIVA_HOLD_HINT,
+} from '../src/official-extensions/cena-viva/stageHint'
 
-// O quadro do jogo pode ser bem menor que a tela do Estúdio. Exercita o motor entregue à
-// prévia com a largura do próprio quadro, inclusive ao redimensionar uma partida aberta.
-test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao começo', async ({
-  page,
-}) => {
-  const runtime = execFileSync(
+function runtimeFaisca() {
+  return execFileSync(
     'bun',
     [
       '--no-env-file',
@@ -17,6 +16,14 @@ test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao co
     ],
     { cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8' },
   )
+}
+
+// O quadro do jogo pode ser bem menor que a tela do Estúdio. Exercita o motor entregue à
+// prévia com a largura do próprio quadro, inclusive ao redimensionar uma partida aberta.
+test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao começo', async ({
+  page,
+}) => {
+  const runtime = runtimeFaisca()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.addScriptTag({ content: `${CENA_VIVA_FAISCA_HINT}\n${runtime}` })
   await page.addScriptTag({
@@ -43,4 +50,76 @@ test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao co
     expect(buttons).toHaveLength(3)
     expect(Math.min(...buttons)).toBeGreaterThanOrEqual(44)
   }
+})
+
+// O navegador sintetiza o áudio de cada bloco, sem depender de placa de som no CI.
+// A energia mede a onda resultante, inclusive quando a API existe mas o efeito sai mudo.
+for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do")']) {
+  test(`Faísca produz áudio ao tocar em Rodar com ${comando}`, async ({ page }) => {
+    await page.addScriptTag({
+      content: `
+        const render = new OfflineAudioContext(1, 19200, 48000)
+        window.AudioContext = function () {
+          // O relógio offline só roda depois de o bloco agendar suas fontes.
+          render.resume = async () => {}
+          return render
+        }
+        window.medirSom = async () => {
+          const buffer = await render.startRendering()
+          const samples = buffer.getChannelData(0)
+          return Math.sqrt(samples.reduce((s, x) => s + x*x, 0) / samples.length)
+        }
+        ${CENA_VIVA_HOLD_HINT}
+        ${CENA_VIVA_FAISCA_HINT}
+        ${runtimeFaisca()}
+        SZCenaViva.cena({
+          palco:"2d", inicio:"pronta:lagoa",
+          elenco:[{quem:"pronta:sapo",coluna:1,linha:2}],
+          roteiros:[{quando:"comecar",quem:"pronta:sapo",com:[],fazer:function(eu){
+            eu.${comando}; eu.andar('direita', 1)
+          }}]
+        });`,
+    })
+    await page.getByRole('button', { name: 'Rodar' }).click()
+    // A caminhada marca o fim do bloco sem produzir outro som.
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 2')
+    const rms = await page.evaluate<number>('window.medirSom()')
+    expect(rms).toBeGreaterThan(0.015)
+    expect(rms).toBeLessThan(0.1)
+  })
+}
+
+test('as duas poses de um desenho único aparecem em sequência e a primeira volta sem inclinação', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      ${CENA_VIVA_HOLD_HINT}
+      const tile = document.createElement('canvas')
+      tile.getContext('2d').fillRect(0, 0, 300, 150)
+      window.__SZGAME_ASSETS = { estrela: tile.toDataURL() }
+      window.poses = []
+      const draw = CanvasRenderingContext2D.prototype.drawImage
+      CanvasRenderingContext2D.prototype.drawImage = function(img, ...args) {
+        if (img.src === window.__SZGAME_ASSETS.estrela) {
+          const m = this.getTransform()
+          const angle = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI)
+          if (window.poses.at(-1) !== angle) window.poses.push(angle)
+        }
+        return draw.call(this, img, ...args)
+      }
+      ;
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:lagoa",
+        elenco:[{quem:"estrela",coluna:1,linha:2}],
+        roteiros:[{quando:"comecar",quem:"estrela",com:[],fazer:function(eu){
+          eu.desenho(2); eu.desenho(1)
+        }}]
+      })`,
+  })
+  await page.waitForFunction('window.poses.length > 0')
+  await page.getByRole('button', { name: 'Rodar' }).click()
+  await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
 })

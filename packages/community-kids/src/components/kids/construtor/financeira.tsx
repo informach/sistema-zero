@@ -71,10 +71,22 @@ async function openGame(library: string, item: Item) {
     (a) =>
       a.libraryId === library &&
       a.activityId === item.activityId &&
+      a.activityTitle === item.title &&
       !a.sharedSessionId &&
       ['created', 'in_progress', 'ready_for_review', 'paused'].includes(a.state),
   )
   if (open) return activityAttemptHref(open.attemptId, undefined)
+  if (financeTier(item.title) === 'arquiteto') {
+    const completed = attempts.find(
+      (a) =>
+        a.libraryId === library &&
+        a.activityId === item.activityId &&
+        a.activityTitle === item.title &&
+        !a.sharedSessionId &&
+        a.state === 'completed',
+    )
+    if (completed) return activityAttemptHref(completed.attemptId, undefined)
+  }
   if (!sheet.libraryAccess) return fallback
   const response = await fetch('/api/bibliotecas/tentativas', {
     method: 'POST',
