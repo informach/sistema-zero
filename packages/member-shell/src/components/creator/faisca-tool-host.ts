@@ -5,6 +5,7 @@ import {
   ARQUITETO_FORMATO,
   CONSTRUTOR_FORMATO,
   INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
 } from '@sistemazero/core/creations/named-versions'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
@@ -27,8 +28,9 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 /**
  * O que o host do Kids dá às ferramentas da Faísca, do Explorador e do Construtor (propostas "Pinta
  * e Molda para a Faísca", 16/12/2026, "para o Explorador", "para o Construtor", "do Inventor" e
- * "Arquiteto no Pinta e no Molda", 17/12/2026): o "Me ajuda" da barra e a tela cheia enquanto o editor está aberto. Essas faixas têm
- * tela própria no Pinta e no Molda.
+ * "Arquiteto no Pinta e no Molda", 17/12/2026; "do Visionário", 18/12/2026): o "Me ajuda" da
+ * barra e a tela cheia enquanto o editor está aberto. Essas faixas têm tela própria no Pinta e no
+ * Molda.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
  * `community-kids/src/app/faisca.css`): o menu lateral, a barra de cima e a de abas do celular saem.
@@ -46,7 +48,10 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
   // O Arquiteto (plano "Arquiteto no Pinta e no Molda", 17/12/2026): a mesma régua, com
   // `ARQUITETO_FORMATO.grava`. Faixa pelo nome exato, nunca o `creatorBandLayout`.
   const arquiteto = band === 'arquiteto' && ARQUITETO_FORMATO.grava
-  const telaPropria = faisca || explorador || construtor || inventor || arquiteto
+  // O Visionário (plano "Pinta e Molda do Visionário", 18/12/2026): a mesma régua, com
+  // `VISIONARIO_FORMATO.grava` (desligado, o passo A: o editor comum com o menu).
+  const visionario = band === 'visionario' && VISIONARIO_FORMATO.grava
+  const telaPropria = faisca || explorador || construtor || inventor || arquiteto || visionario
   useEffect(() => {
     if (!telaPropria || !editorOpen) return
     const raiz = document.documentElement
@@ -58,5 +63,11 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
     () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
     [telaPropria, helpLabel],
   )
-  return { faisca, explorador, construtor, inventor, arquiteto, askHelp }
+  // "Pedir orientação à equipe" do painel Apoios do Visionário no Pinta (18/12/2026): leva aos
+  // Recados do Kids, onde a equipe responde. Só com a tela da faixa do Visionário.
+  const askGuidance = useMemo(
+    () => (visionario ? { href: '/recados', label: 'Pedir orientação à equipe' } : null),
+    [visionario],
+  )
+  return { faisca, explorador, construtor, inventor, arquiteto, visionario, askHelp, askGuidance }
 }

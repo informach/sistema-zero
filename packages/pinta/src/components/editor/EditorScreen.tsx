@@ -1083,7 +1083,8 @@ export function EditorScreen({
     assetStyle(faixaAsset.kind) === 'vector' &&
     ((faixaDoEditor !== 'construtor' &&
       faixaDoEditor !== 'inventor' &&
-      faixaDoEditor !== 'arquiteto') ||
+      faixaDoEditor !== 'arquiteto' &&
+      faixaDoEditor !== 'visionario') ||
       faixaAsset.kind === 'vector-sprite' ||
       faixaAsset.kind === 'vector-background')
   // Mapas e peças de pixel continuam no editor comum.

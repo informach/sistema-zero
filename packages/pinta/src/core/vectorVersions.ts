@@ -15,6 +15,8 @@
  * Inventor (17/12/2026): o retrato guarda também os grupos de camadas (`vectorLayerGroups`), e a
  * versão pode guardar "o que mudou e por quê" (`why`, texto da criança). Plano, registro,
  * créditos e conferências NÃO entram no retrato: voltar a uma versão não apaga o trabalho.
+ * O mesmo vale para o trabalho do Arquiteto (`arquiteto`) e o do Visionário (`visionario`,
+ * 18/12/2026): o retrato é uma lista do que é desenho, e nenhum dos dois entra nela.
  */
 import {
   appendNamedVersion,

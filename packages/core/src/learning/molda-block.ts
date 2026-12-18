@@ -12,6 +12,7 @@
  * os dois lados.
  */
 import { isArtSlotName, type MoldaArtSlot, moldaArtSlotIssue } from './art-slots'
+import { type LessonBrief, lessonBriefIssue } from './lesson-brief'
 
 /** Os modelos prontos do Molda (`MOLDA_TEMPLATE_IDS` em `packages/molda/src/templates/types.ts`). */
 export const MOLDA_LESSON_TEMPLATE_IDS = [
@@ -46,6 +47,8 @@ export interface MoldaLessonBlock {
   allowTools?: MoldaLessonToolTier
   maxTriangles?: number
   artSlot?: MoldaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026). Ver `lesson-brief.ts`. */
+  brief?: LessonBrief
 }
 
 const record = (v: unknown): v is Record<string, unknown> =>
@@ -59,6 +62,7 @@ const BLOCK_KEYS = new Set([
   'allowTools',
   'maxTriangles',
   'artSlot',
+  'brief',
 ])
 
 export function isMoldaLessonTemplateId(value: unknown): value is MoldaLessonTemplateId {
@@ -112,7 +116,7 @@ export function moldaLessonBlockIssue(content: unknown): string | null {
   if (slotIssue) return slotIssue
   if (content.artSlot !== undefined && content.purpose === 'experiment')
     return 'A vaga de arte precisa do modelo feito e enviado neste bloco: sem modo de exploração.'
-  return null
+  return lessonBriefIssue(content.brief)
 }
 
 export function isMoldaLessonBlock(content: unknown): content is MoldaLessonBlock {

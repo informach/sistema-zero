@@ -28,6 +28,7 @@ import {
   type NamedVersion,
   namedVersionsChars,
 } from '@sistemazero/core/creations/named-versions'
+import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { PINTA_SOURCE_REF_PATTERN } from '@sistemazero/core/studio/pinta-source-ref'
 import type { AutomapBook } from '../tiles/automapping/book'
 import { cellTile, isValidCell } from '../tiles/cell'
@@ -72,11 +73,13 @@ import {
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
   PINTA_VECTOR_SCHEMA,
+  PINTA_VECTOR_VISIONARIO_SCHEMA,
   TILE_SIZES,
   uniqueAnimationName,
   VECTOR_TILE_SIZES,
 } from './projectConfig'
 import type { ProjectedMapLayer, ProjectedTilemapAsset } from './projectedDocument'
+import { sanitizeVisionarioField, vectorNeedsVisionarioFormat } from './visionarioFormat'
 
 export {
   BACKGROUND_SIZES,
@@ -102,6 +105,7 @@ export {
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
   PINTA_VECTOR_SCHEMA,
+  PINTA_VECTOR_VISIONARIO_SCHEMA,
   SPRITE_FRAME_SIZES,
   TILE_SIZES,
   uniqueAnimationName,
@@ -317,6 +321,8 @@ export interface PixelSpriteAsset extends PintaAssetBase {
   testLog?: InventorTest[]
   checks?: InventorChecks
   arquiteto?: ArquitetoWork
+  /** Visionário (18/12/2026): ver `VectorSpriteAsset.visionario`. Envelope 13. */
+  visionario?: VisionarioWork
 }
 
 export interface PixelBackgroundAsset extends PintaAssetBase {
@@ -336,6 +342,8 @@ export interface PixelBackgroundAsset extends PintaAssetBase {
   testLog?: InventorTest[]
   checks?: InventorChecks
   arquiteto?: ArquitetoWork
+  /** Visionário (18/12/2026): ver `VectorSpriteAsset.visionario`. Envelope 13. */
+  visionario?: VisionarioWork
 }
 
 export interface TilesetAsset extends PintaAssetBase {
@@ -989,13 +997,15 @@ export function pintaAssetSchema(asset: PintaAsset): number {
   if (asset.kind === 'tileset' || asset.kind === 'vector-tileset')
     return tilesetSchemaFor(asset) ?? 0
   if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
-    return vectorNeedsArquitetoFormat(asset)
-      ? PINTA_VECTOR_ARQUITETO_SCHEMA
-      : vectorNeedsInventorFormat(asset)
-        ? PINTA_VECTOR_INVENTOR_SCHEMA
-        : vectorNeedsConstrutorFormat(asset)
-          ? PINTA_VECTOR_SCHEMA
-          : 0
+    return vectorNeedsVisionarioFormat(asset)
+      ? PINTA_VECTOR_VISIONARIO_SCHEMA
+      : vectorNeedsArquitetoFormat(asset)
+        ? PINTA_VECTOR_ARQUITETO_SCHEMA
+        : vectorNeedsInventorFormat(asset)
+          ? PINTA_VECTOR_INVENTOR_SCHEMA
+          : vectorNeedsConstrutorFormat(asset)
+            ? PINTA_VECTOR_SCHEMA
+            : 0
   return 0
 }
 
@@ -1158,6 +1168,12 @@ export interface VectorSpriteAsset extends PintaAssetBase {
    * `ARQUITETO_FORMATO.grava`; carimbo 3 e envelope 12 (`core/arquitetoFormat.ts`).
    */
   arquiteto?: ArquitetoWork
+  /**
+   * Visionário (18/12/2026): Proposta, marcos, testes com pessoas, licenças, limites, fase e
+   * intenções (`@sistemazero/core/creations/visionario-work`), ao lado do `arquiteto`. Só grava
+   * com `VISIONARIO_FORMATO.grava`; carimbo 4 e envelope 13 (`core/visionarioFormat.ts`).
+   */
+  visionario?: VisionarioWork
 }
 
 /** O antigo kind `vector` ("Desenho livre") — migrado no sanitize. */
@@ -1182,6 +1198,8 @@ export interface VectorBackgroundAsset extends PintaAssetBase {
   checks?: InventorChecks
   /** Arquiteto: ver `VectorSpriteAsset.arquiteto`. */
   arquiteto?: ArquitetoWork
+  /** Visionário: ver `VectorSpriteAsset.visionario`. */
+  visionario?: VisionarioWork
 }
 
 /**
@@ -2132,8 +2150,8 @@ function sanitizeVectorAnimation(raw: unknown): PintaVectorAnimation | null {
 }
 
 /**
- * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 3
- * do Arquiteto).
+ * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 4
+ * do Visionário).
  * Maior = formato mais novo que este código: o sanitizador RECUSA (devolve `null`) em vez de
  * reconstruir o desenho sem o que não conhece, como o mapa e o conjunto de peças.
  */
@@ -2327,9 +2345,10 @@ function sanitizeConstrutorVector(
     ...(versions ? { versions } : {}),
     ...work,
     ...sanitizeArquitetoField(record),
+    ...sanitizeVisionarioField(record),
   } as VectorSpriteAsset | VectorBackgroundAsset
-  // O carimbo acompanha o conteúdo: 3 com o Arquiteto, 2 com algo do Inventor, 1 com camadas ou
-  // versões, nada sem.
+  // O carimbo acompanha o conteúdo: 4 com o Visionário, 3 com o Arquiteto, 2 com algo do
+  // Inventor, 1 com camadas ou versões, nada sem.
   const schema = pintaAssetSchema(asset)
   return schema ? { ...asset, schema } : asset
 }

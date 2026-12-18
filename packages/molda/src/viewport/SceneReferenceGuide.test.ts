@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import type { Line, Mesh } from 'three'
+import { type Line, type Mesh, OrthographicCamera } from 'three'
 import {
   BONECO_COLOR,
+  COTA_COLOR,
+  cotaLabelPositions,
   FANTASMA_COLOR,
   FRENTE_COLOR,
   MEDIDA_COLOR,
+  PIVO_COLOR,
   SceneReferenceGuide,
 } from './SceneReferenceGuide'
 
@@ -105,6 +108,47 @@ describe('o referencial e o fantasma do Arquiteto no palco', () => {
     expect(guide.root.visible).toBe(true)
     guide.update({ boneco: null, medida: null })
     expect(guide.root.visible).toBe(false)
+    guide.dispose()
+  })
+})
+
+describe('o pivô à vista e as cotas do Visionário', () => {
+  test('o ponto vermelho e cada cota com duas pontas, na cor da faixa, só na tela', () => {
+    const guide = new SceneReferenceGuide()
+    guide.update({
+      boneco: null,
+      medida: null,
+      pivo: [-1, 0, 0],
+      cotas: [{ from: [1.3, 0, 1], to: [1.3, 2, 1], rotulo: '1,00 m' }],
+    })
+    expect(guide.root.visible).toBe(true)
+    expect(guide.root.children.map((child) => child.name)).toEqual([
+      'molda-pivo-ponto',
+      'molda-cota-0',
+    ])
+    const ponto = guide.root.children[0] as Mesh
+    expect(ponto.position.toArray()).toEqual([-1, 0, 0])
+    expect((ponto.material as unknown as { color: { getHex(): number } }).color.getHex()).toBe(
+      PIVO_COLOR,
+    )
+    const cota = guide.root.children[1] as Line
+    // A linha e as duas pontas: 3 segmentos.
+    expect(cota.geometry.getAttribute('position').count).toBe(6)
+    expect((cota.material as unknown as { color: { getHex(): number } }).color.getHex()).toBe(
+      COTA_COLOR,
+    )
+    // O rótulo mora no meio da linha (a camada em HTML o põe na tela).
+    expect(guide.cotaLabels()).toEqual([{ at: [1.3, 1, 1], text: '1,00 m' }])
+    const camera = new OrthographicCamera(-5, 5, 5, -5, 0.1, 100)
+    camera.position.set(0, 0, 20)
+    camera.lookAt(0, 0, 0)
+    const [label] = cotaLabelPositions(camera, guide.cotaLabels(), 100, 100)
+    expect(label?.text).toBe('1,00 m')
+    expect(label?.x).toBeCloseTo(63)
+    expect(label?.y).toBeCloseTo(40)
+    guide.update({ boneco: null, medida: null })
+    expect(guide.root.visible).toBe(false)
+    expect(guide.cotaLabels()).toEqual([])
     guide.dispose()
   })
 })

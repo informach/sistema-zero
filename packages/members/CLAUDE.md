@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## A Proposta da parte (`brief`) nos blocos do Pinta e do Molda (18/12/2026, Visionário)
+
+`LessonBriefSchema` (`interfaces/http/dtos.ts`, estrito: `publico?`, `criterios?` 1 a 6, `pedirTeste?:
+true`, tetos de `LESSON_BRIEF_LIMITS` do core) entra como `brief: t.Optional(...)` no
+`PintaBlockSchema` E no `MoldaBlockSchema`: sem declarar, o `normalize` do Elysia apagaria o campo em
+silêncio (o `moldaLessonBlockIssue` sozinho não bastava, porque ele roda depois da borda). A régua
+inteira é o `lessonBriefIssue` do core: no `assertBlockCoherent` para o Pinta e dentro do
+`moldaLessonBlockIssue` para o Molda. `PintaBlock.brief?` no domínio; a criança recebe o bloco do
+Pinta inteiro (nenhuma projeção a mudar). ⚠️ **Deploy:** este members (com o leitor) sobe ANTES de o
+Admin gravar `brief`; um members antigo recusaria o bloco (o Molda) ou apagaria o campo (o Pinta).
+Teste: `tests/unit/lesson-brief-block.test.ts`.
+
 ## A lista do Pensa com o plano e os cartões (17/12/2026, Pensa do Família, lote A, sem migration)
 
 `DrizzlePensaBoardRepository.list` lê do JSON do documento `plan` (resumido por

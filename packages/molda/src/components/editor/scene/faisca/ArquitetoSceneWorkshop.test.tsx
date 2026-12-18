@@ -152,20 +152,18 @@ test('a mesma cena reabre nas sete faixas e chega intacta à oficina comum', asy
       try {
         await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
         const selector =
-          band === 'visionario' || band === 'realizador'
+          band === 'realizador'
             ? '.mld-workshop'
             : band === 'faisca'
               ? '.mld-fx'
               : `.mld-fx--${band}`
         expect(view.container.querySelector(selector)).not.toBeNull()
-        if (band === 'realizador' || band === 'visionario') {
+        if (band === 'realizador') {
           const details = screen.getByText('Seleção e organização').closest('details')
-          expect(details?.open).toBe(band === 'realizador')
-          if (band === 'realizador') {
-            expect(screen.getAllByRole('button', { name: 'Cortar' })).toHaveLength(1)
-            fireEvent.click(screen.getByText('Seleção e organização'))
-            expect(details?.open).toBe(false)
-          }
+          expect(details?.open).toBe(true)
+          expect(screen.getAllByRole('button', { name: 'Cortar' })).toHaveLength(1)
+          fireEvent.click(screen.getByText('Seleção e organização'))
+          expect(details?.open).toBe(false)
         }
       } finally {
         view.unmount()

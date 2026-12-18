@@ -145,7 +145,10 @@ export class ViewportCamera {
   aspect = 1
   view: CameraView = 'free'
 
-  constructor(readonly freeProjection: 'perspective' | 'orthographic' = 'perspective') {
+  private projectionOfFree: 'perspective' | 'orthographic'
+
+  constructor(freeProjection: 'perspective' | 'orthographic' = 'perspective') {
+    this.projectionOfFree = freeProjection
     this.perspective.position.set(16, 12, 20)
     this.perspective.lookAt(this.target)
     this.perspective.updateMatrixWorld(true)
@@ -155,6 +158,19 @@ export class ViewportCamera {
       this.orthographic.lookAt(this.target)
       this.orthographic.updateMatrixWorld(true)
     }
+  }
+
+  /** A projeção da vista livre (e da diagonal da mesa presa); as vistas retas são ortográficas. */
+  get freeProjection(): 'perspective' | 'orthographic' {
+    return this.projectionOfFree
+  }
+
+  /**
+   * Troca a projeção da vista livre (a "Cônica" do Visionário, 18/12/2026). Quem chama reenquadra
+   * depois (`setView`/`setTurntableStop`): aqui só muda qual das duas câmeras vale.
+   */
+  setFreeProjection(projection: 'perspective' | 'orthographic'): void {
+    this.projectionOfFree = projection
   }
 
   get camera(): PerspectiveCamera | OrthographicCamera {

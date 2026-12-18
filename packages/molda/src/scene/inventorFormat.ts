@@ -33,10 +33,11 @@ export function sceneHasInventorFormat(doc: MoldaSceneDocument): boolean {
 }
 
 /**
- * O `formatVersion` que o conteúdo pede: 5 (Arquiteto, `scene/arquitetoFormat.ts`), 4 (Inventor),
- * 3 (versões) ou 2.
+ * O `formatVersion` que o conteúdo pede: 6 (Visionário, `scene/visionarioFormat.ts`), 5 (Arquiteto,
+ * `scene/arquitetoFormat.ts`), 4 (Inventor), 3 (versões) ou 2.
  */
-export function sceneFormatVersionFor(doc: MoldaSceneDocument): 2 | 3 | 4 | 5 {
+export function sceneFormatVersionFor(doc: MoldaSceneDocument): 2 | 3 | 4 | 5 | 6 {
+  if (doc.visionario !== undefined) return 6
   if (doc.arquiteto !== undefined) return 5
   if (sceneHasInventorFormat(doc)) return 4
   return doc.versions?.length ? 3 : 2

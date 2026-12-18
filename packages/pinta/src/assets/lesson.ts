@@ -23,7 +23,8 @@ export const MAX_PINTA_LESSON_DOCUMENT_BYTES = MAX_BACKUP_FILE_BYTES + 1024
 /**
  * O maior envelope `.pinta.json` que a aula lê: o MESMO teto do backup
  * (`MAX_PINTA_BACKUP_ENVELOPE_VERSION`, `export/projectJson.ts`). 10 = camadas com nome e versões
- * (Construtor), 11 = Inventor, 12 = Arquiteto e as telas de faixa no pixel (17/12/2026). Acima dele
+ * (Construtor), 11 = Inventor, 12 = Arquiteto e as telas de faixa no pixel (17/12/2026), 13 =
+ * Visionário (18/12/2026). Acima dele
  * o bloco de aula recusa o desenho inteiro com o recado de versão.
  */
 export const MAX_LESSON_GALLERY_VERSION = MAX_PINTA_BACKUP_ENVELOPE_VERSION

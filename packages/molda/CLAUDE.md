@@ -1,5 +1,122 @@
 # CLAUDE.md — @sistemazero/molda
 
+## ⭐ O Molda do Visionário (18/12/2026)
+
+Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` §4; canvas "Pinta e Molda para o
+Visionário" (Molda.dc.html). O Visionário (15–17) é o Arquiteto com as partes dele por cima, como o
+Arquiteto é o Inventor: `FaiscaSceneWorkshop band="visionario"` (raiz
+`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario` + `data-mld-visionario`; `arquiteto` e
+`inventor` valem para ele dentro da oficina). O `useInventorScene` segue dono da escolha, das vistas,
+do Montar/Pintar/Animar/Conferir e do Versões; o `useArquitetoScene` do referencial, do Prever, das
+relações, das cores com nome, do ponto de giro, das poses, das ferramentas e das Decisões (com
+`guideOwner: true` ele não chama `setReferenceGuide` e expõe `guia`). Partes só do Visionário:
+`faisca/useVisionarioScene.ts` (estado e ações), `faisca/VisionarioSceneParts.tsx` (barra, alto e
+camada do palco, coluna, rodapé), `faisca/VisionarioTestar.tsx`, `faisca/VisionarioPaineis.tsx`,
+`faisca/VisionarioUi.tsx` (rótulo e chave), `faisca/visionarioScene.ts` (PURO, a única API das
+contas) e `VISIONARIO_SCENE_COPY` em `core/faiscaSceneCopy.ts`. O `ArquitetoSceneParts` exporta as
+partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`notaExtra`,
+`ArquitetoFerramentas` com `novas={false}`, `ArquitetoPrever`, `ArquitetoRelacoes`,
+`ArquitetoCoresComNome`, `ArquitetoPontoDeGiro`, `ArquitetoPoses`, `ArquitetoGuardiaBotao`).
+
+- **Gate:** `creationEditorBand('visionario')` = `VISIONARIO_FORMATO.grava && ARQUITETO_FORMATO.grava
+  && INVENTOR_FORMATO.grava`; o `SceneWorkshopHost` dá o `onRestore` também ao Visionário.
+- **Trabalho** no campo `visionario` (formato 6, seção abaixo) e no `arquiteto` por baixo. Cada ação
+  = UM `run` = um desfazer (`patch` do hook só conta o `run` que mudou o documento).
+- **Tarefas** Montar | Escala | Vistas | Pintar | Animar | Testar. Para o Arquiteto: Escala e Vistas
+  usam o palco do Montar; Montar com o Prever ligado = a tarefa `prever` do Arquiteto; Testar = a
+  `conferir` (a câmera do jogo e o peso do .glb do Inventor). O "Conferir" de dentro do Montar do
+  Inventor leva ao Testar/Custo.
+- **Metros:** `visionario.escala` (0,5 | 0,8 | 1 m por bloco, padrão 1, `metrosDe` do núcleo).
+  `visionarioMetros` escreve "1,60 m"/"−0,40 m" (zero sem sinal). Montar: os números do referencial
+  do Arquiteto em metros (`visionarioNumerosEmMetros`), o pivô da escolhida em metros e o ponto
+  vermelho no guia (`pivo`, só em Montar e Animar), "Ver só a peça escolhida" = o isolamento de
+  sessão do palco (`FaiscaSceneStage isolation`, segue a escolha; as outras peças somem e saem do
+  toque até voltar ao modelo inteiro, e a tela diz isso: o raio-X do palco, `setXray`, vale para
+  TODOS os materiais e não por peça, então deixar só as outras claras e tocáveis pede motor novo),
+  a chave "Prever antes de aplicar", as ferramentas
+  do Arquiteto sem selo de nova e as Cotas.
+- **Escala:** metros por bloco com a frase da Guardiã de 2 blocos (1,00 / 1,60 / 2,00 m), medidas
+  pelo uso (Guardiã, escolhida, modelo; folga/raspando/não passa), escalar ×1,5/×2 com a tabela de
+  `crescerPor` (largura, área da frente e volume das caixas das peças) e "Aplicar" =
+  `scaleSceneNodesOnBase` das raízes do modelo num `run` (os triângulos não mudam).
+- **Vistas:** a barra do Inventor; na Perspectiva, Isométrica | Cônica; o cartão do que cada vista
+  mostra e distorce (`visionarioCartaoAtual`) e, por cima do palco, o "o que esta vista não mostra"
+  do Arquiteto (na cônica, "o que esta projeção distorce"). A **Cônica é de verdade**:
+  `SceneViewportPort.setProjection?('perspective' | 'orthographic')` (só o Visionário pede, pelo
+  `FaiscaSceneStage projection`, e só na tarefa Vistas) troca a câmera da diagonal
+  (`ViewportCamera.setFreeProjection`) para a `PerspectiveCamera`, na mesma direção da mesa presa,
+  enquadrando mesa e modelo; Frente/Lado/Cima seguem ortográficas; o padrão das outras faixas segue
+  ortográfico. Toque, gizmo, camadas e rótulos leem `rig.camera`, então seguem a câmera ativa (a foto
+  da galeria tem câmera própria, como antes). O probe registra `projection`.
+- **Cotas (K, `MOLDA_TOOL_NAMES.dimensions`):** carta "nova nesta faixa" (#A3271F; usadas em
+  `localStorage` `sz:molda:visionario:usadas`), cotar largura/altura/fundo da escolhida
+  (`visionario.cotas {id, peca, eixo}`, sem repetir, teto 16), tirar. Desenho: camada nova do
+  `SceneReferenceGuide` (`cotas: {from, to, rotulo}[]`, linha com duas pontas por cima de tudo) e os
+  rótulos em HTML (`SceneCotaLabels`, `.mld-cotas`, no mesmo quadro do render, como as casas da
+  mesa). Fora do toque, da foto e do .glb. Só em Montar, Escala e Vistas.
+- **Testar:** Pessoas (tarefa para a pessoa; "topou ajudar" e "pode parar" só na sessão, zerados a
+  cada registro e NUNCA gravados; registro com rótulo ≤ 40, o que fez, Achou | Em parte | Outra coisa,
+  barreira e critério; `perguntaInduz` contra o objetivo da Proposta marca `induz` e fica fora do
+  `resumoDosTestes`; "Virar decisão" abre o diário do Arquiteto com o "O que vi" preenchido, sem
+  gravar), Custo (triângulos por `indexSceneDocument`, peças, peso do .glb do Conferir do Inventor só
+  com o Testar aberto, metas lidas do texto da Proposta por `visionarioMetas`, "Medir antes de
+  otimizar", e o Conferir do Inventor embaixo, que libera o Usar no jogo) e Coerência (as Relações do
+  Arquiteto; a quebrada conta no selo da tarefa).
+- **Um critério só nas duas listas** (o jeito do Pinta, `novoCriterioNaProposta`): o critério da
+  Proposta é TAMBÉM critério do Arquiteto com o MESMO id (`k` + número), gravado no mesmo `run`
+  (`visionarioComProposta`: cria os que faltam como hipótese sem vista, sem mexer nos que existem).
+  Assim as Alternativas votam pelos critérios da Proposta, as Decisões apontam para eles e os testes
+  também. Os critérios do Arquiteto que não estão na Proposta (o "Outro critério" das Decisões, um
+  documento da faixa de antes) aparecem nela como `meu` (`visionarioPropostaNaTela(..., doArquiteto)`)
+  e são gravados nela na próxima mudança da Proposta ou num registro de teste. Tirar um critério da
+  pessoa tira das duas listas (`visionarioSemCriterio`; o saneador limpa os votos e as decisões que
+  apontavam para ele). O teto é o menor dos dois (12). Os da parte da aula (`parte-N`) também viram
+  critério do Arquiteto na primeira gravação, para poderem ser votados (continuam só para ler).
+- **Painéis** (um por vez, Esc): Proposta (objetivo e público guardados no blur, critérios `meu`,
+  primeira versão e fora dela), Decisões (o do Arquiteto, com as Alternativas), Versões (o do
+  Inventor), Entrega (ficha com "1 bloco = X m" e triângulos, créditos = `arquiteto.referencias` com
+  os nomes Feito por mim | Referência | Contribuição | Sugestão de IA, licença em
+  `visionario.licencas` e "como entrou e o que mudei" em `visionario.mudei` no MESMO `run` da
+  referência; limites; downloads; Usar no jogo) e Apoios (Começar por aqui = estudo numa cópia:
+  `saveSceneVersion` "Antes do estudo X" e "Voltar ao modelo" = `restoreSceneVersion`; Aprofundar =
+  critério novo na Proposta; as chaves do Inventor).
+- **Rodapé:** a linha de estado e o Ouvir (frase `own` → a frase fixa da tarefa), "Pedir uma dica"
+  (o Zappy e a dica da tarefa só quando pedidos), atalhos com o K.
+- **Na aula:** `useMoldaFaixaPode` como as outras cascas (Pintar sem cor e Animar sem
+  `animate.create` somem; sem `model.pieces` somem o Prever e o "Aplicar" do escalar; sem
+  `files.export`, os downloads); sem estudos nem "Usar no jogo". A Proposta da parte
+  (`MoldaFaixaNaAulaValue.proposta`, `visionarioPropostaNaTela`): objetivo, público e critérios só
+  para ler (ids `parte-N`, gravados com origem `parte` junto de qualquer mudança da Proposta ou dos
+  testes, para o teste apontar para eles); a pessoa acrescenta os `meu`. A aba Pessoas só com
+  `proposta.pedirTeste`.
+- **CSS:** bloco "O MOLDA DO VISIONÁRIO" no fim do `molda.css` (toque 44, raio 12, contorno 1, degrau
+  2, ladrilho 28; #A3271F só no "nova nesta faixa" e nas cotas). Classes `.mld-vis-*`.
+- **Fora (ainda):** o Corte (plano de recorte no motor), lote próprio; as outras peças claras e
+  tocáveis no "Ver só a peça escolhida" (raio-X por peça); os marcos da Proposta (só no Pinta) e "O
+  que eu quero aprender".
+- **Testes:** `faisca/visionarioScene.test.ts` (puro: metros, escala, crescer, pivô, cotas, custo,
+  metas, vistas, Proposta da parte, um critério só nas duas listas), `faisca/VisionarioSceneWorkshop.test.tsx` (gate ligado/desligado
+  e na aula, tarefas, metros, isolamento no probe, escala e escalar num desfazer, vistas, cotas e
+  pivô no guia, Pessoas com consentimento e pergunta que induz, Custo com meta e peso, Coerência,
+  Proposta com o critério no Arquiteto, voto nas Alternativas e o "Outro critério" das Decisões na
+  Proposta, Entrega, dica pedida sem texto da pessoa no Ouvir, aula com a Proposta da parte (também
+  no Arquiteto) e Pessoas a pedido; a Cônica no probe), `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
+  `viewport/SceneViewport.turntable.test.ts` (a Cônica: perspectiva na diagonal, enquadramento,
+  toque pela câmera ativa, vistas retas ortográficas). O `sceneViewportProbe` registra
+  `isolation` e `projection`.
+
+## O formato 6 do Visionário (18/12/2026)
+
+`scene/visionarioFormat.ts` (molde do `scene/arquitetoFormat.ts`): o 5 com o campo `visionario` no
+topo (tipos, tetos e saneador do núcleo, `@sistemazero/core/creations/visionario-work`: Proposta,
+marcos, testes, licenças, limites, fase, a escala em metros por bloco e as cotas), ao lado do
+`arquiteto`. `MOLDA_MAX_READ_VERSION` = 6; o leitor estrito só aceita o campo no 6 (o `arquiteto`
+vale no 5 e no 6). `patchSceneVisionarioWork(doc, parte)` passa tudo pelo saneador e devolve o
+MESMO doc quando nada muda; trabalho vazio tira o campo (volta a 5/4/3/2). O gravador só escreve 6
+com `VISIONARIO_FORMATO.grava` (passo A tira o campo; com o Arquiteto junto o arquivo sai no 5).
+Versões, impressão do conteúdo e GLB ignoram o trabalho (`sceneFormatVersionWithoutArquiteto` tira
+os dois campos). Teste: `scene/visionarioFormat.test.ts`; os testes de "futuro" usam o 7.
+
 ## ⭐ O Molda do Arquiteto e a tela da faixa na aula (17/12/2026)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §5; prancha 4 do canvas "Pinta e

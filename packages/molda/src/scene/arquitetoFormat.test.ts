@@ -1,6 +1,7 @@
 /**
  * O formato 5 do documento da cena (Arquiteto, 17/12/2026): o leitor 5, o gravador que só escreve 5
- * com `ARQUITETO_FORMATO.grava`, "sem o campo = igual", a recusa do 6, a impressão do conteúdo, as
+ * com `ARQUITETO_FORMATO.grava`, "sem o campo = igual", a recusa do 7 (o 6 é o do Visionário,
+ * `visionarioFormat.test.ts`), a impressão do conteúdo, as
  * versões sem o trabalho do Arquiteto e o GLB sem mudança.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
@@ -108,8 +109,8 @@ describe('comandos puros do formato 5', () => {
 })
 
 describe('leitor: formatVersion 5', () => {
-  test('MOLDA_MAX_READ_VERSION é 5', () => {
-    expect(MOLDA_MAX_READ_VERSION).toBe(5)
+  test('MOLDA_MAX_READ_VERSION passa do 5 (o 6 é o do Visionário)', () => {
+    expect(MOLDA_MAX_READ_VERSION).toBe(6)
   })
 
   test('ida e volta: o 5 volta inteiro', () => {
@@ -167,7 +168,7 @@ describe('leitor: formatVersion 5', () => {
     })
   })
 
-  test('o campo só existe no 5 (o leitor é estrito)', () => {
+  test('o campo só existe a partir do 5 (o leitor é estrito)', () => {
     ARQUITETO_FORMATO.grava = true
     const json = wire(arquitetado())
     for (const formatVersion of [2, 3, 4])
@@ -175,11 +176,11 @@ describe('leitor: formatVersion 5', () => {
     expect(readSceneDocument({ ...json, futuro: 1 })).toMatchObject({ status: 'invalid' })
   })
 
-  test('o 6 é recusado sem tocar em nada', () => {
+  test('o 7 é recusado sem tocar em nada', () => {
     ARQUITETO_FORMATO.grava = true
     const json = wire(arquitetado())
-    const future = { ...json, formatVersion: 6 }
-    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 6, raw: future })
+    const future = { ...json, formatVersion: 7 }
+    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 7, raw: future })
   })
 })
 
@@ -207,7 +208,7 @@ describe('impressão e GLB', () => {
     const before = await moldaContentFingerprint(sceneToJson(base))
     expect(before).not.toBeNull()
     expect(await moldaContentFingerprint(sceneToJson(arquitetado()))).toBe(before)
-    expect(await moldaContentFingerprint({ ...wire(base), formatVersion: 6 })).toBeNull()
+    expect(await moldaContentFingerprint({ ...wire(base), formatVersion: 7 })).toBeNull()
   })
 
   test('o GLB é o mesmo com e sem o trabalho do Arquiteto', () => {

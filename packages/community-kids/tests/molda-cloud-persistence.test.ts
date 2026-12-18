@@ -11,6 +11,7 @@ import {
   ARQUITETO_FORMATO,
   CONSTRUTOR_FORMATO,
   INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
 } from '@sistemazero/core/creations/named-versions'
 import type { MoldaAsset, MoldaAssetSummary } from '@sistemazero/molda/assets'
 import {
@@ -1556,9 +1557,11 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
     const publicado = CONSTRUTOR_FORMATO.grava
     const inventor = INVENTOR_FORMATO.grava
     const arquiteto = ARQUITETO_FORMATO.grava
-    // O passo do Construtor sozinho: o piso da declarada segue os três interruptores.
+    const visionario = VISIONARIO_FORMATO.grava
+    // O passo do Construtor sozinho: o piso da declarada segue os quatro interruptores.
     INVENTOR_FORMATO.grava = false
     ARQUITETO_FORMATO.grava = false
+    VISIONARIO_FORMATO.grava = false
     const db = await nativeDatabase()
     let mirrored: MoldaPersistenceLike | undefined
     try {
@@ -1588,6 +1591,7 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
       CONSTRUTOR_FORMATO.grava = publicado
       INVENTOR_FORMATO.grava = inventor
       ARQUITETO_FORMATO.grava = arquiteto
+      VISIONARIO_FORMATO.grava = visionario
       mirrored?.dispose?.()
       db.close()
     }
@@ -1595,9 +1599,10 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
 
   test('um cliente que só lê 3 vê o 4 como formato mais novo e não baixa', async () => {
     // O leitor do passo A do Inventor lê 4 (o Construtor gravou 3); o de antes (teto 3) recusa: é o
-    // que o `formatVersionOf` protege. Desde 17/12/2026 o leitor do passo A do Arquiteto lê 5.
+    // que o `formatVersionOf` protege. Desde 17/12/2026 o leitor do passo A do Arquiteto lê 5, e
+    // desde 18/12/2026 o do Visionário lê 6.
     const { MOLDA_MAX_READ_VERSION } = await import('@sistemazero/molda/assets')
-    expect(MOLDA_MAX_READ_VERSION).toBe(5)
+    expect(MOLDA_MAX_READ_VERSION).toBe(6)
   })
 })
 
@@ -1612,11 +1617,18 @@ describe('a versão declarada da criação livre: a do JSON, nunca abaixo do pas
     construtor: CONSTRUTOR_FORMATO.grava,
     inventor: INVENTOR_FORMATO.grava,
     arquiteto: ARQUITETO_FORMATO.grava,
+    visionario: VISIONARIO_FORMATO.grava,
   })
-  const passo = (construtor: boolean, inventor: boolean, arquiteto: boolean) => {
+  const passo = (
+    construtor: boolean,
+    inventor: boolean,
+    arquiteto: boolean,
+    visionario = false,
+  ) => {
     CONSTRUTOR_FORMATO.grava = construtor
     INVENTOR_FORMATO.grava = inventor
     ARQUITETO_FORMATO.grava = arquiteto
+    VISIONARIO_FORMATO.grava = visionario
   }
 
   test('item já em 4 na conta, documento de volta a 2 sem versões: a subida declara 4', async () => {
@@ -1657,11 +1669,14 @@ describe('a versão declarada da criação livre: a do JSON, nunca abaixo do pas
       // Com o Arquiteto publicado, o piso é 5.
       passo(true, true, true)
       expect((await upload.produce())?.meta?.formatVersion).toBe(5)
+      // Com o Visionário publicado, o piso é 6.
+      passo(true, true, true, true)
+      expect((await upload.produce())?.meta?.formatVersion).toBe(6)
       // Todos no passo A: só a do JSON.
       passo(false, false, false)
       expect((await upload.produce())?.meta?.formatVersion).toBe(2)
     } finally {
-      passo(publicado.construtor, publicado.inventor, publicado.arquiteto)
+      passo(publicado.construtor, publicado.inventor, publicado.arquiteto, publicado.visionario)
       mirrored?.dispose?.()
       db.close()
     }
@@ -1681,7 +1696,7 @@ describe('a versão declarada da criação livre: a do JSON, nunca abaixo do pas
         marks: createMemorySyncedMarks(),
         viewerId: 'json-acima',
       })
-      for (const versao of [4, 6]) {
+      for (const versao of [4, 7]) {
         // A oficina grava (o canal de commits enfileira); o JSON guardado é o desta versão.
         scene.writeDirect({ ...nave, updatedAt: 3000 + versao })
         const row = scene.rows.get(nave.id)
@@ -1695,7 +1710,7 @@ describe('a versão declarada da criação livre: a do JSON, nunca abaixo do pas
       }
       mirrored.dispose?.()
     } finally {
-      passo(publicado.construtor, publicado.inventor, publicado.arquiteto)
+      passo(publicado.construtor, publicado.inventor, publicado.arquiteto, publicado.visionario)
     }
   })
 })

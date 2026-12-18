@@ -27,6 +27,10 @@ export function sceneViewportProbe() {
     captures: Array<{ size: number; angle: number }>
     /** Cada pedido das "4 vistas" do Inventor (`setQuadView`), em ordem. */
     quadView: boolean[]
+    /** O último isolamento pedido (`setIsolation`); `null` = o modelo inteiro. */
+    isolation: readonly string[] | null
+    /** Cada projeção pedida (`setProjection`, a Cônica do Visionário), em ordem. */
+    projection: Array<'perspective' | 'orthographic'>
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -42,6 +46,8 @@ export function sceneViewportProbe() {
       referenceGuide: null,
       captures: [],
       quadView: [],
+      isolation: null,
+      projection: [],
     }
     ports.push(state)
     return {
@@ -50,7 +56,9 @@ export function sceneViewportProbe() {
         return []
       },
       setSelection: () => {},
-      setIsolation: () => {},
+      setIsolation: (ids) => {
+        state.isolation = ids ? [...ids] : null
+      },
       setView: (view) => {
         state.views.push(view)
       },
@@ -65,6 +73,9 @@ export function sceneViewportProbe() {
       },
       setQuadView: (on) => {
         state.quadView.push(on)
+      },
+      setProjection: (projection) => {
+        state.projection.push(projection)
       },
       setMovementStep: (step) => {
         state.movementStep = step

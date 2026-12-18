@@ -27,8 +27,12 @@ export const MOLDA_V1_MAX_READ_VERSION = READABLE_VERSIONS[
  *
  * Arquiteto (17/12/2026): 5 = a cena com o trabalho do Arquiteto (`arquiteto` no topo). Mesmo
  * rollout: o leitor sobe no passo A e o gravador só escreve 5 com `ARQUITETO_FORMATO.grava`.
+ *
+ * Visionário (18/12/2026): 6 = a cena com o trabalho do Visionário (`visionario` no topo, ao lado
+ * do `arquiteto`). Mesmo rollout: o leitor sobe no passo A e o gravador só escreve 6 com
+ * `VISIONARIO_FORMATO.grava`.
  */
-export const MOLDA_MAX_READ_VERSION = 5
+export const MOLDA_MAX_READ_VERSION = 6
 /** @deprecated Use the explicit read capability or write version at the boundary. */
 export const MOLDA_DOCUMENT_VERSION = MOLDA_DOCUMENT_WRITE_VERSION
 

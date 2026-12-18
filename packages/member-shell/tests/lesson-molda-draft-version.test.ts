@@ -3,6 +3,7 @@ import {
   ARQUITETO_FORMATO,
   CONSTRUTOR_FORMATO,
   INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
 } from '@sistemazero/core/creations/named-versions'
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import {
@@ -29,16 +30,20 @@ const publicado = {
   construtor: CONSTRUTOR_FORMATO.grava,
   inventor: INVENTOR_FORMATO.grava,
   arquiteto: ARQUITETO_FORMATO.grava,
+  visionario: VISIONARIO_FORMATO.grava,
 }
 afterEach(() => {
   CONSTRUTOR_FORMATO.grava = publicado.construtor
   INVENTOR_FORMATO.grava = publicado.inventor
   ARQUITETO_FORMATO.grava = publicado.arquiteto
+  VISIONARIO_FORMATO.grava = publicado.visionario
 })
+// O Visionário fica no passo A nestes casos (o 6 tem o caso próprio no fim).
 const passo = (construtor: boolean, inventor: boolean, arquiteto: boolean) => {
   CONSTRUTOR_FORMATO.grava = construtor
   INVENTOR_FORMATO.grava = inventor
   ARQUITETO_FORMATO.grava = arquiteto
+  VISIONARIO_FORMATO.grava = false
 }
 
 function remoto(declarada: number | undefined, documento: unknown): LessonDraftRemote {
@@ -76,11 +81,11 @@ async function recusa(promessa: Promise<unknown>): Promise<unknown> {
 describe('o teto de leitura do rascunho do Molda da aula', () => {
   test('é a cópia do teto do Molda', () => {
     expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(MOLDA_MAX_READ_VERSION)
-    expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(5)
+    expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(6)
   })
 
-  test('3, 4 e 5 voltam da conta; 6 pede a página nova', async () => {
-    for (const versao of [2, 3, 4, 5]) {
+  test('3, 4, 5 e 6 voltam da conta; 7 pede a página nova', async () => {
+    for (const versao of [2, 3, 4, 5, 6]) {
       const { store, gravados } = bancoFalso()
       await keepRemoteModelAsOther({ backup: store }, remoto(versao, { formatVersion: versao }))
       expect(gravados).toEqual([{ formatVersion: versao }])
@@ -99,7 +104,7 @@ describe('o teto de leitura do rascunho do Molda da aula', () => {
     expect(baixou).toBe(false)
     // Declarada dentro do teto, mas o JSON é de um editor mais novo.
     expect(
-      await recusa(keepRemoteModelAsOther({ backup: store }, remoto(5, { formatVersion: 6 }))),
+      await recusa(keepRemoteModelAsOther({ backup: store }, remoto(6, { formatVersion: 7 }))),
     ).toBeInstanceOf(LessonDraftOutdatedError)
     expect(gravados).toEqual([])
   })
@@ -142,5 +147,14 @@ describe('a versão que a subida declara', () => {
     expect((await moldaDraftProducer({ store })())?.formatVersion).toBe(3)
     passo(true, true, true)
     expect((await moldaDraftProducer({ store })())?.formatVersion).toBe(5)
+  })
+
+  test('Visionário: o passo B dele declara 6', async () => {
+    passo(true, true, true)
+    VISIONARIO_FORMATO.grava = true
+    expect(lessonMoldaWriteFormatVersion()).toBe(6)
+    expect(lessonMoldaDeclaredFormatVersion({ formatVersion: 2 })).toBe(6)
+    const { store } = bancoFalso({ formatVersion: 3, kind: 'scene' })
+    expect((await moldaDraftProducer({ store })())?.formatVersion).toBe(6)
   })
 })

@@ -13,6 +13,7 @@ export * from './gallery-studio-source'
 export * from './game-causality'
 export * from './legacy-layout'
 export * from './legacy-studio-solutions'
+export * from './lesson-brief'
 export * from './lesson-project-examples-gate'
 export * from './manifest-quiz'
 export * from './molda-block'
@@ -55,6 +56,7 @@ import {
   publicFaiscaGameActivity,
 } from './faisca-game-activity'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
+import { lessonBriefIssue } from './lesson-brief'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
 import { type PensaLessonBlock, pensaLessonBlockIssue } from './pensa-block'
 import { PintaLessonModelSchema } from './pinta-lesson-model'
@@ -1076,6 +1078,8 @@ export interface LearningManifest {
               chain?: string
               /** A vaga de arte que este desenho preenche. */
               artSlot?: PintaArtSlot
+              /** A Proposta da parte (Visionário, 18/12/2026). Ver `lesson-brief.ts`. */
+              brief?: import('./lesson-brief').LessonBrief
             }
           /** Modelagem 3D (29/11/2026): sem documento, só como começa. Ver `molda-block.ts`. */
           | MoldaLessonBlock
@@ -1152,23 +1156,24 @@ function isManifestContent(content: unknown): boolean {
   }
   if (content.kind === 'pinta')
     return (
-      (PintaLessonModelSchema.safeParse(content.initialAsset).success &&
+      lessonBriefIssue(content.brief) === null &&
+      ((PintaLessonModelSchema.safeParse(content.initialAsset).success &&
         content.gallery === undefined) ||
-      (content.initialAsset === null && isGalleryDeliveryConfig(content.gallery, 'pinta')) ||
-      (record(content.initialAsset) &&
-        text(content.initialAsset.id, 100) &&
-        text(content.initialAsset.name, 100) &&
-        typeof content.initialAsset.kind === 'string' &&
-        [
-          'pixel-sprite',
-          'pixel-background',
-          'tileset',
-          'tilemap',
-          'vector-sprite',
-          'vector-background',
-          'vector-tileset',
-        ].includes(content.initialAsset.kind) &&
-        (content.gallery === undefined || isGalleryDeliveryConfig(content.gallery, 'pinta')))
+        (content.initialAsset === null && isGalleryDeliveryConfig(content.gallery, 'pinta')) ||
+        (record(content.initialAsset) &&
+          text(content.initialAsset.id, 100) &&
+          text(content.initialAsset.name, 100) &&
+          typeof content.initialAsset.kind === 'string' &&
+          [
+            'pixel-sprite',
+            'pixel-background',
+            'tileset',
+            'tilemap',
+            'vector-sprite',
+            'vector-background',
+            'vector-tileset',
+          ].includes(content.initialAsset.kind) &&
+          (content.gallery === undefined || isGalleryDeliveryConfig(content.gallery, 'pinta'))))
     )
   if (content.kind === 'pensa') return pensaLessonBlockIssue(content) === null
   if (content.kind === 'molda') return moldaLessonBlockIssue(content) === null

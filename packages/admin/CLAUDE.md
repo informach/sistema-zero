@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/admin
 
+## "Para quem cria" e o trabalho da faixa nas entregas (18/12/2026, Visionário)
+
+Plano "Pinta e Molda do Visionário", seções 5 e 6 (decisões dela: campos novos no Admin agora; a
+leitura do trabalho junto).
+- **Formulário dos blocos do Pinta e do Molda** (`lib/lesson-block-form.ts`): `briefPublico`,
+  `briefCriterios` (texto, um critério por linha) e `briefPedirTeste`. `briefFromForm` grava pelo
+  `lessonBriefFromForm` do core (nada preenchido = o bloco sai SEM a chave `brief`);
+  `briefFormFromContent` lê de volta (o Pinta na hidratação do `lesson-editor-client.tsx`, o Molda
+  pelo `moldaFormFromContent`). `briefFormIssue` recusa antes de salvar o que o core cortaria em
+  silêncio (mais de 6 critérios, critério ou público acima de 120, critério repetido) e termina no
+  `lessonBriefIssue`. Na galeria do Pinta o campo não vai (ela não abre o editor). Tela:
+  `components/editor/lesson-brief-fields.tsx` (seção "Para quem cria": Público, Critérios com 6
+  linhas e "Pedir teste com pessoas"). O objetivo da Proposta é o título da parte (sem campo).
+  ⚠️ **Deploy:** os esquemas do members são estritos; o members com o leitor do `brief` sobe ANTES
+  de o Admin gravar o campo (na staging sobe tudo junto). O manifesto da aula não leva o `brief`
+  (os blocos do Pinta e do Molda viajam como referência).
+- **Trabalho da faixa na entrega** (`components/professor/faixa-work-panel.tsx`, só leitura, Card
+  do admin): as seções do `faixaWorkSummary` do core (Proposta, critérios com estado, testes com
+  pessoas, decisões, créditos com licença e "o que mudei", limites, marcos). Vale para o Arquiteto e
+  o Visionário; sem trabalho, não aparece. Montado no `MoldaSubmissionCard` (com o documento
+  entregue, também quando o resumo do modelo não abre) e no `PintaSubmissionDocument` (com o
+  `root` já lido pelo `loadPintaReviewDocumentURL`).
+- Testes: `tests/lesson-brief-form.test.tsx`, `tests/faixa-work-panel.test.tsx` (Molda) e
+  `tests/pinta-submission-faixa-work.test.ts` (Pinta, processo à parte com dublês do editor).
+
 ## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
 
 - Formulário do curso (`cursos/course-form-dialog.tsx`), logo depois da capa e só nos cursos que

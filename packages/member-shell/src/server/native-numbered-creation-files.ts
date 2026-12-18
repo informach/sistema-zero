@@ -108,7 +108,10 @@ function monolithic(ticket: NumberedCreationTicket) {
       // (`INVENTOR_FORMATO`): o leitor aceita antes de o gravador escrever (passo A).
       ticket.metadata.formatVersion !== 4 &&
       // 5 = a cena com o trabalho do Arquiteto (`arquiteto` no topo, `ARQUITETO_FORMATO`), 17/12/2026.
-      ticket.metadata.formatVersion !== 5)
+      ticket.metadata.formatVersion !== 5 &&
+      // 6 = a cena com o trabalho do Visionário (`visionario` no topo, `VISIONARIO_FORMATO`),
+      // 18/12/2026.
+      ticket.metadata.formatVersion !== 6)
   )
     throw new NativeNumberedFileFormatError()
 }
@@ -378,9 +381,9 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
     if (
       // A declarada pode ficar ACIMA da do JSON (18/12/2026): a criação livre declara a geração do
       // documento com o piso do passo publicado (`moldaDeclaredFormatVersion`), e a criança que
-      // apagou a última versão manda um JSON 2 para um item que a conta tem em 3/4/5. O documento
+      // apagou a última versão manda um JSON 2 para um item que a conta tem em 3/4/5/6. O documento
       // nunca fica acima da declarada (um leitor antigo o abriria cortado); o teto é o
-      // `monolithic` (1 a 5, o que o Molda lê).
+      // `monolithic` (1 a 6, o que o Molda lê).
       canonical.formatVersion > ticket.metadata.formatVersion ||
       canonicalJson(canonical) !== canonicalJson(raw) ||
       document.id !== ticket.itemId ||

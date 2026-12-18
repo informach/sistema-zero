@@ -51,6 +51,12 @@ export const MOLDA_TOOL_NAMES = {
   move: { nome: 'Mover', tecla: 'G' },
   rotate: { nome: 'Girar', tecla: 'R' },
   scale: { nome: 'Tamanho', tecla: 'S' },
+  /** As do Arquiteto (letras que a carta dele já mostrava) e as Cotas do Visionário. */
+  pivot: { nome: 'Pivô', tecla: 'P' },
+  extrude: { nome: 'Puxar', tecla: 'X' },
+  mesh: { nome: 'Malha', tecla: 'E' },
+  join: { nome: 'Unir', tecla: 'J' },
+  dimensions: { nome: 'Cotas', tecla: 'K' },
 } as const satisfies Record<string, CreatorToolName>
 
 export type PintaVectorToolNameId = keyof typeof PINTA_VECTOR_TOOL_NAMES
