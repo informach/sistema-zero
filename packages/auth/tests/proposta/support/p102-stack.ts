@@ -139,14 +139,14 @@ import { reserveServicePort } from './service-port-reservation'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
 /** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
-function childBirthDate() {
+function childBirthDate(years = 9) {
   const [year, month, day] = saoPauloDayKey(new Date()).split('-').map(Number) as [
     number,
     number,
     number,
   ]
-  const date = new Date(Date.UTC(year - 9, month - 1, day))
-  // No ano sem 29/02, o último dia de fevereiro mantém nove anos no dia civil atual.
+  const date = new Date(Date.UTC(year - years, month - 1, day))
+  // No ano sem 29/02, o último dia de fevereiro mantém a idade no dia civil atual.
   if (date.getUTCMonth() !== month - 1) date.setUTCDate(0)
   return date.toISOString().slice(0, 10)
 }
@@ -790,6 +790,7 @@ export async function startP102Stack(configuredUrl: string) {
       resources: ResourceRef[],
       profileCapacity: number,
       kind: 'purchase' | 'scholarship' = 'purchase',
+      policyVersion = 'p102-v1',
     ) {
       const source = { kind, id: randomUUID(), version: 1 } as const,
         beneficiary = { kind: 'family', familyId } as const,
@@ -815,7 +816,7 @@ export async function startP102Stack(configuredUrl: string) {
             actions: ['start', 'read'],
             startsAt: new Date(now - 86_400_000).toISOString(),
             endsAt: new Date(now + 30 * 86_400_000).toISOString(),
-            policyVersion: 'p102-v1',
+            policyVersion,
             status: 'active',
           })),
         }),
@@ -830,13 +831,14 @@ export async function startP102Stack(configuredUrl: string) {
       home: Awaited<ReturnType<typeof household>>,
       source: { kind: 'purchase' | 'scholarship'; id: string; version: number },
       name = 'Criança Sintética',
+      years = 9,
     ) {
       const command: PrepareFamilyProfileCommand = {
         requestId: randomUUID(),
         familyId: home.familyId,
         expectedFamilyVersion: await familyVersion(home.familyId),
         source,
-        child: { name, publicNickname: 'Criador', birthDate: childBirthDate() },
+        child: { name, publicNickname: 'Criador', birthDate: childBirthDate(years) },
         declaration: {
           policyId: guardianship.id,
           policyVersion: guardianship.policyVersion,

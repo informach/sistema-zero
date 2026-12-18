@@ -4,7 +4,10 @@ import {
   type LearningStorageContext,
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
-import { type GrantEvidence, manualProfileCourses } from '../../domain/access-rights/access-facts'
+import {
+  familyCourseSupplements,
+  type GrantEvidence,
+} from '../../domain/access-rights/access-facts'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -63,16 +66,18 @@ export class LearnerLegacyRecordedAccessService {
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
     const profileId = origin.context.scope.identity.profileId
-    const manual = origin.familyLegacy && !origin.teamAccess
+    const supplemental = origin.familyLegacy && !origin.teamAccess
     const inventory =
-      (origin.allocationRequired || manual) && !origin.teamAccess
+      (origin.allocationRequired || supplemental) && !origin.teamAccess
         ? this.deps.positive?.inventory
         : undefined
     if (origin.allocationRequired && !origin.teamAccess && !inventory)
       throw new LearningIdentityUnavailableError()
     const readEvidence = async (store: NonNullable<typeof inventory>) => {
       const all = await store.profileEvidence(profileId)
-      return manual ? manualProfileCourses(all, profileId) : all
+      return supplemental
+        ? familyCourseSupplements(all, profileId, origin.context.scope.verifiedActor.familyId)
+        : all
     }
     const evidence = inventory ? await readEvidence(inventory) : null
     origin.assertCurrent()
@@ -109,9 +114,10 @@ export class LearnerLegacyRecordedAccessService {
           allowed,
           'read',
         ),
-      ...(evidence !== null && (!manual || evidence.length > 0)
+      ...(evidence !== null && (!supplemental || evidence.length > 0)
         ? {
-            supplemental: manual,
+            supplemental,
+            includesJourney: evidence.some(({ grant }) => grant.resource.kind === 'journey'),
             profileCourseIds: [
               ...new Set(
                 evidence.flatMap((item) =>
@@ -120,7 +126,8 @@ export class LearnerLegacyRecordedAccessService {
               ),
             ],
             profileLicense: (course: Course) => {
-              if (manual && (course.audience !== 'kids' || isParentsCourse(course))) return null
+              if (supplemental && (course.audience !== 'kids' || isParentsCourse(course)))
+                return null
               const covered = profileCourseCoverage(
                 profileId,
                 course,
@@ -133,7 +140,9 @@ export class LearnerLegacyRecordedAccessService {
                   ids: covered.coverage.sourceGrantIds,
                   seal: seal(evidence, covered.coverage.sourceGrantIds),
                 })
-              return manual && covered ? { ...covered, independent: true } : covered
+              return supplemental && covered?.resource.kind === 'course'
+                ? { ...covered, independent: true }
+                : covered
             },
           }
         : {}),
@@ -260,15 +269,15 @@ export class LearnerLegacyRecordedAccessService {
           )
         : null
     assertCurrent()
-    const manual = origin.familyLegacy && !entitlement && !!this.deps.positive
-    if (origin.allocationRequired || manual) {
+    const supplemental = origin.familyLegacy && !entitlement && !!this.deps.positive
+    if (origin.allocationRequired || supplemental) {
       const license = await readProfileRecordedLicense(
         this.deps.positive,
         origin.context,
         course,
         action,
         assertCurrent,
-        manual ? 'manual_course' : undefined,
+        supplemental ? 'family_supplement' : undefined,
       )
       deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
       await assertKidsProfileOfAccount(
