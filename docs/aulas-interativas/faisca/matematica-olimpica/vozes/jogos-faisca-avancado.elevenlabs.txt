@@ -4,11 +4,11 @@
 
 [cheerful, celebrating voice] Isso! Quatro carrinhos. Menos que isso, alguém fica de fora.
 
-[warm, playful voice] O Zappy diz: a fila de cima é mais comprida, então tem mais crianças. Ligue os pares e mostre se ele acertou.
+[warm, playful voice] A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.
 
 [gentle, encouraging voice] Toque numa criança de cima e numa de baixo para fazer um par.
 
-[cheerful, celebrating voice] Isso! Sobrou uma embaixo: embaixo tem mais. O Zappy errou!
+[cheerful, celebrating voice] Isso! Sobrou uma embaixo: embaixo tem mais. Eu me enganei!
 
 [warm, playful voice] Dez crianças vão passear. Cada carro leva três. Quantos carros, no mínimo, para ninguém ficar de fora?
 
@@ -148,7 +148,7 @@
 
 [cheerful, celebrating voice] Isso! Oito: seis pequenos e dois grandes.
 
-[warm, playful voice] O Zappy diz: meu programa leva para casa. Aperte Voar e veja. Se não leva, troque SÓ UMA seta.
+[warm, playful voice] Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.
 
 [gentle, encouraging voice] Ande com o dedo seta por seta. Onde bate?
 
@@ -184,7 +184,7 @@
 
 [cheerful, celebrating voice] Dois jeitos diferentes! A mesma figura, outros dominós.
 
-[warm, playful voice] O Zappy diz: dá para cobrir tudo com dominós. Tente. Se não der, aperte Não dá!
+[warm, playful voice] Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!
 
 [gentle, encouraging voice] Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?
 
@@ -214,11 +214,11 @@
 
 [cheerful, celebrating voice] Isso! Do 3 ao 7 são 4 pulinhos. A fita mede 4.
 
-[warm, playful voice] O Zappy diz: as duas têm 4 quadradinhos, então a volta da formiga é igual. Conte a volta e toque na figura de volta maior.
+[warm, playful voice] As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.
 
 [gentle, encouraging voice] Toque em cada lado da borda. A formiga conta a volta.
 
-[cheerful, celebrating voice] Isso! A fila: 10 pedacinhos. O quadrado: 8. O Zappy errou!
+[cheerful, celebrating voice] Isso! A fila: 10 pedacinhos. O quadrado: 8. Eu me enganei!
 
 [warm, playful voice] A régua quebrou e começa no 4. O lápis vai do 4 ao 9. Quanto mede o lápis?
 
@@ -268,17 +268,17 @@
 
 [cheerful, celebrating voice] Isso! Ontem sexta, hoje sábado, amanhã domingo. Depois de amanhã: segunda.
 
-[warm, playful voice] O Zappy escolheu um monstrinho. Faça só DUAS perguntas e descubra qual é.
+[warm, playful voice] Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.
 
 [gentle, encouraging voice] Escolha perguntas que tiram monstrinhos. Todos têm boca!
 
-[cheerful, celebrating voice] Isso! Com duas perguntas você achou o monstrinho do Zappy.
+[cheerful, celebrating voice] Isso! Com duas perguntas você achou o meu monstrinho.
 
-[warm, playful voice] O Zappy diz: com essa pista já dá para saber onde cada um mora. Mostre dois jeitos que cumprem a pista.
+[warm, playful voice] Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.
 
 [gentle, encouraging voice] Ponha o gato na casa amarela ou na verde. Guarde. Depois troque.
 
-[cheerful, celebrating voice] Viu? Dois jeitos. Falta pista! O Zappy errou.
+[cheerful, celebrating voice] Viu? Dois jeitos. Falta pista! Eu me enganei.
 
 [warm, playful voice] Lia está no meio. Téo não está perto da janela. Quem está perto da janela?
 
@@ -334,11 +334,11 @@
 
 [cheerful, celebrating voice] Seis bandeiras! A tabela encheu: são todas.
 
-[warm, playful voice] O Zappy diz: achei todas as fotos diferentes! Tire as fotos que faltam no álbum dele.
+[warm, playful voice] Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.
 
 [gentle, encouraging voice] Olhe quem está na frente em cada foto.
 
-[cheerful, celebrating voice] Isso! Faltavam duas fotos. O Zappy errou!
+[cheerful, celebrating voice] Isso! Faltavam duas fotos. Eu me enganei!
 
 [warm, playful voice] Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?
 

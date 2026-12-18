@@ -402,8 +402,8 @@ export function FilasView({
         onClick={() => tocar(lado, i)}
         data-fila={`${lado}-${i}`}
         className={cn(
-          // No celular a criança (e o toque) fica maior: 76 × 94 no desenho.
-          'relative shrink-0 disabled:cursor-default [&>svg]:size-full @max-[620px]/filas:h-[94px] @max-[620px]/filas:w-[76px]',
+          // A fila inteira precisa caber, inclusive com cinco crianças no celular.
+          'relative min-w-0 disabled:cursor-default [&>svg]:size-full',
           errada && 'fg-wrong',
         )}
         style={{ ...estiloCrianca(escolhida, comPar, errada), transition: 'background .2s' }}

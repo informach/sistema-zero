@@ -9,7 +9,6 @@ import {
 } from '@sistemazero/core/activity-games'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../lib/cn'
-import { ZappyStill } from '../../lesson-ui/mascot'
 import type { FaiscaGameProps } from './faisca-game-kit'
 
 /**
@@ -52,7 +51,7 @@ export type FaiscaAvGameProps<M extends FaiscaGameMechanic> = FaiscaGameProps<M>
   Readonly<{ round: FaiscaRound }>
 
 /**
- * A placa “O Zappy diz: …” com “Está certo” / “Não está”. Some sozinha quando o jogo não tem
+ * O balão já traz a afirmação. A placa com “Está certo” / “Não está”. Some sozinha quando o jogo não tem
  * placa (`faiscaGameClaim(config)` = null) e depois que a criança responde.
  *
  * Uso: `<PlacaDoZappy config={config} round={round} onSay={onSay} disabled={disabled} />`
@@ -83,47 +82,34 @@ export function PlacaDoZappy({
   const claim = faiscaGameClaim(config)
   if (!claim || round.verdict !== null) return null
   return (
-    <div
-      className={cn(
-        'fg-placa flex flex-wrap items-center gap-3 rounded-[1.6rem] bg-white p-3 sm:flex-nowrap',
-        className,
-      )}
-      style={{
-        boxShadow:
-          '0 0 0 3px var(--fg-ilha-linha, #a7f3d0), 0 6px 0 3px var(--fg-ilha-linha, #a7f3d0)',
-      }}
+    <fieldset
+      className={cn('fg-placa flex min-w-0 flex-wrap justify-center gap-3 p-2', className)}
+      disabled={disabled}
     >
-      <span className="flex size-16 shrink-0 items-center justify-center rounded-[1.25rem] bg-amber-400">
-        <ZappyStill expression="speaking" className="size-14" />
-      </span>
-      <p className="sz-display min-w-0 flex-1 text-xl leading-tight sm:text-2xl">
-        <b style={{ color: 'var(--fg-ilha-escura, #047857)' }}>O Zappy diz:</b> {claim}
-      </p>
-      <div className="flex shrink-0 gap-2">
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            round.onVerdict('certo')
-            onSay(entaoMostre)
-          }}
-          className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
-        >
-          Está certo
-        </button>
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            round.onVerdict('errado')
-            onSay(mostre)
-          }}
-          className="min-h-16 rounded-[1.25rem] bg-[var(--fg-ilha,#10b981)] px-4 text-lg font-black text-white shadow-[0_5px_0_var(--fg-ilha-escura,#047857)] transition active:translate-y-1 disabled:opacity-50"
-        >
-          Não está
-        </button>
-      </div>
-    </div>
+      <legend className="sr-only">A afirmação está certa?</legend>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => {
+          round.onVerdict('certo')
+          onSay(entaoMostre)
+        }}
+        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
+      >
+        Está certo
+      </button>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => {
+          round.onVerdict('errado')
+          onSay(mostre)
+        }}
+        className="min-h-16 rounded-[1.25rem] bg-[var(--fg-ilha,#10b981)] px-4 text-lg font-black text-white shadow-[0_5px_0_var(--fg-ilha-escura,#047857)] transition active:translate-y-1 disabled:opacity-50"
+      >
+        Não está
+      </button>
+    </fieldset>
   )
 }
 

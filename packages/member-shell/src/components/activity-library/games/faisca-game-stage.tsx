@@ -23,6 +23,7 @@ import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { DecisaoStage } from './decisao-stage'
 import { FaiscaCardOptions } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
+import { falaDaRodada } from './faisca-fala'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { FaiscaEscala, GameButton } from './faisca-game-kit'
 import { PlanoStage } from './plano-stage'
@@ -231,7 +232,7 @@ function GameStage({
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
   const toy = Boolean(card) && view === 'brinquedo'
-  const asked = toy && card ? card.toyPrompt : prompt
+  const asked = toy && card ? card.toyPrompt : falaDaRodada(prompt)
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
