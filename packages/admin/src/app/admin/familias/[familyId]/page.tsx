@@ -14,6 +14,7 @@ export default async function FamiliaPage({ params }: { params: Promise<{ family
   return (
     <FamiliaClient
       familyId={familyId}
+      allowMural={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
       canWrite={canWriteRole(session.role)}
       helpdeskAppUrl={getEnv().HELPDESK_APP_URL ?? null}
     />

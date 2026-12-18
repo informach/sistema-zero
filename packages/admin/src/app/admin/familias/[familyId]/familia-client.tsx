@@ -111,10 +111,12 @@ interface CreditSummary {
 export function FamiliaClient({
   familyId,
   canWrite,
+  allowMural = false,
   helpdeskAppUrl,
 }: {
   familyId: string
   canWrite: boolean
+  allowMural?: boolean
   helpdeskAppUrl: string | null
 }) {
   const [family, retryFamily] = useLoad<FamilyDirectoryDetail>(`/api/familias/${familyId}`)
@@ -340,6 +342,7 @@ export function FamiliaClient({
           <ChildRights
             key={child.profileId}
             profileId={child.profileId}
+            allowMural={allowMural}
             title={`${child.nickname ?? child.name}: fontes e concessões`}
             canWrite={canWrite}
           />
@@ -508,10 +511,12 @@ function ChildRights({
   profileId,
   title,
   canWrite,
+  allowMural = false,
 }: {
   profileId: string
   title: string
   canWrite: boolean
+  allowMural?: boolean
 }) {
   const [open, setOpen] = useState(false)
   return (
@@ -522,7 +527,7 @@ function ChildRights({
       <summary className="cursor-pointer font-semibold">{title}</summary>
       {open ? (
         <div className="pt-3">
-          <ProfileRights profileId={profileId} canWrite={canWrite} />
+          <ProfileRights allowMural={allowMural} profileId={profileId} canWrite={canWrite} />
         </div>
       ) : null}
     </details>
