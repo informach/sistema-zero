@@ -1,7 +1,6 @@
-import {
-  type AssessmentShareLinkLevel,
-  REALIZADOR_SIMULADO_FAMILY_PREFIX,
-  type RealizadorPlacementInput,
+import type {
+  AssessmentShareLinkLevel,
+  RealizadorPlacementInput,
 } from '@sistemazero/core/activity-learning'
 import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
@@ -17,6 +16,7 @@ import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { realizadorAttempt } from './realizador-attempt'
 import { activityAssessmentShareLinks, activityAttempts, realizadorPlacements } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -33,13 +33,6 @@ const asRow = (row: {
   createdAt: Date
   expiresAt: Date
 }): AssessmentShareLinkRow => ({ ...row, level: row.level as AssessmentShareLinkLevel })
-
-/** A tentativa é uma prova do Realizador (pela família da revisão fixada). */
-const realizadorAttempt = sql<boolean>`exists (select 1 from members.activity_revisions r
-  cross join lateral jsonb_array_elements(r.content->'variants') v
-  cross join lateral jsonb_array_elements(v->'steps') s
-  where r.id=${activityAttempts.revisionId} and v->>'id'=${activityAttempts.variantId}::text
-    and starts_with(s->'learning'->>'problemFamilyKey', ${REALIZADOR_SIMULADO_FAMILY_PREFIX}))`
 
 /** O perfil está vivo: sem a cerca da exclusão e sem `deleted_at`. */
 async function liveProfile(tx: Tx, profileId: string) {
