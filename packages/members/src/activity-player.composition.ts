@@ -4,10 +4,6 @@ import type {
   GuardianCoverageResponse,
   LearnerAccessDecisionRequest,
 } from '@sistemazero/core/access-rights'
-import {
-  MISSAO_SABER_SKILL_NAMESPACE,
-  missaoSaberSkillLabel,
-} from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import { ActivityAssessmentPlanService } from './application/activity-attempts/activity-assessment-plan.service'
@@ -19,6 +15,7 @@ import {
 } from './application/activity-attempts/activity-attempt.service'
 import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
+import { activitySkillLabel } from './application/activity-attempts/activity-skill-label'
 import { RealizadorSummaryService } from './application/activity-attempts/realizador-summary.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
@@ -202,9 +199,7 @@ export function createActivityPlayer(input: {
     clock: input.clock,
   })
   // Uma instância para o relatório do responsável e o resumo do Realizador.
-  const realizadorLearning = new DrizzleActivityLearningRepository((namespace, skill) =>
-    namespace === MISSAO_SABER_SKILL_NAMESPACE ? (missaoSaberSkillLabel(skill) ?? skill) : skill,
-  )
+  const realizadorLearning = new DrizzleActivityLearningRepository(activitySkillLabel)
   return {
     attempts,
     noticeEnabled: notices !== null,
