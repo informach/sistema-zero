@@ -27,6 +27,7 @@ import {
 import { materializeActivityManifestContent } from '../../../../../packages/core/src/activity-manifests/conversion'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests/schemas'
 import { JOGO_DA_AULA_DO_INVENTOR } from '../../../../../packages/member-shell/src/components/activity-library/explorador-simulado/modelo-inventor'
+import { registroDoSimulado } from '../../../matematica-olimpica/producao/registro-simulado'
 import { ADAPTADO_CANGURU_B } from './provas/adaptado-canguru-b'
 import { CANGURU_E } from './provas/canguru-e'
 import { OBMEP_1_FASE_1 } from './provas/obmep-1-fase-1'
@@ -319,6 +320,7 @@ type Molde = {
   library: Record<string, unknown>
   activities: [{ contentVersion: number; content: Record<string, unknown> & Molde['content'] }]
   content: {
+    record: Record<string, unknown>
     criteria: Record<string, unknown>[]
     objectives: (Record<string, unknown> & { criterionKeys: string[] })[]
     variants: (Record<string, unknown> & { steps: unknown[] })[]
@@ -357,6 +359,7 @@ function manifesto(prova: ProvaDoInventor) {
         contentVersion: 2,
         content: {
           ...atividade.content,
+          record: registroDoSimulado(atividade.content.record, 'inventor'),
           description: descricao,
           startingInstructions: instrucoes,
           criteria: todos.map((p) => {

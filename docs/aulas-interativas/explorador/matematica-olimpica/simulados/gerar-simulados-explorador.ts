@@ -23,6 +23,7 @@ import {
 } from '../../../../../packages/core/src/activity-library/learner'
 import { materializeActivityManifestContent } from '../../../../../packages/core/src/activity-manifests/conversion'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests/schemas'
+import { registroDoSimulado } from '../../../matematica-olimpica/producao/registro-simulado'
 import { ADAPTADO_CANGURU_P } from './provas/canguru-p'
 import { MIRIM_1_FASE_1 } from './provas/mirim-1-fase-1'
 import { MIRIM_1_FASE_2 } from './provas/mirim-1-fase-2'
@@ -155,6 +156,7 @@ type Molde = {
   library: Record<string, unknown>
   activities: [{ contentVersion: number; content: Record<string, unknown> & Molde['content'] }]
   content: {
+    record: Record<string, unknown>
     criteria: Record<string, unknown>[]
     objectives: (Record<string, unknown> & { criterionKeys: string[] })[]
     variants: (Record<string, unknown> & { steps: unknown[] })[]
@@ -184,6 +186,7 @@ function manifesto(prova: ProvaDoExplorador) {
         contentVersion: 2,
         content: {
           ...atividade.content,
+          record: registroDoSimulado(atividade.content.record, 'explorador'),
           description: descricao,
           startingInstructions: `São ${n} questões, em ${prova.pausas.length + 1} trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns ${minutos} minutos, com as pausas.`,
           criteria: prova.questoes.map((q, i) => ({
