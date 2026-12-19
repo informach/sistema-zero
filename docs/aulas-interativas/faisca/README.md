@@ -1,6 +1,6 @@
 # Faísca
 
-[Computação · Básico](computacao/bibliotecas/README.md) reúne seis jogos em três ilhas. Nas 18 rodadas, a criança organiza passos, experimenta o que liga e desliga e decide quando pedir ajuda para compartilhar uma foto fictícia.
+[Computação · Básico e Intermediário](computacao/bibliotecas/README.md) reúne seis jogos por nível em três ilhas. Nas 18 rodadas do Básico, a criança organiza passos, experimenta o que liga e desliga e decide quando pedir ajuda para compartilhar uma foto fictícia. Nas 18 do Intermediário, reconhece padrões, compara controles, escolhe uma pausa e recupera um convite fictício.
 
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 5 a 6 anos, com apostila predominantemente visual, prática oral e concreta em três dificuldades e desafio de compreensão.
 
