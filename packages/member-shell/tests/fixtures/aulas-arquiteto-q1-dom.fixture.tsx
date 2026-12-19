@@ -397,12 +397,31 @@ test('A15 M1: prevê “2 cópias”; 3 com 8 recusado; liga os lados; cobre (ar
   // Arrastar a cópia para longe não cobre; até o espaço 1, cobre.
   await game.arrasta('Cópia do menor', -150, 0)
   expect(game.said.at(-1)).toBe(arqSemelhancaFala.longe)
+  // Mesmo entregue em outra tarefa, o clique do arrasto não seleciona a peça.
+  const copia = game.el('Cópia do menor')
+  if (!copia) throw new Error('Cópia ausente')
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  await act(async () => copia.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+  expect(game.said.at(-1)).toBe(arqSemelhancaFala.longe)
+  expect(copia.getAttribute('aria-pressed')).toBe('false')
+  // Se o navegador omitir o clique, o próximo gesto de ponteiro ainda seleciona.
+  await game.arrasta('Cópia do menor', -150, 0)
+  await act(async () => {
+    for (const tipo of ['pointerdown', 'pointerup']) {
+      copia.dispatchEvent(
+        new PointerEvent(tipo, { pointerId: 3, pointerType: 'touch', button: 0, bubbles: true }),
+      )
+    }
+    copia.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+  })
+  expect(game.said.at(-1)).toBe(arqSemelhancaFala.copia)
+  expect(copia.getAttribute('aria-pressed')).toBe('true')
   await game.arrasta('Cópia do menor', 183, -43)
   expect(game.said.at(-1)).toBe('Isso. Cubra o resto do maior.')
   expect(game.el('Espaço 1 do maior, coberto')).not.toBeNull()
   await game.tap('Espaço 1 do maior, coberto')
   expect(game.said.at(-1)).toBe(arqSemelhancaFala.coberto)
-  // Tocar a cópia e o espaço (ou só o espaço).
+  // A ativação sem ponteiro (detail 0, como no teclado) também continua disponível.
   await game.tap('Cópia do menor')
   expect(game.said.at(-1)).toBe(arqSemelhancaFala.copia)
   await game.tap('Espaço 4 do maior, vazio')

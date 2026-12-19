@@ -1,16 +1,7 @@
 'use client'
 
-import {
-  type CSSProperties,
-  type ReactNode,
-  type PointerEvent as ReactPointerEvent,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaEscala } from '../faisca-game-kit'
 import { BALOO, em, Quadro } from './m1-pecas'
 
 /**
@@ -273,67 +264,7 @@ export function X3Cartas({
   )
 }
 
-/**
- * Arrastar no desenho, em pixels do protótipo: a peça acompanha o dedo (`arrasto.dx/dy`); `onAnda`
- * recebe cada passo do dedo (o lápis que anda de ponto em ponto) e `onSolta` o deslocamento final.
- * Tocar sem arrastar é outro gesto (o `onClick` do botão); o clique que o navegador manda depois de
- * um arraste não conta (`toque`).
- */
-export function useX3Arrasto(
-  onSolta: (item: string, dx: number, dy: number) => void,
-  onAnda?: (item: string, dx: number, dy: number) => void,
-) {
-  const escala = useContext(FaiscaEscala)
-  const [arrasto, setArrasto] = useState<{ item: string; dx: number; dy: number } | null>(null)
-  const origem = useRef<{ item: string; x: number; y: number; moved: boolean } | null>(null)
-  const suprime = useRef(false)
-  const solta = useRef(onSolta)
-  solta.current = onSolta
-  const anda = useRef(onAnda)
-  anda.current = onAnda
-  function bind(item: string, disabled: boolean) {
-    return {
-      onPointerDown(event: ReactPointerEvent<HTMLElement>) {
-        if (disabled || event.button !== 0) return
-        origem.current = { item, x: event.clientX, y: event.clientY, moved: false }
-        event.currentTarget.setPointerCapture?.(event.pointerId)
-      },
-      onPointerMove(event: ReactPointerEvent<HTMLElement>) {
-        const o = origem.current
-        if (!o) return
-        const dx = (event.clientX - o.x) / (escala || 1)
-        const dy = (event.clientY - o.y) / (escala || 1)
-        if (!o.moved && Math.hypot(dx, dy) < 8) return
-        o.moved = true
-        setArrasto({ item, dx, dy })
-        anda.current?.(item, dx, dy)
-      },
-      onPointerUp(event: ReactPointerEvent<HTMLElement>) {
-        const o = origem.current
-        origem.current = null
-        setArrasto(null)
-        if (!o?.moved) return
-        suprime.current = true
-        setTimeout(() => {
-          suprime.current = false
-        }, 0)
-        solta.current(
-          item,
-          (event.clientX - o.x) / (escala || 1),
-          (event.clientY - o.y) / (escala || 1),
-        )
-      },
-      onPointerCancel() {
-        origem.current = null
-        setArrasto(null)
-      },
-    }
-  }
-  const toque = (action: () => void) => () => {
-    if (!suprime.current) action()
-  }
-  return { bind, toque, arrasto }
-}
+export { useArrasto as useX3Arrasto } from './use-arrasto'
 
 /**
  * Um destaque que some sozinho (o ponto vermelho do passo recusado, a casa que já tem peça):

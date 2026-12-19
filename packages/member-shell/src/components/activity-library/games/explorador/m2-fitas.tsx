@@ -13,6 +13,7 @@ import { cn } from '../../../../lib/cn'
 import { FaiscaEscala } from '../faisca-game-kit'
 import { BALOO, Botao, Cartas, NUNITO, Pergunta, TINTA, useDepois, VERDE } from './m2-comum'
 import type { ExploradorGameProps } from './tipos'
+import { useToqueAposArrasto } from './use-arrasto'
 
 /**
  * E05 · A fita e a régua (protótipo `E05-FitaRegua`).
@@ -59,11 +60,12 @@ function useArrastoX(onSolta: (id: number, unidades: number) => void) {
   const escala = useContext(FaiscaEscala)
   const [arrasto, setArrasto] = useState<{ id: number; dx: number } | null>(null)
   const origem = useRef<{ id: number; x: number; unidade: number; moved: boolean } | null>(null)
-  const suprime = useRef(false)
+  const { alvo, toque } = useToqueAposArrasto()
   function bind(id: number, unidade: () => number, disabled: boolean) {
     return {
       onPointerDown(event: ReactPointerEvent<HTMLElement>) {
         if (disabled || event.button !== 0) return
+        alvo.current = null
         origem.current = { id, x: event.clientX, unidade: unidade(), moved: false }
         event.currentTarget.setPointerCapture?.(event.pointerId)
       },
@@ -80,10 +82,7 @@ function useArrastoX(onSolta: (id: number, unidades: number) => void) {
         origem.current = null
         setArrasto(null)
         if (!o?.moved || o.unidade <= 0) return
-        suprime.current = true
-        setTimeout(() => {
-          suprime.current = false
-        }, 0)
+        alvo.current = event.currentTarget
         onSolta(id, (event.clientX - o.x) / escala / o.unidade)
       },
       onPointerCancel() {
@@ -91,10 +90,6 @@ function useArrastoX(onSolta: (id: number, unidades: number) => void) {
         setArrasto(null)
       },
     }
-  }
-  /** O clique que o navegador manda depois de um arraste não conta como toque. */
-  const toque = (action: () => void) => () => {
-    if (!suprime.current) action()
   }
   return { bind, toque, arrasto }
 }
