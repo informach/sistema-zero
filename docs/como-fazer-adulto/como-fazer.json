@@ -104,11 +104,7 @@
             "body": "Abra o curso e escolha uma aula disponível. Para cursos do Kids, use o perfil de quem vai estudar."
           }
         ],
-        "related": [
-          "aula-abrir-e-passar-de-secao",
-          "aula-usar-o-indice",
-          "primeiros-menu-do-alto"
-        ]
+        "related": ["aula-abrir-e-passar-de-secao", "aula-usar-o-indice", "primeiros-menu-do-alto"]
       }
     },
     {
@@ -327,11 +323,7 @@
             "imageAlt": "Cartão Recados da página Início com as duas conversas mais recentes e o número de novos."
           }
         ],
-        "related": [
-          "aula-pedir-ajuda",
-          "estudio-enviar-ao-professor",
-          "conta-abrir-chamado"
-        ]
+        "related": ["aula-pedir-ajuda", "estudio-enviar-ao-professor", "conta-abrir-chamado"]
       }
     },
     {
@@ -388,10 +380,7 @@
             "imageAlt": "Fim da página Como fazer com a frase Não encontrou o que procurava? e o link Falar com a equipe destacado."
           }
         ],
-        "related": [
-          "conta-abrir-chamado",
-          "primeiros-letra-maior"
-        ]
+        "related": ["conta-abrir-chamado", "primeiros-letra-maior"]
       }
     },
     {
@@ -440,10 +429,7 @@
             "body": "Os blocos do Estúdio têm um tamanho próprio. Veja [como aumentar o tamanho dos blocos](/como-fazer/estudio-aumentar-os-blocos)."
           }
         ],
-        "related": [
-          "estudio-aumentar-os-blocos",
-          "primeiros-achar-um-passo-a-passo"
-        ]
+        "related": ["estudio-aumentar-os-blocos", "primeiros-achar-um-passo-a-passo"]
       }
     },
     {
@@ -510,11 +496,7 @@
             "imageAlt": "Alto da aula com o botão redondo da seta para a esquerda destacado, ao lado da barra de progresso."
           }
         ],
-        "related": [
-          "aula-usar-o-indice",
-          "aula-concluir",
-          "primeiros-continuar-o-curso"
-        ]
+        "related": ["aula-usar-o-indice", "aula-concluir", "primeiros-continuar-o-curso"]
       }
     },
     {
@@ -577,10 +559,7 @@
             "imageAlt": "Pé da aula com o botão Anterior destacado."
           }
         ],
-        "related": [
-          "aula-abrir-e-passar-de-secao",
-          "aula-avaliar-o-curso"
-        ]
+        "related": ["aula-abrir-e-passar-de-secao", "aula-avaliar-o-curso"]
       }
     },
     {
@@ -635,10 +614,7 @@
             "imageAlt": "Estúdio da aula expandido na tela inteira com o vídeo pequeno num canto e o botão Vídeo destacado."
           }
         ],
-        "related": [
-          "aula-abrir-e-passar-de-secao",
-          "estudio-usar-na-aula"
-        ]
+        "related": ["aula-abrir-e-passar-de-secao", "estudio-usar-na-aula"]
       }
     },
     {
@@ -689,10 +665,7 @@
             "imageAlt": "Linha de material com o aviso Obrigatório para avançar destacado ao lado do botão Baixar."
           }
         ],
-        "related": [
-          "aula-abrir-e-passar-de-secao",
-          "aula-emitir-certificado"
-        ]
+        "related": ["aula-abrir-e-passar-de-secao", "aula-emitir-certificado"]
       }
     },
     {
@@ -750,11 +723,7 @@
             "imageAlt": "Quiz com a frase Quiz concluído com 100% e, no pé da aula, o botão Próxima parte liberado."
           }
         ],
-        "related": [
-          "aula-concluir",
-          "aula-pedir-ajuda",
-          "aula-ouvir-as-explicacoes"
-        ]
+        "related": ["aula-concluir", "aula-pedir-ajuda", "aula-ouvir-as-explicacoes"]
       }
     },
     {
@@ -862,10 +831,7 @@
             "imageAlt": "Página Recados com a conversa Dúvida na aula aberta e o pedido enviado."
           }
         ],
-        "related": [
-          "primeiros-ler-os-recados",
-          "conta-abrir-chamado"
-        ]
+        "related": ["primeiros-ler-os-recados", "conta-abrir-chamado"]
       }
     },
     {
@@ -964,10 +930,7 @@
             "imageAlt": "Quadro do certificado com a frase Seu certificado está pronto! e o botão Baixar certificado (PDF) destacado."
           }
         ],
-        "related": [
-          "aula-concluir",
-          "aula-baixar-materiais"
-        ]
+        "related": ["aula-concluir", "aula-baixar-materiais"]
       }
     },
     {
@@ -1025,9 +988,7 @@
             "imageAlt": "Janela Obrigado por ajudar nossa comunidade! com o nome da pessoa, as estrelas, o comentário e o botão Salvar e sair destacado."
           }
         ],
-        "related": [
-          "aula-usar-o-indice"
-        ]
+        "related": ["aula-usar-o-indice"]
       }
     },
     {
@@ -1194,10 +1155,7 @@
             "body": "Para deixar maior também o resto da tela, veja [como deixar a letra maior no computador](/como-fazer/primeiros-letra-maior)."
           }
         ],
-        "related": [
-          "primeiros-letra-maior",
-          "estudio-ver-o-jogo-funcionando"
-        ]
+        "related": ["primeiros-letra-maior", "estudio-ver-o-jogo-funcionando"]
       }
     },
     {
@@ -1246,10 +1204,7 @@
             "imageAlt": "Menu Mais opções aberto com Salvar destacado na parte O meu jogo e o aviso Alterações não salvas no alto."
           }
         ],
-        "related": [
-          "estudio-usar-na-aula",
-          "estudio-criar-projeto-livre"
-        ]
+        "related": ["estudio-usar-na-aula", "estudio-criar-projeto-livre"]
       }
     },
     {
@@ -1486,10 +1441,7 @@
             "imageAlt": "Parte Levar o jogo do menu com as três opções de download destacadas e Baixar o projeto em primeiro."
           }
         ],
-        "related": [
-          "estudio-criar-projeto-livre",
-          "estudio-saber-se-salvou"
-        ]
+        "related": ["estudio-criar-projeto-livre", "estudio-saber-se-salvou"]
       }
     },
     {
@@ -1719,10 +1671,7 @@
             "imageAlt": "Barra de cima do Pinta com a seta Desfazer destacada."
           }
         ],
-        "related": [
-          "pinta-desfazer",
-          "pinta-criar-um-desenho"
-        ]
+        "related": ["pinta-desfazer", "pinta-criar-um-desenho"]
       }
     },
     {
@@ -1770,10 +1719,7 @@
             "imageAlt": "Janela Apagar este desenho? com o botão Apagar destacado."
           }
         ],
-        "related": [
-          "pinta-primeiras-ferramentas",
-          "pinta-criar-um-desenho"
-        ]
+        "related": ["pinta-primeiras-ferramentas", "pinta-criar-um-desenho"]
       }
     },
     {
@@ -1838,11 +1784,7 @@
             "imageAlt": "Estúdio de uma aula com a janela Materiais do jogo aberta na aba Imagens e o botão Enviar imagem destacado."
           }
         ],
-        "related": [
-          "estudio-imagens-e-sons",
-          "pinta-criar-um-desenho",
-          "pinta-baixar-como-imagem"
-        ]
+        "related": ["estudio-imagens-e-sons", "pinta-criar-um-desenho", "pinta-baixar-como-imagem"]
       }
     },
     {
@@ -1961,10 +1903,7 @@
             "imageAlt": "Janela Qual o nome? com um nome escrito e o botão Trazer para a galeria destacado."
           }
         ],
-        "related": [
-          "pinta-criar-um-desenho",
-          "pinta-primeiras-ferramentas"
-        ]
+        "related": ["pinta-criar-um-desenho", "pinta-primeiras-ferramentas"]
       }
     },
     {
@@ -2019,10 +1958,7 @@
             "imageAlt": "Tela do Pinta com o aviso Baixado! Procure na pasta de downloads. destacado."
           }
         ],
-        "related": [
-          "pinta-animar-um-personagem",
-          "pinta-levar-para-o-estudio"
-        ]
+        "related": ["pinta-animar-um-personagem", "pinta-levar-para-o-estudio"]
       }
     },
     {
@@ -2089,11 +2025,7 @@
             "imageAlt": "Topo do jogo no Pensa com o lápis ao lado do nome destacado."
           }
         ],
-        "related": [
-          "pensa-conferir-o-plano",
-          "pensa-etapas-zero",
-          "conta-consumo-da-ia"
-        ]
+        "related": ["pensa-conferir-o-plano", "pensa-etapas-zero", "conta-consumo-da-ia"]
       }
     },
     {
@@ -2214,11 +2146,7 @@
             "imageAlt": "Tela O seu jogo está pronto, com o selo de missões conferidas e o botão Abrir meu jogo destacado."
           }
         ],
-        "related": [
-          "pensa-criar-um-plano",
-          "pensa-abrir-na-ferramenta",
-          "pensa-marcar-como-pronta"
-        ]
+        "related": ["pensa-criar-um-plano", "pensa-abrir-na-ferramenta", "pensa-marcar-como-pronta"]
       }
     },
     {
@@ -2283,11 +2211,7 @@
             "imageAlt": "O mapa das missões com as missões em trilha e o selo Você está aqui destacado."
           }
         ],
-        "related": [
-          "pensa-marcar-como-pronta",
-          "pensa-etapas-zero",
-          "pensa-pedir-ajuda-ao-zappy"
-        ]
+        "related": ["pensa-marcar-como-pronta", "pensa-etapas-zero", "pensa-pedir-ajuda-ao-zappy"]
       }
     },
     {
@@ -2355,11 +2279,7 @@
             "imageAlt": "Painel da missão no Estúdio com o campo Onde parei preenchido com um lembrete e o botão Guardar nota destacado."
           }
         ],
-        "related": [
-          "pensa-abrir-na-ferramenta",
-          "pensa-etapas-zero",
-          "pensa-pedir-ajuda-ao-zappy"
-        ]
+        "related": ["pensa-abrir-na-ferramenta", "pensa-etapas-zero", "pensa-pedir-ajuda-ao-zappy"]
       }
     },
     {
@@ -2493,11 +2413,7 @@
             "imageAlt": "Cartão Vamos conferir de novo com o botão Conferir no Estúdio destacado."
           }
         ],
-        "related": [
-          "pensa-conferir-o-plano",
-          "pensa-pedir-ajuda-ao-zappy",
-          "pensa-apagar-um-plano"
-        ]
+        "related": ["pensa-conferir-o-plano", "pensa-pedir-ajuda-ao-zappy", "pensa-apagar-um-plano"]
       }
     },
     {
@@ -2548,10 +2464,7 @@
             "imageAlt": "Janela Apagar o plano do jogo com o aviso sobre as criações guardadas e o botão Apagar plano destacado ao lado de Cancelar."
           }
         ],
-        "related": [
-          "pensa-criar-um-plano",
-          "pensa-mudar-uma-parte-do-jogo"
-        ]
+        "related": ["pensa-criar-um-plano", "pensa-mudar-uma-parte-do-jogo"]
       }
     },
     {
@@ -2614,10 +2527,7 @@
             "imageAlt": "Janela Criar novo do Molda com os modelos prontos Personagem, Carro, Árvore, Casa, Nave espacial e Cristais, e o cartão Carro destacado."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-guardar-e-reabrir"
-        ]
+        "related": ["molda-montar-e-pintar", "molda-guardar-e-reabrir"]
       }
     },
     {
@@ -2746,10 +2656,7 @@
             "body": "Se a imagem for pequena, o Molda pede uma densidade menor ou uma imagem maior: troque em **Densidade de pixels** e clique de novo. Se o aviso falar de faces tortas, marque **Dividir faces tortas, se necessário** e clique de novo."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "pinta-criar-um-desenho"
-        ],
+        "related": ["molda-montar-e-pintar", "pinta-criar-um-desenho"],
         "toolRef": "molda"
       }
     },
@@ -2806,10 +2713,7 @@
             "imageAlt": "Fim da galeria do Molda com o botão Importar projeto destacado no cartão das criações guardadas."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-levar-para-o-estudio"
-        ]
+        "related": ["molda-montar-e-pintar", "molda-levar-para-o-estudio"]
       }
     },
     {
@@ -2865,10 +2769,7 @@
             "imageAlt": "Bloco do Estúdio que usa modelo, com a lista aberta e o nome da criação do Molda destacado."
           }
         ],
-        "related": [
-          "estudio-imagens-e-sons",
-          "molda-guardar-e-reabrir"
-        ]
+        "related": ["estudio-imagens-e-sons", "molda-guardar-e-reabrir"]
       }
     },
     {
@@ -2934,10 +2835,7 @@
             "imageAlt": "Cartão Combinar volumes do Molda com Diferença escolhida, a prévia no modelo e o botão Confirmar resultado destacado."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-guardar-e-reabrir"
-        ]
+        "related": ["molda-montar-e-pintar", "molda-guardar-e-reabrir"]
       }
     },
     {
@@ -3002,10 +2900,7 @@
             "imageAlt": "Lista Movimentos com o menu de opções aberto e Renomear destacado, e o botão de tocar da linha do tempo ao fundo."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-levar-para-o-estudio"
-        ]
+        "related": ["molda-montar-e-pintar", "molda-levar-para-o-estudio"]
       }
     },
     {
@@ -3129,10 +3024,7 @@
             "imageAlt": "Conversa de um jogo do Mural aberta, com as reações, os comentários e o campo Escreva um comentário com o botão Comentar."
           }
         ],
-        "related": [
-          "comunidade-publicar-no-mural",
-          "comunidade-desafio-do-mes"
-        ]
+        "related": ["comunidade-publicar-no-mural", "comunidade-desafio-do-mes"]
       }
     },
     {
@@ -3198,10 +3090,7 @@
             "imageAlt": "Quadro Como você aparece da página Comunidade com o nome Colega, Perfil público desligado e o link Alterar em Meu perfil."
           }
         ],
-        "related": [
-          "comunidade-jogar-no-mural",
-          "conta-mudar-nome-e-telefone"
-        ]
+        "related": ["comunidade-jogar-no-mural", "conta-mudar-nome-e-telefone"]
       }
     },
     {
@@ -3257,10 +3146,7 @@
             "imageAlt": "Página do Desafio do mês com o botão Consultar requisitos e acesso no lugar de Criar meu jogo."
           }
         ],
-        "related": [
-          "comunidade-publicar-no-mural",
-          "comunidade-jogar-no-mural"
-        ]
+        "related": ["comunidade-publicar-no-mural", "comunidade-jogar-no-mural"]
       }
     },
     {
@@ -3318,9 +3204,7 @@
             "imageAlt": "Barra da chamada com os botões Ligar microfone, Ligar câmera, Quero falar e Pedir ajuda."
           }
         ],
-        "related": [
-          "comunidade-rever-a-gravacao"
-        ]
+        "related": ["comunidade-rever-a-gravacao"]
       }
     },
     {
@@ -3373,10 +3257,7 @@
             "imageAlt": "Gravação do encontro com a barra de controles do vídeo aparecendo."
           }
         ],
-        "related": [
-          "comunidade-entrar-na-oficina",
-          "aula-pausar-e-rever-o-video"
-        ]
+        "related": ["comunidade-entrar-na-oficina", "aula-pausar-e-rever-o-video"]
       }
     },
     {
@@ -3427,10 +3308,7 @@
             "imageAlt": "Lista da liga semanal com a linha Até aqui sobem para a próxima liga e a linha Daqui para baixo voltam para a liga anterior."
           }
         ],
-        "related": [
-          "primeiros-ver-o-progresso",
-          "comunidade-desafio-do-mes"
-        ]
+        "related": ["primeiros-ver-o-progresso", "comunidade-desafio-do-mes"]
       }
     },
     {
@@ -3546,10 +3424,7 @@
             "imageAlt": "Formulário com o aviso do código enviado e os links Reenviar código e Usar outro e-mail."
           }
         ],
-        "related": [
-          "conta-trocar-a-senha",
-          "conta-primeiro-acesso"
-        ]
+        "related": ["conta-trocar-a-senha", "conta-primeiro-acesso"]
       }
     },
     {
@@ -3598,10 +3473,7 @@
             "imageAlt": "Tela Esqueci minha senha com os dois passos, o campo E-mail da sua conta e o botão Enviar código."
           }
         ],
-        "related": [
-          "conta-entrar-com-codigo",
-          "conta-mudar-nome-e-telefone"
-        ]
+        "related": ["conta-entrar-com-codigo", "conta-mudar-nome-e-telefone"]
       }
     },
     {
@@ -3659,11 +3531,7 @@
             "imageAlt": "Campo E-mail apagado com a dica O e-mail não muda por aqui."
           }
         ],
-        "related": [
-          "conta-trocar-a-senha",
-          "conta-escolher-a-cor",
-          "comunidade-conversar-no-clube"
-        ]
+        "related": ["conta-trocar-a-senha", "conta-escolher-a-cor", "comunidade-conversar-no-clube"]
       }
     },
     {
@@ -3715,10 +3583,7 @@
             "imageAlt": "Página Início com os links e destaques na cor escolhida."
           }
         ],
-        "related": [
-          "conta-mudar-nome-e-telefone",
-          "conta-montar-o-avatar"
-        ]
+        "related": ["conta-mudar-nome-e-telefone", "conta-montar-o-avatar"]
       }
     },
     {
@@ -3777,10 +3642,7 @@
             "imageAlt": "Cabine de fotos com as poses, o avatar posando e o botão Tirar foto destacado."
           }
         ],
-        "related": [
-          "conta-montar-o-espaco",
-          "conta-escolher-a-cor"
-        ]
+        "related": ["conta-montar-o-espaco", "conta-escolher-a-cor"]
       }
     },
     {
@@ -3840,10 +3702,7 @@
             "imageAlt": "Botão Salvar espaço destacado e o aviso Espaço salvo."
           }
         ],
-        "related": [
-          "conta-montar-o-avatar",
-          "primeiros-ver-o-progresso"
-        ]
+        "related": ["conta-montar-o-avatar", "primeiros-ver-o-progresso"]
       }
     },
     {
@@ -3900,10 +3759,7 @@
             "imageAlt": "Parte Voz do cartão com a caixa Usar voz no Pensa e no Zappy marcada e o botão Salvar preferência destacado."
           }
         ],
-        "related": [
-          "estudio-perguntar-ao-zappy",
-          "pensa-criar-um-plano"
-        ]
+        "related": ["estudio-perguntar-ao-zappy", "pensa-criar-um-plano"]
       }
     },
     {
@@ -3961,10 +3817,7 @@
             "imageAlt": "Cartão da assinatura com o status Cancelada e a data do cancelamento."
           }
         ],
-        "related": [
-          "conta-trocar-o-cartao",
-          "conta-abrir-chamado"
-        ]
+        "related": ["conta-trocar-o-cartao", "conta-abrir-chamado"]
       }
     },
     {
@@ -4021,10 +3874,7 @@
             "imageAlt": "Linha de uma cobrança recusada no Histórico de compras com o botão Conferir regularização destacado."
           }
         ],
-        "related": [
-          "conta-compras-e-assinatura",
-          "conta-abrir-chamado"
-        ]
+        "related": ["conta-compras-e-assinatura", "conta-abrir-chamado"]
       }
     },
     {
@@ -4090,10 +3940,7 @@
             "imageAlt": "Recado Dúvida sobre uma aula? da página Ajuda, que indica o botão Preciso de ajuda."
           }
         ],
-        "related": [
-          "aula-pedir-ajuda",
-          "primeiros-ler-os-recados"
-        ]
+        "related": ["aula-pedir-ajuda", "primeiros-ler-os-recados"]
       }
     }
   ]

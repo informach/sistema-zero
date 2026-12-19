@@ -230,9 +230,7 @@
             "imageAlt": "Experiência ampliada ocupando a tela, com o botão Voltar à aula destacado."
           }
         ],
-        "related": [
-          "plataforma-ampliar-a-atividade"
-        ]
+        "related": ["plataforma-ampliar-a-atividade"]
       }
     },
     {
@@ -287,10 +285,7 @@
             "imageAlt": "Aviso Pedido enviado, a resposta aparecerá nos seus recados, com o link Ver conversa destacado."
           }
         ],
-        "related": [
-          "plataforma-ler-recados",
-          "plataforma-falar-em-vez-de-escrever"
-        ]
+        "related": ["plataforma-ler-recados", "plataforma-falar-em-vez-de-escrever"]
       }
     },
     {
@@ -333,9 +328,7 @@
             "imageAlt": "Cor do seu perfil com a nova cor marcada e o aviso Cor escolhida logo abaixo, sem botão de salvar."
           }
         ],
-        "related": [
-          "plataforma-montar-o-avatar"
-        ]
+        "related": ["plataforma-montar-o-avatar"]
       }
     },
     {
@@ -545,10 +538,7 @@
             "body": "Na trilha de Matemática, a sondagem do simulado ajuda você a escolher o percurso. O resumo é privado. Se você gerar um link, qualquer pessoa com esse link poderá ver as informações que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use **Desfazer o link**."
           }
         ],
-        "related": [
-          "plataforma-abrir-uma-aula",
-          "plataforma-publicar-no-mural"
-        ]
+        "related": ["plataforma-abrir-uma-aula", "plataforma-publicar-no-mural"]
       }
     },
     {
@@ -613,10 +603,7 @@
             "imageAlt": "Aula na tela do celular com a orientação em cima e a área de criação logo abaixo, à vista depois de descer a tela."
           }
         ],
-        "related": [
-          "plataforma-mostrar-o-menu",
-          "plataforma-pausar-e-rever-video"
-        ]
+        "related": ["plataforma-mostrar-o-menu", "plataforma-pausar-e-rever-video"]
       }
     },
     {
@@ -626,12 +613,7 @@
       "draft": {
         "title": "Como achar uma explicação",
         "summary": "Procure um passo a passo sobre a aula ou a ferramenta que está usando.",
-        "keywords": [
-          "ajuda",
-          "como fazer",
-          "tutorial",
-          "buscar"
-        ],
+        "keywords": ["ajuda", "como fazer", "tutorial", "buscar"],
         "steps": [
           {
             "id": "abrir",
@@ -649,9 +631,7 @@
             "body": "Abra a explicação. Se aparecer **Ouvir**, você também pode escutar. Volte à ferramenta e experimente."
           }
         ],
-        "related": [
-          "plataforma-pedir-ajuda"
-        ]
+        "related": ["plataforma-pedir-ajuda"]
       }
     },
     {
@@ -661,13 +641,7 @@
       "draft": {
         "title": "Como escolher ou trocar seu perfil",
         "summary": "Entre no seu perfil para encontrar seus cursos e suas criações.",
-        "keywords": [
-          "perfil",
-          "trocar",
-          "criança",
-          "irmão",
-          "avatar"
-        ],
+        "keywords": ["perfil", "trocar", "criança", "irmão", "avatar"],
         "steps": [
           {
             "id": "escolher",
@@ -766,9 +740,7 @@
             "imageAlt": "Parte Seu passo a passo do projeto com o Passo a passo do projeto aberto como livro, destacado para consultar durante as aulas."
           }
         ],
-        "related": [
-          "plataforma-abrir-uma-aula"
-        ]
+        "related": ["plataforma-abrir-uma-aula"]
       }
     },
     {
@@ -962,10 +934,7 @@
             "imageAlt": "Parte da aula depois do envio, com o aviso Recebido! e o botão Enviar outra versão destacado."
           }
         ],
-        "related": [
-          "plataforma-enviar-atividade",
-          "plataforma-ler-recados"
-        ]
+        "related": ["plataforma-enviar-atividade", "plataforma-ler-recados"]
       }
     },
     {
@@ -1031,13 +1000,7 @@
       "draft": {
         "title": "Como jogar os jogos do Mural",
         "summary": "Abra um jogo da comunidade e conheça as criações da turma.",
-        "keywords": [
-          "mural",
-          "jogar",
-          "jogos",
-          "remix",
-          "copiar link"
-        ],
+        "keywords": ["mural", "jogar", "jogos", "remix", "copiar link"],
         "steps": [
           {
             "id": "mural",
@@ -1068,9 +1031,7 @@
             "imageAlt": "Jogo aberto no Mural com o botão Fazer a minha versão destacado."
           }
         ],
-        "related": [
-          "plataforma-publicar-no-mural"
-        ]
+        "related": ["plataforma-publicar-no-mural"]
       }
     },
     {
@@ -1080,15 +1041,7 @@
       "draft": {
         "title": "Como pausar e rever o vídeo da aula",
         "summary": "Pare o vídeo para acompanhar um passo ou volte para ouvir de novo.",
-        "keywords": [
-          "pausar",
-          "vídeo",
-          "rever",
-          "voltar vídeo",
-          "ouvir de novo",
-          "play",
-          "aula"
-        ],
+        "keywords": ["pausar", "vídeo", "rever", "voltar vídeo", "ouvir de novo", "play", "aula"],
         "steps": [
           {
             "id": "controles",
@@ -1119,10 +1072,7 @@
             "imageAlt": "Vídeo parado com o botão de reprodução, com um triângulo, destacado para continuar assistindo."
           }
         ],
-        "related": [
-          "plataforma-abrir-uma-aula",
-          "plataforma-ampliar-a-atividade"
-        ]
+        "related": ["plataforma-abrir-uma-aula", "plataforma-ampliar-a-atividade"]
       }
     },
     {
@@ -1238,10 +1188,7 @@
             "imageAlt": "Bloco Certificado de Criador na aula Seu certificado, com o botão Baixar certificado (PDF) destacado."
           }
         ],
-        "related": [
-          "plataforma-abrir-uma-aula",
-          "plataforma-baixar-materiais"
-        ]
+        "related": ["plataforma-abrir-uma-aula", "plataforma-baixar-materiais"]
       }
     },
     {
@@ -1535,10 +1482,7 @@
             "imageAlt": "Aba Aparelhos da Débora com o Computador de casa Encerrado na lista e o botão Autorizar aparelho destacado para preparar um acesso novo."
           }
         ],
-        "related": [
-          "plataforma-preparar-acesso-da-crianca",
-          "plataforma-nao-consigo-entrar"
-        ]
+        "related": ["plataforma-preparar-acesso-da-crianca", "plataforma-nao-consigo-entrar"]
       }
     },
     {
@@ -1969,9 +1913,7 @@
             "imageAlt": "Encontro com o recado O prazo deste encontro terminou e o botão Ir para Criar destacado."
           }
         ],
-        "related": [
-          "plataforma-entrar-na-oficina"
-        ]
+        "related": ["plataforma-entrar-na-oficina"]
       }
     },
     {
@@ -2106,10 +2048,7 @@
             "imageAlt": "Editor Meu quarto com o botão Salvar quarto destacado."
           }
         ],
-        "related": [
-          "plataforma-montar-o-avatar",
-          "plataforma-resgatar-missoes"
-        ]
+        "related": ["plataforma-montar-o-avatar", "plataforma-resgatar-missoes"]
       }
     },
     {
@@ -2229,10 +2168,7 @@
             "imageAlt": "Menu Mais opções aberto com Console destacado na parte Mostrar."
           }
         ],
-        "related": [
-          "estudio-salvar-e-reabrir",
-          "estudio-areas-do-projeto"
-        ],
+        "related": ["estudio-salvar-e-reabrir", "estudio-areas-do-projeto"],
         "toolRef": "estudio-completo"
       }
     },
@@ -2336,10 +2272,7 @@
             "imageAlt": "Estúdio dentro da aula com a caixa de blocos destacada, já trazendo os blocos de Jogo 2D que a aula usa."
           }
         ],
-        "related": [
-          "estudio-criar-um-projeto",
-          "estudio-materiais-do-jogo"
-        ],
+        "related": ["estudio-criar-um-projeto", "estudio-materiais-do-jogo"],
         "toolRef": "estudio-completo"
       }
     },
@@ -2460,10 +2393,7 @@
             "imageAlt": "Janela Materiais do jogo do Estúdio com a aba Modelos 3D destacada."
           }
         ],
-        "related": [
-          "pinta-usar-no-estudio",
-          "molda-usar-no-estudio"
-        ],
+        "related": ["pinta-usar-no-estudio", "molda-usar-no-estudio"],
         "toolRef": "estudio-completo"
       }
     },
@@ -2519,9 +2449,7 @@
             "imageAlt": "Parte Levar o jogo do menu com as três opções de download destacadas e Baixar o projeto em primeiro."
           }
         ],
-        "related": [
-          "estudio-salvar-e-reabrir"
-        ],
+        "related": ["estudio-salvar-e-reabrir"],
         "toolRef": "estudio-completo"
       }
     },
@@ -2940,10 +2868,7 @@
             "imageAlt": "Janela de confirmação com o botão Apagar camada destacado."
           }
         ],
-        "related": [
-          "pinta-desfazer",
-          "pinta-ferramentas"
-        ],
+        "related": ["pinta-desfazer", "pinta-ferramentas"],
         "toolRef": "pinta"
       }
     },
@@ -3137,9 +3062,7 @@
             "imageAlt": "Janela de confirmação para apagar um desenho da galeria, com o botão de apagar destacado."
           }
         ],
-        "related": [
-          "pinta-baixar-e-restaurar"
-        ],
+        "related": ["pinta-baixar-e-restaurar"],
         "toolRef": "pinta"
       }
     },
@@ -3216,13 +3139,7 @@
       "draft": {
         "title": "Como guardar uma cópia dos seus desenhos",
         "summary": "Baixe seus desenhos e traga o arquivo de volta ao Pinta quando precisar.",
-        "keywords": [
-          "backup",
-          "cópia",
-          "baixar tudo",
-          "restaurar",
-          "desenho"
-        ],
+        "keywords": ["backup", "cópia", "baixar tudo", "restaurar", "desenho"],
         "steps": [
           {
             "id": "galeria",
@@ -3251,10 +3168,7 @@
             "imageAlt": "Galeria Meus desenhos com o botão Trazer de volta destacado no fim da página."
           }
         ],
-        "related": [
-          "pinta-desfazer",
-          "pinta-criar-um-desenho"
-        ],
+        "related": ["pinta-desfazer", "pinta-criar-um-desenho"],
         "toolRef": "pinta"
       }
     },
@@ -3474,11 +3388,7 @@
             "imageAlt": "Barra de cima do editor de mapa com o botão Jogar meu mapa destacado."
           }
         ],
-        "related": [
-          "pinta-criar-um-desenho",
-          "pinta-usar-no-estudio",
-          "pinta-desfazer"
-        ],
+        "related": ["pinta-criar-um-desenho", "pinta-usar-no-estudio", "pinta-desfazer"],
         "toolRef": "pinta"
       }
     },
@@ -3609,11 +3519,7 @@
             "body": "Na Faísca, **Tirar daqui** esconde o desenho. Se foi sem querer, use **Desfazer** na hora. Para um desenho salvo na conta, peça ajuda ao responsável antes de 30 dias. Em outras galerias, leia o aviso antes de confirmar uma exclusão."
           }
         ],
-        "related": [
-          "pinta-baixar-e-restaurar",
-          "pinta-desfazer",
-          "pinta-criar-um-desenho"
-        ],
+        "related": ["pinta-baixar-e-restaurar", "pinta-desfazer", "pinta-criar-um-desenho"],
         "toolRef": "pinta"
       }
     },
@@ -3663,11 +3569,7 @@
             "imageAlt": "Janela Qual o nome? com um nome escrito e o botão Trazer para a galeria destacado."
           }
         ],
-        "related": [
-          "pinta-criar-um-desenho",
-          "pinta-trocar-as-cores",
-          "pinta-montar-um-mapa"
-        ],
+        "related": ["pinta-criar-um-desenho", "pinta-trocar-as-cores", "pinta-montar-um-mapa"],
         "toolRef": "pinta"
       }
     },
@@ -4021,10 +3923,7 @@
             "imageAlt": "Tela Meus jogos com a aba Guardados aberta e o cartão do jogo com o selo Guardado, com a aba Guardados destacada."
           }
         ],
-        "related": [
-          "pensa-criar-um-plano",
-          "pensa-voltar-uma-versao"
-        ],
+        "related": ["pensa-criar-um-plano", "pensa-voltar-uma-versao"],
         "toolRef": "pensa"
       }
     },
@@ -4569,11 +4468,7 @@
             "imageAlt": "Janela Criar novo do Molda com os modelos prontos Personagem, Carro, Árvore, Casa, Nave espacial e Cristais, e o cartão Carro destacado."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-salvar-e-reabrir",
-          "molda-trazer-modelo-3d"
-        ],
+        "related": ["molda-montar-e-pintar", "molda-salvar-e-reabrir", "molda-trazer-modelo-3d"],
         "toolRef": "molda"
       }
     },
@@ -4725,11 +4620,7 @@
             "body": "Se a imagem for pequena, o Molda pede uma densidade menor ou uma imagem maior: troque em **Densidade de pixels** e clique de novo. Se o aviso falar de faces tortas, marque **Dividir faces tortas, se necessário** e clique de novo."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-pintar-de-perto",
-          "pinta-criar-um-desenho"
-        ],
+        "related": ["molda-montar-e-pintar", "molda-pintar-de-perto", "pinta-criar-um-desenho"],
         "toolRef": "molda"
       }
     },
@@ -4787,10 +4678,7 @@
             "imageAlt": "Fim da galeria do Molda com o botão Importar projeto destacado no cartão das criações guardadas."
           }
         ],
-        "related": [
-          "molda-criar-uma-criacao",
-          "molda-usar-no-estudio"
-        ],
+        "related": ["molda-criar-uma-criacao", "molda-usar-no-estudio"],
         "toolRef": "molda"
       }
     },
@@ -4801,14 +4689,7 @@
       "draft": {
         "title": "Como levar uma criação do Molda para o Estúdio",
         "summary": "Traga seu modelo, sua textura ou seu céu para um projeto de jogo.",
-        "keywords": [
-          "Molda",
-          "Estúdio",
-          "modelo 3D",
-          "textura",
-          "céu",
-          "trazer"
-        ],
+        "keywords": ["Molda", "Estúdio", "modelo 3D", "textura", "céu", "trazer"],
         "steps": [
           {
             "id": "guardar",
@@ -4846,10 +4727,7 @@
             "imageAlt": "Bloco Criar o objeto com o modelo no Estúdio, com o campo do modelo aberto e a criação minha-nave destacada para escolher."
           }
         ],
-        "related": [
-          "estudio-materiais-do-jogo",
-          "molda-salvar-e-reabrir"
-        ],
+        "related": ["estudio-materiais-do-jogo", "molda-salvar-e-reabrir"],
         "toolRef": "molda"
       }
     },
@@ -4911,10 +4789,7 @@
             "imageAlt": "Painel Pintar de perto com o botão Voltar ao modelo destacado."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "molda-apagar-e-vazar"
-        ],
+        "related": ["molda-montar-e-pintar", "molda-apagar-e-vazar"],
         "toolRef": "molda"
       }
     },
@@ -4969,10 +4844,7 @@
             "imageAlt": "Aba Pintar do Molda com o Pincel destacado e parte do buraco pintada de novo."
           }
         ],
-        "related": [
-          "molda-pintar-de-perto",
-          "molda-montar-e-pintar"
-        ],
+        "related": ["molda-pintar-de-perto", "molda-montar-e-pintar"],
         "toolRef": "molda"
       }
     },
@@ -5038,10 +4910,7 @@
             "imageAlt": "Linha do tempo da aba Animar com o botão de tocar Reproduzir movimento e a chave Repetir ligada, os dois destacados."
           }
         ],
-        "related": [
-          "molda-animar-com-poses",
-          "molda-usar-no-estudio"
-        ],
+        "related": ["molda-animar-com-poses", "molda-usar-no-estudio"],
         "toolRef": "molda"
       }
     },
@@ -5117,10 +4986,7 @@
             "imageAlt": "Lista Movimentos com o menu de opções aberto e Renomear destacado."
           }
         ],
-        "related": [
-          "molda-movimento-pronto",
-          "molda-montar-e-pintar"
-        ],
+        "related": ["molda-movimento-pronto", "molda-montar-e-pintar"],
         "toolRef": "molda"
       }
     },
@@ -5357,10 +5223,7 @@
             "imageAlt": "Cartão Combinar volumes do Molda com Diferença escolhida, a prévia do furo no modelo e o botão Confirmar resultado destacado."
           }
         ],
-        "related": [
-          "molda-mudar-a-forma",
-          "molda-montar-e-pintar"
-        ],
+        "related": ["molda-mudar-a-forma", "molda-montar-e-pintar"],
         "toolRef": "molda"
       }
     },
@@ -5421,10 +5284,7 @@
             "imageAlt": "Janela Minhas paletas do Molda com uma paleta guardada e os botões Salvar nome e Apagar."
           }
         ],
-        "related": [
-          "molda-montar-e-pintar",
-          "pinta-trocar-as-cores"
-        ],
+        "related": ["molda-montar-e-pintar", "pinta-trocar-as-cores"],
         "toolRef": "molda"
       }
     }
