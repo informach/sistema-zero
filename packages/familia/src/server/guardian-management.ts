@@ -3,6 +3,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createParentCreationsRoutes } from '@sistemazero/member-shell/routes/guardian-creations'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createParentStudioGamesRoutes } from '@sistemazero/member-shell/routes/guardian-studio-games'
 import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import {
@@ -104,6 +105,13 @@ export const parentMuralPedidos = createParentMuralPedidosRoutes(
   shell.gateway.gatewayFetch,
 )
 export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+
+// Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): os tirados que ainda voltam,
+// trazer de volta e o nome novo que espera a criança abrir o Estúdio.
+export const parentStudioGames = createParentStudioGamesRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

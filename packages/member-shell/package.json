@@ -34,6 +34,7 @@
     "./routes/mural-pedidos": "./src/routes/mural-pedidos.ts",
     "./routes/creation-exports": "./src/routes/creation-exports.ts",
     "./routes/guardian-creations": "./src/routes/guardian-creations.ts",
+    "./routes/guardian-studio-games": "./src/routes/guardian-studio-games.ts",
     "./routes/activity-player": "./src/routes/activity-player.ts",
     "./routes/exam-answer-media": "./src/routes/exam-answer-media.ts",
     "./routes/support-routing": "./src/routes/support-routing.ts",

@@ -384,6 +384,51 @@ describe('ProjectList × faixa', () => {
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Nave' }) === null).toBe(true))
   })
 
+  it('Faísca com as marcas do host: esconde o tirado, aplica o nome novo e "Tirar" guarda a marca', async () => {
+    const AAA = '01J00000000000000000000AAA'
+    const BBB = '01J00000000000000000000BBB'
+    await persistProject(createEmptyProject(AAA, 'Nave'))
+    await persistProject(createEmptyProject(BBB, 'Praia'))
+    const log: string[] = []
+    const gameMarks = {
+      async list() {
+        return {
+          removed: [{ id: 'm1', itemId: BBB, expiresAt: '2999-01-01T00:00:00.000Z' }],
+          renames: [{ id: 'm2', itemId: AAA, name: 'Foguete' }],
+        }
+      },
+      async remove(itemId: string, name: string) {
+        log.push(`remove ${itemId} ${name}`)
+      },
+      async resolve(markId: string, resolution: string) {
+        log.push(`resolve ${markId} ${resolution}`)
+      },
+    }
+    render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'faisca')}>
+        <ProjectList onOpenProject={() => {}} theme="light" gameMarks={gameMarks} />
+      </CreatorPresentationProvider>,
+    )
+    // O nome novo do responsável vale aqui, e o jogo tirado não aparece.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Foguete' })).toBeTruthy())
+    expect(screen.queryByRole('button', { name: 'Praia' }) === null).toBe(true)
+    expect(log).toEqual(['resolve m2 applied'])
+    // "Tirar daqui" guarda a marca no lugar de apagar: o jogo continua no aparelho.
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Foguete' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar o aviso' }))
+    await waitFor(() => expect(log).toContain(`remove ${AAA} Foguete`))
+    const guardado = (id: string) =>
+      [...dbs.values()].some((kv) =>
+        [...kv.keys()].some((k) => String(k).endsWith(`project-meta:${id}`)),
+      )
+    expect(guardado(AAA)).toBe(true)
+    expect(guardado(BBB)).toBe(true)
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Foguete' }) === null).toBe(true),
+    )
+  })
+
   it('Explorador: a frase e o "Novo jogo", com os cartões de sempre', async () => {
     const { container } = await listaNaFaixa('explorador')
     expect(screen.getByText('Monte, rode e mude as regras do seu jogo.')).toBeTruthy()

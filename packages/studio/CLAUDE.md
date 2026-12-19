@@ -40,7 +40,16 @@ Faísca muda; as outras faixas seguem com a lista de sempre (e os nomes dos e2e)
   `renderZappyPlatformListen`, a voz do Zappy). Sem ele, a voz do aparelho (`FaiscaListen`).
 - Testes: `projects/__tests__/ProjectList.hostChrome.cases.tsx` ("ProjectList × faixa", os casos da
   Faísca reescritos: peças, selo, ⋯, cópia, Tirar com Desfazer) e `projects/faisca/*.test.ts`.
-- Lado do adulto e os 30 dias no servidor (Jogos do Estúdio no Família): lote 2, ainda não feito.
+- **Marcas do host** (lote 2, `projects/gameMarks.ts`, `ProjectListProps.gameMarks`, tipo
+  `StudioGameMarksAdapter`): o host (Kids) lê as marcas UMA vez por lista montada, depois da
+  primeira leitura. Os tirados somem da lista (todas as faixas; os nomes em uso seguem contando
+  eles); os tirados há mais de 30 dias que estão neste aparelho são apagados de vez
+  (`deleteProject`, que leva a lápide à nuvem) e confirmados (`deleted`); o nome novo do
+  responsável é aplicado como dono (`renameProject`) e confirmado (`applied`). Com o adaptador, o
+  "Tirar daqui" da Faísca grava a marca (`onRemove` da galeria) no lugar de apagar; se não gravou,
+  o jogo volta com "Não deu para tirar agora. O jogo continua aqui.". Sem o adaptador, apaga como
+  antes. ⚠️ O gancho entra no pacote da lista (`initialBundleBudget`): o store vem por `import()`.
+  Teste: o caso "Faísca com as marcas do host" em `ProjectList.hostChrome.cases.tsx`.
 
 
 ## Tirar um cenário do palco da Cena Viva (17/12/2026)

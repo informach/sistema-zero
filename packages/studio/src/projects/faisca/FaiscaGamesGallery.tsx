@@ -52,6 +52,7 @@ export const FAISCA_GALLERY_TEXT = {
   copiar: 'Fazer uma cópia',
   tirar: 'Tirar daqui',
   tirou: 'Tirei este jogo daqui.',
+  naoTirou: 'Não deu para tirar agora. O jogo continua aqui.',
   copiou: 'Pronto! Fiz uma cópia.',
   desfazer: 'Desfazer',
   naoVeio: 'Seus jogos não vieram agora. Eles continuam guardados.',
@@ -97,6 +98,11 @@ export interface FaiscaGamesGalleryProps {
   takenNames: ReadonlySet<string>
   /** Um projeto mudou (cópia, tirado): a lista relê só ele. */
   onChanged: (projectId?: string) => void
+  /**
+   * O host guarda o jogo tirado por 30 dias (18/12/2026): no lugar de apagar, grava a marca (a
+   * lista o esconde). Lança quando não gravou: o jogo volta e o aviso diz isso.
+   */
+  onRemove?: ((projectId: string, name: string) => Promise<void>) | null
   /** O menu "Apoios" da plataforma (vem pronto da lista, sob demanda). */
   apoios?: ReactNode
   /** O cartão de sempre, para o jogo que precisa ser recuperado. */
@@ -473,6 +479,7 @@ export function FaiscaGamesGallery({
   models,
   takenNames,
   onChanged,
+  onRemove = null,
   apoios,
   renderRecoveryCard,
 }: FaiscaGamesGalleryProps): JSX.Element {
@@ -491,9 +498,35 @@ export function FaiscaGamesGallery({
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const changedRef = useRef(onChanged)
   changedRef.current = onChanged
+  const removeRef = useRef(onRemove)
+  removeRef.current = onRemove
+  const namesRef = useRef(new Map<string, string>())
+  const mountedRef = useRef(true)
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   const commitRemoval = useCallback((id: string) => {
     void (async () => {
+      const hostRemove = removeRef.current
+      if (hostRemove) {
+        try {
+          await hostRemove(id, namesRef.current.get(id) ?? id)
+        } catch {
+          // Não gravou: o jogo volta para a galeria (nada foi apagado).
+          if (!mountedRef.current) return
+          setGone((current) => {
+            const next = new Set(current)
+            next.delete(id)
+            return next
+          })
+          setNotice({ text: FAISCA_GALLERY_TEXT.naoTirou })
+        }
+        return
+      }
       const { useProjectStore } = await import('../../state/projectStore')
       await useProjectStore.getState().deleteProject(id)
       changedRef.current(id)
@@ -534,6 +567,7 @@ export function FaiscaGamesGallery({
     setMenuFor(null)
     flushRemoval()
     removingRef.current = summary.id
+    namesRef.current.set(summary.id, summary.name)
     setRemoving(summary.id)
     undoTimer.current = setTimeout(() => flushRemoval(), FAISCA_UNDO_MS)
     showNotice(FAISCA_GALLERY_TEXT.tirou, summary.id)

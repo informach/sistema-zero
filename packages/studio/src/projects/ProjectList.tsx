@@ -70,6 +70,7 @@ import { type StudioHostChromeStatus, useStudioHostChrome } from '../studio/host
 import { useSharedT } from '../studio/shared-i18n'
 import { type StudioTheme, StudioThemeProvider } from '../studio/theme'
 import type { FaiscaModel } from './faisca/faiscaModels'
+import { type StudioGameMarksAdapter, useStudioGameMarks } from './gameMarks'
 import {
   matchesNormalizedName,
   matchesProjectMode,
@@ -189,6 +190,12 @@ export interface ProjectListProps {
    * todas as seções, e o contador segue contando tudo. Sem seções, a galeria é a de sempre.
    */
   sections?: readonly ProjectListSection[]
+  /**
+   * As marcas dos jogos guardadas pelo host (galeria do Estúdio da Faísca, 18/12/2026): esconde os
+   * jogos tirados, aplica os nomes novos do responsável e apaga de vez os tirados há mais de 30
+   * dias. Com ela, o "Tirar daqui" da Faísca guarda a marca em vez de apagar. Ver `gameMarks.ts`.
+   */
+  gameMarks?: StudioGameMarksAdapter
 }
 
 /** Uma seção da galeria (ver `ProjectListProps.sections`). */
@@ -266,6 +273,7 @@ export function ProjectList({
   showExamples = false,
   exampleFilesBaseUrl,
   sections,
+  gameMarks,
 }: ProjectListProps): JSX.Element {
   const t = useSharedT()
   // A tela inicial por faixa (11/12/2026): Faísca em cartões grandes com o "Criar um jogo"
@@ -283,7 +291,7 @@ export function ProjectList({
   const hasNewCard = creatorGalleryHasNewCard(look)
   /** As versões e a publicação aparecem no portfólio e na tabela (só quando o dado existe). */
   const showMeta = look === 'visionario' || look === 'realizador'
-  const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
+  const [storedProjects, setProjects] = useState<ProjectSummary[] | null>(null)
   // A leitura da lista falhou (a galeria da Faísca mostra "Seus jogos não vieram agora").
   const [loadFailed, setLoadFailed] = useState(false)
   /** Os nomes em uso, para o nome do jogo novo da Faísca (lidos na hora de criar). */
@@ -396,11 +404,11 @@ export function ProjectList({
   // Medição: do início da leitura até a PRIMEIRA renderização com os cards (uma vez).
   const renderedMeasured = useRef(false)
   useEffect(() => {
-    if (projects !== null && !renderedMeasured.current) {
+    if (storedProjects !== null && !renderedMeasured.current) {
       renderedMeasured.current = true
       perfMeasure('studio:list:rendered', 'studio:list:load:start')
     }
-  }, [projects])
+  }, [storedProjects])
 
   const refreshProject = useCallback(
     (id: string | undefined) => {
@@ -422,6 +430,18 @@ export function ProjectList({
       pendingIds.current.add(id)
     },
     [reload, refreshProjects],
+  )
+
+  // As marcas do host (18/12/2026): o jogo tirado fica escondido por 30 dias (o responsável pode
+  // trazer de volta); o nome novo do responsável é aplicado aqui, como dono.
+  const storedIds = useMemo(() => storedProjects?.map((p) => p.id) ?? null, [storedProjects])
+  const marks = useStudioGameMarks(gameMarks, storedIds, refreshProject)
+  const projects = useMemo(
+    () =>
+      storedProjects && marks.hidden.size > 0
+        ? storedProjects.filter((p) => !marks.hidden.has(p.id))
+        : storedProjects,
+    [storedProjects, marks.hidden],
   )
 
   // A miniatura é gravada em 2º plano DEPOIS que o aluno volta à lista (captura
@@ -518,14 +538,15 @@ export function ProjectList({
   // incremental (uma capa pronta) trocava a referência e re-renderizava TODOS os cards.
   const namesKey = useMemo(
     () =>
-      (projects ?? [])
+      (storedProjects ?? [])
         .map((p) => p.name)
         .sort()
         .join('\u0000'),
-    [projects],
+    [storedProjects],
   )
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `namesKey` é a chave derivada de `projects`.
-  const existingNames = useMemo(() => (projects ?? []).map((p) => p.name), [namesKey])
+  // Os escondidos também contam: o jogo tirado pode voltar, e dois "Zappy na praia" confundiriam.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `namesKey` é a chave derivada de `storedProjects`.
+  const existingNames = useMemo(() => (storedProjects ?? []).map((p) => p.name), [namesKey])
   const takenNames = useMemo(() => new Set(existingNames), [existingNames])
   takenNamesRef.current = takenNames
   // O nome de cada projeto pelo id: o cartão do Pro convertido diz de qual cópia em blocos veio.
@@ -951,6 +972,7 @@ export function ProjectList({
                 models={cenaVivaOffered ? { grantedBlockIds, onPick: handleCreateFromModel } : null}
                 takenNames={takenNames}
                 onChanged={refreshProject}
+                onRemove={marks.remove}
                 apoios={
                   <Suspense fallback={null}>
                     <LazyCreatorPresentationControls lado="fim" />
