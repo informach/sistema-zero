@@ -12,12 +12,14 @@ const copy = FAISCA_SCENE_COPY
 
 export function FaiscaFesta({
   picture,
+  submitted,
   listen,
   onContinue,
   onGallery,
 }: {
   /** A foto da criação (data URL) ou `null` quando o palco não pôde fotografar. */
   picture: string | null
+  submitted: boolean
   listen?: MoldaPlatformListen
   onContinue(): void
   onGallery?: () => void
@@ -50,7 +52,7 @@ export function FaiscaFesta({
           )}
         </div>
         <FaiscaZappy
-          text={copy.say.party}
+          text={submitted ? copy.say.submitted : copy.say.party}
           listen={listen}
           className="mld-fx-zappy mld-fx-zappy--festa"
         />

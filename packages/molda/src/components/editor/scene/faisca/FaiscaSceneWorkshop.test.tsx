@@ -639,6 +639,7 @@ describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
       fireEvent.click(button(copy.bar.done))
       const festa = await screen.findByRole('dialog', { name: copy.party.title })
       expect(envios).toBe(1)
+      expect(festa.textContent).toContain(copy.say.submitted)
       expect(within(festa).queryByRole('button', { name: copy.party.gallery })).toBeNull()
       expect(f.exits).toEqual([])
     } finally {

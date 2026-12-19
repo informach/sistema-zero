@@ -66,6 +66,7 @@ export const FAISCA_SCENE_COPY = {
       return `Pintou ${article} ${name}!`
     },
     undone: 'Voltou como era.',
+    submitted: 'Enviado! A equipe vai ver a sua criação.',
     party: 'Que bonito! Conte para alguém o que você fez.',
   },
   listen: 'Ouvir',

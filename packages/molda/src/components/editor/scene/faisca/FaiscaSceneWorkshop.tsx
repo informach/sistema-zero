@@ -1018,6 +1018,7 @@ export function FaiscaSceneWorkshop({
       {party !== false ? (
         <FaiscaFesta
           picture={party}
+          submitted={Boolean(aula.aoTerminar)}
           listen={listen}
           onContinue={() => setParty(false)}
           onGallery={

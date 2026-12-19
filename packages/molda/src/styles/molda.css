@@ -4432,6 +4432,100 @@
       0 0 0 8px var(--mld-fx-ink);
   }
 
+  /* Na aula a oficina pode ocupar só parte da tela. O balão reserva seu próprio
+     espaço e as setas ficam no palco, sem cobrir as peças ou a paleta. */
+  .mld-fx[data-mld-faisca] {
+    container: mesa-faisca / inline-size;
+  }
+  @container mesa-faisca (max-width: 74rem) {
+    .mld-fx-body {
+      --mld-fx-hit: 3rem;
+      --mld-fx-radius: 1rem;
+      --mld-fx-relief: 3px;
+    }
+    .mld-fx-bar {
+      height: auto;
+      min-height: 5rem;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .mld-fx-rail {
+      width: 5.75rem;
+      gap: 0.55rem;
+      padding-block: 0.5rem;
+    }
+    .mld-fx-inst {
+      width: 4.875rem;
+      min-height: 4.5rem;
+      gap: 0.125rem;
+      font-size: 1rem;
+    }
+    .mld-fx-lad {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    [data-mld-faisca] .mld-fx-side {
+      width: 13rem;
+      padding: 0.75rem;
+      gap: 0.625rem;
+    }
+    .mld-fx-piece__name {
+      font-size: 1.25rem;
+    }
+    .mld-fx-piece__tile {
+      width: 3rem;
+      height: 3rem;
+    }
+    .mld-fx-actions {
+      gap: 0.5rem;
+    }
+    [data-mld-faisca] .mld-fx-acao {
+      font-size: 1rem;
+      min-height: 3.5rem;
+    }
+    .mld-fx-stage > .mld-fx-zappy {
+      position: static;
+      order: -1;
+      padding: 0.5rem;
+      max-width: 100%;
+      box-sizing: border-box;
+      flex: none;
+    }
+    .mld-fx-zappy__img {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+    .mld-fx-balao {
+      padding: 0.375rem 0.5rem 0.5rem 1rem;
+      gap: 0.5rem;
+    }
+    .mld-fx-balao__fala {
+      font-size: 1rem;
+    }
+    .mld-fx-ouvir {
+      font-size: 1rem;
+      padding: 0 0.625rem;
+      min-height: 3rem;
+    }
+    .mld-fx-cards {
+      gap: 0.625rem;
+      padding: 0 0.25rem 0.75rem;
+    }
+    .mld-fx-carta {
+      gap: 0.375rem;
+      padding: 0.5rem;
+    }
+    .mld-fx-pontos {
+      gap: 0.25rem;
+      padding: 0;
+    }
+    .mld-fx-ponto {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+  }
+
   /* A festa do "Pronto!". */
   .mld-fx-festa {
     position: absolute;
@@ -4457,6 +4551,8 @@
   }
   .mld-fx-festa__picture {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: 8rem;
     width: min(28rem, 100%);
     aspect-ratio: 4 / 3;
     place-items: center;

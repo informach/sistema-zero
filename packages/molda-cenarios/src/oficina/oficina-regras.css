@@ -832,6 +832,33 @@
       overflow-x: auto;
     }
   }
+  /* Com os alvos maiores da Faísca, os comandos não cabem em uma fila.
+     Reservar a volta e o estado da gravação mesmo se a barra precisar rolar. */
+  [data-band="faisca"] .mcn-oficina .mld-workshop-header:not([data-testando]) {
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, auto);
+    grid-template-areas: "project files" "tabs tabs";
+    gap: 0.5rem;
+  }
+  [data-band="faisca"] .mcn-oficina .mld-workshop-project {
+    grid-area: project;
+  }
+  [data-band="faisca"] .mcn-oficina .mld-workshop-file-actions {
+    grid-area: files;
+    justify-content: safe end;
+    overflow-x: auto;
+    padding-bottom: 0.375rem;
+  }
+  [data-band="faisca"] .mcn-oficina .mld-workshop-tabs {
+    grid-area: tabs;
+    justify-self: center;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  [data-band="faisca"] .mcn-oficina .mld-seg > button {
+    min-width: 3.25rem;
+    min-height: 3.25rem;
+  }
+
   .mcn-oficina .mld-workshop-header[data-testando] {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "project files";
