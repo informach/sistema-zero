@@ -29,7 +29,7 @@ test('conjunto na oficina: apagar por ponteiro, desfazer/refazer e reabrir conse
   const first = original.map.layers.find(isTileLayer)
   if (!first) throw Error('Camada ausente')
   first.cells[0] = 0
-  await page.goto(`/?namespace=brush-set-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=brush-set-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()

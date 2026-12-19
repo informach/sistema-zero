@@ -290,7 +290,7 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?faixa=faisca&namespace=keyboard-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=keyboard-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()

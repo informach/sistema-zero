@@ -48,7 +48,7 @@ test('arquivo editável: Vila e cabana completas, restauro e reabertura sem perd
   browser,
 }, info) => {
   test.setTimeout(90000)
-  await page.goto(`/?namespace=native-world-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=native-world-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -81,7 +81,9 @@ test('arquivo editável: Vila e cabana completas, restauro e reabertura sem perd
   const context = await browser.newContext(info.project.use)
   try {
     const restored = await context.newPage()
-    await restored.goto(`/?namespace=native-world-restored-${info.project.name}-${Date.now()}`)
+    await restored.goto(
+      `/?faixa=arquiteto&namespace=native-world-restored-${info.project.name}-${Date.now()}`,
+    )
     await restored
       .locator('input[type=file]')
       .first()

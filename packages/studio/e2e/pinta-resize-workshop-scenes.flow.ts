@@ -75,7 +75,9 @@ test('pixel na Faísca: pintar, desfazer e reabrir o cenário com a alteração 
   isMobile,
 }) => {
   const asset = createPixelBackgroundAsset({ name: 'qa-pixel', width: 32, height: 32 })
-  await page.goto(`/?faixa=faisca&namespace=pixel-faisca-${crypto.randomUUID()}`)
+  // Prepare o arquivo na mesma galeria local antes de entrar na experiência infantil.
+  const namespace = `pixel-faisca-${crypto.randomUUID()}`
+  await page.goto(`/?faixa=realizador&namespace=${namespace}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -84,7 +86,14 @@ test('pixel na Faísca: pintar, desfazer e reabrir o cenário com a alteração 
       mimeType: 'application/json',
       buffer: Buffer.from(galleryToPintaJson([asset])),
     })
-  const open = page.getByRole('button', { name: /^Abrir qa-pixel / })
+  await expect(page.getByRole('button', { name: /^Abrir qa-pixel / })).toBeVisible()
+  await page.goto(`/?faixa=faisca&namespace=${namespace}`)
+  const open = page
+    .locator('[data-pin-faisca-desenho]')
+    .getByRole('button', { name: /qa[- ]pixel/i })
+    .first()
+  await expect(open).toBeVisible()
+  await expect(page.locator('input[type=file]')).toHaveCount(0)
   await open.click()
   const editor = page.locator('[data-pin-pixel][data-pin-faixa="faisca"]')
   const canvas = editor.locator('.pin-pixel-folha canvas')
