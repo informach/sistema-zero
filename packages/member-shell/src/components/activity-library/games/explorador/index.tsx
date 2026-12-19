@@ -45,6 +45,9 @@ import { X1_FIGURAS, X1_JOGOS } from './x1-jogos'
 import { X2_FIGURAS, X2_JOGOS } from './x2-jogos'
 import { X3_FIGURAS, X3_JOGOS } from './x3-jogos'
 import { X4_FIGURAS, X4_JOGOS } from './x4-jogos'
+import { Y1_FIGURAS, Y1_JOGOS } from './y1-jogos'
+import { Y2_FIGURAS, Y2_JOGOS } from './y2-jogos'
+import { Y3_FIGURAS, Y3_JOGOS } from './y3-jogos'
 
 type Common = Readonly<{
   id: string
@@ -94,6 +97,9 @@ const JOGOS: ExploradorJogos = {
   ...W2_JOGOS,
   ...W3_JOGOS,
   ...W4_JOGOS,
+  ...Y1_JOGOS,
+  ...Y2_JOGOS,
+  ...Y3_JOGOS,
 }
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
@@ -132,6 +138,9 @@ const FIGURAS: ExploradorFiguras = {
   ...W2_FIGURAS,
   ...W3_FIGURAS,
   ...W4_FIGURAS,
+  ...Y1_FIGURAS,
+  ...Y2_FIGURAS,
+  ...Y3_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode
