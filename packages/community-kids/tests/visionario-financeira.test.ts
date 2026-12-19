@@ -13,13 +13,13 @@ import {
   financeTier,
 } from '../src/components/kids/construtor/financeira-progress'
 
-for (const level of ['basico', 'intermediario'] as const) {
+for (const level of ['basico', 'intermediario', 'avancado'] as const) {
   test(
     'Visionário · ' +
       level +
       ' · identifica apenas as 48 atividades e as rodadas da revisão jogável',
     async () => {
-      const tier = level === 'basico' ? 'visionario' : 'visionario-intermediario'
+      const tier = level === 'basico' ? 'visionario' : (`visionario-${level}` as const)
       const file = resolve(
         import.meta.dirname,
         '../../../docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-' +

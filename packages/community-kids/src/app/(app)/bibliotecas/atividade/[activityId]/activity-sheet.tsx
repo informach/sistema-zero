@@ -33,6 +33,8 @@ import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
+import { SimuladoDoVisionarioNaFicha } from '@/components/kids/visionario/simulado-tela'
 import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 
 type Sheet = {
@@ -267,18 +269,20 @@ export function ActivitySheet(props: {
     }
   }
 
-  // O Simulado do Explorador (e o do Construtor, o do Inventor e o do Arquiteto, nas cascas deles): a ficha é a
+  // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
   // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
   // abre o resultado (uma tentativa só conta).
   const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
   const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
   const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
+  const simuladoDoVisionario = sheet.variants.length <= 1 && ehSimuladoDoVisionario(content)
   if (
     sheet.variants.length <= 1 &&
     (ehSimuladoDoExplorador(content) ||
       simuladoDoConstrutor ||
       simuladoDoInventor ||
-      simuladoDoArquiteto)
+      simuladoDoArquiteto ||
+      simuladoDoVisionario)
   ) {
     const entregue = home.attempts.find(
       (attempt) =>
@@ -320,6 +324,13 @@ export function ActivitySheet(props: {
       />
     ) : simuladoDoArquiteto ? (
       <SimuladoDoArquitetoNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoVisionario ? (
+      <SimuladoDoVisionarioNaFicha
         content={content}
         acao={acao}
         mensagem={mensagem}

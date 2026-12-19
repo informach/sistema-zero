@@ -34,6 +34,8 @@ import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simula
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
+import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
+import { SimuladoDoVisionarioNaTentativa } from '@/components/kids/visionario/simulado-tela'
 import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 import { bandTheme } from '@/lib/band-visual'
 import { resolveCourseBack } from '@/lib/course-return'
@@ -164,6 +166,19 @@ export function AttemptPlayer({
   if (simuladoAberto && ehSimuladoDoArquiteto(view.content))
     return (
       <SimuladoDoArquitetoNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Visionário: a casca do Arquiteto no modo Visionário (a folha de consulta, a
+  // estimativa, pular com motivo, o plano do dia, o que o adulto vê e o Investigue).
+  if (simuladoAberto && ehSimuladoDoVisionario(view.content))
+    return (
+      <SimuladoDoVisionarioNaTentativa
         initial={view}
         api={api}
         back={activityBackTarget(view.attempt.libraryId, origin).href}

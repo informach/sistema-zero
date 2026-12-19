@@ -146,12 +146,17 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
                       timeZone: 'America/Sao_Paulo',
                     })}
                   </p>
-                  <p className="text-sm">
-                    {item.submittedItems} de {item.items} respostas enviadas.{' '}
-                    {item.correctItems === null
-                      ? 'Resultado disponível ao encerrar.'
-                      : `${item.correctItems} acertos; ${item.recordedExplanations ?? 0} justificativas registradas.`}
-                  </p>
+                  {item.report?.shareLevel === 'done' ? (
+                    // Visionário, "só que fez a prova": nem o número de respostas nem os acertos.
+                    <p className="text-sm">Prova entregue.</p>
+                  ) : (
+                    <p className="text-sm">
+                      {item.submittedItems} de {item.items} respostas enviadas.{' '}
+                      {item.correctItems === null
+                        ? 'Resultado disponível ao encerrar.'
+                        : `${item.correctItems} acertos; ${item.recordedExplanations ?? 0} justificativas registradas.`}
+                    </p>
+                  )}
                   <p className="text-sm text-muted-foreground">
                     {ASSESSMENT_NOVELTY_TEXT[item.novelty]}
                   </p>

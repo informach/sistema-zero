@@ -6,6 +6,11 @@ import {
 } from '../activity-games/arquiteto-basico'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
 import {
+  jogoDaAulaDoVisionario,
+  paradaDoJogoDoVisionario,
+  visionarioLessonOf,
+} from '../activity-games/visionario-basico'
+import {
   EXAM_DRAWING_HEIGHT,
   EXAM_DRAWING_WIDTH,
   EXAM_VOICE_MAX_SECONDS,
@@ -17,6 +22,7 @@ import {
   ACTIVITY_CHECK_METHODS,
   ACTIVITY_ERROR_KINDS,
   ACTIVITY_JUSTIFICATION_ANSWER_MAX,
+  ACTIVITY_SKIP_REASONS,
   type ActivityCheckMethod,
   type ActivityErrorKind,
   ActivityErrorKindSchema,
@@ -279,9 +285,14 @@ export const ACTIVITY_CHECK_METHOD_LABELS: Readonly<Record<ActivityCheckMethod, 
 /** O prefixo das famílias das provas do Arquiteto, cujo processo é privado por padrão. */
 export const ARQUITETO_SIMULADO_FAMILY_PREFIX = 'simulado-arquiteto:'
 
-/** A aula da questão: a do Explorador (`explorador-aula-NN`) ou a do Arquiteto (`arquiteto-aula-NN`). */
+/** O prefixo das famílias das provas do Visionário: o que o adulto vê segue o nível que a pessoa
+ * escolheu (`shareLevel`); sem a escolha, "acertos e tempo". */
+export const VISIONARIO_SIMULADO_FAMILY_PREFIX = 'simulado-visionario:'
+
+/** A aula da questão: a do Explorador (`explorador-aula-NN`), a do Arquiteto (`arquiteto-aula-NN`)
+ * ou a do Visionário (`visionario-aula-NN`). */
 function lessonOfSkill(skillKey: string | null | undefined): number | null {
-  return exploradorLessonOf(skillKey) ?? arquitetoLessonOf(skillKey)
+  return exploradorLessonOf(skillKey) ?? arquitetoLessonOf(skillKey) ?? visionarioLessonOf(skillKey)
 }
 
 /**
@@ -291,20 +302,37 @@ function lessonOfSkill(skillKey: string | null | undefined): number | null {
  */
 export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
 export const ASSESSMENT_PLAN_GOALS = [30, 38, 45] as const
+/**
+ * O que o adulto vê (Visionário, o acompanhamento combinado): só que fez a prova (`done`), os
+ * acertos e o tempo (`scores`, o padrão) ou também o processo (`process`).
+ */
+export const ASSESSMENT_SHARE_LEVELS = ['done', 'scores', 'process'] as const
+export type AssessmentShareLevel = (typeof ASSESSMENT_SHARE_LEVELS)[number]
 const planStrategy = z.enum(ASSESSMENT_PLAN_STRATEGIES)
 const planGoal = z.union([z.literal(30), z.literal(38), z.literal(45)])
+const planShareLevel = z.enum(ASSESSMENT_SHARE_LEVELS)
+/** O plano do dia (Visionário): 1 ou 2 trechos hoje; null = a prova toda. */
+const planTodaySections = z.union([z.literal(1), z.literal(2)]).nullable()
 export const ActivityAssessmentPlanInputSchema = z
   .strictObject({
     strategy: planStrategy.optional(),
     goalMinutes: planGoal.optional(),
     shareProcess: z.boolean().optional(),
+    shareLevel: planShareLevel.optional(),
+    todaySections: planTodaySections.optional(),
   })
   .refine(
     (input) =>
       input.strategy !== undefined ||
       input.goalMinutes !== undefined ||
-      input.shareProcess !== undefined,
+      input.shareProcess !== undefined ||
+      input.shareLevel !== undefined ||
+      input.todaySections !== undefined,
     'Diga o que muda no plano.',
+  )
+  .refine(
+    (input) => input.shareProcess === undefined || input.shareLevel === undefined,
+    'Mude o processo ou o nível, um de cada vez.',
   )
 export type ActivityAssessmentPlanInput = z.infer<typeof ActivityAssessmentPlanInputSchema>
 export const ActivityAssessmentPlanSchema = z.strictObject({
@@ -312,6 +340,9 @@ export const ActivityAssessmentPlanSchema = z.strictObject({
   strategy: planStrategy,
   goalMinutes: planGoal,
   shareProcess: z.boolean(),
+  /** null = ainda não escolheu: vale `shareProcess` (Arquiteto) ou "acertos e tempo" (Visionário). */
+  shareLevel: planShareLevel.nullable(),
+  todaySections: planTodaySections,
   updatedAt: z.iso.datetime(),
 })
 export type ActivityAssessmentPlan = z.infer<typeof ActivityAssessmentPlanSchema>
@@ -320,7 +351,20 @@ export const ASSESSMENT_PLAN_DEFAULT = {
   strategy: 'two_passes',
   goalMinutes: 38,
   shareProcess: false,
+  shareLevel: null,
+  todaySections: null,
 } as const
+
+/** O nível que vale: o escolhido; sem ele, "também o processo" se o processo foi mostrado, senão
+ * "acertos e tempo". */
+export function assessmentShareLevel(
+  plan: { readonly shareProcess: boolean; readonly shareLevel?: string | null } | null | undefined,
+): AssessmentShareLevel {
+  const chosen = plan?.shareLevel
+  if ((ASSESSMENT_SHARE_LEVELS as readonly unknown[]).includes(chosen))
+    return chosen as AssessmentShareLevel
+  return plan?.shareProcess ? 'process' : 'scores'
+}
 
 export const ActivityAssessmentQuestionOutcomeSchema = z.enum([
   'correct',
@@ -441,6 +485,12 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       struckCorrect: z.boolean().nullable().optional(),
       /** O que o engano indica (Arquiteto), só quando errou. */
       errorKind: ActivityErrorKindSchema.nullable().optional(),
+      /** Visionário (processo): a estimativa caiu na faixa certa; ausente sem estimativa. */
+      estimateInBand: z.boolean().nullable().optional(),
+      /** Visionário (processo): abriu a folha de consulta nesta questão. */
+      consulted: z.literal(true).nullable().optional(),
+      /** Visionário (processo): por que pulou. */
+      skipReason: z.enum(ACTIVITY_SKIP_REASONS).nullable().optional(),
       /** A questão explicada, com o que a criança respondeu; null nas outras. */
       explained: explained.nullable(),
     })
@@ -508,10 +558,36 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
         .max(ACTIVITY_ERROR_KINDS.length)
         .nullable()
         .optional(),
-      /** Arquiteto: a estratégia e a meta por trecho que a criança escolheu. */
-      plan: z.strictObject({ strategy: planStrategy, goalMinutes: planGoal }).nullable().optional(),
+      /** Arquiteto e Visionário: a estratégia e a meta por trecho que a pessoa escolheu (e, no
+       * Visionário, o plano do dia). */
+      plan: z
+        .strictObject({
+          strategy: planStrategy,
+          goalMinutes: planGoal,
+          todaySections: planTodaySections.optional(),
+        })
+        .nullable()
+        .optional(),
       /** Arquiteto: a criança escolheu mostrar o processo; null nas provas sem processo privado. */
       processShared: z.boolean().nullable().optional(),
+      /** Visionário: o nível que a pessoa escolheu. Com `done`, o relatório é só a entrega. */
+      shareLevel: planShareLevel.nullable().optional(),
+      /** Visionário (processo): estimativas feitas e quantas na faixa certa. */
+      estimates: z.strictObject({ questions: count, inBand: count }).nullable().optional(),
+      /** Visionário (processo): em quantas questões abriu a folha de consulta. */
+      consultedQuestions: count.nullable().optional(),
+      /** Visionário (processo): as puladas por motivo e quantas acertou depois. */
+      skipReasons: z
+        .array(
+          z.strictObject({
+            reason: z.enum(ACTIVITY_SKIP_REASONS),
+            questions: count,
+            correct: count,
+          }),
+        )
+        .max(ACTIVITY_SKIP_REASONS.length)
+        .nullable()
+        .optional(),
       /** A 2ª fase da OBMEP: itens a e b corrigidos na hora, c pela nota do responsável. */
       obmep: z
         .strictObject({
@@ -605,6 +681,8 @@ export interface ActivityAssessmentStepFact {
   /** O tipo do engano de cada errada e os erros típicos da questão de número (Arquiteto). */
   readonly errorKindByChoiceId?: Readonly<Record<string, string>> | null
   readonly misreads?: readonly { readonly feedback: string; readonly kind?: string | null }[] | null
+  /** A faixa da estimativa em que a certa está (Visionário), da revisão fixada. */
+  readonly estimateBand?: number | null
   readonly response: {
     readonly result: string
     readonly submitted: boolean
@@ -625,6 +703,10 @@ export interface ActivityAssessmentStepFact {
     readonly struck?: readonly string[] | null
     /** A nota que a criança se deu no item c (Arquiteto), do estado da resposta. */
     readonly selfGrade?: number | null
+    /** Visionário: a faixa estimada, a consulta e o motivo de pular, da última resposta. */
+    readonly estimate?: number | null
+    readonly consulted?: boolean | null
+    readonly skipReason?: string | null
     /** Numérica entregue em branco (`state.blank`). */
     readonly blank?: boolean | null
   } | null
@@ -659,6 +741,9 @@ const isCheckMethod = (value: unknown): value is ActivityCheckMethod =>
   (ACTIVITY_CHECK_METHODS as readonly unknown[]).includes(value)
 const isErrorKind = (value: unknown): value is ActivityErrorKind =>
   (ACTIVITY_ERROR_KINDS as readonly unknown[]).includes(value)
+const isBand = (value: unknown): value is 0 | 1 | 2 => value === 0 || value === 1 || value === 2
+const isSkipReason = (value: unknown): value is (typeof ACTIVITY_SKIP_REASONS)[number] =>
+  (ACTIVITY_SKIP_REASONS as readonly unknown[]).includes(value)
 
 function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
   const struck = fact.response?.struck
@@ -682,6 +767,12 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
       Array.isArray(struck) && struck.length && fact.answerId
         ? struck.includes(fact.answerId)
         : null,
+    estimateInBand:
+      isBand(fact.response?.estimate) && isBand(fact.estimateBand)
+        ? fact.response.estimate === fact.estimateBand
+        : null,
+    consulted: fact.response?.consulted === true ? (true as const) : null,
+    skipReason: isSkipReason(fact.response?.skipReason) ? fact.response.skipReason : null,
   }
   const response = fact.response?.submitted ? fact.response : null
   const blank = {
@@ -791,7 +882,14 @@ function withoutEmpty<T extends object, K extends keyof T>(value: T, keys: reado
   for (const key of keys) if (copy[key] === null || copy[key] === undefined) delete copy[key]
   return copy
 }
-const ARQUITETO_QUESTION_FIELDS = ['checkMethod', 'struckCorrect', 'errorKind'] as const
+const ARQUITETO_QUESTION_FIELDS = [
+  'checkMethod',
+  'struckCorrect',
+  'errorKind',
+  'estimateInBand',
+  'consulted',
+  'skipReason',
+] as const
 
 function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
   const question = questionOutcome(fact, number)
@@ -810,37 +908,87 @@ export function activityAssessmentReport(input: {
   startedAt: string
   completedAt: string
   steps: readonly ActivityAssessmentStepFact[]
-  /** O plano do Arquiteto (`activity_assessment_plans`); ausente nas outras provas. */
+  /** O plano do Arquiteto e do Visionário (`activity_assessment_plans`); ausente nas outras provas. */
   plan?: {
     readonly strategy: string
     readonly goalMinutes: number
     readonly shareProcess: boolean
+    readonly shareLevel?: string | null
+    readonly todaySections?: number | null
   } | null
 }): ActivityAssessmentStoredReport {
+  const daFaixa = (prefix: string) =>
+    input.steps.length > 0 && input.steps.every((fact) => fact.problemFamilyKey?.startsWith(prefix))
   // O processo do Arquiteto é da criança: sem a escolha dela, o responsável não vê como conferiu,
   // o que riscou nem o que deixou para verificar. Privado por padrão, mesmo sem o plano gravado.
-  const arquiteto =
-    input.steps.length > 0 &&
-    input.steps.every((fact) => fact.problemFamilyKey?.startsWith(ARQUITETO_SIMULADO_FAMILY_PREFIX))
-  const processShared = arquiteto ? (input.plan?.shareProcess ?? false) : null
+  const arquiteto = daFaixa(ARQUITETO_SIMULADO_FAMILY_PREFIX)
+  // No Visionário a pessoa combina o que o adulto vê: só a entrega, os acertos e o tempo (o
+  // padrão) ou também o processo. E nunca o tempo de cada questão nem quem usou o Ouvir.
+  const visionario = daFaixa(VISIONARIO_SIMULADO_FAMILY_PREFIX)
+  const shareLevel = visionario ? assessmentShareLevel(input.plan) : null
+  const processShared = arquiteto
+    ? (input.plan?.shareProcess ?? false)
+    : visionario
+      ? shareLevel === 'process'
+      : null
+  if (shareLevel === 'done')
+    return ActivityAssessmentReportStoredSchema.parse({
+      format: 'assessment',
+      total: 0,
+      correct: 0,
+      wrong: 0,
+      blank: 0,
+      recorded: 0,
+      durationSeconds: 0,
+      canguru: null,
+      questions: [],
+      practice: [],
+      sections: [],
+      readQuestions: null,
+      readAloudTotal: null,
+      markedQuestions: null,
+      markedCorrect: null,
+      checkedQuestions: null,
+      checkedCorrect: null,
+      clockShownQuestions: null,
+      processShared: false,
+      shareLevel,
+      obmep: null,
+    })
+  const todaySections =
+    visionario && (input.plan?.todaySections === 1 || input.plan?.todaySections === 2)
+      ? input.plan.todaySections
+      : null
   const plan =
-    arquiteto &&
+    (arquiteto || visionario) &&
     input.plan &&
     (ASSESSMENT_PLAN_STRATEGIES as readonly string[]).includes(input.plan.strategy) &&
     (ASSESSMENT_PLAN_GOALS as readonly number[]).includes(input.plan.goalMinutes)
       ? {
           strategy: input.plan.strategy as (typeof ASSESSMENT_PLAN_STRATEGIES)[number],
           goalMinutes: input.plan.goalMinutes as (typeof ASSESSMENT_PLAN_GOALS)[number],
+          ...(visionario ? { todaySections } : {}),
         }
       : null
-  const questions = input.steps.map((fact, index) => {
-    const question = assessmentQuestion(fact, index + 1)
-    return processShared === false
-      ? withoutEmpty(
-          { ...question, flagged: null, checked: null, checkMethod: null, struckCorrect: null },
-          ['checkMethod', 'struckCorrect'] as const,
-        )
-      : question
+  const measuredQuestions = input.steps.map((fact, index) => assessmentQuestion(fact, index + 1))
+  const questions = measuredQuestions.map((question) => {
+    const semProcesso =
+      processShared === false
+        ? withoutEmpty(
+            {
+              ...question,
+              flagged: null,
+              checked: null,
+              checkMethod: null,
+              struckCorrect: null,
+              estimateInBand: null,
+              consulted: null,
+              skipReason: null,
+            },
+            ['checkMethod', 'struckCorrect', 'estimateInBand', 'consulted', 'skipReason'] as const,
+          )
+        : question
+    return visionario ? { ...semProcesso, activeSeconds: null, readAloud: null } : semProcesso
   })
   const tally = (outcome: ActivityAssessmentQuestionOutcome) =>
     questions.filter((question) => question.outcome === outcome).length
@@ -857,6 +1005,27 @@ export function activityAssessmentReport(input: {
   const reads = questions.flatMap((question) =>
     question.readAloud === null ? [] : [question.readAloud],
   )
+  // O jogo do Básico de cada aula com erro (Arquiteto e Visionário); várias aulas levam ao mesmo
+  // jogo: fica a primeira.
+  const jogos = (
+    jogoDaAula: (aula: number) => number | null,
+    parada: (jogo: number) => Readonly<{ title: string; home: string }> | null,
+  ) =>
+    lessons.reduce<{ lesson: number; game: number; title: string; skill: null; home: string }[]>(
+      (list, lesson) => {
+        const game = jogoDaAula(lesson)
+        const stop = game ? parada(game) : null
+        if (game && stop && !list.some((item) => item.game === game))
+          list.push({ lesson, game, title: stop.title, skill: null, home: stop.home })
+        return list
+      },
+      [],
+    )
+  const comCampo = <K extends 'estimateInBand' | 'consulted' | 'skipReason'>(campo: K) =>
+    questions.some((question) => {
+      const value = (question as Partial<Record<K, unknown>>)[campo]
+      return value !== null && value !== undefined
+    })
   return ActivityAssessmentReportStoredSchema.parse(
     withoutEmpty(
       {
@@ -879,24 +1048,18 @@ export function activityAssessmentReport(input: {
         ),
         questions,
         practice: arquiteto
-          ? lessons.reduce<
-              { lesson: number; game: number; title: string; skill: null; home: string }[]
-            >((list, lesson) => {
-              const game = jogoDaAulaDoArquiteto(lesson)
-              const stop = game ? paradaDoJogoDoArquiteto(game) : null
-              // Várias aulas levam ao mesmo jogo: fica a primeira.
-              if (game && stop && !list.some((item) => item.game === game))
-                list.push({ lesson, game, title: stop.title, skill: null, home: stop.home })
-              return list
-            }, [])
-          : lessons.flatMap((lesson) => {
-              const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
-              return stop?.home
-                ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
-                : []
-            }),
-        sections: assessmentSections(questions.length).map((section) => {
-          const part = questions.slice(section.from - 1, section.to)
+          ? jogos(jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
+          : visionario
+            ? jogos(jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
+            : lessons.flatMap((lesson) => {
+                const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
+                return stop?.home
+                  ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
+                  : []
+              }),
+        // O tempo do trecho sai da medição de cada questão, antes de o Visionário escondê-la.
+        sections: assessmentSections(measuredQuestions.length).map((section) => {
+          const part = measuredQuestions.slice(section.from - 1, section.to)
           return {
             ...section,
             activeSeconds: part.every((question) => question.activeSeconds !== null)
@@ -952,6 +1115,32 @@ export function activityAssessmentReport(input: {
           : null,
         plan,
         processShared,
+        shareLevel,
+        estimates: comCampo('estimateInBand')
+          ? {
+              questions: questions.filter(
+                (question) => typeof question.estimateInBand === 'boolean',
+              ).length,
+              inBand: questions.filter((question) => question.estimateInBand === true).length,
+            }
+          : null,
+        consultedQuestions: comCampo('consulted')
+          ? questions.filter((question) => question.consulted === true).length
+          : null,
+        skipReasons: comCampo('skipReason')
+          ? ACTIVITY_SKIP_REASONS.flatMap((reason) => {
+              const list = questions.filter((question) => question.skipReason === reason)
+              return list.length
+                ? [
+                    {
+                      reason,
+                      questions: list.length,
+                      correct: list.filter((question) => question.outcome === 'correct').length,
+                    },
+                  ]
+                : []
+            })
+          : null,
         obmep: obmepSecondPhaseScore(
           questions.map((question, index) => ({
             problemFamilyKey: input.steps[index]?.problemFamilyKey ?? null,
@@ -960,7 +1149,17 @@ export function activityAssessmentReport(input: {
           })),
         ),
       },
-      ['checkMethods', 'struckCorrectQuestions', 'errorKinds', 'plan', 'processShared'] as const,
+      [
+        'checkMethods',
+        'struckCorrectQuestions',
+        'errorKinds',
+        'plan',
+        'processShared',
+        'shareLevel',
+        'estimates',
+        'consultedQuestions',
+        'skipReasons',
+      ] as const,
     ),
   )
 }

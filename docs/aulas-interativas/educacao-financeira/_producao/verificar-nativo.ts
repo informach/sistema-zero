@@ -39,6 +39,7 @@ const games = new Map([
   ['educacao-financeira-arquiteto-avancado', 48],
   ['educacao-financeira-visionario-basico', 48],
   ['educacao-financeira-visionario-intermediario', 48],
+  ['educacao-financeira-visionario-avancado', 48],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -118,6 +119,9 @@ for (const library of catalog.libraries) {
           for (const values of solution.accepted) {
             const play = {
               mechanic: solution.mechanic,
+              ...(solution.mechanic === 'fin_visionario' && solution.investigation !== undefined
+                ? { investigation: solution.investigation }
+                : {}),
               values,
               reason: solution.reason,
               proving: solution.reason >= 0,

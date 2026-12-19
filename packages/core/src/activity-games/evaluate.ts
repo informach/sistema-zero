@@ -149,6 +149,18 @@ export function evaluateFaiscaGame(
           summary,
           ['justificar'],
         )
+      if (
+        config.mechanic === 'fin_visionario' &&
+        config.tier === 'avancado' &&
+        config.round === 3 &&
+        (play.mechanic !== 'fin_visionario' ||
+          solution.mechanic !== 'fin_visionario' ||
+          play.investigation === undefined ||
+          play.investigation !== solution.investigation)
+      )
+        return notYet('Investigue a mudança e registre um teste antes de concluir.', summary, [
+          'justificativa',
+        ])
       if (play.reason !== solution.reason)
         return notYet(
           scene.cue ||

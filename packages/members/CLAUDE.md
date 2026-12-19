@@ -1,12 +1,12 @@
 # CLAUDE.md — @sistemazero/members
 
-## Os jogos do Estúdio na área do responsável (18/12/2026, galeria do Estúdio da Faísca, migration 0341)
+## Os jogos do Estúdio na área do responsável (18/12/2026, galeria do Estúdio da Faísca, migration 0342)
 
 Decisões dela: o "Tirar daqui" da criança ESCONDE o jogo (uma marca), o responsável pode "Trazer
 de volta" por 30 dias (o mesmo jogo reaparece) e só depois o aparelho da criança apaga de vez; o
 nome novo que o responsável escolhe vale na próxima vez que a criança abrir o Estúdio (o aparelho
 dela renomeia como dona: o adulto nunca grava nas criações da criança).
-- **Tabela** `studio_game_marks` (0341, gerada; a 0340 da staging é outra): id, perfil, `item_id` (o id do projeto), `kind`
+- **Tabela** `studio_game_marks` (0342, gerada; a 0340 e a 0341 da staging são outras): id, perfil, `item_id` (o id do projeto), `kind`
   (`removed`, que a criança grava; `rename`, que o responsável grava), `name` (o nome quando saiu ou
   o nome novo, até 60 no `rename`), `created_by`, datas e `resolution` (`restored`/`deleted` no
   `removed`; `applied`/`replaced`/`canceled` no `rename`, CHECK). Uma marca ABERTA por perfil, jogo
@@ -30,6 +30,20 @@ dela renomeia como dona: o adulto nunca grava nas criações da criança).
   `created_by` da conta purgada); na junção fica em S, com os jogos.
 - Testes: `tests/unit/guardian-studio-games.test.ts`, o caso novo de
   `tests/integration/guardian-creations-routes.test.ts` e as coberturas de exclusão e junção.
+
+## O nível do adulto e o plano do dia do Simulado do Visionário (18/12/2026, migration 0341)
+
+- `activity_assessment_plans` ganhou `share_level` (done|scores|process; nulo = não escolheu) e
+  `today_sections` (1|2; nulo = a prova toda), com CHECK. Gravar `shareLevel` atualiza
+  `share_process` (= `process`); gravar `shareProcess` (Arquiteto) zera o nível. O plano do dia só
+  muda com a prova aberta (409 depois de entregar); o nível, também depois.
+- O SQL de `assessmentReports` lê os campos novos, o apoio (`estimate`, `consulted`, `skipReason`) e
+  a `estimateBand` da revisão; quem corta pelo nível é o core. Com `done`, o histórico do responsável
+  sai com `correctItems`/`recordedExplanations` nulos e a soma por habilidade do responsável
+  (`report(..., 'guardian')`) não conta a prova. A visão da própria pessoa não muda.
+- Avaliador `activity-interactions-v14`.
+- Testes: `tests/unit/activity-assessment-plan.test.ts` e o caso do Visionário em
+  `tests/db/activity-assessment-plans.test.ts`.
 
 ## O plano da prova e o processo privado do Simulado do Arquiteto (18/12/2026, migration 0339)
 

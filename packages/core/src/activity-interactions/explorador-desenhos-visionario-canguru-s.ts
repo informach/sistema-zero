@@ -1,0 +1,36 @@
+/**
+ * Desenhos da prova do Visionário (Canguru S, 3º ano). Os ids começam com `vcs-` para não colidir com
+ * os das outras faixas nem com os das outras provas do Visionário.
+ */
+export const VISIONARIO_DESENHOS_CANGURU_S = [
+  'vcs-notas',
+  'vcs-parcelas',
+  'vcs-relogio',
+  'vcs-grafico-ponto',
+  'vcs-polinomio',
+  'vcs-dobras',
+  'vcs-casas',
+  'vcs-cubo',
+  'vcs-dados',
+  'vcs-algarismos',
+  'vcs-faixas',
+  'vcs-frutas',
+  'vcs-remedio',
+  'vcs-pilha',
+  'vcs-farol',
+  'vcs-maquete',
+  'vcs-pontos-circulo',
+  'vcs-grupos',
+  'vcs-urna',
+  'vcs-roda-dagua',
+  'vcs-pesquisas',
+  'vcs-drone',
+  'vcs-bebe',
+  'vcs-hanoi',
+  'vcs-camaleoes',
+  'vcs-figurinhas',
+  'vcs-resto',
+  'vcs-vertice',
+  'vcs-rio',
+  'vcs-festa',
+] as const satisfies readonly string[]

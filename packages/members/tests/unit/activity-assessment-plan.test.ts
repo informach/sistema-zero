@@ -25,7 +25,9 @@ function fakes(options: { assessment?: boolean; open?: boolean } = {}) {
       if (options.assessment === false)
         throw new ActivityAssessmentPlanClosedError('Esta atividade não é uma prova.')
       if (
-        (input.strategy !== undefined || input.goalMinutes !== undefined) &&
+        (input.strategy !== undefined ||
+          input.goalMinutes !== undefined ||
+          input.todaySections !== undefined) &&
         options.open === false
       )
         throw new ActivityAssessmentPlanClosedError()
@@ -34,7 +36,15 @@ function fakes(options: { assessment?: boolean; open?: boolean } = {}) {
         attemptId,
         strategy: input.strategy ?? before?.strategy ?? 'two_passes',
         goalMinutes: input.goalMinutes ?? before?.goalMinutes ?? 38,
-        shareProcess: input.shareProcess ?? before?.shareProcess ?? false,
+        shareProcess:
+          input.shareLevel !== undefined
+            ? input.shareLevel === 'process'
+            : (input.shareProcess ?? before?.shareProcess ?? false),
+        shareLevel:
+          input.shareLevel ??
+          (input.shareProcess !== undefined ? null : (before?.shareLevel ?? null)),
+        todaySections:
+          input.todaySections !== undefined ? input.todaySections : (before?.todaySections ?? null),
         updatedAt: at,
       }
       rows.set(attemptId, row)
@@ -69,6 +79,8 @@ describe('o plano da prova do Arquiteto', () => {
       strategy: 'two_passes',
       goalMinutes: 38,
       shareProcess: false,
+      shareLevel: null,
+      todaySections: null,
       updatedAt: NOW.toISOString(),
     })
     expect(checks()).toBe(1)
@@ -104,6 +116,38 @@ describe('o plano da prova do Arquiteto', () => {
     )
     await expect(service.write(input, ATTEMPT, { shareProcess: true })).rejects.toBeInstanceOf(
       ActivityAssessmentPlanClosedError,
+    )
+  })
+})
+
+describe('o plano da prova do Visionário: o nível do adulto e o plano do dia', () => {
+  test('grava o plano do dia e o nível; o nível mantém o processo em sincronia', async () => {
+    const { service } = fakes()
+    expect((await service.write(input, ATTEMPT, { todaySections: 2 })).todaySections).toBe(2)
+    const processo = await service.write(input, ATTEMPT, { shareLevel: 'process' })
+    expect(processo).toMatchObject({ shareLevel: 'process', shareProcess: true, todaySections: 2 })
+    const so = await service.write(input, ATTEMPT, { shareLevel: 'done' })
+    expect(so).toMatchObject({ shareLevel: 'done', shareProcess: false })
+    expect((await service.write(input, ATTEMPT, { todaySections: null })).todaySections).toBeNull()
+  })
+
+  test('recusa nível e processo juntos, e plano do dia fora da régua', async () => {
+    const { service } = fakes()
+    for (const body of [
+      { shareLevel: 'process', shareProcess: true },
+      { todaySections: 3 },
+      { shareLevel: 'tudo' },
+    ])
+      await expect(service.write(input, ATTEMPT, body)).rejects.toThrow('Plano inválido')
+  })
+
+  test('depois de entregar, o nível muda e o plano do dia não', async () => {
+    const { service } = fakes({ open: false })
+    await expect(service.write(input, ATTEMPT, { todaySections: 1 })).rejects.toBeInstanceOf(
+      ActivityAssessmentPlanClosedError,
+    )
+    expect((await service.write(input, ATTEMPT, { shareLevel: 'scores' })).shareLevel).toBe(
+      'scores',
     )
   })
 })

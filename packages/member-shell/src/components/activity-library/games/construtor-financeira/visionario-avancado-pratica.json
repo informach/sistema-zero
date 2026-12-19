@@ -1,0 +1,447 @@
+{
+  "quizVA": [
+    [
+      "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?",
+      "Não; é preciso somar o valor de cada nota.",
+      "Sim; a maior quantidade de notas sempre vale mais.",
+      "Sim; toda nota tem o mesmo valor.",
+      "Quantidade de cédulas e valor monetário são grandezas distintas."
+    ],
+    [
+      "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?",
+      "Não; emitir CDB e decidir a meta da Selic são funções diferentes.",
+      "Sim; o banco com maior taxa define a meta.",
+      "Sim; toda instituição financeira tem essa função.",
+      "A meta da Selic é decidida pelo Copom no Banco Central."
+    ],
+    [
+      "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?",
+      "Comparar o conjunto com comprar apenas o que atende ao objetivo.",
+      "Aceitar porque o brinde elimina qualquer custo.",
+      "Usar o limite do cartão como nova renda.",
+      "O custo de uma oferta inclui o conjunto e aquilo a que se renuncia."
+    ],
+    [
+      "A personagem tem R$ 1.020 e já comprometeu R$ 510. Uma nova compra custa R$ 515. Sem nova entrada, qual conclusão vale?",
+      "Faltam 5 para essa nova compra.",
+      "O dinheiro comprometido pode ser usado de novo.",
+      "A compra cabe porque o valor inicial era maior.",
+      "Depois do compromisso restam 510; a nova compra supera esse valor em 5."
+    ],
+    [
+      "O pacote de 2 itens custa 69 reais; uma unidade custa 35. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
+      "Comprar uma unidade gasta 35 reais; o menor preço por item do pacote não reduz esse desembolso.",
+      "O pacote é obrigatório porque tem menor preço por unidade.",
+      "O item extra não consome dinheiro do orçamento.",
+      "O pacote custa 69, que é maior que 35. A necessidade é de apenas uma unidade."
+    ],
+    [
+      "O plano atingia uma meta de 100 com 20 iniciais e depósitos de 20. O preço aumentou 20, e os depósitos ficaram iguais. O que o plano exige?",
+      "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.",
+      "Manter a conclusão anterior porque a vontade não mudou.",
+      "Tratar o aumento de preço como juro recebido.",
+      "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
+    ],
+    [
+      "Duas coleções têm 80 e 160 itens. Separamos metade de cada uma. Qual comparação está correta?",
+      "As metades são 40 e 80; a segunda tem o dobro de itens.",
+      "As duas metades têm o mesmo número porque ambas são 50%.",
+      "A porcentagem aumenta só porque a coleção é maior.",
+      "A relação metade fica igual, mas a base da segunda coleção é o dobro."
+    ],
+    [
+      "Um item de R$ 100,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?",
+      96,
+      null,
+      null,
+      "Multiplique por 1,20 e depois por 0,80. O desconto é de R$ 24 sobre R$ 120."
+    ],
+    [
+      "Um capital chegou a R$ 130,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
+      100,
+      null,
+      null,
+      "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
+    ],
+    [
+      "Um capital chegou a R$ 133,10 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
+      100,
+      null,
+      null,
+      "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
+    ],
+    [
+      "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?",
+      "A disponibilidade para a despesa e as condições completas das alternativas.",
+      "Só o menor total, ignorando a despesa de amanhã.",
+      "Somente o valor da menor parcela anunciada.",
+      "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
+    ],
+    [
+      "No mesmo período, o saldo líquido rende 10% e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?",
+      4.76,
+      null,
+      null,
+      "Divida o fator do retorno pelo fator da inflação e subtraia 1. A diferença simples é uma aproximação."
+    ],
+    [
+      "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?",
+      "Não; risco e custos podem compor a taxa do empréstimo.",
+      "Sim; nenhum contrato pode ter taxa própria.",
+      "Sim; a Selic é o limite de toda taxa contratada.",
+      "A referência de juros não é a taxa obrigatória de todo empréstimo."
+    ],
+    [
+      "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?",
+      "Não; precisamos separar variação de preços e de volume.",
+      "Sim; valores nominais e quantidades sempre crescem igual.",
+      "Sim; preços nunca afetam medidas em reais.",
+      "O valor nominal pode variar por volume, preços ou ambos."
+    ],
+    [
+      "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+      "Não; finalidade, prazo, acesso e riscos precisam ser comparados.",
+      "Sim; há um produto melhor para todo mundo.",
+      "Sim; só a taxa anunciada determina a escolha.",
+      "A adequação depende da situação e das condições."
+    ],
+    [
+      "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?",
+      "Proteção de crédito não elimina automaticamente perda de mercado.",
+      "Toda garantia mantém qualquer preço fixo.",
+      "Oscilação de preço é sempre inadimplência do emissor.",
+      "Crédito e mercado são fontes diferentes de risco."
+    ],
+    [
+      "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?",
+      "Não; a venda antecipada pode ter preço diferente.",
+      "Sim; renda fixa impede qualquer oscilação.",
+      "Sim; a data da venda não importa.",
+      "A regra contratada e o preço de saída antecipada são aspectos distintos."
+    ],
+    [
+      "Uma aplicação rende 100% de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?",
+      "A regra é conhecida, mas o rendimento nominal futuro depende da referência.",
+      "O retorno futuro é exatamente 100% do capital.",
+      "O retorno não tem regra contratada.",
+      "O percentual multiplica a referência; ele não informa sozinho o percentual sobre o capital."
+    ],
+    [
+      "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?",
+      "A regra depende do cenário e da data dos depósitos.",
+      "A frase só erra porque poupança é ação de empresa.",
+      "Não existe; toda regra financeira é imutável.",
+      "As condições e o patamar da Selic precisam ser considerados."
+    ],
+    [
+      "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?",
+      "As regras específicas de cada título, pois não são automaticamente iguais.",
+      "Nada; todos têm o mesmo fluxo e acesso.",
+      "Só a cor do anúncio.",
+      "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas."
+    ],
+    [
+      "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?",
+      "RDC se liga à cooperativa; CDB ao banco emissor.",
+      "Ambos são índices de inflação.",
+      "RDC é sempre uma ação estrangeira.",
+      "Identificar o emissor e a natureza do compromisso esclarece as siglas."
+    ],
+    [
+      "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
+      "Não; os créditos cobertos são somados nesse conglomerado.",
+      "Sim; cada produto cria um limite novo.",
+      "Sim; trocar o nome do produto elimina o teto.",
+      "É necessário considerar o conjunto e também as demais regras de cobertura."
+    ],
+    [
+      "Uma participação pagou 6 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?",
+      "A distribuição sozinha não demonstra o retorno total.",
+      "A distribuição prova lucro total de 6.",
+      "A distribuição impede perda na venda.",
+      "O retorno total depende também da variação de preço e dos custos aplicáveis."
+    ],
+    [
+      "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?",
+      "FII e Fiagro.",
+      "CDB e saldo de cartão.",
+      "IPCA e limite de crédito.",
+      "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
+    ],
+    [
+      "Você aplicou R$ 100 e o saldo bruto chegou a R$ 112. Há uma tarifa de R$ 4. No mesmo período, a cesta de R$ 100 passou a custar R$ 106. Qual foi o ganho real líquido, em porcentagem, com duas casas decimais?",
+      1.89,
+      null,
+      null,
+      "O saldo líquido de R$ 108 compra 108 ÷ 106 cestas. O ganho real é de cerca de 1,89%."
+    ],
+    [
+      "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?",
+      "A taxa e as datas de cada fluxo, com uma data de referência.",
+      "Só contar o número de parcelas.",
+      "Afirmar que os totais iguais tornam todas as condições iguais.",
+      "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
+    ],
+    [
+      "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?",
+      "Interromper e verificar por um canal oficial, sem entregar o código.",
+      "Usar outro código pessoal para testar.",
+      "Enviar o código para não perder a oferta.",
+      "Código e urgência não devem substituir verificação; o estudo não exige transação real."
+    ],
+    [
+      "Depois de acertar um exemplo conhecido, como conferir compreensão?",
+      "Resolver uma situação nova e explicar o critério usado.",
+      "Medir apenas a velocidade do clique.",
+      "Repetir a letra da mesma questão.",
+      "Aplicar em outra situação ajuda a distinguir compreensão e memorização."
+    ],
+    [
+      "Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem necessariamente a mesma função?",
+      "Não. Supervisão e oferta de serviços são funções diferentes.",
+      "CVM é um índice de inflação.",
+      "Todo serviço financeiro tem exatamente o mesmo supervisor.",
+      "CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios."
+    ],
+    [
+      "Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?",
+      "Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.",
+      "TR é o nome de uma empresa de energia.",
+      "Todo percentual mede inflação.",
+      "TR significa Taxa Referencial; CDI e IPCA têm outras funções."
+    ],
+    [
+      "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
+      "Não. É preciso separar aporte novo e rendimento.",
+      "O hábito de poupar obriga usar uma caderneta.",
+      "Liquidez garante todo rendimento de um ciclo incompleto.",
+      "Poder retirar não significa receber integralmente um ciclo ainda não encerrado."
+    ],
+    [
+      "Um título IPCA+ é vendido antes do vencimento. O nome garante um preço de venda sempre crescente?",
+      "Não. A venda antecipada pode ter oscilação de preço.",
+      "O nome IPCA+ significa participação societária.",
+      "Todo título público paga dividendos de uma empresa.",
+      "Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa."
+    ],
+    [
+      "Um pagamento mensal devolve parte do investimento e inclui rendimentos. Podemos chamar tudo de juro perpétuo?",
+      "Não. O fluxo inclui devolução do capital e tem duração prevista.",
+      "Os dois pagam juros para sempre sem devolver capital.",
+      "Educa+ garante matrícula em qualquer faculdade.",
+      "Educa+ organiza pagamentos por cinco anos; RendA+, por vinte anos, a partir de uma data."
+    ],
+    [
+      "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?",
+      "Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
+      "Reserva é um índice da bolsa.",
+      "Produtos com nomes parecidos têm todas as regras idênticas.",
+      "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso."
+    ],
+    [
+      "Um produto tem o nome de um setor econômico. Isso dispensa conhecer emissor, prazo e regra?",
+      "Não. O setor ligado ao título não substitui as condições do produto.",
+      "Comprar LCI é comprar diretamente uma casa.",
+      "LCA significa tornar-se dono de uma fazenda.",
+      "LCI se liga ao setor imobiliário; LCA, ao agronegócio, como títulos de instituições financeiras."
+    ],
+    [
+      "Um material usa FGC e FGCoop como nomes intercambiáveis. Qual revisão precisa fazer?",
+      "Distinguir os mecanismos e consultar as regras de cada um.",
+      "RDC e RDB são a mesma sigla.",
+      "FGCoop é o nome de uma ação de banco.",
+      "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop."
+    ],
+    [
+      "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
+      "Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
+      "Um logotipo elimina qualquer limite de cobertura.",
+      "Tudo que aparece no aplicativo de banco tem FGC.",
+      "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+    ],
+    [
+      "Um fundo recebeu rendimento no mês anterior. Isso prova que distribuirá sempre o mesmo valor?",
+      "Não. Uma distribuição passada não cria uma promessa de valor fixo futuro.",
+      "FII é uma taxa de inflação.",
+      "Fiagro é uma poupança com renda fixa garantida.",
+      "FII se liga a ativos imobiliários; Fiagro, às cadeias do agronegócio."
+    ],
+    [
+      "Um certificado representa um ativo do exterior. Podemos deduzir todos os riscos apenas pela sigla BDR?",
+      "Não. As características dependem do ativo representado e das condições.",
+      "Todo BDR é uma conta corrente.",
+      "Todo ETF investe somente em uma ação.",
+      "ETF busca acompanhar um índice; BDR representa ativo do exterior negociado por certificado no Brasil."
+    ],
+    [
+      "Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês?",
+      "Não. A distribuição observada não é promessa de pagamento fixo futuro.",
+      "Dividendo é juro fixo garantido mensalmente.",
+      "O preço de venda sozinho sempre mostra todo retorno.",
+      "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes."
+    ],
+    [
+      "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
+      "Colocar taxas e condições no mesmo período antes de comparar.",
+      "Comparar só os números, pois o símbolo % elimina a diferença de período.",
+      "Somar as duas taxas e atribuir o resultado a qualquer poupança.",
+      "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas."
+    ],
+    [
+      "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
+      "Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.",
+      "Os R$ 250.000 sempre são somados sem considerar indenizações anteriores.",
+      "Cada novo produto reinicia automaticamente os quatro anos e o milhão.",
+      "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos."
+    ],
+    [
+      "Uma meta de R$ 1.800 tem R$ 200 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",
+      "R$ 134",
+      "R$ 133",
+      "R$ 150",
+      "Faltam R$ 1.600. Doze vezes R$ 133 dão R$ 1.596. Arredonde o aporte para cima."
+    ],
+    [
+      "R$ 1.000 rendem 1% ao mês durante seis meses, sem aportes. Quanto os juros compostos superam os simples?",
+      "R$ 1,52",
+      "R$ 61,52",
+      "R$ 60",
+      "O montante composto é R$ 1.061,52 e o simples é R$ 1.060. Compare a diferença."
+    ],
+    [
+      "Na primeira cesta, 60% do gasto sobe 10% e os outros 40% caem 5%. Qual é a variação do custo?",
+      "Alta de 4%",
+      "Alta de 2,5%",
+      "Alta de 5%",
+      "O primeiro grupo soma 6 pontos percentuais. O segundo retira 2."
+    ],
+    [
+      "O projeto precisa de R$ 950 no mês 4. O resgate de R$ 1.050 só é permitido no mês 6. O que falta?",
+      "Acesso ao valor no prazo.",
+      "Apenas R$ 100.",
+      "Nada. O valor supera a meta.",
+      "O valor seria suficiente, mas o recurso chega dois meses tarde."
+    ],
+    [
+      "Para obter 1.600 g úteis, A entrega 675 g por R$ 12 e B entrega 800 g por R$ 15. O frete por pedido é R$ 4 em A e R$ 8 em B. Qual custa menos?",
+      "B, por R$ 2.",
+      "A, por R$ 3.",
+      "Mesmo custo.",
+      "A exige três pacotes e custa R$ 40. B exige dois e custa R$ 38."
+    ],
+    [
+      "Uma participação de R$ 1.000 sobe 10% e depois cai 5%. Qual é o retorno total, sem outros movimentos?",
+      "4,5%",
+      "5%",
+      "15%",
+      "A queda retira R$ 55 dos R$ 1.100. Sobram R$ 1.045. O ganho é de R$ 45 sobre R$ 1.000."
+    ]
+  ],
+  "fontesVA": {
+    "2": [
+      "Tabela do banco",
+      "Comunicado do Copom",
+      "Uma oferta mostra a taxa do banco. Quem estabelece a meta nacional?"
+    ],
+    "13": [
+      "Anúncio da taxa",
+      "Demonstrativo do custo total",
+      "A taxa anunciada deixa de fora possíveis tarifas, seguros e impostos."
+    ],
+    "15": [
+      "Ranking do último mês",
+      "Prazos de resgate",
+      "Um bom mês não informa quando o dinheiro estará disponível."
+    ],
+    "16": [
+      "Histórico de preços",
+      "Registro de vencimento e pagamento",
+      "Uma queda de preço, sozinha, não prova que uma dívida deixou de ser paga."
+    ],
+    "17": [
+      "Taxa prometida no vencimento",
+      "Custo de compra e oferta atual",
+      "A taxa vale nas condições contratadas. A venda de hoje depende do preço de recompra."
+    ],
+    "19": [
+      "Saldo deste mês",
+      "Data do depósito e regra vigente",
+      "O saldo de uma conta pode incluir novos depósitos e retiradas."
+    ],
+    "20": [
+      "Resumo de outro ano",
+      "Fichas datadas dos títulos",
+      "A regra pode ter mudado. Confira a data e quais títulos foram consultados."
+    ],
+    "21": [
+      "Tela do aplicativo",
+      "Contrato de emissão",
+      "O aplicativo distribui o produto. Procure quem assume a obrigação de pagar."
+    ],
+    "24": [
+      "Nome comercial do fundo",
+      "Composição atual da carteira",
+      "O nome do fundo pode continuar igual enquanto os ativos mudam."
+    ],
+    "27": [
+      "Perfil de quem enviou",
+      "Canal oficial aberto por você",
+      "Nome, foto e marca podem ser copiados. Evite links enviados na mensagem."
+    ],
+    "28": [
+      "Mesma conta já resolvida",
+      "Problema com outra incógnita",
+      "Repetir uma conta pronta pode esconder uma dúvida sobre a base do percentual."
+    ],
+    "29": [
+      "Faixa de lucro anunciada",
+      "Atribuições do supervisor",
+      "Uma projeção de lucro não diz quem avalia a adequação da oferta."
+    ],
+    "32": [
+      "Índice do último mês",
+      "Proposta de recompra",
+      "A inflação de um mês não determina sozinha o preço de saída hoje."
+    ],
+    "33": [
+      "Valor total do depósito",
+      "Composição da parcela",
+      "O depósito reúne capital devolvido e rendimento. É preciso separá-los."
+    ],
+    "34": [
+      "Taxa anual do título",
+      "Calendário de crédito do resgate",
+      "Rentabilidade não garante dinheiro disponível na data da conta."
+    ],
+    "35": [
+      "Setor financiado",
+      "Datas de liberação",
+      "O setor ajuda a interpretar a sigla. Qual informação resolve a questão do prazo?"
+    ],
+    "36": [
+      "Nome da instituição",
+      "Natureza do produto e cobertura",
+      "A mesma instituição pode oferecer produtos com proteções diferentes."
+    ],
+    "38": [
+      "Projeção de distribuição",
+      "Comprovante de crédito",
+      "Uma projeção pode orientar o plano. Ela não comprova a entrada no caixa."
+    ],
+    "39": [
+      "Cotação de outro BDR",
+      "Emissor e ativo representado",
+      "Empresas diferentes têm exposições diferentes. Qual delas perdeu receita?"
+    ],
+    "40": [
+      "Preço de hoje da ação",
+      "Aviso de pagamento e posição elegível",
+      "O preço de negociação e o valor distribuído por ação são dados distintos."
+    ]
+  },
+  "filmLines": [
+    "Planeje a mostra de cinema. Escolha a sala, o preço e o público esperado. Guarde duas propostas para comparar.",
+    "Simule uma queda de público. Confira a receita, os custos e a reserva. Teste também um atraso no repasse dos ingressos.",
+    "Escolha uma proposta. Defenda sua decisão com um número e diga quando mudaria de plano."
+  ]
+}

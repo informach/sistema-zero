@@ -11,6 +11,23 @@ raiz (`data-sz-faixa-plataforma`), rota de ferramenta e nenhum jogo aberto (`wor
 agora em `@sistemazero/ui/faixa-faisca.css` (o `globals.css` importa antes do `faisca.css`). Testes:
 o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/faisca-home.test.tsx`.
 
+## O Simulado do Visionário no Kids (18/12/2026)
+
+- `components/kids/visionario/simulado.ts`: `ehSimuladoDoVisionario(content)` = faixa
+  `visionario`, modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Arquiteto:
+  `SimuladoDoVisionarioNaTentativa` e `SimuladoDoVisionarioNaFicha` (`visionario/simulado-tela.tsx`,
+  a mesma tela cheia do Arquiteto, com `faixa="visionario"`, o plano pela rota e
+  `viewerId`/`gravarFala`).
+- `lib/simulado-treino.ts`: `jogosDoVisionarioBasico()` pelo catálogo leve
+  `construtor/matematica/catalogo-visionario.ts` (o nível `visionario-basico`), pelo mesmo
+  `jogosDoBasicoPorJogo` do Arquiteto. `mapa.tsx` manda `jogo` também no `visionario-basico`, e
+  `public/mat-construtor/visionario-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva`
+  (com o plano do dia) e `visionario/obmep-3-fase-1` etc. quando o `.v2.json` existir.
+- Testes: `tests/visionario-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
+  `tests/simulado-visionario-tela.test.tsx` + `fixtures/simulado-visionario.fixture.tsx` (plano do
+  dia, consulta, estimativa e motivo no apoio, item c com os rótulos e o Falar, resultado com o
+  nível, Investigue e Treinar no mapa, ficha; processo isolado).
 
 ## O Simulado do Arquiteto no Kids (18/12/2026)
 

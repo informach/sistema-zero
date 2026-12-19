@@ -38,6 +38,34 @@ function questionTime(seconds: number) {
   return seconds < 60 ? `${seconds} s` : `cerca de ${duration(seconds)}`
 }
 
+/** Por que pulou (Visionário), na 3ª pessoa. */
+const MOTIVO_DE_PULAR: Readonly<Record<string, string>> = {
+  start: 'não sabia por onde começar',
+  long: 'a conta era longa',
+  think: 'quis pensar mais',
+  none: 'só pulou',
+}
+
+/** Como a pessoa fez a questão (Visionário, nível "também o processo"): uma linha curta. */
+function comoFez(question: ActivityAssessmentQuestion) {
+  return [
+    question.checkMethod
+      ? ACTIVITY_CHECK_METHOD_LABELS[question.checkMethod].toLowerCase()
+      : question.flagged
+        ? 'ficou de verificar'
+        : '',
+    typeof question.estimateInBand === 'boolean'
+      ? question.estimateInBand
+        ? 'estimou na faixa'
+        : 'estimou fora da faixa'
+      : '',
+    question.consulted ? 'abriu a consulta' : '',
+    question.skipReason ? `pulou (${MOTIVO_DE_PULAR[question.skipReason]}) e voltou` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
 /** O "sem medição" das respostas de antes do relógio (o traço é só visual). */
 function NotMeasured() {
   return (
@@ -287,7 +315,23 @@ export function ActivityAssessmentReportView({
   /** Só na área do responsável: marcar a nota do item c. */
   grading?: AssessmentGrading
 }) {
+  // Visionário, "só que fez a prova": o adulto vê a entrega e nada mais.
+  if (report.shareLevel === 'done')
+    return (
+      <div className="flex flex-col gap-2 pt-3">
+        <p className="text-sm font-semibold">Prova entregue.</p>
+        <p className="text-sm">
+          A pessoa escolheu mostrar só que fez a prova: os acertos, os enganos e como ela fez ficam
+          com ela. Ela pode mudar essa escolha quando quiser.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          O que ajuda: perguntar como foi e o que achou difícil, se ela quiser contar, e combinar o
+          tempo e o lugar da próxima prova.
+        </p>
+      </div>
+    )
   const simulado = report.format === 'explorador_simulado'
+  const visionario = report.shareLevel === 'scores' || report.shareLevel === 'process'
   const explained = report.questions.flatMap((question) =>
     question.explained ? [{ question, explained: question.explained }] : [],
   )
@@ -295,10 +339,13 @@ export function ActivityAssessmentReportView({
   const processo = arquiteto && report.processShared === true
   const inventor =
     !arquiteto && (report.checkedQuestions !== null || report.clockShownQuestions !== null)
-  // Prova feita antes da medição: sem o quadro do tempo nem as colunas (seriam só traços).
+  // Prova feita antes da medição: sem o quadro do tempo nem as colunas (seriam só traços). No
+  // Visionário o tempo é só por trecho: o de cada questão e o Ouvir nunca chegam ao adulto.
   const measured =
     report.readQuestions !== null ||
-    report.questions.some((question) => question.activeSeconds !== null)
+    report.questions.some((question) => question.activeSeconds !== null) ||
+    (visionario && report.sections.some((section) => section.activeSeconds !== null))
+  const colunasDeTempo = measured && !visionario
   return (
     <div className="flex flex-col gap-4 pt-3">
       <dl className="grid gap-3 sm:grid-cols-3">
@@ -378,6 +425,9 @@ export function ActivityAssessmentReportView({
                 ? 'Fez em duas voltas: primeiro as que sabia, depois as que ficaram'
                 : 'Fez na ordem, uma de cada vez'}
               , com a meta de {report.plan.goalMinutes} min por trecho.
+              {report.plan.todaySections
+                ? ` Planejou ${report.plan.todaySections === 1 ? '1 trecho' : '2 trechos'} por dia.`
+                : ''}
             </p>
           ) : null}
           {report.errorKinds?.length ? (
@@ -415,7 +465,31 @@ export function ActivityAssessmentReportView({
                     : `Riscou a alternativa certa em ${report.struckCorrectQuestions}: vale rever o critério que usou para descartar.`}
                 </p>
               ) : null}
+              {report.estimates ? (
+                <p className="text-sm">
+                  Estimou antes da conta em {report.estimates.questions}: acertou a faixa em{' '}
+                  {report.estimates.inBand}.
+                </p>
+              ) : null}
+              {typeof report.consultedQuestions === 'number' ? (
+                <p className="text-sm">
+                  {report.consultedQuestions === 0
+                    ? 'Não abriu a folha de consulta.'
+                    : `Abriu a folha de consulta em ${report.consultedQuestions}. Consultar não tira ponto.`}
+                </p>
+              ) : null}
+              {report.skipReasons?.map((entry) => (
+                <p key={entry.reason} className="text-sm">
+                  Pulou {entry.questions} porque {MOTIVO_DE_PULAR[entry.reason]}: acertou{' '}
+                  {entry.correct} depois.
+                </p>
+              ))}
             </>
+          ) : visionario ? (
+            <p className="text-sm text-muted-foreground">
+              A pessoa escolheu mostrar os acertos e o tempo. Como conferiu, as estimativas, a
+              consulta e os motivos de pular ficam com ela; ela pode mudar a escolha quando quiser.
+            </p>
           ) : (
             <p className="text-sm text-muted-foreground">
               Como conferiu cada resposta e o que riscou ficam com a pessoa, até ela escolher
@@ -444,6 +518,11 @@ export function ActivityAssessmentReportView({
           {report.readQuestions !== null ? (
             <p className="text-sm">
               Pediu a leitura em {report.readQuestions} das {report.total}.
+            </p>
+          ) : null}
+          {visionario ? (
+            <p className="text-sm text-muted-foreground">
+              O tempo de cada questão não aparece: rapidez não é domínio.
             </p>
           ) : null}
           {report.markedQuestions !== null && !inventor ? (
@@ -481,10 +560,10 @@ export function ActivityAssessmentReportView({
               </th>
               {processo ? (
                 <th scope="col" className="p-2">
-                  Conferiu por
+                  {visionario ? 'Como fez' : 'Conferiu por'}
                 </th>
               ) : null}
-              {measured ? (
+              {colunasDeTempo ? (
                 <>
                   <th scope="col" className="p-2">
                     Tempo
@@ -532,7 +611,9 @@ export function ActivityAssessmentReportView({
                   ) : null}
                   {question.errorHint ?? ''}
                 </td>
-                {processo ? (
+                {processo && visionario ? (
+                  <td className="p-2 text-muted-foreground">{comoFez(question)}</td>
+                ) : processo ? (
                   <td className="p-2">
                     {question.checkMethod
                       ? ACTIVITY_CHECK_METHOD_LABELS[question.checkMethod]
@@ -544,7 +625,7 @@ export function ActivityAssessmentReportView({
                     ) : null}
                   </td>
                 ) : null}
-                {measured ? (
+                {colunasDeTempo ? (
                   <>
                     <td className="whitespace-nowrap p-2">
                       {question.activeSeconds === null ? (

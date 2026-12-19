@@ -1159,7 +1159,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.v2.json"
       ],
       "items": 1
     },
@@ -1169,7 +1169,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.v2.json"
       ],
       "items": 1
     },
@@ -1179,7 +1179,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1189,7 +1189,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.v2.json"
       ],
       "items": 1
     },

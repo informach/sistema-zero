@@ -72,6 +72,7 @@ export class ActivityLearningService {
         profileId,
         query.data,
         this.deps.clock(),
+        'guardian',
       )
       // O relatório por questão (com o gabarito fixado) é só do responsável e só da avaliação
       // encerrada: a em andamento continua sem resultado e a rota da criança não passa por aqui.
@@ -89,10 +90,13 @@ export class ActivityLearningService {
         ...report,
         assessments: {
           ...report.assessments,
-          items: report.assessments.items.map((item) => ({
-            ...item,
-            report: closed.includes(item) ? (details.get(item.attemptId) ?? null) : null,
-          })),
+          items: report.assessments.items.map((item) => {
+            const detail = closed.includes(item) ? (details.get(item.attemptId) ?? null) : null
+            // Visionário, "só que fez a prova": o adulto vê a entrega, nunca os acertos.
+            return detail?.shareLevel === 'done'
+              ? { ...item, correctItems: null, recordedExplanations: null, report: detail }
+              : { ...item, report: detail }
+          }),
         },
       })
     })

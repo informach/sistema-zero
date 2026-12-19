@@ -1,5 +1,5 @@
 {
-  "id": "49301306-2034-47cf-87ed-726916589c9b",
+  "id": "5afa7f02-fc5f-4b18-bdba-44c4b263f98d",
   "prevId": "c47bbf97-2819-4056-b702-e2163a60c500",
   "version": "7",
   "dialect": "postgresql",
@@ -1278,6 +1278,18 @@
           "notNull": true,
           "default": false
         },
+        "share_level": {
+          "name": "share_level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "today_sections": {
+          "name": "today_sections",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -1322,6 +1334,14 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
+        "activity_assessment_plans_share_level_check": {
+          "name": "activity_assessment_plans_share_level_check",
+          "value": "\"members\".\"activity_assessment_plans\".\"share_level\" is null or \"members\".\"activity_assessment_plans\".\"share_level\" in ('done', 'scores', 'process')"
+        },
+        "activity_assessment_plans_today_check": {
+          "name": "activity_assessment_plans_today_check",
+          "value": "\"members\".\"activity_assessment_plans\".\"today_sections\" is null or \"members\".\"activity_assessment_plans\".\"today_sections\" in (1, 2)"
+        },
         "activity_assessment_plans_strategy_check": {
           "name": "activity_assessment_plans_strategy_check",
           "value": "\"members\".\"activity_assessment_plans\".\"strategy\" in ('order', 'two_passes')"
@@ -34903,146 +34923,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.studio_game_marks": {
-      "name": "studio_game_marks",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "item_id": {
-          "name": "item_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_by": {
-          "name": "created_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "resolved_at": {
-          "name": "resolved_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resolution": {
-          "name": "resolution",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "studio_game_marks_open_uq": {
-          "name": "studio_game_marks_open_uq",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "item_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"studio_game_marks\".\"resolved_at\" is null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "studio_game_marks_profile_idx": {
-          "name": "studio_game_marks_profile_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "resolved_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "studio_game_marks_kind_check": {
-          "name": "studio_game_marks_kind_check",
-          "value": "\"members\".\"studio_game_marks\".\"kind\" in ('removed', 'rename')"
-        },
-        "studio_game_marks_item_check": {
-          "name": "studio_game_marks_item_check",
-          "value": "\"members\".\"studio_game_marks\".\"item_id\" ~ '^[A-Za-z0-9_-]{1,64}$'"
-        },
-        "studio_game_marks_name_check": {
-          "name": "studio_game_marks_name_check",
-          "value": "char_length(\"members\".\"studio_game_marks\".\"name\") between 1 and 200 and (\"members\".\"studio_game_marks\".\"kind\" <> 'rename' or char_length(\"members\".\"studio_game_marks\".\"name\") <= 60)"
-        },
-        "studio_game_marks_resolution_check": {
-          "name": "studio_game_marks_resolution_check",
-          "value": "(\"members\".\"studio_game_marks\".\"resolved_at\" is null) = (\"members\".\"studio_game_marks\".\"resolution\" is null) and (\"members\".\"studio_game_marks\".\"resolution\" is null or (\"members\".\"studio_game_marks\".\"resolution\" in ('restored', 'deleted', 'applied', 'replaced', 'canceled') and (\"members\".\"studio_game_marks\".\"kind\" = 'removed') = (\"members\".\"studio_game_marks\".\"resolution\" in ('restored', 'deleted'))))"
-        }
-      },
       "isRLSEnabled": false
     },
     "members.studio_lesson_baselines": {

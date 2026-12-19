@@ -381,6 +381,8 @@ export function valeTreinarNoArquiteto(
   simulado: Simulado,
   correcao: readonly Correcao[],
   limite: number,
+  /** O jogo do Básico da faixa para a aula (Visionário: `jogoDaAulaDoVisionario`). */
+  jogoDaAula: (aula: number | null) => number | null = jogoDaAulaDoArquiteto,
 ): string[] {
   const rotulos = rotulosDosPassos(simulado)
   const erradas = corrigiveis(simulado).flatMap((i) => {
@@ -388,7 +390,7 @@ export function valeTreinarNoArquiteto(
     if (c?.acertou) return []
     const questao = simulado.questoes[i] as Questao
     const tema = temaSemItem(questao.tema) ?? `Questão ${rotulos[i]}`
-    const jogo = jogoDaAulaDoArquiteto(c?.aula ?? null)
+    const jogo = jogoDaAula(c?.aula ?? null)
     return [`${rotulos[i]}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : ''}`]
   })
   if (!erradas.length) return ['Nada. Você acertou todas!']
@@ -411,11 +413,15 @@ export const PARTES_DO_ARGUMENTO = [
 
 /**
  * O tamanho de cada parte, para a junção (com os rótulos e as quebras de linha) caber no limite da
- * resposta do passo e no teto de cada parte do core.
+ * resposta do passo e no teto de cada parte do core. `rotulos`: os da questão (Visionário,
+ * `partPrompts`); sem eles, os do Arquiteto.
  */
-export function limiteDaParte(limite: number): number {
-  const rotulos = Object.values(JUSTIFICATION_PART_LABELS).reduce((s, r) => s + r.length + 2, 0)
-  const juntas = Math.floor((limite - rotulos - 2) / 3)
+export function limiteDaParte(
+  limite: number,
+  rotulos: readonly string[] = Object.values(JUSTIFICATION_PART_LABELS),
+): number {
+  const comRotulos = rotulos.reduce((s, r) => s + r.length + 2, 0)
+  const juntas = Math.floor((limite - comRotulos - 2) / 3)
   return Math.max(1, Math.min(ACTIVITY_JUSTIFICATION_PART_MAX, juntas))
 }
 

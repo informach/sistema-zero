@@ -1,6 +1,7 @@
 import {
   arquitetoAdvancedGames,
   arquitetoIntermediateGames,
+  visionarioAdvancedGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import IC from '../vila/icons.json'
@@ -10,8 +11,8 @@ import {
   calculateAdvanced,
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
-
 import { visionStyles } from './visionario'
+import { investigationIndex, mountAdvanced, stylesVA } from './visionario-avancado'
 import { chartVi, experimentVI, mountNotebook, stylesVI } from './visionario-intermediario'
 import practice from './visionario-pratica.json'
 
@@ -151,14 +152,17 @@ const styles = `
 `
 // As duas edições compartilham o tabuleiro, o caderno, o áudio e o ciclo de tentativas.
 export function mountInvestigation(element, host, images, baseStyles, escapeText) {
-  const advanced = host.tier === 'arquiteto-avancado'
-  const vision = host.tier === 'visionario-intermediario'
+  const visionAdvanced = host.tier === 'visionario-avancado'
+  const advanced = visionAdvanced || host.tier === 'arquiteto-avancado'
+  const vision = visionAdvanced || host.tier === 'visionario-intermediario'
   let bonus = false
-  const games = vision
-    ? visionarioIntermediateGames
-    : advanced
-      ? arquitetoAdvancedGames
-      : arquitetoIntermediateGames
+  const games = visionAdvanced
+    ? visionarioAdvancedGames
+    : vision
+      ? visionarioIntermediateGames
+      : advanced
+        ? arquitetoAdvancedGames
+        : arquitetoIntermediateGames
   const DATA = games.map((g) => [g.title, g.img, g.words[0], g.original, g.skill])
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]
@@ -180,7 +184,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     '<style>' +
     baseStyles +
     styles +
-    (vision ? visionStyles + stylesVI : advanced ? advancedStyles : '') +
+    (visionAdvanced
+      ? advancedStyles + visionStyles + stylesVI + stylesVA
+      : vision
+        ? visionStyles + stylesVI
+        : advanced
+          ? advancedStyles
+          : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
@@ -265,6 +275,35 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     d.scrollTop = 0
   }
   function syncProof() {
+    if (visionAdvanced) {
+      const out = $('proofResult')
+      if (!out) return
+      const checked = logbook().verified
+      $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
+      if (checked && $('speech').textContent.includes('Investigue a mudança')) {
+        $('speech').querySelector('span').textContent = msg =
+          'Confira sua escolha com os dados do caso.'
+      }
+      const e = logbook(),
+        line = checked && !e.lastVerified ? e.previousCase : e.savedCase
+      out.hidden = false
+      out.replaceChildren()
+      if (line) {
+        const head = document.createElement('b')
+        head.textContent = checked ? 'Teste conferido' : 'Registro ainda sem validação'
+        const copy = document.createElement('span')
+        copy.textContent = line
+        out.append(head, copy)
+      } else if (checked)
+        out.textContent = 'Teste conferido nesta tentativa. Você pode refazer a investigação.'
+      else
+        out.textContent = experiments[n]
+          ? 'Teste a mudança e registre o resultado.'
+          : 'Compare as fichas e registre a nova condição.'
+
+      return
+    }
+
     const out = $('proofResult')
     if (!out) return
     const line = logbook().savedCase
@@ -311,9 +350,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       s.querySelector('button').textContent = 'Excluir o mais recente'
     }
     s.querySelector('button').onclick = () => {
+      if (visionAdvanced) {
+        entry.verified = entry.lastVerified = !!entry.previousVerified
+        entry.previousVerified = false
+      }
       entry.savedOn = entry.previousOn
       entry.savedCase = entry.previousCase || ''
       delete entry.previousCase
+      if (visionAdvanced) save()
       syncProof()
       keepCase()
       s.remove()
@@ -384,7 +428,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       '</div><div class="wordActions single">' +
       btn('close', 'Voltar ao mapa', 'primary') +
       '</div>'
-    if (advanced) mountSearch(d, active, done, { $, ico, games })
+    if (advanced && !vision) mountSearch(d, active, done, { $, ico, games })
     d.showModal()
     d.scrollTop = 0
   }
@@ -392,9 +436,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     const d = $('library'),
       entry = logbook(),
       el = $('trialRange')
-    const [label, items, initial, format, result, fn] = vision
-      ? experimentVI(n, experiments, bonus)
-      : experiments[n]
+    const [label, items, initial, format, result, fn] =
+      vision && !advanced ? experimentVI(n, experiments, bonus) : experiments[n]
     const more = d.querySelector('.wordActions')
     more.insertAdjacentHTML('afterbegin', btn('capture', ico('BookOpen') + ' Registrar'))
     const button = more.querySelector('[data-do=capture]')
@@ -729,9 +772,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         ],
       }
   function tryIt() {
-    const [label, items, initial, format, result, fn, note] = vision
-        ? experimentVI(n, experiments, bonus)
-        : experiments[n],
+    const [label, items, initial, format, result, fn, note] =
+        vision && !advanced ? experimentVI(n, experiments, bonus) : experiments[n],
       d = $('library')
     d.setAttribute('aria-label', 'Teste de hipótese')
     d.innerHTML =
@@ -765,7 +807,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       btn('resetTry', 'Restaurar') +
       btn('close', 'Decidir', 'primary') +
       '</div>'
-    if (vision) {
+    if (vision && !advanced) {
       d.querySelector('.wordActions').dataset.trial = '1'
       d.querySelector('.trial section').insertAdjacentHTML('afterend', '<div id="viCompare"></div>')
       d.querySelector('.wordActions').insertAdjacentHTML(
@@ -779,7 +821,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         v = items[i]
       $('liveValue').textContent = $('nextValue').textContent = format(v)
       $('nextAnswer').textContent = fn(v)
-      if (vision) $('viCompare').innerHTML = chartVi(n, v, bonus)
+      if (vision && !advanced) $('viCompare').innerHTML = chartVi(n, v, bonus)
       el.setAttribute('aria-valuetext', format(v))
       $('fewer').disabled = i === 0
       $('more').disabled = i === items.length - 1
@@ -925,9 +967,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = vision
-    ? 'Educação Financeira · Visionário · Intermediário'
-    : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
+  const band = visionAdvanced
+    ? 'Educação Financeira · Visionário · Avançado'
+    : vision
+      ? 'Educação Financeira · Visionário · Intermediário'
+      : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
   const groups = [
     [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -993,7 +1037,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     )
   }
   function helpForReason() {
-    return m.turn || (vision && r === 2) ? m.cue : vocab[n][3]
+    return m.turn || (vision && !advanced && r === 2) ? m.cue : vocab[n][3]
   }
   function announceRead(t) {
     const live = $('announce')
@@ -1051,6 +1095,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       reason,
       ...(r === 1 && entry.guess ? { guess: entry.guess } : {}),
       ...(n === 22 ? { audit: entry.audit, opened: entry.opened } : {}),
+      ...(visionAdvanced && r === 2 && entry.verified
+        ? { investigation: entry.investigation }
+        : {}),
       trials: entry.trials.map((t) => [...t]),
     }
   }
@@ -1111,11 +1158,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
 
   function noteKey() {
     return (
-      (vision
-        ? 'zero.visionario.intermediario.rodada.'
-        : advanced
-          ? 'zero.arquiteto.avancado.'
-          : 'zero.arquiteto.intermediario.') +
+      (visionAdvanced
+        ? 'zero.visionario.avancado.rodada.'
+        : vision
+          ? 'zero.visionario.intermediario.rodada.'
+          : advanced
+            ? 'zero.arquiteto.avancado.'
+            : 'zero.arquiteto.intermediario.') +
       host.attemptId +
       '.' +
       key()
@@ -1142,9 +1191,25 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function audioUI(on) {
     speaking = on
     const reader = $('library').querySelector(
-      '[data-do="readWord"],[data-do="readGuess"],[data-do="readFile"],[data-do="readTestVI"],[data-do^="speakProject"]',
+      '[data-do="readWord"],[data-do="readGuess"],[data-do="readFile"],[data-do="readTestVI"],[data-do^="speakProject"],[data-do="hearFilm"],[data-do="hearQuiz"]',
     )
-    if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    if (
+      reader &&
+      visionAdvanced &&
+      ['readTestVI', 'hearFilm', 'hearQuiz'].includes(reader.dataset.do)
+    ) {
+      reader.innerHTML = ico(on ? 'Pause' : 'Volume2')
+      const label = on
+        ? 'Parar narração'
+        : reader.dataset.do === 'readTestVI'
+          ? 'Ouvir o teste'
+          : reader.dataset.do === 'hearQuiz'
+            ? 'Ouvir questão'
+            : 'Ouvir instruções'
+      reader.setAttribute('aria-label', label)
+      reader.title = label
+      reader.setAttribute('aria-pressed', String(on))
+    } else if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
       k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
       k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
@@ -1229,6 +1294,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         .insertAdjacentHTML(
           'beforeend',
           btn('finder', ico('Search') + 'Buscar', 'vSearch') +
+            (visionAdvanced
+              ? btn(
+                  'reviewVA',
+                  ico('Target') + 'Revisão',
+                  'goReview',
+                  title('Revisão em 20 questões'),
+                )
+              : '') +
             btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
         )
     $('trail').scrollTop = scrolls[t]
@@ -1251,7 +1324,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     n = j
     tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
-    m = model(games[n - 1].rounds[r], n, r, advanced ? calculateAdvanced : undefined, vision)
+    m = model(
+      games[n - 1].rounds[r],
+      n,
+      r,
+      visionAdvanced
+        ? (id, level, x, y) => calculateAdvanced(id, level, x, y, true)
+        : advanced
+          ? calculateAdvanced
+          : undefined,
+      vision && !advanced,
+    )
     exploring = false
     marks = []
     gapMode = !advanced && n === 44 && r === 1
@@ -1265,6 +1348,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (vision) {
       const info = notebook.read(key())
       if (info) {
+        if (visionAdvanced) {
+          entry.lastVerified = false
+          entry.previousVerified = false
+          entry.verified = false
+        }
         entry.text = info.text
         entry.alternateText = info.alternateText
         entry.savedOn = info.savedOn
@@ -1276,6 +1364,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     entry.pin = false
     if (prev) {
       const p = prev.play
+      if (visionAdvanced && r === 2 && p.investigation === investigationIndex(n)) {
+        entry.investigation = p.investigation
+        entry.verified = true
+        entry.previousVerified = !!(entry.previousCase && notebook.read(key())?.previousVerified)
+        entry.lastVerified = !!notebook.read(key())?.lastVerified
+      }
       S = [...p.values]
       reason = p.reason
       entry.guess = p.guess
@@ -1345,7 +1439,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           const c = m.cost(i, y)
           return [i, num(a), num(c), pct((a / c - 1) * 100)]
         }
-        return [i, i ? M(m.simple ? m.capital : b) : '—', M(vision ? earnedVI(x, i) : a - b), M(a)]
+        return [
+          i,
+          i ? M(m.simple ? m.capital : b) : '—',
+          M(vision && !advanced ? earnedVI(x, i) : a - b),
+          M(a),
+        ]
       })
       note =
         (n === 45
@@ -1413,15 +1512,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       a = indexes.map((j) => m.series(x, j, y) - (zoom ? b[j] : 0)),
       f = real ? num : M
     const low = a[0],
-      high = vision
-        ? Math.max(low + 1, ...a, ...b)
-        : advanced
-          ? Math.max(low + 1, a.at(-1))
-          : real
-            ? 125
-            : n === 26
-              ? x * 1.1 ** end
-              : m.series(m.controls[0].values.at(-1), end)
+      high =
+        vision && !advanced
+          ? Math.max(low + 1, ...a, ...b)
+          : advanced
+            ? Math.max(low + 1, a.at(-1))
+            : real
+              ? 125
+              : n === 26
+                ? x * 1.1 ** end
+                : m.series(m.controls[0].values.at(-1), end)
     const X = (j) => 10 + (364 * j) / end,
       Y = (v) => 79 - ((v - low) / (high - low)) * 68
     const line = (list, color, dash) => {
@@ -1462,7 +1562,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         : 'Simples · ' + M(b[i])
       : real
         ? 'Preços · ' + num(b[i])
-        : 'Juros · ' + M(vision ? earnedVI(x, i) : a[i] - a[Math.max(0, i - 1)])
+        : 'Juros · ' + M(vision && !advanced ? earnedVI(x, i) : a[i] - a[Math.max(0, i - 1)])
     return (
       '<div class="evo chart2"><div><b>Mês ' +
       i +
@@ -2037,8 +2137,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       before = c.show(m.values(prev)[i])
       after = c.show(m.values(S)[i])
       if (n === 1) {
-        label = 'Caixa'
-        const cash = (s) => M(m.start + 18 * s[0] + 6 * s[1])
+        label = visionAdvanced ? 'Carteira' : 'Caixa'
+        const cash = (s) =>
+          visionAdvanced ? M(10 * s[0] + 20 * s[1]) : M(m.start + 18 * s[0] + 6 * s[1])
         before = cash(prev)
         after = cash(S)
       }
@@ -2348,6 +2449,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
 
   function check() {
+    if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified && !exploring)
+      return run('tryIt')
     if (bonus) {
       if (reason < 0) return feedback('Escolha uma alternativa antes de conferir.')
       if (m.proof[reason] !== practice[n - 1].explain) return feedback(m.cue)
@@ -2707,7 +2810,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         save()
       }
     comparePanel()
-    if (vision && r === 2) {
+    if (vision && !advanced && r === 2) {
       const other = bonus ? logbook().text : logbook().alternateText
       if (other) {
         const details = document.createElement('details')
@@ -3115,6 +3218,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (a === 'restart') {
       if (phase === 'win') return transact(() => host.restart())
+      if (visionAdvanced)
+        logbook().verified = logbook().lastVerified = logbook().previousVerified = false
       delete logbook().axis
       delete logbook().probe
       keepCase()
@@ -3139,7 +3244,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (a === 'why') {
       reason = i
-      msg = 'Confira sua escolha com os dados do caso.'
+      msg =
+        visionAdvanced && r === 2 && !logbook().verified
+          ? 'Investigue a mudança e registre um teste antes de concluir.'
+          : 'Confira sua escolha com os dados do caso.'
       tone = ''
       save()
       paint()
@@ -3250,7 +3358,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     stage = 0
     paused = false
     narrated = false
-    if (m.curve) gapMode = true
+    if (m.curve) gapMode = !visionAdvanced
     if (m.training && m.kind !== 'review') {
       const { q, rows, init } = m.training
       m = { ...m, q, init, visual: rows ? { ...m.visual, rows } : m.visual }
@@ -3400,7 +3508,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       demo ? endDemo(true) : leave()
   })
   const notebook = vision
-    ? mountNotebook({
+    ? (visionAdvanced ? mountAdvanced : mountNotebook)({
+        current: () => ({ n, m }),
+        logbook,
+        keepCase,
+        save,
+        syncProof,
+        announceRead,
+        tryIt,
+        ART,
         $,
         btn,
         pic,

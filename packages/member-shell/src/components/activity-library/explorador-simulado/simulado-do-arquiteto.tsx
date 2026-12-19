@@ -1,13 +1,19 @@
 'use client'
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import { EXAM_VOICE_MIN_SECONDS, examVoiceFormatOf } from '@sistemazero/core/activity-interactions'
+import {
+  type ActivitySkipReason,
+  EXAM_VOICE_MIN_SECONDS,
+  examVoiceFormatOf,
+} from '@sistemazero/core/activity-interactions'
 import {
   type ActivityAssessmentPlanInput,
   ASSESSMENT_PLAN_DEFAULT,
+  type AssessmentShareLevel,
 } from '@sistemazero/core/activity-learning'
 import { type ReactNode, type Ref, useEffect, useMemo, useRef, useState } from 'react'
 import { FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
+import { BotaoDaConsulta, FolhaDeConsulta, type LugarDaConsulta } from './consulta-visionario'
 import { type FalasDoSimulado, type PropsDoSimulado, useSimulado } from './estado'
 import {
   type EnvioDoItem,
@@ -21,6 +27,7 @@ import {
 } from './explicacao-inventor'
 import { type MidiaDaExplicacao, pngDoQuadro, type TracoDoQuadro } from './midia-da-explicacao'
 import {
+  type Correcao,
   EXPLICACAO_VAZIA,
   type Explicacao,
   lerSimulado,
@@ -37,6 +44,7 @@ import {
   comoConferiuNaCorrecao,
   comoConferiuNoResultado,
   type Estrategia,
+  ehCanguru,
   enganosDoResultado,
   estrategiasDaProva,
   leituraDaCorrecaoDoArquiteto,
@@ -60,6 +68,24 @@ import {
   unidadeDoPasso,
   unidadesDaProva,
 } from './modelo-inventor-telas'
+import {
+  CRITERIOS_DO_VISIONARIO,
+  escoposDoDia,
+  estimativaNaCorrecao,
+  estimativasEConsulta,
+  jogoDaAulaDoVisionario,
+  lembreteDaSegundaVolta,
+  partesEmBranco,
+  planoDeHojeCumprido,
+  puladasPorMotivo,
+  RESPIRE_DO_VISIONARIO,
+  rotuloDoTreinoDoVisionario,
+  type TrechosDeHoje,
+  temPlanoDoDia,
+  textoDaPrimeiraVoltaDoVisionario,
+  textoDoNivel,
+  textosDaAberturaDoVisionario,
+} from './modelo-visionario'
 import { BotaoC, C, TecladoDeNumero } from './pecas-construtor'
 import {
   BarraDoInventor,
@@ -67,6 +93,15 @@ import {
   PlanoDoInventor,
   type TrechoDoPlano,
 } from './pecas-inventor'
+import {
+  BarraDeMotivo,
+  Estimativa,
+  HojeEuFaco,
+  Investigue,
+  LembreteDaVolta,
+  LinhaDaEstimativa,
+  SeletorDeNivel,
+} from './pecas-visionario'
 import type { PlanoDoSimulado } from './plano-do-simulado'
 import {
   ArgumentoEmPartes,
@@ -104,6 +139,13 @@ import {
  *
  * Privacidade: como conferiu, o que riscou e o que deixou para verificar vão só no apoio de cada
  * resposta; o servidor esconde isso do adulto enquanto a criança não escolhe mostrar.
+ *
+ * O Visionário (15 a 17 anos) é esta casca um degrau acima (`faixa: 'visionario'`, canvas do
+ * simulado do Visionário, `gen-vis/sim.py` e `discursiva.py`): a folha de consulta
+ * (`consulta-visionario.tsx`), a estimativa acima das alternativas, pular com motivo e a dica da
+ * segunda volta, "Hoje eu faço" e "Parar por hoje", "O que o adulto vê" (três níveis, gravados
+ * pelo plano) e, na correção, a estimativa e o Investigue (`pecas-visionario.tsx`; textos em
+ * `modelo-visionario.tsx`). O Arquiteto não muda.
  */
 
 const LARGURA_ARQUITETO = 980
@@ -119,7 +161,15 @@ export type PropsDoArquiteto = PropsDoSimulado &
     plano?: PlanoDoSimulado
   }>
 
-type PlanoNaTela = Readonly<{ strategy: Estrategia; goalMinutes: Meta; shareProcess: boolean }>
+type PlanoNaTela = Readonly<{
+  strategy: Estrategia
+  goalMinutes: Meta
+  shareProcess: boolean
+  /** Visionário: o que o adulto vê (null = ainda não escolheu: "Acertos e tempo"). */
+  shareLevel: AssessmentShareLevel | null
+  /** Visionário: o plano do dia (null = a prova toda). */
+  todaySections: TrechosDeHoje
+}>
 
 /** O invólucro (computador e celular em pé) com a barra, o plano e os botões. */
 function Casca({
@@ -132,6 +182,9 @@ function Casca({
   botoes,
   children,
   refDoPalco,
+  visionario = false,
+  lado,
+  sobre,
 }: Readonly<{
   retrato: boolean
   tela: string
@@ -142,6 +195,12 @@ function Casca({
   botoes: ReactNode
   children: ReactNode
   refDoPalco: Ref<HTMLDivElement>
+  /** Visionário: o rodapé fica sempre no mesmo lugar (grudado embaixo). */
+  visionario?: boolean
+  /** Visionário: a folha de consulta no lugar do plano ao lado (computador). */
+  lado?: ReactNode
+  /** Visionário: a folha de consulta por cima do enunciado (itens) ou da tela (celular). */
+  sobre?: ReactNode
 }>) {
   const recado = aviso ? (
     <p
@@ -155,7 +214,8 @@ function Casca({
   return (
     <div
       ref={refDoPalco}
-      data-simulado-arquiteto=""
+      data-simulado-arquiteto={visionario ? undefined : ''}
+      data-simulado-visionario={visionario ? '' : undefined}
       data-retrato={retrato ? '' : undefined}
       data-tela={tela}
       className="flex w-full select-none flex-col"
@@ -166,6 +226,7 @@ function Casca({
         <>
           <main className="flex flex-1 flex-col" style={{ padding: '8px 12px 12px', gap: 10 }}>
             {children}
+            {sobre}
             {recado}
             <span className="sr-only" aria-live="polite">
               {fala}
@@ -182,16 +243,29 @@ function Casca({
         </>
       ) : (
         <div className="flex flex-1">
-          {plano}
+          {lado ?? plano}
           <main className="flex min-w-0 flex-1 flex-col" style={{ padding: '22px 26px' }}>
             <div
-              className="mx-auto flex w-full flex-1 flex-col"
+              className="relative mx-auto flex w-full flex-1 flex-col"
               style={{ maxWidth: 1080, gap: 14 }}
             >
               {children}
+              {sobre}
               {recado}
               {botoes ? (
-                <div className="flex flex-wrap items-center" style={{ gap: 12 }}>
+                <div
+                  data-rodape=""
+                  className={
+                    visionario
+                      ? 'sticky bottom-0 flex flex-wrap items-center'
+                      : 'flex flex-wrap items-center'
+                  }
+                  style={
+                    visionario
+                      ? { gap: 12, marginTop: 'auto', padding: '8px 0', background: C.chao }
+                      : { gap: 12 }
+                  }
+                >
                   {botoes}
                 </div>
               ) : null}
@@ -208,6 +282,8 @@ function falasDoArquiteto(
   daUnidade: readonly number[],
   simulado: Simulado,
   verificar: () => number,
+  /** Visionário: a pausa deste trecho cumpre o plano do dia? */
+  cumprido: (trecho: number) => boolean = () => false,
 ): FalasDoSimulado {
   const n = (i: number) => unidades[daUnidade[i] ?? 0]?.numero ?? i + 1
   return {
@@ -220,7 +296,10 @@ function falasDoArquiteto(
     },
     marcado: 'Marcado. Como você conferiu, ou vai verificar depois?',
     pulou: 'Tudo bem. Ela fica no plano para depois.',
-    pausa: (t) => `Fim do trecho ${t + 1}. Hora de olhar o plano.`,
+    pausa: (t) =>
+      cumprido(t)
+        ? 'Você fez o que planejou para hoje. Pode parar ou continuar.'
+        : `Fim do trecho ${t + 1}. Hora de olhar o plano.`,
     todas: () =>
       verificar()
         ? 'Esse é o plano da prova. Volte nas amarelas antes de entregar.'
@@ -270,6 +349,8 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined) {
     strategy: ASSESSMENT_PLAN_DEFAULT.strategy,
     goalMinutes: ASSESSMENT_PLAN_DEFAULT.goalMinutes,
     shareProcess: ASSESSMENT_PLAN_DEFAULT.shareProcess,
+    shareLevel: ASSESSMENT_PLAN_DEFAULT.shareLevel,
+    todaySections: ASSESSMENT_PLAN_DEFAULT.todaySections,
   })
   const ref = useRef(plano)
   ref.current = plano
@@ -295,6 +376,12 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined) {
           strategy: mexeu.current.has('strategy') ? antes.strategy : lido.strategy,
           goalMinutes: mexeu.current.has('goalMinutes') ? antes.goalMinutes : lido.goalMinutes,
           shareProcess: mexeu.current.has('shareProcess') ? antes.shareProcess : lido.shareProcess,
+          shareLevel: mexeu.current.has('shareLevel')
+            ? antes.shareLevel
+            : (lido.shareLevel ?? null),
+          todaySections: mexeu.current.has('todaySections')
+            ? antes.todaySections
+            : (lido.todaySections ?? null),
         }
         ref.current = proximo
         setPlano(proximo)
@@ -305,8 +392,8 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined) {
     }
   }, [api])
   /**
-   * Muda o plano na tela e grava. Falha de rede: a estratégia e a meta ficam só na tela; o
-   * "Mostrar ao adulto" volta ao que era, com um aviso curto.
+   * Muda o plano na tela e grava. Falha de rede: a estratégia, a meta e o plano do dia ficam só na
+   * tela; o "Mostrar ao adulto" (e, no Visionário, o nível) volta ao que era, com um aviso curto.
    */
   function mudar(input: ActivityAssessmentPlanInput) {
     const antes = ref.current
@@ -317,8 +404,13 @@ function usePlanoDaProva(api: PlanoDoSimulado | undefined) {
     setAviso(null)
     if (!api) return
     api.gravar(input).catch(() => {
-      if (input.shareProcess === undefined || !montado.current) return
-      ref.current = { ...ref.current, shareProcess: antes.shareProcess }
+      if (!montado.current) return
+      if (input.shareProcess === undefined && input.shareLevel === undefined) return
+      ref.current = {
+        ...ref.current,
+        ...(input.shareProcess !== undefined ? { shareProcess: antes.shareProcess } : {}),
+        ...(input.shareLevel !== undefined ? { shareLevel: antes.shareLevel } : {}),
+      }
       setPlano(ref.current)
       setAviso(SEM_PLANO)
     })
@@ -333,14 +425,31 @@ export function PlayerDoArquiteto({
   midia,
   plano: planoApi,
   pularAbertura: _pularAbertura,
+  faixa = 'arquiteto',
   ...props
-}: PropsDoArquiteto & Readonly<{ simulado: Simulado }>) {
+}: PropsDoArquiteto &
+  Readonly<{
+    simulado: Simulado
+    /** A faixa da casca: o Arquiteto ou o Visionário (o Arquiteto um degrau acima). */
+    faixa?: 'arquiteto' | 'visionario'
+  }>) {
+  const visionario = faixa === 'visionario'
+  const nomeDaFaixa = visionario ? 'Simulado do Visionário' : 'Simulado do Arquiteto'
   const [ref, retrato] = useRetrato(LARGURA_ARQUITETO)
   const unidades = useMemo(() => unidadesDaProva(simulado), [simulado])
   const daUnidade = useMemo(() => unidadeDoPasso(unidades), [unidades])
   const verificarRef = useRef(0)
+  /** Visionário: a pausa do trecho cumpre o plano do dia? (lido na hora da pausa). */
+  const cumpridoRef = useRef<(trecho: number) => boolean>(() => false)
   const falas = useMemo(
-    () => falasDoArquiteto(unidades, daUnidade, simulado, () => verificarRef.current),
+    () =>
+      falasDoArquiteto(
+        unidades,
+        daUnidade,
+        simulado,
+        () => verificarRef.current,
+        (t) => cumpridoRef.current(t),
+      ),
     [unidades, daUnidade, simulado],
   )
   const doPlano = usePlanoDaProva(planoApi)
@@ -350,13 +459,14 @@ export function PlayerDoArquiteto({
     // A abertura é o plano: a tentativa nova sempre mostra (a ficha só mostra os cartões).
     pularAbertura: false,
     simulado,
-    faixa: 'arquiteto',
+    faixa,
     falas,
     comBandeira: true,
     comConferi: true,
     comRelogio: true,
     comMetodo: true,
     comRiscar: true,
+    comVisionario: visionario,
     duasVoltas: () => doPlano.ref.current.strategy === 'two_passes',
   })
   const {
@@ -393,6 +503,59 @@ export function PlayerDoArquiteto({
   const comFala = gravarFala && !!midia
   const meta = plano.goalMinutes
   const duas = plano.strategy === 'two_passes'
+  const canguru = ehCanguru(simulado)
+
+  // ── Visionário: o plano do dia, a consulta e o motivo de pular ──
+  const planoDoDia = visionario && temPlanoDoDia(simulado)
+  const hoje: TrechosDeHoje = planoDoDia ? plano.todaySections : null
+  /** O trecho em que esta sessão começou (o plano do dia conta daqui). */
+  const comecoDaSessao = useRef<number | null>(null)
+  if (comecoDaSessao.current === null && tela === 'questao' && !encerrada)
+    comecoDaSessao.current = questao.trecho
+  const cumprido = (t: number) => planoDeHojeCumprido(hoje, t, comecoDaSessao.current ?? 0)
+  cumpridoRef.current = cumprido
+  const [consultaAberta, setConsultaAberta] = useState(false)
+  const consultaNaTela = visionario && consultaAberta && comQuestao
+  // Abrir a folha com a questão na tela (ou abrir outra questão com a folha aberta) manda
+  // `consulted` uma vez.
+  const consultaNaQuestao = consultaNaTela && tela === 'questao' && !encerrada ? q : null
+  const consultarRef = useRef(estado.consultar)
+  consultarRef.current = estado.consultar
+  useEffect(() => {
+    if (consultaNaQuestao !== null) consultarRef.current()
+  }, [consultaNaQuestao])
+  const alternarConsulta = () => {
+    const abrir = !consultaAberta
+    setConsultaAberta(abrir)
+    estado.setFala(
+      abrir
+        ? 'A folha de consulta: fórmulas e convenções. Consultar não tira ponto.'
+        : 'Fechei a folha. Ela continua aqui em cima.',
+    )
+  }
+  const [motivoDe, setMotivoDe] = useState<number | null>(null)
+  const pedindoMotivo = visionario && tela === 'questao' && !encerrada && motivoDe === q
+  const pedirMotivo = () => {
+    setMotivoDe(q)
+    setConsultaAberta(false)
+    estado.setFala('Antes de pular: por quê? Isso guia a sua segunda volta.')
+  }
+  const pularPor = (motivo: ActivitySkipReason) => {
+    setMotivoDe(null)
+    estado.pularPor(
+      motivo,
+      motivo === 'none'
+        ? duas
+          ? 'Pulada. Ela volta na segunda volta.'
+          : 'Pulada. Ela fica no plano para depois.'
+        : duas
+          ? 'Anotado. Ela volta com o motivo na segunda volta.'
+          : 'Anotado. O motivo fica no plano para depois.',
+    )
+  }
+  const pular = visionario ? pedirMotivo : estado.pular
+  /** Na correção: o valor do Investigue de cada questão (null = o da questão). */
+  const [investigados, setInvestigados] = useState<Record<string, number>>({})
 
   // O relógio à vista anda de 15 em 15 segundos (os minutos na barra e no plano).
   const [, setTique] = useState(0)
@@ -593,12 +756,29 @@ export function PlayerDoArquiteto({
   })
 
   // ── A abertura, a pausa, a primeira volta e o plano em tela cheia ──
-  const abertura = textosDaAberturaDoArquiteto(simulado)
+  const abertura = visionario
+    ? textosDaAberturaDoVisionario(simulado)
+    : { ...textosDaAberturaDoArquiteto(simulado), adulto: undefined }
   const estrategias = estrategiasDaProva(M)
   const escolhasDoPlano = {
     estrategias,
     estrategia: plano.strategy,
     meta,
+    extra: planoDoDia ? (
+      <HojeEuFaco
+        retrato={retrato}
+        escopos={escoposDoDia(simulado)}
+        hoje={hoje}
+        onHoje={(todaySections) => {
+          doPlano.mudar({ todaySections })
+          estado.setFala(
+            todaySections === null
+              ? 'A prova toda hoje.'
+              : `Hoje, ${todaySections === 1 ? '1 trecho' : `${todaySections} trechos`}. Na pausa, dá para parar com tudo guardado.`,
+          )
+        }}
+      />
+    ) : undefined,
     onEstrategia: (strategy: Estrategia) => {
       doPlano.mudar({ strategy })
       estado.setFala(
@@ -614,7 +794,11 @@ export function PlayerDoArquiteto({
   }
   const pausaDoTrecho = pausas[pausas.length - 1] ?? 0
   const vistas = unidades.filter((u) => u.trecho <= pausaDoTrecho).length
-  const pausaTitulo = `Fim do trecho ${pausaDoTrecho + 1} de ${trechos}`
+  const hojeCumprido = tela === 'pausa' && cumprido(pausaDoTrecho)
+  const pausaTitulo = hojeCumprido
+    ? 'Plano de hoje cumprido'
+    : `Fim do trecho ${pausaDoTrecho + 1} de ${trechos}`
+  const respire = visionario ? RESPIRE_DO_VISIONARIO : RESPIRE
   const pausaFeitas = `${vistas} de ${M} questões já vistas`
   const fimDaPausa = simulado.trechos[pausaDoTrecho]?.fim ?? q
   const pausa = textosDaPausaDoArquiteto({
@@ -625,7 +809,9 @@ export function PlayerDoArquiteto({
     verificar: quantasMarcadas,
   })
   const pendentes = estado.pendentes()
-  const textoDaVolta = textoDaPrimeiraVolta(simulado, pendentes)
+  const textoDaVolta = visionario
+    ? textoDaPrimeiraVoltaDoVisionario(simulado, pendentes, estado.motivos)
+    : textoDaPrimeiraVolta(simulado, pendentes)
   const explicacaoDoPlano = quantasMarcadas
     ? 'As amarelas são hipóteses que você quis verificar. Toque numa questão para ver ou mudar.'
     : 'Toque numa questão para ver ou mudar. Quando quiser, entregue.'
@@ -643,19 +829,38 @@ export function PlayerDoArquiteto({
       : `Os ${explicadas} itens c o adulto confere pela rubrica.`
     : null
   const tempoFinal = estado.relogioFoiVisto ? `em ${minutos} min, de ${simulado.minutos}` : null
-  const conferiu = correcao
+  const conferidoNoArquiteto = correcao
     ? comoConferiuNoResultado(simulado, correcao, metodos, marcadas, riscadas)
     : { linhas: [], riscou: '' }
+  const conferiu =
+    visionario && correcao
+      ? {
+          ...conferidoNoArquiteto,
+          linhas: [
+            ...conferidoNoArquiteto.linhas,
+            ...estimativasEConsulta(simulado, correcao, estado.estimativas, estado.consultadas),
+          ],
+        }
+      : conferidoNoArquiteto
   const trechosMedidos = simulado.trechos.map((_, t) => tempoDosTrechos[t] ?? msDoTrecho(t))
   const doAparelho = tempoDosTrechos.every((n) => n !== null)
-  const planoReal = planoEOQueAconteceu({
+  const planoDoArquiteto = planoEOQueAconteceu({
     estrategia: plano.strategy,
     meta,
     trechos: trechosMedidos,
     depois: doAparelho ? estado.tempoDeProvaMs() - trechosMedidos.reduce((s, n) => s + n, 0) : null,
   })
+  // Visionário: as puladas por motivo e quantas acertou depois, antes da segunda volta.
+  const motivosDoResultado =
+    visionario && correcao ? puladasPorMotivo(simulado, correcao, estado.motivos) : []
+  const planoReal = doAparelho
+    ? [...planoDoArquiteto.slice(0, -1), ...motivosDoResultado, ...planoDoArquiteto.slice(-1)]
+    : [...planoDoArquiteto, ...motivosDoResultado]
   const enganos = correcao ? enganosDoResultado(simulado, correcao) : []
-  const treinos = correcao ? valeTreinarNoArquiteto(simulado, correcao, retrato ? 3 : 4) : []
+  const jogoDaAula = visionario ? jogoDaAulaDoVisionario : jogoDaAulaDoArquiteto
+  const treinos = correcao
+    ? valeTreinarNoArquiteto(simulado, correcao, retrato ? 3 : 4, jogoDaAula)
+    : []
   const quadrados: QuadradoDoResultado[] = simulado.questoes.map((x, i) => {
     const n = unidades[daUnidade[i] ?? 0]?.numero ?? i + 1
     const explicada = x.tipo === 'explicacao'
@@ -688,10 +893,21 @@ export function PlayerDoArquiteto({
   // ── A correção ──
   const corr = correcao?.[q]
   const treinoDa = (aula: number | null): TreinoDaCorrecao | null => {
-    const jogo = jogoDaAulaDoArquiteto(aula)
+    const jogo = jogoDaAula(aula)
     const href = jogo ? treino?.[jogo] : null
-    return jogo && href ? { rotulo: rotuloDoTreinoDoArquiteto(jogo), href } : null
+    const rotulo = visionario ? rotuloDoTreinoDoVisionario : rotuloDoTreinoDoArquiteto
+    return jogo && href ? { rotulo: rotulo(jogo), href } : null
   }
+  /** Visionário: o Investigue de uma questão corrigida (o valor fica na tela). */
+  const investigueDe = (stepId: string, c: { investigue?: Correcao['investigue'] }) =>
+    visionario && c.investigue ? (
+      <Investigue
+        retrato={retrato}
+        spec={c.investigue}
+        valor={investigados[stepId] ?? null}
+        onMexer={(v) => setInvestigados((antes) => ({ ...antes, [stepId]: v }))}
+      />
+    ) : null
   const onTreinar = (href: string) =>
     abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href)
   const eSeDe = (stepId: string, c: { eSe?: { prompt: string; answer: string } }) =>
@@ -731,7 +947,7 @@ export function PlayerDoArquiteto({
       : tela === 'questao'
         ? leituraDaQuestaoDoInventor(questao, comFala)
         : tela === 'pausa'
-          ? [`${pausaTitulo}.`, `${pausaFeitas}.`, pausa.plano, pausa.ficaram, pausa.dica, RESPIRE]
+          ? [`${pausaTitulo}.`, `${pausaFeitas}.`, pausa.plano, pausa.ficaram, pausa.dica, respire]
           : tela === 'volta'
             ? ['Primeira volta feita.', textoDaVolta]
             : tela === 'revisar'
@@ -747,6 +963,7 @@ export function PlayerDoArquiteto({
                     ...enganos,
                     'Vale treinar:',
                     ...treinos,
+                    ...(visionario ? ['O que o adulto vê.', textoDoNivel(plano.shareLevel)] : []),
                   ]
                 : corr && unidade.itens
                   ? [
@@ -811,13 +1028,22 @@ export function PlayerDoArquiteto({
         {modo === 'escrever' ? (
           <ArgumentoEmPartes
             partes={explicacao.partes ?? PARTES_VAZIAS}
-            limite={limiteDaParte(questao.limite ?? 4000)}
+            limite={
+              questao.partes
+                ? limiteDaParte(
+                    questao.limite ?? 4000,
+                    questao.partes.map((p) => p.label),
+                  )
+                : limiteDaParte(questao.limite ?? 4000)
+            }
+            rotulos={questao.partes}
             disabled={entrega.enviando}
             onParte={(parte, texto) =>
               estado.explicar(index, (e) => {
                 const partes = { ...(e.partes ?? PARTES_VAZIAS), [parte]: texto }
                 const proxima = { ...e, partes }
-                return { ...proxima, texto: textoDaExplicacao(proxima) }
+                // A junção usa os rótulos da questão (Visionário): o servidor confere.
+                return { ...proxima, texto: textoDaExplicacao(proxima, questao.partes) }
               })
             }
           />
@@ -853,6 +1079,10 @@ export function PlayerDoArquiteto({
         )}
         {revisando[stepId] ? (
           <RevisaoComCriterios
+            criterios={visionario ? CRITERIOS_DO_VISIONARIO : undefined}
+            vazias={
+              visionario && modo === 'escrever' ? partesEmBranco(questao, explicacao.partes) : null
+            }
             marcados={marcados}
             onCriterio={(i) =>
               setCriterios((antes) => ({
@@ -879,10 +1109,25 @@ export function PlayerDoArquiteto({
         const x = simulado.questoes[i] as Questao
         const feito = !!resp[i]
         const revisado = x.tipo === 'explicacao' && explicacoes[i]?.nota !== undefined
+        // Visionário: o item c escrito com parte em branco está "em parte".
+        const emParte =
+          visionario &&
+          feito &&
+          x.tipo === 'explicacao' &&
+          modoDe(i) === 'escrever' &&
+          partesEmBranco(x, explicacoes[i]?.partes) !== null
         return {
           letra: x.item?.letra ?? 'a',
-          estado: !feito ? 'falta' : marcadas[i] ? 'verificar' : revisado ? 'revisado' : 'feito',
-          cor: !feito ? C.laranja : marcadas[i] ? '#7a4a00' : C.verde,
+          estado: !feito
+            ? 'falta'
+            : marcadas[i]
+              ? 'verificar'
+              : emParte
+                ? 'em parte'
+                : revisado
+                  ? 'revisado'
+                  : 'feito',
+          cor: !feito ? C.laranja : marcadas[i] ? '#7a4a00' : emParte ? '#8a4b00' : C.verde,
           selecionada: i === q,
           onClick: () => {
             if (i !== q) estado.irQuestao(i)
@@ -890,6 +1135,13 @@ export function PlayerDoArquiteto({
         }
       })
     : []
+
+  // Visionário: na segunda volta, a questão lembra por que foi pulada e traz uma dica.
+  const motivoAqui = estado.motivos[q] ?? null
+  const lembreteDaVolta =
+    visionario && tela === 'questao' && volta === 2 && !encerrada && motivoAqui ? (
+      <LembreteDaVolta {...lembreteDaSegundaVolta(motivoAqui, canguru)} />
+    ) : null
 
   const metodoAqui = metodos[q] ?? null
   const chips =
@@ -910,6 +1162,7 @@ export function PlayerDoArquiteto({
         subtitulo={retrato ? abertura.subtituloCurto : abertura.subtitulo}
         cartoes={retrato ? [] : abertura.cartoes}
         guardado={abertura.guardado}
+        adulto={abertura.adulto}
         plano={escolhasDoPlano}
         tempo={tempo}
         acao={{
@@ -938,9 +1191,29 @@ export function PlayerDoArquiteto({
           onResponder={estado.responder}
           onRiscar={estado.riscar}
           extra={chips}
+          lembrete={lembreteDaVolta}
+          antes={
+            visionario && questao.estimativa ? (
+              <Estimativa
+                retrato={retrato}
+                faixas={questao.estimativa}
+                valor={estado.estimativas[q] ?? null}
+                disabled={entrega.enviando}
+                onEstimar={(faixa) => {
+                  estado.estimar(faixa)
+                  estado.setFala(
+                    estado.estimativas[q] === faixa
+                      ? 'Essa já é a sua estimativa. Dá para trocar de faixa até entregar.'
+                      : 'Estimativa anotada. Na correção você vê se acertou a faixa.',
+                  )
+                }}
+              />
+            ) : null
+          }
         />
       ) : (
         <>
+          {lembreteDaVolta}
           <TelaQuestaoDoConstrutor
             retrato={retrato}
             questao={questao}
@@ -960,12 +1233,20 @@ export function PlayerDoArquiteto({
         plano={pausa.plano}
         ficaram={pausa.ficaram}
         dica={pausa.dica}
-        respire={RESPIRE}
+        respire={respire}
         meta={meta}
         onMeta={escolhasDoPlano.onMeta}
         tempo={tempo}
         onContinuar={() => estado.irQuestao(q + 1)}
         onPlano={estado.irRevisar}
+        onPararPorHoje={
+          hojeCumprido
+            ? () => {
+                estado.setFala('Até a próxima. Tudo guardado.')
+                void estado.pararPorHoje()
+              }
+            : undefined
+        }
       />
     ) : tela === 'volta' ? (
       <TelaVoltaDoArquiteto
@@ -999,8 +1280,25 @@ export function PlayerDoArquiteto({
         plano={planoReal}
         enganos={enganos}
         treinos={treinos}
-        mostrar={mostrar}
+        mostrar={visionario ? null : mostrar}
         onVer={() => estado.verCorrecao()}
+        combinado={
+          visionario ? (
+            <SeletorDeNivel
+              retrato={retrato}
+              nivel={plano.shareLevel}
+              aviso={doPlano.aviso}
+              onNivel={
+                planoApi
+                  ? (shareLevel) => {
+                      doPlano.mudar({ shareLevel })
+                      estado.setFala('Anotado. Dá para mudar quando quiser, na sua área.')
+                    }
+                  : null
+              }
+            />
+          ) : undefined
+        }
       />
     ) : corr && unidade.itens ? (
       <TelaCorrecaoDosItensDoArquiteto
@@ -1025,6 +1323,10 @@ export function PlayerDoArquiteto({
         treino={treinoDa(corr.aula)}
         midia={midia}
         onTreinar={onTreinar}
+        investigue={(() => {
+          const com = itensCorrigidos.find((it) => it.correcao.investigue)
+          return com ? investigueDe(com.questao.stepId, com.correcao) : null
+        })()}
       />
     ) : corr ? (
       (() => {
@@ -1043,6 +1345,17 @@ export function PlayerDoArquiteto({
             eSe={eSeDe(questao.stepId, corr)}
             treino={treinoDa(corr.aula)}
             onTreinar={onTreinar}
+            extra={
+              visionario ? (
+                <>
+                  {(() => {
+                    const texto = estimativaNaCorrecao(questao, corr, estado.estimativas[q] ?? null)
+                    return texto ? <LinhaDaEstimativa texto={texto} retrato={retrato} /> : null
+                  })()}
+                  {investigueDe(questao.stepId, corr)}
+                </>
+              ) : undefined
+            }
           />
         )
       })()
@@ -1074,7 +1387,7 @@ export function PlayerDoArquiteto({
       estado.setFala('Passe pelos três critérios e diga quanto acha que a sua resposta vale.')
       return
     }
-    if (!questao.item && semResposta && retrato && !ultimaDaVolta) return estado.pular()
+    if (!questao.item && semResposta && retrato && !ultimaDaVolta) return pular()
     estado.avancar()
   }
   const verificar = (
@@ -1090,7 +1403,17 @@ export function PlayerDoArquiteto({
     estado.verCorrecao(unidades[k]?.passos[0])
   }
   const botoes =
-    tela === 'questao' ? (
+    tela === 'questao' && pedindoMotivo ? (
+      <BarraDeMotivo
+        retrato={retrato}
+        disabled={entrega.enviando}
+        onMotivo={pularPor}
+        onVoltar={() => {
+          setMotivoDe(null)
+          estado.setFala('Tudo bem. A questão continua aqui.')
+        }}
+      />
+    ) : tela === 'questao' ? (
       retrato ? (
         <>
           {verificar}
@@ -1105,7 +1428,7 @@ export function PlayerDoArquiteto({
           {questao.item ? null : (
             <BotaoC
               tipo="branco"
-              onClick={estado.pular}
+              onClick={pular}
               disabled={entrega.enviando}
               altura={52}
               fonte={17}
@@ -1147,6 +1470,24 @@ export function PlayerDoArquiteto({
     if (quadroAberto !== null) enviarQuadro(quadroAberto)
     void estado.sair()
   }
+  // Visionário: a folha de consulta no lugar do plano (computador), por cima do enunciado (itens)
+  // ou cobrindo a tela (celular).
+  const lugarDaConsulta: LugarDaConsulta = retrato
+    ? 'tela'
+    : tela === 'questao' && questao.item
+      ? 'sobre'
+      : 'lado'
+  const folha = consultaNaTela ? (
+    <FolhaDeConsulta
+      lugar={lugarDaConsulta}
+      lembrete={
+        tela === 'questao'
+          ? `Questão ${unidade.numero}: ${questao.item?.contexto ?? questao.enunciado}`
+          : null
+      }
+      onFechar={alternarConsulta}
+    />
+  ) : null
   return (
     <Casca
       refDoPalco={ref}
@@ -1155,10 +1496,22 @@ export function PlayerDoArquiteto({
       fala={fala}
       aviso={estado.aviso}
       botoes={botoes}
+      visionario={visionario}
+      lado={lugarDaConsulta === 'lado' ? folha : null}
+      sobre={lugarDaConsulta === 'lado' ? null : folha}
       barra={
         <BarraDoInventor
           retrato={retrato}
-          faixa="Simulado do Arquiteto"
+          faixa={nomeDaFaixa}
+          extra={
+            visionario && comQuestao ? (
+              <BotaoDaConsulta
+                retrato={retrato}
+                aberta={consultaAberta}
+                onClick={alternarConsulta}
+              />
+            ) : null
+          }
           titulo={simulado.titulo}
           estados={estados}
           inicios={inicios}
@@ -1190,6 +1543,7 @@ export function PlayerDoArquiteto({
           encerrada={!!encerrada}
           fala={fala}
           legendaConferi="conferida"
+          comPulada={visionario}
           onAbrir={entrega.enviando ? undefined : abrirUnidade}
         />
       }
@@ -1202,25 +1556,30 @@ export function PlayerDoArquiteto({
 /**
  * A ficha do simulado do Arquiteto (a abertura fora da tentativa): os cartões e a ação de quem
  * hospeda (Começar, Continuar ou Ver o resultado). O plano (estratégia e meta) é escolhido dentro
- * da tentativa, na primeira tela.
+ * da tentativa, na primeira tela. `faixa: 'visionario'`: a ficha do Visionário (os cartões dele).
  */
 export function AberturaDoArquiteto({
   content,
   acao,
   mensagem,
   onSair,
+  faixa = 'arquiteto',
 }: Readonly<{
   content: ActivityPlayerView['content']
   acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
   mensagem?: string | null
   onSair: () => void
+  faixa?: 'arquiteto' | 'visionario'
 }>) {
   const [ref, retrato] = useRetrato(LARGURA_ARQUITETO)
   const simulado = useMemo(() => lerSimulado(content), [content])
   if (!simulado) return <p role="alert">Este simulado não abriu. Tente de novo mais tarde.</p>
+  const visionario = faixa === 'visionario'
   const unidades = unidadesDaProva(simulado)
   const M = unidades.length
-  const abertura = textosDaAberturaDoArquiteto(simulado)
+  const abertura = visionario
+    ? textosDaAberturaDoVisionario(simulado)
+    : { ...textosDaAberturaDoArquiteto(simulado), adulto: undefined }
   const estados: EstadoDaUnidade[] = unidades.map((u) => ({
     numero: u.numero,
     estado: 'sem resposta',
@@ -1241,10 +1600,11 @@ export function AberturaDoArquiteto({
       fala={fala}
       aviso={null}
       botoes={null}
+      visionario={visionario}
       barra={
         <BarraDoInventor
           retrato={retrato}
-          faixa="Simulado do Arquiteto"
+          faixa={visionario ? 'Simulado do Visionário' : 'Simulado do Arquiteto'}
           titulo={simulado.titulo}
           estados={estados}
           inicios={inicios}
@@ -1278,6 +1638,12 @@ export function AberturaDoArquiteto({
         subtitulo={retrato ? abertura.subtituloCurto : abertura.subtitulo}
         cartoes={abertura.cartoes}
         guardado={abertura.guardado}
+        adulto={abertura.adulto}
+        semPlano={
+          visionario && temPlanoDoDia(simulado)
+            ? 'Ao começar, você escolhe o seu plano: na ordem ou em duas voltas, a meta de cada trecho e quanto faz hoje.'
+            : undefined
+        }
         plano={null}
         tempo={null}
         acao={acao}

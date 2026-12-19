@@ -9,6 +9,7 @@ import {
   NOTAS_DO_ITEM,
   type NotaDoItem,
   type PartesDoArgumento,
+  type PromptDaParte,
   type Questao,
 } from './modelo'
 import {
@@ -72,7 +73,7 @@ const cartaoMenor = (retrato: boolean): CSSProperties => ({
 })
 
 /** Um botão de escolha (estratégia, meta, método, nota): azul claro quando escolhido. */
-function Escolha({
+export function Escolha({
   rotulo,
   ligado,
   onClick,
@@ -137,6 +138,8 @@ export type EscolhasDoPlano = Readonly<{
   meta: Meta
   onEstrategia: (e: Estrategia) => void
   onMeta: (m: Meta) => void
+  /** Visionário: "Hoje eu faço" (o plano do dia), embaixo da meta. */
+  extra?: ReactNode
 }>
 
 /** "Como você vai fazer a prova" (as duas estratégias) e "Meta de tempo por trecho" (30, 38, 45). */
@@ -188,6 +191,7 @@ function EscolhasDoPlanoDaProva({
           />
         ) : null}
       </div>
+      {plano.extra}
     </div>
   )
 }
@@ -202,12 +206,18 @@ export function TelaInicioDoArquiteto({
   tempo,
   acao,
   mensagem,
+  adulto,
+  semPlano,
 }: Readonly<{
   retrato: boolean
   titulo: string
   subtitulo: string
   cartoes: readonly (readonly [string, string])[]
   guardado: string
+  /** Visionário: "O que o adulto vê, você escolhe no fim…" (perto do Começar). */
+  adulto?: string
+  /** O lembrete da ficha no lugar das escolhas (sem ele, o do Arquiteto). */
+  semPlano?: string
   /** As escolhas do plano (só dentro da tentativa; na ficha, um lembrete). */
   plano: EscolhasDoPlano | null
   tempo: TempoDaTela | null
@@ -218,7 +228,8 @@ export function TelaInicioDoArquiteto({
     <EscolhasDoPlanoDaProva retrato={retrato} plano={plano} tempo={tempo} />
   ) : (
     <span style={{ fontSize: retrato ? 15 : 16, fontWeight: 800 }}>
-      Ao começar, você escolhe o seu plano: na ordem ou em duas voltas, e a meta de cada trecho.
+      {semPlano ??
+        'Ao começar, você escolhe o seu plano: na ordem ou em duas voltas, e a meta de cada trecho.'}
     </span>
   )
   const lista = (
@@ -254,6 +265,7 @@ export function TelaInicioDoArquiteto({
             {mensagem}
           </p>
         ) : null}
+        {retrato && adulto ? <span style={cinza(true, 14, 13)}>{adulto}</span> : null}
         {acao ? (
           <div className="flex flex-wrap items-center" style={{ gap: 12 }}>
             <BotaoC
@@ -265,7 +277,17 @@ export function TelaInicioDoArquiteto({
             >
               {acao.rotulo}
             </BotaoC>
-            {retrato ? null : <span style={cinza(false, 14, 13)}>{guardado}</span>}
+            {retrato ? null : (
+              <span style={cinza(false, 14, 13)}>
+                {guardado}
+                {adulto ? (
+                  <>
+                    <br />
+                    {adulto}
+                  </>
+                ) : null}
+              </span>
+            )}
           </div>
         ) : null}
       </div>
@@ -390,6 +412,8 @@ export function TelaQuestaoDoArquiteto({
   onResponder,
   onRiscar,
   extra,
+  lembrete,
+  antes,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -400,11 +424,16 @@ export function TelaQuestaoDoArquiteto({
   onResponder: (valor: string | null) => void
   onRiscar: (choiceId: string) => void
   extra: ReactNode
+  /** Visionário: a faixa da segunda volta (o motivo e a dica), em cima do enunciado. */
+  lembrete?: ReactNode
+  /** Visionário: a estimativa, acima das alternativas. */
+  antes?: ReactNode
 }>) {
   const n = questao.enunciado.length
   const topo = (
     <>
       <span style={rotuloDaTela(retrato)}>{rotuloDaQuestao}</span>
+      {lembrete}
       <Enunciado
         texto={questao.enunciado}
         tamanho={retrato ? 17 : n > 150 ? 18 : n > 110 ? 19 : 21}
@@ -511,6 +540,7 @@ export function TelaQuestaoDoArquiteto({
       <div className="flex flex-col" style={{ gap: 8 }}>
         {topo}
         {figura}
+        {antes}
         {alternativas}
         {extra}
       </div>
@@ -532,6 +562,7 @@ export function TelaQuestaoDoArquiteto({
         {figura}
       </div>
       <div className="flex min-w-0 flex-col justify-center" style={{ gap: 10 }}>
+        {antes}
         {alternativas}
         <span style={{ fontSize: 12, fontWeight: 800, color: C.cinza }}>
           O traço ao lado risca a alternativa que você descartou.
@@ -557,6 +588,7 @@ export function TelaPausaDoArquiteto({
   tempo,
   onContinuar,
   onPlano,
+  onPararPorHoje,
 }: Readonly<{
   retrato: boolean
   titulo: string
@@ -570,6 +602,8 @@ export function TelaPausaDoArquiteto({
   tempo: TempoDaTela
   onContinuar: () => void
   onPlano: () => void
+  /** Visionário, com o plano do dia cumprido: "Parar por hoje" (sai; tudo guardado). */
+  onPararPorHoje?: () => void
 }>) {
   const fonte = retrato ? 14 : 15
   const textos = (
@@ -638,6 +672,11 @@ export function TelaPausaDoArquiteto({
         {textos}
         <div className="flex-1" />
         <div className="flex w-full flex-col" style={{ gap: 10 }}>
+          {onPararPorHoje ? (
+            <BotaoC tipo="verde" onClick={onPararPorHoje} altura={52} fonte={17} largura="100%">
+              Parar por hoje
+            </BotaoC>
+          ) : null}
           <BotaoC onClick={onContinuar} altura={56} fonte={19} largura="100%">
             Continuar
           </BotaoC>
@@ -660,6 +699,11 @@ export function TelaPausaDoArquiteto({
         <div className="flex flex-col" style={{ gap: 10 }}>
           {textos}
           <div className="flex flex-wrap items-center" style={{ gap: 10, marginTop: 4 }}>
+            {onPararPorHoje ? (
+              <BotaoC tipo="verde" onClick={onPararPorHoje} altura={54} fonte={18}>
+                Parar por hoje
+              </BotaoC>
+            ) : null}
             <BotaoC onClick={onContinuar} altura={54} fonte={19}>
               Continuar
             </BotaoC>
@@ -759,6 +803,7 @@ export function TelaResultadoDoArquiteto({
   treinos,
   mostrar,
   onVer,
+  combinado,
 }: Readonly<{
   retrato: boolean
   acertos: string
@@ -772,6 +817,11 @@ export function TelaResultadoDoArquiteto({
   /** "Mostrar o processo ao adulto" (null sem o plano gravado no servidor). */
   mostrar: Readonly<{ ligado: boolean; aviso: string | null; onAlternar: () => void }> | null
   onVer: () => void
+  /**
+   * Visionário: "O que o adulto vê" (os três níveis), ao lado de "Ver a correção" no computador e
+   * em cima dele no celular, no lugar da chave "Mostrar o processo ao adulto".
+   */
+  combinado?: ReactNode
 }>) {
   const lado = retrato ? 44 : 50
   const colunas = retrato ? 5 : 10
@@ -848,75 +898,92 @@ export function TelaResultadoDoArquiteto({
         <Cartao retrato={retrato} titulo="O que os enganos indicam" cor={ROXO} linhas={enganos} />
         <Cartao retrato={retrato} titulo="Vale treinar" cor={C.laranja} linhas={treinos} />
       </div>
-      <div
-        className="flex flex-col"
-        style={{
-          ...cartaoMenor(retrato),
-          gap: 8,
-          background: CINZA_FUNDO,
-          boxShadow: `inset 0 0 0 2px ${C.linha}`,
-        }}
-      >
-        <span style={cinza(retrato, 14, 13)}>{PRIVACIDADE_DO_PROCESSO}</span>
-        {mostrar ? (
-          <div className="flex flex-wrap items-center" style={{ gap: 10 }}>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={mostrar.ligado}
-              onClick={mostrar.onAlternar}
-              className="inline-flex cursor-pointer items-center active:translate-y-[3px]"
-              style={{
-                minHeight: 44,
-                border: 0,
-                borderRadius: 14,
-                padding: '0 14px',
-                gap: 10,
-                fontWeight: 900,
-                fontSize: retrato ? 14 : 15,
-                background: mostrar.ligado ? C.sobre : '#fff',
-                color: mostrar.ligado ? C.acaoEscura : C.tinta,
-                boxShadow: mostrar.ligado ? `inset 0 0 0 2px ${C.acao}` : SOMBRA_BRANCA,
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 36,
-                  height: 20,
-                  borderRadius: 999,
-                  background: mostrar.ligado ? C.acao : C.linha,
-                  position: 'relative',
-                }}
-              >
-                <span
+      {combinado ? (
+        <div
+          className={retrato ? 'flex flex-col' : 'flex items-center'}
+          style={{ gap: 12, marginTop: 'auto' }}
+        >
+          {combinado}
+          <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
+            Ver a correção
+          </BotaoC>
+        </div>
+      ) : (
+        <>
+          <div
+            className="flex flex-col"
+            style={{
+              ...cartaoMenor(retrato),
+              gap: 8,
+              background: CINZA_FUNDO,
+              boxShadow: `inset 0 0 0 2px ${C.linha}`,
+            }}
+          >
+            <span style={cinza(retrato, 14, 13)}>{PRIVACIDADE_DO_PROCESSO}</span>
+            {mostrar ? (
+              <div className="flex flex-wrap items-center" style={{ gap: 10 }}>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={mostrar.ligado}
+                  onClick={mostrar.onAlternar}
+                  className="inline-flex cursor-pointer items-center active:translate-y-[3px]"
                   style={{
-                    position: 'absolute',
-                    top: 2,
-                    left: mostrar.ligado ? 18 : 2,
-                    width: 16,
-                    height: 16,
-                    borderRadius: '50%',
-                    background: '#fff',
+                    minHeight: 44,
+                    border: 0,
+                    borderRadius: 14,
+                    padding: '0 14px',
+                    gap: 10,
+                    fontWeight: 900,
+                    fontSize: retrato ? 14 : 15,
+                    background: mostrar.ligado ? C.sobre : '#fff',
+                    color: mostrar.ligado ? C.acaoEscura : C.tinta,
+                    boxShadow: mostrar.ligado ? `inset 0 0 0 2px ${C.acao}` : SOMBRA_BRANCA,
                   }}
-                />
-              </span>
-              Mostrar o processo ao adulto
-            </button>
-            {mostrar.aviso ? (
-              <span role="alert" style={{ fontSize: 14, fontWeight: 800, color: C.vermelhoEscuro }}>
-                {mostrar.aviso}
-              </span>
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 36,
+                      height: 20,
+                      borderRadius: 999,
+                      background: mostrar.ligado ? C.acao : C.linha,
+                      position: 'relative',
+                    }}
+                  >
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 2,
+                        left: mostrar.ligado ? 18 : 2,
+                        width: 16,
+                        height: 16,
+                        borderRadius: '50%',
+                        background: '#fff',
+                      }}
+                    />
+                  </span>
+                  Mostrar o processo ao adulto
+                </button>
+                {mostrar.aviso ? (
+                  <span
+                    role="alert"
+                    style={{ fontSize: 14, fontWeight: 800, color: C.vermelhoEscuro }}
+                  >
+                    {mostrar.aviso}
+                  </span>
+                ) : null}
+              </div>
             ) : null}
           </div>
-        ) : null}
-      </div>
-      <div className="flex-1" />
-      <div className="flex">
-        <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
-          Ver a correção
-        </BotaoC>
-      </div>
+          <div className="flex-1" />
+          <div className="flex">
+            <BotaoC onClick={onVer} altura={54} fonte={18} largura={retrato ? '100%' : undefined}>
+              Ver a correção
+            </BotaoC>
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -1055,6 +1122,7 @@ export function TelaCorrecaoDoArquiteto({
   eSe,
   treino,
   onTreinar,
+  extra,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -1069,6 +1137,8 @@ export function TelaCorrecaoDoArquiteto({
   eSe: ESeDaCorrecao | null
   treino: TreinoDaCorrecao | null
   onTreinar: (href: string) => void
+  /** Visionário: a estimativa e o Investigue, depois de "Por que as outras não". */
+  extra?: ReactNode
 }>) {
   const branco = !correcao.escolha
   const corDaSua = branco ? C.cinza : correcao.acertou ? C.verdeEscuro : C.vermelhoEscuro
@@ -1093,6 +1163,7 @@ export function TelaCorrecaoDoArquiteto({
           ))}
         </section>
       ) : null}
+      {extra}
       {eSe ? <ESe eSe={eSe} fonte={fonte} /> : null}
       {treino ? <BotaoDoTreino treino={treino} retrato={retrato} onTreinar={onTreinar} /> : null}
     </div>
@@ -1158,15 +1229,22 @@ export function ArgumentoEmPartes({
   limite,
   disabled,
   onParte,
+  rotulos,
 }: Readonly<{
   partes: PartesDoArgumento
   limite: number
   disabled?: boolean
   onParte: (parte: keyof PartesDoArgumento, texto: string) => void
+  /** Visionário: os rótulos e os exemplos da questão (`partPrompts`); sem eles, os do Arquiteto. */
+  rotulos?: readonly PromptDaParte[]
 }>) {
+  const lista = PARTES_DO_ARGUMENTO.map(
+    ([chave, nome, dica], k) =>
+      [chave, rotulos?.[k]?.label ?? nome, rotulos?.[k]?.placeholder ?? dica] as const,
+  )
   return (
     <div className="flex flex-col" style={{ gap: 8 }}>
-      {PARTES_DO_ARGUMENTO.map(([chave, nome, dica]) => (
+      {lista.map(([chave, nome, dica]) => (
         <label key={chave} className="flex flex-col" style={{ gap: 4 }}>
           <span
             style={{
@@ -1216,12 +1294,18 @@ export function RevisaoComCriterios({
   nota,
   onNota,
   disabled,
+  criterios = CRITERIOS_DO_ITEM_C,
+  vazias,
 }: Readonly<{
   marcados: readonly boolean[]
   onCriterio: (i: number) => void
   nota: NotaDoItem | null
   onNota: (n: NotaDoItem) => void
   disabled?: boolean
+  /** Os três critérios (Visionário: os seus); sem eles, os do Arquiteto. */
+  criterios?: readonly string[]
+  /** Visionário: "Ainda em branco: …" (as partes vazias). */
+  vazias?: string | null
 }>) {
   const k = marcados.filter(Boolean).length
   return (
@@ -1237,7 +1321,7 @@ export function RevisaoComCriterios({
       }}
     >
       <b style={{ fontSize: 15 }}>Revise com os critérios antes de guardar</b>
-      {CRITERIOS_DO_ITEM_C.map((texto, i) => {
+      {criterios.map((texto, i) => {
         const ligado = marcados[i] === true
         return (
           <button
@@ -1278,6 +1362,11 @@ export function RevisaoComCriterios({
           </button>
         )
       })}
+      {vazias ? (
+        <span data-vazias="" style={{ fontSize: 13, fontWeight: 800, color: '#8a4b00' }}>
+          {vazias}
+        </span>
+      ) : null}
       <span data-nota-sugerida="" style={{ fontSize: 13, fontWeight: 800, color: C.acaoEscura }}>
         {textoDaNotaSugerida(k)}
       </span>
@@ -1328,6 +1417,7 @@ export function TelaCorrecaoDosItensDoArquiteto({
   treino,
   midia,
   onTreinar,
+  investigue,
 }: Readonly<{
   retrato: boolean
   rotulo: string
@@ -1341,6 +1431,8 @@ export function TelaCorrecaoDosItensDoArquiteto({
   treino: TreinoDaCorrecao | null
   midia?: MidiaDaExplicacao
   onTreinar: (href: string) => void
+  /** Visionário: o Investigue (na 2ª fase, o modelo e os dados), depois dos itens. */
+  investigue?: ReactNode
 }>) {
   const primeiro = itens[0]?.questao
   if (!primeiro) return null
@@ -1460,6 +1552,7 @@ export function TelaCorrecaoDosItensDoArquiteto({
           </section>
         )
       })}
+      {investigue}
       {comparacao ? (
         <section
           aria-label="Compare duas respostas"

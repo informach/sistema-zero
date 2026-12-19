@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActivityInvestigateSchema } from './investigate'
 
 export const ACTIVITY_NUMERIC_ANSWER_MAX = 160
 export const ACTIVITY_JUSTIFICATION_ANSWER_MAX = 4_000
@@ -30,6 +31,23 @@ export const ActivityChoiceVisualSchema = z
   .readonly()
 export type ActivityChoiceVisual = z.infer<typeof ActivityChoiceVisualSchema>
 
+/** As três faixas da estimativa (Visionário), da menor para a maior. */
+export const ActivityEstimateConfigSchema = z
+  .strictObject({
+    bands: z
+      .tuple([
+        z.string().trim().min(1).max(60),
+        z.string().trim().min(1).max(60),
+        z.string().trim().min(1).max(60),
+      ])
+      .refine((bands) => new Set(bands).size === 3, 'As faixas precisam de textos diferentes.')
+      .readonly(),
+  })
+  .readonly()
+export type ActivityEstimateConfig = z.infer<typeof ActivityEstimateConfigSchema>
+export const ActivityEstimateBandSchema = z.union([z.literal(0), z.literal(1), z.literal(2)])
+export type ActivityEstimateBand = z.infer<typeof ActivityEstimateBandSchema>
+
 export const ActivityChoiceConfigSchema = z
   .strictObject({
     choices: z
@@ -54,6 +72,9 @@ export const ActivityChoiceConfigSchema = z
         'As alternativas precisam de textos diferentes.',
       )
       .readonly(),
+    /** Visionário: "Antes da conta: quanto deve dar?", três faixas opcionais acima das
+     * alternativas. A faixa certa é da solução (só sai na correção). */
+    estimate: ActivityEstimateConfigSchema.optional(),
   })
   .readonly()
 
@@ -100,6 +121,10 @@ export const ActivityChoiceSolutionSchema = z
     errorKindByChoiceId: z.record(key, ActivityErrorKindSchema).readonly().optional(),
     alternatePath: ActivityAlternatePathSchema.optional(),
     variation: ActivityVariationSchema.optional(),
+    /** Visionário: a faixa da estimativa em que a certa está. */
+    estimateBand: ActivityEstimateBandSchema.optional(),
+    /** Visionário: o valor para mexer na correção. */
+    investigate: ActivityInvestigateSchema.optional(),
   })
   .refine((solution) => !solution.errorKindByChoiceId?.[solution.answerId], {
     path: ['errorKindByChoiceId'],
@@ -152,6 +177,7 @@ export const ActivityNumericSolutionSchema = z
     explanation,
     alternatePath: ActivityAlternatePathSchema.optional(),
     variation: ActivityVariationSchema.optional(),
+    investigate: ActivityInvestigateSchema.optional(),
   })
   .superRefine((solution, ctx) => {
     for (const [index, misread] of solution.misreads.entries()) {
@@ -175,10 +201,26 @@ export const ActivityNumericSolutionSchema = z
   })
   .readonly()
 
+/** Os rótulos das três partes do argumento (Visionário: "O que o modelo prevê", "Por que deixa de
+ * valer", "O que eu mudaria"); as chaves continuam `claim`, `reason` e `check`. */
+const partPrompt = z
+  .strictObject({
+    label: z.string().trim().min(1).max(60),
+    placeholder: z.string().trim().min(1).max(160),
+  })
+  .readonly()
 export const ActivityJustificationConfigSchema = z
   .strictObject({
     answerLabel,
     maxLength: z.number().int().min(1).max(ACTIVITY_JUSTIFICATION_ANSWER_MAX),
+    partPrompts: z
+      .tuple([partPrompt, partPrompt, partPrompt])
+      .refine(
+        (prompts) => new Set(prompts.map((prompt) => prompt.label)).size === 3,
+        'As partes precisam de rótulos diferentes.',
+      )
+      .readonly()
+      .optional(),
   })
   .readonly()
 
@@ -202,6 +244,10 @@ export const ACTIVITY_ACTIVE_SECONDS_MAX = 7_200
 /** Como a criança conferiu a resposta (Arquiteto). */
 export const ACTIVITY_CHECK_METHODS = ['back', 'estimate', 'other-way', 'case'] as const
 export type ActivityCheckMethod = (typeof ACTIVITY_CHECK_METHODS)[number]
+
+/** Por que a pessoa pulou a questão (Visionário). */
+export const ACTIVITY_SKIP_REASONS = ['start', 'long', 'think', 'none'] as const
+export type ActivitySkipReason = (typeof ACTIVITY_SKIP_REASONS)[number]
 
 /** Apoio de acesso não equivale a uma pista sobre como resolver a tarefa. */
 export const ActivityInteractionSupportSchema = z
@@ -231,6 +277,14 @@ export const ActivityInteractionSupportSchema = z
       .refine((ids) => new Set(ids).size === ids.length, 'Risque cada alternativa uma vez.')
       .readonly()
       .optional(),
+    /** A faixa que a pessoa estimou antes da conta (Visionário); vale a mais nova. Processo da
+     * pessoa, como o método. */
+    estimate: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
+    /** Abriu a folha de consulta com a questão na tela (Visionário); uma vez `true`, fica. */
+    consulted: z.boolean().optional(),
+    /** Por que pulou (Visionário): não sabe por onde começar, a conta é longa, quer pensar mais ou
+     * só pulou; vale o mais novo. */
+    skipReason: z.enum(ACTIVITY_SKIP_REASONS).optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -249,7 +303,9 @@ export function mergeActivityInteractionSupport(
   }
   /** Marcas que ligam e desligam (e o método e as riscadas do Arquiteto): vale a mais nova
    * (ausente nos dois = ausente). */
-  const maisNova = (campo: 'flagged' | 'checked' | 'checkMethod' | 'struck') =>
+  const maisNova = (
+    campo: 'flagged' | 'checked' | 'checkMethod' | 'struck' | 'estimate' | 'skipReason',
+  ) =>
     current.support?.[campo] !== undefined
       ? { [campo]: current.support[campo] }
       : previous?.support?.[campo] !== undefined
@@ -274,6 +330,14 @@ export function mergeActivityInteractionSupport(
           ...maisNova('checked'),
           ...maisNova('checkMethod'),
           ...maisNova('struck'),
+          ...maisNova('estimate'),
+          ...maisNova('skipReason'),
+          ...(current.support?.consulted || previous?.support?.consulted
+            ? { consulted: true }
+            : typeof current.support?.consulted === 'boolean' ||
+                typeof previous?.support?.consulted === 'boolean'
+              ? { consulted: false }
+              : {}),
           ...(current.support?.clockShown || previous?.support?.clockShown
             ? { clockShown: true }
             : typeof current.support?.clockShown === 'boolean' ||
@@ -299,6 +363,7 @@ export const ActivityJustificationSolutionSchema = z
     alternatePath: ActivityAlternatePathSchema.optional(),
     variation: ActivityVariationSchema.optional(),
     comparison: ActivityComparisonSchema.optional(),
+    investigate: ActivityInvestigateSchema.optional(),
   })
   .readonly()
 

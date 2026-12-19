@@ -40,6 +40,7 @@ import {
   VILA_JOGOS_INTERMEDIARIO,
 } from '@sistemazero/core/activity-games/catalog-vila'
 import {
+  visionarioAdvancedCatalogue,
   visionarioCatalogue,
   visionarioIntermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-visionario'
@@ -146,10 +147,19 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const VISIONARIO_GAMES = [...visionarioCatalogue, ...visionarioIntermediateCatalogue]
+const VISIONARIO_GAMES = [
+  ...visionarioCatalogue,
+  ...visionarioIntermediateCatalogue,
+  ...visionarioAdvancedCatalogue,
+]
 const VISIONARIO_ROUNDS = VISIONARIO_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'visionario-fin-' + (round.config.tier ? 'mid-' : '') + activity.number + '-' + index,
+    key:
+      'visionario-fin-' +
+      (round.config.tier === 'avancado' ? 'adv-' : round.config.tier ? 'mid-' : '') +
+      activity.number +
+      '-' +
+      index,
     activity,
     index,
     round,
@@ -449,7 +459,11 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               key={game.key}
               label={
                 'Educação financeira · Visionário · ' +
-                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                (game.rounds[0]?.config.tier === 'avancado'
+                  ? 'Avançado'
+                  : game.rounds[0]?.config.tier
+                    ? 'Intermediário'
+                    : 'Básico') +
                 ' · ' +
                 game.title
               }
@@ -592,7 +606,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'fin_visionario'
               ? config.tier
-                ? 'core/src/activity-games/visionario-intermediario-cenas.json'
+                ? `core/src/activity-games/visionario-${config.tier}-cenas.json`
                 : 'core/src/activity-games/visionario-cenas.json'
               : config.mechanic === 'fin_arquiteto'
                 ? config.tier

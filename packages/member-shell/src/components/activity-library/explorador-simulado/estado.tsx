@@ -3,19 +3,23 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type {
   ActivityCheckMethod,
+  ActivityEstimateBand,
   ActivityInteractionSupport,
+  ActivitySkipReason,
 } from '@sistemazero/core/activity-interactions'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ActivityPlayerApi, ActivityRequestError } from '../activity-player-api'
 import {
   type ApoioDaQuestao,
   conferidasGuardadas,
+  consultadasGuardadas,
   corrigir,
   EXPLICACAO_VAZIA,
   EXPLICADA,
   type Explicacao,
   escolhasGuardadas,
   estadoDaResposta,
+  estimativasGuardadas,
   explicacaoFeita,
   explicacoesGuardadas,
   type MedidasDoSimulado,
@@ -24,6 +28,7 @@ import {
   medidorDoSimulado,
   mesmoEstado,
   metodosGuardados,
+  motivosGuardados,
   provaEncerrada,
   type Questao,
   relogioGuardado,
@@ -57,12 +62,16 @@ import {
  *   `support.struck`) e, com `duasVoltas`, o fim da primeira volta com pendentes (sem resposta ou
  *   para verificar) abre a tela `volta`; a segunda volta passa só pelas pendentes, na ordem. A
  *   volta e o tempo de cada trecho no fim da primeira volta ficam no aparelho.
+ * - No Visionário (`comVisionario`), o apoio leva também a faixa estimada (`estimate`, vale a mais
+ *   nova: trocar de faixa pode, tirar não), a folha de consulta aberta com a questão na tela
+ *   (`consulted`, uma vez `true`, fica) e por que pulou (`skipReason`, vale o mais novo). "Parar
+ *   por hoje" guarda a questão seguinte no aparelho e sai: a volta abre no trecho seguinte.
  * - O aparelho mede, por questão, o tempo com a tela da questão aberta e a página visível (cada
  *   trecho seguido vale até 10 min) e quantas vezes ela pediu a leitura; os acumulados vão no
  *   `support` de cada `save`/`submit` e ficam no `localStorage` junto das puladas.
  */
 
-export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
+export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor' | 'arquiteto' | 'visionario'
 /** O que a criança diz da resposta (Inventor): já conferiu ou é uma hipótese a verificar. */
 export type Confianca = 'conferi' | 'verificar'
 export type SimuladoApi = Pick<
@@ -274,6 +283,7 @@ export function useSimulado({
   comRelogio = false,
   comMetodo = false,
   comRiscar = false,
+  comVisionario = false,
   duasVoltas,
 }: PropsDoSimulado &
   Readonly<{
@@ -290,6 +300,8 @@ export function useSimulado({
     comMetodo?: boolean
     /** Arquiteto: riscar alternativas (`support.struck`, a lista inteira). */
     comRiscar?: boolean
+    /** Visionário: a estimativa, a consulta e o motivo de pular no apoio de cada resposta. */
+    comVisionario?: boolean
     /** Arquiteto: a estratégia de agora é a de duas voltas? (lida a cada fim de volta). */
     duasVoltas?: () => boolean
   }>) {
@@ -322,6 +334,18 @@ export function useSimulado({
     comRiscar ? riscadasGuardadas(simulado, initial) : simulado.questoes.map(() => []),
   )
   const riscadasRef = useRef<string[][]>(riscadas)
+  const [estimativas, setEstimativas] = useState(() =>
+    comVisionario ? estimativasGuardadas(simulado, initial) : simulado.questoes.map(() => null),
+  )
+  const estimativasRef = useRef<(ActivityEstimateBand | null)[]>(estimativas)
+  const [consultadas, setConsultadas] = useState(() =>
+    comVisionario ? consultadasGuardadas(simulado, initial) : simulado.questoes.map(() => false),
+  )
+  const consultadasRef = useRef<boolean[]>(consultadas)
+  const [motivos, setMotivos] = useState(() =>
+    comVisionario ? motivosGuardados(simulado, initial) : simulado.questoes.map(() => null),
+  )
+  const motivosRef = useRef<(ActivitySkipReason | null)[]>(motivos)
   const [volta, setVolta] = useState<1 | 2>(() =>
     !provaEncerrada(initial) && lerDoAparelho(chave)?.volta === 2 ? 2 : 1,
   )
@@ -436,11 +460,17 @@ export function useSimulado({
   const riscaEm = (index: number) => comRiscar && simulado.questoes[index]?.tipo === 'escolha'
   /**
    * As marcas de agora (bandeirinha, "conferi", relógio visto; no Arquiteto, o método e as
-   * riscadas), só as que a casca guarda.
+   * riscadas; no Visionário, a estimativa, a consulta e o motivo de pular), só as que a casca
+   * guarda.
    */
   function marcasDe(index: number) {
     const metodo = comMetodo ? metodosRef.current[index] : null
+    const estimativa = comVisionario ? (estimativasRef.current[index] ?? null) : null
+    const motivo = comVisionario ? (motivosRef.current[index] ?? null) : null
     return {
+      ...(estimativa !== null ? { estimate: estimativa } : {}),
+      ...(comVisionario && consultadasRef.current[index] ? { consulted: true } : {}),
+      ...(motivo ? { skipReason: motivo } : {}),
       ...(comBandeira ? { flagged: marcadasRef.current[index] === true } : {}),
       ...(comConferi ? { checked: conferidasRef.current[index] === true } : {}),
       ...(metodo ? { checkMethod: metodo } : {}),
@@ -458,7 +488,17 @@ export function useSimulado({
     const metodo = metodosRef.current[index] ?? null
     const riscadasAqui = riscadasRef.current[index] ?? []
     const noServidor = support?.struck ?? []
+    const estimativa = estimativasRef.current[index] ?? null
+    const motivo = motivosRef.current[index] ?? null
+    // O servidor guarda a estimativa e o motivo mais novos e nunca desliga a consulta: basta o de
+    // agora estar lá.
+    const visionarioEmDia =
+      !comVisionario ||
+      ((estimativa === null || support?.estimate === estimativa) &&
+        (!consultadasRef.current[index] || support?.consulted === true) &&
+        (motivo === null || support?.skipReason === motivo))
     return (
+      visionarioEmDia &&
       (!comBandeira || (support?.flagged ?? false) === (marcadasRef.current[index] === true)) &&
       (!comConferi || (support?.checked ?? false) === (conferidasRef.current[index] === true)) &&
       // O servidor não apaga o método (vale o mais novo): sem método, basta o "conferi" desligado.
@@ -755,6 +795,54 @@ export function useSimulado({
     if (falas.riscou) setFala(falas.riscou(letra, riscada))
     guardar(q)
   }
+  /**
+   * A faixa estimada da questão aberta (Visionário). Trocar de faixa pode; tirar não: o servidor
+   * guarda a mais nova e não apaga.
+   */
+  function estimar(faixa: ActivityEstimateBand) {
+    if (!comVisionario || !simulado.questoes[q]?.estimativa) return
+    if (estimativasRef.current[q] === faixa) return
+    const proximas = [...estimativasRef.current]
+    proximas[q] = faixa
+    estimativasRef.current = proximas
+    setEstimativas(proximas)
+    guardar(q)
+  }
+  /** Abriu a folha de consulta com a questão aberta na tela (Visionário): vai uma vez. */
+  function consultar() {
+    if (!comVisionario || tela !== 'questao' || encerrada) return
+    if (consultadasRef.current[q]) return
+    const proximas = [...consultadasRef.current]
+    proximas[q] = true
+    consultadasRef.current = proximas
+    setConsultadas(proximas)
+    guardar(q)
+  }
+  /** Pular com o motivo (Visionário): o motivo vai ao servidor e a questão fica para depois. */
+  function pularPor(motivo: ActivitySkipReason, fala: string) {
+    if (comVisionario && motivosRef.current[q] !== motivo) {
+      const proximos = [...motivosRef.current]
+      proximos[q] = motivo
+      motivosRef.current = proximos
+      setMotivos(proximos)
+      guardar(q)
+    }
+    if (!resp[q]) setPuladas((antes) => new Set(antes).add(q))
+    avancar(fala)
+  }
+  /**
+   * "Parar por hoje" (Visionário, na pausa): guarda no aparelho a questão seguinte (a volta abre no
+   * trecho seguinte, sem repetir a pausa) e sai como "Sair".
+   */
+  async function pararPorHoje() {
+    const proxima = Math.min(ultima, q + 1)
+    noAparelho.current = {
+      ...(noAparelho.current ?? { q, puladas: [...puladas] }),
+      q: proxima,
+    }
+    guardarMedidas(chave, noAparelho.current, medidor)
+    await sair()
+  }
   /** As pendentes da segunda volta: sem resposta (inclusive as puladas) ou para verificar. */
   function pendentes(): number[] {
     return simulado.questoes.flatMap((_, i) =>
@@ -909,6 +997,9 @@ export function useSimulado({
     conferidas,
     metodos,
     riscadas,
+    estimativas,
+    consultadas,
+    motivos,
     volta,
     tempoDosTrechos,
     explicacoes,
@@ -938,6 +1029,10 @@ export function useSimulado({
     marcarConfianca,
     marcarMetodo,
     riscar,
+    estimar,
+    consultar,
+    pularPor,
+    pararPorHoje,
     pendentes,
     segundaVolta,
     alternarTempo,
