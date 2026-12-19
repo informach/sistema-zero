@@ -105,7 +105,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBeGreaterThan(0))
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Meu robô')
-      expect(button(copy.bar.back) !== null).toBe(true)
+      expect(button(copy.bar.backFaisca) !== null).toBe(true)
       expect(button(copy.bar.undo) !== null).toBe(true)
       expect(button(copy.bar.done) !== null).toBe(true)
       expect(document.querySelector('.mld-fx-saved')?.textContent).toBe(copy.bar.saved)
@@ -438,7 +438,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
     }
   })
 
-  test('"Pronto!" guarda e abre a festa; Continuar volta e Minhas criações sai guardado', async () => {
+  test('"Pronto!" guarda e abre a festa; Continuar volta e Meus modelos sai guardado', async () => {
     const exits: string[] = []
     const f = mount({ onExit: (mode) => exits.push(mode) })
     try {
@@ -453,7 +453,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       )
       fireEvent.click(button(copy.bar.done))
       const again = await screen.findByRole('dialog', { name: copy.party.title })
-      fireEvent.click(within(again).getByRole('button', { name: copy.party.gallery }))
+      fireEvent.click(within(again).getByRole('button', { name: copy.party.galleryFaisca }))
       expect(exits).toEqual(['saved'])
     } finally {
       f.close()
@@ -580,6 +580,7 @@ describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
         expect(screen.queryByText('Salvar e exportar') !== null).toBe(screenName === 'comum')
         // Na aula não há Voltar: o bloco mora na aula.
         expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
+        expect(screen.queryByRole('button', { name: copy.bar.backFaisca })).toBeNull()
       } finally {
         view.unmount()
         FAIXA_NA_AULA.liga = antes
@@ -635,12 +636,12 @@ describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
       },
     })
     try {
-      expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
+      expect(screen.queryByRole('button', { name: copy.bar.backFaisca })).toBeNull()
       fireEvent.click(button(copy.bar.done))
       const festa = await screen.findByRole('dialog', { name: copy.party.title })
       expect(envios).toBe(1)
       expect(festa.textContent).toContain(copy.say.submitted)
-      expect(within(festa).queryByRole('button', { name: copy.party.gallery })).toBeNull()
+      expect(within(festa).queryByRole('button', { name: copy.party.galleryFaisca })).toBeNull()
       expect(f.exits).toEqual([])
     } finally {
       f.close()

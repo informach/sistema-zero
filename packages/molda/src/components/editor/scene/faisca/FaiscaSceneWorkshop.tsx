@@ -724,6 +724,7 @@ export function FaiscaSceneWorkshop({
         onRedo={inventor ? inv.redo : construtor ? kit.redo : explorador ? redo : undefined}
         onDone={() => void done()}
         doneBusy={doneBusy}
+        {...(band === 'faisca' ? { backLabel: FAISCA_SCENE_COPY.bar.backFaisca } : {})}
         {...(construtor
           ? {
               tools: <ConstrutorBarTools kit={kit} />,
@@ -1020,6 +1021,7 @@ export function FaiscaSceneWorkshop({
           picture={party}
           submitted={Boolean(aula.aoTerminar)}
           listen={listen}
+          {...(band === 'faisca' ? { galleryLabel: FAISCA_SCENE_COPY.party.galleryFaisca } : {})}
           onContinue={() => setParty(false)}
           onGallery={
             onExit

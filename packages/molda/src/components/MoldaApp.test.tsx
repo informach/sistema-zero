@@ -793,25 +793,24 @@ describe('galeria: a tela inicial por faixa', () => {
     return grid
   }
 
-  test('Faísca: o "Montar" enorme abre o diálogo de criar, blocos grandes e as ações à vista', async () => {
-    const grid = await galeriaNaFaixa('faisca', [makeModel()])
-    expect(screen.getByText('Vamos montar?')).toBeDefined()
+  test('Faísca: a galeria "Meus modelos" no lugar das faixas, sem "Criar novo" nem a grade', async () => {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'faisca') }}
+      />,
+    )
+    await screen.findByRole('button', { name: 'Montar' })
+    expect(screen.getByRole('heading', { level: 1, name: 'Meus modelos' })).toBeDefined()
     expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
-    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
-    expect(grid.className).toContain('sz-tool-grid--blocks')
-    expect(creations(grid)[0]?.className).toContain('sz-tool-block')
-    expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: `${COPY.gallery.duplicate} nave` }))
-    await waitFor(() => expect(within(grid).queryByText('nave-2') !== null).toBe(true))
-    const montar = screen.getByRole('button', { name: 'Montar' })
-    expect(montar.className).toContain('sz-tool-band-start--faisca')
-    fireEvent.click(montar)
-    expect((await screen.findByRole('dialog')) !== null).toBe(true)
+    expect(screen.queryByRole('list', { name: COPY.a11y.galleryGrid })).toBeNull()
+    await waitFor(() =>
+      expect(document.querySelectorAll('[data-mld-faisca-modelo]').length).toBe(1),
+    )
   })
 
-  test('Faísca: "Cenários" e "Abrir o Estúdio" em blocos brancos na linha do Zappy, "Procurar" no fim', async () => {
+  test('Faísca: "Cenários" fica (a regra de abertura de sempre); "Abrir o Estúdio" sai', async () => {
     let cenarios = 0
-    let estudio = 0
     render(
       <MoldaApp
         persistence={createMemoryPersistence([makeModel()])}
@@ -821,29 +820,14 @@ describe('galeria: a tela inicial por faixa', () => {
             cenarios += 1
           },
           studioOwned: true,
-          onOpenStudio: () => {
-            estudio += 1
-          },
+          onOpenStudio: () => {},
         }}
       />,
     )
-    const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
-    await waitFor(() => expect(creations(grid)).toHaveLength(1))
-    const intro = screen.getByText('Vamos montar?').closest('.sz-tool-band-intro')
-    expect(intro !== null).toBe(true)
-    const abrirCenarios = screen.getByRole('button', { name: COPY.gallery.openCenarios })
-    const abrirEstudio = screen.getByRole('button', { name: COPY.gallery.openStudio })
-    expect(abrirEstudio.title).toContain('Cena Viva 3D')
-    expect(abrirEstudio.title).toContain('+ de Personagens')
-    for (const botao of [abrirCenarios, abrirEstudio]) {
-      expect(botao.className).toContain('sz-tool-band-start--branco')
-      expect(intro?.contains(botao)).toBe(true)
-    }
-    fireEvent.click(abrirCenarios)
-    fireEvent.click(abrirEstudio)
-    expect([cenarios, estudio]).toEqual([1, 1])
-    const procurar = screen.getByText('Procurar').closest('details')
-    expect(procurar?.parentElement?.className).toContain('sz-tool-band-intro__end')
+    await screen.findByRole('button', { name: 'Montar' })
+    fireEvent.click(screen.getByRole('button', { name: COPY.gallery.openCenarios }))
+    expect(cenarios).toBe(1)
+    expect(screen.queryByRole('button', { name: COPY.gallery.openStudio })).toBeNull()
   })
 
   test('Explorador: a frase e o "Novo modelo", com os cartões de sempre', async () => {

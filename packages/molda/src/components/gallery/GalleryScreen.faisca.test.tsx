@@ -10,6 +10,7 @@ import { resetMoldaPersistenceForTests } from '../../state/persistence'
 import { makeModel } from '../../testing/fixtures'
 import type { MoldaGuardianInbox } from '../appContext'
 import { MoldaApp } from '../MoldaApp'
+import { FAISCA_GALERIA } from './faisca/faiscaGaleriaCopy'
 
 beforeEach(() => {
   resetMoldaPersistenceForTests()
@@ -28,8 +29,8 @@ test('Faísca: a galeria não tem "Importar projeto" nem "Baixar tudo" (é do re
       adapter={{ presentation: creatorPedagogicalPresentation('molda', 'faisca') }}
     />,
   )
-  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
-  await waitFor(() => expect(creations(grid)).toHaveLength(1))
+  // Desde 19/12/2026 a Faísca tem a galeria "Meus modelos" (os ladrilhos, sem a grade de sempre).
+  await waitFor(() => expect(document.querySelectorAll('[data-mld-faisca-modelo]').length).toBe(1))
   expect(screen.queryByRole('button', { name: COPY.gallery.importJson }) === null).toBe(true)
   expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
 })
@@ -115,11 +116,15 @@ for (const band of ['faisca', 'construtor'] as const) {
         }}
       />,
     )
-    await screen.findByText(FAISCA_SCENE_COPY.inbox)
+    // Na Faísca o aviso é o recado da galeria nova, com "Ver"; nas outras faixas, o de sempre.
+    const aviso = band === 'faisca' ? FAISCA_GALERIA.chegouUm : FAISCA_SCENE_COPY.inbox
+    await screen.findByText(aviso)
     await waitFor(() => expect(persistence.snapshot().some((a) => a.name === 'nave')).toBe(true))
     // Só o que entrou é confirmado; o arquivo torto fica para a próxima abertura.
     expect(acks).toEqual(['envio-1'])
-    expect(screen.getAllByText(FAISCA_SCENE_COPY.inbox)).toHaveLength(1)
+    expect(screen.getAllByText(aviso)).toHaveLength(1)
+    if (band === 'faisca')
+      expect(screen.getByRole('button', { name: FAISCA_GALERIA.ver })).toBeTruthy()
   })
 }
 

@@ -73,6 +73,8 @@ export const FAISCA_SCENE_COPY = {
   zappy: 'Zappy',
   bar: {
     back: 'Voltar para Minhas criações',
+    /** Na Faísca a galeria se chama "Meus modelos" (19/12/2026). */
+    backFaisca: 'Voltar para Meus modelos',
     undo: 'Desfazer',
     done: 'Pronto!',
     saved: 'Guardado',
@@ -111,6 +113,8 @@ export const FAISCA_SCENE_COPY = {
     picture: 'A sua criação',
     keep: 'Continuar',
     gallery: 'Minhas criações',
+    /** Na Faísca a galeria se chama "Meus modelos" (19/12/2026). */
+    galleryFaisca: 'Meus modelos',
   },
   inbox: 'Chegou uma criação do seu responsável.',
 } as const

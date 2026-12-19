@@ -7,12 +7,6 @@
  * Construtor (17/12/2026) troca os Apoios por Plano, Versões e Apoios (`tools`) e o "Pronto!"
  * pelo Conferir (`finish`).
  */
-import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
-import { ApoiosMenu } from '@sistemazero/ui/apoios-menu'
-import {
-  useCreatorPresentation,
-  useCreatorPresentationController,
-} from '@sistemazero/ui/creator-presentation'
 import type { JSX, ReactNode } from 'react'
 import { useStore } from 'zustand'
 import { EXPLORADOR_SCENE_COPY, FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
@@ -20,59 +14,12 @@ import type { MoldaSceneDocument } from '../../../../scene/document'
 import type { EditorStore } from '../../../../state/editorStore'
 import { isPlainClick, useMoldaHostChrome } from '../../../hostChrome'
 import { SceneExitControl, type SceneExitMode } from '../SceneExitControl'
+import { FaiscaApoios } from './FaiscaApoios'
 import { FaiscaIcon } from './FaiscaIcons'
 
-const copy = FAISCA_SCENE_COPY.bar
+export { FaiscaApoios }
 
-/**
- * Só o "Apoios" do `CreatorPresentationControls` (o componente da ui desenha também o "Ouvir
- * orientação", que aqui seria um segundo Ouvir ao lado do Zappy). Mesma regra de gravação dele:
- * com os apoios do perfil, grava no perfil; sem eles, na preferência da ferramenta.
- */
-export function FaiscaApoios(): JSX.Element | null {
-  const presentation = useCreatorPresentation(),
-    controller = useCreatorPresentationController()
-  if (!presentation || !controller) return null
-  const supports = presentation.supports
-  const apoios: ApoiosDeUso = controller.apoios ?? {
-    largeControls: supports.largeControls,
-    reducedMotion: supports.reducedMotion,
-    words: supports.words,
-    listen: supports.narration,
-  }
-  async function mudar(patch: Partial<ApoiosDeUso>): Promise<boolean> {
-    if (!controller) return false
-    if (controller.mudarApoios) return controller.mudarApoios(patch)
-    const next = { ...apoios, ...patch }
-    return controller.save({
-      words: next.words,
-      largeControls: next.largeControls,
-      reducedMotion: next.reducedMotion,
-      narration: next.listen,
-    })
-  }
-  return (
-    <ApoiosMenu
-      key={controller.scopeKey}
-      apoios={apoios}
-      onMudar={mudar}
-      faixa={presentation.band}
-      variante="ferramenta"
-      lado="fim"
-      somenteLeitura={controller.readOnly}
-      ocupado={!controller.canSave}
-      aviso={controller.status === 'loading' ? 'Lendo seus apoios…' : (controller.error ?? null)}
-      extra={
-        controller.error && controller.status === 'error' ? (
-          <button type="button" className="sz-tool-pill" onClick={controller.reload}>
-            Tentar novamente
-          </button>
-        ) : null
-      }
-      className="mld-fx-apoios"
-    />
-  )
-}
+const copy = FAISCA_SCENE_COPY.bar
 
 export function FaiscaSceneBar({
   editor,
@@ -89,6 +36,7 @@ export function FaiscaSceneBar({
   tools,
   finish,
   doneAlso = false,
+  backLabel,
 }: {
   editor: EditorStore<MoldaSceneDocument>
   name: string
@@ -98,6 +46,8 @@ export function FaiscaSceneBar({
   cancelPreview(): void
   requestTransition?(action: () => void): void
   onUndo(): void
+  /** O nome do Voltar (a Faísca diz "Voltar para Meus modelos"); sem ele, o de sempre. */
+  backLabel?: string
   /** O Refazer do Explorador; sem ele (Faísca), o botão não aparece. */
   onRedo?: () => void
   onDone(): void
@@ -130,7 +80,7 @@ export function FaiscaSceneBar({
           backup={backup}
           cancelPreview={cancelPreview}
           requestTransition={requestTransition}
-          label={copy.back}
+          label={backLabel ?? copy.back}
           className="mld-fx-ib"
         />
       )}

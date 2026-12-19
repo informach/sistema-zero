@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/molda
 
+## A galeria "Meus modelos" da Faísca (19/12/2026)
+
+Canvas "Galerias do Pensa e do Molda da Faísca (5–6 anos): proposta"
+(https://claude.ai/artifact/TmELwfP542pUUGdqGHYSGA); decisões dela: aceitas todas as recomendações
+(Textura, Céu e Configurar modelo saem da Faísca; galeria "Meus modelos", modelo novo `meu-modelo`;
+"Tirar daqui" guarda 30 dias com as marcas do host, lote 3). Só a Faísca muda.
+- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as faixas pela
+  `gallery/faisca/FaiscaModelsGallery.tsx`, carregada SOB DEMANDA (cópia por valor da galeria do
+  Pinta da Faísca; o Molda não importa o Pinta). Leitura, criação, nuvem, caixa do responsável e o
+  `RecoveryNotice` (`avisos`) seguem na `GalleryScreen`. CSS `.mld-fxg-*` no fim do `molda.css` (o
+  arranjo `.pin-fx-*` do Pinta na cor do Molda, sem camada, `[data-molda-theme]`), sobre as peças
+  `fx-*` de `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
+- **Tela:** "Meus modelos" com o Ouvir da página (nunca nome de modelo), o selo de guardar e os
+  Apoios (`FaiscaApoios`, que saiu da barra da oficina para `faisca/FaiscaApoios.tsx`); o Zappy;
+  "Continuar" (o mais novo por `updatedAt`); "Montar" (cria `meu-modelo[-N]` e abre a mesa, sem
+  janela; `newModelIntent.mark` como o "Criar novo") e "Começar de um modelo"
+  (`FaiscaModelosDialog`: os 6 de `templates/catalog.ts` com a miniatura isométrica; escolher =
+  `createFromTemplate` com `uniqueAssetName(suggestedName)` e abre, sem a tela do nome); "Cenários"
+  fica com a regra de sempre (`onOpenCenarios`); "Abrir o Estúdio" sai. Ladrilhos 4:3, "Ver mais
+  modelos" depois de 6.
+- **Ladrilho:** a miniatura inteira (`ProgressiveThumb fit="contain"`: a foto é 256 x 160 e o
+  `cover` cortava os lados), selo "Modelo" ou "Outra criação" (textura e céu), o nome por
+  `core/displayName.ts` (`displayModelName`: hífen vira espaço, acento só nas palavras da
+  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
+  (`gallery.duplicate`) e "Tirar daqui" (Desfazer 6 s; ao vencer chama `onRemove`, hoje
+  `gallery.remove`).
+- **Estados:** espera ("Buscando seus modelos"), primeira vez, leitura que falha ("Tentar de novo",
+  "Montar mesmo assim") e o modelo do responsável ("Chegou um modelo que um adulto mandou para
+  você.", com "Ver" no primeiro que entrou; nas outras faixas o toast de sempre).
+- A oficina da Faísca diz "Voltar para Meus modelos" e a festa "Meus modelos"
+  (`FAISCA_SCENE_COPY.bar.backFaisca`/`party.galleryFaisca`, só com `band === 'faisca'`).
+- Testes: `gallery/faisca/faiscaModelsGalleryUi.test.tsx`, `core/displayName.test.ts`; ajustados
+  `GalleryScreen.faisca.test.tsx`, `MoldaApp.test.tsx` (galeria por faixa) e
+  `FaiscaSceneWorkshop.test.tsx`.
+
 ## ⭐ O Molda do Visionário (18/12/2026)
 
 Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` §4; canvas "Pinta e Molda para o

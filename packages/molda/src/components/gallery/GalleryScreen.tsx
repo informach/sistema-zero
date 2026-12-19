@@ -32,7 +32,7 @@ import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentatio
  * faixas. Sem faixa e do Inventor em diante, nada muda.
  */
 import type { ChangeEvent, JSX } from 'react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { type MoldaAssetSummary, unlistedReadIssues } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
 import { FAISCA_SCENE_COPY } from '../../core/faiscaSceneCopy'
@@ -45,7 +45,9 @@ import {
 } from '../../core/gallerySearch'
 import { GALLERY_SHELL_COPY } from '../../core/galleryShellCopy'
 import type { MoldaHostChromeStatus } from '../../core/hostChrome'
+import { NEW_MODEL_TEXELS_PER_UNIT } from '../../core/limits'
 import { MOLDA_ASSET_KINDS } from '../../core/model'
+import { uniqueAssetName } from '../../core/names'
 import {
   type MoldaBackupReadFailure,
   readMoldaBackupFile,
@@ -57,6 +59,8 @@ import { importMoldaJson } from '../../export/projectJson'
 import { GALLERY_ZIP_FILE_NAME, GalleryZipError, zipGalleryBlob } from '../../export/zip'
 import { readSceneDocument } from '../../scene/readDocument'
 import { createGalleryPreviews } from '../../state/galleryPreviews'
+import { newModelIntent } from '../../state/newModelIntent'
+import { findTemplate } from '../../templates/catalog'
 import { useGallery, useMoldaApp } from '../appContext'
 import { HostBackLink, HostCloudStatus, HostMenuButton, useMoldaHostChrome } from '../hostChrome'
 import {
@@ -73,10 +77,17 @@ import {
 import { useToast } from '../ui/Toast'
 import { AssetCard } from './AssetCard'
 import { ConfirmDialog } from './ConfirmDialog'
+import type { FaiscaChegada } from './faisca/FaiscaModelsGallery'
 import { KIND_ICONS } from './kinds'
 import { NewAssetDialog } from './NewAssetDialog'
 import { RecoveryNotice } from './RecoveryNotice'
 import { RenameDialog } from './RenameDialog'
+
+// A galeria "Meus modelos" da Faísca (19/12/2026) só baixa quando a faixa é a Faísca.
+const LazyFaiscaModelsGallery = lazy(async () => {
+  const module = await import('./faisca/FaiscaModelsGallery')
+  return { default: module.FaiscaModelsGallery }
+})
 
 const KIND_FILTERS: readonly GalleryKindFilter[] = ['all', ...MOLDA_ASSET_KINDS]
 const GALLERY_PAGE_SIZE = 60
@@ -285,6 +296,10 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   // então é confirmado; o que falha fica para a próxima vez. Um aviso só, mesmo com vários.
   // O adapter pode mudar de identidade a cada render do host: a leitura é uma por montagem, e um
   // envio que já entrou nesta montagem nunca é importado de novo (nem antes do `ack` chegar).
+  // Na Faísca o que chegou vira o recado com "Ver" (o primeiro modelo que entrou).
+  const [chegada, setChegada] = useState<FaiscaChegada | null>(null)
+  const faiscaRef = useRef(faisca)
+  faiscaRef.current = faisca
   const inboxRef = useRef(adapter.guardianInbox)
   inboxRef.current = adapter.guardianInbox
   const hasInbox = adapter.guardianInbox !== undefined
@@ -297,6 +312,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     let cancelled = false
     void (async () => {
       let received = 0
+      let primeiro: string | null = null
       try {
         const pending = await inbox.list()
         for (const entry of pending) {
@@ -304,7 +320,10 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
           if (inboxDone.current.has(entry.id)) continue
           inboxDone.current.add(entry.id)
           const file = new File([entry.file], entry.name, { type: entry.file.type })
+          const antes = new Set(gallery.getState().assets.map((asset) => asset.id))
           const result = await restoreRef.current(file)
+          if (result.ok && !primeiro)
+            primeiro = gallery.getState().assets.find((asset) => !antes.has(asset.id))?.id ?? null
           if (!result.ok) {
             // Não entrou: fica pendente para a próxima abertura.
             inboxDone.current.delete(entry.id)
@@ -320,12 +339,14 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       } catch {
         return
       }
-      if (received && !cancelled) showToast(FAISCA_SCENE_COPY.inbox)
+      if (!received || cancelled) return
+      if (faiscaRef.current) setChegada({ quantos: received, abrir: primeiro })
+      else showToast(FAISCA_SCENE_COPY.inbox)
     })()
     return () => {
       cancelled = true
     }
-  }, [hasInbox, showToast])
+  }, [hasInbox, showToast, gallery])
 
   async function duplicate(asset: MoldaAssetSummary): Promise<void> {
     const copy = await gallery.getState().duplicate(asset.id)
@@ -475,6 +496,59 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       </div>
     </div>
   )
+
+  if (faisca) {
+    // A galeria "Meus modelos" da Faísca (19/12/2026): só desenha. Criar, copiar, tirar e a caixa
+    // do responsável continuam aqui.
+    const tomados = () => new Set(gallery.getState().assets.map((asset) => asset.name))
+    const montar = async (): Promise<boolean> => {
+      const name = uniqueAssetName('meu-modelo', tomados())
+      if (!name) return false
+      const result = await gallery
+        .getState()
+        .create({ kind: 'model', name, texelsPerUnit: NEW_MODEL_TEXELS_PER_UNIT })
+      if (!result.ok) return false
+      newModelIntent.mark(result.asset.id)
+      onOpen(result.asset.id)
+      return true
+    }
+    const doModelo = async (templateId: string): Promise<boolean> => {
+      const template = findTemplate(templateId)
+      const name = template ? uniqueAssetName(template.suggestedName, tomados()) : null
+      if (!template || !name) return false
+      const result = await gallery.getState().createFromTemplate({ templateId, name })
+      if (!result.ok) return false
+      if (result.asset.kind === 'model') newModelIntent.mark(result.asset.id)
+      onOpen(result.asset.id)
+      return true
+    }
+    const recentes = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div data-mld-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={null}>
+            <LazyFaiscaModelsGallery
+              assets={recentes}
+              previews={previews}
+              ready={ready}
+              failed={Boolean(error)}
+              onRetry={() => void gallery.getState().load()}
+              onOpen={onOpen}
+              onMontar={montar}
+              onPickModel={doModelo}
+              onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
+              onRemove={async (id) => (await gallery.getState().remove(id)).ok}
+              chegada={chegada}
+              onChegadaVista={() => setChegada(null)}
+              avisos={<RecoveryNotice issues={readIssues} persistence={persistence} />}
+              onOpenCenarios={adapter.onOpenCenarios}
+              cenariosLabel={COPY.gallery.openCenarios}
+            />
+          </Suspense>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">

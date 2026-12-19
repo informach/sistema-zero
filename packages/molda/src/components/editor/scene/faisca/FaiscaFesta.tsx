@@ -16,6 +16,7 @@ export function FaiscaFesta({
   listen,
   onContinue,
   onGallery,
+  galleryLabel,
 }: {
   /** A foto da criação (data URL) ou `null` quando o palco não pôde fotografar. */
   picture: string | null
@@ -23,6 +24,8 @@ export function FaiscaFesta({
   listen?: MoldaPlatformListen
   onContinue(): void
   onGallery?: () => void
+  /** O nome da galeria no botão (a Faísca diz "Meus modelos"); sem ele, o de sempre. */
+  galleryLabel?: string
 }): JSX.Element {
   const keep = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -63,7 +66,7 @@ export function FaiscaFesta({
           {onGallery ? (
             <button type="button" className="mld-fx-done" onClick={onGallery}>
               <FaiscaIcon.star />
-              {copy.party.gallery}
+              {galleryLabel ?? copy.party.gallery}
             </button>
           ) : null}
         </div>
