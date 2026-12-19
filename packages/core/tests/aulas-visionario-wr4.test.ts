@@ -522,23 +522,27 @@ const PROTO: Readonly<
     opcoes: ['Passa', 'Não passa'],
     previsao: 0,
     afirmacao: 'Todo quadrado mágico 3 × 3 tem soma 15 em cada linha.',
-    casos: ['1, 2, 3 / 4, 5, 6 / 7, 8, 9', 'Nove vezes o 7', '8, 1, 6 / 3, 5, 7 / 4, 9, 2'],
+    casos: [
+      '1, 2, 3 / 4, 5, 6 / 7, 8, 9',
+      '9, 2, 7 / 4, 6, 8 / 5, 10, 3',
+      '8, 1, 6 / 3, 5, 7 / 4, 9, 2',
+    ],
     caso: 1,
     falasCasos: {
       0: 'As linhas somam 6, 15 e 24: não é mágico. Nem testa a afirmação.',
-      1: 'Tudo 7: cada linha, coluna e diagonal soma 21, não 15. A afirmação cai!',
+      1: 'Cada linha, coluna e diagonal soma 18. Por exemplo, 9 + 2 + 7 = 18. A afirmação cai!',
       2: 'São os números de 1 a 9, e tudo soma 15. Este caso só confirma.',
     },
-    pergunta: 'Para a afirmação valer, o que o enunciado precisa exigir?',
+    pergunta: 'Qual condição garante a soma 15 em cada linha?',
     condicoes: [
-      'Os números são menores que 10.',
+      'Os números são menores que 11.',
       'Usa os números de 1 a 9, uma vez cada.',
       'As diagonais também somam igual.',
     ],
     certa: 1,
     porques: {
-      0: 'Os nove 7 são menores que 10, e cada linha soma 21.',
-      2: 'No quadrado só de 7, as diagonais também somam 21.',
+      0: 'Os números de 2 a 10 são menores que 11 e cada linha soma 18.',
+      2: 'As diagonais também somam 18. Em uma delas, 9 + 6 + 3 = 18.',
     },
     festa: 'Isso! Todas as linhas, colunas e diagonais somam 15.',
   },
@@ -951,4 +955,25 @@ describe('aulas do Visionário que reaproveitam o Arquiteto (wr4: V35–V42)', (
       invalida({ revisaoLinha: 0 })
     }
   })
+})
+
+test('V42 usa um contraexemplo com nove números distintos e oito somas iguais a 18', () => {
+  const item = WR4_AULAS[42]?.[0]
+  if (!item) throw new Error('Falta o primeiro momento da aula 42')
+  const caso = cfg(item).fronteira.casos[sol(item).fronteira.caso]
+  const numeros = caso?.match(/\d+/g)?.map(Number) ?? []
+  expect(numeros).toHaveLength(9)
+  expect(new Set(numeros).size).toBe(9)
+  for (const linha of [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ]) {
+    expect(linha.reduce((soma, i) => soma + (numeros[i] ?? Number.NaN), 0)).toBe(18)
+  }
 })

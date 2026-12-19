@@ -309,7 +309,7 @@ const PROTO: Readonly<Record<string, Proto>> = {
     caso: 0,
     pergunta: 'Quando mudar uma medida deixa a mediana igual?',
     condicoes: [
-      ['Quando muda uma ponta e ela continua ponta.', ''],
+      ['Quando só a maior medida muda e continua sendo a maior.', ''],
       [
         'Quando a medida nova é maior que a antiga.',
         'O 8 virou 20, que é maior, e a mediana passou para 13.',
