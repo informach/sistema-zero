@@ -95,9 +95,9 @@ function published(
   return Object.freeze({
     id: `studio-essentials-${band}`,
     band,
-    version: 1,
+    version: band === 'faisca' ? 2 : 1,
     status: 'published',
-    publishedOn: '2026-12-10',
+    publishedOn: band === 'faisca' ? '2026-12-18' : '2026-12-10',
     editorialSource: 'Guia de perfis e complemento de essenciais do Estúdio, 09/12/2026',
     extensionId,
     blocks: Object.freeze([...new Set(blocks)]),
@@ -106,7 +106,8 @@ function published(
 
 export const STUDIO_ESSENTIAL_PACKAGES: Readonly<Record<AgeBand, StudioEssentialPackage>> =
   Object.freeze({
-    faisca: published('faisca', 'cena-viva', CENA),
+    // As duas ações já são oferecidas pelo Pensa. Os planos antigos também precisam delas.
+    faisca: published('faisca', 'cena-viva', [...CENA, 'sz_cv_ir_ate', 'sz_cv_mudar_cena']),
     explorador: published('explorador', 'cena-viva', [
       ...CENA,
       'sz_frame_cv_encostar',

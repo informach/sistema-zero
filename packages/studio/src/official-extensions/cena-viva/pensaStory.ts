@@ -131,15 +131,30 @@ function commandMatches(command: CenaCommand, method: string, actionId: string):
   return command.args[0] === action.id
 }
 
-function hasCommand(
+// Um bloco só representa duas ocorrências do mesmo passo dentro de Repetir.
+// Contamos até o número de passos, sem executar a história ou expandir laços aninhados.
+function countCommands(
   statements: readonly JSStatement[],
   test: (c: CenaCommand) => boolean,
-): boolean {
-  return statements.some((statement) => {
-    if (statement.type !== 'cv:command') return false
+  limit: number,
+): number {
+  let total = 0
+  for (const statement of statements) {
+    if (statement.type !== 'cv:command') continue
     const command = statement as CenaCommand
-    return test(command) || (command.body ? hasCommand(command.body, test) : false)
-  })
+    if (test(command)) total++
+    if (command.body) {
+      const times =
+        command.method === 'repetir'
+          ? command.args[0] === 'sempre'
+            ? limit
+            : Number(command.args[0]) || 1
+          : 1
+      total += times * countCommands(command.body, test, limit)
+    }
+    if (total >= limit) return limit
+  }
+  return total
 }
 
 function cenaScenes(ir: unknown): CenaScene[] {
@@ -160,17 +175,38 @@ export function pensaStepDone(
   ir: unknown,
   step: Pick<PensaFaiscaStoryStep, 'acao'>,
   actor: string,
+  occurrence = 1,
 ): boolean {
   const method = pensaStepMethod(step)
   if (!method || !step.acao) return false
   const actionId = step.acao
-  return cenaScenes(ir).some((scene) =>
-    scene.scripts.some(
-      (script) =>
-        script.quem === actor &&
-        hasCommand(script.body, (command) => commandMatches(command, method, actionId)),
-    ),
-  )
+  let missing = occurrence
+  for (const scene of cenaScenes(ir)) {
+    for (const script of scene.scripts) {
+      if (script.quem !== actor) continue
+      missing -= countCommands(
+        script.body,
+        (command) => commandMatches(command, method, actionId),
+        missing,
+      )
+      if (missing <= 0) return true
+    }
+  }
+  return false
+}
+
+export function pensaStoryProgress(ir: unknown, story: PensaFaiscaStory) {
+  const actor = pensaStoryActor(story)
+  const occurrences = new Map<string | null, number>()
+  return story.passos.map((step) => {
+    const occurrence = (occurrences.get(step.acao) ?? 0) + 1
+    occurrences.set(step.acao, occurrence)
+    return {
+      step,
+      action: faiscaAction(step.acao),
+      done: pensaStepDone(ir, step, actor, occurrence),
+    }
+  })
 }
 
 export { pensaIdeaProjectId } from '@sistemazero/core/pensa/faisca'

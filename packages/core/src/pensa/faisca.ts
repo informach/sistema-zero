@@ -102,6 +102,15 @@ export const FAISCA_ACTIONS: readonly FaiscaAction[] = [
     icon: 'sumir',
   },
   {
+    id: 'aparecer',
+    label: 'Aparecer',
+    verb: 'aparece',
+    gerund: 'aparecendo',
+    drawer: 'jeito',
+    block: 'mostrar',
+    icon: 'aparecer',
+  },
+  {
     id: 'som',
     label: 'Fazer som',
     verb: 'faz um som',

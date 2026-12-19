@@ -1,12 +1,8 @@
 import { cenaReadyArtById, svgDataUrl } from '@sistemazero/core/cena-art'
 import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
-import {
-  faiscaAction,
-  faiscaFigureArticle,
-  type PensaFaiscaStoryStep,
-} from '@sistemazero/core/pensa/faisca'
+import { faiscaFigureArticle, type PensaFaiscaStoryStep } from '@sistemazero/core/pensa/faisca'
 import { useId, useState } from 'react'
-import { pensaStepDone, pensaStoryActor } from '../official-extensions/cena-viva/pensaStory'
+import { pensaStoryActor, pensaStoryProgress } from '../official-extensions/cena-viva/pensaStory'
 import { useProjectStore } from '../state/projectStore'
 import type { StudioPensaIdea } from './types'
 
@@ -145,11 +141,7 @@ function IdeaStripLoaded({
   const [collapsed, setCollapsed] = useState(false)
   const ir = useProjectStore((state) => state.project?.ir)
   const actor = pensaStoryActor(story)
-  const steps = story.passos.map((step) => ({
-    step,
-    action: faiscaAction(step.acao),
-    done: pensaStepDone(ir, step, actor),
-  }))
+  const steps = pensaStoryProgress(ir, story)
   const withAction = steps.filter((entry) => entry.action)
   const doneCount = withAction.filter((entry) => entry.done).length
   const title = story.titulo.trim() || 'Minha ideia'

@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import { FAISCA_ACTIONS, type PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import { studioEssentialPackage } from '../../../core/essentialPackages'
 import { buildProjectFromIR } from '../../../projects/projectFromIR'
+import { CENA_BLOCKS, cenaBlockType } from '../catalog'
 import { buildCenaScene } from '../codec'
 import { isCenaScene } from '../ir'
 import {
@@ -10,6 +12,7 @@ import {
   pensaStepDone,
   pensaStepMethod,
   pensaStoryActor,
+  pensaStoryProgress,
 } from '../pensaStory'
 import { CENA_DEFAULT_SCENE, CENA_READY_FALLBACK_ACTOR } from '../stageGrid'
 
@@ -159,4 +162,39 @@ describe('o projeto da ideia', () => {
     expect(id).toMatch(/^[A-Za-z0-9_-]{1,128}$/)
     expect(() => pensaIdeaProjectId('../outro')).toThrow()
   })
+})
+
+test('cada ação oferecida no Pensa tem um bloco na Faísca, mesmo sem aulas concluídas', () => {
+  const essentials = studioEssentialPackage('faisca')!.blocks
+  for (const action of FAISCA_ACTIONS) {
+    const block = action.id === 'estrela' ? 'acrescentar_estrelas' : action.block
+    const entry = CENA_BLOCKS.find((candidate) => candidate.block === block)!
+    expect(essentials).toContain(cenaBlockType(entry))
+  }
+})
+
+test('um pulo não marca dois passos e Repetir 2 pode fazer os dois', () => {
+  const plan = story({
+    passos: [
+      { lugar: 'primeiro', acao: 'sumir', figura: null },
+      { lugar: 'depois', acao: 'pular', figura: null },
+      { lugar: 'final', acao: 'pular', figura: null },
+    ],
+  })
+  const quem = pensaStoryActor(plan)
+  const done = (...body: unknown[]) =>
+    pensaStoryProgress(irWith([{ quem, body }]), plan).map((s) => s.done)
+  const jump = command('pular')
+  expect(done(jump)).toEqual([false, true, false])
+  expect(done(command('mostrar', ['sumir']), jump, jump)).toEqual([true, true, true])
+  expect(done(command('repetir', ['2'], [jump]))).toEqual([false, true, true])
+  expect(done(command('repetir', ['sempre'], [jump]))).toEqual([false, true, true])
+  expect(done(command('se', ['luz-acesa'], [jump]))).toEqual([false, true, false])
+})
+
+test('Aparecer e Sumir pedem escolhas diferentes no mesmo bloco', () => {
+  const quem = pensaStoryActor(story())
+  const ir = irWith([{ quem, body: [command('mostrar', ['aparecer'])] }])
+  expect(pensaStepDone(ir, { acao: 'aparecer' }, quem)).toBe(true)
+  expect(pensaStepDone(ir, { acao: 'sumir' }, quem)).toBe(false)
 })
