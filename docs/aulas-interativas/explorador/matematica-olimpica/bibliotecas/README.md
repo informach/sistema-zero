@@ -34,7 +34,7 @@ Importar e publicar continua sendo a etapa editorial no Admin: importar o manife
 
 ## Intermediário · versão 2: 18 jogos (16/12/2026)
 
-A biblioteca `matematica-explorador-intermediario` passa a ter 18 jogos de 3 rodadas, um por aula do curso “Detetives dos números e das formas”, no mesmo tipo de interação `faisca_game` do Básico, com 18 brincadeiras próprias. A proposta está no Canvas “Matemática · Explorador · Intermediário — proposta interativa”. O manifesto é `importacao/matematica-explorador-intermediario-04.json` (`contentVersion: 2`).
+A biblioteca `matematica-explorador-intermediario` passa a ter 18 jogos de 3 rodadas, um por aula do curso “Detetives dos números e das formas”, no mesmo tipo de interação `faisca_game` do Básico, com 18 brincadeiras próprias. Consulte no Canvas a proposta interativa de Matemática para Explorador, nível Intermediário. O manifesto é `importacao/matematica-explorador-intermediario-04.json` (`contentVersion: 2`).
 
 A regra do nível: **cada jogo junta duas ideias numa mesma situação e pede um passo a mais** (resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha), com números até 999 e cada etapa visível no material. O Intermediário não é o Básico com números maiores: no Básico a criança faz uma ação sobre uma ideia; aqui junta duas e decide em etapas.
 
@@ -57,7 +57,7 @@ Importar e publicar continua sendo a etapa editorial no Admin: importar o manife
 
 ## Avançado · versão 2: 18 jogos (17/12/2026)
 
-A biblioteca `matematica-explorador-avancado` passa a ter 18 jogos de 3 rodadas, um por aula do curso “Detetives dos números e das formas”. Usa o mesmo tipo de interação `faisca_game` do Básico e do Intermediário, com 18 brincadeiras próprias. A proposta está no Canvas “Matemática · Explorador · Avançado — proposta interativa”. O manifesto é `importacao/matematica-explorador-avancado-03.json` (`contentVersion: 2`).
+A biblioteca `matematica-explorador-avancado` passa a ter 18 jogos de 3 rodadas, um por aula do curso “Detetives dos números e das formas”. Usa o mesmo tipo de interação `faisca_game` do Básico e do Intermediário, com 18 brincadeiras próprias. Consulte no Canvas a proposta interativa de Matemática para Explorador, nível Avançado. O manifesto é `importacao/matematica-explorador-avancado-03.json` (`contentVersion: 2`).
 
 A regra do nível é **a ideia vale sempre**. Cada rodada marca um passo:
 

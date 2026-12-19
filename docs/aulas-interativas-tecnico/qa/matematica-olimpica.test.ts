@@ -96,7 +96,25 @@ test('matemática: a conferência independente corresponde aos bancos atuais', (
   expect(report.verificadasPorReferenciaIndependente).toBe(report.fechadas)
   expect(report.questoesDeSimuladoRecalculadas).toBe(report.alternativasVerificadas)
   expect(report.arquivosVerificados).toHaveLength(23)
-  for (const file of report.arquivosVerificados) {
+  const active = report.conferenciaDosPercursos
+  expect(active.simulados).toBe(25)
+  expect(active.questoes).toBe(476)
+  expect(active.etapas).toEqual({ choice: 436, numeric: 65, justification: 25 })
+  const staging = read(resolve(common, 'producao/catalogo-staging.json'))
+  const selected = new Set(
+    staging.tracks.flatMap((track: any) => track.items.map((item: any) => item.slug)),
+  )
+  const sources = staging.libraries
+    .filter((lib: any) => lib.kind === 'simulados' && selected.has(lib.slug))
+    .flatMap((lib: any) => lib.files)
+    .flatMap((file: string) => [
+      file,
+      file.replace('/importacao/', '/').replace(/\.json$/, '.privado.json'),
+    ])
+  expect(active.arquivos.map((file: { arquivo: string }) => file.arquivo).sort()).toEqual(
+    sources.sort(),
+  )
+  for (const file of [...report.arquivosVerificados, ...active.arquivos]) {
     const hash = createHash('sha256')
       .update(readFileSync(resolve(root, file.arquivo)))
       .digest('hex')

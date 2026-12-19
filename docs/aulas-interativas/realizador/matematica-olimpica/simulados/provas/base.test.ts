@@ -437,7 +437,7 @@ describe('Prova de base do Realizador', () => {
         expect(/\d{4,}/.test(t) ? t : '').toBe('')
         // Vírgula decimal: nenhum ponto seguido de 1 ou 2 algarismos.
         expect(/\d\.\d{1,2}(?!\d)/.test(t) ? t : '').toBe('')
-        expect(t.includes('—') ? t : '').toBe('')
+        expect(t.includes(String.fromCodePoint(0x2014)) ? t : '').toBe('')
       }
     })
 

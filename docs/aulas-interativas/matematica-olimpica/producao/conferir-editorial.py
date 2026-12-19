@@ -145,6 +145,62 @@ def exam_oracle(q):
     if s.startswith('Um círculo tem raio'):return n[0]**2-n[1]**2
     return oracle(q)
 
+def current_exams():
+    catalog = json.loads((COMMON / 'producao/catalogo-staging.json').read_text(encoding='utf8'))
+    libraries = {lib['slug']: lib for lib in catalog['libraries']}
+    files, prompts, kinds = [], set(), Counter()
+    questions = 0
+    for track in catalog['tracks']:
+        for item in track['items']:
+            if item['kind'] != 'library':
+                continue
+            lib = libraries[item['slug']]
+            if lib['kind'] != 'simulados':
+                continue
+            assert len(lib['files']) == 1, lib['slug']
+            source = ROOT / lib['files'][0]
+            private = source.parent.parent / (source.stem + '.privado.json')
+            files.extend([private, source])
+            exam = json.loads(private.read_text(encoding='utf8'))
+            manifest = json.loads(source.read_text(encoding='utf8'))
+            assert exam['band'] == track['ageBand'] and exam['questoes'] == len(exam['items']), private
+            assert manifest['library']['slug'] == item['slug'], source
+            activity, = manifest['activities']
+            variant, = activity['content']['variants']
+            steps = variant['steps']
+            index = 0
+            for number, question in enumerate(exam['items'], 1):
+                key = (exam['band'], question['prompt'])
+                assert key not in prompts and question['numero'] == number, (source, number)
+                prompts.add(key)
+                questions += 1
+                for part in question.get('itens', [question]):
+                    interaction = steps[index]['workspace']['interaction']
+                    index += 1
+                    location = (source.name, number, index)
+                    solution = interaction['solution']
+                    kind = interaction['kind']
+                    kinds[kind] += 1
+                    assert question['prompt'] in interaction['prompt'], location
+                    if 'pergunta' in part:
+                        assert part['pergunta'] in interaction['prompt'], location
+                    if kind == 'choice':
+                        assert solution['answerId'] == part['correctChoice'].lower(), location
+                        choices = interaction['config']['choices']
+                        correct, = [option for option in choices if option['id'] == solution['answerId']]
+                        assert correct['label'] == part['answer'], location
+                    elif kind == 'numeric':
+                        assert Fraction(str(solution['value'])) == Fraction(str(part['answer']).replace(',', '.')), location
+                    elif kind == 'justification':
+                        assert solution['sampleResponse'] == part['sampleResponse'], location
+                    else:
+                        raise ValueError((location, kind))
+            assert index == len(steps), source
+    assert len(set(files)) == len(files) and files
+    return dict(simulados=len(files)//2, questoes=questions, etapas=dict(kinds),
+                arquivos=[dict(arquivo=p.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(files)])
+
+
 def main():
     errors=[];mathchecks=Counter();notchecked=Counter();closed=0;open_=0;allpractice=set();identities=set();counts=[];visualchecks=Counter()
     for band in BANDS:
@@ -193,9 +249,17 @@ def main():
             ids=[(x['namespace'],x['key']) for x in lib['atividades']]
             assert len(ids)==len(set(ids)),lib['id']
     exams=0;examquestions=0;choicechecks=0;exam_mathchecks=0;exam_prompts=set()
+    # O oráculo numérico é específico do acervo inicial. Os gabaritos atuais têm
+    # outros formatos, incluindo questões abertas e itens com resposta numérica.
+    active = current_exams()
+    originals = []
     for band in BANDS:
         for p in (folder(band)/'simulados').glob('*.privado.json'):
-            exam=json.loads(p.read_text(encoding='utf8'));exams+=1;examquestions+=len(exam['items'])
+            exam=json.loads(p.read_text(encoding='utf8'))
+            if 'versao' in exam:
+                continue
+            originals.append(p)
+            exams+=1;examquestions+=len(exam['items'])
             assert exam['questoes']==len(exam['items'])
             for q in exam['items']:
                 assert q['prompt'] not in exam_prompts,('Enunciado repetido entre simulados.',q['id'])
@@ -217,10 +281,12 @@ def main():
     result['verificacoesDaFuncaoVisual']=dict(visualchecks)
     result['questoesDeSimuladoRecalculadas']=exam_mathchecks
     result['enunciadosReservadosUnicos']=len(exam_prompts)
-    inputs=sorted([p for band in BANDS for p in [folder(band)/'bibliotecas/banco-autoral.json']]+[p for band in BANDS for p in (folder(band)/'simulados').glob('*.privado.json')])
+    inputs=sorted([p for band in BANDS for p in [folder(band)/'bibliotecas/banco-autoral.json']]+originals)
     result['arquivosVerificados']=[dict(arquivo=p.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in inputs]
+    result['conferenciaDosPercursos'] = active
+    result['limite'] += ' O recálculo dos simulados se refere ao acervo inicial. Nos percursos vigentes, verificamos a correspondência de enunciados e gabaritos entre a fonte editorial e a atividade, sem recálculo independente.'
     dump(COMMON/'pesquisa/verificacao-editorial.json',result)
-    print(json.dumps({k:v for k,v in result.items() if k not in ['porFamilia','fechadasSemRecalculoIndependente','contagens','limite','arquivosVerificados']},ensure_ascii=True))
+    print(json.dumps({k:v for k,v in result.items() if k not in ['porFamilia','fechadasSemRecalculoIndependente','contagens','limite','arquivosVerificados','conferenciaDosPercursos']},ensure_ascii=True))
     if errors or gaps:raise SystemExit(1)
 
 if __name__=='__main__':main()
