@@ -1,7 +1,8 @@
 import { PINTA_PALETTE_LIBRARY_ITEM_ID } from '@sistemazero/core/creations'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
-import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, ne, sql } from 'drizzle-orm'
+import { GUARDIAN_STUDIO_REMOVED_MS } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import {
   CreationDropSoDaCriancaError,
@@ -554,6 +555,12 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
               eq(studioGameMarks.id, markId),
               eq(studioGameMarks.profileId, profileId),
               eq(studioGameMarks.kind, kind),
+              resolution === 'deleted'
+                ? lte(
+                    studioGameMarks.createdAt,
+                    new Date(at.getTime() - GUARDIAN_STUDIO_REMOVED_MS),
+                  )
+                : undefined,
               isNull(studioGameMarks.resolvedAt),
             ),
           )

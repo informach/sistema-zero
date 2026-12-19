@@ -1,13 +1,16 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { guardianCreationDropKey } from '@sistemazero/core/parent-controls/guardian-creations'
+import { GUARDIAN_STUDIO_REMOVED_MS } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { sql } from 'drizzle-orm'
 import { learnerProfileErasureFences } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure.schema'
 import {
   DrizzleGuardianCreationDropRepository,
   DrizzleGuardianCreationsReader,
+  DrizzleStudioGameMarksRepository,
 } from '../../src/infrastructure/persistence/drizzle/guardian-creations.repository'
 import { creations } from '../../src/infrastructure/persistence/drizzle/schema'
+import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -66,6 +69,34 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     afterAll(async () => {
       if (database) await database.close()
     }, 30_000)
+
+    test('as marcas recusam apagar antes de 30 dias e aceitam no limite de forma idempotente', async () => {
+      let now = at(0).getTime()
+      const clock = () => new Date(now)
+      const marks = new DrizzleStudioGameMarksRepository(db(), clock)
+      const child = {
+        kind: 'learner_profile' as const,
+        profileId: randomUUID(),
+        creatorAccountSnapshotId: conta,
+        authorizerAccountId: responsavel,
+        familyId: randomUUID(),
+        financialOriginAccountId: null,
+        clock,
+        authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+      }
+      const context = () => learningCreationContextFixture(child).storage
+      const mark = await marks.removeForChild(
+        context(),
+        { id: randomUUID(), itemId: 'praia', name: 'Praia' },
+        10,
+      )
+      now += GUARDIAN_STUDIO_REMOVED_MS - 1
+      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBeNull()
+      expect(await marks.openForChild(context())).toHaveLength(1)
+      now++
+      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('resolved')
+      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('already')
+    })
 
     test('lista só as vivas do perfil e da ferramenta; o item traz a chave', async () => {
       const reader = new DrizzleGuardianCreationsReader(db())

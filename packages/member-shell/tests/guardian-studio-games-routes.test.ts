@@ -181,6 +181,7 @@ describe('a criança: as marcas do aparelho', () => {
     })
     const list = await routes.list.GET(kids('/api/criacoes/jogos-do-estudio'))
     expect(await list.json()).toEqual(marks)
+    expect(Number.isFinite(Date.parse(list.headers.get('x-sz-marks-checked-at') ?? ''))).toBe(true)
     const removed = await routes.remove.POST(
       kids('/api/criacoes/jogos-do-estudio/tirados', {
         method: 'POST',
@@ -207,6 +208,17 @@ describe('a criança: as marcas do aparelho', () => {
       }),
     )
     expect(other.status).toBe(409)
+  })
+
+  test('o host usa a hora fornecida pelo servidor e ignora datas inválidas', async () => {
+    for (const value of ['2026-12-19T12:00:00.000Z', 'inválida']) {
+      const fetcher = (async () =>
+        new Response(JSON.stringify(marks), {
+          headers: { 'x-sz-marks-checked-at': value },
+        })) as typeof fetch
+      const result = await createStudioGameMarks({ viewerId: profileId, fetcher }).list()
+      expect(result).toEqual(value === 'inválida' ? marks : { ...marks, checkedAt: value })
+    }
   })
 
   test('o cliente do host: sem perfil não chama nada; com perfil lê e grava', async () => {

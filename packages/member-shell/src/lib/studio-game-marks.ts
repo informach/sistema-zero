@@ -9,7 +9,7 @@ export const STUDIO_GAME_MARKS_API = '/api/criacoes/jogos-do-estudio'
 
 export interface StudioGameMarksClient {
   /** As marcas abertas do perfil (os jogos tirados e os nomes novos que esperam). */
-  list(): Promise<StudioGameMarks>
+  list(): Promise<StudioGameMarks & { checkedAt?: string }>
   /** A criança tirou o jogo da galeria (depois do Desfazer). */
   remove(itemId: string, name: string): Promise<void>
   /** O aparelho apagou o jogo de vez (`deleted`) ou aplicou o nome novo (`applied`). */
@@ -53,7 +53,10 @@ export function createStudioGameMarks(options: {
       if (!response.ok) throw new Error(`As marcas dos jogos não vieram (${response.status}).`)
       const parsed = StudioGameMarksSchema.safeParse(await response.json().catch(() => null))
       if (!parsed.success) throw new Error('As marcas dos jogos vieram fora do contrato.')
-      return parsed.data
+      const checkedAt = response.headers.get('x-sz-marks-checked-at')
+      return checkedAt && Number.isFinite(Date.parse(checkedAt))
+        ? { ...parsed.data, checkedAt }
+        : parsed.data
     },
     remove: (itemId, name) => send(`${base}/tirados`, { itemId, name }),
     resolve: (markId, resolution) =>

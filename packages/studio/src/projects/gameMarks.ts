@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  */
 export interface StudioGameMarksAdapter {
   list(): Promise<{
+    /** Instante da consulta no servidor. Sem ele só escondemos os jogos. */
+    checkedAt?: string
     removed: readonly { id: string; itemId: string; expiresAt: string }[]
     renames: readonly { id: string; itemId: string; name: string }[]
   }>
@@ -31,7 +33,6 @@ export function useStudioGameMarks(
   onChanged: (projectId?: string) => void,
 ) {
   const [hidden, setHidden] = useState<ReadonlySet<string>>(EMPTY)
-  const synced = useRef(false)
   const changedRef = useRef(onChanged)
   changedRef.current = onChanged
   const ready = adapter !== undefined && projectIds !== null
@@ -39,8 +40,7 @@ export function useStudioGameMarks(
   idsRef.current = projectIds
 
   useEffect(() => {
-    if (!ready || synced.current || !adapter) return
-    synced.current = true
+    if (!ready || !adapter) return
     let alive = true
     void (async () => {
       let marks: Awaited<ReturnType<StudioGameMarksAdapter['list']>>
@@ -51,7 +51,8 @@ export function useStudioGameMarks(
       }
       if (!alive) return
       const here = new Set(idsRef.current ?? [])
-      const now = Date.now()
+      // Nunca usar o relógio do aparelho para decidir uma exclusão definitiva.
+      const now = Date.parse(marks.checkedAt ?? '')
       setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
       const expired = marks.removed.filter(
         (mark) => here.has(mark.itemId) && Date.parse(mark.expiresAt) <= now,
@@ -59,8 +60,10 @@ export function useStudioGameMarks(
       const renames = marks.renames.filter((mark) => here.has(mark.itemId))
       if (expired.length === 0 && renames.length === 0) return
       const { useProjectStore } = await import('../state/projectStore')
+      if (!alive) return
       const store = useProjectStore.getState()
       for (const mark of expired) {
+        if (!alive) return
         try {
           await store.deleteProject(mark.itemId)
           await adapter.resolve(mark.id, 'deleted')
@@ -70,6 +73,7 @@ export function useStudioGameMarks(
         }
       }
       for (const mark of renames) {
+        if (!alive) return
         try {
           await store.renameProject(mark.itemId, mark.name)
           await adapter.resolve(mark.id, 'applied')
