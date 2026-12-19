@@ -167,6 +167,20 @@ mock.module('@/server/guardian-management', () => ({
       },
     },
   },
+  // Os jogos do Estúdio (18/12/2026): os vivos e os tirados.
+  parentStudioGames: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+        const { id } = await context.params
+        chamadas.push({
+          fonte: 'jogos-do-estudio',
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json('jogos-do-estudio', { profileId: id, items: [], removed: [] })
+      },
+    },
+  },
   parentGames: {
     GET: rota('games', (id) => ({
       profileId: id,
@@ -579,8 +593,18 @@ test('Criações: as duas listas, os envios e a folha; a falha de uma não leva 
   expect(p.criacoes?.envios?.molda.state).toBe('ok')
   // Sem o campo nas chaves (members de antes), a folha é a média.
   expect(p.criacoes?.folha).toEqual({ state: 'ok', value: 'media' })
+  expect(p.criacoes?.estudio).toEqual({
+    state: 'ok',
+    value: { profileId: THEO, items: [], removed: [] },
+  })
   expect(lidas()).toEqual(
-    expect.arrayContaining(['criacoes-pinta', 'criacoes-molda', 'envios-pinta', 'envios-molda']),
+    expect.arrayContaining([
+      'criacoes-pinta',
+      'criacoes-molda',
+      'envios-pinta',
+      'envios-molda',
+      'jogos-do-estudio',
+    ]),
   )
   falhar.add('criacoes-molda')
   const falhou = (await pagina({ aba: 'criacoes' })).criacoes

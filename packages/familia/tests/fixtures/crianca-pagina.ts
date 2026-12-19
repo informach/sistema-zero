@@ -480,6 +480,27 @@ export function criacoesDoTheo(decide = true): CriancaPagina['criacoes'] {
         },
       ],
     }),
+    estudio: lido({
+      profileId: THEO,
+      items: [
+        {
+          id: 'nave-1',
+          name: 'Nave',
+          updatedAt: '2026-12-17T12:00:00.000Z',
+          thumb: null,
+          pendingName: 'Nave do Theo',
+        },
+      ],
+      removed: [
+        {
+          id: 'praia-1',
+          name: 'Zappy na praia',
+          thumb: null,
+          removedAt: '2026-12-18T12:00:00.000Z',
+          expiresAt: '2027-01-17T12:00:00.000Z',
+        },
+      ],
+    }),
     envios: decide
       ? {
           pinta: lido({

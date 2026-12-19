@@ -5,6 +5,7 @@ import {
   fraseDoEnvio,
   mudouEm,
   nomeDoArquivo,
+  prazoDoJogoTirado,
   tamanhoDoArquivo,
 } from '../src/lib/criacoes'
 
@@ -70,4 +71,14 @@ describe('as regras da aba Criações', () => {
       ),
     ).rejects.toThrow('ainda não pode ser baixada')
   })
+})
+
+test('o jogo tirado diz quando saiu e até quando volta (dia de São Paulo)', () => {
+  expect(
+    prazoDoJogoTirado(
+      '2026-12-18T15:00:00.000Z',
+      '2027-01-17T15:00:00.000Z',
+      new Date('2026-12-18T15:00:00.000Z'),
+    ),
+  ).toBe('Tirado em 18 de dezembro. Pode voltar até 17 de janeiro de 2027.')
 })
