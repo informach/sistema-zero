@@ -317,7 +317,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       ).status,
     ).toBe(404)
 
-    const headers = { ...h.studentHeaders(kid), 'x-auth-profile-name': 'Ana%20Paula' }
+    const headers: Record<string, string> = {
+      ...h.studentHeaders(kid),
+      'x-auth-profile-name': 'Ana%20Paula',
+    }
     const created = await h.call(
       headers,
       'POST',
