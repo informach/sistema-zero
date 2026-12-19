@@ -1,4 +1,5 @@
 import { characterPlacement } from '@sistemazero/core/cena-art'
+import { drawingPictureReady } from '../../blockly/fields/actorPictures'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import { CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
@@ -49,6 +50,11 @@ export function cenaModelPicture(asset: ProjectAsset): string {
 export function cenaAssetPicture(asset: ProjectAsset): string {
   if (isCenaZappyModel(asset)) return svgDataUrl(CENA_ZAPPY_POSES[0])
   if (asset.kind === 'model3d') return cenaModelPicture(asset)
+  if (asset.kind === 'image' && !isCenaSceneAsset(asset)) {
+    const picture = pictures.get(asset)
+    if (picture) return picture
+    void posePreviews(asset)
+  }
   const { width, height } = asset
   const frameW = asset.sprite?.frameW
   const frameH = asset.sprite?.frameH
@@ -85,14 +91,14 @@ function singlePose(body: string, pose: number, card = false) {
   return poseSvg(`<g transform="${turn}${transform}">${back}${body}</g>`)
 }
 
-export function drawingPoseCount({ width, height, sprite }: ProjectAsset) {
+export function drawingPoseCount({ width, height, sprite }: Drawing) {
   if (!width || !height || !sprite?.frameW || !sprite.frameH) return 1
   const cells = Math.floor(width / sprite.frameW) * Math.floor(height / sprite.frameH)
   const used = sprite.animations.reduce((end, animation) => Math.max(end, animation.to + 1), 0)
   return Math.max(1, Math.min(4, cells, used || cells))
 }
 
-function poseFrame({ width, height, sprite }: ProjectAsset, pose: number) {
+function poseFrame({ width, height, sprite }: Drawing, pose: number) {
   if (!width || !height || !sprite?.frameW || !sprite.frameH) return
   const { frameW: w, frameH: h } = sprite
   const cols = Math.floor(width / w)
@@ -104,6 +110,7 @@ function poseFrame({ width, height, sprite }: ProjectAsset, pose: number) {
 /** Uma leitura por imagem. Uma folha com mais poses preserva a posição
  * relativa dos quadros. O desenho do projeto e o palco ficam intactos. */
 type PoseImages = readonly string[]
+const pictures = new WeakMap<ProjectAsset, string>()
 const previews = new WeakMap<ProjectAsset, Promise<PoseImages | undefined>>()
 
 export function posePreviews(asset: ProjectAsset) {
@@ -115,13 +122,23 @@ export function posePreviews(asset: ProjectAsset) {
     return
   let result = previews.get(asset)
   if (!result) {
-    result = fitPoses(asset)
+    result = fitDrawing(asset).then((frames) => {
+      if (!frames?.[0]) return
+      pictures.set(asset, frames[0])
+      drawingPictureReady()
+      const images = frames.map((src) => actorPicture(src))
+      if (images.length === 1)
+        return [singlePose(images[0]!, 1, true), singlePose(images[0]!, 2, true)]
+      return images.map((body) => singlePose(body, 1, true))
+    })
     previews.set(asset, result)
   }
   return result
 }
 
-async function fitPoses(asset: ProjectAsset): Promise<PoseImages | undefined> {
+type Drawing = Pick<ProjectAsset, 'dataUrl' | 'width' | 'height' | 'sprite'>
+
+export async function fitDrawing(asset: Drawing): Promise<readonly string[] | undefined> {
   try {
     const source = new Image()
     source.src = asset.dataUrl
@@ -159,13 +176,11 @@ async function fitPoses(asset: ProjectAsset): Promise<PoseImages | undefined> {
     for (let i = 0; i < positions.length; i++) draw(ctx, i)
     const fit = characterPlacement(ctx.getImageData(0, 0, side, side))
     if (!fit) return
-    const images = positions.map((_, i) => {
+    return positions.map((_, i) => {
       ctx.clearRect(0, 0, side, side)
       draw(ctx, i, fit.width / side, fit.x, fit.y)
-      return actorPicture(canvas.toDataURL())
+      return canvas.toDataURL()
     })
-    if (total === 1) return [singlePose(images[0]!, 1, true), singlePose(images[0]!, 2, true)]
-    return images.map((body) => singlePose(body, 1, true))
   } catch {
     // Sem leitura de pixels, o bloco e o menu mantêm as figuras originais.
     return undefined

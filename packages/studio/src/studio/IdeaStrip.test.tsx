@@ -98,6 +98,27 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
   expect(screen.queryByText('O sapo pula')).toBeNull()
 })
 
+test('a ideia sem título usa o nome uma vez e distingue mudar de cena de andar', () => {
+  render(
+    <IdeaStrip
+      save={async () => {}}
+      idea={{
+        story: {
+          ...story,
+          titulo: 'Minha ideia',
+          passos: [{ lugar: 'primeiro', acao: 'cena', figura: null }],
+        },
+        projectId: 'ideia-cena',
+      }}
+    />,
+  )
+  expect(screen.getByText('O sapo muda de cena')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { expanded: true }))
+  expect(screen.getByRole('button', { expanded: false }).textContent).not.toContain(
+    ' · Minha ideia',
+  )
+})
+
 test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os passos', () => {
   render(
     <IdeaStrip

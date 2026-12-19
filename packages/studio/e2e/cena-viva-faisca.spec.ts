@@ -21,6 +21,17 @@ function runtimeFaisca() {
   )
 }
 
+test('a escolha do palco e da mesa tem fundo azul mesmo fora da galeria', async ({ page }) => {
+  await page.goto('/?faixa=faisca')
+  await page.getByRole('button', { name: 'Criar um jogo', exact: true }).click()
+  const dialog = page.locator('[data-sz-faisca-start]')
+  for (const name of ['No palco', 'Na mesa 3D']) {
+    const choice = dialog.getByRole('button', { name, exact: true })
+    await expect(choice).toHaveCSS('background-color', 'rgb(27, 92, 243)')
+    await expect(choice).toHaveCSS('color', 'rgb(255, 255, 255)')
+  }
+})
+
 test('Trocar pose mantém a tinta perto da borda nas duas opções de um desenho do Pinta', async ({
   page,
 }) => {

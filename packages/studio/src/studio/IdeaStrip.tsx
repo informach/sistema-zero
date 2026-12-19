@@ -145,6 +145,7 @@ function IdeaStripLoaded({
   const withAction = steps.filter((entry) => entry.action)
   const doneCount = withAction.filter((entry) => entry.done).length
   const title = story.titulo.trim() || 'Minha ideia'
+  const suffix = title === 'Minha ideia' ? '' : ` · ${title}`
   const status =
     withAction.length === 0
       ? null
@@ -177,8 +178,8 @@ function IdeaStripLoaded({
           </span>
           {collapsed ? (
             <>
-              <span className="sz-tool-mission-panel__rail-text">Ver minha ideia · {title}</span>
-              <span className="sz-tool-mission-panel__bar-text">Minha ideia · {title}</span>
+              <span className="sz-tool-mission-panel__rail-text">Ver minha ideia{suffix}</span>
+              <span className="sz-tool-mission-panel__bar-text">Minha ideia{suffix}</span>
             </>
           ) : (
             <span className="sz-tool-mission-panel__head-text">

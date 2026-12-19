@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '#ui'
+import { onActorPictureReady } from '../../blockly/fields/actorPictures'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
 import type { ProjectAsset } from '../../core/projectAssets'
@@ -19,7 +20,6 @@ import { useStudioConfig } from '../../studio/config'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioExecution } from '../../studio/observation'
 import { useStudioPintaLibrary } from '../../studio/pinta-library'
-import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
 import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
@@ -126,7 +126,7 @@ export function CenaArrumacao(): JSX.Element | null {
   const execution = useStudioExecution()
   // A miniatura de uma peça do Molda fica pronta depois (desenhada pelo three.js): redesenha.
   const [, setThumbTick] = useState(0)
-  useEffect(() => miniaturasDosModelos.aoFicarPronta(() => setThumbTick((tick) => tick + 1)), [])
+  useEffect(() => onActorPictureReady(() => setThumbTick((tick) => tick + 1)), [])
   const card = useRef<HTMLDivElement>(null)
   const reveal = config.faisca ? mostrarNaBandeja : undefined
   const [trayOpen, setTrayOpen] = useState(false)

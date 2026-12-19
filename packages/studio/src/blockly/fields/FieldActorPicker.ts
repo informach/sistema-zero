@@ -1,11 +1,11 @@
 import * as Blockly from 'blockly/core'
 import type { ProjectAsset } from '#core'
-import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import {
   type ActorPickerOption,
   actorPickerOptions,
   isActorPickerValue,
 } from './actorPickerSources'
+import { onActorPictureReady } from './actorPictures'
 
 /**
  * Campo de ATOR (`field_actor_picker`): quem faz, mostrado SÓ pela miniatura do personagem, para
@@ -108,7 +108,7 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     const value = this.getValue()
     if (typeof value === 'string') this.doValueUpdate_(value)
     liveFields.add(this)
-    stopListening ??= miniaturasDosModelos.aoFicarPronta(refreshLiveFields)
+    stopListening ??= onActorPictureReady(refreshLiveFields)
   }
 
   override dispose(): void {

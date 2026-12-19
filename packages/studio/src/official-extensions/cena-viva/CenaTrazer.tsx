@@ -12,7 +12,7 @@ import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStoreApi } from '../../state/projectStore'
 import { type StudioMoldaCreationSummary, useStudioMoldaLibrary } from '../../studio/molda-library'
 import { type StudioPintaDrawingSummary, useStudioPintaLibrary } from '../../studio/pinta-library'
-import { isCenaSceneAsset } from './assetPicture'
+import { fitDrawing, isCenaSceneAsset } from './assetPicture'
 import { isCenaName } from './catalog'
 
 /**
@@ -74,6 +74,21 @@ export function pintaServe(
   filtro: CenaTrazerFiltro,
 ): boolean {
   return filtro === 'cenarios' ? role === 'background' : role === 'sprite'
+}
+
+function CharacterThumb({ src }: { src: string }) {
+  const [picture, setPicture] = useState(src)
+  useEffect(() => {
+    if (!src.startsWith('data:image/')) return
+    let active = true
+    void fitDrawing({ dataUrl: src }).then((frames) => {
+      if (active && frames?.[0]) setPicture(frames[0])
+    })
+    return () => {
+      active = false
+    }
+  }, [src])
+  return <img src={picture} alt="" draggable={false} />
 }
 
 /** Na mesa só entra modelo: textura e céu do Molda não viram personagem. */
@@ -514,7 +529,9 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
                       {...segurar(item)}
                     >
                       <span className="sz-cena-gaveta__figura">
-                        {item.thumb ? (
+                        {item.thumb && item.role === 'sprite' ? (
+                          <CharacterThumb key={item.thumb} src={item.thumb} />
+                        ) : item.thumb ? (
                           <img src={item.thumb} alt="" draggable={false} />
                         ) : (
                           <span aria-hidden="true">{mesa ? '🧊' : '🎨'}</span>

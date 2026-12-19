@@ -82,6 +82,7 @@ export function LandingApp(): JSX.Element {
             },
           }
         : {})}
+      cenaVivaCreation={PLAYGROUND_PEDAGOGICAL_BAND === 'faisca' ? 'faisca' : undefined}
       professional={!PLAYGROUND_PEDAGOGICAL_BAND}
       showExamples={!PLAYGROUND_PEDAGOGICAL_BAND}
       onOpenProject={(projectId) => {

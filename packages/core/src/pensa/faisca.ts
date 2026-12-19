@@ -130,9 +130,9 @@ export const FAISCA_ACTIONS: readonly FaiscaAction[] = [
   },
   {
     id: 'cena',
-    label: 'Mudar de lugar',
-    verb: 'vai para outro lugar',
-    gerund: 'mudando de lugar',
+    label: 'Mudar cena',
+    verb: 'muda de cena',
+    gerund: 'mudando de cena',
     drawer: 'cena',
     block: 'mudar_cena',
     icon: 'cena',
