@@ -1,5 +1,15 @@
 # Para pais
 
+## Em preparação
+
+[**Pensar também se treina**](../../propostas/curso-pais-treinar-o-pensamento-2026-12-19/modulos.md) prevê oito aulas para responsáveis de crianças e adolescentes de 5 a 17 anos. A [proposta e as fontes](../../propostas/curso-pais-treinar-o-pensamento-2026-12-19/fontes.md) registram as decisões em aberto. Em 19/12, a primeira entrega incluiu 20 clipes em roteiro e texto de voz para as aulas 1 a 7. O roteiro por si só não libera a aula.
+
+Para substituir o curso de entrada, confira os manifestos, os vídeos, a apostila, o convite da última aula e o acesso do responsável. Verifique em conjunto a página pública, a inscrição por código e o curso indicado pelo [Mapa de habilidades](../../../packages/core/src/skills/index.ts). Preserve os certificados e o presente de quem já fez o curso anterior.
+
+Para cursos de responsáveis sem modelos específicos, o [serviço de lembretes](../../../packages/members/src/application/renewal-reminder/send-course-reminders.service.ts) seleciona os [modelos gerais para pais](../../../packages/messaging/scripts/seed-templates.ts) de início, retomada e conclusão. Antes do lançamento, confira o título e o destino das três prévias com o perfil de responsável.
+
+## Acervo
+
 [Educação financeira para pais e responsáveis](educacao-financeira/README.md): 14 aulas financeiras compartilhadas e seis aulas próprias de acompanhamento, com consulta ilustrada e 36 casos de mediação em três dificuldades.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](apoiar-a-preparacao-matematica/README.md).
