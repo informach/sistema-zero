@@ -2970,7 +2970,7 @@
           {
             "id": "abrir",
             "title": "Abra o Pinta",
-            "body": "Em **Criar**, escolha o **Pinta**. Na Faísca, toque em **Desenhar**. Em **Meus desenhos**, toque em **Desenhar** de novo e escolha **Personagem** ou **Cenário**. Se a folha abriu, já pode desenhar."
+            "body": "Em **Criar**, escolha o **Pinta**. Na Faísca, clique em **Desenhar**. Em **Meus desenhos**, clique em **Desenhar** de novo e escolha **Personagem** ou **Cenário**. Se a folha abriu, já pode desenhar."
           },
           {
             "id": "estilo",
@@ -4535,7 +4535,7 @@
           {
             "id": "abrir",
             "title": "Abra o Molda",
-            "body": "Em **Criar**, escolha o **Molda**. Na Faísca, toque em **Montar**. Em **Meus modelos**, abra um modelo para continuar ou escolha **Montar** para juntar peças. Se a mesa abriu, já pode começar."
+            "body": "Em **Criar**, escolha o **Molda**. Na Faísca, clique em **Montar**. Em **Meus modelos**, abra um modelo para continuar ou escolha **Montar** para juntar peças. Se a mesa abriu, já pode começar."
           },
           {
             "id": "tipo",

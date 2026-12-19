@@ -101,7 +101,7 @@
           {
             "id": "aula",
             "title": "Retome a aula",
-            "body": "Abra o curso e escolha uma aula disponível. No caso de um curso da criança, abra o perfil dela no Kids."
+            "body": "Abra o curso e escolha uma aula disponível. Para cursos do Kids, use o perfil de quem vai estudar."
           }
         ],
         "related": [
@@ -151,8 +151,8 @@
           },
           {
             "id": "familia",
-            "title": "Acompanhe uma criança",
-            "body": "Abra **Minha família** para escolher o perfil da criança e conferir o que você pode acompanhar. Para autorizar um navegador, escolha **Acesso nos aparelhos** no cartão dela."
+            "title": "Acompanhe sua família",
+            "body": "Abra **Minha família** para escolher um perfil e conferir o que você pode acompanhar. Para autorizar um navegador, escolha **Acesso nos aparelhos** no cartão desse perfil."
           },
           {
             "id": "perfil",
@@ -258,7 +258,7 @@
           {
             "id": "passo",
             "title": "Veja seu percurso",
-            "body": "Volte a **Aprender** e abra **Seu percurso** para consultar seu progresso. Para ver a atividade de uma criança, entre em **Minha família** e abra o perfil dela."
+            "body": "Volte a **Aprender** e abra **Seu percurso** para consultar seu progresso. Para acompanhar outro perfil, abra **Minha família** e escolha quem quer acompanhar."
           }
         ],
         "related": [

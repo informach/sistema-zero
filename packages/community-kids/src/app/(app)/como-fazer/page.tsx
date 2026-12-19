@@ -75,9 +75,9 @@ export default async function ComoFazerPage() {
             titulo="Quero criar"
             passos={[
               'Abra Criar. Escolha o que quer fazer.',
-              'Quer desenhar? No Pinta, toque em Desenhar. Escolha Personagem ou Cenário.',
-              'Quer montar? No Molda, toque em Montar.',
-              'Quer inventar uma história? No Pensa, toque em Nova ideia.',
+              'Quer desenhar? Clique em Desenhar no Pinta. Escolha Personagem ou Cenário.',
+              'Quer montar? Clique em Montar no Molda.',
+              'Quer inventar uma história? Clique em Nova ideia no Pensa.',
               'Para continuar outro dia, abra a mesma ferramenta e toque no que você fez.',
             ]}
           />
