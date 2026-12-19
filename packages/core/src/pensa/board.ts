@@ -87,10 +87,19 @@ export const PensaBoardDocumentSchema = z
   })
 export type PensaBoardDocument = z.infer<typeof PensaBoardDocumentSchema>
 export type PensaBoardNode = z.infer<typeof PensaBoardNodeSchema>
+/** A capa de um quadro da Faísca, desenhada pelo aparelho (imagem pequena em data URL). */
+export const PENSA_BOARD_COVER_MAX = 20_000
+export const PENSA_BOARD_COVER_PATTERN = /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/
 export const PensaBoardSaveSchema = z.strictObject({
   requestId: z.uuid(),
   baseRevision: z.number().int().nonnegative(),
   document: PensaBoardDocumentSchema,
+  /**
+   * A capa do quadro da Faísca (19/12/2026), opcional: com ela, o Members guarda a capa no lugar
+   * da miniatura desenhada (`pensaBoardThumb`), só quando o quadro é da Faísca
+   * (`pensaFaiscaSummary` não nulo). O cliente de antes não manda.
+   */
+  cover: z.string().max(PENSA_BOARD_COVER_MAX).regex(PENSA_BOARD_COVER_PATTERN).optional(),
 })
 export type PensaBoardSave = z.infer<typeof PensaBoardSaveSchema>
 export const PensaBoardViewSchema = z.strictObject({

@@ -43,7 +43,10 @@ const STATEMENT_MS = 2000
  * criações fechadas é recusado como "não encontrado" (o mesmo 404 da guarda recusada). Devolve a
  * identidade do armazenamento (a conta criadora é só proveniência).
  */
-async function openLearnerProfile(tx: Tx, profileId: string): Promise<LearningStorageIdentity> {
+export async function openLearnerProfile(
+  tx: Tx,
+  profileId: string,
+): Promise<LearningStorageIdentity> {
   await tx.execute(sql`select set_config('statement_timeout', ${`${STATEMENT_MS}ms`}, true)`)
   if (await hasLearnerProfileErasureFence(tx, profileId))
     throw new ContentNotFoundError('Perfil não encontrado.')
@@ -78,7 +81,7 @@ async function openLearnerProfile(tx: Tx, profileId: string): Promise<LearningSt
 function whereAlive(
   selection: CreationSqlStoreSelection,
   profileId: string,
-  tool: GuardianReadableTool,
+  tool: Exclude<GuardianReadableTool, 'pensa'>,
 ) {
   const c = selection.tables.creations
   return and(
@@ -121,6 +124,8 @@ export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
   }
 
   list(profileId: string, tool: GuardianReadableTool, limit: number) {
+    // As ideias do Pensa moram em `pensa_boards` (`DrizzlePensaIdeasGuardianReader`), não aqui.
+    if (tool === 'pensa') return Promise.resolve([] as GuardianCreationRow[])
     return this.read(profileId, async (tx, selection): Promise<GuardianCreationRow[]> => {
       const c = selection.tables.creations
       return tx
@@ -141,7 +146,8 @@ export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
   }
 
   items(profileId: string, tool: GuardianReadableTool, itemIds: readonly string[]) {
-    if (itemIds.length === 0) return Promise.resolve([] as GuardianCreationRow[])
+    if (tool === 'pensa' || itemIds.length === 0)
+      return Promise.resolve([] as GuardianCreationRow[])
     return this.read(profileId, async (tx, selection): Promise<GuardianCreationRow[]> => {
       const c = selection.tables.creations
       return tx
@@ -161,6 +167,7 @@ export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
   }
 
   item(profileId: string, tool: GuardianReadableTool, itemId: string) {
+    if (tool === 'pensa') return Promise.resolve(null as GuardianCreationFile | null)
     return this.read(profileId, async (tx, selection): Promise<GuardianCreationFile | null> => {
       const c = selection.tables.creations
       const [row] = await tx

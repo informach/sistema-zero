@@ -11,6 +11,8 @@ import {
   GuardianStudioGameActionSchema,
   GuardianStudioGamesSchema,
   GuardianStudioRenameInputSchema,
+  moldaModelName,
+  pensaIdeaName,
   pintaDrawingName,
   type StudioGameMarkTool,
   studioGameName,
@@ -39,6 +41,26 @@ const thumbOf = (thumb: string | null) =>
 const nameOf = (name: string) => name.trim().slice(0, 200) || 'Sem nome'
 
 /**
+ * O que muda de uma ferramenta para outra (19/12/2026): a régua do nome novo (a mesma com que a
+ * ferramenta guarda) e o aviso de quando o item tirado precisa voltar antes de mudar de nome.
+ */
+const TOOL_RULES: Record<
+  StudioGameMarkTool,
+  { name: (input: string) => string | null; bringBackFirst: string }
+> = {
+  studio: { name: studioGameName, bringBackFirst: 'Traga o jogo de volta antes de mudar o nome.' },
+  pinta: {
+    name: pintaDrawingName,
+    bringBackFirst: 'Traga o desenho de volta antes de mudar o nome.',
+  },
+  molda: {
+    name: moldaModelName,
+    bringBackFirst: 'Traga o modelo de volta antes de mudar o nome.',
+  },
+  pensa: { name: pensaIdeaName, bringBackFirst: 'Traga a ideia de volta antes de mudar o nome.' },
+}
+
+/**
  * Os jogos do Estúdio na área do responsável (galeria do Estúdio da Faísca, 18/12/2026). Decisões
  * dela: o "Tirar daqui" da criança esconde o jogo; o adulto vê os tirados e pode trazer de volta
  * por 30 dias (o mesmo jogo reaparece); o nome novo que o adulto escolhe espera a criança abrir o
@@ -56,8 +78,9 @@ export class GuardianStudioGamesService {
       clock: () => Date
       newId?: () => string
       /**
-       * A ferramenta (19/12/2026): os jogos do Estúdio (padrão) ou os desenhos do Pinta, com as
-       * mesmas regras. No Pinta o nome novo segue a régua dele (`pintaDrawingName`).
+       * A ferramenta (19/12/2026): os jogos do Estúdio (padrão), os desenhos do Pinta, os modelos
+       * do Molda ou as ideias do Pensa, com as mesmas regras. O nome novo segue a régua de cada
+       * uma (`TOOL_RULES`).
        */
       tool?: StudioGameMarkTool
     },
@@ -160,21 +183,14 @@ export class GuardianStudioGamesService {
   async rename(actor: ParentProfileActor, profileId: string, gameId: string, input: unknown) {
     const itemId = GuardianCreationItemIdSchema.parse(gameId)
     const parsed = GuardianStudioRenameInputSchema.safeParse(input)
-    const name = parsed.success
-      ? this.tool === 'pinta'
-        ? pintaDrawingName(parsed.data.name)
-        : studioGameName(parsed.data.name)
-      : null
+    const rules = TOOL_RULES[this.tool]
+    const name = parsed.success ? rules.name(parsed.data.name) : null
     if (!name) throw new StudioGameNameInvalidError()
     const current = await this.authorize(actor, profileId, 'manage_consents')
     const perfil = current.authorization.profileId
     const marks = await this.deps.marks.open(perfil)
     if (marks.some((mark) => mark.kind === 'removed' && mark.itemId === itemId))
-      throw new StudioGameMarkNotFoundError(
-        this.tool === 'pinta'
-          ? 'Traga o desenho de volta antes de mudar o nome.'
-          : 'Traga o jogo de volta antes de mudar o nome.',
-      )
+      throw new StudioGameMarkNotFoundError(rules.bringBackFirst)
     const game = await this.deps.creations.item(perfil, this.tool, itemId)
     if (!game) throw new GuardianCreationNotFoundError()
     const row = await this.deps.marks.rename({

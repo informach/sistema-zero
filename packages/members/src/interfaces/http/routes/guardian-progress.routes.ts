@@ -8,6 +8,7 @@ import type { GetGuardianDashboardService } from '../../../application/guardians
 import type { GetGuardianGamesService } from '../../../application/guardians/get-guardian-games.service'
 import type { GetGuardianLessonNotesService } from '../../../application/guardians/get-guardian-lesson-notes.service'
 import type { GuardianCreationsService } from '../../../application/guardians/guardian-creations.service'
+import type { GuardianPensaIdeasService } from '../../../application/guardians/guardian-pensa-ideas.service'
 import type { GuardianStudioGamesService } from '../../../application/guardians/guardian-studio-games.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
@@ -31,6 +32,12 @@ export function guardianProgressRoutes(deps: {
   studioGames?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   /** Os desenhos do Pinta (19/12/2026): o mesmo serviço, com a ferramenta `pinta`. */
   pintaDrawings?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
+  /** Os modelos do Molda (19/12/2026): o mesmo serviço, com a ferramenta `molda`. */
+  moldaModels?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
+  /** As ideias do Pensa (19/12/2026): o mesmo serviço, com a ferramenta `pensa`. */
+  pensaIdeas?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
+  /** A baixa de uma ideia do Pensa (19/12/2026): o documento do quadro. */
+  pensaIdeaDownload?: Pick<GuardianPensaIdeasService, 'download'>
   internalToken: string | undefined
 }) {
   const creations = () => {
@@ -44,6 +51,18 @@ export function guardianProgressRoutes(deps: {
   const pintaDrawings = () => {
     if (!deps.pintaDrawings) throw new ParentAuthorityUnavailableError()
     return deps.pintaDrawings
+  }
+  const moldaModels = () => {
+    if (!deps.moldaModels) throw new ParentAuthorityUnavailableError()
+    return deps.moldaModels
+  }
+  const pensaIdeas = () => {
+    if (!deps.pensaIdeas) throw new ParentAuthorityUnavailableError()
+    return deps.pensaIdeas
+  }
+  const pensaIdeaDownload = () => {
+    if (!deps.pensaIdeaDownload) throw new ParentAuthorityUnavailableError()
+    return deps.pensaIdeaDownload
   }
   const gameParams = t.Object({
     profileId: t.String({ format: 'uuid' }),
@@ -227,6 +246,117 @@ export function guardianProgressRoutes(deps: {
           return pintaDrawings().cancelRename(actor, params.profileId, params.gameId)
         },
         { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      // Os modelos do Molda (galeria do Molda da Faísca, 19/12/2026): as mesmas regras dos jogos.
+      .get(
+        '/members/parents/children/:profileId/molda-models',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta dos modelos não aceita filtros.')
+          return moldaModels().list(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/molda-models/:gameId/restore',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Trazer de volta não aceita filtros.')
+          return moldaModels().restore(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      .put(
+        '/members/parents/children/:profileId/molda-models/:gameId/name',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O nome novo não aceita filtros.')
+          return moldaModels().rename(actor, params.profileId, params.gameId, body)
+        },
+        {
+          params: gameParams,
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            { name: t.String({ minLength: 1, maxLength: 200 }) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/molda-models/:gameId/name',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Desistir do nome não aceita filtros.')
+          return moldaModels().cancelRename(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      // As ideias do Pensa (galeria do Pensa da Faísca, 19/12/2026): as mesmas regras dos jogos.
+      .get(
+        '/members/parents/children/:profileId/pensa-ideas',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta das ideias não aceita filtros.')
+          return pensaIdeas().list(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/pensa-ideas/:gameId/restore',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Trazer de volta não aceita filtros.')
+          return pensaIdeas().restore(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      .put(
+        '/members/parents/children/:profileId/pensa-ideas/:gameId/name',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O nome novo não aceita filtros.')
+          return pensaIdeas().rename(actor, params.profileId, params.gameId, body)
+        },
+        {
+          params: gameParams,
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            { name: t.String({ minLength: 1, maxLength: 200 }) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/pensa-ideas/:gameId/name',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Desistir do nome não aceita filtros.')
+          return pensaIdeas().cancelRename(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      // A baixa da ideia do Pensa (19/12/2026): o documento do quadro e o nome do `.pensa.json`
+      // (`GuardianPensaIdeaDownloadSchema`); o Pensa não guarda arquivo, então não há chave.
+      .get(
+        '/members/parents/children/:profileId/pensa-ideas/:gameId/download',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A baixa da ideia não aceita filtros.')
+          return pensaIdeaDownload().download(actor, params.profileId, params.gameId)
+        },
+        {
+          params: t.Object({
+            profileId: t.String({ format: 'uuid' }),
+            gameId: t.String({ format: 'uuid' }),
+          }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
       )
       .get(
         '/members/parents/children/:profileId/creations/:tool',

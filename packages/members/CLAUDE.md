@@ -1,5 +1,48 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026, galerias da Faísca, migration 0345)
+
+As regras dos jogos do Estúdio e dos desenhos do Pinta (seções abaixo) valem também para os modelos
+do Molda e as ideias do Pensa: o "Tirar daqui" guarda por 30 dias, o responsável traz de volta e o
+nome novo espera a criança.
+- **0345 (`0345_creation_marks_molda_pensa`, gerada):** o CHECK `studio_game_marks_tool_check` passa
+  a `studio|pinta|molda|pensa` e o `studio_game_marks_name_check` aceita o nome novo até 120
+  (`STUDIO_GAME_MARK_NAME_MAX` do core, o teto do Pensa; cada ferramenta corta pela própria régua
+  antes de gravar).
+- **Serviço:** `GuardianStudioGamesService` ganhou a tabela `TOOL_RULES` (a régua do nome e o aviso
+  "Traga ... de volta antes de mudar o nome." por ferramenta): Molda com `moldaModelName` (a régua
+  do Pinta, até 48), Pensa com `pensaIdeaName` (o título como foi escrito, até 120).
+- **Molda:** igual ao Pinta (`new DrizzleStudioGameMarksRepository(db, clock, 'molda')`, o leitor das
+  criações com `tool: 'molda'`). Rotas: criança `GET /members/molda-model-marks`, `POST
+  .../removed`, `POST .../:markId/resolve`; responsável `GET
+  /members/parents/children/:profileId/molda-models`, `POST .../:gameId/restore`, `PUT|DELETE
+  .../:gameId/name`.
+- **Pensa:** as ideias moram em `pensa_boards`, fora das criações. `DrizzlePensaIdeasGuardianReader`
+  (`pensa-ideas-guardian.reader.ts`, implementa `GuardianPensaIdeasReader`) lê os quadros vivos do
+  perfil na GERAÇÃO ATUAL (`subject_generation` = `creation_subject_generations.auth_created_at`
+  formatado em microssegundos, a mesma que a sessão da criança usa; sem a âncora, lista vazia), em
+  transação só de leitura e com o `openLearnerProfile` das criações (cercado ou excluído = 404).
+  `GuardianReadableTool` ganhou `pensa`. Rotas: criança `/members/pensa-idea-marks` (+ `/removed`,
+  `/:markId/resolve`); responsável `/members/parents/children/:profileId/pensa-ideas` (+
+  `/:gameId/restore`, `/:gameId/name` PUT|DELETE) e `GET .../pensa-ideas/:gameId/download`
+  (`GuardianPensaIdeasService`, `read_progress`, id UUID): responde
+  `GuardianPensaIdeaDownloadSchema` do core (`{profileId, id, name, updatedAt, fileName:
+  '<slug>.pensa.json', document}`), sem chave de arquivo (o Pensa não guarda arquivo). O nome novo
+  segue o fluxo das marcas: o Pensa da criança aplica e confirma `applied`.
+- **O apagar de vez do Pensa é do servidor:** o Pensa não guarda nada no aparelho, então
+  `PensaIdeaMarksService` (`application/creations/pensa-idea-marks.service.ts`, embrulha o
+  `StudioGameMarksService`), ao ler as marcas da criança, apaga as ideias tiradas há mais de 30 dias
+  pelo `PensaBoardService.delete` (na sessão dela, `ownPersonaActor`; limpa o documento e as
+  versões) e resolve as marcas como `deleted`; até 20 por leitura. Ideia que já não existe
+  (`PROJECT_GONE`) resolve; outra falha deixa a marca aberta para a próxima leitura. O
+  `PensaBoardService` agora é um só no composition-root (`pensaBoardsService`).
+- **Capa da Faísca:** `PensaBoardSaveSchema.cover?` (core). No `save`, `pensaBoardSavedLook`
+  guarda a capa em `thumb` só quando o quadro é da Faísca (`pensaFaiscaSummary` não nulo); senão a
+  miniatura desenhada de sempre.
+- Testes: os blocos novos de `tests/unit/guardian-studio-games.test.ts` (Molda, Pensa, o apagar de
+  vez e a baixa), `tests/unit/pensa-board-cover.test.ts` e o caso novo de
+  `tests/integration/guardian-creations-routes.test.ts`.
+
 ## O Simulado do Realizador (19/12/2026, migration 0344)
 
 - 0344: em `activity_assessment_plans`, o CHECK da meta passa a (0, 30, 38, 45) e a coluna

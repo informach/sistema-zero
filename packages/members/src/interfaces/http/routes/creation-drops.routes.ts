@@ -2,6 +2,7 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { GUARDIAN_CREATION_ITEM_ID_PATTERN } from '@sistemazero/core/parent-controls/guardian-creations'
 import { Elysia, t } from 'elysia'
 import type { CreationDropsService } from '../../../application/creations/creation-drops.service'
+import type { PensaIdeaMarksService } from '../../../application/creations/pensa-idea-marks.service'
 import type { StudioGameMarksService } from '../../../application/creations/studio-game-marks.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import {
@@ -10,6 +11,7 @@ import {
 } from '../../../domain/guardians/guardian-creations.errors'
 import { assertInternalCaller, resolveAccountId, resolveUserId } from '../auth'
 import { createLearningStorageRequest } from '../learning-storage-request'
+import { ownPersonaActor } from '../own-persona-actor'
 
 /**
  * O perfil da criança na própria sessão (`x-auth-kids-context: student`): nem a conta adulta, nem o
@@ -38,6 +40,13 @@ export function creationDropsRoutes(deps: {
   studioGameMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   /** As marcas dos desenhos do Pinta (19/12/2026): as mesmas regras, outra ferramenta. */
   pintaDrawingMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  /** As marcas dos modelos do Molda (19/12/2026): as mesmas regras. */
+  moldaModelMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  /**
+   * As marcas das ideias do Pensa (19/12/2026): ao ler, o servidor apaga de vez as ideias tiradas
+   * há mais de 30 dias (o Pensa não guarda nada no aparelho).
+   */
+  pensaIdeaMarks?: Pick<PensaIdeaMarksService, 'list' | 'remove' | 'resolve'>
   learner?: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
   internalToken: string | undefined
@@ -53,6 +62,14 @@ export function creationDropsRoutes(deps: {
   const drawingMarks = () => {
     if (!deps.pintaDrawingMarks) throw new GuardianCreationsUnavailableError()
     return deps.pintaDrawingMarks
+  }
+  const modelMarks = () => {
+    if (!deps.moldaModelMarks) throw new GuardianCreationsUnavailableError()
+    return deps.moldaModelMarks
+  }
+  const ideaMarks = () => {
+    if (!deps.pensaIdeaMarks) throw new GuardianCreationsUnavailableError()
+    return deps.pensaIdeaMarks
   }
   const removedBody = t.Object(
     {
@@ -147,6 +164,44 @@ export function creationDropsRoutes(deps: {
         '/members/pinta-drawing-marks/:markId/resolve',
         async ({ headers, params, body }) =>
           drawingMarks().resolve(await context(headers), params.markId, body),
+        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
+      )
+      // As marcas dos modelos do Molda (galeria do Molda da Faísca, 19/12/2026): o mesmo jeito.
+      .get(
+        '/members/molda-model-marks',
+        async ({ headers }) => modelMarks().list(await context(headers)),
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/molda-model-marks/removed',
+        async ({ headers, body }) => modelMarks().remove(await context(headers), body),
+        { body: removedBody },
+      )
+      .post(
+        '/members/molda-model-marks/:markId/resolve',
+        async ({ headers, params, body }) =>
+          modelMarks().resolve(await context(headers), params.markId, body),
+        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
+      )
+      // As marcas das ideias do Pensa (galeria do Pensa da Faísca, 19/12/2026): o mesmo jeito, e a
+      // leitura apaga de vez as ideias vencidas pelo apagar do Pensa, na sessão da criança.
+      .get(
+        '/members/pensa-idea-marks',
+        async ({ headers }) => {
+          const scope = await context(headers)
+          return ideaMarks().list(scope, ownPersonaActor(headers))
+        },
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/pensa-idea-marks/removed',
+        async ({ headers, body }) => ideaMarks().remove(await context(headers), body),
+        { body: removedBody },
+      )
+      .post(
+        '/members/pensa-idea-marks/:markId/resolve',
+        async ({ headers, params, body }) =>
+          ideaMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
   )

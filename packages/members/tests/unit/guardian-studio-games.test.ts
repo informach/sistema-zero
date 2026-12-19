@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { PensaIdeaMarksService } from '../../src/application/creations/pensa-idea-marks.service'
 import { StudioGameMarksService } from '../../src/application/creations/studio-game-marks.service'
+import { GuardianPensaIdeasService } from '../../src/application/guardians/guardian-pensa-ideas.service'
 import { GuardianStudioGamesService } from '../../src/application/guardians/guardian-studio-games.service'
 import {
   GuardianCreationNotFoundError,
@@ -8,6 +10,7 @@ import {
   StudioGameNameInvalidError,
   StudioGameRemovedFullError,
 } from '../../src/domain/guardians/guardian-creations.errors'
+import { PensaProjectError } from '../../src/domain/pensa/project.errors'
 import type {
   GuardianCreationRow,
   GuardianReadableTool,
@@ -124,7 +127,7 @@ const jogo = (itemId: string, name: string, dia: number): GuardianCreationRow =>
 
 function setup(
   rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia', 16)],
-  tool: 'studio' | 'pinta' = 'studio',
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
 ) {
   const marks = new InMemoryMarks()
   const requests: string[] = []
@@ -290,6 +293,196 @@ describe('os desenhos do Pinta para o responsável (19/12/2026)', () => {
     expect((await kid.list(child)).renames.map((item) => item.name)).toEqual(['gatao-laranja'])
     await expect(guardian.rename(actor, PERFIL, 'd1', { name: '!!!' })).rejects.toBeInstanceOf(
       StudioGameNameInvalidError,
+    )
+  })
+})
+
+describe('os modelos do Molda e as ideias do Pensa para o responsável (19/12/2026)', () => {
+  const modelo = (itemId: string, name: string, dia: number): GuardianCreationRow => ({
+    ...jogo(itemId, name, dia),
+    kind: 'molda-model',
+  })
+  const IDEIA_1 = '11111111-2222-4333-8444-555555555555'
+  const IDEIA_2 = '21111111-2222-4333-8444-555555555555'
+  const ideia = (itemId: string, name: string, dia: number): GuardianCreationRow => ({
+    ...jogo(itemId, name, dia),
+    kind: 'pensa',
+    bytes: 0,
+  })
+
+  test('o Molda lê as criações do Molda e o nome novo segue a régua dele', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup([modelo('m1', 'nave', 17), modelo('m2', 'casa', 16)], 'molda')
+    await kid.remove(child, { itemId: 'm2', name: 'casa' })
+    const lista = await guardian.list(actor, PERFIL)
+    expect(lista.items.map((item) => item.id)).toEqual(['m1'])
+    expect(lista.removed.map((item) => item.id)).toEqual(['m2'])
+    expect(await guardian.rename(actor, PERFIL, 'm1', { name: 'Nave Espacial' })).toEqual({
+      id: 'm1',
+      pendingName: 'nave-espacial',
+    })
+    await expect(guardian.rename(actor, PERFIL, 'm2', { name: 'Casa' })).rejects.toThrow(
+      'Traga o modelo de volta antes de mudar o nome.',
+    )
+    await expect(guardian.rename(actor, PERFIL, 'm1', { name: '***' })).rejects.toBeInstanceOf(
+      StudioGameNameInvalidError,
+    )
+  })
+
+  test('o Pensa guarda o título como foi escrito, até 120, e avisa da ideia tirada', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup(
+      [ideia(IDEIA_1, 'Minha história', 17), ideia(IDEIA_2, 'Praia', 16)],
+      'pensa',
+    )
+    const titulo = `História do  Zappy\n${'a'.repeat(150)}`
+    const renomeada = await guardian.rename(actor, PERFIL, IDEIA_1, { name: titulo })
+    expect(renomeada.pendingName?.startsWith('História do Zappy a')).toBe(true)
+    expect(renomeada.pendingName?.length).toBe(120)
+    expect((await kid.list(child)).renames.map((item) => item.name.length)).toEqual([120])
+    await kid.remove(child, { itemId: IDEIA_2, name: 'Praia' })
+    await expect(guardian.rename(actor, PERFIL, IDEIA_2, { name: 'Mar' })).rejects.toThrow(
+      'Traga a ideia de volta antes de mudar o nome.',
+    )
+    expect(await guardian.restore(actor, PERFIL, IDEIA_2)).toEqual({ id: IDEIA_2, restored: true })
+  })
+})
+
+describe('as ideias do Pensa, o lado da criança: o servidor apaga de vez (19/12/2026)', () => {
+  const IDEIA_VELHA = '31111111-2222-4333-8444-555555555555'
+  const IDEIA_NOVA = '41111111-2222-4333-8444-555555555555'
+  const kidActor = { kind: 'learner_profile' } as never
+
+  function pensaSetup(fail?: (id: string) => Error | null) {
+    const marks = new InMemoryMarks()
+    const deleted: string[] = []
+    const service = new PensaIdeaMarksService({
+      marks,
+      clock: () => now,
+      boards: {
+        async delete(who, audience, id) {
+          expect([who, audience]).toEqual([kidActor, 'kids'])
+          const error = fail?.(id)
+          if (error) throw error
+          deleted.push(id)
+          return { deleted: true }
+        },
+      },
+    })
+    return { marks, deleted, service }
+  }
+
+  test('a ideia tirada há mais de 30 dias sai do Pensa e a marca resolve como apagada', async () => {
+    const { marks, deleted, service } = pensaSetup()
+    now = new Date('2026-11-01T10:00:00.000Z')
+    await service.remove(child, { itemId: IDEIA_VELHA, name: 'Velha' })
+    now = new Date('2026-12-18T10:00:00.000Z')
+    await service.remove(child, { itemId: IDEIA_NOVA, name: 'Nova' })
+    const lista = await service.list(child, kidActor)
+    expect(deleted).toEqual([IDEIA_VELHA])
+    expect(lista.removed.map((item) => item.itemId)).toEqual([IDEIA_NOVA])
+    expect(marks.rows.find((row) => row.itemId === IDEIA_VELHA)?.resolution).toBe('deleted')
+    // Na segunda leitura, nada mais a apagar.
+    await service.list(child, kidActor)
+    expect(deleted).toEqual([IDEIA_VELHA])
+  })
+
+  test('a ideia que já não existe resolve a marca; outra falha deixa para a próxima', async () => {
+    now = new Date('2026-11-01T10:00:00.000Z')
+    const sumiu = pensaSetup(() => new PensaProjectError('PROJECT_GONE', 'x'))
+    await sumiu.service.remove(child, { itemId: IDEIA_VELHA, name: 'Velha' })
+    now = new Date('2026-12-18T10:00:00.000Z')
+    expect((await sumiu.service.list(child, kidActor)).removed).toEqual([])
+    expect(sumiu.marks.rows[0]?.resolution).toBe('deleted')
+
+    now = new Date('2026-11-01T10:00:00.000Z')
+    const fora = pensaSetup(() => new Error('Auth fora do ar'))
+    await fora.service.remove(child, { itemId: IDEIA_VELHA, name: 'Velha' })
+    now = new Date('2026-12-18T10:00:00.000Z')
+    expect((await fora.service.list(child, kidActor)).removed.map((item) => item.itemId)).toEqual([
+      IDEIA_VELHA,
+    ])
+    expect(fora.marks.rows[0]?.resolution).toBe(null)
+  })
+
+  test('antes dos 30 dias, nada sai; o nome novo e a confirmação seguem o jeito dos jogos', async () => {
+    const { deleted, service, marks } = pensaSetup()
+    now = new Date('2026-12-01T10:00:00.000Z')
+    await service.remove(child, { itemId: IDEIA_VELHA, name: 'Velha' })
+    now = new Date('2026-12-30T10:00:00.000Z')
+    expect((await service.list(child, kidActor)).removed.length).toBe(1)
+    expect(deleted).toEqual([])
+    await marks.rename({
+      id: '51111111-2222-4333-8444-555555555555',
+      profileId: PERFIL,
+      itemId: IDEIA_NOVA,
+      name: 'Nome novo',
+      createdBy: actor.userId,
+      at: now,
+    })
+    expect(
+      await service.resolve(child, '51111111-2222-4333-8444-555555555555', {
+        resolution: 'applied',
+      }),
+    ).toEqual({ id: '51111111-2222-4333-8444-555555555555', resolved: true })
+  })
+})
+
+describe('a baixa da ideia do Pensa pelo responsável (19/12/2026)', () => {
+  const IDEIA = '61111111-2222-4333-8444-555555555555'
+  function download(found: boolean) {
+    const requests: string[] = []
+    const service = new GuardianPensaIdeasService({
+      clock: () => now,
+      authority: {
+        async authorize(request) {
+          requests.push(request.permission)
+          return {
+            ...request,
+            allowed: true,
+            authorizationVersion: 1,
+            validUntil: new Date(now.getTime() + 1000).toISOString(),
+          }
+        },
+      },
+      ideas: {
+        async document(profileId, boardId) {
+          expect([profileId, boardId]).toEqual([PERFIL, IDEIA])
+          return found
+            ? {
+                id: IDEIA,
+                title: 'História da Praia',
+                updatedAt: new Date('2026-12-18T10:00:00.000Z'),
+                document: { version: 1, title: 'História da Praia', nodes: [], links: [] },
+              }
+            : null
+        },
+      },
+    })
+    return { service, requests }
+  }
+
+  test('devolve o documento e o nome do arquivo, com read_progress', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { service, requests } = download(true)
+    expect(await service.download(actor, PERFIL, IDEIA.toUpperCase())).toEqual({
+      profileId: PERFIL,
+      id: IDEIA,
+      name: 'História da Praia',
+      updatedAt: '2026-12-18T10:00:00.000Z',
+      fileName: 'historia-da-praia.pensa.json',
+      document: { version: 1, title: 'História da Praia', nodes: [], links: [] },
+    })
+    expect(requests).toEqual(['read_progress'])
+  })
+
+  test('a ideia que não existe (ou id que não é de quadro) é 404', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    await expect(download(false).service.download(actor, PERFIL, IDEIA)).rejects.toBeInstanceOf(
+      GuardianCreationNotFoundError,
+    )
+    await expect(download(true).service.download(actor, PERFIL, 'nave')).rejects.toBeInstanceOf(
+      GuardianCreationNotFoundError,
     )
   })
 })

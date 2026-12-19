@@ -12,6 +12,7 @@ import { buildApp } from '../helpers'
 const userId = randomUUID(),
   sessionId = randomUUID(),
   profileId = randomUUID(),
+  ideaId = randomUUID(),
   token = 'private-creations-token'
 const headers: Record<string, string> = {
   'x-internal-token': token,
@@ -45,6 +46,21 @@ function fixture() {
         restore: record('restore', { id: 'praia', restored: true }),
         rename: record('rename', { id: 'nave', pendingName: 'Foguete' }),
         cancelRename: record('cancelRename', { id: 'nave', pendingName: null }),
+      } as never,
+      moldaModels: {
+        list: record('molda:list', { profileId, items: [], removed: [] }),
+        restore: record('molda:restore', { id: 'm1', restored: true }),
+        rename: record('molda:rename', { id: 'm1', pendingName: 'nave' }),
+        cancelRename: record('molda:cancelRename', { id: 'm1', pendingName: null }),
+      } as never,
+      pensaIdeas: {
+        list: record('pensa:list', { profileId, items: [], removed: [] }),
+        restore: record('pensa:restore', { id: ideaId, restored: true }),
+        rename: record('pensa:rename', { id: ideaId, pendingName: 'Praia' }),
+        cancelRename: record('pensa:cancelRename', { id: ideaId, pendingName: null }),
+      } as never,
+      pensaIdeaDownload: {
+        download: record('pensa:download', { fileName: 'praia.pensa.json' }),
       } as never,
     },
   })
@@ -199,5 +215,36 @@ test('os jogos do Estúdio: lista, trazer de volta e nome novo chegam ao serviç
     { op: 'restore', args: [actor, profileId, 'praia'] },
     { op: 'rename', args: [actor, profileId, 'nave', { name: 'Foguete' }] },
     { op: 'cancelRename', args: [actor, profileId, 'nave'] },
+  ])
+})
+
+test('os modelos do Molda e as ideias do Pensa: as mesmas rotas e a baixa da ideia (19/12/2026)', async () => {
+  const ctx = fixture()
+  expect((await ctx.call('GET', '/molda-models')).status).toBe(200)
+  expect((await ctx.call('POST', '/molda-models/m1/restore')).status).toBe(200)
+  expect((await ctx.call('PUT', '/molda-models/m1/name', { name: 'Nave' })).status).toBe(200)
+  expect((await ctx.call('DELETE', '/molda-models/m1/name')).status).toBe(200)
+  expect((await ctx.call('GET', '/pensa-ideas')).status).toBe(200)
+  expect((await ctx.call('POST', `/pensa-ideas/${ideaId}/restore`)).status).toBe(200)
+  expect((await ctx.call('PUT', `/pensa-ideas/${ideaId}/name`, { name: 'Praia' })).status).toBe(200)
+  expect((await ctx.call('DELETE', `/pensa-ideas/${ideaId}/name`)).status).toBe(200)
+  const baixa = await ctx.call('GET', `/pensa-ideas/${ideaId}/download`)
+  expect(baixa.status).toBe(200)
+  expect(baixa.headers.get('cache-control')).toBe('private, no-store')
+  // Fora da régua: nada chega ao serviço.
+  expect((await ctx.call('GET', '/pensa-ideas/nave/download')).status).toBeGreaterThanOrEqual(400)
+  expect((await ctx.call('GET', '/molda-models?x=1')).status).toBe(400)
+  expect((await ctx.call('PUT', '/molda-models/m1/name', { name: '' })).status).toBe(400)
+  const actor = { userId, sessionId }
+  expect(ctx.calls).toEqual([
+    { op: 'molda:list', args: [actor, profileId] },
+    { op: 'molda:restore', args: [actor, profileId, 'm1'] },
+    { op: 'molda:rename', args: [actor, profileId, 'm1', { name: 'Nave' }] },
+    { op: 'molda:cancelRename', args: [actor, profileId, 'm1'] },
+    { op: 'pensa:list', args: [actor, profileId] },
+    { op: 'pensa:restore', args: [actor, profileId, ideaId] },
+    { op: 'pensa:rename', args: [actor, profileId, ideaId, { name: 'Praia' }] },
+    { op: 'pensa:cancelRename', args: [actor, profileId, ideaId] },
+    { op: 'pensa:download', args: [actor, profileId, ideaId] },
   ])
 })

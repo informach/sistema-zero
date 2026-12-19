@@ -217,8 +217,8 @@ import {
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
 import {
-  GUARDIAN_STUDIO_GAME_NAME_MAX,
   STUDIO_GAME_MARK_KINDS,
+  STUDIO_GAME_MARK_NAME_MAX,
   STUDIO_GAME_MARK_RESOLUTIONS,
   STUDIO_GAME_MARK_TOOLS,
   type StudioGameMarkKind,
@@ -9024,7 +9024,10 @@ export const studioGameMarks = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
-    /** A ferramenta (19/12/2026): os jogos do Estúdio ou os desenhos do Pinta. */
+    /**
+     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda ou
+     * as ideias do Pensa.
+     */
     tool: text('tool').$type<StudioGameMarkTool>().notNull().default('studio'),
     itemId: text('item_id').notNull(),
     kind: text('kind').$type<StudioGameMarkKind>().notNull(),
@@ -9046,7 +9049,7 @@ export const studioGameMarks = members.table(
     check('studio_game_marks_item_check', sql`${t.itemId} ~ '^[A-Za-z0-9_-]{1,64}$'`),
     check(
       'studio_game_marks_name_check',
-      sql`char_length(${t.name}) between 1 and 200 and (${t.kind} <> 'rename' or char_length(${t.name}) <= ${sql.raw(String(GUARDIAN_STUDIO_GAME_NAME_MAX))})`,
+      sql`char_length(${t.name}) between 1 and 200 and (${t.kind} <> 'rename' or char_length(${t.name}) <= ${sql.raw(String(STUDIO_GAME_MARK_NAME_MAX))})`,
     ),
     check(
       'studio_game_marks_resolution_check',
