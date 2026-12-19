@@ -113,6 +113,9 @@ export function evaluateFaiscaGame(
     (config.mechanic === 'fin_arquiteto' &&
       solution.mechanic === 'fin_arquiteto' &&
       play.mechanic === 'fin_arquiteto') ||
+    (config.mechanic === 'fin_realizador' &&
+      solution.mechanic === 'fin_realizador' &&
+      play.mechanic === 'fin_realizador') ||
     (config.mechanic === 'fin_visionario' &&
       solution.mechanic === 'fin_visionario' &&
       play.mechanic === 'fin_visionario')
@@ -159,6 +162,17 @@ export function evaluateFaiscaGame(
           play.investigation !== solution.investigation)
       )
         return notYet('Investigue a mudança e registre um teste antes de concluir.', summary, [
+          'justificativa',
+        ])
+      if (
+        config.mechanic === 'fin_realizador' &&
+        config.round === 3 &&
+        (play.mechanic !== 'fin_realizador' ||
+          solution.mechanic !== 'fin_realizador' ||
+          play.investigation === undefined ||
+          play.investigation !== solution.investigation)
+      )
+        return notYet('Confira o teste ou a fonte e registre a evidência no caderno.', summary, [
           'justificativa',
         ])
       if (play.reason !== solution.reason)

@@ -71,6 +71,7 @@ export function FaiscaGameFields({
   }
   if (
     (config.mechanic === 'fin_construtor' && play.mechanic === 'fin_construtor') ||
+    (config.mechanic === 'fin_realizador' && play.mechanic === 'fin_realizador') ||
     (config.mechanic === 'fin_visionario' && play.mechanic === 'fin_visionario') ||
     (config.mechanic === 'fin_arquiteto' && play.mechanic === 'fin_arquiteto') ||
     (config.mechanic === 'fin_inventor' && play.mechanic === 'fin_inventor')
@@ -79,19 +80,21 @@ export function FaiscaGameFields({
       <FinanceScreen
         key={id}
         tier={
-          config.mechanic === 'fin_visionario'
-            ? config.tier
-              ? `visionario-${config.tier}`
-              : 'visionario'
-            : config.mechanic === 'fin_arquiteto'
+          config.mechanic === 'fin_realizador'
+            ? 'realizador'
+            : config.mechanic === 'fin_visionario'
               ? config.tier
-                ? `arquiteto-${config.tier}`
-                : 'arquiteto'
-              : config.mechanic === 'fin_inventor'
+                ? `visionario-${config.tier}`
+                : 'visionario'
+              : config.mechanic === 'fin_arquiteto'
                 ? config.tier
-                  ? `inventor-${config.tier}`
-                  : 'inventor'
-                : config.tier
+                  ? `arquiteto-${config.tier}`
+                  : 'arquiteto'
+                : config.mechanic === 'fin_inventor'
+                  ? config.tier
+                    ? `inventor-${config.tier}`
+                    : 'inventor'
+                  : config.tier
         }
         screen="field"
         game={config.game}

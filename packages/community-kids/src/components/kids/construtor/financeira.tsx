@@ -77,7 +77,11 @@ async function openGame(library: string, item: Item) {
   )
   if (open) return activityAttemptHref(open.attemptId, undefined)
   const edition = financeTier(item.title)
-  if (edition?.startsWith('arquiteto') || edition === 'visionario-avancado') {
+  if (
+    edition?.startsWith('arquiteto') ||
+    edition === 'realizador' ||
+    edition === 'visionario-avancado'
+  ) {
     const completed = attempts.find(
       (a) =>
         a.libraryId === library &&

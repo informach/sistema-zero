@@ -1,0 +1,427 @@
+{
+  "quizVA": [
+    [
+      "No caixa da feira, você troca R$ 50 por duas notas de R$ 20 e uma de R$ 10. O que mudou?",
+      "A quantidade de notas.",
+      "O poder de compra caiu pela metade.",
+      "O saldo aumentou R$ 10.",
+      "A soma continua em R$ 50. A troca facilita dar troco."
+    ],
+    [
+      "Uma cliente mostra o comprovante de um Pix agendado para amanhã. O que confirma o recebimento?",
+      "O crédito no seu extrato.",
+      "O agendamento na tela dela.",
+      "A chave Pix no seu cadastro.",
+      "Um agendamento ainda pode ser cancelado. Confira a entrada na sua própria conta."
+    ],
+    [
+      "A internet custa R$ 80. Com streaming, R$ 105. Você quer apenas internet. Quanto custa o extra em um ano, com preços fixos?",
+      "R$ 300.",
+      "R$ 25.",
+      "R$ 1.260.",
+      "A diferença mensal é R$ 25. Em doze meses, são R$ 300."
+    ],
+    [
+      "Você começa com R$ 90, recebe R$ 800 e paga R$ 730. Qual é o saldo final?",
+      "R$ 160.",
+      "R$ 70.",
+      "R$ 890.",
+      "A diferença do período é R$ 70. Some ao saldo inicial."
+    ],
+    [
+      "Você precisa de 2 litros de sabão. A cobra R$ 18 por litro e entrega grátis. B cobra R$ 31 pelos 2 litros e R$ 8 de frete. Qual custa menos?",
+      "A, por R$ 36.",
+      "B, por R$ 31.",
+      "Ambas custam R$ 36.",
+      "A segunda compra custa R$ 39 com a entrega."
+    ],
+    [
+      "Um reparo custa R$ 680. Há R$ 200 guardados. Sem rendimento, quantos depósitos de R$ 80 faltam?",
+      "6.",
+      "8.",
+      "9.",
+      "Faltam R$ 480. Divida esse valor por 80."
+    ],
+    [
+      "Uma pessoa usa um quarto dos R$ 1.600 recebidos para pagar o aluguel. Que valor representa 25% da renda?",
+      "R$ 400.",
+      "R$ 250.",
+      "R$ 640.",
+      "Um quarto equivale a 0,25. Divida 1.600 por quatro."
+    ],
+    [
+      "Um serviço de R$ 200 sobe 10% e depois tem desconto de 10%. Qual o preço final?",
+      "R$ 198.",
+      "R$ 200.",
+      "R$ 180.",
+      "Após o aumento, o desconto de R$ 22 incide sobre R$ 220."
+    ],
+    [
+      "Um empréstimo de R$ 500 cobra juros simples de 2% ao mês por três meses. Sem outros custos, quanto se paga de juros?",
+      "R$ 30.",
+      "R$ 530.",
+      "R$ 10.",
+      "São R$ 10 a cada mês. O total a devolver inclui ainda os R$ 500."
+    ],
+    [
+      "Uma dívida de R$ 200 cresce 10% ao mês com juros compostos. Sem pagamentos, qual é o saldo após dois meses?",
+      "R$ 242.",
+      "R$ 240.",
+      "R$ 220.",
+      "No segundo mês, os juros são de R$ 22 sobre R$ 220."
+    ],
+    [
+      "Um celular custa R$ 900 à vista ou R$ 120 de entrada e 8 parcelas de R$ 105. Quanto a mais se paga no segundo caso?",
+      "R$ 60.",
+      "R$ 120.",
+      "R$ 0.",
+      "O total parcelado é R$ 960. A entrada também faz parte do custo."
+    ],
+    [
+      "Seu orçamento para a feira subiu 5% e a mesma cesta subiu 8%. O que ocorre com o poder de compra nessa feira?",
+      "Diminui.",
+      "Aumenta 5%.",
+      "Não muda.",
+      "A quantia cresceu menos que o custo da cesta."
+    ],
+    [
+      "Depois de uma reunião do Copom, a meta Selic caiu. A taxa de uma proposta de crédito cairá na mesma medida?",
+      "Depende da instituição e do risco da operação.",
+      "Sim, todos os contratos mudam na hora.",
+      "Sim, porque a Selic é o preço de cada empréstimo.",
+      "A meta influencia o mercado. Prazo, risco e custos também afetam a proposta."
+    ],
+    [
+      "O PIB real cresceu. Isso prova que a renda de cada morador aumentou?",
+      "Não, a distribuição pode ter mudado.",
+      "Sim, pelo mesmo percentual.",
+      "Sim, se o PIB for positivo.",
+      "A produção agregada não informa como os ganhos foram distribuídos."
+    ],
+    [
+      "Você precisa pagar uma matrícula em 30 dias. Qual condição verificar primeiro para poder usar a reserva?",
+      "Data em que o dinheiro pode entrar na conta.",
+      "Maior taxa anunciada no ano.",
+      "Valor do primeiro aporte.",
+      "Um resgate tardio pode impedir o pagamento no prazo."
+    ],
+    [
+      "Um título vence em três anos. Hoje há compradores, mas só por um preço menor. Qual risco explica a perda ao vender pela cotação de hoje?",
+      "Risco de mercado.",
+      "Apenas falta de compradores.",
+      "Inadimplência já comprovada.",
+      "A oscilação do preço pode gerar perda na venda antecipada."
+    ],
+    [
+      "Na ficha de uma aplicação aparece IPCA mais uma taxa fixa. Qual é a regra de remuneração?",
+      "Híbrida.",
+      "Somente prefixada.",
+      "Sem variação possível.",
+      "Uma parte varia com o índice e outra foi contratada."
+    ],
+    [
+      "Para uma estimativa simples, o CDI foi de 10% no período. Quanto representa 90% desse índice?",
+      "9%.",
+      "90%.",
+      "100%.",
+      "Multiplique 10% por 0,9. É uma aproximação, antes de custos e impostos."
+    ],
+    [
+      "Você separou R$ 60 na conta corrente para um conserto. Isso é poupar?",
+      "Sim, houve uma escolha de reservar dinheiro.",
+      "Só se abrir uma poupança.",
+      "Só quando o dinheiro render.",
+      "Poupar é um hábito. A caderneta é um produto financeiro."
+    ],
+    [
+      "Você comprou um título público federal pelo aplicativo do banco. Quem emitiu o título?",
+      "O Tesouro Nacional.",
+      "O aplicativo.",
+      "O banco distribuidor.",
+      "A plataforma dá acesso à compra. O emissor assume a dívida."
+    ],
+    [
+      "Uma cooperativa capta recursos com um RDC. Quem tem a obrigação de devolver o dinheiro conforme o contrato?",
+      "A cooperativa emissora.",
+      "A bolsa de valores.",
+      "O Banco Central.",
+      "A emissão identifica quem tomou o empréstimo."
+    ],
+    [
+      "Um amigo diz que o FGC cobre qualquer perda ao vender um título. O que verificar?",
+      "Produto, emissor, evento coberto e limites.",
+      "Só o nome do aplicativo.",
+      "A cor do selo no anúncio.",
+      "A garantia tem condições específicas. Uma oscilação de preço não aciona o FGC."
+    ],
+    [
+      "Uma ação comprada por R$ 30 foi vendida a R$ 27 e distribuiu R$ 2. Sem custos, qual o resultado?",
+      "Perda de R$ 1.",
+      "Ganho de R$ 2.",
+      "Perda de R$ 3.",
+      "Preço de venda mais proventos somam R$ 29. Compare com o custo de R$ 30."
+    ],
+    [
+      "Uma notícia diz que o Ibovespa subiu. Isso garante alta em todas as ações da B3?",
+      "Não, o índice resume uma carteira de referência.",
+      "Sim, ele fixa cada preço.",
+      "Sim, porque a bolsa é uma ação.",
+      "O desempenho do conjunto pode esconder quedas individuais."
+    ],
+    [
+      "R$ 100 viraram R$ 110 antes de uma tarifa de R$ 2. A cesta que custava R$ 100 passou a R$ 108. Houve ganho real?",
+      "Não, o saldo líquido compra a mesma cesta.",
+      "Sim, de 10%.",
+      "Sim, de 8%.",
+      "Descontada a tarifa, restam R$ 108. A cesta também custa R$ 108."
+    ],
+    [
+      "Você pode receber R$ 300 hoje ou R$ 309 em um mês. Se os R$ 300 renderem 2% líquidos no mês e ambos os pagamentos forem certos, qual vale mais no fim do mês?",
+      "R$ 309 no fim do mês.",
+      "R$ 300 hoje.",
+      "São equivalentes.",
+      "Os R$ 300 chegariam a R$ 306 na data da comparação."
+    ],
+    [
+      "Um suposto atendente pede o código de segurança para cancelar uma cobrança. O que fazer?",
+      "Interromper o contato e consultar o canal oficial.",
+      "Ditar o código se souberem seu nome.",
+      "Abrir o link da mensagem.",
+      "O código pode autorizar uma operação. Procure o canal oficial por conta própria."
+    ],
+    [
+      "O anúncio informa 6 parcelas de R$ 90, frete de R$ 32 e entrega em 5 dias. Qual dado fica de fora ao calcular o custo total?",
+      "Os 5 dias.",
+      "O frete.",
+      "O número de parcelas.",
+      "O total é R$ 572. A data importa para o planejamento, mas não entra nessa soma."
+    ],
+    [
+      "Uma oferta pública de ações promete retorno garantido. Qual órgão supervisiona o mercado de valores mobiliários no Brasil?",
+      "CVM.",
+      "IBGE.",
+      "Copom.",
+      "A CVM supervisiona esse mercado. Isso não garante o lucro anunciado."
+    ],
+    [
+      "Um contrato usa a TR. É o mesmo indicador que o IPCA?",
+      "Não, TR é a Taxa Referencial.",
+      "Sim, ambos medem a mesma cesta.",
+      "Sim, ambos são a meta Selic.",
+      "O IPCA mede a variação de preços ao consumidor. Confira o índice no contrato."
+    ],
+    [
+      "Um depósito único na poupança foi retirado integralmente antes do primeiro aniversário mensal. O que ocorre com o rendimento desse período?",
+      "Não há crédito de rendimento desse ciclo.",
+      "Recebe o mês cheio.",
+      "Recebe sempre pelos dias corridos.",
+      "Poder retirar o saldo e completar o período de remuneração são condições diferentes."
+    ],
+    [
+      "Uma pessoa quer entender o Tesouro Prefixado sem cupons. Quando vale a taxa bruta contratada na compra?",
+      "Ao manter o título até o vencimento.",
+      "Em qualquer venda antecipada.",
+      "Apenas se o IPCA ficar estável.",
+      "Na venda antes do vencimento, vale o preço de mercado da data."
+    ],
+    [
+      "Qual título foi desenhado para gerar pagamentos mensais por cinco anos na fase de conversão, com foco em estudos?",
+      "Tesouro Educa+.",
+      "Tesouro RendA+.",
+      "Tesouro Prefixado sem cupons.",
+      "O Educa+ prevê 60 pagamentos. O RendA+ prevê 240."
+    ],
+    [
+      "Uma página sobre Tesouro Selic diz como resgatar. Isso basta para planejar o uso do Tesouro Reserva no domingo?",
+      "É preciso consultar as condições específicas do Reserva e do canal.",
+      "Sim, todos os produtos têm as mesmas condições.",
+      "Basta comparar os nomes.",
+      "Confirme os horários, os limites e a disponibilidade na instituição participante."
+    ],
+    [
+      "Você compara uma LCI e uma LCA de um banco. O que distingue o lastro de cada uma?",
+      "Créditos imobiliários e do agronegócio, respectivamente.",
+      "Ações e moedas estrangeiras.",
+      "Ambas são cotas de empresas.",
+      "O lastro se relaciona ao setor de crédito. Confira também o banco emissor e o prazo."
+    ],
+    [
+      "Um RDC de cooperativa e um RDB de banco são elegíveis às respectivas garantias. Que fundos consultar, nessa ordem?",
+      "FGCoop e FGC.",
+      "FGC e FGCoop.",
+      "Só a CVM.",
+      "O tipo de instituição e o produto determinam o mecanismo aplicável."
+    ],
+    [
+      "O banco vende um CDB próprio e cotas de um fundo. Ambos têm garantia do FGC só porque estão no mesmo aplicativo?",
+      "Não, as cotas do fundo não têm essa cobertura.",
+      "Sim, se o valor for pequeno.",
+      "Sim, se o fundo tiver renda fixa.",
+      "A elegibilidade depende do produto e do emissor. O canal de venda não a determina."
+    ],
+    [
+      "Um fundo tem estratégia voltada às cadeias do agronegócio. Qual categoria pode ter esse foco?",
+      "Fiagro.",
+      "Somente um FII de lajes comerciais.",
+      "Somente um título do Tesouro.",
+      "O Fiagro pode investir em diferentes ativos ligados às cadeias agroindustriais."
+    ],
+    [
+      "Uma pessoa comprou um BDR de uma empresa estrangeira. O que ela adquiriu no Brasil?",
+      "Um certificado que representa um ativo no exterior.",
+      "Um empréstimo ao governo brasileiro.",
+      "Uma conta no banco do outro país.",
+      "O certificado tem ativo de referência. Não equivale a abrir uma conta no exterior."
+    ],
+    [
+      "Uma cota de R$ 100 passou a R$ 96 e distribuiu R$ 5. Qual é o resultado por cota sem impostos nem custos?",
+      "Ganho de R$ 1.",
+      "Ganho de R$ 5.",
+      "Perda de R$ 4.",
+      "R$ 96 mais R$ 5 resultam em R$ 101. Compare com os R$ 100 iniciais."
+    ],
+    [
+      "Na regra nova da poupança, com meta Selic de exatamente 8,5% ao ano, qual é o adicional antes da TR?",
+      "70% da meta anual, mensalizada.",
+      "0,5% ao mês.",
+      "8,5% ao mês.",
+      "O adicional fixo de 0,5% ao mês vale quando a meta supera 8,5% ao ano."
+    ],
+    [
+      "Uma pessoa tem R$ 180 mil e R$ 100 mil em créditos elegíveis no mesmo conglomerado. Com a margem global intacta, quanto cabe no teto ordinário do FGC?",
+      "R$ 250 mil.",
+      "R$ 280 mil.",
+      "R$ 180 mil.",
+      "Some os créditos do mesmo grupo antes de aplicar o teto de R$ 250 mil por titular."
+    ],
+    [
+      "Depois das despesas, sobram R$ 210. Você separa R$ 150 para uma meta. Quanto fica livre para outra compra?",
+      "R$ 60.",
+      "R$ 210.",
+      "R$ 360.",
+      "O saldo reservado tem destino. Subtraia R$ 150 de R$ 210."
+    ],
+    [
+      "Em R$ 1.000 a 1% ao mês, qual é a diferença entre juros compostos e simples ao fim do segundo mês?",
+      "R$ 0,10.",
+      "R$ 10.",
+      "R$ 1.",
+      "Só os compostos rendem 1% sobre os R$ 10 de juros do primeiro mês."
+    ],
+    [
+      "Na sua cesta, metade do custo é alimentação e metade é transporte. Só a alimentação subiu 10%. Quanto subiu a mesma cesta?",
+      "5%.",
+      "10%.",
+      "20%.",
+      "O aumento incide em metade do custo inicial."
+    ],
+    [
+      "A conta vence no dia 12. A carência termina no dia 11 e o crédito só ocorre no dia 13. O dinheiro chega a tempo?",
+      "Não, chega um dia depois.",
+      "Sim, porque a carência terminou.",
+      "Sim, se a taxa for alta.",
+      "O dia do crédito define quando o recurso pode ser usado."
+    ],
+    [
+      "Uma receita exige 600 g. A oferece 500 g por R$ 6 e B oferece 1 kg por R$ 11. Sem misturar marcas, qual atende pelo menor gasto?",
+      "Um pacote B.",
+      "Um pacote A.",
+      "Dois pacotes A.",
+      "Um A é insuficiente. Dois custam R$ 12, um real a mais que B."
+    ],
+    [
+      "Uma empresa oferece uma ação e uma debênture comum. Em qual posição você passa a ser credor?",
+      "Ao comprar a debênture.",
+      "Ao comprar a ação.",
+      "Nas duas, com retorno garantido.",
+      "A debênture é uma dívida. A ação representa participação e nenhuma das duas elimina riscos."
+    ]
+  ],
+  "quizHint": [
+    "Some as três notas recebidas e compare com a que saiu.",
+    "O comprovante informa uma data futura. Onde aparece o dinheiro que já entrou?",
+    "Compare os preços mensais antes de multiplicar por doze.",
+    "Inclua o que já havia na conta antes do recebimento.",
+    "Compare dois litros nas duas lojas e inclua a entrega.",
+    "Primeiro desconte o que já foi guardado.",
+    "Divida a renda em quatro partes iguais.",
+    "O segundo percentual usa o preço após o aumento.",
+    "A pergunta pede só os juros. Calcule 2% do valor inicial para cada mês.",
+    "No segundo mês, use o saldo após o primeiro aumento.",
+    "Some a entrada às oito parcelas antes de comparar.",
+    "Qual cresceu mais, o orçamento ou o custo da cesta?",
+    "Uma taxa de referência não determina todas as condições de um contrato.",
+    "O indicador resume a produção. Ele mostra quanto cada pessoa recebeu?",
+    "Compare a data de resgate com o vencimento da matrícula.",
+    "Há quem compre o título. O que mudou foi o preço.",
+    "Separe a parte que acompanha o índice da parte já conhecida.",
+    "Converta 90% em 0,9 e use o índice como base.",
+    "Pense na diferença entre separar um valor e escolher onde aplicá-lo.",
+    "Diferencie a plataforma de venda de quem assume a dívida.",
+    "Descubra qual instituição captou os recursos.",
+    "Uma oscilação de mercado é o mesmo que uma falha do emissor?",
+    "Junte o preço de venda e o dividendo. Compare com o preço de compra.",
+    "Uma média de vários ativos revela o resultado de cada um?",
+    "Compare o saldo após a tarifa com o preço novo da cesta.",
+    "Leve os dois recebimentos à mesma data antes de comparar.",
+    "Um código pode autorizar uma operação. Como confirmar a identidade de quem ligou?",
+    "Separe informações sobre dinheiro das informações sobre tempo.",
+    "Procure a instituição que fiscaliza ofertas de valores mobiliários.",
+    "Identifique o nome de cada sigla e confira a finalidade do índice.",
+    "Verifique se o depósito completou um ciclo mensal.",
+    "Na venda antes do prazo, a cotação pode mudar.",
+    "Converta os cinco anos em meses e compare com 60 e 240 pagamentos.",
+    "Confira se a página descreve exatamente o produto escolhido.",
+    "Observe a que setor se ligam as letras I e A.",
+    "Diferencie a garantia do sistema cooperativo da garantia bancária.",
+    "A mesma instituição pode distribuir produtos com proteções distintas.",
+    "Qual categoria se refere ao setor agroindustrial?",
+    "Diferencie o certificado negociado aqui do ativo que lhe dá lastro.",
+    "Some a distribuição ao valor atual antes de descontar o custo inicial.",
+    "A regra de taxa fixa exige superar o limite. O valor é maior ou igual a ele?",
+    "Verifique se as duas quantias pertencem ao mesmo grupo.",
+    "Subtraia o valor com destino definido antes de planejar outra compra.",
+    "Calcule quanto rende 1% sobre os juros do primeiro mês.",
+    "Apenas uma das duas metades mudou de preço.",
+    "Compare o dia do crédito, não apenas o fim da carência, com o vencimento.",
+    "Quantos pacotes inteiros são necessários para alcançar 600 g?",
+    "Procure o contrato de dívida. Quem compra uma ação se torna sócio."
+  ],
+  "practiceR": {
+    "1": [35, "Teste o pedido com cada kit a R$ 35."],
+    "2": [15, "Simule uma devolução de R$ 15 e confira o que saiu do caixa."],
+    "3": [18, "Confira quanto a equipe economiza comprando só o cabo de R$ 18."],
+    "4": [120, "Teste uma conta de R$ 120 sem contar com o patrocínio."],
+    "5": [20, "Compare os pedidos para 20 participantes."],
+    "6": [2, "Encurte o prazo para dois meses. Quanto guardar por mês?"],
+    "7": [50, "Reserve metade da verba para iluminação. Confira quanto vai para o som."],
+    "8": [25, "Encontre o aumento que recupera exatamente o preço de R$ 100."],
+    "9": [5, "Confira o montante ao fim de cinco meses."],
+    "10": [2, "Descubra a base do terceiro mês. Confira o saldo ao fim do segundo."],
+    "11": [20, "Teste uma primeira parcela com R$ 20 de juros."],
+    "12": [220, "Veja se R$ 200 ainda compram uma cesta de R$ 220."],
+    "14": [300, "Confira a dupla contagem com R$ 300 de farinha."],
+    "15": [90, "Teste um prazo de acesso de 90 dias para uma gravação no dia 30."],
+    "16": [6, "Confira o risco de prazo se o resgate cair no mês 6."],
+    "19": [120, "Transfira toda a reserva para a caderneta. O total poupado mudou?"],
+    "23": [4, "Encontre o dividendo exato que compensa a perda na venda."],
+    "25": [100, "Mantenha a cesta no preço inicial e confira o ganho real."],
+    "26": [550, "Compare a proposta de R$ 550 com o valor equivalente no mês 2."],
+    "27": [3, "Confira o gasto total ao manter a assinatura por três meses."],
+    "28": [25, "Aplique 25% de desconto. Diferencie a economia do valor a pagar."],
+    "31": [12, "Teste o saque após o crédito do dia 12 de maio."],
+    "33": [20, "Conte os pagamentos mensais durante os 20 anos do RendA+."],
+    "40": [3, "Teste o resultado com R$ 3 de custos."],
+    "42": [190, "Reduza o limite global disponível para R$ 190 mil."],
+    "43": [170, "Confira o saldo com um imprevisto de R$ 170."],
+    "44": [2, "Compare os dois regimes ao final do segundo mês."],
+    "45": [3, "Simule um aumento de 3% na verba para a cesta."],
+    "46": [1, "Ache o maior prazo de crédito que ainda permite pagar no mês 4."],
+    "47": [20, "Simule uma perda de 20% no preparo."]
+  },
+  "planRead": [
+    "Compare o pagamento do curso com o dia em que o dinheiro entra. Ajuste os gastos e guarde dois planos. Mantenha a reserva e evite saldo negativo em qualquer dia.",
+    "Compare os dois planos. Verifique o menor saldo e o que vai ficar para os próximos meses.",
+    "Selecione o plano e a justificativa que combina com os dados. Você pode voltar e ajustar os valores."
+  ]
+}

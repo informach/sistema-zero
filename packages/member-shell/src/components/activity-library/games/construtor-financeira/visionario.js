@@ -164,7 +164,7 @@ export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4
  #play[data-state=win] .testSummary small{margin-top:3px}
 }
 `
-const refsV = {
+export const refsV = {
   13: [
     'A meta Selic mudou nesta reunião?',
     'Comunicado da decisão',
@@ -318,7 +318,7 @@ const timeV = (x, y) =>
     : x > y
       ? 'O dinheiro chega tarde.'
       : 'O dinheiro chega antes do uso.'
-const testsV = {
+export const testsV = {
   1: [
     'Preço de um kit',
     25,
