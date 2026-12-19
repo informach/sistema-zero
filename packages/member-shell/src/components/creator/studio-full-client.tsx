@@ -29,6 +29,7 @@ import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
 import {
   loadPensaIdeaStory,
@@ -679,12 +680,17 @@ export function StudioFullClient({
     () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
     [audience, viewerId],
   )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
     hiddenPinta,
+    hiddenMolda,
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só

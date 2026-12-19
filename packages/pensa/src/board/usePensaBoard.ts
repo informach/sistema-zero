@@ -18,6 +18,11 @@ export function usePensaBoard(
   readOnly: boolean,
   initialId?: string | null,
   singleBoard = false,
+  /**
+   * A capa feita no aparelho (galeria da Faísca, 19/12/2026): calculada antes da primeira
+   * tentativa de cada gravação e enviada junto (a repetição leva a MESMA). `null` = sem capa.
+   */
+  coverFor?: (document: PensaBoardDocument) => Promise<string | null>,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -38,7 +43,7 @@ export function usePensaBoard(
     [loading, setLoading] = useState(true),
     [error, setError] = useState<string | null>(null)
   const [conflict, setConflict] = useState<PensaBoardView | null>(null)
-  const pending = useRef<{ id: string; input: PensaBoardSave } | null>(null),
+  const pending = useRef<{ id: string; input: PensaBoardSave; covered?: boolean } | null>(null),
     active = useRef(true),
     lock = useRef(false),
     current = useRef(board)
@@ -90,7 +95,7 @@ export function usePensaBoard(
     }
     const selected = current.current
     if (!selected || readOnly || lock.current || conflict) return
-    const attempt = pending.current ?? {
+    const attempt: NonNullable<typeof pending.current> = pending.current ?? {
       id: selected.id,
       input: {
         requestId: crypto.randomUUID(),
@@ -107,6 +112,11 @@ export function usePensaBoard(
     setBusy(true)
     setError(null)
     try {
+      if (coverFor && !attempt.covered) {
+        attempt.covered = true
+        const cover = await coverFor(attempt.input.document).catch(() => null)
+        if (cover) attempt.input.cover = cover
+      }
       const result = PensaBoardSaveResultSchema.parse(
         await transport.request(`/boards/${attempt.id}`, { method: 'PUT', body: attempt.input }),
       )
@@ -131,7 +141,7 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
       finish()
     }
-  }, [transport, readOnly, conflict, refresh, confirmDocument])
+  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor])
   useEffect(() => {
     if (!board || !dirty || readOnly || busy || error || conflict) return
     const timer = setTimeout(() => void save(), 700)

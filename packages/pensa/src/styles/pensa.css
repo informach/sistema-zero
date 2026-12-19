@@ -8401,7 +8401,8 @@
   position: fixed;
   bottom: 2rem;
   left: 50%;
-  z-index: 60;
+  /* Abaixo da janela das histórias (z 50): o fundo dela cobre o aviso, que segue lá ao fechar. */
+  z-index: 40;
   display: flex;
   max-width: calc(100vw - 2rem);
   align-items: center;

@@ -122,3 +122,41 @@ test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a cri
   expect(kidsMayAccess(support, '/members/pinta-drawing-marks/removed', 'POST', ID)).toBe(false)
   expect(kidsMayAccess(school, '/members/pinta-drawing-marks', 'GET', ID)).toBe(false)
 })
+
+test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela sessão dele, a criança só as marcas', () => {
+  const models = `/members/parents/children/${ID}/molda-models`
+  const ideas = `/members/parents/children/${ID}/pensa-ideas`
+  for (const [method, path, id] of [
+    ['GET', models, 'members-guardian-molda-models'],
+    ['POST', `${models}/m1/restore`, 'members-guardian-molda-model-restore'],
+    ['PUT', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['DELETE', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['GET', ideas, 'members-guardian-pensa-ideas'],
+    ['POST', `${ideas}/${DROP}/restore`, 'members-guardian-pensa-idea-restore'],
+    ['PUT', `${ideas}/${DROP}/name`, 'members-guardian-pensa-idea-name'],
+    ['DELETE', `${ideas}/${DROP}/name`, 'members-guardian-pensa-idea-name'],
+    ['GET', `${ideas}/${DROP}/download`, 'members-guardian-pensa-idea-download'],
+    ['GET', '/members/molda-model-marks', 'members-molda-model-marks-get'],
+    ['POST', '/members/molda-model-marks/removed', 'members-molda-model-marks-removed'],
+    ['POST', `/members/molda-model-marks/${DROP}/resolve`, 'members-molda-model-mark-resolve'],
+    ['GET', '/members/pensa-idea-marks', 'members-pensa-idea-marks-get'],
+    ['POST', '/members/pensa-idea-marks/removed', 'members-pensa-idea-marks-removed'],
+    ['POST', `/members/pensa-idea-marks/${DROP}/resolve`, 'members-pensa-idea-mark-resolve'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id]).toEqual([method, path, id])
+    expect(route?.transforms).toEqual(reference?.transforms)
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  for (const claim of [student, support, school]) {
+    expect(kidsMayAccess(claim, models, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${ideas}/${DROP}/download`, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${ideas}/${DROP}/restore`, 'POST', ID)).toBe(false)
+  }
+  for (const marks of ['/members/molda-model-marks', '/members/pensa-idea-marks']) {
+    expect(kidsMayAccess(student, marks, 'GET', ID)).toBe(true)
+    expect(kidsMayAccess(student, `${marks}/removed`, 'POST', ID)).toBe(true)
+    expect(kidsMayAccess(support, `${marks}/removed`, 'POST', ID)).toBe(false)
+    expect(kidsMayAccess(school, marks, 'GET', ID)).toBe(false)
+  }
+})

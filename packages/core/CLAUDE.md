@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/core
 
+## As marcas valem para o Molda e o Pensa (19/12/2026)
+
+`parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` = `studio`, `pinta`, `molda`,
+`pensa` (vira CHECK no members). `MOLDA_MODEL_NAME_MAX` (48) e `moldaModelName` (a mesma régua do
+Pinta, CÓPIA do `normalizeAssetName` do Molda, cortada em 48; as duas passam pelo `assetName`
+privado); `PENSA_IDEA_NAME_MAX` (120, o `varchar` do título) e `pensaIdeaName` (sem controle,
+espaços juntados, 1 a 120). O nome novo nos contratos (`pendingName`, `renames[].name`) vai até
+`STUDIO_GAME_MARK_NAME_MAX` (120, o maior); cada ferramenta corta pela própria régua antes. A baixa
+da ideia pelo responsável: `pensaIdeaFileName` (o `.pensa.json` do "Baixar uma cópia") e
+`GuardianPensaIdeaDownloadSchema` (`{profileId, id, name, updatedAt, fileName, document}`).
+`@sistemazero/core/pensa`: `PensaBoardSaveSchema.cover?` (data URL webp/jpeg em base64, até 20 mil,
+`PENSA_BOARD_COVER_*`), a capa do quadro da Faísca. Teste: o bloco novo de
+`tests/guardian-studio-games.test.ts`.
+
 ## As marcas valem para o Pinta (19/12/2026)
 
 `parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` (`studio`, `pinta`, vira CHECK no

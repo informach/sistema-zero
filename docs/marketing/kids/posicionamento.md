@@ -1,12 +1,12 @@
 # Direção de posicionamento do Sistema Zero Kids
 
-Status: direção aprovada pelo responsável pelo produto, consolidada em 06/11/2026.
+Status: direção aprovada pelo responsável pelo produto, consolidada em 06/11/2026. Em 19/12/2026 voltou a ser permitido falar em treino, treino cognitivo e funções executivas, sem garantia de resultado (ver Decisão central).
 
 Este documento orienta as próximas decisões de comunicação do Kids. Em caso de divergência de posicionamento, prevalece sobre propostas e pesquisas editoriais anteriores. Contratos, disponibilidade e condições comerciais continuam sendo conferidos no produto e no catálogo atuais.
 
 ## Decisão central
 
-No Sistema Zero Kids, **a criança aprende a pensar criando jogos** (promessa revista em 28/11/2026, na direção de Famílias e Escolas). Criar jogos é o meio; aprender a pensar é o fim. Cada jogo pede que ela planeje, divida um problema grande em partes, pense em passos, teste, corrija o que deu errado e mostre o que fez. A comunicação fala em praticar e em aprender a pensar, nunca em "treino cognitivo", "treinamento de habilidades", "funções executivas" ou ganho garantido: a pesquisa associa programação a essas habilidades, mas não permite prometer resultado para cada criança. Programação, jogos, desenho e demais ferramentas dão forma à prática. A conquista que orienta a comunicação é o desenvolvimento da criança; o projeto permite mostrar concretamente o que ela faz para praticar essas habilidades.
+No Sistema Zero Kids, **a criança aprende a pensar criando jogos** (promessa revista em 28/11/2026, na direção de Famílias e Escolas). Criar jogos é o meio; aprender a pensar é o fim. Cada jogo pede que ela planeje, divida um problema grande em partes, pense em passos, teste, corrija o que deu errado e mostre o que fez. A comunicação pode falar em treino de habilidades, treino cognitivo e funções executivas (revisto em 19/12/2026), sempre tratando como treino: como o treino de futebol, a prática aumenta as chances de a criança desenvolver a habilidade, mas não garante o resultado. Quem usa esses termos diz o que é treinado, numa situação do jogo, e deixa claro que levar a habilidade para a escola e para a vida depende de ela ser usada também fora do jogo, com a conversa e a mediação do responsável. Nunca prometer ganho garantido, prazo de desenvolvimento ou efeito clínico: a pesquisa associa programação a essas habilidades, mas não permite prometer resultado para cada criança. Programação, jogos, desenho e demais ferramentas dão forma à prática. A conquista que orienta a comunicação é o desenvolvimento da criança; o projeto permite mostrar concretamente o que ela faz para praticar essas habilidades.
 
 As habilidades são as seis do Mapa de habilidades: planejar, dividir o problema, pensar em passos, testar e corrigir, persistir, criar e mostrar. Cada afirmação deve ser acompanhada de uma situação observável na experiência. A lista de habilidades não substitui a explicação do processo.
 
@@ -70,6 +70,6 @@ Esta decisão de posicionamento não executa publicação ou sincronização de 
 
 ## Critério de revisão
 
-Antes de aprovar uma peça, verificar: o benefício humano está claro? A habilidade foi explicada? Existe um exemplo concreto? A prática real sustenta o exemplo? A pessoa entende como começa, o que precisa e qual apoio terá? O texto distingue intenção educativa, experiência observável e resultado que não podemos garantir?
+Antes de aprovar uma peça, verificar: o benefício humano está claro? A habilidade foi explicada? Existe um exemplo concreto? A prática real sustenta o exemplo? A pessoa entende como começa, o que precisa e qual apoio terá? O texto distingue intenção educativa, experiência observável e resultado que não podemos garantir? Quando fala em treino, deixa claro que treino aumenta as chances e não garante o resultado?
 
 Origem da direção: decisões do responsável pelo produto ao revisar as páginas Kids e os quizzes, apoiadas na discussão da apresentação da aula aberta e de sua revisão. Os arquivos privados da conversa permanecem locais; este documento registra a decisão de produto, sem reproduzir a transcrição.

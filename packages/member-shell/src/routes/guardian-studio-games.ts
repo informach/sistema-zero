@@ -1,6 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { GuardianCreationItemIdSchema } from '@sistemazero/core/parent-controls/guardian-creations'
 import {
+  GuardianPensaIdeaDownloadSchema,
   GuardianStudioGameActionSchema,
   GuardianStudioGamesSchema,
   GuardianStudioRenameInputSchema,
@@ -27,8 +28,9 @@ type ProfileParams = { id: string }
 type GameParams = ProfileParams & { gameId: string }
 
 /**
- * As palavras e os caminhos de cada ferramenta (19/12/2026): os jogos do Estúdio e os desenhos do
- * Pinta seguem as mesmas regras e as mesmas rotas do Members, cada uma no seu endereço.
+ * As palavras e os caminhos de cada ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do
+ * Pinta, os modelos do Molda e as ideias do Pensa seguem as mesmas regras e as mesmas rotas do
+ * Members, cada uma no seu endereço.
  */
 const FERRAMENTA = {
   studio: {
@@ -38,7 +40,7 @@ const FERRAMENTA = {
     dos: 'dos jogos',
     o: 'o jogo',
     este: 'Este jogo',
-    tirado: 'O jogo tirado',
+    tirado: 'O jogo tirado não foi registrado.',
   },
   pinta: {
     parent: 'pinta-drawings',
@@ -47,7 +49,25 @@ const FERRAMENTA = {
     dos: 'dos desenhos',
     o: 'o desenho',
     este: 'Este desenho',
-    tirado: 'O desenho tirado',
+    tirado: 'O desenho tirado não foi registrado.',
+  },
+  molda: {
+    parent: 'molda-models',
+    marks: 'molda-model-marks',
+    os: 'os modelos',
+    dos: 'dos modelos',
+    o: 'o modelo',
+    este: 'Este modelo',
+    tirado: 'O modelo tirado não foi registrado.',
+  },
+  pensa: {
+    parent: 'pensa-ideas',
+    marks: 'pensa-idea-marks',
+    os: 'as ideias',
+    dos: 'das ideias',
+    o: 'a ideia',
+    este: 'Esta ideia',
+    tirado: 'A ideia tirada não foi registrada.',
   },
 } as const satisfies Record<StudioGameMarkTool, Record<string, string>>
 type Palavras = (typeof FERRAMENTA)[StudioGameMarkTool]
@@ -152,8 +172,26 @@ export function createParentStudioGamesRoutes(
     return response(parsed.data)
   }
 
+  // A baixa de uma ideia do Pensa (19/12/2026): o quadro e o nome do arquivo, conferidos.
+  const download = createParentReportRoute(session, gateway, (params: GameParams) => {
+    const game = target(params)
+    if (!game || tool !== 'pensa') return null
+    return {
+      path: `${base(game.profileId)}/${game.gameId}/download`,
+      parse(body: unknown) {
+        const parsed = GuardianPensaIdeaDownloadSchema.safeParse(body)
+        return parsed.success &&
+          parsed.data.profileId === game.profileId &&
+          parsed.data.id === game.gameId
+          ? parsed.data
+          : null
+      },
+    }
+  })
+
   return {
     list,
+    download,
     restore: {
       POST: (request: Request, context: { params: Promise<GameParams> }) =>
         write(request, context, 'POST', 'restore'),
@@ -253,7 +291,7 @@ export function createStudioGameMarksRoutes({
         if (result.status !== 200) return upstream(result)
         const mark = StudioGameMarksSchema.shape.removed.element.safeParse(result.body)
         if (!mark.success || mark.data.itemId !== parsed.data.itemId)
-          return fail(502, 'UPSTREAM_ERROR', `${p.tirado} não foi registrado.`)
+          return fail(502, 'UPSTREAM_ERROR', p.tirado)
         return NextResponse.json(mark.data, { headers })
       },
     },

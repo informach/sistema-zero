@@ -33,6 +33,22 @@
   `simuladoDoRealizadorDeTeste()` (as questões 1, 17 e 19 da `importacao/intermediaria.json`,
   copiadas em `tests/fixtures/realizador-intermediaria-exemplo.v2.json`).
 
+## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026)
+
+- `routes/guardian-studio-games.ts`: `FERRAMENTA` ganhou `molda` (`molda-models`,
+  `molda-model-marks`) e `pensa` (`pensa-ideas`, `pensa-idea-marks`), com as palavras de cada uma
+  (o recado do 502 do tirado é a frase inteira, pelo gênero: "A ideia tirada não foi registrada.").
+  `createParentStudioGamesRoutes` devolve também `download` (GET), que só resolve no Pensa: o quadro
+  conferido pelo `GuardianPensaIdeaDownloadSchema` do core (mesmo perfil e mesma ideia).
+- `lib/studio-game-marks.ts`: `MOLDA_MODEL_MARKS_API` (`/api/criacoes/modelos-do-molda`) e
+  `PENSA_IDEA_MARKS_API` (`/api/criacoes/ideias-do-pensa`); o `molda-client` passa `modelMarks` e o
+  `pensa-client` passa `ideaMarks` (este fora do suporte só leitura), só para a criança no Kids.
+- `lib/molda-hidden-models.ts` (`moldaHiddenModels(viewerId)`): os modelos tirados somem da gaveta
+  "Trazer do Molda" do Estúdio (`useStudioCreationLibraries`, 6º argumento `hiddenMolda`, passado
+  pelo `studio-full-client` e pelo `studio-pro-client`). Falha = nada escondido.
+- Testes: o bloco "os modelos do Molda e as ideias do Pensa" de
+  `tests/guardian-studio-games-routes.test.ts`.
+
 ## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca)
 
 - `routes/guardian-studio-games.ts`: `createParentStudioGamesRoutes(session, gateway, 'pinta')` e

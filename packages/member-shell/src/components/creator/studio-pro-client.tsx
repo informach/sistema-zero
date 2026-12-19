@@ -15,6 +15,7 @@ import {
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import {
   clearPensaRestore,
   pensaRestoreRevision,
@@ -131,12 +132,17 @@ function StudioProClientSession({
     () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
     [audience, viewerId],
   )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
     hiddenPinta,
+    hiddenMolda,
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.

@@ -7,6 +7,7 @@ export type {
   PensaHostChrome,
   PensaHostChromeBack,
   PensaHostChromeMenu,
+  PensaIdeaMarks,
   PensaMascotPose,
   PensaPintaDrawing,
   PensaPintaDrawings,

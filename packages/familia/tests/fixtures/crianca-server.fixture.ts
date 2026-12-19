@@ -195,6 +195,33 @@ mock.module('@/server/guardian-management', () => ({
       },
     },
   },
+  // Os modelos do Molda e as ideias do Pensa (19/12/2026).
+  parentMoldaModels: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+        const { id } = await context.params
+        chamadas.push({
+          fonte: 'modelos-do-molda',
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json('modelos-do-molda', { profileId: id, items: [], removed: [] })
+      },
+    },
+  },
+  parentPensaIdeas: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+        const { id } = await context.params
+        chamadas.push({
+          fonte: 'ideias-do-pensa',
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json('ideias-do-pensa', { profileId: id, items: [], removed: [] })
+      },
+    },
+  },
   parentGames: {
     GET: rota('games', (id) => ({
       profileId: id,
@@ -619,12 +646,16 @@ test('Criações: as duas listas, os envios e a folha; a falha de uma não leva 
       'envios-molda',
       'jogos-do-estudio',
       'desenhos-do-pinta',
+      'modelos-do-molda',
+      'ideias-do-pensa',
     ]),
   )
   expect(p.criacoes?.pintaGaleria).toEqual({
     state: 'ok',
     value: { profileId: THEO, items: [], removed: [] },
   })
+  expect(p.criacoes?.moldaGaleria?.state).toBe('ok')
+  expect(p.criacoes?.pensaGaleria?.state).toBe('ok')
   falhar.add('criacoes-molda')
   const falhou = (await pagina({ aba: 'criacoes' })).criacoes
   expect(falhou?.molda).toEqual({ state: 'falhou' })

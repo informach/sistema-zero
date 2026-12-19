@@ -3,6 +3,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { PensaHostAdapter } from '../core/types'
+import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { PensaBoardApp } from './PensaBoardApp'
 
 /**
@@ -26,19 +27,37 @@ const QUADROS = [
   },
 ]
 
-function setup(band: AgeBand | null, quadros: readonly unknown[] = QUADROS) {
+function setup(
+  band: AgeBand | null,
+  quadros: readonly unknown[] = QUADROS,
+  extra: Partial<PensaHostAdapter> = {},
+) {
   const paths: string[] = []
+  const bodies: unknown[] = []
   const adapter: PensaHostAdapter = {
+    ...extra,
     viewerId: 'fixture',
     mode: 'kids',
     mascotImages: { happy: '/zappy/happy.webp' },
     onOpenGame: mock(),
     onOpenMission: mock(),
     transport: {
-      async request<T>(path: string, init?: { method?: string }): Promise<T> {
+      async request<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
         paths.push(init?.method && init.method !== 'GET' ? `${init.method} ${path}` : path)
         if (path === '/boards') return quadros as T
         if (init?.method === 'DELETE') return undefined as T
+        if (extra.ideaMarks && path.startsWith('/boards/')) {
+          const id = path.slice('/boards/'.length)
+          const view = {
+            id,
+            revision: 1,
+            updatedAt: '2026-12-10T10:00:00.000Z',
+            document: faiscaStarterBoard(),
+          }
+          if (init?.method !== 'PUT') return view as T
+          bodies.push(init.body)
+          return { board: view, conflict: false } as T
+        }
         throw Error('offline')
       },
     },
@@ -50,7 +69,7 @@ function setup(band: AgeBand | null, quadros: readonly unknown[] = QUADROS) {
       aiAllowed={false}
     />,
   )
-  return { paths }
+  return { paths, bodies }
 }
 
 describe('Pensa: a tela inicial por faixa', () => {
@@ -221,5 +240,68 @@ describe('Pensa: a tela inicial por faixa', () => {
     await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
     expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
     expect(screen.getByRole('button', { name: /^Nova ideia/ })).toBeTruthy()
+  })
+})
+
+describe('Pensa da Faísca: as marcas das ideias (lote 3)', () => {
+  const CASTELO = QUADROS[0]?.id ?? ''
+  const AVENTURA = QUADROS[1]?.id ?? ''
+  function marcas(estado: {
+    removed?: { id: string; itemId: string; expiresAt: string }[]
+    renames?: { id: string; itemId: string; name: string }[]
+  }) {
+    const gravadas: Array<[string, string]> = []
+    const resolvidas: Array<[string, string]> = []
+    return {
+      gravadas,
+      resolvidas,
+      ideaMarks: {
+        list: async () => ({
+          checkedAt: '2026-12-19T10:00:00.000Z',
+          removed: estado.removed ?? [],
+          renames: estado.renames ?? [],
+        }),
+        remove: async (itemId: string, name: string) => {
+          gravadas.push([itemId, name])
+        },
+        resolve: async (markId: string, resolution: 'deleted' | 'applied') => {
+          resolvidas.push([markId, resolution])
+        },
+      },
+    }
+  }
+  const ideias = () =>
+    Array.from(document.querySelectorAll('[data-pz-faisca-ideia]')).map((li) =>
+      li.getAttribute('data-pz-faisca-ideia'),
+    )
+
+  test('a tirada some da galeria', async () => {
+    const { ideaMarks } = marcas({
+      removed: [{ id: 'm1', itemId: CASTELO, expiresAt: '2027-01-18T10:00:00.000Z' }],
+    })
+    setup('faisca', QUADROS, { ideaMarks })
+    await waitFor(() => expect(ideias()).toEqual([AVENTURA]))
+  })
+
+  test('"Tirar daqui" guarda a marca, sem o DELETE', async () => {
+    const { ideaMarks, gravadas } = marcas({})
+    const { paths } = setup('faisca', QUADROS, { ideaMarks })
+    await waitFor(() => expect(ideias()).toHaveLength(2))
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Castelo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar o aviso' }))
+    await waitFor(() => expect(gravadas).toEqual([[CASTELO, 'Castelo']]))
+    expect(paths.some((path) => path.startsWith('DELETE'))).toBe(false)
+    expect(ideias()).toEqual([AVENTURA])
+  })
+
+  test('o nome novo do responsável é gravado e confirmado', async () => {
+    const { ideaMarks, resolvidas } = marcas({
+      renames: [{ id: 'm2', itemId: CASTELO, name: '  O castelo   do dragão ' }],
+    })
+    const { bodies } = setup('faisca', QUADROS, { ideaMarks })
+    await waitFor(() => expect(resolvidas).toEqual([['m2', 'applied']]))
+    const corpo = bodies[0] as { document: { title: string } }
+    expect(corpo.document.title).toBe('O castelo do dragão')
   })
 })

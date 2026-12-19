@@ -57,6 +57,7 @@ import {
 } from './application/creations/creations.service'
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
+import { PensaIdeaMarksService } from './application/creations/pensa-idea-marks.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { StudentTestRunsService } from './application/creations/student-test-runs.service'
 import { StudioGameMarksService } from './application/creations/studio-game-marks.service'
@@ -93,6 +94,7 @@ import { GetGuardianDashboardService } from './application/guardians/get-guardia
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { GetGuardianLessonNotesService } from './application/guardians/get-guardian-lesson-notes.service'
 import { GuardianCreationsService } from './application/guardians/guardian-creations.service'
+import { GuardianPensaIdeasService } from './application/guardians/guardian-pensa-ideas.service'
 import { GuardianStudioGamesService } from './application/guardians/guardian-studio-games.service'
 import { PedidosMuralDoResponsavelService } from './application/guardians/pedidos-mural-do-responsavel.service'
 import { HelpService } from './application/help/help.service'
@@ -326,6 +328,7 @@ import { DrizzlePedidoMuralRepository } from './infrastructure/persistence/drizz
 import { DrizzlePensaBoardRepository } from './infrastructure/persistence/drizzle/pensa-board.repository'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
 import { DrizzlePensaFunnelRepository } from './infrastructure/persistence/drizzle/pensa-funnel.repository'
+import { DrizzlePensaIdeasGuardianReader } from './infrastructure/persistence/drizzle/pensa-ideas-guardian.reader'
 import { DrizzlePensaNarrationsRepository } from './infrastructure/persistence/drizzle/pensa-narrations.repository'
 import { DrizzlePensaOperationsRepository } from './infrastructure/persistence/drizzle/pensa-operations.repository'
 import { DrizzlePensaProjectCommands } from './infrastructure/persistence/drizzle/pensa-project.commands'
@@ -1245,6 +1248,30 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     tool: 'pinta',
   })
+  // Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): a mesma tabela, com
+  // `tool: molda` e `tool: pensa`. As ideias moram em `pensa_boards`, com leitor próprio.
+  const moldaModelMarks = new DrizzleStudioGameMarksRepository(db, clock, 'molda')
+  const guardianMoldaModels = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: moldaModelMarks,
+    clock,
+    tool: 'molda',
+  })
+  const pensaIdeaMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pensa')
+  const pensaIdeasReader = new DrizzlePensaIdeasGuardianReader(db)
+  const guardianPensaIdeas = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: pensaIdeasReader,
+    marks: pensaIdeaMarks,
+    clock,
+    tool: 'pensa',
+  })
+  const guardianPensaIdeaDownload = new GuardianPensaIdeasService({
+    authority: guardianAuthority,
+    ideas: pensaIdeasReader,
+    clock,
+  })
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2111,6 +2138,23 @@ export async function createApplication(env: Env): Promise<Application> {
     // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
     creationSource: new DrizzleCreationSourceModeReader(db),
   })
+  // Os quadros do Pensa: as rotas do Pensa e o apagar de vez das ideias tiradas há mais de 30 dias
+  // (as marcas das ideias, 19/12/2026) usam o mesmo serviço.
+  const pensaBoardsService = new PensaBoardService({
+    access: new FreeToolAccessService({
+      actors: createCurrentLearningActorHttpGateway({
+        includeTeamAccess: true,
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      reader: new DrizzleFreeToolAccessReader(db, clock, familyCommerceAuthority({ env, clock })),
+      subjects: new DrizzleFreeToolAccessReader(db, clock),
+      shadow: accessRights.shadow,
+      clock,
+    }),
+    store: new DrizzlePensaBoardRepository(db, clock),
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     multiplayerHosting: {
@@ -2154,6 +2198,9 @@ export async function createApplication(env: Env): Promise<Application> {
       creations: guardianCreations,
       studioGames: guardianStudioGames,
       pintaDrawings: guardianPintaDrawings,
+      moldaModels: guardianMoldaModels,
+      pensaIdeas: guardianPensaIdeas,
+      pensaIdeaDownload: guardianPensaIdeaDownload,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     muralPedidos: {
@@ -2176,6 +2223,12 @@ export async function createApplication(env: Env): Promise<Application> {
       service: new CreationDropsService({ drops: guardianCreationDrops }),
       studioGameMarks: new StudioGameMarksService({ marks: studioGameMarks }),
       pintaDrawingMarks: new StudioGameMarksService({ marks: pintaDrawingMarks }),
+      moldaModelMarks: new StudioGameMarksService({ marks: moldaModelMarks }),
+      pensaIdeaMarks: new PensaIdeaMarksService({
+        marks: pensaIdeaMarks,
+        boards: pensaBoardsService,
+        clock,
+      }),
       learner,
       clock,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -2456,25 +2509,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     pensa: {
-      boards: new PensaBoardService({
-        access: new FreeToolAccessService({
-          actors: createCurrentLearningActorHttpGateway({
-            includeTeamAccess: true,
-            baseUrl: env.AUTH_BASE_URL,
-            internalToken: env.AUTH_INTERNAL_TOKEN,
-            clock,
-          }),
-          reader: new DrizzleFreeToolAccessReader(
-            db,
-            clock,
-            familyCommerceAuthority({ env, clock }),
-          ),
-          subjects: new DrizzleFreeToolAccessReader(db, clock),
-          shadow: accessRights.shadow,
-          clock,
-        }),
-        store: new DrizzlePensaBoardRepository(db, clock),
-      }),
+      boards: pensaBoardsService,
       adultTools,
       store: pensaRepo,
       projects: pensaProjects,

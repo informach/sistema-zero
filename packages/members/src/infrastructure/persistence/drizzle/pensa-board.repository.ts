@@ -43,6 +43,18 @@ function view(row: {
     document: PensaBoardDocumentSchema.parse(row.document),
   }
 }
+/**
+ * A miniatura e o resumo da Faísca guardados ao salvar. A capa que o aparelho desenhou
+ * (`cover`, galeria do Pensa da Faísca, 19/12/2026) vale só no quadro da Faísca (o resumo não
+ * nulo); senão, e sem capa, a miniatura desenhada do documento (`pensaBoardThumb`).
+ */
+export function pensaBoardSavedLook(input: PensaBoardSave) {
+  const faisca = pensaFaiscaSummary(input.document)
+  return {
+    thumb: input.cover && faisca !== null ? input.cover : pensaBoardThumb(input.document),
+    faisca,
+  }
+}
 export class DrizzlePensaBoardRepository implements PensaBoardRepository {
   constructor(
     private readonly db: Database,
@@ -228,8 +240,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
               revision: 1,
               requestId: input.requestId,
               document: input.document,
-              thumb: pensaBoardThumb(input.document),
-              faisca: pensaFaiscaSummary(input.document),
+              ...pensaBoardSavedLook(input),
               updatedAt: at,
             })
             .onConflictDoNothing()
@@ -271,10 +282,9 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           .set({
             title: input.document.title,
             document: input.document,
-            // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido.
-            thumb: pensaBoardThumb(input.document),
-            // Os lugares preenchidos do quadro da Faísca, para os selos da galeria.
-            faisca: pensaFaiscaSummary(input.document),
+            // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido (ou a
+            // capa da Faísca), e os lugares preenchidos do quadro da Faísca, para os selos.
+            ...pensaBoardSavedLook(input),
             revision,
             requestId: input.requestId,
             updatedAt: at,

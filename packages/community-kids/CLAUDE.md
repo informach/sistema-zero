@@ -25,6 +25,15 @@
 - Testes: `tests/realizador-simulado.test.ts`, `tests/simulado-realizador-tela.test.tsx` +
   `fixtures/simulado-realizador.fixture.tsx` e `tests/realizador-resumo-publico.test.ts`.
 
+## As marcas dos modelos do Molda e das ideias do Pensa (19/12/2026)
+
+Atalhos `api/criacoes/modelos-do-molda` e `api/criacoes/ideias-do-pensa` (GET, `.../tirados` POST e
+`.../[markId]/resolver` POST), sobre `createStudioGameMarksRoutes({..., tool})`. O
+`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das quatro ferramentas, então os
+modelos tirados também saem do Início, do Criar e do acervo pelo `listOwnCreationIndex`; as ideias
+tiradas saem pelo `boardRead` (`lib/home-data-read.ts`, que lê `/members/pensa-idea-marks` junto da
+lista dos quadros; falha = nada escondido).
+
 ## As marcas dos desenhos do Pinta (19/12/2026)
 
 Atalhos `api/criacoes/desenhos-do-pinta` (GET), `.../tirados` (POST) e `.../[markId]/resolver`

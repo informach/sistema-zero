@@ -2,8 +2,11 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import type { StudioGameMarkKind } from '@sistemazero/core/parent-controls/guardian-studio-games'
 
-/** A ferramenta que o leitor das criações lê: as da aba Criações e o Estúdio (os jogos). */
-export type GuardianReadableTool = GuardianCreationTool | 'studio'
+/**
+ * A ferramenta que o leitor das criações lê: as da aba Criações, o Estúdio (os jogos) e, desde
+ * 19/12/2026, o Pensa (as ideias, que moram em `pensa_boards`, com leitor próprio).
+ */
+export type GuardianReadableTool = GuardianCreationTool | 'studio' | 'pensa'
 
 /** Uma criação viva da criança, lida pela mesma fonte da galeria dela. */
 export interface GuardianCreationRow {
@@ -40,6 +43,23 @@ export interface GuardianCreationsReader {
     tool: GuardianReadableTool,
     itemId: string,
   ): Promise<GuardianCreationFile | null>
+}
+
+/** Uma ideia do Pensa inteira, para a baixa do responsável (19/12/2026). */
+export interface GuardianPensaIdeaDocument {
+  id: string
+  title: string
+  updatedAt: Date
+  document: unknown
+}
+
+/**
+ * As ideias do Pensa da criança para o responsável (19/12/2026): os quadros vivos da geração atual
+ * do perfil (`pensa_boards`), lidos como as criações (a lista, os tirados e o item) e, para a
+ * baixa, o documento inteiro de um quadro. Só leitura.
+ */
+export interface GuardianPensaIdeasReader extends GuardianCreationsReader {
+  document(profileId: string, boardId: string): Promise<GuardianPensaIdeaDocument | null>
 }
 
 export interface GuardianCreationDropRow {

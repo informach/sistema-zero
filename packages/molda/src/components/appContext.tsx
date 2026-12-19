@@ -39,6 +39,23 @@ export interface MoldaGuardianInbox {
   ack: (id: string) => Promise<void>
 }
 
+/**
+ * As marcas dos modelos guardadas pelo host (`MoldaHostAdapter.modelMarks`, galeria "Meus modelos"
+ * da Faísca, 19/12/2026), o mesmo contrato das marcas do Pinta e do Estúdio.
+ */
+export interface MoldaModelMarks {
+  list(): Promise<{
+    /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca do modelo tirado. Lança quando não gravou (o modelo volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+}
+
 /** O "Ouvir" da plataforma (a voz do Zappy no Kids); o mesmo formato do Pensa. */
 export type MoldaPlatformListen = (props: {
   textos: readonly string[]
@@ -79,6 +96,12 @@ export interface MoldaHostAdapter {
   planParts?: readonly { id: string; name: string }[]
   /** Criações enviadas pelo responsável; ausente = nada a receber. */
   guardianInbox?: MoldaGuardianInbox
+  /**
+   * As marcas dos modelos (19/12/2026). Com elas, o "Tirar daqui" ESCONDE a criação por 30 dias (o
+   * responsável pode trazer de volta no Família) e só depois este aparelho a apaga de vez; o nome
+   * novo do responsável vale na próxima vez que a galeria abre. Ausente = o "Tirar daqui" apaga.
+   */
+  modelMarks?: MoldaModelMarks
   /** O "Falar" do Registro do Inventor (só no Kids); ausente = sem o botão de falar. */
   renderVoiceInput?: MoldaVoiceInput
   /** O apelido público da criança: a autoria na ficha do Arquivo do Inventor. */

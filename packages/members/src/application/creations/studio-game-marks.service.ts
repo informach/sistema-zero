@@ -14,7 +14,31 @@ import {
   StudioGameMarkNotFoundError,
   StudioGameNameInvalidError,
 } from '../../domain/guardians/guardian-creations.errors'
-import type { StudioGameMarksRepository } from '../../domain/ports/guardian-creations.port'
+import type {
+  StudioGameMarkRow,
+  StudioGameMarksRepository,
+} from '../../domain/ports/guardian-creations.port'
+
+/** As marcas abertas como o aparelho da criança lê (os tirados e os nomes novos). */
+export function studioGameMarksView(rows: readonly StudioGameMarkRow[]) {
+  const result = StudioGameMarksSchema.safeParse({
+    removed: rows
+      .filter((row) => row.kind === 'removed')
+      .slice(0, GUARDIAN_STUDIO_REMOVED_MAX)
+      .map((row) => ({
+        id: row.id,
+        itemId: row.itemId,
+        removedAt: row.createdAt.toISOString(),
+        expiresAt: studioGameRemovedExpiresAt(row.createdAt).toISOString(),
+      })),
+    renames: rows
+      .filter((row) => row.kind === 'rename')
+      .slice(0, GUARDIAN_STUDIO_GAMES_LIMIT)
+      .map((row) => ({ id: row.id, itemId: row.itemId, name: row.name })),
+  })
+  if (!result.success) throw new GuardianCreationsUnavailableError()
+  return result.data
+}
 
 /**
  * O lado da criança das marcas dos jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026):
@@ -31,24 +55,7 @@ export class StudioGameMarksService {
   ) {}
 
   async list(context: LearningStorageContext) {
-    const rows = await this.deps.marks.openForChild(context)
-    const result = StudioGameMarksSchema.safeParse({
-      removed: rows
-        .filter((row) => row.kind === 'removed')
-        .slice(0, GUARDIAN_STUDIO_REMOVED_MAX)
-        .map((row) => ({
-          id: row.id,
-          itemId: row.itemId,
-          removedAt: row.createdAt.toISOString(),
-          expiresAt: studioGameRemovedExpiresAt(row.createdAt).toISOString(),
-        })),
-      renames: rows
-        .filter((row) => row.kind === 'rename')
-        .slice(0, GUARDIAN_STUDIO_GAMES_LIMIT)
-        .map((row) => ({ id: row.id, itemId: row.itemId, name: row.name })),
-    })
-    if (!result.success) throw new GuardianCreationsUnavailableError()
-    return result.data
+    return studioGameMarksView(await this.deps.marks.openForChild(context))
   }
 
   async remove(context: LearningStorageContext, input: unknown) {

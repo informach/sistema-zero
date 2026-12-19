@@ -59,6 +59,7 @@ import { importMoldaJson } from '../../export/projectJson'
 import { GALLERY_ZIP_FILE_NAME, GalleryZipError, zipGalleryBlob } from '../../export/zip'
 import { readSceneDocument } from '../../scene/readDocument'
 import { createGalleryPreviews } from '../../state/galleryPreviews'
+import { useMoldaModelMarks } from '../../state/modelMarks'
 import { newModelIntent } from '../../state/newModelIntent'
 import { findTemplate } from '../../templates/catalog'
 import { useGallery, useMoldaApp } from '../appContext'
@@ -129,16 +130,32 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const hasNewCard = creatorGalleryHasNewCard(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const hostChrome = useMoldaHostChrome()
-  const assets = useGallery((state) => state.assets)
+  // Todas as criações deste aparelho; `assets` é o que a galeria MOSTRA (sem as tiradas).
+  const allAssets = useGallery((state) => state.assets)
   // A lista da geração seguinte não respondeu nesta leitura. A galeria v1 fica de pé, mas o
   // "Baixar tudo" promete o pacote COMPLETO: um ZIP sem as criações promovidas, anunciado
   // como pronto, é o único backup da criança mentindo para ela.
   const sceneUnavailable = useGallery((state) => state.sceneUnavailable)
   const loaded = useGallery((state) => state.loaded)
+  // As marcas do host (galeria "Meus modelos" da Faísca, 19/12/2026): as tiradas somem em toda
+  // faixa (por 30 dias, o responsável pode trazer de volta); as vencidas e os nomes novos, o
+  // aparelho resolve. Sem o adaptador, nada muda.
+  const modelMarks = useMoldaModelMarks(adapter.modelMarks, loaded, {
+    assets: () => gallery.getState().assets,
+    remove: async (id) => (await gallery.getState().remove(id)).ok,
+    rename: async (id, name) => (await gallery.getState().rename(id, name)) === 'ok',
+  })
+  const assets = useMemo(
+    () =>
+      modelMarks.hidden.size > 0
+        ? allAssets.filter((asset) => !modelMarks.hidden.has(asset.id))
+        : allAssets,
+    [allAssets, modelMarks.hidden],
+  )
   const loading = useGallery((state) => state.loading)
   const syncing = useGallery((state) => state.syncing)
   const error = useGallery((state) => state.error)
-  const readIssues = unlistedReadIssues(persistence.getReadIssues?.() ?? [], assets)
+  const readIssues = unlistedReadIssues(persistence.getReadIssues?.() ?? [], allAssets)
   const { showToast } = useToast()
   const [previews] = useState(() => createGalleryPreviews(persistence))
   useEffect(() => () => previews.clear(), [previews])
@@ -522,6 +539,20 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       onOpen(result.asset.id)
       return true
     }
+    // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (a criação fica
+    // neste aparelho, escondida); sem elas, o Molda apaga como antes.
+    const tirarModelo = async (id: string): Promise<boolean> => {
+      if (modelMarks.remove) {
+        const name = allAssets.find((asset) => asset.id === id)?.name ?? id
+        try {
+          await modelMarks.remove(id, name)
+          return true
+        } catch {
+          return false
+        }
+      }
+      return (await gallery.getState().remove(id)).ok
+    }
     const recentes = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)
     return (
       <div className="flex min-h-0 flex-1 flex-col">
@@ -537,7 +568,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
               onMontar={montar}
               onPickModel={doModelo}
               onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
-              onRemove={async (id) => (await gallery.getState().remove(id)).ok}
+              onRemove={tirarModelo}
               chegada={chegada}
               onChegadaVista={() => setChegada(null)}
               avisos={<RecoveryNotice issues={readIssues} persistence={persistence} />}

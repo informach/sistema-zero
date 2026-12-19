@@ -26,7 +26,10 @@ import {
   GuardianCreationsSchema,
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
-import { GuardianStudioGamesSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import {
+  GuardianStudioGamesSchema,
+  type StudioGameMarkTool,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
   LeituraDoLimiteDaFamiliaSchema,
@@ -77,7 +80,9 @@ import {
   parentLessonDrawings,
   parentLessonInvestigations,
   parentLessonNotes,
+  parentMoldaModels,
   parentMuralPedidos,
+  parentPensaIdeas,
   parentPintaDrawings,
   parentStudioGames,
 } from '@/server/guardian-management'
@@ -90,6 +95,14 @@ import { lerRota } from '@/server/pending-decisions'
 import { listReadonly } from '@/server/profiles'
 import { readChildSchoolReadonly } from '@/server/school-routes'
 import { shell } from '@/server/shell-context'
+
+/** Onde moram as marcas de cada ferramenta no BFF do Família (19/12/2026). */
+const MARCAS_DA_FERRAMENTA = {
+  studio: { pasta: 'studio-games', rotas: parentStudioGames },
+  pinta: { pasta: 'pinta-drawings', rotas: parentPintaDrawings },
+  molda: { pasta: 'molda-models', rotas: parentMoldaModels },
+  pensa: { pasta: 'pensa-ideas', rotas: parentPensaIdeas },
+} as const
 
 /**
  * A página da criança (Mesa da família, lote 3, 16/12/2026): o cabeçalho e as leituras da aba
@@ -445,9 +458,8 @@ async function lerCriacoes(
     return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
   }
   // Os jogos do Estúdio (18/12/2026): os vivos com o nome novo que espera e os tirados que voltam.
-  const jogos = async (ferramenta: 'studio' | 'pinta' = 'studio') => {
-    const pasta = ferramenta === 'pinta' ? 'pinta-drawings' : 'studio-games'
-    const rotas = ferramenta === 'pinta' ? parentPintaDrawings : parentStudioGames
+  const jogos = async (ferramenta: StudioGameMarkTool = 'studio') => {
+    const { pasta, rotas } = MARCAS_DA_FERRAMENTA[ferramenta]
     const url = new URL(`/api/familia/children/${encodeURIComponent(id)}/${pasta}`, request.url)
     const response = await Promise.resolve()
       .then(() =>
@@ -461,21 +473,34 @@ async function lerCriacoes(
     return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
   }
   const decide = permissoes.decide
-  const [pinta, molda, estudio, pintaGaleria, enviosPinta, enviosMolda, controles] =
-    await Promise.all([
-      lista('pinta'),
-      lista('molda'),
-      jogos(),
-      jogos('pinta'),
-      decide ? envios('pinta') : null,
-      decide ? envios('molda') : null,
-      decide ? lerControles(request, routes, id) : null,
-    ])
+  const [
+    pinta,
+    molda,
+    estudio,
+    pintaGaleria,
+    moldaGaleria,
+    pensaGaleria,
+    enviosPinta,
+    enviosMolda,
+    controles,
+  ] = await Promise.all([
+    lista('pinta'),
+    lista('molda'),
+    jogos(),
+    jogos('pinta'),
+    jogos('molda'),
+    jogos('pensa'),
+    decide ? envios('pinta') : null,
+    decide ? envios('molda') : null,
+    decide ? lerControles(request, routes, id) : null,
+  ])
   return {
     pinta,
     molda,
     estudio,
     pintaGaleria,
+    moldaGaleria,
+    pensaGaleria,
     envios: enviosPinta && enviosMolda ? { pinta: enviosPinta, molda: enviosMolda } : null,
     folha:
       controles === null || controles.state === 'ausente'

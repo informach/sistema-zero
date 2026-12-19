@@ -4,42 +4,91 @@ import {
   type GuardianStudioGame,
   type GuardianStudioGames,
   type GuardianStudioRemovedGame,
+  MOLDA_MODEL_NAME_MAX,
+  moldaModelName,
+  PENSA_IDEA_NAME_MAX,
   PINTA_DRAWING_NAME_MAX,
+  pensaIdeaName,
   pintaDrawingName,
+  studioGameName,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Gamepad2, Palette, Pencil, RotateCcw } from 'lucide-react'
+import { Box, Download, Gamepad2, Lightbulb, Palette, Pencil, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { acaoDoJogo, mudouEm, prazoDoJogoTirado } from '@/lib/criacoes'
+import {
+  acaoDoJogo,
+  baixarIdeia,
+  mudouEm,
+  prazoDoJogoTirado,
+  salvarNoAparelho,
+} from '@/lib/criacoes'
 import type { Read } from '@/lib/home-data'
 import { NaoDeuParaLer, Secao } from './partes'
 
 const NOME_MAX = 60
 
 /**
- * As palavras de cada ferramenta (19/12/2026): os desenhos do Pinta seguem as mesmas regras dos
- * jogos (tirados por 30 dias, nome novo que espera a criança abrir a ferramenta).
+ * As palavras de cada ferramenta (19/12/2026): os desenhos do Pinta, os modelos do Molda e as
+ * ideias do Pensa seguem as mesmas regras dos jogos (tirados por 30 dias, nome novo que espera a
+ * criança abrir a ferramenta). `regua` é como a ferramenta guarda o nome; com `previa`, o adulto vê
+ * antes como vai ficar (o Pinta e o Molda tiram acento e põem hífen).
  */
 const TEXTOS = {
   studio: {
     secao: 'criacoes-estudio',
     titulo: 'Jogos do Estúdio',
     coisas: 'Os jogos',
+    guardados: 'Os jogos continuam guardados na conta.',
     vazio: 'Ainda não há jogos do Estúdio na conta.',
     ferramenta: 'o Estúdio',
     tiradosTitulo: 'Jogos tirados',
-    tiradoFrase: 'tira um jogo da galeria, ele fica guardado',
+    tiradoFrase:
+      'tira um jogo da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
     max: NOME_MAX,
+    regua: studioGameName,
+    previa: null,
   },
   pinta: {
     secao: 'criacoes-pinta-galeria',
     titulo: 'Desenhos da galeria do Pinta',
     coisas: 'Os desenhos',
+    guardados: 'Os desenhos continuam guardados na conta.',
     vazio: 'Ainda não há desenhos do Pinta na conta.',
     ferramenta: 'o Pinta',
     tiradosTitulo: 'Desenhos tirados',
-    tiradoFrase: 'tira um desenho da galeria, ele fica guardado',
+    tiradoFrase:
+      'tira um desenho da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
     max: PINTA_DRAWING_NAME_MAX,
+    regua: pintaDrawingName,
+    previa: 'Fica assim no Pinta:',
+  },
+  molda: {
+    secao: 'criacoes-molda-galeria',
+    titulo: 'Modelos da galeria do Molda',
+    coisas: 'Os modelos',
+    guardados: 'Os modelos continuam guardados na conta.',
+    vazio: 'Ainda não há modelos do Molda na conta.',
+    ferramenta: 'o Molda',
+    tiradosTitulo: 'Modelos tirados',
+    tiradoFrase:
+      'tira um modelo da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
+    max: MOLDA_MODEL_NAME_MAX,
+    regua: moldaModelName,
+    previa: 'Fica assim no Molda:',
+  },
+  pensa: {
+    secao: 'criacoes-pensa',
+    titulo: 'Ideias do Pensa',
+    coisas: 'As ideias',
+    guardados: 'As ideias continuam guardadas na conta.',
+    vazio: 'Ainda não há ideias do Pensa na conta.',
+    ferramenta: 'o Pensa',
+    tiradosTitulo: 'Ideias tiradas',
+    tiradoFrase:
+      'tira uma ideia da galeria, ela fica guardada aqui por 30 dias. Depois disso, ela sai de vez.',
+    max: PENSA_IDEA_NAME_MAX,
+    regua: pensaIdeaName,
+    previa: null,
   },
 } as const
 type Ferramenta = keyof typeof TEXTOS
@@ -96,7 +145,7 @@ export function JogosDoEstudio({
         }
       >
         {leitura.state === 'falhou' ? (
-          <NaoDeuParaLer>{t.coisas} continuam guardados na conta.</NaoDeuParaLer>
+          <NaoDeuParaLer>{t.guardados}</NaoDeuParaLer>
         ) : jogos.length === 0 ? (
           <p className="text-[0.9rem] text-muted-foreground">{t.vazio}</p>
         ) : (
@@ -118,7 +167,7 @@ export function JogosDoEstudio({
         <Secao
           id={`${t.secao}-tirados`}
           titulo={t.tiradosTitulo}
-          apoio={`Quando ${nome} ${t.tiradoFrase} aqui por 30 dias. Depois disso, ele sai de vez.`}
+          apoio={`Quando ${nome} ${t.tiradoFrase}`}
         >
           <ul className="grid gap-3" aria-label={t.tiradosTitulo}>
             {tirados.map((jogo) => (
@@ -151,7 +200,15 @@ function Miniatura({ thumb, ferramenta }: { thumb: string | null; ferramenta: Fe
       aria-hidden
       className="flex size-16 shrink-0 items-center justify-center rounded-[10px] bg-(--parte-suave) text-(--parte)"
     >
-      {ferramenta === 'pinta' ? <Palette className="size-7" /> : <Gamepad2 className="size-7" />}
+      {ferramenta === 'pinta' ? (
+        <Palette className="size-7" />
+      ) : ferramenta === 'molda' ? (
+        <Box className="size-7" />
+      ) : ferramenta === 'pensa' ? (
+        <Lightbulb className="size-7" />
+      ) : (
+        <Gamepad2 className="size-7" />
+      )}
     </span>
   )
 }
@@ -174,6 +231,17 @@ function CartaoDoJogo({
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState('')
 
+  async function baixar() {
+    if (ocupado) return
+    setOcupado(true)
+    setErro('')
+    const resultado = await baixarIdeia(sessionFetch, profileId, jogo.id)
+    setOcupado(false)
+    if (resultado.ok)
+      salvarNoAparelho(new Blob([resultado.texto], { type: 'application/json' }), resultado.nome)
+    else setErro(resultado.frase)
+  }
+
   async function enviar(acao: { tipo: 'nome'; nome: string } | { tipo: 'desistir' }) {
     if (ocupado) return
     setOcupado(true)
@@ -186,11 +254,7 @@ function CartaoDoJogo({
     }
     onMudou(
       jogo.id,
-      acao.tipo === 'nome'
-        ? ferramenta === 'pinta'
-          ? (pintaDrawingName(acao.nome) ?? acao.nome)
-          : acao.nome.trim().replace(/\s+/g, ' ')
-        : null,
+      acao.tipo === 'nome' ? (TEXTOS[ferramenta].regua(acao.nome) ?? acao.nome) : null,
     )
     setEditando(false)
   }
@@ -226,16 +290,16 @@ function CartaoDoJogo({
             className="min-h-11 rounded-[10px] border border-border bg-white px-3 text-[0.95rem]"
             value={texto}
             maxLength={TEXTOS[ferramenta].max}
-            aria-describedby={ferramenta === 'pinta' ? `${campo}-previa` : undefined}
+            aria-describedby={TEXTOS[ferramenta].previa ? `${campo}-previa` : undefined}
             onChange={(event) => setTexto(event.target.value)}
             // biome-ignore lint/a11y/noAutofocus: o campo acabou de abrir pelo botão.
             autoFocus
           />
-          {ferramenta === 'pinta' ? (
-            // O Pinta guarda o nome sem acento e com hífen: o adulto vê antes como vai ficar.
+          {TEXTOS[ferramenta].previa ? (
+            // O Pinta e o Molda guardam o nome sem acento e com hífen: o adulto vê antes.
             <p id={`${campo}-previa`} className="text-[0.85rem] text-muted-foreground">
-              {pintaDrawingName(texto)
-                ? `Fica assim no Pinta: ${pintaDrawingName(texto)}`
+              {TEXTOS[ferramenta].regua(texto)
+                ? `${TEXTOS[ferramenta].previa} ${TEXTOS[ferramenta].regua(texto)}`
                 : 'Use letras ou números.'}
             </p>
           ) : null}
@@ -243,11 +307,7 @@ function CartaoDoJogo({
             <button
               type="submit"
               className="sz-btn sz-btn-sm min-h-11 px-4 text-[0.85rem]"
-              disabled={
-                ocupado ||
-                texto.trim() === '' ||
-                (ferramenta === 'pinta' && pintaDrawingName(texto) === null)
-              }
+              disabled={ocupado || texto.trim() === '' || TEXTOS[ferramenta].regua(texto) === null}
             >
               {ocupado ? 'Guardando…' : 'Guardar o nome'}
             </button>
@@ -260,20 +320,34 @@ function CartaoDoJogo({
             </button>
           </div>
         </form>
-      ) : decide ? (
+      ) : decide || ferramenta === 'pensa' ? (
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="sz-btn-outline sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
-            onClick={() => {
-              setTexto(jogo.pendingName ?? jogo.name)
-              setEditando(true)
-            }}
-          >
-            <Pencil aria-hidden className="size-4" />
-            Mudar o nome
-          </button>
-          {jogo.pendingName ? (
+          {ferramenta === 'pensa' ? (
+            // A ideia do Pensa mora na conta: o adulto baixa o quadro como `.pensa.json`.
+            <button
+              type="button"
+              className="sz-btn-outline sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
+              disabled={ocupado}
+              onClick={() => void baixar()}
+            >
+              <Download aria-hidden className="size-4" />
+              Baixar a ideia
+            </button>
+          ) : null}
+          {decide ? (
+            <button
+              type="button"
+              className="sz-btn-outline sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
+              onClick={() => {
+                setTexto(jogo.pendingName ?? jogo.name)
+                setEditando(true)
+              }}
+            >
+              <Pencil aria-hidden className="size-4" />
+              Mudar o nome
+            </button>
+          ) : null}
+          {decide && jogo.pendingName ? (
             <button
               type="button"
               className="sz-btn-outline sz-btn-sm min-h-11 px-4 text-[0.85rem]"

@@ -16,6 +16,7 @@ import {
 import { DOCUMENT_KEY_PREFIX } from '../../../state/storageKeys'
 import { makeModel, makeTexture } from '../../../testing/fixtures'
 import { nativeDatabase } from '../../../testing/nativeDatabase'
+import type { MoldaHostAdapter } from '../../appContext'
 import { MoldaApp } from '../../MoldaApp'
 import { FAISCA_GALERIA as T } from './faiscaGaleriaCopy'
 
@@ -32,9 +33,12 @@ function ladrilhos(): HTMLElement[] {
   return [...document.querySelectorAll<HTMLElement>('[data-mld-faisca-modelo]')]
 }
 
-async function galeria(assets = [makeModel(), makeTexture()]) {
+async function galeria(
+  assets = [makeModel(), makeTexture()],
+  extra: Partial<MoldaHostAdapter> = {},
+) {
   const persistence = createMemoryPersistence(assets)
-  render(<MoldaApp persistence={persistence} adapter={{ presentation: faisca }} />)
+  render(<MoldaApp persistence={persistence} adapter={{ presentation: faisca, ...extra }} />)
   // O título já aparece na espera: a galeria pronta tem o "Montar".
   await screen.findByRole('button', { name: T.montar })
   return persistence
@@ -155,5 +159,90 @@ describe('Molda da Faísca: a galeria "Meus modelos"', () => {
     const ladrilho = ladrilhos()[0]
     expect(ladrilho?.querySelector('[data-tipo]')?.textContent).toBe(T.selo.outro)
     expect(within(ladrilho as HTMLElement).getByRole('button', { name: 'grama' })).toBeTruthy()
+  })
+})
+
+describe('Molda da Faísca: as marcas do host (lote 3)', () => {
+  function marcas(estado: {
+    checkedAt?: string
+    removed?: { id: string; itemId: string; expiresAt: string }[]
+    renames?: { id: string; itemId: string; name: string }[]
+  }) {
+    const gravadas: Array<[string, string]> = []
+    const resolvidas: Array<[string, string]> = []
+    return {
+      gravadas,
+      resolvidas,
+      adapter: {
+        list: async () => ({
+          ...(estado.checkedAt ? { checkedAt: estado.checkedAt } : {}),
+          removed: estado.removed ?? [],
+          renames: estado.renames ?? [],
+        }),
+        remove: async (itemId: string, name: string) => {
+          gravadas.push([itemId, name])
+        },
+        resolve: async (markId: string, resolution: 'deleted' | 'applied') => {
+          resolvidas.push([markId, resolution])
+        },
+      },
+    }
+  }
+  const nomes = () =>
+    ladrilhos().map((li) => li.querySelector('.mld-fxg-desenho__nome')?.textContent)
+
+  test('o tirado some da lista; os outros ficam', async () => {
+    const carro = makeModel({ id: 'carro', name: 'carro' })
+    const { adapter } = marcas({
+      removed: [{ id: 'm1', itemId: carro.id, expiresAt: '2099-01-01T00:00:00.000Z' }],
+    })
+    await galeria([makeModel(), carro], { modelMarks: adapter })
+    await waitFor(() => expect(nomes()).toEqual(['nave']))
+  })
+
+  test('com as marcas, "Tirar daqui" guarda a marca e o modelo fica no aparelho', async () => {
+    const { adapter, gravadas } = marcas({})
+    const persistence = await galeria([makeModel(), makeTexture()], { modelMarks: adapter })
+    await waitFor(() => expect(ladrilhos()).toHaveLength(2))
+    fireEvent.click(screen.getByRole('button', { name: T.mais('nave') }))
+    fireEvent.click(screen.getByRole('button', { name: T.tirar }))
+    fireEvent.click(screen.getByRole('button', { name: T.fecharAviso }))
+    await waitFor(() => expect(gravadas.length).toBe(1))
+    expect(gravadas[0]?.[1]).toBe('nave')
+    expect(persistence.snapshot()).toHaveLength(2)
+    expect(nomes()).toEqual(['grama'])
+  })
+
+  test('o vencido sai de vez pelo relógio do servidor; o nome novo ganha o número livre', async () => {
+    const velho = makeModel({ id: 'velho', name: 'velho' })
+    const outro = makeModel({ id: 'outro', name: 'bicho' })
+    const { adapter, resolvidas } = marcas({
+      checkedAt: '2027-02-01T00:00:00.000Z',
+      removed: [{ id: 'm1', itemId: velho.id, expiresAt: '2027-01-15T00:00:00.000Z' }],
+      renames: [{ id: 'm2', itemId: outro.id, name: 'Nave' }],
+    })
+    const persistence = await galeria([makeModel(), velho, outro], { modelMarks: adapter })
+    await waitFor(() => expect(resolvidas.length).toBe(2))
+    expect(resolvidas).toEqual([
+      ['m1', 'deleted'],
+      ['m2', 'applied'],
+    ])
+    expect(
+      persistence
+        .snapshot()
+        .map((a) => a.name)
+        .sort(),
+    ).toEqual(['nave', 'nave-2'])
+  })
+
+  test('sem o relógio do servidor, o vencido só fica escondido', async () => {
+    const velho = makeModel({ id: 'velho', name: 'velho' })
+    const { adapter, resolvidas } = marcas({
+      removed: [{ id: 'm1', itemId: velho.id, expiresAt: '2000-01-01T00:00:00.000Z' }],
+    })
+    const persistence = await galeria([makeModel(), velho], { modelMarks: adapter })
+    await waitFor(() => expect(nomes()).toEqual(['nave']))
+    expect(resolvidas).toEqual([])
+    expect(persistence.snapshot()).toHaveLength(2)
   })
 })
