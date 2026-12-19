@@ -34,6 +34,7 @@ import {
   inventorIntermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-inventor'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
+import { realizadorCatalogue } from '@sistemazero/core/activity-games/catalog-realizador'
 import {
   VILA_JOGOS,
   VILA_JOGOS_AVANCADO,
@@ -117,6 +118,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   mercado: 'Mercadinho (pagar com moedinhas)',
   mochila: 'Mochila (preciso ou quero)',
   cofrinho: 'Cofrinho (guardar para depois)',
+  fin_realizador: 'Finanças do Realizador',
   fin_visionario: 'Finanças do Visionário',
   fin_arquiteto: 'Finanças do Arquiteto',
   fin_inventor: 'Finanças do Inventor',
@@ -147,6 +149,14 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
+const REALIZADOR_ROUNDS = realizadorCatalogue.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: 'realizador-fin-' + activity.number + '-' + index,
+    activity,
+    index,
+    round,
+  })),
+)
 const VISIONARIO_GAMES = [
   ...visionarioCatalogue,
   ...visionarioIntermediateCatalogue,
@@ -297,6 +307,7 @@ const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
   'cofrinho',
   'potes',
   'fin_construtor',
+  'fin_realizador',
   'fin_visionario',
   'fin_arquiteto',
   'fin_inventor',
@@ -352,6 +363,7 @@ function fromRound(key: string): GameDefinition | null {
     ...EXPLORER_ROUNDS,
     ...MONEY_ROUNDS,
     ...CONSTRUCTOR_ROUNDS,
+    ...REALIZADOR_ROUNDS,
     ...VISIONARIO_ROUNDS,
     ...ARQUITETO_ROUNDS,
     ...INVENTOR_ROUNDS,
@@ -450,6 +462,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
                 <option key={item.key} value={item.key}>
                   Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+          {realizadorCatalogue.map((game) => (
+            <optgroup
+              key={game.key}
+              label={'Educação financeira · Realizador · Básico · ' + game.title}
+            >
+              {REALIZADOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
+                <option key={o.key} value={o.key}>
+                  Rodada {o.index + 1}
                 </option>
               ))}
             </optgroup>
@@ -604,33 +628,35 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
           para mudar o catálogo em{' '}
           <code>
-            {config.mechanic === 'fin_visionario'
-              ? config.tier
-                ? `core/src/activity-games/visionario-${config.tier}-cenas.json`
-                : 'core/src/activity-games/visionario-cenas.json'
-              : config.mechanic === 'fin_arquiteto'
+            {config.mechanic === 'fin_realizador'
+              ? 'core/src/activity-games/realizador-cenas.json'
+              : config.mechanic === 'fin_visionario'
                 ? config.tier
-                  ? `core/src/activity-games/arquiteto-${config.tier}-cenas.json`
-                  : 'core/src/activity-games/arquiteto-cenas.json'
-                : config.mechanic === 'fin_inventor'
+                  ? `core/src/activity-games/visionario-${config.tier}-cenas.json`
+                  : 'core/src/activity-games/visionario-cenas.json'
+                : config.mechanic === 'fin_arquiteto'
                   ? config.tier
-                    ? `core/src/activity-games/inventor-${config.tier}-cenas.json`
-                    : 'core/src/activity-games/inventor-cenas.json'
-                  : config.mechanic === 'fin_construtor'
+                    ? `core/src/activity-games/arquiteto-${config.tier}-cenas.json`
+                    : 'core/src/activity-games/arquiteto-cenas.json'
+                  : config.mechanic === 'fin_inventor'
                     ? config.tier
-                      ? `core/src/activity-games/construtor-${config.tier}-cenas.json`
-                      : 'core/src/activity-games/construtor-cenas.json'
-                    : config.mechanic === 'vila'
+                      ? `core/src/activity-games/inventor-${config.tier}-cenas.json`
+                      : 'core/src/activity-games/inventor-cenas.json'
+                    : config.mechanic === 'fin_construtor'
                       ? config.tier
-                        ? config.tier === 'avancado'
-                          ? 'core/src/activity-games/vila-avancado.json'
-                          : 'core/src/activity-games/vila-intermediario.json'
-                        : 'core/src/activity-games/vila-cenas.json'
-                      : config.mechanic === 'decisoes'
-                        ? 'core/src/activity-games/catalog-decisoes.ts'
-                        : config.mechanic === 'planejamento'
-                          ? 'core/src/activity-games/catalog-planejamento.ts'
-                          : 'core/src/activity-games/catalog-financas.ts'}
+                        ? `core/src/activity-games/construtor-${config.tier}-cenas.json`
+                        : 'core/src/activity-games/construtor-cenas.json'
+                      : config.mechanic === 'vila'
+                        ? config.tier
+                          ? config.tier === 'avancado'
+                            ? 'core/src/activity-games/vila-avancado.json'
+                            : 'core/src/activity-games/vila-intermediario.json'
+                          : 'core/src/activity-games/vila-cenas.json'
+                        : config.mechanic === 'decisoes'
+                          ? 'core/src/activity-games/catalog-decisoes.ts'
+                          : config.mechanic === 'planejamento'
+                            ? 'core/src/activity-games/catalog-planejamento.ts'
+                            : 'core/src/activity-games/catalog-financas.ts'}
           </code>
           .
         </p>

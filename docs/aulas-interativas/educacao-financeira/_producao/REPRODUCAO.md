@@ -133,3 +133,17 @@ O gerador do Visionário agora cobre os três níveis. Da raiz, use `bun docs/au
 Após o deploy de Members, Admin e Kids em staging, selecione apenas `docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-jogos-03.biblioteca.json` no fluxo autenticado. As duas partes anteriores fornecem as chaves e os objetivos para a geração. Confira na prévia as 48 revisões de versão 3, sem duplicações, e depois as 48 publicadas. O mapa deve abrir 144 estrelas com `fin_visionario` e `tier: avancado`.
 
 Confira a atividade 1 com uma nota de R$ 10 e duas de R$ 20. Na terceira estrela, investigue a troca de seis notas por R$ 50 antes de justificar. Na 2, diferencie a tabela do banco do comunicado do Copom. Na Mostra de Cinema, compare 60 e 100 lugares a R$ 10 com procura de 90. Após 25 desistências, os resultados são R$ 220 e R$ 120. Se o repasse atrasar, faltam R$ 100 no vencimento da sala maior. Confira o CSV e o parecer. A revisão, os textos livres e o projeto ficam na aba por aluno e biblioteca. A correção das estrelas é feita no servidor.
+
+### Realizador · Educação financeira básica
+
+O catálogo usa `educacao-financeira-realizador-basico-jogos-03.biblioteca.json`. As partes 01 e 02 são fontes editoriais das 48 chaves e objetivos. O gerador verifica a correspondência por chave e título. Para gerar o manifesto e o roteiro de narração, omita `--check` no primeiro comando.
+
+```sh
+bun docs/aulas-interativas/realizador/educacao-financeira/bibliotecas/gerar-jogos.ts --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+bun test packages/core/tests/activity-games-realizador.test.ts packages/community-kids/tests/realizador-financeira.test.ts
+```
+
+Após o deploy de Members, Admin e Kids em staging, confira a prévia autenticada da versão 3 para `educacao-financeira-realizador-basico`. Verifique conflitos, chaves e objetivos antes de publicar as 48 revisões. Valide no Kids com um perfil da faixa e confira se tentativas anteriores continuam acessíveis nas revisões de origem.
+
+Confira as 144 estrelas em Explorar, Comparar e Argumentar. Na atividade 1, teste a mudança do kit para R$ 35 e registre o resultado antes de justificar. Na 13, compare o anúncio com o comunicado do Copom. Valide a retomada do percurso por objetivo, as 20 questões de revisão e o efeito do atraso da entrada extra nos dois planos do projeto. O servidor corrige as estrelas, incluindo a evidência da terceira. O texto livre, o projeto e a prática extra ficam na sessão da aba, separados por perfil e biblioteca.

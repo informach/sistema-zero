@@ -202,7 +202,12 @@ export function mountFinance(element, host) {
     host.tier === 'visionario-intermediario' ||
     host.tier === 'arquiteto-intermediario' ||
     host.tier === 'arquiteto-avancado'
-  if (host.tier === 'visionario' || host.tier === 'arquiteto' || investigation) {
+  if (
+    host.tier === 'realizador' ||
+    host.tier === 'visionario' ||
+    host.tier === 'arquiteto' ||
+    investigation
+  ) {
     const mount = investigation ? mountInvestigation : mountArquiteto
     return mount(
       element,
