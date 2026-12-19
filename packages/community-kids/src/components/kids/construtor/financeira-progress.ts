@@ -5,6 +5,7 @@ import {
   arquitetoIntermediateGames,
   arquitetoTitle,
   realizadorGames,
+  realizadorIntermediateGames,
   realizadorTitle,
   visionarioAdvancedGames,
   visionarioGames,
@@ -67,6 +68,12 @@ visionarioIntermediateGames.forEach((g, i) => {
     tier: 'visionario-intermediario',
   })
 })
+realizadorIntermediateGames.forEach((g, i) => {
+  titles.set(realizadorTitle(g.title, 'intermediario'), {
+    game: i + 1,
+    tier: 'realizador-intermediario',
+  })
+})
 realizadorGames.forEach((g, i) => {
   titles.set(realizadorTitle(g.title), { game: i + 1, tier: 'realizador' })
 })
@@ -98,7 +105,9 @@ export function financeGame(content: LearnerActivityContent) {
         c.mechanic !== 'fin_inventor' &&
         c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_realizador'
-        ? 'realizador'
+        ? c.tier
+          ? 'realizador-intermediario'
+          : 'realizador'
         : c.mechanic === 'fin_visionario'
           ? c.tier
             ? `visionario-${c.tier}`
@@ -122,16 +131,15 @@ export function financeGame(content: LearnerActivityContent) {
 export const empty = (): FinanceProgress => ({ last: 1, rounds: {}, done: {}, draft: {} })
 export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
-  const expected =
-    financeTier(view.content.title) === 'realizador'
-      ? 'fin_realizador'
-      : financeTier(view.content.title)?.startsWith('visionario')
-        ? 'fin_visionario'
-        : financeTier(view.content.title)?.startsWith('arquiteto')
-          ? 'fin_arquiteto'
-          : financeTier(view.content.title)?.startsWith('inventor')
-            ? 'fin_inventor'
-            : 'fin_construtor'
+  const expected = financeTier(view.content.title)?.startsWith('realizador')
+    ? 'fin_realizador'
+    : financeTier(view.content.title)?.startsWith('visionario')
+      ? 'fin_visionario'
+      : financeTier(view.content.title)?.startsWith('arquiteto')
+        ? 'fin_arquiteto'
+        : financeTier(view.content.title)?.startsWith('inventor')
+          ? 'fin_inventor'
+          : 'fin_construtor'
   const progress = empty()
   if (!game) return progress
   progress.last = game

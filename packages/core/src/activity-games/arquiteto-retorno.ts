@@ -13,7 +13,10 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
     second = c.round === 2
   if (c.tier && scene.kind === 'review') {
     const count = v.filter(Boolean).length
-    if (count === 2 && (c.tier === 'avancado' || c.mechanic === 'fin_visionario'))
+    if (
+      count === 2 &&
+      (c.tier === 'avancado' || c.mechanic === 'fin_visionario' || c.mechanic === 'fin_realizador')
+    )
       return (
         'Reveja a frase ' +
         String.fromCharCode(65 + (s.accepted[0]?.indexOf(0) ?? 0)) +
@@ -115,7 +118,7 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
     )
   }
   if (c.tier) {
-    if (c.mechanic === 'fin_visionario') {
+    if (c.mechanic === 'fin_visionario' || c.mechanic === 'fin_realizador') {
       if (c.game === 46)
         return v[0] !== a
           ? 'A liberação vem do contrato. Marque o mês em que o dinheiro entra na conta.'

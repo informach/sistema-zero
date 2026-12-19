@@ -13,39 +13,41 @@ import {
   financeTier,
 } from '../src/components/kids/construtor/financeira-progress'
 
-const level = 'basico'
-test(
-  'Realizador · ' + level + ' · identifica apenas as 48 atividades e as rodadas da revisão jogável',
-  async () => {
-    const tier = 'realizador'
-    const file = resolve(
-      import.meta.dirname,
-      '../../../docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-' +
-        level +
-        '-jogos-03.biblioteca.json',
-    )
-    const manifest = parseActivityManifestJson(await Bun.file(file).text())
-    if (manifest.kind !== 'library') throw Error('Manifesto incorreto')
-    const items = manifest.activities.map((a) => ({ title: a.content.title }))
-    expect(financeLibrary(items)).toBe(tier)
-    expect(financeSize(tier)).toBe(48)
-    for (const [i, a] of manifest.activities.entries()) {
-      const c = materializeActivityManifestContent(a.content, () => crypto.randomUUID())
-      const variant = c.variants[0]
-      if (!variant) throw Error('Sem variante')
-      const content = toLearnerActivityContent(c, variant.id)
-      if (!content) throw Error('Atividade sem conteúdo para a criança')
-      expect(
-        financeGame({ ...content, title: content.title.replace('Realizador', 'Arquiteto') }),
-      ).toBeUndefined()
-      expect(financeTier(content.title)).toBe(tier)
-      expect(financeNumber(content.title)).toBe(i + 1)
-      expect(financeGame(content)).toBe(i + 1)
-      expect(
-        financeGame({ ...content, title: items[(i + 1) % items.length]?.title ?? '' }),
-      ).toBeUndefined()
-    }
-    expect(items).toHaveLength(48)
-    expect(financeLibrary([...items, { title: 'Outra atividade' }])).toBeUndefined()
-  },
-)
+for (const level of ['basico', 'intermediario'])
+  test(
+    'Realizador · ' +
+      level +
+      ' · identifica apenas as 48 atividades e as rodadas da revisão jogável',
+    async () => {
+      const tier = level === 'basico' ? 'realizador' : 'realizador-intermediario'
+      const file = resolve(
+        import.meta.dirname,
+        '../../../docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-' +
+          level +
+          '-jogos-03.biblioteca.json',
+      )
+      const manifest = parseActivityManifestJson(await Bun.file(file).text())
+      if (manifest.kind !== 'library') throw Error('Manifesto incorreto')
+      const items = manifest.activities.map((a) => ({ title: a.content.title }))
+      expect(financeLibrary(items)).toBe(tier)
+      expect(financeSize(tier)).toBe(48)
+      for (const [i, a] of manifest.activities.entries()) {
+        const c = materializeActivityManifestContent(a.content, () => crypto.randomUUID())
+        const variant = c.variants[0]
+        if (!variant) throw Error('Sem variante')
+        const content = toLearnerActivityContent(c, variant.id)
+        if (!content) throw Error('Atividade sem conteúdo para a criança')
+        expect(
+          financeGame({ ...content, title: content.title.replace('Realizador', 'Arquiteto') }),
+        ).toBeUndefined()
+        expect(financeTier(content.title)).toBe(tier)
+        expect(financeNumber(content.title)).toBe(i + 1)
+        expect(financeGame(content)).toBe(i + 1)
+        expect(
+          financeGame({ ...content, title: items[(i + 1) % items.length]?.title ?? '' }),
+        ).toBeUndefined()
+      }
+      expect(items).toHaveLength(48)
+      expect(financeLibrary([...items, { title: 'Outra atividade' }])).toBeUndefined()
+    },
+  )
