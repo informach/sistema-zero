@@ -49,8 +49,13 @@ describe('as etiquetas do cartão da criança', () => {
   })
 
   test('acesso vencendo, vencido e aparelhos valendo', () => {
-    const vencendo = etiquetasDaCrianca(sofia(), lido(DECISOES), NOW)
-    expect(vencendo[0]?.texto.startsWith('Acesso termina em ')).toBe(true)
+    const vencendo = etiquetasDaCrianca(
+      sofia({ aparelhos: lido([aparelho(SOFIA, 'Tablet da sala', 3, NOW)]) }),
+      lido(DECISOES),
+      NOW,
+    )
+    expect(vencendo[0]?.texto).toMatch(/^Acesso termina em 18 de dez/)
+    expect(vencendo[0]?.tom).toBe('atencao')
     expect(vencendo.some((item) => item.texto === 'Autorização para rever')).toBe(true)
     const vencido = etiquetasDaCrianca(
       sofia({ aparelhos: lido([aparelho(SOFIA, 'Tablet', -2, NOW)]) }),
@@ -67,6 +72,17 @@ describe('as etiquetas do cartão da criança', () => {
       NOW,
     )
     expect(dois.map((item) => item.texto)).toEqual(['2 aparelhos autorizados', 'Sem limite diário'])
+  })
+
+  test('o cartão de uma autorização antiga muda no início da última semana e no vencimento', () => {
+    const tablet = aparelho(SOFIA, 'Tablet da sala', 7, NOW)
+    const perfil = sofia({ aparelhos: lido([tablet]) })
+    const etiqueta = (agora: number) => etiquetasDaCrianca(perfil, lido([]), agora)[0]
+    expect(etiqueta(NOW - 1)).toEqual({ texto: '1 aparelho autorizado', tom: 'ok' })
+    expect(etiqueta(NOW)?.tom).toBe('atencao')
+    const fim = Date.parse(tablet.expiresAt)
+    expect(etiqueta(fim - 1)?.tom).toBe('atencao')
+    expect(etiqueta(fim)).toEqual({ texto: 'Acesso terminou', tom: 'erro' })
   })
 
   test('a leitura que falhou não vira etiqueta, e a entrada em preparação aparece', () => {
