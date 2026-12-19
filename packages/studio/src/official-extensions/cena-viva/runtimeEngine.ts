@@ -217,11 +217,14 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- execução
   function stopThread(thread) { thread.alive = false; }
+  function cancelPendingSignals() {
+    S.signalGeneration += 1;
+    S.pendingSignals = 0;
+  }
   function stopAll() {
     S.threads.forEach(stopThread);
     S.threads = [];
-    S.signalGeneration += 1;
-    S.pendingSignals = 0;
+    cancelPendingSignals();
     traceSoon();
   }
 
@@ -294,8 +297,8 @@ export const cenaEngineSource = `
         if (step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: step.n, n: step.n });
         continue;
       }
-      var duration = run(thread, step);
-      // Mudar de cena e o fim encerram o programa que os chamou.
+      var duration = run(thread, step, frame.steps[frame.i]);
+      // Duração negativa encerra o roteiro.
       if (duration < 0) { finish(thread); return; }
       if (!thread.alive) return;
       if (duration > 0 || thread.path.length) { schedule(thread, duration); return; }
@@ -332,7 +335,7 @@ export const cenaEngineSource = `
     return cells;
   }
 
-  function run(thread, step) {
+  function run(thread, step, next) {
     var name = thread.script.quem, a = actor(name), arg = step.a ? step.a[0] : undefined;
     if (!a) return 0;
     // F6: com o Estúdio guiando, o palco põe o halo e o balão do bloco em quem age.
@@ -369,7 +372,8 @@ export const cenaEngineSource = `
           if (key.split('|').indexOf(name) >= 0) delete S.touching[key];
         });
         else checkContacts(name, signalFrom(thread));
-        return 0;
+        // Dois comandos opostos seguidos não podem se anular antes de o palco desenhar.
+        return next && next.m === 'mostrar' && next.a[0] !== arg ? STEP_MS : 0;
       case 'tamanho':
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
         call('size', name, a.size); return 0;
@@ -403,7 +407,7 @@ export const cenaEngineSource = `
       }
       case 'reiniciarEstrelas': S.counterControls = true; changeStars(S.initialStars, false, thread); return 0;
       case 'enviarSinal': return sendSignal(thread, arg);
-      case 'mudarCena': changeScene(arg, signalFrom(thread)); return -1;
+      case 'mudarCena': return changeScene(arg, signalFrom(thread));
       case 'fim':
         S.ended = true; stopAll(); call('celebrate'); return -1;
     }
@@ -435,14 +439,16 @@ export const cenaEngineSource = `
   }
 
   function changeScene(scene, signal) {
-    // Mudar para a cena em que já se está não recomeça nada (um "Quando cena X" que muda para X
-    // viraria um laço sem fim).
-    if (!isName(scene) || scene === S.scene) return;
-    // A cena nova é a próxima parte da história: o que estava acontecendo para.
-    stopAll();
+    // Sem "Quando cena", mudar o fundo é só mais um passo.
+    var transition = S.scripts.some(function (script) { return script.quando === 'cena'; });
+    if (!isName(scene) || scene === S.scene) return transition ? -1 : STEP_MS;
+    if (transition) stopAll();
+    else cancelPendingSignals();
     S.scene = scene;
     call('scene', scene);
+    if (!transition) return STEP_MS;
     fire('cena', function (script) { return script.com[0] === scene; }, signal);
+    return -1;
   }
 
   // ---------------------------------------------------------------- partida

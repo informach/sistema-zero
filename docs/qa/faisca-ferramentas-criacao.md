@@ -157,3 +157,11 @@ Ao reabrir os dois projetos, o olho riscado e a ação estavam corretos, mas a p
 ## Atividades no perfil de estudo da equipe
 
 No PostgreSQL local com o serviço de identidade simulado, testei a ficha de atividade publicada, a criação da tentativa individual, pausa, leitura do progresso, retomada e revogação do acesso. Repeti com e sem vínculo familiar. Outro perfil não pôde reutilizar a autorização nem abrir a tentativa. Um cabeçalho de equipe sozinho não liberou a atividade. A origem de estudo da equipe é atribuída pelo servidor, sem compra ou inscrição comercial. O teste de integração não substitui o login real de equipe em staging.
+
+## Do plano à cena e ao uso na aula
+
+- Em staging com a conta de cinco anos, usei o Pinta para escolher uma nuvem e um céu no Pensa. Planejei Sumir, Pular e Pular. Antes, um bloco Pular já completava dois passos. Em `7b32d5a89`, reabri o mesmo projeto, vi um passo e encaixei o segundo pulo. O contador passou a dois. Em seguida, Ir até levou a nuvem à estrela e Mudar cena mostrou a praia.
+- Nesse jogo, um Sumir ligado depois de Mudar cena não era executado. No teste local, sem roteiros “Quando cena”, o fundo agora muda e as ações continuam. Com esses roteiros, a transição segue encerrando a parte anterior. O contador do plano indica blocos encaixados. A criança ainda precisa testar a ordem e o resultado.
+- No Chromium e no Firefox, os 15 casos de `e2e/cena-viva-faisca.spec.ts` passaram em cada navegador com um servidor recém-iniciado. As verificações incluem o toque nas duas opções da gaveta, desfazer e refazer, as poses, os sons, o placar e a bandeja em altura reduzida.
+- Em aulas locais com retorno de teste, criei a história do foguete, um desenho em pixel e uma nave. Em 820 × 650, girei, levantei e pintei uma peça. Conferi se o painel de conclusão mostrava a criação inteira. Os três retornos estruturados foram capturados localmente, sem nova entrega à equipe.
+- Em A Ilha do Farol, no Kids de staging, ampliei o jogo e movi o personagem pelos controles de toque. No material de apoio, mudei do livro para a leitura por páginas e ampliei a página 2. Na experiência da câmera, escolhi o lugar da chave, recebi a dica para rever a frente e depois escolhi o lugar da câmera. A aula registrou as duas descobertas.

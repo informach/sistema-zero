@@ -57,8 +57,6 @@ const ACT_ICONS: Record<string, string> = {
   direita: CENA_ICONS.direita,
   esquerda: CENA_ICONS.esquerda,
   cima: CENA_ICONS.cima,
-  subir: CENA_ICONS.cima,
-  descer: CENA_ICONS.baixo,
   baixo: CENA_ICONS.baixo,
   pular: CENA_ICONS.pular,
   irAte: CENA_ICONS.alvo,

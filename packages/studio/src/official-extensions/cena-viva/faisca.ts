@@ -59,6 +59,10 @@ export function faiscaToolbox(
           if (entry.type === 'sz_cv_falar' && !options.recordedSpeech) return []
           if (options.allowed && !options.allowed(entry.type)) return []
           const block: ToolboxBlockEntry = { kind: 'block', type: entry.type }
+          // As duas ações do Pensa ficam visíveis sem ter de abrir o olho para achar Sumir.
+          if (entry.type === 'sz_cv_mostrar') {
+            return [block, { ...block, fields: { MODO: 'sumir' } }]
+          }
           return [
             chosen && cenaEntryOfBlock(entry.type)?.hat
               ? { ...block, fields: { QUEM: chosen } }

@@ -149,7 +149,7 @@ function IdeaStripLoaded({
     withAction.length === 0
       ? null
       : doneCount === withAction.length
-        ? 'Tudo feito'
+        ? 'Vamos testar!'
         : `${doneCount} de ${withAction.length} feitos`
   // O personagem do palco: o Quem, ou o gato do começo quando o Quem ficou vazio.
   const actorId = actor.replace(/^pronta:/, '')
