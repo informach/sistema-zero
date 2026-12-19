@@ -3666,7 +3666,7 @@
           {
             "id": "abrir",
             "title": "Abra o Pensa",
-            "body": "Em **Criar**, abra o **Pensa**. Na Faísca, escolha **Nova ideia**. Em **Minhas ideias**, toque em uma história para continuar ou escolha **Começar de uma história** para mudar uma história pronta. As etapas a seguir são para quem vê o plano do jogo."
+            "body": "Em **Criar**, abra o **Pensa**. Na Faísca, escolha **Nova ideia**. Em **Minhas ideias**, toque em uma história para continuar ou escolha **Começar de uma história** para mudar uma história pronta. Clicou em **Tirar daqui** sem querer? Clique em **Desfazer** na hora. Se o botão sumiu, chame um adulto. As etapas a seguir são para quem vê o plano do jogo."
           },
           {
             "id": "novo",
@@ -4434,7 +4434,7 @@
           {
             "id": "abrir",
             "title": "Abra o Molda",
-            "body": "Em **Criar**, escolha o **Molda**. Na Faísca, clique em **Montar**. Em **Meus modelos**, abra um modelo para continuar ou escolha **Montar** para juntar peças. Se a mesa abriu, já pode começar."
+            "body": "Em **Criar**, escolha o **Molda**. Na Faísca, clique em **Montar**. Em **Meus modelos**, abra um modelo para continuar ou escolha **Montar** para juntar peças. Clicou em **Tirar daqui** sem querer? Clique em **Desfazer** na hora. Se o botão sumiu, chame um adulto. Se a mesa abriu, já pode começar."
           },
           {
             "id": "tipo",

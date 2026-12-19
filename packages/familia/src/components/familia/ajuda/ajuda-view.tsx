@@ -110,12 +110,12 @@ export function AjudaView({
 
       <details className="sz-card px-5 py-3">
         <summary className="cursor-pointer py-2 font-bold">
-          Como recuperar um desenho ou jogo da criança?
+          Como recuperar uma criação da criança?
         </summary>
         <p className="mt-2">
-          Em Minha família, abra o perfil da criança e escolha Criações. Procure o desenho do Pinta
-          ou o jogo do Estúdio entre os itens retirados e clique em <strong>Trazer de volta</strong>
-          .
+          Em Minha família, abra o perfil da criança e escolha <strong>Criações</strong>. Procure
+          entre os itens retirados o jogo do Estúdio, o desenho do Pinta, o modelo do Molda ou a
+          ideia do Pensa. Clique em <strong>Trazer de volta</strong>.
         </p>
         <p className="mt-2">
           Quem pode tomar decisões pelo perfil tem 30 dias a partir de “Tirar daqui” para recuperar

@@ -29,6 +29,12 @@ Em 19/12, antes da importação editorial, a trilha de Matemática da Faísca mo
 3. No Realizador, compare a tentativa em andamento e o resultado com a visão do responsável. O relatório público exige que o aluno decida gerar um link. Confira a revogação e a expiração sem expor o link em evidências de QA.
 4. Confronte as revisões de [ajuda do Kids](../como-fazer/README.md) e [ajuda do Família](../como-fazer-adulto/README.md) com o texto exibido. Confira os modelos de acesso sem disparar mensagens. Um endereço acessível pode conter a edição anterior.
 
+## Recuperação em Criações
+
+Na Faísca, confira **Tirar daqui** e **Desfazer** com um desenho do Pinta, um modelo do Molda e uma ideia do Pensa. Para testar a recuperação, use uma criação fictícia salva na conta. Espere o botão sumir e reabra a galeria. Em **Minha família**, escolha o perfil e abra **Criações**. Quem pode decidir pelo perfil pode usar **Trazer de volta** antes de completar 30 dias. Volte à ferramenta no Kids para conferir a criação. Repita com um jogo do Estúdio.
+
+Confira também **Mudar o nome** e reabra a ferramenta da criança. O Pensa guarda o quadro no servidor. A cópia baixada pela família usa a extensão `.pensa.json`. No Molda, o nome de um modelo pode ganhar um sufixo se já existir outro igual. Um trabalho salvo só no aparelho não aparece para o responsável. Se uma ideia salva na conta não aparecer, verifique a admissão do perfil no Auth. A lista e a cópia exigem a geração exata do perfil.
+
 ## Conferência local
 
 Na raiz do repositório, use os validadores de cada coleção.

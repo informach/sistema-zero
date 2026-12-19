@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { guardianCreationDropKey } from '@sistemazero/core/parent-controls/guardian-creations'
 import { GUARDIAN_STUDIO_REMOVED_MS } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { sql } from 'drizzle-orm'
 import { learnerProfileErasureFences } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure.schema'
 import {
@@ -9,7 +10,10 @@ import {
   DrizzleGuardianCreationsReader,
   DrizzleStudioGameMarksRepository,
 } from '../../src/infrastructure/persistence/drizzle/guardian-creations.repository'
+import { DrizzlePensaBoardRepository } from '../../src/infrastructure/persistence/drizzle/pensa-board.repository'
+import { DrizzlePensaIdeasGuardianReader } from '../../src/infrastructure/persistence/drizzle/pensa-ideas-guardian.reader'
 import { creations } from '../../src/infrastructure/persistence/drizzle/schema'
+import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -70,33 +74,78 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       if (database) await database.close()
     }, 30_000)
 
-    test('as marcas recusam apagar antes de 30 dias e aceitam no limite de forma idempotente', async () => {
-      let now = at(0).getTime()
-      const clock = () => new Date(now)
-      const marks = new DrizzleStudioGameMarksRepository(db(), clock)
-      const child = {
-        kind: 'learner_profile' as const,
-        profileId: randomUUID(),
+    test('a ideia do Pensa segue a geração do perfil, inclusive na baixa', async () => {
+      const profileId = randomUUID()
+      const child = learningCreationContextFixture({
+        kind: 'learner_profile',
+        profileId,
         creatorAccountSnapshotId: conta,
         authorizerAccountId: responsavel,
         familyId: randomUUID(),
-        financialOriginAccountId: null,
-        clock,
+        financialOriginAccountId: conta,
+        clock: () => at(1),
         authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
-      }
-      const context = () => learningCreationContextFixture(child).storage
-      const mark = await marks.removeForChild(
-        context(),
-        { id: randomUUID(), itemId: 'praia', name: 'Praia' },
-        10,
+      })
+      const boards = new DrizzlePensaBoardRepository(db(), () => at(1))
+      const reader = new DrizzlePensaIdeasGuardianReader(db())
+      const id = randomUUID()
+      const document = emptyPensaBoard()
+      await boards.save(child, id, { requestId: randomUUID(), baseRevision: 0, document })
+      // Salvar um quadro sozinho não prova a geração do perfil no Auth.
+      expect(await reader.list(profileId, 'pensa', 5)).toEqual([])
+      expect(await reader.document(profileId, id)).toBeNull()
+      await insertCreationSubjectGenerationFixture(db(), {
+        identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: conta },
+        authCreatedAtUTC6: child.authCreatedAtUTC6,
+        acceptedAt: at(1),
+      })
+      expect((await reader.list(profileId, 'pensa', 5)).map((x) => x.itemId)).toEqual([id])
+      expect((await reader.document(profileId, id))?.document).toEqual(document)
+      expect(await reader.document(irmao, id)).toBeNull()
+      expect(await reader.list(profileId, 'molda', 5)).toEqual([])
+      await db().execute(
+        sql`UPDATE members.pensa_boards SET subject_generation = '2026-11-01T12:00:00.123455Z' WHERE id = ${id}`,
       )
-      now += GUARDIAN_STUDIO_REMOVED_MS - 1
-      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBeNull()
-      expect(await marks.openForChild(context())).toHaveLength(1)
-      now++
-      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('resolved')
-      expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('already')
+      expect(await reader.list(profileId, 'pensa', 5)).toEqual([])
+      expect(await reader.document(profileId, id)).toBeNull()
     })
+
+    for (const tool of ['studio', 'pinta', 'molda', 'pensa'] as const) {
+      test(`${tool} só apaga a partir dos 30 dias e de forma idempotente`, async () => {
+        let now = at(0).getTime()
+        const clock = () => new Date(now)
+        const marks = new DrizzleStudioGameMarksRepository(db(), clock, tool)
+        const child = {
+          kind: 'learner_profile' as const,
+          profileId: randomUUID(),
+          creatorAccountSnapshotId: conta,
+          authorizerAccountId: responsavel,
+          familyId: randomUUID(),
+          financialOriginAccountId: null,
+          clock,
+          authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+        }
+        const context = () => learningCreationContextFixture(child).storage
+        const mark = await marks.removeForChild(
+          context(),
+          { id: randomUUID(), itemId: 'praia', name: 'Praia' },
+          10,
+        )
+        const other = new DrizzleStudioGameMarksRepository(
+          db(),
+          clock,
+          tool === 'pensa' ? 'molda' : 'pensa',
+        )
+        expect(await other.openForChild(context())).toEqual([])
+        expect(await other.resolveForChild(context(), mark.id, 'deleted')).toBeNull()
+        now += GUARDIAN_STUDIO_REMOVED_MS - 1
+        expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBeNull()
+        expect(await marks.openForChild(context())).toHaveLength(1)
+        now++
+        expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('resolved')
+        expect(await marks.resolveForChild(context(), mark.id, 'deleted')).toBe('already')
+      })
+    }
 
     test('lista só as vivas do perfil e da ferramenta; o item traz a chave', async () => {
       const reader = new DrizzleGuardianCreationsReader(db())
