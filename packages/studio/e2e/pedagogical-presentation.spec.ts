@@ -20,8 +20,16 @@ for (const band of AGE_BANDS) {
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
     await page.getByRole('button', { name: startByBand[band], exact: true }).click()
-    await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
-    await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+    if (band === 'faisca') {
+      // Na Faísca o primeiro toque escolhe o palco. O Estúdio dá o nome inicial.
+      await page
+        .locator('[data-sz-faisca-start]')
+        .getByRole('button', { name: 'No palco', exact: true })
+        .click()
+    } else {
+      await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
+      await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+    }
     await page.locator('.blocklySvg').first().waitFor()
     if (!['faisca', 'explorador'].includes(band))
       await expect(
