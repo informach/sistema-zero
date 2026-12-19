@@ -8,7 +8,7 @@ Os tópicos ausentes no banco novo continuam cobertos por atividades curadas e p
 
 ## Básico · versão 2: 13 jogos (15/12/2026)
 
-A biblioteca `matematica-faisca-basico` passa a ter 13 jogos, cada um com 3 rodadas, no tipo de interação `faisca_game`. A proposta está no Canvas "Matemática · Faísca · Básico — proposta interativa". O manifesto é `importacao/matematica-faisca-basico-02.json` (`contentVersion: 2`).
+A biblioteca `matematica-faisca-basico` passa a ter 13 jogos, cada um com 3 rodadas, no tipo de interação `faisca_game`. Consulte no Canvas a proposta interativa de Matemática para Faísca, nível Básico. O manifesto é `importacao/matematica-faisca-basico-02.json` (`contentVersion: 2`).
 
 O arquivo é gerado, não deve ser editado à mão. A fonte é o catálogo `packages/core/src/activity-games/catalog.ts` e as orientações estão em `activity-games/manifests.ts`.
 
@@ -26,7 +26,7 @@ Importar e publicar continua sendo a etapa editorial no Admin: importar o manife
 
 ## Intermediário · versão 2: 13 jogos com cartão de desafio (15/12/2026)
 
-A biblioteca `matematica-faisca-intermediario` passa a ter 13 jogos de 3 rodadas, também no tipo `faisca_game`. A proposta está no Canvas "Matemática · Faísca · Intermediário — proposta interativa". O manifesto é `importacao/matematica-faisca-intermediario-02.json` (`contentVersion: 2`).
+A biblioteca `matematica-faisca-intermediario` passa a ter 13 jogos de 3 rodadas, também no tipo `faisca_game`. Consulte no Canvas a proposta interativa de Matemática para Faísca, nível Intermediário. O manifesto é `importacao/matematica-faisca-intermediario-02.json` (`contentVersion: 2`).
 
 O nível junta duas condições ao mesmo tempo. Cada jogo do Intermediário é o jogo do Básico da mesma aula com um passo a mais. Há quatro brincadeiras novas: o espelho, a roda dos dias, as casas com pistas e as combinações.
 
@@ -44,7 +44,7 @@ As 20 atividades da versão 1 saem da composição. Elas não são apagadas, e t
 
 ## Avançado · versão 2: 13 jogos (16/12/2026)
 
-A biblioteca `matematica-faisca-avancado` passa a ter 13 jogos de 3 rodadas, também no tipo `faisca_game`. A proposta está no Canvas "Matemática · Faísca · Avançado — proposta interativa". O manifesto é `importacao/matematica-faisca-avancado-02.json` (`contentVersion: 2`).
+A biblioteca `matematica-faisca-avancado` passa a ter 13 jogos de 3 rodadas, também no tipo `faisca_game`. Consulte no Canvas a proposta interativa de Matemática para Faísca, nível Avançado. O manifesto é `importacao/matematica-faisca-avancado-02.json` (`contentVersion: 2`).
 
 Na versão 1, quase todas as etapas pediam uma justificativa escrita. Uma criança da Faísca ainda não escreve isso, e a resposta precisava de revisão humana. Na versão 2, o nível pede justificar, criar, limitar ou refutar sem escrever nada, e o próprio jogo confere:
 

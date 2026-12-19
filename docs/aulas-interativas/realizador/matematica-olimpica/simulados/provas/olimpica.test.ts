@@ -68,7 +68,7 @@ test('as três provas olímpicas são as do Visionário na casca do Realizador',
       // O "Onde isso aparece": uma frase concreta, começando por "Ao", até 140 caracteres, sem travessão.
       expect([arquivo, i + 1, onde.startsWith('Ao ')]).toEqual([arquivo, i + 1, true])
       expect([arquivo, i + 1, onde.length <= 140]).toEqual([arquivo, i + 1, true])
-      expect(onde.includes('—')).toBe(false)
+      expect(onde.includes(String.fromCodePoint(0x2014))).toBe(false)
     })
   }
 })

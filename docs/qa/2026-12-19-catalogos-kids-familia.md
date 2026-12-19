@@ -40,3 +40,17 @@ bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
 bun docs/como-fazer/validar.ts
 bun docs/como-fazer-adulto/validar.ts
 ```
+
+## Limites da revisão editorial
+
+O verificador de Matemática cruza os 25 simulados das trilhas com os gabaritos privados. Confere os 476 enunciados e as 526 etapas, sendo 436 de escolha, 65 numéricas e 25 de justificativa. A unicidade do enunciado é verificada dentro de cada perfil. Há questões em comum entre perfis. Correspondência com o gabarito e recálculo independente são verificações diferentes. O recálculo cobre 1.618 questões fechadas do banco de prática e 288 questões objetivas da coleção inicial de simulados.
+
+Para reproduzir a conferência, use Python com as dependências do projeto e os materiais completos. O teste de peças requer a compilação da prévia antes de servir os arquivos localmente na porta 8771.
+
+```sh
+python docs/aulas-interativas/matematica-olimpica/producao/conferir-editorial.py
+python docs/aulas-interativas/matematica-olimpica/producao/conferir-linguagem.py
+bun docs/aulas-interativas/matematica-olimpica/producao/compilar-previa.ts
+```
+
+O ajuste de pontuação dos mapas altera só a instrução inicial de 1.953 atividades. Se o Admin identificar conteúdo diferente em uma versão já importada, preserve a revisão existente e trate a diferença na próxima revisão editorial. Um ajuste de pontuação não justifica retirar atividades ou interromper tentativas.
