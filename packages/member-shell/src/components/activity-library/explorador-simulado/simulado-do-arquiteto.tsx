@@ -881,7 +881,8 @@ export function PlayerDoArquiteto({
     : visionario
       ? textosDaAberturaDoVisionario(simulado)
       : { ...textosDaAberturaDoArquiteto(simulado), adulto: undefined }
-  const estrategias = estrategiasDaProva(M)
+  // Uma questão só (a questão aberta do Realizador): sem estratégia de voltas.
+  const estrategias = M > 1 ? estrategiasDaProva(M) : []
   const hojeEuFaco = planoDoDia ? (
     <HojeEuFaco
       retrato={retrato}
@@ -1790,7 +1791,11 @@ export function PlayerDoArquiteto({
           estados={estados}
           inicios={inicios}
           contador={!encerrada && tela !== 'inicio' ? `${unidade.numero}/${M}` : null}
-          contadorLongo={comQuestao ? `Questão ${unidade.numero} de ${M}` : `${M} questões`}
+          contadorLongo={
+            comQuestao
+              ? `Questão ${unidade.numero} de ${M}`
+              : `${M} ${M === 1 ? 'questão' : 'questões'}`
+          }
           onPlano={entrega.enviando ? undefined : estado.irRevisar}
           tempo={
             encerrada
@@ -1893,7 +1898,7 @@ export function AberturaDoArquiteto({
           estados={estados}
           inicios={inicios}
           contador={null}
-          contadorLongo={`${M} questões`}
+          contadorLongo={`${M} ${M === 1 ? 'questão' : 'questões'}`}
           tempo={null}
           ouvir={abertura.ouvir}
           ouvirChave="ficha"

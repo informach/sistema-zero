@@ -157,20 +157,24 @@ function EscolhasDoPlanoDaProva({
   const explicacao = plano.estrategias.find(([id]) => id === plano.estrategia)?.[2] ?? ''
   return (
     <div className="flex flex-col" style={{ gap: 8 }}>
-      <b style={{ fontSize: retrato ? 15 : 17 }}>Como você vai fazer a prova</b>
-      <div role="group" aria-label="Estratégia" className="flex flex-wrap" style={{ gap: 8 }}>
-        {plano.estrategias.map(([id, nome]) => (
-          <Escolha
-            key={id}
-            rotulo={nome}
-            ligado={plano.estrategia === id}
-            onClick={() => plano.onEstrategia(id)}
-            fonte={fonte}
-          />
-        ))}
-      </div>
-      <span style={cinza(retrato, 14, 13)}>{explicacao}</span>
-      <b style={{ fontSize: retrato ? 15 : 17, marginTop: 4 }}>
+      {plano.estrategias.length > 0 ? (
+        <>
+          <b style={{ fontSize: retrato ? 15 : 17 }}>Como você vai fazer a prova</b>
+          <div role="group" aria-label="Estratégia" className="flex flex-wrap" style={{ gap: 8 }}>
+            {plano.estrategias.map(([id, nome]) => (
+              <Escolha
+                key={id}
+                rotulo={nome}
+                ligado={plano.estrategia === id}
+                onClick={() => plano.onEstrategia(id)}
+                fonte={fonte}
+              />
+            ))}
+          </div>
+          <span style={cinza(retrato, 14, 13)}>{explicacao}</span>
+        </>
+      ) : null}
+      <b style={{ fontSize: retrato ? 15 : 17, marginTop: plano.estrategias.length > 0 ? 4 : 0 }}>
         {plano.tituloDaMeta ?? 'Meta de tempo por trecho'}
       </b>
       <div

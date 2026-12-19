@@ -422,7 +422,9 @@ export function textosDaAberturaDoRealizador(simulado: Simulado, comPlanoDoDia: 
           'Antes da calculadora',
           'Quanto deve dar, mais ou menos? Estimar ajuda a conferir a conta.',
         ],
-    ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.'],
+    simulado.questoes.some((q) => q.leitura)
+      ? ['Ler em partes', 'O enunciado separado em “o que eu sei” e “o que pede”, e o Ouvir.']
+      : ['Sem pressa', 'O tempo não entra no resultado. Dá para parar e continuar outro dia.'],
     [
       'Correção com o porquê',
       'Dois caminhos, por que as outras não, onde a conta aparece e, em algumas, um valor para mexer.',
