@@ -90,6 +90,7 @@ import {
   IconeVoltar,
 } from '../icones'
 import { Festa, useProntoDaFaixa } from '../ProntoDaFaixa'
+import { proporcaoDaFolha } from '../proporcaoDaFolha'
 import { useTrazerDeVolta } from '../useTrazerDeVolta'
 import {
   type ApoiosDoVisionario,
@@ -907,6 +908,7 @@ function CascaDoPixel({
       data-pin-faisca=""
       data-pin-pixel=""
       data-pin-faixa={band}
+      style={proporcaoDaFolha(desenho?.width ?? 1, desenho?.height ?? 1, 32)}
     >
       <header className="pin-faisca-barra">
         {onBack ? (

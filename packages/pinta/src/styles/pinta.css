@@ -5860,6 +5860,23 @@
 /* Em pé: as ações em cima (Voltar, Desfazer, Apoios, Pronto) e o nome com o "Guardado" embaixo,
    inteiros (numa linha só, o nome ficava sem lugar). */
 @media (max-width: 47.99rem) {
+  /* A folha com a altura do desenho na largura da tela (a raiz passa `--pfx-proporcao` e
+     `--pfx-folga`, `proporcaoDaFolha.ts`): o cenário deitado não deixa faixa vazia. O teto segue
+     o de antes (metade da tela, no máximo 32rem) e o piso de 10rem guarda o cenário bem largo. */
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
+    height: clamp(
+      10rem,
+      min(
+        52dvh,
+        100vw -
+        1rem,
+        (100vw - 1rem - var(--pfx-folga, 24px)) /
+        var(--pfx-proporcao, 1) +
+        var(--pfx-folga, 24px)
+      ),
+      32rem
+    );
+  }
   [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-nome {
     order: 1;
     flex-basis: 100%;

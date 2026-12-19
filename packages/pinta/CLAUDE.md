@@ -56,6 +56,10 @@ de 48rem ou mais) ficam as três colunas, compactas e sem rolar (toque 48, trilh
 de 11,5rem, carta no fluxo). Antes a folha sumia em pé (altura 0) e ficava com 135 px, coberta pela
 carta, deitado. Conferido no Chrome sem janela (390 x 844, 360 x 640 e 844 x 390), com um traço de
 dedo que desenha sem rolar a tela; não há teste automático de layout.
+- **Sem faixa vazia no cenário (em pé):** a raiz recebe `--pfx-proporcao` (largura ÷ altura do
+  desenho) e `--pfx-folga` (a margem do encaixe: 24 no vetor, 32 no pixel) por
+  `faisca/proporcaoDaFolha.ts`, e a folha tem a altura do desenho na largura da tela, entre 10rem e
+  o teto de antes (metade da tela, 32rem). Cenário 480 x 360: folha de 287 (era 374, papel 263).
 
 ## Sem as "Dicas rápidas" de primeiro uso (18/12/2026)
 

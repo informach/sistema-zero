@@ -166,6 +166,7 @@ import {
   type FaiscaForma,
   type FaiscaPeca,
 } from './pecas'
+import { proporcaoDaFolha } from './proporcaoDaFolha'
 import { VisionarioEditor } from './VisionarioEditor'
 
 /** A miniatura da barra (60 px), cortada como no canvas (`slice`). */
@@ -1699,6 +1700,11 @@ function EditorDasFaixas({
       className={`pin-faisca${faixaClasse} flex min-h-0 flex-1 flex-col`}
       data-pin-faisca=""
       data-pin-faixa={band}
+      style={proporcaoDaFolha(
+        asset.kind === 'vector-sprite' ? asset.frameWidth : 'width' in asset ? asset.width : 1,
+        asset.kind === 'vector-sprite' ? asset.frameHeight : 'height' in asset ? asset.height : 1,
+        24,
+      )}
     >
       <Barra
         band={band}
