@@ -2157,6 +2157,16 @@ export function createMembersClient(
         `/members/internal/certificates/${enc(id)}/validate`,
       )
     },
+
+    /**
+     * O resumo do simulado do Realizador pelo link que a pessoa gerou (a página pública
+     * `/resumo/:token`, sem sessão). O token vai no CORPO (o log de acesso da borda grava o
+     * caminho): `POST /members/public/assessment-shares/lookup`. Quem chama confere a forma
+     * do token antes e nunca o registra. 404 igual para token ruim, vencido ou desfeito.
+     */
+    lookupAssessmentShare(token: string): Promise<GatewayResponse> {
+      return publicPost('/members/public/assessment-shares/lookup', { token })
+    },
   }
 }
 

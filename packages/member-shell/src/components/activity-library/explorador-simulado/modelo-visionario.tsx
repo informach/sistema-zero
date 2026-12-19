@@ -339,11 +339,16 @@ export function estimativaNaCorrecao(
   return `Sua estimativa: “${faixas[sua]}”. A resposta estava em “${certa}”.`
 }
 
-/** O título do Investigue pelo tipo (o do modelo e dos dados é o da 2ª fase). */
+/**
+ * O título do Investigue pelo tipo (o do modelo e dos dados é o da 2ª fase; o dos dois planos
+ * lineares, o da questão aberta do Realizador).
+ */
 export function tituloDoInvestigue(tipo: ActivityInvestigateKind): string {
   return tipo === 'model-vs-data'
     ? 'Investigue: a previsão, os dados e um modelo com teto'
-    : 'Investigue: mexa e veja a resposta mudar'
+    : tipo === 'linear-vs-linear'
+      ? 'Investigue: mexa no uso do mês'
+      : 'Investigue: mexa e veja a resposta mudar'
 }
 
 // ── O item c em partes ────────────────────────────────────────────────────────────────────

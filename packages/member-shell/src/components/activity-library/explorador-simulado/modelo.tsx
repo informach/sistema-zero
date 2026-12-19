@@ -25,7 +25,7 @@ import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
- * O simulado (Explorador, Construtor, Inventor, Arquiteto e Visionário) lido do conteúdo publicado (sem nada da correção): as
+ * O simulado (Explorador, Construtor, Inventor, Arquiteto, Visionário e Realizador) lido do conteúdo publicado (sem nada da correção): as
  * questões, os trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o
  * player e para os testes.
  */
@@ -83,7 +83,11 @@ export type Questao = Readonly<{
   estimativa?: readonly [string, string, string]
   /** Visionário, no item c: os rótulos e os exemplos das três partes (`partPrompts`). */
   partes?: readonly PromptDaParte[]
+  /** Realizador, na de escolha e na de número: "Ler em partes" (`config.readingParts`). */
+  leitura?: LeituraEmPartes
 }>
+/** "Ler em partes" (Realizador): o que a pessoa já sabe e o que a pergunta pede. */
+export type LeituraEmPartes = Readonly<{ sei: readonly string[]; pede: string }>
 /** O rótulo e o exemplo de uma parte do item c (Visionário, `config.partPrompts`). */
 export type PromptDaParte = Readonly<{ label: string; placeholder: string }>
 export type Trecho = Readonly<{ inicio: number; fim: number }>
@@ -117,9 +121,15 @@ function temaDo(statement: string | undefined): string | null {
 }
 
 /** As faixas com a 2ª fase em itens (a questão explicada é o item c). */
-const COM_ITENS = new Set(['inventor', 'arquiteto', 'visionario'])
+const COM_ITENS = new Set(['inventor', 'arquiteto', 'visionario', 'realizador'])
 /** As faixas cuja questão de escolha tem sempre cinco alternativas e a sexta, em branco. */
-const CINCO_ALTERNATIVAS = new Set(['construtor', 'inventor', 'arquiteto', 'visionario'])
+const CINCO_ALTERNATIVAS = new Set([
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+])
 
 /**
  * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
@@ -150,16 +160,18 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       // O teclado da tela só escreve inteiros.
       const formas = interaction.config.acceptedForms
       if (formas.length !== 1 || formas[0] !== 'integer') return null
+      const leitura = interaction.config.readingParts
       questoes.push({
         ...base,
         tipo: 'numero',
         alternativas: [],
         unidade: interaction.config.unit?.symbol ?? null,
+        ...(leitura ? { leitura: { sei: [...leitura.know], pede: leitura.asks } } : {}),
       })
       continue
     }
     if (interaction.kind === 'justification') {
-      // Só o Inventor, o Arquiteto e o Visionário têm a questão explicada (o item c da 2ª fase).
+      // Só do Inventor em diante há a questão explicada (o item c da 2ª fase ou da questão aberta).
       if (!COM_ITENS.has(content.ageBand ?? '')) return null
       const partes = interaction.config.partPrompts
       questoes.push({
@@ -192,12 +204,14 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     )
       return null
     const faixas = interaction.config.estimate?.bands
+    const leitura = interaction.config.readingParts
     questoes.push({
       ...base,
       tipo: 'escolha',
       alternativas,
       unidade: null,
       ...(faixas ? { estimativa: [faixas[0], faixas[1], faixas[2]] as const } : {}),
+      ...(leitura ? { leitura: { sei: [...leitura.know], pede: leitura.asks } } : {}),
     })
   }
   const lidas = COM_ITENS.has(content.ageBand ?? '') ? agruparItens(questoes) : questoes
@@ -380,6 +394,15 @@ export function consultadasGuardadas(simulado: Simulado, view: ActivityPlayerVie
   )
 }
 
+/** As questões em que usou a calculadora (Realizador), pelo apoio do servidor. */
+export function calculadorasGuardadas(simulado: Simulado, view: ActivityPlayerView): boolean[] {
+  return simulado.questoes.map(
+    (questao) =>
+      view.interactions?.find((item) => item.stepId === questao.stepId)?.support?.calculator ===
+      true,
+  )
+}
+
 /** Por que pulou cada questão (Visionário), pelo apoio do servidor; vale o mais novo. */
 export function motivosGuardados(
   simulado: Simulado,
@@ -524,9 +547,11 @@ export type Correcao = Readonly<{
   faixaCerta?: ActivityEstimateBand
   /** Visionário: o valor para mexer na correção (a conta é do core, `investigateActivity`). */
   investigue?: ActivityInvestigate
+  /** Realizador: "Onde isso aparece" (onde a conta aparece na vida). */
+  ondeAparece?: string
 }>
 
-const AULA = /^(?:explorador|construtor|inventor|arquiteto|visionario)-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor|inventor|arquiteto|visionario|realizador)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN
@@ -586,6 +611,7 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       ...(review?.comparison ? { comparacao: review.comparison } : {}),
       ...(review?.estimateBand !== undefined ? { faixaCerta: review.estimateBand } : {}),
       ...(review?.investigate ? { investigue: review.investigate } : {}),
+      ...(review?.whereItAppears ? { ondeAparece: review.whereItAppears } : {}),
     }
   })
 }

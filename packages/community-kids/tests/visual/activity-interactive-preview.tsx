@@ -179,10 +179,11 @@ function planoDaPrevia(attemptId: string) {
   let atual = {
     attemptId,
     strategy: 'two_passes' as 'order' | 'two_passes',
-    goalMinutes: 38 as 30 | 38 | 45,
+    goalMinutes: 38 as 0 | 30 | 38 | 45,
     shareProcess: false,
     shareLevel: null as 'done' | 'scores' | 'process' | null,
     todaySections: null as 1 | 2 | null,
+    calculator: null as 'on' | 'off' | null,
     updatedAt: new Date().toISOString(),
   }
   return {
@@ -203,7 +204,9 @@ function planoDaPrevia(attemptId: string) {
  * do Arquiteto: `?simulado=arquiteto/exemplo`, `arquiteto/exemplo-canguru`, `arquiteto/obmep-2-fase-1`,
  * …, com o plano da prova guardado só na memória da página. O do Visionário:
  * `?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva` (com o
- * plano do dia), `visionario/obmep-3-fase-1`, …, na casca do Arquiteto no modo Visionário. O
+ * plano do dia), `visionario/obmep-3-fase-1`, …, na casca do Arquiteto no modo Visionário. O do
+ * Realizador: `?simulado=realizador/exemplo` (e `realizador/exemplo-olimpica`, `realizador/intermediaria`
+ * …), com o plano na memória da página e sem os links do resumo (só a frase de "Só você"). O
  * "Treinar" vai a
  * `#jogo-NN` e o "Sair" a `#saiu`.
  */
@@ -236,7 +239,9 @@ function SimuladoPreview() {
         ? 'arquiteto'
         : prova.startsWith('visionario/')
           ? 'visionario'
-          : 'explorador'
+          : prova.startsWith('realizador/')
+            ? 'realizador'
+            : 'explorador'
   const tela =
     params.get('tela') === 'ficha' ? (
       <AberturaDoSimulado
@@ -261,11 +266,19 @@ function SimuladoPreview() {
         pularAbertura={params.has('pular')}
         treinos={async () => (faixa === 'explorador' ? JOGOS_DO_EXPLORADOR : JOGOS_DO_CONSTRUTOR)}
         midia={
-          faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario'
+          faixa === 'inventor' ||
+          faixa === 'arquiteto' ||
+          faixa === 'visionario' ||
+          faixa === 'realizador'
             ? midia
             : undefined
         }
-        plano={faixa === 'arquiteto' || faixa === 'visionario' ? plano : undefined}
+        plano={
+          faixa === 'arquiteto' || faixa === 'visionario' || faixa === 'realizador'
+            ? plano
+            : undefined
+        }
+        enderecoDoResumo={faixa === 'realizador' ? '#resumo' : undefined}
         gravarFala={params.has('fala')}
         abrirTreino={(href) => {
           location.hash = href

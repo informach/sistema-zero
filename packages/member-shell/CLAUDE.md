@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A casca do Realizador no player de prova (19/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'realizador', resumo?, enderecoDoResumo?, questaoAberta?,
+  origemDoLink?})` e `AberturaDoSimulado({faixa: 'realizador', rodape?})` abrem
+  `PlayerDoArquiteto({faixa: 'realizador'})`: o Visionário inteiro (`visionario` é verdadeiro também
+  no Realizador) mais as peças do canvas do Realizador (`gen-real/sim.py`, `discursiva.py`,
+  `resumo.py`). Arquivos: `modelo-realizador.tsx` (puro: `calcularExpressao` com vírgula, + − × ÷,
+  parênteses e %, o % depois de + ou − é do valor anterior; `teclarNaCalculadora`; os 13 cartões;
+  NBSP em `semQuebra`/`simuladoSemQuebra`, só nos textos da questão; metas `[0, 30, 45]`, a 38 do
+  servidor vira "Sem meta"; abertura, dicas, níveis do resumo, critérios da questão aberta),
+  `calculadora-realizador.tsx`, `pecas-realizador.tsx` (Ler em partes, a escolha da calculadora na
+  olímpica, Onde aparece, `QuemVeOSeuResumo` com o link, `DepoisDoResultado`),
+  `resumo-do-realizador.tsx` (as três vistas; `modo: 'link'` na página pública) e
+  `api-do-realizador.tsx` (`resumoDoSimulado`, `sondagemDoRealizador`).
+- A olímpica sai do TÍTULO (`ehProvaOlimpica`: OBMEP, Canguru ou "olímpica"): a família
+  `simulado-realizador:olimpica:…` não chega ao player. Com "Como na OBMEP" (`calculator: 'off'`), a
+  folha vira só "Consulta" e não há calculadora.
+- `useSimulado({comCalculadora})`: o "=" que dá conta com a questão na tela manda `calculator: true`
+  uma vez (como `consulted`), entra na chave do pedido.
+- Slots novos, todos opcionais (Arquiteto e Visionário iguais): `EscolhasDoPlano.metas/tituloDaMeta`,
+  `TelaPausaDoArquiteto.metas`, `TelaInicioDoArquiteto.rodape`, `TelaQuestaoDoArquiteto.partes`,
+  `TelaResultadoDoArquiteto.depois`, `depoisDoESe` nas duas correções, `realizador` na dos itens,
+  `FiguraDaQuestao.sobre/acoes`, `FolhaDeConsulta.titulo/aviso/avisoSobre/cartoes/calculadora`,
+  `BotaoDaConsulta.rotulo`, `Estimativa.titulo`, `GravadorDaFala.adulto`. `Meta` inclui o 0 e
+  `textosDaPausaDoArquiteto`/`planoEOQueAconteceu` escrevem "sem meta".
+- BFF (`routes/activity-player.ts`): `summary` (GET), `shareLinks` (GET; POST → 201 com o token),
+  `shareLink` (DELETE → 204), `placement` (GET, 404 = nunca fez; PUT estrito). Members:
+  `lookupAssessmentShare(token)` faz POST na rota pública com o token no CORPO.
+- Testes: `tests/realizador-simulado.test.ts` (modelo, provas do gerador, wrapper),
+  `tests/realizador-routes.test.ts` e `tests/fixtures/realizador-simulado-dom.fixture.tsx` sobre
+  `simuladoDoRealizadorDeTeste()` (as questões 1, 17 e 19 da `importacao/intermediaria.json`,
+  copiadas em `tests/fixtures/realizador-intermediaria-exemplo.v2.json`).
+
 ## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca)
 
 - `routes/guardian-studio-games.ts`: `createParentStudioGamesRoutes(session, gateway, 'pinta')` e

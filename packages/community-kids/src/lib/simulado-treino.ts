@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { PROVAS_DO_REALIZADOR, type ProvaDoRealizador } from '@/components/kids/realizador/provas'
 import { faiscaTrilha } from './faisca-biblioteca'
 
 type Buscar = (url: string, init?: RequestInit) => Promise<Response>
@@ -244,6 +245,55 @@ export async function jogosDoVisionarioBasico(
     ehItem: isVisionaryBasicItem,
     ehAcervo: isVisionaryBasicLibrary,
   })
+}
+
+/** O acervo do Básico do Realizador tem 200 atividades (10 páginas de 20); folga para mudanças. */
+const PAGINAS_DO_REALIZADOR = 14
+
+/**
+ * Os jogos do Básico do Realizador que a pessoa alcança, por JOGO (`jogo → mapa aberto no jogo`),
+ * para o "Treinar: jogo NN" da correção do simulado do Realizador (a casca leva a aula da questão
+ * ao jogo pela tabela `JOGO_DA_AULA_DO_REALIZADOR` do core). A biblioteca é a que o mapa reconhece
+ * como o Básico do Realizador (o nível `realizador-basico`, a biblioteca
+ * `matematica-realizador-basico`: o acervo inteiro com os ids e os títulos de
+ * `realizador-basico.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado = `{}`.
+ */
+export async function jogosDoRealizadorBasico(
+  buscar: Buscar = sessionFetch,
+): Promise<Readonly<Record<number, string>>> {
+  const { isRealizadorBasicItem, isRealizadorBasicLibrary } = await import(
+    '@/components/kids/construtor/matematica/catalogo-realizador'
+  )
+  return jogosDoBasicoPorJogo(buscar, {
+    nome: /realizador/i,
+    paginas: PAGINAS_DO_REALIZADOR,
+    ehItem: isRealizadorBasicItem,
+    ehAcervo: isRealizadorBasicLibrary,
+  })
+}
+
+/**
+ * A ficha de uma prova do Realizador (`/bibliotecas/atividade/<id>?revisao=…&biblioteca=…`): a
+ * biblioteca da prova no catálogo da pessoa (pelo mapa único `PROVAS_DO_REALIZADOR`) e a atividade
+ * dela (cada prova é uma biblioteca de uma atividade). Sem a biblioteca, ou com a rede caída: null.
+ */
+export async function fichaDaProvaDoRealizador(
+  prova: ProvaDoRealizador,
+  buscar: Buscar = sessionFetch,
+): Promise<string | null> {
+  const { titulo } = PROVAS_DO_REALIZADOR[prova]
+  const bibliotecas = await bibliotecasDaCrianca(buscar).catch(() => [])
+  const biblioteca = bibliotecas.find((b) => b.title === titulo)
+  if (!biblioteca) return null
+  const body = await pagina(
+    buscar,
+    `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(null)}`,
+    (b) => ActivityCataloguePageSchema.parse(b),
+  ).catch(() => null)
+  const atividade = body?.items[0]
+  return atividade
+    ? `/bibliotecas/atividade/${atividade.activityId}?revisao=${atividade.revisionId}&biblioteca=${biblioteca.libraryId}`
+    : null
 }
 
 /**

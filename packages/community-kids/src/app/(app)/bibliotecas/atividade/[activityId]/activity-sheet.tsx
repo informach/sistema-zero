@@ -33,6 +33,8 @@ import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
+import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
 import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
 import { SimuladoDoVisionarioNaFicha } from '@/components/kids/visionario/simulado-tela'
 import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
@@ -276,13 +278,15 @@ export function ActivitySheet(props: {
   const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
   const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
   const simuladoDoVisionario = sheet.variants.length <= 1 && ehSimuladoDoVisionario(content)
+  const simuladoDoRealizador = sheet.variants.length <= 1 && ehSimuladoDoRealizador(content)
   if (
     sheet.variants.length <= 1 &&
     (ehSimuladoDoExplorador(content) ||
       simuladoDoConstrutor ||
       simuladoDoInventor ||
       simuladoDoArquiteto ||
-      simuladoDoVisionario)
+      simuladoDoVisionario ||
+      simuladoDoRealizador)
   ) {
     const entregue = home.attempts.find(
       (attempt) =>
@@ -324,6 +328,13 @@ export function ActivitySheet(props: {
       />
     ) : simuladoDoArquiteto ? (
       <SimuladoDoArquitetoNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoRealizador ? (
+      <SimuladoDoRealizadorNaFicha
         content={content}
         acao={acao}
         mensagem={mensagem}

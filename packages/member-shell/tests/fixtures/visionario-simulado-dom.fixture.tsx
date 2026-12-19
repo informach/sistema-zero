@@ -67,6 +67,7 @@ function planoFalso(attemptId: string) {
     shareProcess: false,
     shareLevel: null,
     todaySections: null,
+    calculator: null,
     updatedAt: '2027-02-01T13:00:00.000Z',
   }
   let cair = false

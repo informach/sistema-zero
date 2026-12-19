@@ -23,6 +23,8 @@ export const proxy = createMemberProxy({
     '/atividades',
     // Bibliotecas de atividades (P1-11), dentro de Cursos.
     '/bibliotecas',
+    // A sondagem do Simulado do Realizador (antes de escolher a prova).
+    '/simulados',
     '/oficinas',
     '/perfil',
     '/meu-avatar',

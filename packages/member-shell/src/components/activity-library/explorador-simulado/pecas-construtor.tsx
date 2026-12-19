@@ -610,6 +610,8 @@ export function FiguraDaQuestao({
   retrato,
   comRabisco,
   largura,
+  sobre,
+  acoes,
 }: Readonly<{
   questao: Questao
   retrato: boolean
@@ -617,6 +619,10 @@ export function FiguraDaQuestao({
   comRabisco: boolean
   /** A largura máxima da moldura (532 na questão do computador, 440 na correção). */
   largura: number
+  /** Realizador: o que cobre a figura ("Ler em partes"), por cima do desenho e do rabisco. */
+  sobre?: ReactNode
+  /** Realizador: um botão a mais ao lado do "Rabiscar na figura". */
+  acoes?: ReactNode
 }>) {
   const [ativo, setAtivo] = useState(false)
   const [tracos, setTracos] = useState<Traco[]>([])
@@ -704,6 +710,7 @@ export function FiguraDaQuestao({
           ))}
         </svg>
       ) : null}
+      {sobre}
     </div>
   )
   if (!comRabisco) return moldura
@@ -737,6 +744,7 @@ export function FiguraDaQuestao({
           <IconeLapis />
           {ativo ? 'Parar de rabiscar' : 'Rabiscar na figura'}
         </button>
+        {acoes}
         {tracos.length ? (
           <button
             type="button"
@@ -758,7 +766,7 @@ export function FiguraDaQuestao({
             Apagar rabiscos
           </button>
         ) : null}
-        {retrato ? null : (
+        {retrato || acoes ? null : (
           <span style={{ fontSize: 14, fontWeight: 700, color: C.cinza }}>
             {ativo ? 'Risque por cima do desenho.' : 'Como o rascunho da prova de papel.'}
           </span>

@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Simulado do Realizador no Kids (19/12/2026)
+
+- `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,
+  modo `assessment` e `lerSimulado` não nulo (a família não chega ao conteúdo). Ramos depois dos do
+  Visionário: `SimuladoDoRealizadorNaTentativa` (plano, `resumoDoSimulado`, "Depois:" com o resumo
+  e, só na intermediária, a questão aberta) e `SimuladoDoRealizadorNaFicha` (com "Não sabe por onde
+  começar? Faça a sondagem").
+- `components/kids/realizador/provas.ts`: o mapa único `percurso → slug + título da biblioteca`. O
+  catálogo da pessoa não traz o slug: `fichaDaProvaDoRealizador` acha a biblioteca pelo título e
+  abre a atividade única dela; sem ela, a sondagem leva a `/trilhas`.
+- Páginas: `/bibliotecas/tentativa/[attemptId]/resumo` (o resumo da pessoa, com os links),
+  `/simulados/realizador` (a sondagem; `/simulados` entrou no `protectedPrefixes`) e a PÚBLICA
+  `/resumo/[token]` (fora do `(app)`, como `/validar`: noindex, `no-referrer`, token conferido pelo
+  `ASSESSMENT_SHARE_TOKEN_PATTERN`, lookup por POST pelo servidor, o mesmo 404 para token ruim,
+  vencido ou desfeito; 5xx vira recado). `robots.ts` libera `/resumo/` para o noindex ser lido.
+- BFF: `tentativas/[attemptId]/resumo`, `tentativas/[attemptId]/links` (+ `[linkId]`) e
+  `realizador/sondagem`.
+- Treinar: `jogosDoRealizadorBasico()` + `construtor/matematica/catalogo-realizador.ts`; `mapa.tsx`
+  manda `jogo` no `realizador-basico`, e o `jogos.js` dele chama `resumeGame`.
+- Prévia: `/?simulado=realizador/exemplo`, `realizador/exemplo-olimpica` e as provas do gerador.
+- Testes: `tests/realizador-simulado.test.ts`, `tests/simulado-realizador-tela.test.tsx` +
+  `fixtures/simulado-realizador.fixture.tsx` e `tests/realizador-resumo-publico.test.ts`.
+
 ## As marcas dos desenhos do Pinta (19/12/2026)
 
 Atalhos `api/criacoes/desenhos-do-pinta` (GET), `.../tirados` (POST) e `.../[markId]/resolver`
