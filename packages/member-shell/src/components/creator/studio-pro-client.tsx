@@ -6,7 +6,7 @@ import type { AiCreditsView } from '@sistemazero/core/ai-credits'
 // o comentário no `studio-full-client.tsx`. Aqui só orquestramos o editor PRO.
 import { StudioProEditor } from '@sistemazero/member-shell/components/studio/studio-pro-editor'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { avisarOJogo } from '../../lib/arquipelago-pro-mensagem'
 import {
   creationSourceFromServer,
