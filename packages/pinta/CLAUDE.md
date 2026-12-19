@@ -45,6 +45,18 @@ guarda 30 dias (o host, lote 2), nome novo só pelo Família. Só a Faísca muda
   `pedagogicalPresentationUi` (o cenário nasce `meu-cenario`).
 
 
+## A Faísca no celular (19/12/2026)
+
+O editor da Faísca (vetor e pixel, raiz `.pin-faisca[data-pin-faixa="faisca"]`) no celular: bloco
+"A Faísca no celular" no FIM do `pinta.css` (lá, sem avisos de especificidade). Em pé
+(< 48rem) empilha como o Explorador: a folha com altura própria (`clamp(16rem, min(52dvh, 100vw -
+1rem), 32rem)`), a raiz rola, a carta no fluxo acima da folha, cores e Zappy embaixo, e a barra
+com as ações em cima e o nome com o "Guardado" na linha de baixo. Deitado (altura < 35rem e largura
+de 48rem ou mais) ficam as três colunas, compactas e sem rolar (toque 48, trilho de 6rem, coluna
+de 11,5rem, carta no fluxo). Antes a folha sumia em pé (altura 0) e ficava com 135 px, coberta pela
+carta, deitado. Conferido no Chrome sem janela (390 x 844, 360 x 640 e 844 x 390), com um traço de
+dedo que desenha sem rolar a tela; não há teste automático de layout.
+
 ## Sem as "Dicas rápidas" de primeiro uso (18/12/2026)
 
 Decisão dela: a faixa de dicas que abria no editor mais atrapalhava. Saíram o `CoachMarks`, o
