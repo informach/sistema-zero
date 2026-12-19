@@ -182,7 +182,7 @@ export function ladrilhosDaCrianca(
   ).length
   const apoio: Record<ChildTab, string> = {
     semana: 'O que fez e contou',
-    criacoes: 'Desenhos e modelos 3D',
+    criacoes: 'Jogos, desenhos, modelos e ideias',
     limites: 'Tempo, aparelhos, conversas',
     autorizacoes:
       decisoes.state !== 'ok'
