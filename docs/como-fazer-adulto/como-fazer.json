@@ -255,6 +255,11 @@
             "id": "passo",
             "title": "Veja seu percurso",
             "body": "Volte a **Aprender** e abra **Seu percurso** para consultar seu progresso. Para acompanhar outro perfil, abra **Minha família** e escolha quem quer acompanhar."
+          },
+          {
+            "id": "acompanhar-jogos",
+            "title": "Converse sobre uma atividade disponível",
+            "body": "Nas ilhas de Computação da Faísca, deixe quem joga apontar e mova as peças se houver um pedido de ajuda. As estrelas contam rodadas concluídas. Na mostra de cinema do Realizador, pergunte qual plano suporta mais desistências e como pagar o aluguel se o dinheiro entrar depois."
           }
         ],
         "related": [

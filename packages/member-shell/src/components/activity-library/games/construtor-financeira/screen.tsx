@@ -22,6 +22,27 @@ export type FinanceEdition =
   | 'inventor'
   | 'inventor-intermediario'
   | 'inventor-avancado'
+const editions = {
+  basico: 'Construtor · Básico',
+  intermediario: 'Construtor · Intermediário',
+  avancado: 'Construtor · Avançado',
+  inventor: 'Inventor · Básico',
+  'inventor-intermediario': 'Inventor · Intermediário',
+  'inventor-avancado': 'Inventor · Avançado',
+  arquiteto: 'Arquiteto · Básico',
+  'arquiteto-intermediario': 'Arquiteto · Intermediário',
+  'arquiteto-avancado': 'Arquiteto · Avançado',
+  visionario: 'Visionário · Básico',
+  'visionario-intermediario': 'Visionário · Intermediário',
+  'visionario-avancado': 'Visionário · Avançado',
+  realizador: 'Realizador · Básico',
+  'realizador-intermediario': 'Realizador · Intermediário',
+  'realizador-avancado': 'Realizador · Avançado',
+} satisfies Record<FinanceEdition, string>
+function financeLabel(tier: FinanceEdition = 'basico') {
+  return `Educação financeira · ${editions[tier]}`
+}
+
 export type FinancePlay =
   | import('@sistemazero/core/activity-games/arquiteto-financas').VisionarioPlay
   | import('@sistemazero/core/activity-games/arquiteto-financas').RealizadorPlay
@@ -118,38 +139,7 @@ const Screen = lazy(async () => {
     return (
       <dialog
         ref={dialog}
-        aria-label={
-          tier === 'realizador-avancado'
-            ? 'Educação financeira · Realizador · Avançado'
-            : tier === 'realizador-intermediario'
-              ? 'Educação financeira · Realizador · Intermediário'
-              : tier === 'realizador'
-                ? 'Educação financeira · Realizador · Básico'
-                : tier === 'visionario-avancado'
-                  ? 'Educação financeira · Visionário · Avançado'
-                  : tier === 'visionario-intermediario'
-                    ? 'Educação financeira · Visionário · Intermediário'
-                    : tier === 'visionario'
-                      ? 'Educação financeira · Visionário · Básico'
-                      : tier === 'arquiteto-avancado'
-                        ? 'Educação financeira · Arquiteto · Avançado'
-                        : tier === 'arquiteto-intermediario'
-                          ? 'Educação financeira · Arquiteto · Intermediário'
-                          : tier === 'arquiteto'
-                            ? 'Educação financeira · Arquiteto · Básico'
-                            : tier === 'inventor-avancado'
-                              ? 'Educação financeira · Inventor · Avançado'
-                              : tier === 'inventor-intermediario'
-                                ? 'Educação financeira · Inventor · Intermediário'
-                                : tier === 'inventor'
-                                  ? 'Educação financeira · Inventor · Básico'
-                                  : 'Educação financeira · Construtor · ' +
-                                    (tier === 'avancado'
-                                      ? 'Avançado'
-                                      : tier === 'intermediario'
-                                        ? 'Intermediário'
-                                        : 'Básico')
-        }
+        aria-label={financeLabel(tier)}
         onCancel={(e) => e.preventDefault()}
         style={{
           position: 'fixed',

@@ -72,6 +72,14 @@ export default async function ComoFazerPage() {
             <ChameUmAdulto />
           </section>
           <DicaDeUso
+            titulo="Quero brincar nas ilhas"
+            passos={[
+              'Abra Aprender. Se aparecer Computação, abra a trilha e procure as ilhas.',
+              'Toque numa parada. Para ouvir de novo, toque em Ouvir.',
+              'Cada rodada que você termina vale uma estrela. Tente ganhar as três!',
+            ]}
+          />
+          <DicaDeUso
             titulo="Quero criar"
             passos={[
               'Abra Criar. Escolha o que quer fazer.',
@@ -211,14 +219,24 @@ export default async function ComoFazerPage() {
           actions={<ZappyOuvirButton textos={[title, copy.help]} />}
         />
         {band === 'realizador' ? (
-          <DicaDeUso
-            titulo="Como escolher um simulado de Matemática"
-            passos={[
-              'Em Aprender, abra a trilha de Matemática. Se o simulado estiver disponível, use a sondagem para escolher entre os percursos de base, intermediário e olímpico.',
-              'A sugestão não é uma nota. Você pode escolher outro percurso.',
-              'O resumo é privado. Se você gerar um link, qualquer pessoa com ele pode ver o que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use Desfazer o link.',
-            ]}
-          />
+          <>
+            <DicaDeUso
+              titulo="Como comparar planos para a mostra de cinema"
+              passos={[
+                'Se o Avançado de Educação financeira estiver disponível, abra a biblioteca e escolha Meu projeto.',
+                'Escolha a sala, o preço e a procura. Guarde o plano A. Mude uma escolha e guarde o plano B.',
+                'Em Comparar, reduza a procura. Qual plano ainda atinge a meta? Confira se há caixa para pagar o aluguel antes de receber as vendas.',
+              ]}
+            />
+            <DicaDeUso
+              titulo="Como escolher um simulado de Matemática"
+              passos={[
+                'Em Aprender, abra a trilha de Matemática. Se o simulado estiver disponível, use a sondagem para escolher entre os percursos de base, intermediário e olímpico.',
+                'A sugestão não é uma nota. Você pode escolher outro percurso.',
+                'O resumo é privado. Se você gerar um link, qualquer pessoa com ele pode ver o que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use Desfazer o link.',
+              ]}
+            />
+          </>
         ) : null}
         <div className="mt-6">
           <details open={!young}>

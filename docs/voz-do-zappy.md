@@ -12,8 +12,14 @@ antes de aproveitá-los. Quando falta uma fala ou o arquivo é de outra voz, o p
 pede o áudio atual a `POST /api/voz-zappy/falas`. O servidor consulta o R2 antes de
 sintetizar. Os trechos de textos longos respeitam o limite de 300 caracteres e
 seguem a ordem da leitura. Os limites de geração valem por perfil e por processo.
-Uma falha mantém o texto disponível. A narração automática não troca para a voz
-do navegador.
+Uma falha mantém o texto disponível. Em produção a narração automática não
+troca para a voz do navegador.
+
+**Contingência temporária em staging** • Os layouts do Kids e do Família habilitam
+a voz em português do navegador quando a fila do Zappy está incompleta antes de
+começar a reprodução. Uma fila já iniciada não troca de voz. Depois da reposição
+da cota, desative a opção `fallbackNavegador` nos dois layouts e confira o cache
+e uma fala nova. A autorização de voz da sessão continua obrigatória.
 
 Em staging, Admin, Kids e Família precisam de `ELEVENLABS_API_KEY` e acesso ao
 mesmo armazenamento de mídia. Use referência protegida para a chave. Para validar,

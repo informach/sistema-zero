@@ -1,5 +1,7 @@
 # Faísca
 
+[Computação · Básico](computacao/bibliotecas/README.md) reúne seis jogos em três ilhas. Nas 18 rodadas, a criança organiza passos, experimenta o que liga e desliga e decide quando pedir ajuda para compartilhar uma foto fictícia.
+
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 5 a 6 anos, com apostila predominantemente visual, prática oral e concreta em três dificuldades e desafio de compreensão.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).

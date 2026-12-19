@@ -23,7 +23,7 @@ As respostas passam pelo avaliador de ordenação ou escolha da revisão publica
 
 ## Manutenção
 
-O [roteiro](../../../../../packages/community-kids/public/computacao-faisca/roteiro.json) alimenta as cenas e a geração dos dois arquivos. Ao alterar falas, conferir também o índice de intervalos em bytes de falas.json e os trechos de áudio em falas.bin. Os identificadores das etapas e alternativas devem permanecer estáveis na mesma revisão.
+O [roteiro](../../../../../packages/community-kids/public/computacao-faisca/roteiro.json) alimenta as cenas e a geração dos dois arquivos. O mapa abre sem baixar áudio. A janela do Kids confere cada frase contra o roteiro e os controles do jogo e chama a [narração do Zappy](../../../../voz-do-zappy.md). Ao alterar as falas, teste **Ouvir**, **Parar**, o destaque das peças, a troca de rodada e a abertura sem serviço de voz. Os identificadores das etapas e alternativas devem permanecer estáveis na mesma revisão.
 
 Na raiz do repositório, executar
 

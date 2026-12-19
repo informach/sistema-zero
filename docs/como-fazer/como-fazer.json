@@ -533,6 +533,16 @@
             "body": "Procure a mesma trilha em **Aprender**. Se uma etapa estiver fechada, confira o que falta para abrir."
           },
           {
+            "id": "ilhas",
+            "title": "Nas ilhas de Computação da Faísca",
+            "body": "Se as ilhas aparecerem na sua trilha, escolha uma parada. Clique em **Ouvir** para escutar a instrução. Cada rodada concluída vale uma estrela."
+          },
+          {
+            "id": "cinema",
+            "title": "Na mostra de cinema do Realizador",
+            "body": "Se tiver acesso ao Avançado de Educação financeira, abra **Meu projeto**. Guarde dois planos diferentes e escolha **Comparar**. Teste o que acontece se menos pessoas vierem."
+          },
+          {
             "id": "simulado",
             "title": "Se você está na faixa Realizador",
             "body": "Na trilha de Matemática, a sondagem do simulado ajuda você a escolher o percurso. O resumo é privado. Se você gerar um link, qualquer pessoa com esse link poderá ver as informações que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use **Desfazer o link**."

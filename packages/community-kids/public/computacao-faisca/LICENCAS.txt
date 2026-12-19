@@ -1,5 +1,3 @@
-Narração sintética em português gerada com Piper pt_BR-faber-medium.
-
 Lucide
 ISC License
 
