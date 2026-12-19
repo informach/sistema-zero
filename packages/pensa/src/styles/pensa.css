@@ -6044,6 +6044,71 @@
   }
 }
 
+/* No celular, os botões de áudio e de fechar não disputam a linha com a pergunta. */
+@media (max-width: 720px) {
+  .pensa-planner .pz-fx-dialog {
+    padding: 18px 14px 24px;
+    gap: 16px;
+  }
+  .pensa-planner .pz-fx-dialog__head {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .pensa-planner .pz-fx-dialog__head .pz-fx-dialog__title {
+    order: 1;
+    flex: 1 0 100%;
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+  .pensa-planner .pz-fx-dialog__head--ask .pz-fx-zappy-img {
+    width: 60px;
+    height: 60px;
+  }
+  .pensa-planner .pz-fx-dialog--actions .pz-fx-acts__who {
+    order: 1;
+    width: 54px;
+    height: 54px;
+  }
+  .pensa-planner .pz-fx-dialog--actions .pz-fx-dialog__title {
+    flex-basis: 66%;
+  }
+  .pensa-planner .pz-fx-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  .pensa-planner .pz-fx-fig__name {
+    font-size: 19px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .pensa-planner .pz-fx-dots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pensa-planner .pz-fx-story__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pensa-planner .pz-fx-story__nav .pz-fx-btn,
+  .pensa-planner .pz-fx-dialog__foot .pz-fx-btn {
+    padding-inline: 12px;
+    white-space: normal;
+    font-size: 19px;
+  }
+}
+@media (max-width: 520px) {
+  .pensa-planner .pz-fx-bridge__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 6px;
+  }
+  .pensa-planner .pz-fx-bridge__caption {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* A passagem entre editores (canvas "Estados da Faísca, parte 2"): indo e não deu. */
 .pensa-planner .pz-fx-passagem {
   display: flex;
