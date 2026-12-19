@@ -1,8 +1,8 @@
 # Matemática olímpica do Sistema Zero
 
-Preparação Canguru, OBMEP e Mirim, organizada por perfil pedagógico e publicada no staging para homologação. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
+Preparação Canguru, OBMEP e Mirim, organizada por perfil pedagógico para homologação em staging. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
 
-Na [matriz de trilhas do staging](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abrir a linha Matemática e escolher a faixa. Os itens dão acesso ao curso e ao teste das bibliotecas. Pais e educadores têm formações separadas. [Recibos do cadastro](pesquisa/cadastro-staging.json), [publicação em staging](pesquisa/PUBLICACAO-STAGING.md) e [procedimento de cadastro](producao/CADASTRO-STAGING.md). Vídeos e voz definitiva continuam em produção; as aulas em vídeo continuam em produção.
+Na [matriz de trilhas do staging](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abrir a linha Matemática e escolher a faixa. Os itens dão acesso ao curso e ao teste das bibliotecas. Pais e educadores têm formações separadas. [Recibos do cadastro](pesquisa/cadastro-staging.json), [publicação em staging](pesquisa/PUBLICACAO-STAGING.md) e [procedimento de cadastro](producao/CADASTRO-STAGING.md). Os recibos documentam versões anteriores. Para confirmar uma atualização, confira a revisão publicada de cada item no Admin e abra o percurso como aluno. Os vídeos finais continuam em produção.
 
 O conteúdo completo de ensino foi escrito para os vídeos. A prática principal acontece no computador, nas bibliotecas interativas. Apostilas e cadernos PDF/Word são apoios opcionais de consulta e impressão; a trilha não exige papel.
 
@@ -23,9 +23,9 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 ## O que foi preparado
 
 - Nove cursos, 253 aulas e 1214 partes de vídeo com fala completa planejada.
-- 21 bibliotecas por faixa e dificuldade: 622 atividades existentes e 2190 novas, sendo 2169 questões e 21 oficinas de peças. As questões incluem variantes de famílias; não são 2169 estratégias diferentes.
-- 311 das atividades existentes são laboratórios interativos; as outras 311 compõem o acervo de perguntas.
-- 16 simulados autorais com 306 questões, gabaritos separados e percursos por matrícula. Faísca tem avaliação formativa de base.
+- As sete trilhas de alunos do [catálogo de staging](producao/catalogo-staging.json) selecionam 21 bibliotecas de prática com 2.616 atividades. Faísca tem 39, Explorador 54, Construtor 359, Inventor 494, Arquiteto 558, Visionário 614 e Realizador 498.
+- As mesmas trilhas selecionam 25 simulados, com 526 etapas no total. Uma questão discursiva pode ocupar várias etapas. Faísca tem avaliação formativa de base. O [Realizador](../realizador/matematica-olimpica/trilha.md) tem seis simulados. As adaptações antigas fora das trilhas não entram nessa contagem.
+- O [validador nativo](producao/validar-nativo.ts) confere os manifestos das trilhas e também as 21 oficinas avulsas. Elas já estão incluídas na prática e não devem ser importadas em duplicidade.
 - 33 pares de documentos Word/PDF, com apostilas, cadernos de prática, resoluções e simulados. As questões novas têm versão digital principal e versão de apoio para impressão; os laboratórios e as peças são praticados na plataforma.
 - 253 ilustrações de aula e imagens de apoio a questões; Dedé e Debinha oficiais no Faísca e uma referência de evolução adolescente/adulta.
 - Quatro laboratórios HTML locais e 21 oficinas já no formato nativo de peças, incluídas nas bibliotecas.
@@ -51,7 +51,7 @@ A matriz do programa agrupa itens relacionados e preserva a cumulatividade. As l
 
 ## Produção e integração
 
-O conteúdo, os roteiros e os arquivos são locais. O avatar docente continua a definir entre Helena e Júlio. Os vídeos e os áudios ElevenLabs não foram gerados; a prévia HTML usa voz do navegador. Catálogos, bibliotecas e trilhas foram publicados em staging pelas APIs oficiais. Os simulados não têm dificuldade ou corte calibrados com alunos.
+O conteúdo, os roteiros e os arquivos são locais. O avatar docente continua a definir entre Helena e Júlio. Os vídeos e os áudios ElevenLabs não foram gerados; a prévia HTML usa voz do navegador. O deploy da aplicação não importa os manifestos nem publica aulas. A homologação requer as APIs oficiais e a conferência da matriz. Os simulados não têm dificuldade ou corte calibrados com alunos.
 
 [Orientações para produção, importação e validação](PRODUCAO-E-VALIDACAO.md). As fontes tipográficas estão em `assets/fontes/`; o PDF incorpora fontes. Para manter a mesma tipografia ao editar Word, disponibilizar as fontes do pacote no computador de edição.
 

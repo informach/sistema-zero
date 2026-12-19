@@ -1,7 +1,4 @@
-import {
-  ASSESSMENT_PLAN_DEFAULT,
-  REALIZADOR_SIMULADO_FAMILY_PREFIX,
-} from '@sistemazero/core/activity-learning'
+import { ASSESSMENT_PLAN_DEFAULT } from '@sistemazero/core/activity-learning'
 import { ValidationError } from '@sistemazero/core/errors'
 import { and, eq, sql } from 'drizzle-orm'
 import { ActivityAssessmentPlanClosedError } from '../../../domain/activity-attempts/activity-assessment-plan.errors'
@@ -14,6 +11,7 @@ import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { realizadorAttempt } from './realizador-attempt'
 import { activityAssessmentPlans, activityAttempts } from './schema'
 
 const OPEN_STATES = ['created', 'in_progress', 'paused', 'ready_for_review']
@@ -72,11 +70,7 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
             mode: sql<string | null>`${activityAttempts.policy}->>'interactionMode'`,
             // A prova do Realizador (a família da revisão fixada): só ela aceita "sem meta" e a
             // escolha da calculadora.
-            realizador: sql<boolean>`exists (select 1 from members.activity_revisions r
-              cross join lateral jsonb_array_elements(r.content->'variants') v
-              cross join lateral jsonb_array_elements(v->'steps') s
-              where r.id=${activityAttempts.revisionId} and v->>'id'=${activityAttempts.variantId}::text
-                and starts_with(s->'learning'->>'problemFamilyKey', ${REALIZADOR_SIMULADO_FAMILY_PREFIX}))`,
+            realizador: realizadorAttempt,
           })
           .from(activityAttempts)
           .where(eq(activityAttempts.id, command.attemptId))

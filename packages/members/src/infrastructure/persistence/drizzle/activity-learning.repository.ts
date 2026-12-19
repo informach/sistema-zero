@@ -13,13 +13,15 @@ import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { Database } from './db'
 
+import { realizadorVariant } from './realizador-attempt'
+
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 const instant = (column: ReturnType<typeof sql>) =>
   sql`to_char(${column} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 
 /** Only pinned, own attempts. A saved answer and an adult demo are not an observation. */
-function scoped(profileId: string) {
+function scoped(profileId: string, audience: 'learner' | 'guardian' = 'learner') {
   return sql`scoped as materialized (
     select a.*, r.title, r.number as revision_number, r.content->'learning' as learning, v as variant,
       coalesce(v->'interactionPolicy'->>'mode','mastery') as mode
@@ -28,6 +30,7 @@ function scoped(profileId: string) {
     cross join lateral jsonb_array_elements(r.content->'variants') v
     where a.profile_id=${profileId}::uuid and v->>'id'=a.variant_id::text
       and r.content->'learning'->>'sourceNamespace' is not null
+      ${audience === 'guardian' ? sql`and not ${realizadorVariant(sql`v`)}` : sql``}
   )`
 }
 
@@ -161,7 +164,7 @@ export class DrizzleActivityLearningRepository {
   ) {
     await budget()
     const rows = await tx.execute<Record<string, unknown>>(sql`
-      with ${scoped(profileId)}, events as (
+      with ${scoped(profileId, audience)}, events as (
         select a.learning->>'sourceNamespace' as namespace,
           s->'learning'->>'skillKey' as skill,
           s->'learning'->>'sourceItemId' as item,
@@ -181,9 +184,7 @@ export class DrizzleActivityLearningRepository {
           ${
             audience === 'guardian'
               ? sql`and not exists (select 1 from members.activity_assessment_plans p
-                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')
-                and not exists (select 1 from jsonb_array_elements(a.variant->'steps') rs
-                  where starts_with(rs->'learning'->>'problemFamilyKey', ${REALIZADOR_SIMULADO_FAMILY_PREFIX}))`
+                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')`
               : sql``
           }
       ), responses as (
@@ -247,7 +248,7 @@ export class DrizzleActivityLearningRepository {
       .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
     await budget()
     const history = await tx.execute<Record<string, unknown>>(sql`
-      with ${scoped(profileId)}, page as (
+      with ${scoped(profileId, audience)}, page as (
         select * from scoped a where a.mode='assessment'
         and ${query.before ? sql`(a.started_at,a.id)<(${query.before}::timestamptz,${query.beforeId}::uuid)` : sql`true`}
         order by a.started_at desc,a.id desc limit 21

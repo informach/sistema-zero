@@ -99,7 +99,9 @@ describe('aviso temporário por visita da criança', () => {
 
   it('oferece ajuda sem impedir continuar a aula', () => {
     render(notice())
-    const link = screen.getByRole('link', { name: 'Conhecer o Como fazer' })
+    expect(screen.getByText(/Abra Aprender e escolha uma trilha/)).toBeTruthy()
+    expect(screen.getByText(/Em Criar/)).toBeTruthy()
+    const link = screen.getByRole('link', { name: 'Abrir a ajuda' })
     expect(link.getAttribute('href')).toBe('/como-fazer')
     // Testa a dispensa; a navegação é responsabilidade do Link do Next.
     link.addEventListener('click', (event) => event.preventDefault(), { once: true })

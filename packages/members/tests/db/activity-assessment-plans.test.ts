@@ -286,6 +286,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
   test('Realizador: sem meta, o resumo só da pessoa, o link e a sondagem', async () => {
     const kid = h.child()
     const { view } = await start(kid, 'realizador')
+    expect(await itemOf(kid)).toBeUndefined()
     expect((await plan(kid, view, { goalMinutes: 0 })).status).toBe(200)
     // Sem meta e a calculadora só valem no Realizador.
     const outra = await start(h.child(), 'visionario')
@@ -316,7 +317,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       ).status,
     ).toBe(404)
 
-    const headers = { ...h.studentHeaders(kid), 'x-auth-profile-name': 'Ana%20Paula' }
+    const headers: Record<string, string> = {
+      ...h.studentHeaders(kid),
+      'x-auth-profile-name': 'Ana%20Paula',
+    }
     const created = await h.call(
       headers,
       'POST',
@@ -331,7 +335,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       .where(eq(activityAssessmentShareLinks.id, link.id))
     expect(row?.tokenHash).not.toBe(link.token)
     expect(row?.firstName).toBe('Ana')
-    const publico = { 'x-internal-token': headers['x-internal-token'] ?? '' }
+    const publico = {
+      'content-type': 'application/json',
+      'x-internal-token': headers['x-internal-token'] ?? '',
+    }
     const shared = await h.call(publico, 'POST', '/members/public/assessment-shares/lookup', {
       token: link.token,
     })

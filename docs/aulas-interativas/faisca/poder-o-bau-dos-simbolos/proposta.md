@@ -27,7 +27,7 @@ lembrar **até onde a sequência chegou** no Farol 2D; na **aula 2** reconstrói
 segundo. Cada símbolo pergunta "é a minha vez?" comparando o passo; se não for, a tentativa volta
 ao começo.
 
-Fontes conferidas: [currículo editorial, posto Faísca](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json)
+Fontes conferidas: [histórico da configuração de trilhas](../../../jornada-criador-seed.md)
 (Poder 4: "Estado que registra uma ordem"; pré-requisito: "Evento, comparação e memória";
 aplicação: "Abrir um baú ao tocar três símbolos na ordem correta"; critério: "A ordem correta abre;
 uma ordem diferente reinicia a tentativa"), [diretrizes pedagógicas](../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md)

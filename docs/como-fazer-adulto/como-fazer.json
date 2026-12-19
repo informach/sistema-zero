@@ -71,8 +71,8 @@
       "collection": "primeiros-passos",
       "position": 0,
       "draft": {
-        "title": "Como continuar o seu curso de onde parou",
-        "summary": "No Início, use o botão de continuar e volte para a aula e a parte em que você parou.",
+        "title": "Como continuar um curso",
+        "summary": "Retome uma aula pelo Início ou encontre o curso em Aprender.",
         "keywords": [
           "continuar",
           "onde parei",
@@ -91,30 +91,17 @@
           {
             "id": "inicio",
             "title": "Abra o Início",
-            "body": "Clique em **Início**, no menu. No alto da página, a frase “Sua próxima aula é a…” diz o número e o nome da aula em que você vai continuar.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-continuar-o-curso/inicio-92f076f2bea4eb8e.webp",
-            "imageAlt": "Página Início com a saudação, a frase Sua próxima aula é a 2 e o item Início marcado no menu da esquerda."
+            "body": "Procure a aula que começou. Se ela aparecer, use a opção de continuar."
           },
           {
-            "id": "continuar",
-            "title": "Clique para continuar",
-            "body": "No cartão da próxima aula, clique em **Continuar a aula**, seguido do número da aula. A aula abre e mostra a parte em que você parou.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-continuar-o-curso/continuar-241d9f0a230c6596.webp",
-            "imageAlt": "Cartão da próxima aula no Início, com a capa do curso, a barra de progresso e o botão amarelo Continuar a aula 2 destacado."
+            "id": "curso",
+            "title": "Encontre outro curso",
+            "body": "Em **Aprender**, escolha **Cursos e trilhas**. Digite parte do nome em **Buscar curso**."
           },
           {
-            "id": "cursos",
-            "title": "Ou escolha pelo curso",
-            "body": "Mais abaixo, em **Seus cursos**, clique em **Continuar** no cartão do curso que você quer. Na página do curso, o botão **Continuar de onde parei** leva para a próxima aula.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-continuar-o-curso/cursos-c35a40bcd6fdb8be.webp",
-            "imageAlt": "Seção Seus cursos do Início com o cartão do curso Cadê Todo Mundo? e o botão Continuar destacado."
-          },
-          {
-            "id": "lista",
-            "title": "Veja as outras aulas",
-            "body": "Para escolher outra aula, clique em **Ver todas as aulas**. A aula marcada com **Continue aqui** é a próxima, e as aulas com cadeado abrem quando a anterior for concluída.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-continuar-o-curso/lista-1f60b643b0aead36.webp",
-            "imageAlt": "Página do curso com a lista de aulas por módulo, a aula marcada Continue aqui e uma aula com cadeado e o aviso Abre quando a anterior for concluída."
+            "id": "aula",
+            "title": "Retome a aula",
+            "body": "Abra o curso e escolha uma aula disponível. Para cursos do Kids, use o perfil de quem vai estudar."
           }
         ],
         "related": ["aula-abrir-e-passar-de-secao", "aula-usar-o-indice", "primeiros-menu-do-alto"]
@@ -125,8 +112,8 @@
       "collection": "primeiros-passos",
       "position": 1,
       "draft": {
-        "title": "Como andar pelo menu da plataforma",
-        "summary": "Saiba o que fica em Início, Cursos, Criar, Oficinas, Comunidade e Ajuda, no menu da esquerda ou nas abas do celular, e onde estão os Recados e o seu perfil.",
+        "title": "Como usar o menu do Sistema Zero Família",
+        "summary": "Encontre o que fazer para você e o que acompanhar em família.",
         "keywords": [
           "menu",
           "barra",
@@ -150,38 +137,23 @@
         "steps": [
           {
             "id": "destinos",
-            "title": "Conheça os seis destinos",
-            "body": "No computador, o menu fica à esquerda da tela: **Início**, **Cursos**, **Criar**, **Oficinas**, **Comunidade** e **Ajuda**. Clique em um deles para abrir a página, e o item da página em que você está fica marcado com uma faixa amarela.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-menu-do-alto/destinos-095b2733da9994cb.webp",
-            "imageAlt": "Menu escuro da esquerda com a logo, os seis destinos com ícone e texto e o item Início marcado com a faixa amarela."
+            "title": "Escolha por onde começar",
+            "body": "Em **Início**, veja o que pode retomar. No celular, procure também **Mais** para encontrar as outras opções."
           },
           {
             "id": "o-que-tem",
-            "title": "Saiba o que tem em cada um",
-            "body": "Em **Cursos** ficam a **Jornada do Criador**, com as etapas e o seu próximo passo, e a lista **Todos os cursos**. Em **Criar** ficam as ferramentas, como o Estúdio e o Pinta. Em **Oficinas** ficam os encontros ao vivo, e em **Ajuda**, os tutoriais e o atendimento da equipe.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-menu-do-alto/o-que-tem-7789d550b570afea.webp",
-            "imageAlt": "Página Cursos aberta pelo menu da esquerda, com o item Cursos marcado, a linha de etapas da Jornada do Criador e o cartão do próximo passo."
+            "title": "Aprenda e crie",
+            "body": "Em **Aprender** ficam cursos, trilhas, bibliotecas, oficinas, certificados e seu percurso. Em **Criar**, abra as ferramentas disponíveis. Em **Comunidade**, conheça as publicações."
           },
           {
-            "id": "recados",
-            "title": "Encontre os Recados",
-            "body": "Logo abaixo dos seis destinos fica **Recados**, com as respostas da equipe. Quando há mensagem nova, aparece ao lado o número de recados novos.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-menu-do-alto/recados-cacc8928208b2fd7.webp",
-            "imageAlt": "Item Recados no menu da esquerda, abaixo de Ajuda, com o selo amarelo de 2 recados novos destacado."
+            "id": "familia",
+            "title": "Acompanhe sua família",
+            "body": "Abra **Minha família** para escolher um perfil e conferir o que você pode acompanhar. Para autorizar um navegador, escolha **Acesso nos aparelhos** no cartão desse perfil."
           },
           {
             "id": "perfil",
-            "title": "Abra o menu do perfil",
-            "body": "No pé do menu fica o cartão com a sua foto, o seu nome e a sua etapa. Clique nele para ver **Seu progresso**, **Meu avatar 3D**, **Meu espaço 3D**, **Meu perfil**, **Compras e assinatura** e **Sair**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-menu-do-alto/perfil-455a6a7c71ab6451.webp",
-            "imageAlt": "Menu do perfil aberto para cima a partir do cartão da pessoa no pé do menu da esquerda, com Seu progresso, Meu avatar 3D, Meu espaço 3D, Meu perfil, Compras e assinatura e Sair."
-          },
-          {
-            "id": "tela-menor",
-            "title": "No celular, use as abas de baixo",
-            "body": "No celular e no tablet, o menu vira abas na parte de baixo da tela: **Início**, **Cursos**, **Criar**, **Comunidade** e **Mais**. Em **Mais** ficam **Oficinas ao vivo**, **Recados**, **Seu progresso**, **Ajuda**, **Meu perfil**, **Meu avatar 3D**, **Meu espaço 3D** e **Compras e assinatura**. No alto, o envelope abre os Recados e a sua foto abre o menu do perfil.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-menu-do-alto/tela-menor-358a425de9a8cc6b.webp",
-            "imageAlt": "Tela do celular com as abas Início, Cursos, Criar, Comunidade e Mais embaixo e o painel Mais aberto com a lista dos outros destinos."
+            "title": "Encontre os ajustes e o suporte",
+            "body": "Em **Conta**, confira seus dados e preferências. Em **Ajuda**, procure um passo a passo. As respostas da equipe às dúvidas de aula chegam nos **Recados**."
           }
         ],
         "related": [
@@ -196,8 +168,8 @@
       "collection": "primeiros-passos",
       "position": 2,
       "draft": {
-        "title": "Como ver o seu progresso",
-        "summary": "Abra Seu progresso para ver o seu XP, a sequência de dias, a jornada, as missões e as conquistas.",
+        "title": "Como acompanhar seu progresso",
+        "summary": "Veja seu próprio histórico de estudo no Família.",
         "keywords": [
           "progresso",
           "xp",
@@ -224,45 +196,18 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra Seu progresso",
-            "body": "No computador, clique no cartão com a sua foto, no pé do menu, e depois em **Seu progresso**. No celular, clique em **Mais** e depois em **Seu progresso**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/abrir-5431a7d1cb7053b3.webp",
-            "imageAlt": "Menu do perfil aberto no pé do menu da esquerda, com o item Seu progresso e a linha de XP e sequência destacados."
+            "title": "Abra Seu percurso",
+            "body": "Em **Aprender**, escolha **Seu percurso**. Os dados são do perfil que está estudando."
           },
           {
-            "id": "numeros",
-            "title": "Confira os números",
-            "body": "No alto aparecem **Experiência**, com os seus pontos de XP, **Sequência**, em dias, e **Ranking geral**, com a sua posição. Quando a sua conta tem moedas, aparece também **Moedas**. Clique em **Ranking geral** para ver o ranking e a liga da semana.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/numeros-08b11e85c6b56944.webp",
-            "imageAlt": "Faixa escura de Seu progresso com os quadros Experiência, Sequência, Moedas e Ranking geral."
+            "id": "ler",
+            "title": "Confira o histórico",
+            "body": "Veja suas atividades e os resultados disponíveis. Se o ranking aguarda a conferência do histórico, você pode continuar estudando."
           },
           {
-            "id": "jornada",
-            "title": "Veja a sua jornada",
-            "body": "Logo abaixo fica **Sua jornada**, com a linha das etapas até a **Lenda**. A etapa marcada com **Você está aqui** é a atual. As etapas em cinza, com cadeado, abrem quando você concluir a anterior. No cartão **Seu próximo passo**, clique em **Ver a etapa** para ver tudo o que a etapa pede.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/jornada-56574ccd3cd1ba52.webp",
-            "imageAlt": "Bloco Sua jornada com a linha de etapas, o selo Você está aqui na etapa atual, as etapas seguintes em cinza com cadeado e o cartão Seu próximo passo com o botão Ver a etapa destacado."
-          },
-          {
-            "id": "missoes",
-            "title": "Resgate as missões",
-            "body": "Em **Missões**, as missões ficam separadas em **Diárias**, **Semanais** e **Mensais**, cada uma com a barra do quanto já foi feito. Quando uma fica pronta, clique em **Resgatar** para receber o XP e as moedas.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/missoes-9c73a28c6507e798.webp",
-            "imageAlt": "Seção Missões com as colunas Diárias, Semanais e Mensais, cada missão com a barra do quanto já foi feito."
-          },
-          {
-            "id": "conquistas",
-            "title": "Veja as conquistas",
-            "body": "Em **Conquistas** ficam as que você já ganhou, com a data, e as que ainda faltam, marcadas com **Ainda não conquistada**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/conquistas-38ab4d374099ca6b.webp",
-            "imageAlt": "Seção Conquistas com cartões conquistados, com a data, e cartões apagados com Ainda não conquistada."
-          },
-          {
-            "id": "pausa",
-            "title": "Programe uma pausa, se precisar",
-            "body": "Em **Sua sequência**, na parte **Programar uma pausa**, escolha o **Início da pausa** e o **Fim da pausa** e clique em **Programar pausa**. Durante a pausa, a sequência não se perde, e **Encerrar pausa** termina a pausa antes da data.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ver-o-progresso/pausa-4382bf8a8255d4cf.webp",
-            "imageAlt": "Cartão Sua sequência com os campos Início da pausa e Fim da pausa preenchidos e o botão Programar pausa destacado."
+            "id": "voltar",
+            "title": "Escolha a próxima atividade",
+            "body": "Volte a **Aprender**. Entre em **Cursos e trilhas** para retomar o curso ou abra **Bibliotecas de atividades** para praticar."
           }
         ],
         "related": [
@@ -278,8 +223,8 @@
       "collection": "primeiros-passos",
       "position": 3,
       "draft": {
-        "title": "Como seguir a Jornada do Criador",
-        "summary": "Veja em que etapa você está, qual é o próximo curso e o que cada etapa pede.",
+        "title": "Como escolher e seguir uma trilha",
+        "summary": "Veja as trilhas disponíveis em Aprender e escolha uma etapa.",
         "keywords": [
           "jornada",
           "jornada do criador",
@@ -298,36 +243,18 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Veja onde você está",
-            "body": "Clique em **Cursos**, no menu. No alto fica a **Jornada do Criador**, com a linha das etapas até a **Lenda**. A etapa marcada com **Você está aqui** é a sua.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-seguir-a-jornada/abrir-6aaee85f3d023bba.webp",
-            "imageAlt": "Página Cursos com a Jornada do Criador, a linha de etapas e o selo Você está aqui na etapa atual."
-          },
-          {
-            "id": "passo",
-            "title": "Siga o próximo passo",
-            "body": "No cartão **Seu próximo passo**, logo abaixo, aparece o curso que você pode fazer agora. Clique em **Começar** ou **Continuar** para abri-lo.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-seguir-a-jornada/passo-1132f2b4209b4eea.webp",
-            "imageAlt": "Cartão Seu próximo passo da Jornada do Criador, com a etapa atual e os selos Cursos da trilha, Missão e Poder."
+            "title": "Abra Aprender",
+            "body": "Em **Cursos e trilhas**, encontre a trilha de seu interesse e escolha **Ver trilha**."
           },
           {
             "id": "etapa",
-            "title": "Abra a etapa",
-            "body": "Clique em **Ver a etapa** para ver tudo o que ela pede: os **Cursos da trilha**, a **Missão** e os **Poderes**. O quadro **Para concluir a etapa** mostra o que você já fez.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-seguir-a-jornada/etapa-6c38880ea9b5c671.webp",
-            "imageAlt": "Página da etapa com o quadro Para concluir a etapa destacado, ao lado do nome da etapa."
+            "title": "Escolha uma etapa",
+            "body": "Abra uma etapa disponível e siga as instruções da aula ou atividade. As trilhas sugeridas ajudam a escolher por onde começar."
           },
           {
-            "id": "ordem",
-            "title": "Entenda a ordem",
-            "body": "Primeiro vem o curso 2D da trilha e depois o 3D. A missão, os Poderes e os **Extras** abrem depois dos dois cursos da trilha. Os Extras não contam para concluir a etapa."
-          },
-          {
-            "id": "fechada",
-            "title": "Etapas fechadas",
-            "body": "As etapas em cinza, com cadeado, ainda não abriram. Elas abrem quando você concluir a etapa anterior. Para ver a jornada também em Seu progresso, clique em **Ver seu progresso**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-seguir-a-jornada/fechada-8a9f5ad3e7170978.webp",
-            "imageAlt": "Linha de etapas da Jornada do Criador com as etapas seguintes em cinza e com cadeado."
+            "id": "passo",
+            "title": "Veja seu percurso",
+            "body": "Volte a **Aprender** e abra **Seu percurso** para consultar seu progresso. Para acompanhar outro perfil, abra **Minha família** e escolha quem quer acompanhar."
           }
         ],
         "related": [
@@ -534,9 +461,7 @@
           {
             "id": "curso",
             "title": "Abra o curso",
-            "body": "Clique em **Cursos**, no menu, e abra o curso na lista **Todos os cursos**, mais abaixo na página. Você também pode clicar em **Continuar** no cartão do curso, no **Início**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/aula-abrir-e-passar-de-secao/curso-10a8f543c4510230.webp",
-            "imageAlt": "Lista Todos os cursos da página Cursos com o cartão do curso Cadê Todo Mundo? e o selo Liberado para você."
+            "body": "Abra **Aprender** e escolha **Cursos e trilhas**. Use **Buscar curso** para encontrar o curso pelo nome."
           },
           {
             "id": "aula",
@@ -3251,9 +3176,8 @@
         "steps": [
           {
             "id": "preparar",
-            "title": "Prepare o computador",
-            "body": "Use um computador com Chrome ou Edge e, se puder, um fone de ouvido. O fone evita que o som da turma volte pelo microfone.",
-            "imageAlt": "Lista do que preparar para a oficina, com Um computador com Chrome ou Edge e Um fone de ouvido."
+            "title": "Abra Oficinas ao vivo",
+            "body": "Em **Aprender**, escolha **Oficinas ao vivo**. Abra o encontro disponível para você."
           },
           {
             "id": "abrir",
@@ -3305,9 +3229,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra as oficinas",
-            "body": "Clique em **Oficinas**, no menu, e desça até **Já aconteceram**.",
-            "imageAlt": "Página Oficinas com a seção Já aconteceram e os encontros passados."
+            "title": "Procure a oficina",
+            "body": "Em **Aprender**, abra **Oficinas ao vivo** e procure o encontro que já aconteceu."
           },
           {
             "id": "prazo",
@@ -3362,10 +3285,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra o ranking",
-            "body": "Clique em **Comunidade**, no menu, e no cartão **Ranking e liga**, com o link **Ver o ranking**. Em **Seu progresso**, o quadro **Ranking geral** leva ao mesmo lugar.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-ranking-e-liga/abrir-2085e5d5ac56e3e5.webp",
-            "imageAlt": "Página Comunidade com o cartão Ranking e liga destacado."
+            "title": "Encontre o ranking",
+            "body": "Abra **Comunidade** e procure o link para o ranking, quando disponível."
           },
           {
             "id": "geral",
@@ -3527,10 +3448,8 @@
         "steps": [
           {
             "id": "perfil",
-            "title": "Abra Meu perfil",
-            "body": "Clique no cartão com a sua foto, no pé do menu, e depois em **Meu perfil**. Na lista ao lado das partes da página, clique em **Senha**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-trocar-a-senha/perfil-7f8315b053bc4658.webp",
-            "imageAlt": "Página Meu perfil com a lista Avatar, Dados pessoais, Cor da plataforma, Na comunidade e Senha, e o item Senha destacado."
+            "title": "Abra Senha",
+            "body": "Abra **Conta** e escolha **Senha**. Se não lembrar a senha atual, use a recuperação na entrada."
           },
           {
             "id": "preencher",
@@ -3580,10 +3499,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra os dados pessoais",
-            "body": "Abra **Meu perfil**, pelo cartão com a sua foto no pé do menu, e clique em **Dados pessoais**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-mudar-nome-e-telefone/abrir-1b31535b944150e1.webp",
-            "imageAlt": "Página Meu perfil com o item Dados pessoais destacado na lista das partes."
+            "title": "Abra Dados pessoais",
+            "body": "Em **Conta**, abra **Dados pessoais** e confira quais dados podem ser alterados."
           },
           {
             "id": "editar",
@@ -3641,10 +3558,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra a cor da plataforma",
-            "body": "Abra **Meu perfil**, pelo cartão com a sua foto no pé do menu, e clique em **Cor da plataforma**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-escolher-a-cor/abrir-aea779d83f717da9.webp",
-            "imageAlt": "Página Meu perfil com o item Cor da plataforma destacado na lista das partes."
+            "title": "Abra Cor da plataforma",
+            "body": "Em **Conta**, abra **Cor da plataforma**."
           },
           {
             "id": "escolher",
@@ -3695,10 +3610,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra o avatar",
-            "body": "Clique no cartão com a sua foto, no pé do menu, e depois em **Meu avatar 3D**. Em **Meu perfil**, o botão **Criar meu avatar** (ou **Editar meu avatar**) leva ao mesmo lugar.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-montar-o-avatar/abrir-1ab7e111d7736337.webp",
-            "imageAlt": "Menu do perfil aberto com o item Meu avatar 3D destacado."
+            "title": "Abra seu avatar",
+            "body": "Abra **Conta**. No cartão com o seu nome, escolha **Criar meu avatar** ou **Editar meu avatar**."
           },
           {
             "id": "escolher",
@@ -3818,9 +3731,8 @@
         "steps": [
           {
             "id": "abrir",
-            "title": "Abra Créditos e voz",
-            "body": "Abra **Meu perfil** e clique em **Créditos e voz**. Essa parte aparece quando o Zappy, o tutor do Estúdio, já está liberado na sua jornada. Na página **Criar**, o link **Quanto resta de créditos** leva ao mesmo lugar.",
-            "imageAlt": "Página Meu perfil com o item Créditos e voz destacado na lista das partes."
+            "title": "Confira seus créditos",
+            "body": "Em **Conta**, procure a opção de créditos e voz, quando disponível para você."
           },
           {
             "id": "ler",

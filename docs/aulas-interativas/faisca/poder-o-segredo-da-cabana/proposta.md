@@ -21,7 +21,7 @@ instrução. O curso conta como **um** Poder, com as duas aulas concluídas.
 Farol, a porta perguntava uma coisa só (`temChave`). Aqui uma segunda porta pergunta duas
 (`temChave` **e** `temEmblema`), e só abre quando as duas são verdadeiras.
 
-Fontes conferidas: [currículo editorial, posto Faísca](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json)
+Fontes conferidas: [histórico da configuração de trilhas](../../../jornada-criador-seed.md)
 (Poder 2: "Combinar duas informações com E"; pré-requisito: "Variável booleana e Se/senão";
 aplicação: "Criar uma segunda porta que exige chave e emblema"; critério: "Nenhum item ou apenas
 um mantém a porta fechada; os dois abrem"), [diretrizes pedagógicas](../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md)

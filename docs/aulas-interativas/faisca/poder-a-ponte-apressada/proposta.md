@@ -25,7 +25,7 @@ concluídas.
 hora de um encontro ou de uma tecla. Agora um acontecimento deixa um estado **temporário**: a
 alavanca baixa a ponte, e a ponte sobe sozinha depois de alguns segundos, sem a criança mandar.
 
-Fontes conferidas: [currículo editorial, posto Faísca](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json)
+Fontes conferidas: [histórico da configuração de trilhas](../../../jornada-criador-seed.md)
 (Poder 3: "Relógio e estado temporário"; pré-requisito: "Evento e decisão"; aplicação: "Acionar
 uma ponte que fecha depois de alguns segundos"; critério: "Abre no acionamento, fecha após o
 intervalo e pode ser acionada outra vez"), [diretrizes pedagógicas](../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md)

@@ -38,9 +38,12 @@ describe('ajuda para entrar, antes do login', () => {
     expect(screen.getByRole('link', { name: 'Esqueci minha senha' }).getAttribute('href')).toBe(
       'https://familia.example/esqueci-senha',
     )
-    const order = ['Minha família', 'Acesso nos aparelhos', 'Autorizar aparelho'].map((label) =>
-      text.indexOf(label),
-    )
+    const order = [
+      'Minha família',
+      'Acesso nos aparelhos',
+      'Autorizar aparelho',
+      'Gerar código',
+    ].map((label) => text.indexOf(label))
     expect(order.every((index) => index >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
     expect(text).not.toContain('Na Área dos pais')

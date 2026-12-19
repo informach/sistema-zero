@@ -43,7 +43,9 @@ export default function EntryHelpPage() {
           )}
           . Entre lá com o seu e-mail e, em <strong>Minha família</strong>, clique em{' '}
           <strong>Acesso nos aparelhos</strong> no cartão da criança e depois em{' '}
-          <strong>Autorizar aparelho</strong>.
+          <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em{' '}
+          <strong>Gerar código</strong>. Digite o código no Kids, no navegador que a criança vai
+          usar.
         </p>
       </section>
       <details className={ITEM}>

@@ -1,5 +1,7 @@
 # Matemática publicada em staging
 
+> Registro histórico. Os totais e as revisões abaixo correspondem ao lote daquele cadastro. Consulte o [catálogo de trabalho](../README.md) para conferir mudanças posteriores.
+
 A titular autorizou a publicação para homologação. O cadastro foi publicado pelas APIs oficiais, com a conta administrativa real e sem alterações em produção.
 
 Na [matriz de trilhas](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abra a linha **Matemática** e escolha a faixa. Os links **Abrir curso e aulas** e **Testar atividades da biblioteca** permitem conferir os materiais e experimentar as atividades. Responsáveis e educadores têm formações separadas.

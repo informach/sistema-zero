@@ -93,27 +93,27 @@ export function childWelcomeSteps(input: ChildWelcomeInput): readonly GuideWelco
     {
       id: 'aulas',
       emoji: '🧭',
-      text: 'Para encontrar os cursos, clique em Cursos. Assista, jogue, crie e conclua cada aula.',
+      text: 'Abra Aprender e escolha uma trilha. Lá ficam as aulas e as atividades.',
     },
     {
       id: 'xp',
       emoji: '⚡',
-      text: 'Cada aula te dá XP e mantém o seu foguinho aceso mais um dia.',
+      text: 'XP são pontos que você pode ganhar ao estudar.',
     },
     {
       id: 'criar',
       emoji: '🎮',
-      text: 'No Estúdio você monta os seus próprios jogos, do seu jeito.',
+      text: 'Abra Criar para ver suas ferramentas. O Pinta é para desenhar e o Estúdio é para criar jogos.',
     },
     {
       id: 'mural',
       emoji: '🌟',
-      text: 'Publique o seu jogo no Mural e a turma inteira pode jogar.',
+      text: 'Se o Mural aparecer para você, explore as criações da turma. Compartilhar é opcional.',
     },
     {
       id: 'jornada',
       emoji: '🗺️',
-      text: 'Cada aventura que você termina fica marcada na sua trilha, em Trilhas.',
+      text: 'Para continuar, volte à sua trilha em Aprender.',
     },
     // A biblioteca de ajuda (26/09/2026): consulta, não onboarding. O guia só aponta a porta.
     {
