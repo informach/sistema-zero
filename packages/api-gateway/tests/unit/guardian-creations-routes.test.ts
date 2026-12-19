@@ -70,3 +70,29 @@ test('o lado da criança: a criança lê e confirma; o suporte só lê; o crach�
   expect(kidsMayAccess(school, list, 'GET', ID)).toBe(false)
   expect(kidsMayAccess(school, ack, 'POST', ID)).toBe(false)
 })
+
+test('os jogos do Estúdio (18/12/2026): o responsável pela sessão dele, a criança só as marcas', () => {
+  const games = `/members/parents/children/${ID}/studio-games`
+  for (const [method, path, id] of [
+    ['GET', games, 'members-guardian-studio-games'],
+    ['POST', `${games}/praia/restore`, 'members-guardian-studio-game-restore'],
+    ['PUT', `${games}/nave/name`, 'members-guardian-studio-game-name'],
+    ['DELETE', `${games}/nave/name`, 'members-guardian-studio-game-name'],
+    ['GET', '/members/studio-game-marks', 'members-studio-game-marks-get'],
+    ['POST', '/members/studio-game-marks/removed', 'members-studio-game-marks-removed'],
+    ['POST', `/members/studio-game-marks/${DROP}/resolve`, 'members-studio-game-mark-resolve'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id]).toEqual([method, path, id])
+    expect(route?.transforms).toEqual(reference?.transforms)
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  for (const claim of [student, support, school]) {
+    expect(kidsMayAccess(claim, games, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${games}/praia/restore`, 'POST', ID)).toBe(false)
+  }
+  expect(kidsMayAccess(student, '/members/studio-game-marks', 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, '/members/studio-game-marks/removed', 'POST', ID)).toBe(true)
+  expect(kidsMayAccess(support, '/members/studio-game-marks/removed', 'POST', ID)).toBe(false)
+  expect(kidsMayAccess(school, '/members/studio-game-marks', 'GET', ID)).toBe(false)
+})

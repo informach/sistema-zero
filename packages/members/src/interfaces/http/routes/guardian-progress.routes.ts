@@ -8,6 +8,7 @@ import type { GetGuardianDashboardService } from '../../../application/guardians
 import type { GetGuardianGamesService } from '../../../application/guardians/get-guardian-games.service'
 import type { GetGuardianLessonNotesService } from '../../../application/guardians/get-guardian-lesson-notes.service'
 import type { GuardianCreationsService } from '../../../application/guardians/guardian-creations.service'
+import type { GuardianStudioGamesService } from '../../../application/guardians/guardian-studio-games.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 import { resolveParentActor } from '../parent-actor'
@@ -26,12 +27,22 @@ export function guardianProgressRoutes(deps: {
     GuardianCreationsService,
     'list' | 'download' | 'drops' | 'createDrop' | 'cancelDrop'
   >
+  /** Os jogos do Estúdio: os tirados, o trazer de volta e o nome novo (18/12/2026). */
+  studioGames?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   internalToken: string | undefined
 }) {
   const creations = () => {
     if (!deps.creations) throw new ParentAuthorityUnavailableError()
     return deps.creations
   }
+  const studioGames = () => {
+    if (!deps.studioGames) throw new ParentAuthorityUnavailableError()
+    return deps.studioGames
+  }
+  const gameParams = t.Object({
+    profileId: t.String({ format: 'uuid' }),
+    gameId: t.String({ pattern: GUARDIAN_CREATION_ITEM_ID_PATTERN }),
+  })
   const noQuery = (request: Request, message: string) => {
     if (new URL(request.url).searchParams.size > 0) throw new ValidationError(message)
   }
@@ -115,6 +126,55 @@ export function guardianProgressRoutes(deps: {
       )
       // Criações na área do responsável (16/12/2026): a lista e a baixa com `read_progress`; o
       // "Trazer arquivo para a criança" com `manage_consents`. A chave do arquivo vai só ao BFF.
+      // Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): a lista com
+      // `read_progress`; trazer de volta e o nome novo com `manage_consents`. O adulto nunca grava
+      // nas criações da criança: o nome novo espera o aparelho dela.
+      .get(
+        '/members/parents/children/:profileId/studio-games',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta dos jogos não aceita filtros.')
+          return studioGames().list(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/studio-games/:gameId/restore',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Trazer de volta não aceita filtros.')
+          return studioGames().restore(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      .put(
+        '/members/parents/children/:profileId/studio-games/:gameId/name',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O nome novo não aceita filtros.')
+          return studioGames().rename(actor, params.profileId, params.gameId, body)
+        },
+        {
+          params: gameParams,
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            { name: t.String({ minLength: 1, maxLength: 200 }) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/studio-games/:gameId/name',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Desistir do nome não aceita filtros.')
+          return studioGames().cancelRename(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
       .get(
         '/members/parents/children/:profileId/creations/:tool',
         ({ headers, params, request }) => {

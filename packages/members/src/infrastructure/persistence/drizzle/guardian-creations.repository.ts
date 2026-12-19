@@ -1,12 +1,13 @@
 import { PINTA_PALETTE_LIBRARY_ITEM_ID } from '@sistemazero/core/creations'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
-import { and, asc, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, ne, sql } from 'drizzle-orm'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import {
   CreationDropSoDaCriancaError,
   GuardianCreationDropInvalidError,
   GuardianCreationDropsFullError,
+  StudioGameRemovedFullError,
 } from '../../../domain/guardians/guardian-creations.errors'
 import type {
   GuardianCreationDropRepository,
@@ -14,6 +15,9 @@ import type {
   GuardianCreationFile,
   GuardianCreationRow,
   GuardianCreationsReader,
+  GuardianReadableTool,
+  StudioGameMarkRow,
+  StudioGameMarksRepository,
 } from '../../../domain/ports/guardian-creations.port'
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import { subjectClosedSql } from './creation-history-import-skips'
@@ -23,7 +27,7 @@ import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
-import { guardianCreationDrops } from './schema'
+import { guardianCreationDrops, studioGameMarks } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -70,7 +74,7 @@ async function openLearnerProfile(tx: Tx, profileId: string): Promise<LearningSt
 function whereAlive(
   selection: CreationSqlStoreSelection,
   profileId: string,
-  tool: GuardianCreationTool,
+  tool: GuardianReadableTool,
 ) {
   const c = selection.tables.creations
   return and(
@@ -112,7 +116,7 @@ export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
     )
   }
 
-  list(profileId: string, tool: GuardianCreationTool, limit: number) {
+  list(profileId: string, tool: GuardianReadableTool, limit: number) {
     return this.read(profileId, async (tx, selection): Promise<GuardianCreationRow[]> => {
       const c = selection.tables.creations
       return tx
@@ -132,7 +136,27 @@ export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
     })
   }
 
-  item(profileId: string, tool: GuardianCreationTool, itemId: string) {
+  items(profileId: string, tool: GuardianReadableTool, itemIds: readonly string[]) {
+    if (itemIds.length === 0) return Promise.resolve([] as GuardianCreationRow[])
+    return this.read(profileId, async (tx, selection): Promise<GuardianCreationRow[]> => {
+      const c = selection.tables.creations
+      return tx
+        .select({
+          itemId: c.itemId,
+          name: c.name,
+          kind: c.kind,
+          itemUpdatedAt: c.itemUpdatedAt,
+          bytes: c.bytes,
+          formatVersion: c.formatVersion,
+          thumb: c.thumb,
+        })
+        .from(c)
+        .where(and(whereAlive(selection, profileId, tool), inArray(c.itemId, [...itemIds])))
+        .orderBy(desc(c.itemUpdatedAt), desc(c.itemId))
+    })
+  }
+
+  item(profileId: string, tool: GuardianReadableTool, itemId: string) {
     return this.read(profileId, async (tx, selection): Promise<GuardianCreationFile | null> => {
       const c = selection.tables.creations
       const [row] = await tx
@@ -311,6 +335,237 @@ export class DrizzleGuardianCreationDropRepository implements GuardianCreationDr
           )
           .limit(1)
         return done?.status === 'imported' ? { state: 'already' as const } : null
+      },
+    )
+  }
+}
+
+const markColumns = {
+  id: studioGameMarks.id,
+  profileId: studioGameMarks.profileId,
+  itemId: studioGameMarks.itemId,
+  kind: studioGameMarks.kind,
+  name: studioGameMarks.name,
+  createdAt: studioGameMarks.createdAt,
+}
+
+const markLock = (profileId: string) =>
+  sql`select pg_advisory_xact_lock(hashtextextended(${`studio-game-marks:${profileId}`}, 0))`
+
+/**
+ * As marcas dos jogos do Estúdio (`studio_game_marks`, 18/12/2026). Como os envios: o responsável
+ * lê e grava pela autorização do serviço, com a cerca do perfil; a criança passa pelo contexto
+ * qualificado da sessão dela. Uma marca aberta por perfil, jogo e tipo (o índice único parcial),
+ * e as gravações do perfil passam pela mesma trava.
+ */
+export class DrizzleStudioGameMarksRepository implements StudioGameMarksRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  private openOn(tx: Tx, profileId: string) {
+    return tx
+      .select(markColumns)
+      .from(studioGameMarks)
+      .where(and(eq(studioGameMarks.profileId, profileId), isNull(studioGameMarks.resolvedAt)))
+      .orderBy(desc(studioGameMarks.createdAt), desc(studioGameMarks.id))
+  }
+
+  open(profileId: string) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(
+        async (tx) => {
+          await openLearnerProfile(tx, profileId)
+          return (await this.openOn(tx, profileId)) as StudioGameMarkRow[]
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      ),
+    )
+  }
+
+  restore(profileId: string, itemId: string, since: Date, at: Date) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, profileId)
+        await tx.execute(markLock(profileId))
+        const rows = await tx
+          .update(studioGameMarks)
+          .set({ resolvedAt: at, resolution: 'restored' })
+          .where(
+            and(
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.itemId, itemId),
+              eq(studioGameMarks.kind, 'removed'),
+              isNull(studioGameMarks.resolvedAt),
+              gt(studioGameMarks.createdAt, since),
+            ),
+          )
+          .returning({ id: studioGameMarks.id })
+        return rows.length > 0
+      }),
+    )
+  }
+
+  rename(input: Parameters<StudioGameMarksRepository['rename']>[0]) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, input.profileId)
+        await tx.execute(markLock(input.profileId))
+        await tx
+          .update(studioGameMarks)
+          .set({ resolvedAt: input.at, resolution: 'replaced' })
+          .where(
+            and(
+              eq(studioGameMarks.profileId, input.profileId),
+              eq(studioGameMarks.itemId, input.itemId),
+              eq(studioGameMarks.kind, 'rename'),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+        const [row] = await tx
+          .insert(studioGameMarks)
+          .values({
+            id: input.id,
+            profileId: input.profileId,
+            itemId: input.itemId,
+            kind: 'rename',
+            name: input.name,
+            createdBy: input.createdBy,
+            createdAt: input.at,
+          })
+          .returning(markColumns)
+        if (!row) throw new Error('O nome novo não foi gravado.')
+        return row as StudioGameMarkRow
+      }),
+    )
+  }
+
+  cancelRename(profileId: string, itemId: string, at: Date) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, profileId)
+        await tx.execute(markLock(profileId))
+        const rows = await tx
+          .update(studioGameMarks)
+          .set({ resolvedAt: at, resolution: 'canceled' })
+          .where(
+            and(
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.itemId, itemId),
+              eq(studioGameMarks.kind, 'rename'),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+          .returning({ id: studioGameMarks.id })
+        return rows.length > 0
+      }),
+    )
+  }
+
+  openForChild(context: Parameters<StudioGameMarksRepository['openForChild']>[0]) {
+    return withLearningStorageRead(this.db, context, this.clock, async (tx, identity, budget) => {
+      if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
+      await budget()
+      return (await this.openOn(tx, identity.profileId)) as StudioGameMarkRow[]
+    })
+  }
+
+  removeForChild(
+    context: Parameters<StudioGameMarksRepository['removeForChild']>[0],
+    input: { id: string; itemId: string; name: string },
+    max: number,
+  ) {
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, at, budget) => {
+        if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
+        const profileId = identity.profileId
+        await budget()
+        await tx.execute(markLock(profileId))
+        await budget()
+        const [already] = await tx
+          .select(markColumns)
+          .from(studioGameMarks)
+          .where(
+            and(
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.itemId, input.itemId),
+              eq(studioGameMarks.kind, 'removed'),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+          .limit(1)
+        if (already) return already as StudioGameMarkRow
+        await budget()
+        const [count] = await tx
+          .select({ n: sql<number>`count(*)::int` })
+          .from(studioGameMarks)
+          .where(
+            and(
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.kind, 'removed'),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+        if ((count?.n ?? 0) >= max) throw new StudioGameRemovedFullError(max)
+        await budget()
+        const [row] = await tx
+          .insert(studioGameMarks)
+          .values({
+            id: input.id,
+            profileId,
+            itemId: input.itemId,
+            kind: 'removed',
+            name: input.name,
+            createdBy: profileId,
+            createdAt: at,
+          })
+          .returning(markColumns)
+        if (!row) throw new Error('A marca do jogo tirado não foi gravada.')
+        return row as StudioGameMarkRow
+      },
+    )
+  }
+
+  resolveForChild(
+    context: Parameters<StudioGameMarksRepository['resolveForChild']>[0],
+    markId: string,
+    resolution: 'deleted' | 'applied',
+  ) {
+    const kind = resolution === 'deleted' ? 'removed' : 'rename'
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, at, budget): Promise<'resolved' | 'already' | null> => {
+        if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
+        const profileId = identity.profileId
+        await budget()
+        await tx.execute(markLock(profileId))
+        await budget()
+        const rows = await tx
+          .update(studioGameMarks)
+          .set({ resolvedAt: at, resolution })
+          .where(
+            and(
+              eq(studioGameMarks.id, markId),
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.kind, kind),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+          .returning({ id: studioGameMarks.id })
+        if (rows.length > 0) return 'resolved'
+        await budget()
+        const [done] = await tx
+          .select({ resolution: studioGameMarks.resolution })
+          .from(studioGameMarks)
+          .where(and(eq(studioGameMarks.id, markId), eq(studioGameMarks.profileId, profileId)))
+          .limit(1)
+        return done?.resolution === resolution ? 'already' : null
       },
     )
   }

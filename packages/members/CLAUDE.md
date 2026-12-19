@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os jogos do Estúdio na área do responsável (18/12/2026, galeria do Estúdio da Faísca, migration 0340)
+
+Decisões dela: o "Tirar daqui" da criança ESCONDE o jogo (uma marca), o responsável pode "Trazer
+de volta" por 30 dias (o mesmo jogo reaparece) e só depois o aparelho da criança apaga de vez; o
+nome novo que o responsável escolhe vale na próxima vez que a criança abrir o Estúdio (o aparelho
+dela renomeia como dona: o adulto nunca grava nas criações da criança).
+- **Tabela** `studio_game_marks` (0340, gerada): id, perfil, `item_id` (o id do projeto), `kind`
+  (`removed`, que a criança grava; `rename`, que o responsável grava), `name` (o nome quando saiu ou
+  o nome novo, até 60 no `rename`), `created_by`, datas e `resolution` (`restored`/`deleted` no
+  `removed`; `applied`/`replaced`/`canceled` no `rename`, CHECK). Uma marca ABERTA por perfil, jogo
+  e tipo (índice único parcial), gravações do perfil sob a trava `studio-game-marks:<perfil>`.
+  Contrato: `@sistemazero/core/parent-controls/guardian-studio-games`.
+- **Responsável** (`GuardianStudioGamesService`, rotas em `guardian-progress.routes.ts`):
+  `GET /members/parents/children/:profileId/studio-games` (`read_progress`: os jogos vivos do
+  Estúdio sem os tirados, com `pendingName`, e os tirados dos últimos 30 dias com `expiresAt`; o
+  leitor das criações aceita `studio` e ganhou `items(ids)` para os tirados fora dos 60 mais novos),
+  `POST …/studio-games/:gameId/restore` e `PUT|DELETE …/studio-games/:gameId/name`
+  (`manage_consents`). Trazer de volta depois dos 30 dias e mudar o nome de um tirado = 404
+  `STUDIO_GAME_MARK_NOT_FOUND`; nome vazio 400 `STUDIO_GAME_NAME_INVALID`.
+- **Criança** (`StudioGameMarksService`, em `creation-drops.routes.ts`, a mesma conferência da
+  sessão dos envios): `GET /members/studio-game-marks`, `POST /members/studio-game-marks/removed`
+  (`{itemId, name}`; repetir devolve a marca aberta; até 200 abertas, 409
+  `STUDIO_GAME_REMOVED_FULL`) e `POST /members/studio-game-marks/:markId/resolve`
+  (`{resolution: 'deleted'|'applied'}`, repetir é aceito). Quem apaga de vez e quem renomeia é o
+  aparelho (o host do Estúdio); o servidor não apaga o jogo.
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v16`; ⚠️ a chave
+  `studio_game_marks` só entra no recibo quando havia marca) e na purga (por perfil e por
+  `created_by` da conta purgada); na junção fica em S, com os jogos.
+- Testes: `tests/unit/guardian-studio-games.test.ts`, o caso novo de
+  `tests/integration/guardian-creations-routes.test.ts` e as coberturas de exclusão e junção.
+
 ## O plano da prova e o processo privado do Simulado do Arquiteto (18/12/2026, migration 0339)
 
 Decisão da dona: o processo da prova do Arquiteto (como a criança conferiu cada resposta, o que riscou

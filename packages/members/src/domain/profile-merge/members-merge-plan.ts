@@ -272,6 +272,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   // Os arquivos que o responsável mandou ficam com o arquivo, que está na pasta de S
   // (`creations/<S>/envios-do-responsavel/`); o pendente que S não trouxe o responsável manda de novo.
   { table: 'guardian_creation_drops', owner: 'profile' },
+  // As marcas dos jogos do Estúdio ficam com os jogos de que falam, que ficam em S.
+  { table: 'studio_game_marks', owner: 'profile' },
   // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
   // rodada em F grava o dela.
   { table: 'studio_student_test_runs', owner: 'subject' },

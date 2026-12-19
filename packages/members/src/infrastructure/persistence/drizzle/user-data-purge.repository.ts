@@ -101,6 +101,7 @@ import {
   studioBlockGrants,
   studioBuilderJobs,
   studioBuilderProjectDeletions,
+  studioGameMarks,
   studioLessonBindings,
   studioSealedHeads,
   studioSealedObjects,
@@ -474,6 +475,13 @@ export class DrizzleUserDataPurgeRepository
             inArray(guardianCreationDrops.profileId, userIds),
             eq(guardianCreationDrops.createdBy, accountId),
           ),
+        )
+      // As marcas dos jogos do Estúdio das crianças da conta e os nomes novos que esta conta pediu
+      // como responsável (o nome é autoria do adulto).
+      await tx
+        .delete(studioGameMarks)
+        .where(
+          or(inArray(studioGameMarks.profileId, userIds), eq(studioGameMarks.createdBy, accountId)),
         )
       // A nota do item c da 2ª fase da OBMEP: a das crianças da conta e a que esta conta deu como
       // responsável (a nota é autoria do adulto).

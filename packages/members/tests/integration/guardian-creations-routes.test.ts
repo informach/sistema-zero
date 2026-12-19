@@ -40,6 +40,12 @@ function fixture() {
         createDrop: record('createDrop', { id: 'x' }),
         cancelDrop: record('cancelDrop', { id: 'x', canceled: true, key: 'k' }),
       } as never,
+      studioGames: {
+        list: record('games', { profileId, items: [], removed: [] }),
+        restore: record('restore', { id: 'praia', restored: true }),
+        rename: record('rename', { id: 'nave', pendingName: 'Foguete' }),
+        cancelRename: record('cancelRename', { id: 'nave', pendingName: null }),
+      } as never,
     },
   })
   const call = (
@@ -177,4 +183,21 @@ test('o lado da criança: só o perfil na própria sessão; o adulto e o suporte
     ).status,
   ).toBe(400)
   expect(calls).toEqual([])
+})
+
+test('os jogos do Estúdio: lista, trazer de volta e nome novo chegam ao serviço (18/12/2026)', async () => {
+  const ctx = fixture()
+  expect((await ctx.call('GET', '/studio-games')).status).toBe(200)
+  expect((await ctx.call('POST', '/studio-games/praia/restore')).status).toBe(200)
+  expect((await ctx.call('PUT', '/studio-games/nave/name', { name: 'Foguete' })).status).toBe(200)
+  expect((await ctx.call('DELETE', '/studio-games/nave/name')).status).toBe(200)
+  expect((await ctx.call('PUT', '/studio-games/nave/name', { name: '' })).status).toBe(400)
+  expect((await ctx.call('POST', '/studio-games/a%20b/restore')).status).toBe(400)
+  const actor = { userId, sessionId }
+  expect(ctx.calls).toEqual([
+    { op: 'games', args: [actor, profileId] },
+    { op: 'restore', args: [actor, profileId, 'praia'] },
+    { op: 'rename', args: [actor, profileId, 'nave', { name: 'Foguete' }] },
+    { op: 'cancelRename', args: [actor, profileId, 'nave'] },
+  ])
 })

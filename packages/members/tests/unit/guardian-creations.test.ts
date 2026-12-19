@@ -36,6 +36,11 @@ class InMemoryCreations implements GuardianCreationsReader {
       .sort((a, b) => b.itemUpdatedAt.getTime() - a.itemUpdatedAt.getTime())
       .slice(0, limit)
   }
+  async items(profileId: string, tool: GuardianCreationTool, itemIds: readonly string[]) {
+    return this.rows.filter(
+      (row) => row.profileId === profileId && row.tool === tool && itemIds.includes(row.itemId),
+    )
+  }
   async item(profileId: string, tool: GuardianCreationTool, itemId: string) {
     return (
       this.rows.find(

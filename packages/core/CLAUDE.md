@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## Os jogos do Estúdio na área do responsável (18/12/2026)
+
+Subpath `@sistemazero/core/parent-controls/guardian-studio-games` (com zod, fora do índice do
+`parent-controls`): `GUARDIAN_STUDIO_REMOVED_DAYS` (30) e `studioGameRemovedExpiresAt`, os tetos
+(`GUARDIAN_STUDIO_GAMES_LIMIT` 60, `GUARDIAN_STUDIO_REMOVED_MAX` 200, nome até 60),
+`studioGameName` (sem controle, espaços juntados; vazio = `null`), os vocabulários que viram CHECK
+no members (`STUDIO_GAME_MARK_KINDS`, `STUDIO_GAME_MARK_RESOLUTIONS`), a lista do responsável
+(`GuardianStudioGamesSchema`: os vivos com `pendingName` e os tirados com `expiresAt`), o nome novo,
+as marcas para o aparelho da criança (`StudioGameMarksSchema`) e o tirar e o confirmar. As
+ferramentas da aba Criações (`GUARDIAN_CREATION_TOOLS`) NÃO mudaram: baixar e trazer um jogo do
+Estúdio ficam para depois. Teste: `tests/guardian-studio-games.test.ts`.
+
 ## O trabalho do Visionário, a Proposta da parte e o interruptor (18/12/2026)
 
 - `creations/visionario-work.ts` (só pelo subpath `@sistemazero/core/creations/visionario-work`,

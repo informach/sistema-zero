@@ -1,6 +1,8 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { GUARDIAN_CREATION_ITEM_ID_PATTERN } from '@sistemazero/core/parent-controls/guardian-creations'
 import { Elysia, t } from 'elysia'
 import type { CreationDropsService } from '../../../application/creations/creation-drops.service'
+import type { StudioGameMarksService } from '../../../application/creations/studio-game-marks.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import {
   CreationDropSoDaCriancaError,
@@ -32,6 +34,8 @@ function criancaDoEnvio(headers: Record<string, string | undefined>) {
  */
 export function creationDropsRoutes(deps: {
   service: Pick<CreationDropsService, 'list' | 'ack'> | undefined
+  /** As marcas dos jogos do Estúdio, o lado da criança (18/12/2026). */
+  studioGameMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   learner?: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
   internalToken: string | undefined
@@ -39,6 +43,10 @@ export function creationDropsRoutes(deps: {
   const servico = () => {
     if (!deps.service) throw new GuardianCreationsUnavailableError()
     return deps.service
+  }
+  const marks = () => {
+    if (!deps.studioGameMarks) throw new GuardianCreationsUnavailableError()
+    return deps.studioGameMarks
   }
   const context = async (headers: Record<string, string | undefined>) => {
     const child = criancaDoEnvio(headers)
@@ -53,28 +61,62 @@ export function creationDropsRoutes(deps: {
       throw new CreationDropSoDaCriancaError()
     return scope
   }
-  return new Elysia()
-    .onRequest(({ set }) => {
-      set.headers['cache-control'] = 'private, no-store'
-    })
-    .onTransform(({ headers }) => {
-      if (!deps.internalToken?.trim())
-        throw new UnauthorizedError('Origem interna não configurada.')
-      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
-    })
-    .get(
-      '/members/creation-drops',
-      async ({ headers, query }) => servico().list(await context(headers), query.tool),
-      {
-        query: t.Object(
-          { tool: t.Union([t.Literal('pinta'), t.Literal('molda')]) },
-          { additionalProperties: false },
-        ),
-      },
-    )
-    .post(
-      '/members/creation-drops/:dropId/ack',
-      async ({ headers, params }) => servico().ack(await context(headers), params.dropId),
-      { params: t.Object({ dropId: t.String({ format: 'uuid' }) }) },
-    )
+  return (
+    new Elysia()
+      .onRequest(({ set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+      })
+      .onTransform(({ headers }) => {
+        if (!deps.internalToken?.trim())
+          throw new UnauthorizedError('Origem interna não configurada.')
+        assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      })
+      .get(
+        '/members/creation-drops',
+        async ({ headers, query }) => servico().list(await context(headers), query.tool),
+        {
+          query: t.Object(
+            { tool: t.Union([t.Literal('pinta'), t.Literal('molda')]) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .post(
+        '/members/creation-drops/:dropId/ack',
+        async ({ headers, params }) => servico().ack(await context(headers), params.dropId),
+        { params: t.Object({ dropId: t.String({ format: 'uuid' }) }) },
+      )
+      // As marcas dos jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): o "Tirar daqui"
+      // grava a marca; ao abrir o Estúdio, o host lê as abertas e confirma o que fez com cada uma.
+      .get(
+        '/members/studio-game-marks',
+        async ({ headers }) => marks().list(await context(headers)),
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/studio-game-marks/removed',
+        async ({ headers, body }) => marks().remove(await context(headers), body),
+        {
+          body: t.Object(
+            {
+              itemId: t.String({ pattern: GUARDIAN_CREATION_ITEM_ID_PATTERN }),
+              name: t.String({ minLength: 1, maxLength: 200 }),
+            },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .post(
+        '/members/studio-game-marks/:markId/resolve',
+        async ({ headers, params, body }) =>
+          marks().resolve(await context(headers), params.markId, body),
+        {
+          params: t.Object({ markId: t.String({ format: 'uuid' }) }),
+          body: t.Object(
+            { resolution: t.Union([t.Literal('deleted'), t.Literal('applied')]) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+  )
 }
