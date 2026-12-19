@@ -1,0 +1,2252 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-realizador-intermediaria",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-realizador-intermediaria",
+    "title": "Avaliação reservada · Prova intermediária · Realizador",
+    "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.realizador.intermediaria",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Prova intermediária",
+        "description": "A prova intermediária do Realizador: comparar e decidir (custos, escalas, gráficos, chances e crescimento). 20 questões em 4 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Preço por quilo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Receita na proporção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: A base da porcentagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Média e mediana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Unidades na conta de luz.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Chance e o que se espera.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Escala e área.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Gráfico com eixo cortado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Custo total do parcelado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Dose por peso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Área e material.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Custo fixo e por km.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Ciclos de horários.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Quem respondeu à pesquisa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Volume em litros.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Triângulo retângulo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Juros sobre juros.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: A maior área possível.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Acréscimo fixo ou por fator.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Chance depois de um teste.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 20 questões, em 4 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, se quer uma meta de tempo (sem meta é o padrão) e quanto fazer hoje. A calculadora e a consulta ficam no topo e usar não tira ponto. \"Ler em partes\" separa o que você sabe do que a pergunta pede. Estime antes da calculadora, risque as alternativas que descartar e diga como conferiu; se pular, diga por quê. Sem pressa: o tempo não entra no resultado. O resumo é seu: no fim, você decide se gera um link para alguém.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Prova intermediária",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mercado, o arroz vem em pacote de 1 kg por R$ 6,50 ou de 5 kg por R$ 29,00. Quanto o quilo sai mais barato no pacote de 5 kg?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 3,50"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 5,80"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 0,70"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 22,50"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 1,30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 1", "R$ 1 a R$ 5", "mais de R$ 5"]
+                      },
+                      "readingParts": {
+                        "know": ["Pacote de 1 kg: R$ 6,50.", "Pacote de 5 kg: R$ 29,00."],
+                        "asks": "Quanto o quilo do pacote de 5 kg custa a menos que o do pacote de 1 kg."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Comparou 5 pacotes de 1 kg (R$ 32,50) com o de 5 kg: essa é a economia no pacote todo.",
+                        "b": "R$ 5,80 é o preço do quilo no pacote grande, não a diferença.",
+                        "d": "Subtraiu os preços de pacotes de tamanhos diferentes.",
+                        "e": "Dividiu por 5 o preço do pacote de 1 kg."
+                      },
+                      "explanation": "No pacote de 5 kg, cada quilo sai 29,00 ÷ 5 = R$ 5,80. No de 1 kg, R$ 6,50. A diferença por quilo é 6,50 − 5,80 = R$ 0,70.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo pacote todo",
+                        "text": "5 kg em pacotes de 1 kg custam 5 × 6,50 = R$ 32,50. O pacote grande economiza 32,50 − 29,00 = R$ 3,50 em 5 kg: 3,50 ÷ 5 = R$ 0,70 por quilo."
+                      },
+                      "variation": {
+                        "prompt": "E se o pacote de 5 kg custasse R$ 33,00?",
+                        "answer": "O quilo sairia R$ 6,60: R$ 0,10 mais caro que no pacote de 1 kg."
+                      },
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao comparar o preço por quilo de embalagens de tamanhos diferentes na prateleira do mercado."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Preço por quilo",
+                      "description": "Dois pacotes de arroz: 1 kg por R$ 6,50 e 5 kg por R$ 29,00; a pergunta é quanto o quilo sai a menos no pacote grande.",
+                      "desenho": "ri-01-preco-por-quilo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-49",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma receita para 6 pessoas leva 450 g de farinha. Quantos gramas de farinha são necessários para fazer a mesma receita para 10 pessoas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "750 g"
+                        },
+                        {
+                          "id": "b",
+                          "label": "900 g"
+                        },
+                        {
+                          "id": "c",
+                          "label": "270 g"
+                        },
+                        {
+                          "id": "d",
+                          "label": "75 g"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4.500 g"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 450 g", "450 g a 1 kg", "mais de 1 kg"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A receita é para 6 pessoas.",
+                          "Ela leva 450 g de farinha.",
+                          "Agora são 10 pessoas."
+                        ],
+                        "asks": "Quantos gramas de farinha a receita para 10 pessoas leva."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Dobrou a receita. O dobro de 6 pessoas é 12, não 10.",
+                        "c": "Inverteu a razão: 450 × 6 ÷ 10. Para mais pessoas, a farinha aumenta.",
+                        "d": "75 g é a farinha de uma pessoa.",
+                        "e": "Multiplicou por 10 sem dividir por 6: seria a farinha para 60 pessoas."
+                      },
+                      "explanation": "Para 6 pessoas, 450 g: cada pessoa conta 450 ÷ 6 = 75 g. Para 10 pessoas, 10 × 75 = 750 g.",
+                      "errorKindByChoiceId": {
+                        "b": "test",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela razão",
+                        "text": "10 pessoas são 10/6 de 6 pessoas: 450 × 10 ÷ 6 = 750 g. Confira: 750 é pouco menos que o dobro de 450, e 10 é pouco menos que o dobro de 6."
+                      },
+                      "variation": {
+                        "prompt": "E para 9 pessoas?",
+                        "answer": "675 g: 9 × 75, ou 450 mais a metade de 450."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao fazer um bolo ou uma panela de arroz para mais gente do que a receita indica."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Receita na proporção",
+                      "description": "Uma receita para 6 pessoas com 450 g de farinha e a mesma receita para 10 pessoas, com a farinha a descobrir.",
+                      "desenho": "ri-02-receita-na-proporcao",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-21",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um produto de R$ 250 subiu 20%. No mês seguinte, teve um desconto de 20% sobre o novo preço. Quanto ele custa agora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 250"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 280"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 300"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 240"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 200"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 250", "exatamente R$ 250", "mais de R$ 250"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "O preço era R$ 250.",
+                          "Subiu 20%.",
+                          "Depois, 20% de desconto sobre o novo preço."
+                        ],
+                        "asks": "O preço do produto depois dos dois passos."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Achou que subir 20% e descer 20% se anulam. O desconto é sobre R$ 300: 20% de 300 são R$ 60, mais que os R$ 50 do aumento.",
+                        "b": "Tirou R$ 20 em vez de 20%: 20% de R$ 300 são R$ 60.",
+                        "c": "R$ 300 é o preço depois do aumento, antes do desconto.",
+                        "e": "Aplicou o desconto sobre R$ 250 e deixou o aumento de fora."
+                      },
+                      "explanation": "Depois do aumento: 20% de 250 são 50, e o preço vai a R$ 300. O desconto é sobre 300: 20% de 300 são 60. 300 − 60 = R$ 240.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "250 × 1,2 = 300; 300 × 0,8 = 240. Os dois passos juntos: 250 × 1,2 × 0,8 = 250 × 0,96. O preço final é 96% do antigo."
+                      },
+                      "variation": {
+                        "prompt": "E se o desconto viesse antes e o aumento depois?",
+                        "answer": "Também R$ 240: 250 × 0,8 × 1,2 = 240. A ordem não muda o resultado."
+                      },
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao conferir uma promoção de 20% numa loja que reajustou os preços no mês anterior."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A base da porcentagem",
+                      "description": "Três caixas em sequência: R$ 250 antes, o preço depois do aumento de 20% e o preço depois do desconto de 20% sobre o novo preço; os dois últimos estão como interrogação.",
+                      "desenho": "ri-03-a-base-da",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-20",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num prédio, os 7 aluguéis mensais são 1.200, 900, 4.670, 980, 1.100, 950 e 1.050 reais. Qual é a mediana desses aluguéis?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 1.550"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 1.050"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 980"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 2.785"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 1.015"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 1.200", "R$ 1.200 a R$ 2.000", "mais de R$ 2.000"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "São 7 aluguéis.",
+                          "Os valores: 1.200, 900, 4.670, 980, 1.100, 950 e 1.050 reais."
+                        ],
+                        "asks": "A mediana dos 7 aluguéis."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 1.550 é a média. O aluguel de 4.670 puxa a média para cima.",
+                        "c": "Pegou o 4º valor da lista sem pôr os aluguéis em ordem.",
+                        "d": "Fez o meio entre o menor e o maior aluguel. A mediana olha a posição de todos.",
+                        "e": "Tirou o aluguel alto antes de achar o meio: os 7 contam."
+                      },
+                      "explanation": "Em ordem: 900, 950, 980, 1.050, 1.100, 1.200, 4.670. São 7 valores: o do meio é o 4º, R$ 1.050. Três ficam abaixo e três acima.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "test",
+                        "d": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "comparando com a média",
+                        "text": "A soma é 10.850, e 10.850 ÷ 7 = 1.550: a média. Seis dos sete aluguéis ficam abaixo dela. Por isso a mediana descreve melhor o aluguel típico."
+                      },
+                      "variation": {
+                        "prompt": "E se o aluguel de 4.670 fosse 9.000?",
+                        "answer": "A mediana continua R$ 1.050; a média sobe para cerca de R$ 2.169."
+                      },
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao ler o \"aluguel típico\" de um bairro num anúncio ou numa reportagem."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Média e mediana",
+                      "description": "Sete cartões com os aluguéis na ordem do enunciado: 1.200, 900, 4.670, 980, 1.100, 950 e 1.050 reais; o de 4.670 está destacado.",
+                      "desenho": "ri-04-media-e-mediana",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-58",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A conta de luz cobra R$ 0,80 por kWh. Um chuveiro de 5.000 W fica ligado 30 minutos por dia. Quanto ele custa em 30 dias?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 36"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 3.600"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 60.000"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 60"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 10", "R$ 10 a R$ 200", "mais de R$ 200"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "Cada kWh custa R$ 0,80.",
+                          "O chuveiro tem 5.000 W.",
+                          "Fica ligado 30 minutos por dia, por 30 dias."
+                        ],
+                        "asks": "Quanto o chuveiro custa na conta em 30 dias."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 2 é o gasto de um dia.",
+                        "b": "Usou 30 minutos como 0,3 hora. Meia hora é 0,5 hora.",
+                        "c": "Multiplicou pelos minutos: o kWh conta horas.",
+                        "d": "Usou 5.000 W como se fossem 5.000 kW. Divida por 1.000."
+                      },
+                      "explanation": "5.000 W = 5 kW. Meia hora por dia: 5 × 0,5 = 2,5 kWh. Em 30 dias, 75 kWh. 75 × 0,80 = R$ 60.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "por dia",
+                        "text": "Por dia: 2,5 kWh × R$ 0,80 = R$ 2. Em 30 dias, 30 × 2 = R$ 60."
+                      },
+                      "variation": {
+                        "prompt": "E se o banho baixasse para 15 minutos?",
+                        "answer": "R$ 30: metade do tempo, metade do gasto."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao ver quanto o banho de chuveiro elétrico pesa na conta de luz do mês."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Unidades na conta de luz",
+                      "description": "Quatro cartões: chuveiro de 5.000 W, 30 minutos por dia, durante 30 dias, R$ 0,80 por kWh; o valor na conta está como interrogação.",
+                      "desenho": "ri-05-unidades-na-conta",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-14",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa linha de produção, 1 de cada 20 peças sai com defeito. Num lote de 400 peças, o que se espera?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Exatamente 20 com defeito"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Cerca de 380 com defeito"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Nenhuma: 1 em 20 é raro"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Cerca de 20 com defeito"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Cerca de 8.000 com defeito"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 10", "10 a 100", "mais de 100"]
+                      },
+                      "readingParts": {
+                        "know": ["1 de cada 20 peças sai com defeito.", "O lote tem 400 peças."],
+                        "asks": "O que se pode esperar sobre as peças com defeito nesse lote."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "A chance diz o que se espera num grupo grande, não o número exato de cada lote.",
+                        "b": "380 são as peças boas esperadas.",
+                        "c": "Raro não é impossível: em 400 peças, os casos raros se somam.",
+                        "e": "Multiplicou 400 por 20: dá mais defeitos do que peças no lote."
+                      },
+                      "explanation": "400 ÷ 20 = 20. Em 400 peças, espera-se perto de 20 com defeito. Num lote pode dar 17, noutro 24: a chance fala do grupo, não garante o número exato.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em porcentagem",
+                        "text": "1 de cada 20 é 5%. 5% de 400 = 0,05 × 400 = 20."
+                      },
+                      "variation": {
+                        "prompt": "E num lote de 60 peças?",
+                        "answer": "Cerca de 3 com defeito: 60 ÷ 20. Num lote pequeno, a variação pesa mais."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao ler a taxa de defeito de um produto ou a chance de um efeito colateral na bula."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Chance e o que se espera",
+                      "description": "Vinte quadradinhos, um deles marcado com defeito, e um lote de 400 peças; a quantidade com defeito está como interrogação.",
+                      "desenho": "ri-06-chance-e-o",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-31",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa planta na escala 1:50, um quarto retangular mede 8 cm por 6 cm. Qual é a área real do quarto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "48 m²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0,24 m²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14 m²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "120.000 m²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12 m²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 1 m²", "1 a 50 m²", "mais de 50 m²"]
+                      },
+                      "readingParts": {
+                        "know": ["A escala é 1:50.", "No papel, o quarto mede 8 cm por 6 cm."],
+                        "asks": "A área do quarto de verdade, em m²."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Multiplicou 8 × 6 e trocou cm por m sem usar a escala.",
+                        "b": "Multiplicou a área do papel por 50. A área cresce 50 × 50.",
+                        "c": "14 é o contorno do quarto, em metros: 4 + 3 + 4 + 3.",
+                        "d": "120.000 é a área em cm². Em m², divida por 10.000."
+                      },
+                      "explanation": "Cada cm do papel vale 50 cm reais. 8 cm → 400 cm = 4 m; 6 cm → 300 cm = 3 m. Área: 4 × 3 = 12 m².",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pela área",
+                        "text": "No papel, 8 × 6 = 48 cm². Cada cm² vira 50 × 50 = 2.500 cm²: 48 × 2.500 = 120.000 cm² = 12 m²."
+                      },
+                      "variation": {
+                        "prompt": "E se a planta fosse na escala 1:100?",
+                        "answer": "O quarto teria 8 m × 6 m = 48 m²: o dobro das medidas, 4 vezes a área."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao ler a planta de um apartamento antes de comprar móveis ou piso."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Escala e área",
+                      "description": "O desenho de um quarto retangular na planta, com 8 cm e 6 cm, e a escala 1:50; a área real está como interrogação.",
+                      "desenho": "ri-07-escala-e-area",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-36",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico de jornal mostra as vendas subindo de 980 para 1.000 unidades, de um mês para o outro. O eixo começa em 970. Quanto as vendas cresceram, em porcentagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Cerca de 2%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Cerca de 200%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "300%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Cerca de 98%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 10%", "10% a 100%", "mais de 100%"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "As vendas foram de 980 para 1.000 unidades.",
+                          "O eixo vertical começa em 970."
+                        ],
+                        "asks": "O crescimento das vendas em porcentagem, sobre o mês anterior."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Comparou a altura das barras: elas começam em 970, não em 0.",
+                        "c": "Leu \"parece 3 vezes maior\" como 300%. E o eixo foi cortado em 970.",
+                        "d": "Tomou o aumento de 20 unidades como 20%. A base são as 980 unidades.",
+                        "e": "98% é quanto 980 é de 1.000."
+                      },
+                      "explanation": "O aumento é 1.000 − 980 = 20 unidades. Sobre a base de 980: 20 ÷ 980 ≈ 0,02, cerca de 2%. As barras parecem triplicar porque o eixo começa em 970.",
+                      "errorKindByChoiceId": {
+                        "b": "test",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pela figura",
+                        "text": "Acima de 970, as barras têm 10 e 30 unidades: por isso uma parece 3 vezes a outra. Com o eixo começando em 0, teriam 980 e 1.000, quase iguais."
+                      },
+                      "variation": {
+                        "prompt": "E se o eixo começasse em 0?",
+                        "answer": "As barras ficariam quase da mesma altura: a de 1.000 só 2% mais alta."
+                      },
+                      "estimateBand": 0,
+                      "whereItAppears": "Ao ler um gráfico de jornal ou de propaganda que parece mostrar um salto."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Gráfico com eixo cortado",
+                      "description": "Um gráfico de barras com o eixo vertical de 970 a 1.000: a barra do mês 1 chega a 980 e a do mês 2 a 1.000, e parece três vezes maior.",
+                      "desenho": "ri-08-grafico-com-eixo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-08",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma geladeira custa R$ 1.200 à vista ou 12 parcelas de R$ 125. Quanto se paga a mais no parcelado, em porcentagem do preço à vista?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10,4%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "25%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "125%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 300"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 15%", "15% a 50%", "mais de 50%"]
+                      },
+                      "readingParts": {
+                        "know": ["À vista: R$ 1.200.", "Parcelado: 12 parcelas de R$ 125."],
+                        "asks": "Quanto o parcelado custa a mais, em porcentagem do preço à vista."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu os R$ 300 a mais pelo total parcelado, R$ 1.500. A base é o preço à vista.",
+                        "b": "Comparou uma parcela com o preço à vista. Confira: as 12 parcelas somam R$ 1.500.",
+                        "d": "125% é o total parcelado em relação ao preço à vista. O a mais é o que passa de 100%.",
+                        "e": "R$ 300 é o a mais em reais. A pergunta pede a porcentagem."
+                      },
+                      "explanation": "12 × 125 = R$ 1.500 no parcelado. A mais: 1.500 − 1.200 = R$ 300. Sobre o preço à vista: 300 ÷ 1.200 = 0,25 = 25%. 25% é o a mais no total, não os juros ao mês.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pela razão",
+                        "text": "1.500 ÷ 1.200 = 1,25: o parcelado custa 125% do preço à vista, 25% a mais."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 10 parcelas de R$ 135?",
+                        "answer": "R$ 1.350 no total: 150 ÷ 1.200 = 12,5% a mais."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao comparar o custo total de uma compra à vista e parcelada."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Custo total do parcelado",
+                      "description": "Dois cartões: à vista R$ 1.200 e parcelado em 12 vezes de R$ 125; a porcentagem a mais está como interrogação.",
+                      "desenho": "ri-09-custo-total-do",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-34",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A receita indica 2 mg do remédio por kg de peso em cada dose. A pessoa pesa 60 kg, e o frasco tem 200 mg em cada 5 mL. Quantos mL por dose?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "120 mL"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3 mL"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0,6 mL"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1,5 mL"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Cerca de 8,3 mL"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 1 mL", "1 a 10 mL", "mais de 10 mL"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A receita indica 2 mg por kg em cada dose.",
+                          "A pessoa pesa 60 kg.",
+                          "O frasco tem 200 mg em 5 mL."
+                        ],
+                        "asks": "Quantos mL do frasco dão a dose indicada."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "120 é a dose em mg. Falta passar para mL.",
+                        "c": "Contou 200 mg em 1 mL. São 200 mg em 5 mL.",
+                        "d": "Usou os 60 kg direto, sem os 2 mg por kg.",
+                        "e": "Inverteu a divisão: 200 ÷ 120 × 5."
+                      },
+                      "explanation": "Dose: 2 × 60 = 120 mg. O frasco tem 200 mg em 5 mL, ou 40 mg em cada mL. 120 ÷ 40 = 3 mL. A dose é sempre a da receita: a conta serve para medir certo, não para decidir a dose.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "relation",
+                        "d": "test",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em tabela",
+                        "text": "5 mL → 200 mg; 1 mL → 40 mg; 3 mL → 120 mg."
+                      },
+                      "variation": {
+                        "prompt": "E para uma pessoa de 75 kg?",
+                        "answer": "3,75 mL: 150 mg ÷ 40 mg por mL."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao conferir, com a receita na mão, quantos mL dão a dose indicada. Se a conta não bater, pergunte ao farmacêutico antes de tomar ou dar o remédio."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dose por peso",
+                      "description": "Cartões com 2 mg por kg em cada dose e pessoa de 60 kg, e um frasco com 200 mg em 5 mL; a dose em mL está como interrogação.",
+                      "desenho": "ri-10-dose-por-peso",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-50",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sala de 4,5 m por 8 m vai receber piso. Cada caixa cobre 2 m², e é bom comprar 10% a mais por causa dos recortes e das quebras. Quantas caixas comprar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "19"
+                        },
+                        {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 15", "15 a 30", "mais de 30"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A sala mede 4,5 m por 8 m.",
+                          "Cada caixa cobre 2 m².",
+                          "Compra-se 10% a mais pelos recortes e quebras."
+                        ],
+                        "asks": "Quantas caixas inteiras comprar."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Arredondou 19,8 para baixo: com 19 caixas, faltaria piso.",
+                        "c": "Deixou de fora os 10% a mais dos recortes e quebras.",
+                        "d": "Usou o contorno da sala, 25 m, no lugar da área.",
+                        "e": "40 é quase a área a comprar, em m², não o número de caixas."
+                      },
+                      "explanation": "Área: 4,5 × 8 = 36 m². Com 10% a mais: 36 × 1,1 = 39,6 m². Em caixas de 2 m²: 39,6 ÷ 2 = 19,8. Não se compra parte de caixa: 20 caixas.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "c": "test",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em caixas",
+                        "text": "Sem a sobra, 36 ÷ 2 = 18 caixas. 10% de 18 caixas são 1,8: 19,8. Arredonde para cima: 20."
+                      },
+                      "variation": {
+                        "prompt": "E com 15% a mais?",
+                        "answer": "21 caixas: 36 × 1,15 = 41,4 m², ou 20,7 caixas."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao orçar o piso de uma reforma na loja de material de construção."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Área e material",
+                      "description": "Uma sala de 8 m por 4,5 m quadriculada como piso, uma caixa que cobre 2 m² e mais 10% pelos recortes e quebras; o número de caixas está como interrogação.",
+                      "desenho": "ri-11-area-e-material",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-17",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A locadora A cobra R$ 150 por dia, km livre. A B cobra R$ 90 por dia mais R$ 0,75 por km. Acima de quantos km rodados num dia a locadora A fica mais barata?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Acima de 200 km"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Acima de 120 km"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Acima de 45 km"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Acima de 80 km"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Nunca: a B é sempre mais barata"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 50 km", "50 a 150 km", "mais de 150 km"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A: R$ 150 por dia, km livre.",
+                          "B: R$ 90 por dia mais R$ 0,75 por km."
+                        ],
+                        "asks": "Acima de quantos km num dia a locadora A custa menos que a B."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu 150 por 0,75 e esqueceu os R$ 90 da diária da B.",
+                        "b": "Dividiu a diária da B, 90, por 0,75. A diferença das diárias é 60.",
+                        "c": "Multiplicou 60 por 0,75. Confira: com 45 km, a B custa R$ 123,75, menos que a A.",
+                        "e": "A diária da B é menor, mas cada km soma R$ 0,75. Teste 100 km: a B custa R$ 165."
+                      },
+                      "explanation": "A diferença das diárias é 150 − 90 = R$ 60. Os km da B consomem essa diferença em 60 ÷ 0,75 = 80 km. Em 80 km as duas custam R$ 150; acima disso, a A sai mais barata.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "B = 90 + 0,75x. Igual à A: 90 + 0,75x = 150 → 0,75x = 60 → x = 80."
+                      },
+                      "variation": {
+                        "prompt": "E se a B cobrasse R$ 0,50 por km?",
+                        "answer": "Acima de 120 km: 60 ÷ 0,50."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao escolher a locadora de uma viagem: quantos km se roda por dia decide qual sai mais barata."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Custo fixo e por km",
+                      "description": "Dois cartões: Locadora A, R$ 150 por dia e km livre; Locadora B, R$ 90 por dia mais R$ 0,75 por km.",
+                      "desenho": "ri-12-custo-fixo-e",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-35",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um ônibus sai do terminal a cada 25 minutos e um trem a cada 40 minutos. Os dois saíram juntos às 6h10. Quando saem juntos de novo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7h15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8h10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "22h50"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6h50"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9h30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["antes das 8h", "das 8h às 12h", "depois das 12h"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "O ônibus sai a cada 25 minutos.",
+                          "O trem sai a cada 40 minutos.",
+                          "Saíram juntos às 6h10."
+                        ],
+                        "asks": "O próximo horário em que os dois saem juntos."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 25 e 40 minutos. Os dois precisam completar intervalos inteiros.",
+                        "b": "Tomou 200 minutos como 2 horas. São 3 h 20 min.",
+                        "c": "Multiplicou 25 × 40 = 1.000 minutos. Eles se encontram antes: confira 200 minutos.",
+                        "d": "6h50 é só a próxima saída do trem."
+                      },
+                      "explanation": "O ônibus sai a cada 25 min: 25, 50, 75, 100, 125, 150, 175, 200… O trem, a cada 40: 40, 80, 120, 160, 200… O primeiro comum é 200 min = 3 h 20 min. 6h10 + 3h20 = 9h30.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "test",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelos fatores",
+                        "text": "25 = 5 × 5 e 40 = 2 × 2 × 2 × 5. O menor múltiplo comum é 2 × 2 × 2 × 5 × 5 = 200 minutos."
+                      },
+                      "variation": {
+                        "prompt": "E se o trem saísse a cada 30 minutos?",
+                        "answer": "Às 8h40: o primeiro múltiplo comum de 25 e 30 é 150 minutos."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao fazer baldeação entre um ônibus e um trem que saem em intervalos diferentes."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Ciclos de horários",
+                      "description": "Duas linhas do tempo a partir das 6h10: o ônibus a cada 25 minutos e o trem a cada 40 minutos, com as primeiras saídas marcadas.",
+                      "desenho": "ri-13-ciclos-de-horarios",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-51",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma página de academia perguntou aos seguidores se fazem exercício toda semana. Das 200 pessoas que responderam, 160 disseram sim. Uma reportagem escreveu: “80% dos brasileiros fazem exercício toda semana”. O que está errado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Quem respondeu: seguidores de academia não representam os brasileiros"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Nada: 160 de 200 são 80%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "A conta: 160 de 200 são 75%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Só o tamanho: com 2.000 respostas daria certo"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Faltou a média de horas de exercício"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "readingParts": {
+                        "know": [
+                          "Uma página de academia perguntou aos seguidores.",
+                          "200 pessoas responderam; 160 disseram sim.",
+                          "A reportagem falou de “80% dos brasileiros”."
+                        ],
+                        "asks": "O que impede a conclusão da reportagem."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "A conta está certa, mas vale só para quem respondeu. Daí não se chega aos brasileiros.",
+                        "c": "Confira: 160 ÷ 200 = 0,8, que é 80%. O problema não está na conta.",
+                        "d": "Mais gente do mesmo grupo repete o mesmo desvio: continuam sendo seguidores de academia que escolheram responder.",
+                        "e": "A manchete fala de quantos fazem exercício, não de quanto tempo. Isso é outra pergunta."
+                      },
+                      "explanation": "A conta está certa: 160 de 200 são 80%. O problema é quem respondeu: as 200 pessoas seguem uma página de academia e escolheram responder. Quem não segue a página, ou não quis responder, ficou de fora. O resultado vale para esse grupo, não para os brasileiros.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "test",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pela população",
+                        "text": "Pergunte: quem podia responder? Só seguidores da página, que já se interessam por exercício. Para falar dos brasileiros, a amostra precisa sortear pessoas de todo o país, de todas as idades e regiões."
+                      },
+                      "variation": {
+                        "prompt": "E se a pergunta fosse feita a 200 pessoas sorteadas em todo o país?",
+                        "answer": "Aí o resultado poderia descrever os brasileiros, com uma margem de erro: o sorteio dá a todos a mesma chance de responder."
+                      },
+                      "whereItAppears": "Ao ler uma pesquisa em notícia ou rede social: quem respondeu, e quem ficou de fora?"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Quem respondeu à pesquisa",
+                      "description": "À esquerda, a pergunta de uma página de academia, com 200 respostas e 160 sim; à direita, a reportagem com a manchete “80% dos brasileiros fazem exercício toda semana”.",
+                      "desenho": "ri-14-quem-respondeu-a",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-58",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma caixa d’água mede 1,2 m por 1 m por 0,8 m. Uma pessoa que mora sozinha gasta cerca de 160 litros por dia. Cheia, quantos dias a caixa dura sem reabastecer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7,5 dias"
+                        },
+                        {
+                          "id": "b",
+                          "label": "60 dias"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6 dias"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Cerca de 0,006 dia"
+                        },
+                        {
+                          "id": "e",
+                          "label": "960 dias"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 2 dias", "2 a 20 dias", "mais de 20 dias"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A caixa mede 1,2 m × 1 m × 0,8 m.",
+                          "Quem mora ali, sozinho, gasta cerca de 160 L por dia."
+                        ],
+                        "asks": "Quantos dias a água da caixa cheia dura."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou só a base, 1,2 × 1: faltou a altura de 0,8 m.",
+                        "b": "Usou 1 m³ = 10.000 L. São 1.000 L.",
+                        "d": "Dividiu 0,96 m³ por 160 L sem passar m³ para litros. Confira: 0,006 dia é menos de 10 minutos.",
+                        "e": "960 é a capacidade em litros, não os dias."
+                      },
+                      "explanation": "Volume: 1,2 × 1 × 0,8 = 0,96 m³. Cada m³ tem 1.000 L: 960 L. 960 ÷ 160 = 6 dias.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "d": "test",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em decímetros",
+                        "text": "12 dm × 10 dm × 8 dm = 960 dm³, e 1 dm³ = 1 L: 960 L. 960 ÷ 160 = 6."
+                      },
+                      "variation": {
+                        "prompt": "E se a pessoa gastasse 120 litros por dia?",
+                        "answer": "8 dias: 960 ÷ 120."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao se preparar para um dia de falta de água ou escolher o tamanho de uma caixa d’água."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Volume em litros",
+                      "description": "Uma caixa d’água em forma de bloco, com 1,2 m, 1 m e 0,8 m, e o gasto de uma pessoa, 160 litros por dia; os dias estão como interrogação.",
+                      "desenho": "ri-15-volume-em-litros",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-66",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escada de 5 m está apoiada numa parede reta, com o pé no chão plano, a 1,4 m da parede. A que altura da parede chega o topo da escada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3,6 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6,4 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Cerca de 5,2 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "23,04 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4,8 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 4 m", "4 a 5 m", "mais de 5 m"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A escada mede 5 m.",
+                          "O pé fica a 1,4 m da parede.",
+                          "A parede é reta e o chão é plano: formam um ângulo reto."
+                        ],
+                        "asks": "A altura da parede em que o topo da escada encosta."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Subtraiu as medidas: 5 − 1,4. No triângulo retângulo, valem os quadrados.",
+                        "b": "Somou as medidas. A altura nunca passa do comprimento da escada.",
+                        "c": "Somou os quadrados. Confira: a altura ficaria maior que a escada.",
+                        "d": "Faltou a raiz: 23,04 é a altura ao quadrado. Confira: 23 m com uma escada de 5 m não dá."
+                      },
+                      "explanation": "Parede, chão e escada formam um triângulo retângulo; a escada é o lado maior. 5² = 1,4² + h²: 25 = 1,96 + h², h² = 23,04, h = 4,8 m.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "test",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "5 × 5 − 1,4 × 1,4 = 23,04 e √23,04 = 4,8. Confira: 4,8 é menor que 5, como tem de ser."
+                      },
+                      "variation": {
+                        "prompt": "E com o pé a 3 m da parede?",
+                        "answer": "4 m: 25 − 9 = 16, e √16 = 4."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao posicionar uma escada com segurança: a regra prática põe o pé a cerca de 1/4 da altura de apoio (para 4,8 m, perto de 1,2 m; aqui está a 1,4 m)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Triângulo retângulo",
+                      "description": "Uma escada de 5 m apoiada numa parede, com o pé a 1,4 m dela; a altura na parede está como interrogação.",
+                      "desenho": "ri-16-triangulo-retangulo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-37",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida de R$ 2.000 no cheque especial cresce 7% ao mês sobre o total, sem pagamentos. Em que mês ela passa a ser mais que o dobro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "No 10º mês"
+                        },
+                        {
+                          "id": "b",
+                          "label": "No 15º mês"
+                        },
+                        {
+                          "id": "c",
+                          "label": "No 11º mês"
+                        },
+                        {
+                          "id": "d",
+                          "label": "No 29º mês"
+                        },
+                        {
+                          "id": "e",
+                          "label": "No 12º mês"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 6 meses", "6 a 12 meses", "mais de 12 meses"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A dívida começa em R$ 2.000.",
+                          "Cresce 7% ao mês sobre o total.",
+                          "Não há pagamentos."
+                        ],
+                        "asks": "O primeiro mês em que a dívida passa de R$ 4.000."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "No 10º mês a dívida é R$ 3.934: ainda não passou de R$ 4.000.",
+                        "b": "Usou juros simples: R$ 140 por mês sobre os R$ 2.000 iniciais.",
+                        "d": "Dividiu 2 por 0,07. Os juros se somam ao total a cada mês.",
+                        "e": "Contou o mês de hoje como o 1º."
+                      },
+                      "explanation": "Mês a mês, × 1,07: 2.140, 2.290, 2.450, 2.622, 2.805, 3.001, 3.212, 3.436, 3.677, 3.934, 4.210. No 10º ainda faltam R$ 66; no 11º passa de R$ 4.000.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "relation",
+                        "d": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "pela regra dos 72",
+                        "text": "A regra prática dá 72 ÷ 7 ≈ 10,3 meses para dobrar: passa no 11º mês. A conta confirma: R$ 3.934 no 10º e R$ 4.210 no 11º."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 8% ao mês, o teto do cheque especial?",
+                        "answer": "No 10º mês: no 9º a dívida chega a R$ 3.998, a R$ 2 do dobro."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "compound-doubling",
+                        "label": "taxa ao mês (%)",
+                        "min": 1,
+                        "max": 20,
+                        "value": 7,
+                        "params": {
+                          "ruleOf": 72
+                        },
+                        "thousands": "dot"
+                      },
+                      "whereItAppears": "Ao comparar o cheque especial com outras dívidas: parado, ele passa do dobro em menos de um ano."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Juros sobre juros",
+                      "description": "Colunas de uma dívida que começa em R$ 2.000 e cresce 7% ao mês: 2.140 e 2.290; uma linha marca o dobro, R$ 4.000.",
+                      "desenho": "ri-17-juros-sobre-juros",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-62",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa tem 32 m de tela para cercar uma horta retangular encostada num muro, que fecha um dos lados. Qual é a maior área que a horta pode ter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "64 m²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "128 m²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Cerca de 114 m²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "120 m²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "256 m²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 100 m²", "100 a 200 m²", "mais de 200 m²"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "São 32 m de tela.",
+                          "A horta é retangular.",
+                          "O muro fecha um lado; a tela, os outros três."
+                        ],
+                        "asks": "A maior área que a horta pode ter com essa tela."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Cercou os quatro lados, sem usar o muro: um quadrado de 8 m.",
+                        "c": "Fez os três lados iguais. Não é o melhor formato.",
+                        "d": "Testou larguras de 6 m ou de 10 m e parou. Entre elas, a área é maior.",
+                        "e": "Um quadrado de 16 m usaria 48 m de tela nos três lados."
+                      },
+                      "explanation": "Chame de x os dois lados que saem do muro; o da frente fica 32 − 2x. Teste: x = 6 dá 6 × 20 = 120; x = 8 dá 8 × 16 = 128; x = 10 dá 10 × 12 = 120. O maior é 128 m², com x = 8.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "test",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em tabela",
+                        "text": "x = 7: 7 × 18 = 126. x = 8: 128. x = 9: 9 × 14 = 126. A área sobe até x = 8 e depois desce: o máximo fica em 8, um quarto da tela."
+                      },
+                      "variation": {
+                        "prompt": "E sem o muro, com tela nos quatro lados?",
+                        "answer": "64 m²: um quadrado de 8 m de lado."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "fence-area",
+                        "label": "largura (m)",
+                        "min": 1,
+                        "max": 15,
+                        "value": 6,
+                        "params": {
+                          "fence": 32
+                        },
+                        "thousands": "dot"
+                      },
+                      "whereItAppears": "Ao cercar uma horta, um canil ou um canteiro com o material contado."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A maior área possível",
+                      "description": "Um muro em cima e uma tela em três lados de um retângulo; os dois lados que saem do muro medem x.",
+                      "desenho": "ri-18-a-maior-area",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-11",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um negócio tem 200 clientes. No plano A, ganha 70 clientes por mês. No B, cresce 20% ao mês sobre o total. Em que mês o B passa o A?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Nunca: 70 é mais que 20% de 200"
+                        },
+                        {
+                          "id": "b",
+                          "label": "No 6º mês"
+                        },
+                        {
+                          "id": "c",
+                          "label": "No 4º mês"
+                        },
+                        {
+                          "id": "d",
+                          "label": "No 7º mês"
+                        },
+                        {
+                          "id": "e",
+                          "label": "No 8º mês"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["até o 5º mês", "do 6º ao 12º mês", "depois do 12º mês"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "Hoje: 200 clientes.",
+                          "Plano A: mais 70 clientes por mês.",
+                          "Plano B: mais 20% ao mês sobre o total."
+                        ],
+                        "asks": "O primeiro mês em que o plano B tem mais clientes que o A."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Os 20% são do total de cada mês, que cresce. No 7º mês, 20% já passam de 100 clientes.",
+                        "b": "No 6º mês, o B tem 597 e o A tem 620: ainda não passou.",
+                        "c": "Dividiu 70 por 20 (3,5) e arredondou. As duas regras precisam ser testadas mês a mês.",
+                        "e": "Contou um mês a mais: no 7º o B já tem 717, mais que os 690 do A."
+                      },
+                      "explanation": "Mês a mês, A: 270, 340, 410, 480, 550, 620, 690. B: 240, 288, 346, 415, 498, 597, 717. No 6º mês o B ainda perde (597 contra 620); no 7º passa (717 contra 690). Nenhum negócio cresce 20% ao mês por muito tempo: o modelo serve para alguns meses, não para sempre.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "A = 200 + 70n e B = 200 · 1,2ⁿ. Em n = 6: 620 contra 597,2. Em n = 7: 690 contra 716,6."
+                      },
+                      "variation": {
+                        "prompt": "E se o plano A ganhasse 100 clientes por mês?",
+                        "answer": "O B só passaria no 10º mês: 1.238 contra 1.200. No 9º, ainda 1.032 contra 1.100."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "linear-vs-factor",
+                        "label": "meses",
+                        "min": 0,
+                        "max": 24,
+                        "value": 6,
+                        "params": {
+                          "start": 200,
+                          "add": 70,
+                          "ratePercent": 20,
+                          "names": ["plano A", "plano B"]
+                        },
+                        "thousands": "dot"
+                      },
+                      "whereItAppears": "Ao comparar um reajuste fixo em reais com um reajuste em porcentagem (salário, aluguel, mensalidade)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Acréscimo fixo ou por fator",
+                      "description": "Dois planos: A soma 70 clientes por mês; B cresce 20% ao mês sobre o total. Hoje são 200 clientes.",
+                      "desenho": "ri-19-acrescimo-fixo-ou",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-26",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num lote, 2% das peças têm defeito. Um teste aponta 90% das defeituosas e, por engano, 5% das boas. Se uma peça foi apontada, qual é a chance de ter defeito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Cerca de 27%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "90%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Cerca de 6,7%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1,8%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 10%", "10% a 50%", "mais de 50%"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "2% das peças têm defeito.",
+                          "O teste aponta 90% das defeituosas.",
+                          "Aponta, por engano, 5% das boas."
+                        ],
+                        "asks": "A chance de uma peça apontada ter defeito de verdade."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "90% é a chance de apontar uma peça com defeito. A pergunta parte da peça apontada.",
+                        "c": "Ignorou o resultado do teste: 2% vale antes de testar.",
+                        "d": "6,7% é a chance de uma peça qualquer ser apontada.",
+                        "e": "Dividiu as 18 defeituosas apontadas por todas as 1.000 peças, não só pelas 67 apontadas."
+                      },
+                      "explanation": "Pense em 1.000 peças: 20 com defeito, e o teste aponta 18 delas. Das 980 boas, aponta 49 por engano. São 67 apontadas, e 18 têm defeito: 18 ÷ 67 ≈ 27%. Por isso um exame de triagem positivo costuma pedir um segundo exame; quem interpreta é o médico.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "test",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "0,02 · 0,9 = 0,018 e 0,98 · 0,05 = 0,049. Chance = 0,018 ÷ (0,018 + 0,049) ≈ 0,27."
+                      },
+                      "variation": {
+                        "prompt": "E se o teste apontasse só 1% das boas por engano?",
+                        "answer": "Cerca de 65%: 18 ÷ (18 + 9,8)."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao entender o resultado positivo de um exame de triagem ou de um teste de qualidade."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Chance depois de um teste",
+                      "description": "Um diagrama: o lote se divide em 2% com defeito e 98% boas; o teste aponta 90% das primeiras e, por engano, 5% das outras.",
+                      "desenho": "ri-20-chance-depois-de",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-45",
+                  "problemFamilyKey": "simulado-realizador:intermediaria",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.intermediaria.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prova própria do Realizador (adultos, 18 anos ou mais); dificuldade ainda sem calibração com estudantes.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.realizador.intermediaria",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "realizador-aula-08",
+            "realizador-aula-11",
+            "realizador-aula-14",
+            "realizador-aula-17",
+            "realizador-aula-20",
+            "realizador-aula-21",
+            "realizador-aula-26",
+            "realizador-aula-31",
+            "realizador-aula-34",
+            "realizador-aula-35",
+            "realizador-aula-36",
+            "realizador-aula-37",
+            "realizador-aula-45",
+            "realizador-aula-49",
+            "realizador-aula-50",
+            "realizador-aula-51",
+            "realizador-aula-58",
+            "realizador-aula-62",
+            "realizador-aula-66"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

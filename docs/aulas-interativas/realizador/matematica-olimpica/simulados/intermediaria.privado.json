@@ -1,0 +1,210 @@
+{
+  "id": "intermediaria",
+  "titulo": "Prova intermediária",
+  "band": "realizador",
+  "versao": 1,
+  "questoes": 20,
+  "pausas": [5, 10, 15],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Preço por quilo",
+      "aula": 49,
+      "jogo": 3,
+      "prompt": "No mercado, o arroz vem em pacote de 1 kg por R$ 6,50 ou de 5 kg por R$ 29,00. Quanto o quilo sai mais barato no pacote de 5 kg?",
+      "onde": "Ao comparar o preço por quilo de embalagens de tamanhos diferentes na prateleira do mercado.",
+      "correctChoice": "C",
+      "answer": "R$ 0,70"
+    },
+    {
+      "numero": 2,
+      "tema": "Receita na proporção",
+      "aula": 21,
+      "jogo": 8,
+      "prompt": "Uma receita para 6 pessoas leva 450 g de farinha. Quantos gramas de farinha são necessários para fazer a mesma receita para 10 pessoas?",
+      "onde": "Ao fazer um bolo ou uma panela de arroz para mais gente do que a receita indica.",
+      "correctChoice": "A",
+      "answer": "750 g"
+    },
+    {
+      "numero": 3,
+      "tema": "A base da porcentagem",
+      "aula": 20,
+      "jogo": 7,
+      "prompt": "Um produto de R$ 250 subiu 20%. No mês seguinte, teve um desconto de 20% sobre o novo preço. Quanto ele custa agora?",
+      "onde": "Ao conferir uma promoção de 20% numa loja que reajustou os preços no mês anterior.",
+      "correctChoice": "D",
+      "answer": "R$ 240"
+    },
+    {
+      "numero": 4,
+      "tema": "Média e mediana",
+      "aula": 58,
+      "jogo": 10,
+      "prompt": "Num prédio, os 7 aluguéis mensais são 1.200, 900, 4.670, 980, 1.100, 950 e 1.050 reais. Qual é a mediana desses aluguéis?",
+      "onde": "Ao ler o \"aluguel típico\" de um bairro num anúncio ou numa reportagem.",
+      "correctChoice": "B",
+      "answer": "R$ 1.050"
+    },
+    {
+      "numero": 5,
+      "tema": "Unidades na conta de luz",
+      "aula": 14,
+      "jogo": 6,
+      "prompt": "A conta de luz cobra R$ 0,80 por kWh. Um chuveiro de 5.000 W fica ligado 30 minutos por dia. Quanto ele custa em 30 dias?",
+      "onde": "Ao ver quanto o banho de chuveiro elétrico pesa na conta de luz do mês.",
+      "correctChoice": "E",
+      "answer": "R$ 60"
+    },
+    {
+      "numero": 6,
+      "tema": "Chance e o que se espera",
+      "aula": 31,
+      "jogo": 13,
+      "prompt": "Numa linha de produção, 1 de cada 20 peças sai com defeito. Num lote de 400 peças, o que se espera?",
+      "onde": "Ao ler a taxa de defeito de um produto ou a chance de um efeito colateral na bula.",
+      "correctChoice": "D",
+      "answer": "Cerca de 20 com defeito"
+    },
+    {
+      "numero": 7,
+      "tema": "Escala e área",
+      "aula": 36,
+      "jogo": 8,
+      "prompt": "Numa planta na escala 1:50, um quarto retangular mede 8 cm por 6 cm. Qual é a área real do quarto?",
+      "onde": "Ao ler a planta de um apartamento antes de comprar móveis ou piso.",
+      "correctChoice": "E",
+      "answer": "12 m²"
+    },
+    {
+      "numero": 8,
+      "tema": "Gráfico com eixo cortado",
+      "aula": 8,
+      "jogo": 10,
+      "prompt": "Um gráfico de jornal mostra as vendas subindo de 980 para 1.000 unidades, de um mês para o outro. O eixo começa em 970. Quanto as vendas cresceram, em porcentagem?",
+      "onde": "Ao ler um gráfico de jornal ou de propaganda que parece mostrar um salto.",
+      "correctChoice": "A",
+      "answer": "Cerca de 2%"
+    },
+    {
+      "numero": 9,
+      "tema": "Custo total do parcelado",
+      "aula": 34,
+      "jogo": 7,
+      "prompt": "Uma geladeira custa R$ 1.200 à vista ou 12 parcelas de R$ 125. Quanto se paga a mais no parcelado, em porcentagem do preço à vista?",
+      "onde": "Ao comparar o custo total de uma compra à vista e parcelada.",
+      "correctChoice": "C",
+      "answer": "25%"
+    },
+    {
+      "numero": 10,
+      "tema": "Dose por peso",
+      "aula": 50,
+      "jogo": 6,
+      "prompt": "A receita indica 2 mg do remédio por kg de peso em cada dose. A pessoa pesa 60 kg, e o frasco tem 200 mg em cada 5 mL. Quantos mL por dose?",
+      "onde": "Ao conferir, com a receita na mão, quantos mL dão a dose indicada. Se a conta não bater, pergunte ao farmacêutico antes de tomar ou dar o remédio.",
+      "correctChoice": "B",
+      "answer": "3 mL"
+    },
+    {
+      "numero": 11,
+      "tema": "Área e material",
+      "aula": 17,
+      "jogo": 9,
+      "prompt": "Uma sala de 4,5 m por 8 m vai receber piso. Cada caixa cobre 2 m², e é bom comprar 10% a mais por causa dos recortes e das quebras. Quantas caixas comprar?",
+      "onde": "Ao orçar o piso de uma reforma na loja de material de construção.",
+      "correctChoice": "B",
+      "answer": "20"
+    },
+    {
+      "numero": 12,
+      "tema": "Custo fixo e por km",
+      "aula": 35,
+      "jogo": 16,
+      "prompt": "A locadora A cobra R$ 150 por dia, km livre. A B cobra R$ 90 por dia mais R$ 0,75 por km. Acima de quantos km rodados num dia a locadora A fica mais barata?",
+      "onde": "Ao escolher a locadora de uma viagem: quantos km se roda por dia decide qual sai mais barata.",
+      "correctChoice": "D",
+      "answer": "Acima de 80 km"
+    },
+    {
+      "numero": 13,
+      "tema": "Ciclos de horários",
+      "aula": 51,
+      "jogo": 5,
+      "prompt": "Um ônibus sai do terminal a cada 25 minutos e um trem a cada 40 minutos. Os dois saíram juntos às 6h10. Quando saem juntos de novo?",
+      "onde": "Ao fazer baldeação entre um ônibus e um trem que saem em intervalos diferentes.",
+      "correctChoice": "E",
+      "answer": "9h30"
+    },
+    {
+      "numero": 14,
+      "tema": "Quem respondeu à pesquisa",
+      "aula": 58,
+      "jogo": 10,
+      "prompt": "Uma página de academia perguntou aos seguidores se fazem exercício toda semana. Das 200 pessoas que responderam, 160 disseram sim. Uma reportagem escreveu: “80% dos brasileiros fazem exercício toda semana”. O que está errado?",
+      "onde": "Ao ler uma pesquisa em notícia ou rede social: quem respondeu, e quem ficou de fora?",
+      "correctChoice": "A",
+      "answer": "Quem respondeu: seguidores de academia não representam os brasileiros"
+    },
+    {
+      "numero": 15,
+      "tema": "Volume em litros",
+      "aula": 66,
+      "jogo": 24,
+      "prompt": "Uma caixa d’água mede 1,2 m por 1 m por 0,8 m. Uma pessoa que mora sozinha gasta cerca de 160 litros por dia. Cheia, quantos dias a caixa dura sem reabastecer?",
+      "onde": "Ao se preparar para um dia de falta de água ou escolher o tamanho de uma caixa d’água.",
+      "correctChoice": "C",
+      "answer": "6 dias"
+    },
+    {
+      "numero": 16,
+      "tema": "Triângulo retângulo",
+      "aula": 37,
+      "jogo": 23,
+      "prompt": "Uma escada de 5 m está apoiada numa parede reta, com o pé no chão plano, a 1,4 m da parede. A que altura da parede chega o topo da escada?",
+      "onde": "Ao posicionar uma escada com segurança: a regra prática põe o pé a cerca de 1/4 da altura de apoio (para 4,8 m, perto de 1,2 m; aqui está a 1,4 m).",
+      "correctChoice": "E",
+      "answer": "4,8 m"
+    },
+    {
+      "numero": 17,
+      "tema": "Juros sobre juros",
+      "aula": 62,
+      "jogo": 18,
+      "prompt": "Uma dívida de R$ 2.000 no cheque especial cresce 7% ao mês sobre o total, sem pagamentos. Em que mês ela passa a ser mais que o dobro?",
+      "onde": "Ao comparar o cheque especial com outras dívidas: parado, ele passa do dobro em menos de um ano.",
+      "correctChoice": "C",
+      "answer": "No 11º mês"
+    },
+    {
+      "numero": 18,
+      "tema": "A maior área possível",
+      "aula": 11,
+      "jogo": 9,
+      "prompt": "Uma pessoa tem 32 m de tela para cercar uma horta retangular encostada num muro, que fecha um dos lados. Qual é a maior área que a horta pode ter?",
+      "onde": "Ao cercar uma horta, um canil ou um canteiro com o material contado.",
+      "correctChoice": "B",
+      "answer": "128 m²"
+    },
+    {
+      "numero": 19,
+      "tema": "Acréscimo fixo ou por fator",
+      "aula": 26,
+      "jogo": 20,
+      "prompt": "Um negócio tem 200 clientes. No plano A, ganha 70 clientes por mês. No B, cresce 20% ao mês sobre o total. Em que mês o B passa o A?",
+      "onde": "Ao comparar um reajuste fixo em reais com um reajuste em porcentagem (salário, aluguel, mensalidade).",
+      "correctChoice": "D",
+      "answer": "No 7º mês"
+    },
+    {
+      "numero": 20,
+      "tema": "Chance depois de um teste",
+      "aula": 45,
+      "jogo": 13,
+      "prompt": "Num lote, 2% das peças têm defeito. Um teste aponta 90% das defeituosas e, por engano, 5% das boas. Se uma peça foi apontada, qual é a chance de ter defeito?",
+      "onde": "Ao entender o resultado positivo de um exame de triagem ou de um teste de qualidade.",
+      "correctChoice": "A",
+      "answer": "Cerca de 27%"
+    }
+  ]
+}

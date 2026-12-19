@@ -1,0 +1,189 @@
+{
+  "id": "olimpica-obmep-3-fase-2",
+  "titulo": "OBMEP 3 · 2ª fase",
+  "band": "realizador",
+  "versao": 2,
+  "questoes": 6,
+  "pausas": [2, 4],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Juros simples e compostos: quando um passa o outro, e a regra dos 70",
+      "aula": 35,
+      "jogo": 16,
+      "prompt": "Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.",
+      "onde": "Ao comparar mês a mês duas propostas de dívida, uma com acréscimo fixo e outra com juros sobre juros.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "No plano B, quanto é a dívida no mês 2?",
+          "answer": "1210",
+          "unit": "reais"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Em que mês a dívida do plano B passa a ser maior que a do plano A?",
+          "answer": "5",
+          "unit": "(o número do mês)"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?",
+          "sampleResponse": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1.000 reais viram 1.700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2.890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1.949 reais no mês 7 e 2.144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "tema": "Caminhos numa grade com um cruzamento fechado: contar e generalizar",
+      "aula": 30,
+      "jogo": 11,
+      "prompt": "Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.",
+      "onde": "Ao planejar trajetos num bairro em grade com uma rua interditada e contar quantas rotas ainda existem.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Se P estivesse aberto, quantos caminhos haveria de A a B?",
+          "answer": "35",
+          "unit": "caminhos"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Com P fechado, quantos caminhos há de A a B?",
+          "answer": "17",
+          "unit": "caminhos"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Numa grade de m por n quarteirões, quantos caminhos há de A a B? Explique por quê.",
+          "sampleResponse": "A minha conta: Há tantos caminhos quanto jeitos de escolher, entre os m + n passos, quais n são para cima: C(m + n, n) = (m + n)! ÷ (m! × n!).\nPor que ela vale: Todo caminho tem exatamente m passos para a direita (D) e n para cima (C), m + n ao todo, numa certa ordem. Escolhidos os lugares dos n passos C, o caminho está decidido; e caminhos diferentes têm esses lugares diferentes. Então contar caminhos é contar essas escolhas.\nComo conferi: Na grade 2 por 1 desenhei 3 caminhos (DDC, DCD, CDD), e C(3, 1) = 3. Na 4 por 3: C(7, 3) = 7 × 6 × 5 ÷ (3 × 2 × 1) = 35, como no item a."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "tema": "Ladrilhar com polígonos regulares: os ângulos que fecham 360°",
+      "aula": 28,
+      "jogo": 22,
+      "prompt": "Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.",
+      "onde": "Ao escolher pisos e revestimentos de formatos diferentes que precisam se encaixar sem sobras nos cantos.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quanto mede cada ângulo interno de um hexágono regular?",
+          "answer": "120",
+          "unit": "graus"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Noutro piso, cada canto junta um quadrado e dois polígonos regulares iguais. Quantos lados tem cada um?",
+          "answer": "8",
+          "unit": "lados"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Por que não dá para cobrir um piso só com pentágonos regulares?",
+          "sampleResponse": "O que eu afirmo: Pentágonos regulares iguais nunca fecham um canto: ou deixam um buraco, ou se sobrepõem.\nPor quê: O pentágono se divide em 3 triângulos: 3 × 180° = 540°, e cada ângulo mede 540° ÷ 5 = 108°. Num canto, os ângulos têm de somar exatamente 360°. Três pentágonos somam 324° e deixam um buraco de 36°; quatro somam 432° e se sobrepõem. Como 360 não é múltiplo de 108, nenhum número de pentágonos serve. Mesmo se um canto caísse no meio do lado de outra peça, sobrariam 180°, e 180 também não é múltiplo de 108.\nComo conferi: Conferi com os que ladrilham: o triângulo tem 60° e 6 × 60° = 360°; o quadrado, 90° e 4 × 90° = 360°; o hexágono, 120° e 3 × 120° = 360°. Os três têm um ângulo que divide 360; o pentágono, não."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "tema": "Duas turmas com a mesma média e notas diferentes: o que a média esconde",
+      "aula": 58,
+      "jogo": 10,
+      "prompt": "Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.",
+      "onde": "Ao comparar equipes ou turmas pela média e conferir se os resultados estão espalhados ou concentrados.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Qual é a média das notas da turma B?",
+          "answer": "7"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Na turma B, em média, a quantos pontos cada nota fica da média da turma?",
+          "answer": "3",
+          "unit": "pontos"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "A média basta para comparar as duas turmas? Explique o que ela mostra e o que esconde.",
+          "sampleResponse": "O que a média mostra: Não basta. A média mostra só que as duas turmas somaram o mesmo: 56 pontos em 8 alunos, média 7 nas duas.\nO que ela esconde: Ela esconde como as notas se espalham. Na turma A, todos ficaram entre 6 e 8. Na B, três alunos tiraram 3 e os outros cinco, 9 ou 10: os 12 pontos que faltam aos três 3 se compensam com os 12 que sobram nas notas altas. Só pela média, não se veem os três alunos com dificuldade.\nO que eu usaria junto: Junto da média, eu usaria uma medida de espalhamento: a amplitude (8 − 6 = 2 na A, 10 − 3 = 7 na B) ou a distância média à média (meio ponto na A, 3 na B). E mostraria o gráfico de pontos."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "tema": "Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer",
+      "aula": 41,
+      "jogo": 20,
+      "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.",
+      "onde": "Ao ler projeções de crescimento acelerado, como a de seguidores ou de vendas, e perceber quando o modelo deixa de valer.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Pelo modelo, quantas visualizações o vídeo terá no dia 3?",
+          "answer": "800",
+          "unit": "visualizações"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Pelo modelo, em que dia o vídeo passa de 100.000 visualizações?",
+          "answer": "10",
+          "unit": "(o número do dia)"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.",
+          "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "tema": "Moedas que viram de três em três: conjectura, contraexemplo e o que não muda",
+      "aula": 47,
+      "jogo": 14,
+      "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.",
+      "onde": "Ao testar uma afirmação com casos pequenos e procurar o que nenhum movimento muda antes de aceitá-la ou descartá-la.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Com 5 moedas, depois de 2 jogadas, qual é o maior número possível de coroas?",
+          "answer": "4",
+          "unit": "coroas"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Com 6 moedas, jogando à vontade, quantas filas diferentes de caras e coroas dá para obter, contando a do começo?",
+          "answer": "16",
+          "unit": "filas"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
+          "sampleResponse": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá."
+        }
+      ]
+    }
+  ]
+}
