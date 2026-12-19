@@ -6,11 +6,13 @@ import {
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
+  realizadorAdvancedGames,
   realizadorGames,
   realizadorIntermediateGames,
   realizadorTitle,
 } from '../src/activity-games/arquiteto-financas'
 import {
+  realizadorAdvancedCatalogue,
   realizadorCatalogue,
   realizadorIntermediateCatalogue,
 } from '../src/activity-games/catalog-realizador'
@@ -24,10 +26,19 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-for (const level of ['basico', 'intermediario'] as const) {
-  const mid = level === 'intermediario',
-    games = mid ? realizadorIntermediateGames : realizadorGames,
-    catalogue = mid ? realizadorIntermediateCatalogue : realizadorCatalogue,
+for (const level of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = level === 'avancado',
+    mid = level === 'intermediario',
+    games = advanced
+      ? realizadorAdvancedGames
+      : mid
+        ? realizadorIntermediateGames
+        : realizadorGames,
+    catalogue = advanced
+      ? realizadorAdvancedCatalogue
+      : mid
+        ? realizadorIntermediateCatalogue
+        : realizadorCatalogue,
     roundsByGame = catalogue
   const slug = 'educacao-financeira-realizador-' + level
   const path = 'realizador/educacao-financeira/nativo/' + slug
@@ -63,7 +74,7 @@ for (const level of ['basico', 'intermediario'] as const) {
         expect(activity.sourceNamespace).toBe(prior.sourceNamespace)
         expect(activity.content.learning).toEqual(prior.content.learning)
         expect(activity.content.title).toBe(
-          realizadorTitle(game.title, mid ? 'intermediario' : undefined),
+          realizadorTitle(game.title, level === 'basico' ? undefined : level),
         )
         expect(activity.content.objectives.map((o) => o.observableResult)).toEqual(
           prior.content.objectives.map((o) => o.observableResult),
@@ -148,7 +159,7 @@ for (const level of ['basico', 'intermediario'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(mid ? 146 : 154)
+      expect(passed).toBe(advanced ? 183 : mid ? 146 : 154)
     },
   )
 
@@ -202,15 +213,20 @@ for (const level of ['basico', 'intermediario'] as const) {
         expect(third?.training?.items).not.toEqual(third?.visual.items)
       }
       expect(catalogue[0]?.rounds[0]?.solution.accepted).toEqual(
-        mid
+        advanced
           ? [
-              [0, 5],
               [1, 2],
+              [3, 1],
             ]
-          : [
-              [2, 2],
-              [4, 1],
-            ],
+          : mid
+            ? [
+                [0, 5],
+                [1, 2],
+              ]
+            : [
+                [2, 2],
+                [4, 1],
+              ],
       )
       expect(games[24]?.rounds[1]?.ask).not.toBe(games[11]?.rounds[1]?.ask)
     },
@@ -231,7 +247,7 @@ for (const level of ['basico', 'intermediario'] as const) {
             investigation,
           },
         })
-      if (mid) {
+      if (mid || advanced) {
         expect(submit(1).result).toBe('not_yet')
         expect(submit(2).result).toBe('not_yet')
       }
@@ -259,3 +275,17 @@ for (const level of ['basico', 'intermediario'] as const) {
     },
   )
 }
+
+test('Realizador avançado · a troca da demonstração conserva o valor e reduz o número de notas', () => {
+  for (const [index, total] of [30, 60].entries()) {
+    const round = realizadorAdvancedGames[0]?.rounds[index]
+    const start = round?.training?.init
+    expect(start).toEqual([total / 10, 0])
+    expect(round?.example).toEqual([
+      ['inc', 0, -1],
+      ['inc', 0, -1],
+      ['inc', 1, 1],
+    ])
+    expect(round?.init).toEqual([0, 0])
+  }
+})

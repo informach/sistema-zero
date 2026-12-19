@@ -64,6 +64,14 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
           '. Confira o valor de cada nota.'
         )
       }
+      case 30:
+        if (c.mechanic === 'fin_realizador' && second)
+          return x !== 110
+            ? 'O contrato é de 110% do CDI. Ajuste a primeira linha.'
+            : y < 8
+              ? 'O ganho ainda não chega a R$ 88. Aumente a referência.'
+              : 'O ganho passou de R$ 88. Reduza a referência.'
+        break
       case 6:
         if (v[0] === a)
           return y < 5

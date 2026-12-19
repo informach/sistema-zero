@@ -2,6 +2,7 @@ import { z } from 'zod'
 import advanced from './arquiteto-avancado-cenas.json'
 import data from './arquiteto-cenas.json'
 import intermediate from './arquiteto-intermediario-cenas.json'
+import adultAdv from './realizador-avancado-cenas.json'
 import adult from './realizador-cenas.json'
 import adultMid from './realizador-intermediario-cenas.json'
 import visionAdv from './visionario-avancado-cenas.json'
@@ -42,9 +43,12 @@ type ArquitetoActivity = {
 }
 // O Visionário usa as mesmas regras de montagem, com cenas e correção próprias.
 export const realizadorIntermediateGames: ArquitetoActivity[] = adultMid
+export const realizadorAdvancedGames: ArquitetoActivity[] = adultAdv
 export const realizadorGames: ArquitetoActivity[] = adult
-export const realizadorTitle = (title: string, tier?: 'intermediario') =>
-  title + ' · Finanças do Realizador · ' + (tier ? 'Intermediário' : 'Básico')
+export const realizadorTitle = (title: string, tier?: 'intermediario' | 'avancado') =>
+  title +
+  ' · Finanças do Realizador · ' +
+  (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const visionarioAdvancedGames: ArquitetoActivity[] = visionAdv
 export const visionarioIntermediateGames: ArquitetoActivity[] = visionMid
 export const visionarioGames: ArquitetoActivity[] = vision
@@ -61,9 +65,11 @@ export const arquitetoTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
   (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const arquitetoCollection = (c: FinanceConfig) =>
   c.mechanic === 'fin_realizador'
-    ? c.tier
-      ? realizadorIntermediateGames
-      : realizadorGames
+    ? c.tier === 'avancado'
+      ? realizadorAdvancedGames
+      : c.tier
+        ? realizadorIntermediateGames
+        : realizadorGames
     : c.mechanic === 'fin_visionario'
       ? c.tier === 'avancado'
         ? visionarioAdvancedGames
@@ -137,14 +143,14 @@ export const visionarioSolution = arquitetoSolution
   .readonly()
 export type VisionarioPlay = z.infer<typeof visionarioPlay>
 const adultMechanic = z.literal('fin_realizador')
-// No intermediário, cada bit identifica uma condição registrada (1 e 2). A decisão exige ambas.
+// No intermediário e no avançado, cada bit identifica uma condição registrada (1 e 2). A decisão exige ambas.
 const adultInvestigation = z.number().int().min(0).max(45).optional()
 export const realizadorConfig = arquitetoConfig
   .unwrap()
   .extend({
     mechanic: adultMechanic,
     game: z.number().int().min(1).max(adult.length),
-    tier: z.literal('intermediario').optional(),
+    tier: z.enum(['intermediario', 'avancado']).optional(),
   })
   .readonly()
 export const realizadorPlay = arquitetoPlay
@@ -221,7 +227,7 @@ export function arquitetoIssue(c: FinanceConfig, s: FinanceAnswer) {
     (c.round === 3
       ? s.investigation === undefined ||
         s.investigation > (scene.testLimit ?? -1) ||
-        (c.tier === 'intermediario' && s.investigation !== 3)
+        (c.tier !== undefined && s.investigation !== 3)
       : s.investigation !== undefined)
   )
     return 'Confira a evidência da terceira estrela.'

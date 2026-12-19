@@ -35,6 +35,7 @@ import {
 } from '@sistemazero/core/activity-games/catalog-inventor'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
+  realizadorAdvancedCatalogue,
   realizadorCatalogue,
   realizadorIntermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-realizador'
@@ -152,10 +153,19 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const REALIZADOR_GAMES = [...realizadorCatalogue, ...realizadorIntermediateCatalogue]
+const REALIZADOR_GAMES = [
+  ...realizadorCatalogue,
+  ...realizadorIntermediateCatalogue,
+  ...realizadorAdvancedCatalogue,
+]
 const REALIZADOR_ROUNDS = REALIZADOR_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'realizador-fin-' + (round.config.tier ? 'mid-' : '') + activity.number + '-' + index,
+    key:
+      'realizador-fin-' +
+      (round.config.tier === 'avancado' ? 'adv-' : round.config.tier ? 'mid-' : '') +
+      activity.number +
+      '-' +
+      index,
     activity,
     index,
     round,
@@ -455,7 +465,11 @@ const RoundOptions = memo(function RoundOptions() {
           key={game.key}
           label={
             'Educação financeira · Realizador · ' +
-            (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+            (game.rounds[0]?.config.tier === 'avancado'
+              ? 'Avançado'
+              : game.rounds[0]?.config.tier
+                ? 'Intermediário'
+                : 'Básico') +
             ' · ' +
             game.title
           }
@@ -649,7 +663,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'fin_realizador'
               ? config.tier
-                ? 'core/src/activity-games/realizador-intermediario-cenas.json'
+                ? `core/src/activity-games/realizador-${config.tier}-cenas.json`
                 : 'core/src/activity-games/realizador-cenas.json'
               : config.mechanic === 'fin_visionario'
                 ? config.tier

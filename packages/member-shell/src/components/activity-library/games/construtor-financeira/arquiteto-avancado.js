@@ -78,7 +78,16 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
 @media(max-width:740px){#play #work #proofResult{font-size:13px;padding:6px 9px;gap:2px}#play #work .reasonTools button{min-height:40px}#play #work .reasonTools{width:100%}}
 @media(prefers-reduced-motion:reduce){#work .report.training.stage3 button:nth-child(3){animation:none}}
 `
-export function advancedChart(n, r, x, y, a, b, bars, { btn, title, pr, ico, pic, range, strip }) {
+export function advancedChart(
+  n,
+  r,
+  x,
+  y,
+  a,
+  b,
+  bars,
+  { btn, title, pr, ico, pic, range, strip, exchange = null },
+) {
   function proportion(left, right, captionA, captionB, goal, fmt = M) {
     const top = Math.max(1, left, right, goal)
     return (
@@ -230,14 +239,24 @@ export function advancedChart(n, r, x, y, a, b, bars, { btn, title, pr, ico, pic
   const detail = labDetail(x, y, a, b)
   if (detail) return detail
   if (n === 1) {
-    const ok = x * 10 + y * 20 === (r ? 60 : 50) && (r ? x + y <= 4 : y > 0),
-      status = r
-        ? x + y > 4
-          ? 'Limite excedido'
-          : x + y + ' de até 4 notas'
-        : y
-          ? 'Com nota de R$ 20'
-          : 'Inclua R$ 20'
+    const ok =
+        exchange !== null
+          ? exchange === 3
+          : x * 10 + y * 20 === (r ? 60 : 50) && (r ? x + y <= 4 : y > 0),
+      status =
+        exchange !== null
+          ? exchange === 0
+            ? 'Antes da troca'
+            : exchange === 3
+              ? 'Valor mantido'
+              : M(10 * exchange) + ' em troca'
+          : r
+            ? x + y > 4
+              ? 'Limite excedido'
+              : x + y + ' de até 4 notas'
+            : y
+              ? 'Com nota de R$ 20'
+              : 'Inclua R$ 20'
     return (
       '<div class="tradeZone cashDesk"><div class="soldGoods">' +
       [x, y]
@@ -264,11 +283,11 @@ export function advancedChart(n, r, x, y, a, b, bars, { btn, title, pr, ico, pic
         )
         .join('') +
       '</div><div class="bookBuy ' +
-      (ok ? 'can' : r && x + y > 4 ? 'limit' : '') +
+      (ok ? 'can' : exchange === null && r && x + y > 4 ? 'limit' : '') +
       '">' +
       pic('wallet') +
       '<b>Meta · ' +
-      M(r ? 60 : 50) +
+      M(r ? 60 : exchange === null ? 50 : 30) +
       '</b><small>' +
       status +
       '</small></div></div>'

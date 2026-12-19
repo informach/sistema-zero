@@ -386,13 +386,20 @@ export function mountAdvanced({
   syncProof,
   announceRead,
   tryIt,
+  mountAdultAdvanced,
+  mountStudy,
+  menu,
+  resetReason,
   ART,
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]
-  const storage = host.projectKey ? 'zero.visionario.avancado.' + host.projectKey : null
+  const storage = host.projectKey
+    ? (mountAdultAdvanced ? 'zero.realizador.avancado.' : 'zero.visionario.avancado.') +
+      host.projectKey
+    : null
   const book = { entries: {}, done: progress.done, draft: progress.draft }
   function copy(e) {
     const text = (t) => (typeof t === 'string' ? t.slice(0, 700) : '')
@@ -431,6 +438,30 @@ export function mountAdvanced({
         ),
       )
       book.film = o.film
+      if (mountAdultAdvanced) {
+        // O mapa lê todas as estrelas do servidor. A tentativa só informa as da atividade atual.
+        if (host.screen === 'attempt' && Array.isArray(o.completed))
+          for (const key of o.completed)
+            if (typeof key === 'string' && safeKey(key) && !key.startsWith(host.game + '-'))
+              book.done[key] = 1
+        if (Number.isInteger(o.route) && o.route >= 0 && o.route < 4) book.route = o.route
+        book.returnGoal = o.returnGoal === true
+        if (Number.isInteger(o.reviewAt)) book.reviewAt = o.reviewAt
+        book.practice = Object.fromEntries(
+          Object.entries(o.practice || {}).filter(
+            ([k, v]) => /^(?:r[0-9]{1,2}|[0-9]{1,2}-[01])$/.test(k) && v && typeof v === 'object',
+          ),
+        )
+        book.application = Object.fromEntries(
+          Object.entries(o.application || {}).filter(
+            ([k, v]) =>
+              Number.isInteger(+k) &&
+              +k >= 1 &&
+              +k <= 48 &&
+              ((typeof v === 'string' && v.length <= 15) || [0, 1, 2].includes(v)),
+          ),
+        )
+      }
       book.extra = Object.fromEntries(
         Object.entries(o.extra || {}).filter(
           ([k, val]) => /^(?:[1-9]|[1-3]\d|4[0-8])$/.test(k) && val === 1,
@@ -444,11 +475,38 @@ export function mountAdvanced({
     }
   function persist() {
     if (!storage) return
-    const { entries, film, review, retry, answersVA, positionVA, extra } = book
+    const {
+      entries,
+      film,
+      review,
+      retry,
+      answersVA,
+      positionVA,
+      extra,
+      application,
+      practice,
+      reviewAt,
+      route,
+      returnGoal,
+    } = book
     try {
       sessionStorage.setItem(
         storage,
-        JSON.stringify({ entries, film, review, retry, answersVA, positionVA, extra }),
+        JSON.stringify({
+          completed: mountAdultAdvanced ? Object.keys(book.done) : undefined,
+          entries,
+          film,
+          review,
+          retry,
+          answersVA,
+          positionVA,
+          extra,
+          application,
+          practice,
+          reviewAt,
+          route,
+          returnGoal,
+        }),
       )
     } catch {
       notice('Não foi possível salvar nesta aba. Exporte os registros antes de sair.')
@@ -484,6 +542,58 @@ export function mountAdvanced({
     if (!vd.open) vd.className = ''
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
+  const adult = mountAdultAdvanced?.({
+    $,
+    games,
+    btn,
+    ico,
+    pic,
+    title,
+    pr,
+    vOpen,
+    xclose,
+    vd,
+    book,
+    persist,
+    speak,
+    silence,
+    cleanV,
+    safeV,
+    calculateFilm,
+    logbook,
+    save,
+    resetReason,
+    current,
+    experiments,
+    goalsVA,
+    fontesVA,
+    announceRead,
+    createStudy: (advanced) =>
+      mountStudy({
+        $,
+        btn,
+        pic,
+        ico,
+        title,
+        pr,
+        games,
+        book,
+        count,
+        open,
+        speak,
+        silence,
+        vOpen,
+        xclose,
+        cleanV,
+        safeV,
+        persist,
+        saveTextVI,
+        localOK: () => !!storage,
+        menu,
+        current,
+        advanced,
+      }),
+  })
   function finder() {
     const macro = (i) =>
       [23, 24, 38, 39, 40, 48].includes(i)
@@ -516,7 +626,8 @@ export function mountAdvanced({
             original,
             skill,
             ...vocab[id],
-            ...quizVA[idx],
+            ...(adult?.quizVA ?? quizVA)[idx],
+            ...(adult?.study.questions(id) ?? []),
             ...games[idx].rounds.flatMap((t) => [t.q, t.ask, ...(t.proof || [])]),
           ].join(' '),
         )
@@ -831,6 +942,7 @@ export function mountAdvanced({
     }
   }
   function actionVA(str) {
+    if (adult?.handle(str)) return true
     const [a, b] = str.split(':'),
       i = +b
     if (a === 'reviewVA') reviewVA()
@@ -872,7 +984,7 @@ export function mountAdvanced({
           '</div>',
       )
     } else if (a === 'other') extraVA(current().n)
-    else if (a === 'projects') film()
+    else if (a === 'projects') film(adult && [1, 2].includes(book.film?.page) ? book.film.page : 0)
     else if (a === 'tryIt') {
       silence()
       const { n, m } = current()
@@ -893,7 +1005,11 @@ export function mountAdvanced({
   function film(step = 0) {
     const f = filmData(book)
     if (f.plans.length < 2) step = 0
-    const intro = `<div class="vHead">${pic('ticket' in ART ? 'ticket' : 'graph')}<div><small>MEU PROJETO · MOSTRA DE CINEMA</small><h2 tabindex="-1">${['Qual sala reservar?', 'E se o público cair?', 'Parecer para a escola'][step]}</h2></div>${btn('hearFilm', ico('Volume2'), 'cross', title('Ouvir instruções')) + xclose()}</div>
+    if (adult) {
+      f.page = step
+      persist()
+    }
+    const intro = `<div class="vHead">${pic(adult ? 'cinemaRA' : 'ticket' in ART ? 'ticket' : 'graph')}<div><small>MEU PROJETO · MOSTRA DE CINEMA</small><h2 tabindex="-1">${['Qual sala reservar?', 'E se o público cair?', 'Parecer para a escola'][step]}</h2></div>${btn('hearFilm', ico('Volume2'), 'cross', title('Ouvir instruções')) + xclose()}</div>
  <div class="vSteps">${['Planejar', 'Comparar', 'Defender'].map((x, i) => btn('film:' + i, i + 1 + ' · ' + x, i === step ? 'primary' : '', pr(i === step) + (i && f.plans.length < 2 ? ' disabled' : ''))).join('')}</div>`
     const open = (body) => {
       vOpen('project', 'Mostra de cinema', intro + body)
@@ -1051,6 +1167,7 @@ export function mountAdvanced({
                 '.',
             )
             .join('\n')
+        updateCurve?.()
         $('deltaVA').textContent =
           (a.net === b.net
             ? 'Os saldos empatam.'
@@ -1067,6 +1184,7 @@ export function mountAdvanced({
               : 'Ambos cumprem os critérios. Compare também as vagas.')
         persist()
       }
+      const updateCurve = adult?.demandRA(f, stress)
       $('loss').oninput = $('late').onchange = stress
       vd.querySelector('[data-do=lessLoss]').onclick = () => {
         $('loss').stepDown()
@@ -1233,6 +1351,19 @@ export function mountAdvanced({
       d.scrollTop = 0
     }
     function retain(line, index, retry) {
+      if (adult) {
+        const t = experiments[n]
+        if (!t) return adult.evidenceRA(index >> 1, line, index % 2 ? '' : fontesVA[n][2], taskVA)
+        const [label, items, initial, format, result, fn] = t
+        const value = items[index],
+          base = index === initial
+        return adult.evidenceRA(
+          base ? 0 : 1,
+          label + ' · ' + format(value) + '. ' + result + ' · ' + fn(value) + '.',
+          base || value === goalsVA[n] ? '' : retryVA(),
+          taskVA,
+        )
+      }
       const e = logbook(),
         verified = index === investigationIndex(n)
       if (verified) e.investigation = index
@@ -1316,7 +1447,7 @@ export function mountAdvanced({
         update()
         entry.axis = +el.value
         keepCase()
-        button.innerHTML = ico('BookOpen') + ' Registrar'
+        if (!adult) button.innerHTML = ico('BookOpen') + ' Registrar'
       }
       const previous = el.oninput
       el.oninput = () => {
@@ -1356,6 +1487,7 @@ export function mountAdvanced({
       )
     }
     function guideVA() {
+      if (adult) return adult.drawStepsRA(taskVA)
       const notice = $('testNotice')
       notice.textContent = taskVA()
       notice.classList.remove('good')
@@ -1436,6 +1568,8 @@ export function mountAdvanced({
     }
   }
   return {
+    adult,
+    study: adult?.study,
     projectAction: actionVA,
     sync,
     read: (k) => book.entries[k],

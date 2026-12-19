@@ -4,6 +4,7 @@ import {
   arquitetoGames,
   arquitetoIntermediateGames,
   arquitetoTitle,
+  realizadorAdvancedGames,
   realizadorGames,
   realizadorIntermediateGames,
   realizadorTitle,
@@ -68,6 +69,9 @@ visionarioIntermediateGames.forEach((g, i) => {
     tier: 'visionario-intermediario',
   })
 })
+realizadorAdvancedGames.forEach((g, i) => {
+  titles.set(realizadorTitle(g.title, 'avancado'), { game: i + 1, tier: 'realizador-avancado' })
+})
 realizadorIntermediateGames.forEach((g, i) => {
   titles.set(realizadorTitle(g.title, 'intermediario'), {
     game: i + 1,
@@ -106,7 +110,7 @@ export function financeGame(content: LearnerActivityContent) {
         c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_realizador'
         ? c.tier
-          ? 'realizador-intermediario'
+          ? `realizador-${c.tier}`
           : 'realizador'
         : c.mechanic === 'fin_visionario'
           ? c.tier
