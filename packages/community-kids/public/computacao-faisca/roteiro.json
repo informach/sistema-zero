@@ -1,0 +1,341 @@
+{
+  "games": [
+    {
+      "t": "Acenda o farol",
+      "icon": "beacon",
+      "c": 0,
+      "code": "EI03CO02 · EI03CO03 · EI03CO04",
+      "goal": "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
+      "home": "O barco precisa de luz. Vamos acender o farol?",
+      "adult": "Antes de conferir, convide a criança a mostrar o que acontecerá primeiro e depois. Faça de conta que uma caixa é o farol. Siga os gestos da criança, na ordem que ela indicar. Inverta dois gestos e pergunte o que mudou. Use cartões de papel, sem pilhas de verdade.",
+      "see": "A criança indica a ordem e troca a peça quando a situação muda?",
+      "steps": ["Descobrir o que falta", "Montar o plano", "Trocar uma peça"],
+      "rounds": [
+        [
+          "probe",
+          "Aperte o botão. A luz acendeu?",
+          "Olhe ao lado da lâmpada. Que peça está faltando?",
+          "A pilha deu energia. Agora o farol acendeu!"
+        ],
+        [
+          "plan",
+          "Monte o plano. Primeiro a pilha, depois o botão.",
+          "O que precisa estar no farol antes de apertar?",
+          "A pilha entrou antes do toque. O barco viu a luz!",
+          ["press", "battery"],
+          ["battery", "press"]
+        ],
+        [
+          "plan",
+          "A pilha já está lá. Como acender a luz agora?",
+          "A pilha já está lá. Qual peça faz a luz brilhar?",
+          "Você trocou a peça do plano e acendeu o farol!",
+          ["press", "battery", "light"],
+          ["light", "press"]
+        ]
+      ]
+    },
+    {
+      "t": "Prepare a mesa",
+      "icon": "utensils",
+      "c": 0,
+      "code": "EF01CO02",
+      "home": "Tem lanche no porto! Vamos arrumar a mesa juntos?",
+      "goal": "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
+      "adult": "Mostre as figuras do plano. Se a criança quiser, arrume a mesa de verdade com objetos leves, seguindo as decisões dela. Cubra um passo já feito e convide a continuar.",
+      "see": "Ela percebe o que já foi feito e continua a partir da figura certa?",
+      "steps": ["Começar a mesa", "Continuar de onde parou", "Seguir outro plano"],
+      "rounds": [
+        [
+          "table",
+          "Siga as figuras. O que vem antes do prato?",
+          "Qual é a primeira figura do plano?",
+          "O prato ficou em cima da toalha!",
+          ["dish", "mat"],
+          ["mat", "dish"],
+          0
+        ],
+        [
+          "table",
+          "A toalha já está na mesa. O que vem agora?",
+          "Pule a figura que já tem uma marca. Qual vem depois?",
+          "Você continuou sem repetir a toalha!",
+          ["glass", "dish", "mat"],
+          ["mat", "dish", "glass"],
+          1
+        ],
+        [
+          "table",
+          "Mudou o plano! Arrume a mesa na nova ordem.",
+          "Veja o que fica entre o prato e o copo no plano.",
+          "Prato, garfo e copo. O lanche pode começar!",
+          ["glass", "fork", "dish"],
+          ["dish", "fork", "glass"],
+          0
+        ]
+      ]
+    },
+    {
+      "t": "Onde guardar?",
+      "icon": "shapes",
+      "c": 1,
+      "code": "EF01CO01",
+      "home": "Os objetos se misturaram. Vamos achar um lugar para cada um?",
+      "goal": "Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.",
+      "adult": "Pergunte o que as peças de um grupo têm em comum. Repita com objetos de casa. Aceite outra forma de organizar quando a criança conseguir mostrar o critério que usou.",
+      "see": "A criança troca de critério e inclui uma peça que ainda não tinha visto?",
+      "steps": ["Olhar a forma", "Pensar no uso", "Guardar outra peça"],
+      "rounds": [
+        [
+          "sort",
+          "Toque na caixa com a mesma forma do objeto.",
+          "Siga a borda da peça com o dedo. Ela tem cantos?",
+          "Bola e prato são redondos. As outras peças têm cantos!",
+          ["round", "square"],
+          [["ball", 0], ["napkin", 1], ["puzzle", 1], ["dish", 0]]
+        ],
+        [
+          "sort",
+          "Agora separe o que é de brincar e o que vai à mesa.",
+          "A bola e o prato são redondos. Para que serve cada um?",
+          "A mesma peça pode mudar de caixa quando a regra muda!",
+          ["play", "table"],
+          [["dish", 1], ["ball", 0], ["puzzle", 0], ["napkin", 1]]
+        ],
+        [
+          "sort",
+          "Chegaram peças novas. Para que serve cada uma?",
+          "Imagine o que você usaria para comer.",
+          "Copo e garfo vão à mesa. Pipa e ursinho são para brincar!",
+          ["table", "play"],
+          [["toy", 1], ["glass", 0], ["fork", 0], ["kite", 1]]
+        ]
+      ]
+    },
+    {
+      "t": "Está ligado?",
+      "icon": "power",
+      "c": 1,
+      "code": "EI03CO07",
+      "home": "Tem aparelho que acende e aparelho que toca. Vamos investigar?",
+      "goal": "Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.",
+      "adult": "Compare um livro aberto e uma tela apagada. Pergunte qual pode ser ligada e como perceber isso. Demonstre o uso de um controle seguro, sem mexer em tomadas.",
+      "see": "Identifica o aparelho mesmo desligado? Mostra um sinal de que ele mudou de estado?",
+      "steps": ["Achar o aparelho", "Ligar o rádio", "Mudar duas coisas"],
+      "rounds": [
+        [
+          "find",
+          "Qual deles é um aparelho eletrônico? Toque para ligar.",
+          "O livro abre e fecha. Qual tem um botão de ligar?",
+          "A tela acendeu! A televisão é um aparelho eletrônico."
+        ],
+        [
+          "switch",
+          "Ligue só o rádio. Deixe a televisão desligada.",
+          "Toque no rádio e veja se aparecem notas musicais.",
+          "As notas mostram que o rádio está ligado!",
+          ["radio", "tv"],
+          [0, 0],
+          [1, 0]
+        ],
+        [
+          "switch",
+          "Apague a televisão e acenda o abajur.",
+          "Veja se a tela apagou e a luz do abajur acendeu.",
+          "A tela apagou e a luz acendeu. Você mudou os dois!",
+          ["tv", "lamp"],
+          [1, 0],
+          [0, 1]
+        ]
+      ]
+    },
+    {
+      "t": "Posso mostrar?",
+      "icon": "shield-check",
+      "c": 2,
+      "code": "EI03CO10",
+      "home": "Chegou uma mensagem. Vamos cuidar das fotos da turma?",
+      "goal": "Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.",
+      "adult": "A conversa e as fotos são de faz de conta. Nenhum dado é coletado. Combine com a criança quem ela pode chamar. Não espere que ela avalie riscos sozinha. Pergunte também como dizer que não quer aparecer.",
+      "see": "A criança pede ajuda antes de enviar? Aceita a recusa de quem aparece?",
+      "steps": ["Pedir ajuda", "Perguntar primeiro", "Respeitar a resposta"],
+      "rounds": [
+        [
+          "choice",
+          "Você não conhece quem pediu a foto. E agora?",
+          "Você pode parar e chamar alguém de confiança.",
+          "Você parou e chamou um adulto. A foto ficou guardada.",
+          ["send", "adult"],
+          "adult",
+          "Me manda uma foto?",
+          "Não precisamos mandar a foto. Quem pode ajudar?"
+        ],
+        [
+          "choice",
+          "Sua amiga aparece na foto. O que fazer antes de mostrar?",
+          "Ela pode querer guardar a foto só para ela.",
+          "Você perguntou primeiro. Agora vamos ouvir a resposta.",
+          ["ask", "post"],
+          "ask",
+          "Eu também saí na foto!",
+          "Ela ainda não disse se quer mostrar a foto."
+        ],
+        [
+          "choice",
+          "O que fazer com a foto agora?",
+          "Escute o que ela pediu. Ela pode dizer não.",
+          "A foto ficou guardada. Você respeitou sua amiga!",
+          ["again", "stop"],
+          "stop",
+          "Não quero mostrar.",
+          "Ela já deu a resposta. Como respeitar a escolha dela?"
+        ]
+      ]
+    },
+    {
+      "t": "A festa do farol",
+      "icon": "trophy",
+      "c": 3,
+      "code": "EF01CO02 · EI03CO07 · EI03CO10",
+      "home": "Vamos preparar a festa e cuidar de todo mundo?",
+      "goal": "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
+      "adult": "Convide a criança a planejar uma pequena festa de faz de conta. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados.",
+      "see": "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?",
+      "steps": ["Preparar a festa", "Acertar a música", "Escolher a lembrança"],
+      "rounds": [
+        [
+          "table",
+          "Siga o plano para preparar a mesa do bolo.",
+          "O bolo fica em cima de quê?",
+          "Toalha, prato e bolo. A mesa ficou pronta!",
+          ["cake", "mat", "dish"],
+          ["mat", "dish", "cake"],
+          0
+        ],
+        [
+          "switch",
+          "A festa vai começar. Deixe o rádio e a luz ligados.",
+          "Olhe as notas do rádio e a luz do abajur.",
+          "Tem música e tem luz. Todos podem dançar!",
+          ["lamp", "radio"],
+          [1, 0],
+          [1, 1]
+        ],
+        [
+          "choice",
+          "Um adulto vai ajudar. O que a turma combinou mostrar?",
+          "A turma combinou mostrar apenas o desenho.",
+          "O desenho enfeitou a festa e a foto ficou guardada!",
+          ["selfie", "draw"],
+          "draw",
+          "Só o desenho, por favor!",
+          "A foto tem pessoas que não querem aparecer. Tente outra lembrança."
+        ]
+      ]
+    }
+  ],
+  "label": {
+    "battery": "Pilha",
+    "light": "Lâmpada",
+    "press": "Apertar",
+    "mat": "Toalha",
+    "dish": "Prato",
+    "glass": "Copo",
+    "fork": "Garfo",
+    "napkin": "Guardanapo",
+    "ball": "Bola",
+    "book": "Livro",
+    "puzzle": "Quebra-cabeça",
+    "clock": "Relógio",
+    "tv": "Televisão",
+    "radio": "Rádio",
+    "lamp": "Abajur",
+    "flag": "Bandeiras",
+    "candle": "Vela",
+    "cake": "Bolo",
+    "star": "Estrela",
+    "round": "Redondos",
+    "square": "Quadrados",
+    "table": "Para a mesa",
+    "play": "Para brincar",
+    "power": "Eletrônicos",
+    "plain": "Sem eletrônica",
+    "card": "Jogo da memória",
+    "pan": "Panela",
+    "kite": "Pipa",
+    "machine": "Carrinho a pilha",
+    "drum": "Tambor",
+    "toy": "Ursinho",
+    "adult": "Chamar um adulto",
+    "send": "Mandar agora",
+    "ask": "Perguntar antes",
+    "post": "Mostrar a foto",
+    "stop": "Guardar a foto",
+    "again": "Insistir",
+    "boat": "Barco",
+    "friend": "Amiga",
+    "draw": "Só o desenho",
+    "selfie": "Foto da turma",
+    "torch": "Lanterna",
+    "flower": "Flor"
+  },
+  "themes": [
+    ["#1b5cf3", "#1343b8", "#dbe6ff", "#a9cdf0"],
+    ["#0d874b", "#0a6e3c", "#d5f2e1", "#9fd8b8"],
+    ["#6d3bf5", "#4b22c9", "#e5e0f7", "#c8bdf0"],
+    ["#0f1a33", "#000000", "#d6deea", "#9fb3c8"]
+  ],
+  "names": ["Ilha dos passos", "Ilha das descobertas", "Ilha do cuidado"],
+  "profile": "Computação · Faísca · Básico",
+  "mapVoice": "Vamos brincar? Escolha uma parada nas ilhas.",
+  "allDone": "Você ganhou todas as estrelas! Que tal jogar de novo?",
+  "prompts": {
+    "probe": "Faltou energia! Qual peça cabe no lugar vazio?",
+    "fail": "A luz não acendeu. Veja o que faltou antes de apertar.",
+    "present": "Essa peça já está no farol. Qual está faltando?",
+    "add": "Escolha uma peça para preencher o plano.",
+    "read": "O livro abriu. Ele tem páginas, mas não tem botão de ligar.",
+    "wrongSort": "Essa peça combina com a outra caixa. Vamos testar?",
+    "order": "Ops! Olhe a primeira figura sem marca e tente de novo.",
+    "diff": "Ainda falta um ajuste. Veja o sinal de cada aparelho.",
+    "half": "A pilha entrou! Aperte o botão outra vez.",
+    "hint": "Quer uma pista? Toque na lâmpada amarela.",
+    "review": "Vamos rever o seu plano?",
+    "show": "Olhe o que acontece quando o plano roda.",
+    "done": "Três rodadas, três estrelas!",
+    "off": "A luz continua apagada. Qual peça está faltando?"
+  },
+  "cues": {
+    "tap": "Toque no botão grande ao lado do farol.",
+    "empty": "Falta uma peça. O que dá energia ao farol?",
+    "order": "O botão veio cedo demais! Toque nas setas para trocar a ordem.",
+    "extra": "Essa pilha já está no farol. Troque a pilha pela peça que falta.",
+    "need": "Agora falta o botão. Troque uma figura do plano.",
+    "full": "O plano está cheio. Toque numa figura de cima para tirar.",
+    "ready": "Agora toque em Conferir para testar seu plano.",
+    "part": "Escolha mais uma figura para o plano.",
+    "first": "Toque nas figuras de baixo para montar o plano.",
+    "another": "Toque na primeira figura que ainda não tem marca.",
+    "used": "Essa peça já está na mesa. O que vem depois?",
+    "round": "Passe o dedo na borda. Esta peça não tem cantos.",
+    "square": "Olhe os quatro cantos. Que caixa tem a mesma forma?",
+    "play": "Esta peça é um brinquedo. Onde ficam os brinquedos?",
+    "table": "Usamos essa peça na hora de comer. Onde ela fica?",
+    "light": "Observe a luz do abajur. O que precisa mudar?",
+    "tv": "Veja a tela da televisão. Ela precisa ficar apagada.",
+    "music": "Olhe o rádio. Quando ele toca, aparecem notas musicais.",
+    "swap": "Trocar a ordem",
+    "help": "Mostre o que quer fazer. Um adulto pode tocar por você.",
+    "welcome": "Vamos continuar?",
+    "review": "Vamos brincar de novo?",
+    "listen": "Toque em uma ilha para brincar.",
+    "remember": "A foto está guardada. A festa pode começar!",
+    "lever": "Toque no aparelho para mudar. Depois, confira.",
+    "focus": "Olhe a figura com a borda amarela.",
+    "match": "Olhe o que as peças têm em comum.",
+    "keep": "Você já colocou essa peça. Toque nela no plano para tirar.",
+    "unlit": "A luz não acendeu. O que faltou antes de apertar o botão?",
+    "half": "A peça entrou, mas faltou apertar o botão.",
+    "complete": "Você ganhou três estrelas!"
+  }
+}

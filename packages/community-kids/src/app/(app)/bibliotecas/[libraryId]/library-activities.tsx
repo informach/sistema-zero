@@ -22,6 +22,8 @@ import {
 } from '@/components/kids/construtor/matematica/tentativas'
 import { VilaMap } from '@/components/kids/explorador/vila'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
+import { ordemDosJogos } from '@/components/kids/faisca/computacao/catalogo'
+import { ComputacaoFaisca } from '@/components/kids/faisca/computacao/mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -48,6 +50,7 @@ export function LibraryActivities({
   subjectKey,
   avaliacoes,
   jogo = null,
+  voltar = '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
@@ -55,6 +58,7 @@ export function LibraryActivities({
   avaliacoes?: ReactNode
   /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
   jogo?: number | null
+  voltar?: string
 }) {
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -75,6 +79,7 @@ export function LibraryActivities({
   const items = catalog.page?.items
   // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
+  const ilhas = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
   const finance = items && financeLibrary(items)
@@ -82,6 +87,13 @@ export function LibraryActivities({
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
+  if (ilhas && !catalog.page?.hasMore)
+    return (
+      <>
+        <ComputacaoFaisca items={ilhas} library={libraryId} subject={subjectKey} voltar={voltar} />
+        {avaliacoes}
+      </>
+    )
   if (pending) return <p role="status">{vila ? 'Abrindo a vila…' : 'Abrindo o mapa…'}</p>
   if (
     finance &&

@@ -1,0 +1,178 @@
+import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  type ActivityPlayerView,
+  RecordActivityInteractionCommandSchema,
+} from '@sistemazero/core/activity-attempts'
+import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
+import { diagnoseActivityDraft, toLearnerActivityContent } from '@sistemazero/core/activity-library'
+import {
+  materializeActivityManifestContent,
+  parseActivityManifestJson,
+} from '@sistemazero/core/activity-manifests'
+import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import roteiro from '../public/computacao-faisca/roteiro.json'
+import { ordemDosJogos, titulos } from '../src/components/kids/faisca/computacao/catalogo'
+import { conectar, resposta } from '../src/components/kids/faisca/computacao/tentativas'
+import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+
+const read = (file: string) =>
+  readFileSync(
+    resolve(
+      import.meta.dirname,
+      '../../../docs/aulas-interativas/faisca/computacao/bibliotecas',
+      file,
+    ),
+    'utf8',
+  )
+const library = parseActivityManifestJson(read('basico.json'))
+if (library.kind !== 'library') throw Error()
+const activities = library.activities
+const games = activities.map((a) => {
+  const draft = materializeActivityManifestContent(a.content, () => crypto.randomUUID())
+  const { issues, content } = diagnoseActivityDraft(draft, { curriculumFramework: 'BNCC' })
+  if (!content?.variants[0]) throw Error(JSON.stringify(issues))
+  const home = toLearnerActivityContent(content, content.variants[0].id)
+  if (!home) throw Error()
+  return home
+})
+const items = games.map((home, i) => ({
+  title: home.title,
+  activityId: i === 0 ? ids.activity : crypto.randomUUID(),
+  revisionId: ids.revision,
+  variants: [{ id: home.variantId, title: home.variantTitle }],
+  number: 1,
+  levels: null,
+  ageBand: 'faisca' as const,
+  learningArea: 'computacao',
+  publishedAt: new Date().toISOString(),
+}))
+const answers = [
+  ['battery', ['battery', 'press'], 'light-press'],
+  [
+    ['mat', 'dish'],
+    ['dish', 'glass'],
+    ['dish', 'fork', 'glass'],
+  ],
+  ['s0110', 's1001', 's1001'],
+  ['tv', 's10', 's01'],
+  ['adult', 'ask', 'stop'],
+  [['mat', 'dish', 'cake'], 's11', 'draw'],
+]
+test('Faísca · Computação só reconhece o acervo completo e na faixa correta', () => {
+  expect(ordemDosJogos([...items].reverse())).toEqual(items)
+  expect(ordemDosJogos(items.slice(1))).toBeNull()
+  expect(ordemDosJogos(items.map((i) => ({ ...i, learningArea: 'matematica' })))).toBeNull()
+  expect(ordemDosJogos(items.map((i) => ({ ...i, activityId: ids.activity })))).toBeNull()
+})
+test('o mapa, o roteiro e as 18 respostas são compatíveis com as revisões publicáveis', () => {
+  const map = JSON.parse(read('mapa-basico.json'))
+  expect(activities.length).toBe(6)
+  const codes = new Set<string>()
+  for (const [i, activity] of activities.entries()) {
+    const game = games[i]!
+    expect(game.title).toEqual(titulos[i]!)
+    expect(roteiro.games[i]?.t).toBe(game.title)
+    expect(map.paradas[i].atividade).toBe(activity.key)
+    expect(game.steps.length).toBe(3)
+    for (const ref of activity.content.curricularReferences) codes.add(ref.code)
+    for (const [r, step] of game.steps.entries()) {
+      const def = activity.content.variants[0]!.steps[r]!.workspace
+      if (def.kind !== 'interactive') throw Error()
+      const state = resposta(step, answers[i]![r]!)
+      expect(evaluateActivityInteraction(def.interaction, state).result).toBe('passed')
+      expect(() => resposta(step, 'inexistente')).toThrow()
+    }
+  }
+  expect([...codes].sort()).toEqual([
+    'EF01CO01',
+    'EF01CO02',
+    'EI03CO02',
+    'EI03CO03',
+    'EI03CO04',
+    'EI03CO07',
+    'EI03CO10',
+  ])
+})
+
+test('retoma pelo histórico e só concede a última estrela após concluir no servidor', async () => {
+  const game = games[0]!
+  const item = items[0]!
+  const template = playerView({ content: game })
+  const attempt = { ...template.attempt, variantId: game.variantId }
+  let view: ActivityPlayerView = {
+    ...template,
+    attempt,
+    missing: [],
+    steps: game.steps.map((s) => ({ stepId: s.id, done: false, stage: 'play', latestRevision: 0 })),
+  }
+  const commands: string[] = []
+  let fail = true
+  const api = {
+    ...createActivityPlayerApi('/api/bibliotecas'),
+    get: async () => view,
+    interact: async (_: string, raw: unknown) => {
+      const cmd = RecordActivityInteractionCommandSchema.parse(raw)
+      commands.push(cmd.stepId)
+      view = {
+        ...view,
+        attempt: { ...view.attempt, version: view.attempt.version + 1 },
+        steps: view.steps.map((s) => ({ ...s, done: commands.includes(s.stepId) })),
+        interactions: [
+          ...(view.interactions ?? []),
+          {
+            stepId: cmd.stepId,
+            state: cmd.state,
+            result: 'passed',
+            summary: 'Ok',
+            feedback: 'Ok',
+            recordedAt: new Date().toISOString(),
+            withSupport: cmd.withSupport,
+          },
+        ],
+      }
+      return view
+    },
+    complete: async () => {
+      if (fail) {
+        fail = false
+        throw Error('indisponível')
+      }
+      return { ...view, attempt: { ...view.attempt, state: 'completed' as const } }
+    },
+  }
+  const start = () =>
+    conectar(ids.library, [item], new AbortController().signal, api, async (url) =>
+      String(url).includes('/acesso/')
+        ? Response.json({
+            title: 'Computação',
+            description: '',
+            libraryId: ids.library,
+            libraryLicenseId: ids.license,
+          })
+        : Response.json([
+            {
+              attemptId: ids.attempt,
+              activityId: item.activityId,
+              activityTitle: item.title,
+              libraryId: ids.library,
+              sharedSessionId: null,
+              state: 'in_progress',
+              updatedAt: new Date().toISOString(),
+            },
+          ]),
+    )
+  const session = await start()
+  const play = (round: number) => ({ game: 0, round, answer: answers[0]![round]!, helped: false })
+  await expect(session.submit(play(1))).rejects.toThrow()
+  await session.submit(play(0))
+  const resume = await start()
+  expect(resume.stars).toEqual([1])
+  await resume.submit(play(1))
+  await expect(resume.submit(play(2))).rejects.toThrow()
+  expect(resume.stars).toEqual([2])
+  await resume.submit(play(2))
+  expect(resume.stars).toEqual([3])
+  expect(commands.length).toBe(3)
+})
