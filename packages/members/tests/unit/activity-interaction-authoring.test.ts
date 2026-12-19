@@ -159,7 +159,7 @@ test('rodadas Faísca Avançado: as 39 rodadas passam, com as mecânicas novas e
     expect([mechanic, mechanics.has(mechanic)]).toEqual([mechanic, true])
 })
 
-test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o activity-interactions-v14', async () => {
+test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o activity-interactions-v15', async () => {
   const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador'
   )
@@ -169,7 +169,7 @@ test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o a
   )
   // As mecânicas do Explorador Básico existem desde o v8 e as do Intermediário desde o v9; o v11
   // trouxe a numérica em branco das provas: a evidência gravada leva o release de agora.
-  expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v14')
+  expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v15')
   const rounds = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) => activity.rounds)
   expect(rounds.length).toBeGreaterThan(0)
   for (const round of rounds) {
@@ -188,7 +188,7 @@ test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o a
   }
 })
 
-test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador do activity-interactions-v14', async () => {
+test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador do activity-interactions-v15', async () => {
   const { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador-intermediario'
   )
@@ -211,7 +211,7 @@ test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador 
   }
 })
 
-test('rodadas do Explorador Avançado: as do catálogo passam no avaliador do activity-interactions-v14', async () => {
+test('rodadas do Explorador Avançado: as do catálogo passam no avaliador do activity-interactions-v15', async () => {
   const { EXPLORADOR_AVANCADO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador-avancado'
   )

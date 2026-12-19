@@ -7,6 +7,7 @@ import {
   ActivityLearningReportSchema,
   ActivitySkillObservationSchema,
   activityAssessmentReport,
+  REALIZADOR_SIMULADO_FAMILY_PREFIX,
 } from '@sistemazero/core/activity-learning'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -40,6 +41,8 @@ const AssessmentReportRowSchema = z.object({
   attemptId: z.string(),
   startedAt: z.string(),
   completedAt: z.string(),
+  /** O título da revisão fixada (o resumo do Realizador mostra). */
+  title: z.string(),
   /** O plano da prova do Arquiteto e do Visionário (`activity_assessment_plans`); null sem plano. */
   plan: z
     .object({
@@ -48,6 +51,7 @@ const AssessmentReportRowSchema = z.object({
       shareProcess: z.boolean(),
       shareLevel: z.string().nullable().optional(),
       todaySections: z.number().nullable().optional(),
+      calculator: z.string().nullable().optional(),
     })
     .nullable()
     .optional(),
@@ -92,6 +96,8 @@ const AssessmentReportRowSchema = z.object({
           estimate: z.number().nullable().optional(),
           consulted: z.boolean().nullable().optional(),
           skipReason: z.string().nullable().optional(),
+          /** A calculadora (Realizador). */
+          calculator: z.boolean().nullable().optional(),
           blank: z.boolean().nullable(),
         })
         .nullable(),
@@ -112,6 +118,31 @@ const AssessmentReportRowSchema = z.object({
     }),
   ),
 })
+
+type AssessmentReportRow = z.infer<typeof AssessmentReportRowSchema>
+
+function reportOf(
+  row: AssessmentReportRow,
+  audience: 'guardian' | 'owner' | 'link-scores' | 'link-process',
+): ActivityAssessmentStoredReport {
+  return activityAssessmentReport({
+    startedAt: row.startedAt,
+    completedAt: row.completedAt,
+    plan: row.plan ?? null,
+    audience,
+    steps: row.steps.map((step) => ({
+      ...step,
+      explained: step.explained
+        ? {
+            ...step.explained,
+            rubric: step.explained.rubric.filter(
+              (line): line is string => typeof line === 'string',
+            ),
+          }
+        : null,
+    })),
+  })
+}
 
 /** Read through the caller's existing learner/guardian transaction and authority deadline. */
 export class DrizzleActivityLearningRepository {
@@ -150,7 +181,9 @@ export class DrizzleActivityLearningRepository {
           ${
             audience === 'guardian'
               ? sql`and not exists (select 1 from members.activity_assessment_plans p
-                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')`
+                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')
+                and not exists (select 1 from jsonb_array_elements(a.variant->'steps') rs
+                  where starts_with(rs->'learning'->>'problemFamilyKey', ${REALIZADOR_SIMULADO_FAMILY_PREFIX}))`
               : sql``
           }
       ), responses as (
@@ -277,19 +310,62 @@ export class DrizzleActivityLearningRepository {
     budget: Budget,
     profileId: string,
     attemptIds: readonly string[],
+    /** A quem o relatório se destina (só muda as provas do Realizador; ver o core). */
+    audience: 'guardian' | 'owner' | 'link-scores' | 'link-process' = 'guardian',
   ): Promise<Map<string, ActivityAssessmentStoredReport>> {
-    const reports = new Map<string, ActivityAssessmentStoredReport>()
+    return new Map(
+      [...(await this.assessmentRows(tx, budget, profileId, attemptIds))].map(([id, row]) => [
+        id,
+        reportOf(row, audience),
+      ]),
+    )
+  }
+
+  /**
+   * O resumo do Realizador de UMA tentativa encerrada da própria pessoa (ou do link): o título, a
+   * data e o relatório no recorte pedido. `null` quando a tentativa não é dela, não acabou, não é
+   * prova ou não é do Realizador.
+   */
+  async realizadorSummary(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptId: string,
+    audience: 'owner' | 'link-scores' | 'link-process',
+  ): Promise<{
+    title: string
+    completedAt: string
+    report: ActivityAssessmentStoredReport
+  } | null> {
+    const row = (await this.assessmentRows(tx, budget, profileId, [attemptId])).get(attemptId)
+    if (
+      !row?.steps.length ||
+      !row.steps.every((step) =>
+        step.problemFamilyKey?.startsWith(REALIZADOR_SIMULADO_FAMILY_PREFIX),
+      )
+    )
+      return null
+    return { title: row.title, completedAt: row.completedAt, report: reportOf(row, audience) }
+  }
+
+  private async assessmentRows(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptIds: readonly string[],
+  ): Promise<Map<string, AssessmentReportRow>> {
+    const reports = new Map<string, AssessmentReportRow>()
     if (!attemptIds.length) return reports
     if (attemptIds.length > 20) throw new Error('O relatório cobre no máximo uma página.')
     await budget()
     const rows = await tx.execute<Record<string, unknown>>(sql`
       select a.id::text as "attemptId",${instant(sql`a.started_at`)} as "startedAt",
-        ${instant(sql`a.completed_at`)} as "completedAt",
+        ${instant(sql`a.completed_at`)} as "completedAt", r.title as "title",
         -- O plano do Arquiteto e do Visionário: sem a escolha da pessoa, o relatório guarda o
         -- processo; no Visionário, o nível escolhido decide o que o adulto vê.
         (select jsonb_build_object('strategy',p.strategy,'goalMinutes',p.goal_minutes,
             'shareProcess',p.share_process,'shareLevel',p.share_level,
-            'todaySections',p.today_sections)
+            'todaySections',p.today_sections,'calculator',p.calculator)
           from members.activity_assessment_plans p
           where p.attempt_id=a.id and p.profile_id=${profileId}::uuid) as plan,
         coalesce((select jsonb_agg(jsonb_build_object(
@@ -339,6 +415,8 @@ export class DrizzleActivityLearningRepository {
               'consulted',case when jsonb_typeof(e.interaction_payload#>'{support,consulted}')='boolean'
                 then e.interaction_payload#>'{support,consulted}' end,
               'skipReason',e.interaction_payload#>>'{support,skipReason}',
+              'calculator',case when jsonb_typeof(e.interaction_payload#>'{support,calculator}')='boolean'
+                then e.interaction_payload#>'{support,calculator}' end,
               'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true') end,
           -- A nota do responsável no item c (2ª fase da OBMEP do Inventor).
           'grade',g.points,
@@ -372,25 +450,7 @@ export class DrizzleActivityLearningRepository {
         )})`)
     for (const raw of rows) {
       const row = AssessmentReportRowSchema.parse(raw)
-      reports.set(
-        row.attemptId,
-        activityAssessmentReport({
-          startedAt: row.startedAt,
-          completedAt: row.completedAt,
-          plan: row.plan ?? null,
-          steps: row.steps.map((step) => ({
-            ...step,
-            explained: step.explained
-              ? {
-                  ...step.explained,
-                  rubric: step.explained.rubric.filter(
-                    (line): line is string => typeof line === 'string',
-                  ),
-                }
-              : null,
-          })),
-        }),
-      )
+      reports.set(row.attemptId, row)
     }
     return reports
   }

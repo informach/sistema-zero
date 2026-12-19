@@ -19,6 +19,7 @@ import {
 } from './application/activity-attempts/activity-attempt.service'
 import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
+import { RealizadorSummaryService } from './application/activity-attempts/realizador-summary.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
@@ -48,6 +49,10 @@ import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/d
 import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import {
+  DrizzleAssessmentShareLinksRepository,
+  DrizzleRealizadorPlacementsRepository,
+} from './infrastructure/persistence/drizzle/realizador-summary.repository'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
 import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activity-guidance.routes'
 import type { activityLearningRoutes } from './interfaces/http/routes/activity-learning.routes'
@@ -196,6 +201,10 @@ export function createActivityPlayer(input: {
     coverage: input.coverage,
     clock: input.clock,
   })
+  // Uma instância para o relatório do responsável e o resumo do Realizador.
+  const realizadorLearning = new DrizzleActivityLearningRepository((namespace, skill) =>
+    namespace === MISSAO_SABER_SKILL_NAMESPACE ? (missaoSaberSkillLabel(skill) ?? skill) : skill,
+  )
   return {
     attempts,
     noticeEnabled: notices !== null,
@@ -205,11 +214,7 @@ export function createActivityPlayer(input: {
         learning: new ActivityLearningService({
           attempts,
           repository,
-          learning: new DrizzleActivityLearningRepository((namespace, skill) =>
-            namespace === MISSAO_SABER_SKILL_NAMESPACE
-              ? (missaoSaberSkillLabel(skill) ?? skill)
-              : skill,
-          ),
+          learning: realizadorLearning,
           guardian: input.guardianAuthority,
           // A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026).
           grades: new DrizzleActivityAssessmentGradesRepository(input.db),
@@ -238,6 +243,15 @@ export function createActivityPlayer(input: {
         assessmentPlans: new ActivityAssessmentPlanService({
           attempts,
           repository: new DrizzleActivityAssessmentPlansRepository(input.db),
+          clock: input.clock,
+        }),
+        // O Simulado do Realizador: o resumo da pessoa, o link e a sondagem (19/12/2026).
+        realizador: new RealizadorSummaryService({
+          attempts,
+          repository,
+          learning: realizadorLearning,
+          shareLinks: new DrizzleAssessmentShareLinksRepository(input.db),
+          placements: new DrizzleRealizadorPlacementsRepository(input.db),
           clock: input.clock,
         }),
         reader: input.reader,

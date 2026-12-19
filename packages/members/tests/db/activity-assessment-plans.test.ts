@@ -8,12 +8,19 @@ import {
 import {
   ActivityAssessmentPlanSchema,
   ActivityGuardianLearningReportStoredSchema,
+  AssessmentSharedSummarySchema,
+  AssessmentShareLinkCreatedSchema,
+  RealizadorOwnSummarySchema,
 } from '@sistemazero/core/activity-learning'
 import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
 import { questionChoice } from '../../../core/tests/support/activity-question-fixtures'
-import { activityAssessmentPlans } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  activityAssessmentPlans,
+  activityAssessmentShareLinks,
+  realizadorPlacements,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import {
   type ActivityPlayerHarness,
   type Child,
@@ -35,16 +42,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     await h?.close()
   }, 30_000)
 
-  type Faixa = 'arquiteto' | 'visionario'
+  type Faixa = 'arquiteto' | 'visionario' | 'realizador'
   const FAIXA = {
     arquiteto: { skill: 'arquiteto-aula-11', family: 'simulado-arquiteto:obmep-2-fase-1' },
     visionario: { skill: 'visionario-aula-36', family: 'simulado-visionario:obmep-3-fase-1' },
+    realizador: { skill: 'realizador-aula-49', family: 'simulado-realizador:base' },
   } as const
   function publication(faixa: Faixa = 'arquiteto') {
     const base = interactiveFixture()
     // No Visionário, a questão traz as três faixas da estimativa e a faixa certa.
     const interaction =
-      faixa === 'visionario'
+      faixa !== 'arquiteto'
         ? {
             ...questionChoice,
             hints: [],
@@ -273,5 +281,105 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       .from(activityAssessmentPlans)
       .where(eq(activityAssessmentPlans.attemptId, view.attempt.id))
     expect(row).toMatchObject({ shareLevel: 'done', shareProcess: false, todaySections: 2 })
+  })
+
+  test('Realizador: sem meta, o resumo só da pessoa, o link e a sondagem', async () => {
+    const kid = h.child()
+    const { view } = await start(kid, 'realizador')
+    expect((await plan(kid, view, { goalMinutes: 0 })).status).toBe(200)
+    // Sem meta e a calculadora só valem no Realizador.
+    const outra = await start(h.child(), 'visionario')
+    expect((await plan(outra.kid, outra.view, { goalMinutes: 0 })).status).toBe(400)
+    expect((await plan(outra.kid, outra.view, { calculator: 'off' })).status).toBe(400)
+    await answerAndComplete(kid, view, { estimate: 1, calculator: true, consulted: true })
+
+    // O responsável não recebe nada desta prova.
+    expect(await itemOf(kid)).toBeUndefined()
+
+    const own = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-attempts/${view.attempt.id}/summary`,
+    )
+    expect(own.status).toBe(200)
+    const resumo = RealizadorOwnSummarySchema.parse(own.body)
+    expect(resumo.report.calculatorQuestions).toBe(1)
+    expect(resumo.report.plan).toMatchObject({ goalMinutes: 0 })
+    // Outra pessoa não lê o resumo.
+    expect(
+      (
+        await h.call(
+          h.studentHeaders(h.child()),
+          'GET',
+          `/members/activity-attempts/${view.attempt.id}/summary`,
+        )
+      ).status,
+    ).toBe(404)
+
+    const headers = { ...h.studentHeaders(kid), 'x-auth-profile-name': 'Ana%20Paula' }
+    const created = await h.call(
+      headers,
+      'POST',
+      `/members/activity-attempts/${view.attempt.id}/share-links`,
+      { level: 'scores' },
+    )
+    expect(created.status).toBe(201)
+    const link = AssessmentShareLinkCreatedSchema.parse(created.body)
+    const [row] = await h.db
+      .select()
+      .from(activityAssessmentShareLinks)
+      .where(eq(activityAssessmentShareLinks.id, link.id))
+    expect(row?.tokenHash).not.toBe(link.token)
+    expect(row?.firstName).toBe('Ana')
+    const publico = { 'x-internal-token': headers['x-internal-token'] ?? '' }
+    const shared = await h.call(publico, 'POST', '/members/public/assessment-shares/lookup', {
+      token: link.token,
+    })
+    expect(shared.status).toBe(200)
+    const visto = AssessmentSharedSummarySchema.parse(shared.body)
+    expect(visto).toMatchObject({ firstName: 'Ana', level: 'scores' })
+    expect(visto.report.calculatorQuestions).toBeUndefined()
+    expect(
+      (
+        await h.call(
+          h.studentHeaders(kid),
+          'DELETE',
+          `/members/activity-attempts/${view.attempt.id}/share-links/${link.id}`,
+        )
+      ).status,
+    ).toBe(204)
+    expect(
+      (
+        await h.call(publico, 'POST', '/members/public/assessment-shares/lookup', {
+          token: link.token,
+        })
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await h.call(publico, 'POST', '/members/public/assessment-shares/lookup', {
+          token: 'B'.repeat(43),
+        })
+      ).status,
+    ).toBe(404)
+
+    expect(
+      (await h.call(h.studentHeaders(kid), 'GET', '/members/realizador/placement')).status,
+    ).toBe(404)
+    const saved = await h.call(h.studentHeaders(kid), 'PUT', '/members/realizador/placement', {
+      objective: 'dia',
+      suggested: 'intermediaria',
+      chosen: 'base',
+    })
+    expect(saved.status).toBe(200)
+    const [placement] = await h.db
+      .select()
+      .from(realizadorPlacements)
+      .where(eq(realizadorPlacements.profileId, kid.profileId))
+    expect(placement).toMatchObject({
+      objective: 'dia',
+      suggested: 'intermediaria',
+      chosen: 'base',
+    })
   })
 })

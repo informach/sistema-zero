@@ -9,6 +9,8 @@ export interface ActivityAssessmentPlanRow {
   /** Visionário: o nível escolhido (null = ainda não escolheu) e o plano do dia (null = toda). */
   readonly shareLevel: string | null
   readonly todaySections: number | null
+  /** Realizador, prova olímpica: a calculadora (`on`, `off`); null = ligada. */
+  readonly calculator: string | null
   readonly updatedAt: Date
 }
 

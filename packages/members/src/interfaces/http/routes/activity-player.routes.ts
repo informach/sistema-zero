@@ -9,6 +9,7 @@ import type {
   ActivityLearnerInput,
 } from '../../../application/activity-attempts/activity-attempt.service'
 import type { ActivityMeasurementService } from '../../../application/activity-attempts/activity-measurement.service'
+import type { RealizadorSummaryService } from '../../../application/activity-attempts/realizador-summary.service'
 import type { ActivityLearnerService } from '../../../application/activity-library/activity-learner.service'
 import type { JourneyExecutionService } from '../../../application/journey-executions/journey-execution.service'
 import type { SharedLearningService } from '../../../application/shared-learning/shared-learning.service'
@@ -23,6 +24,11 @@ export interface ActivityPlayerRoutesDeps {
   measurements: ActivityMeasurementService
   /** O plano da prova do Arquiteto (estratégia, meta e mostrar o processo): a criança grava. */
   assessmentPlans?: Pick<ActivityAssessmentPlanService, 'read' | 'write'>
+  /** O Simulado do Realizador: o resumo da pessoa, os links e a sondagem (19/12/2026). */
+  realizador?: Pick<
+    RealizadorSummaryService,
+    'own' | 'links' | 'createLink' | 'revokeLink' | 'shared' | 'placement' | 'savePlacement'
+  >
   /** Resultado agregado do simulado (sem perfil nem tentativa): só a equipe lê. */
   assessmentResults: Pick<ActivityAssessmentResultsService, 'report'>
   /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
@@ -147,7 +153,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       )
       .post(
         '/members/activity-attempts/:attemptId/:action',
-        ({ headers, params, body, request }) => {
+        ({ headers, params, body, request, set }) => {
           const input = learner(headers)
           switch (params.action) {
             case 'pause':
@@ -171,6 +177,15 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             case 'assessment-plan':
               if (!deps.assessmentPlans) throw new ValidationError('Ação desconhecida.')
               return deps.assessmentPlans.write(input, params.attemptId, body)
+            case 'share-links':
+              if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+              set.status = 201
+              return deps.realizador.createLink(
+                input,
+                params.attemptId,
+                body,
+                headers['x-auth-profile-name'],
+              )
             default:
               throw new ValidationError('Ação desconhecida.')
           }
@@ -189,10 +204,60 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               t.Literal('complete'),
               t.Literal('measurements'),
               t.Literal('assessment-plan'),
+              t.Literal('share-links'),
             ]),
           }),
           body: Body,
         },
+      )
+      // ── O Simulado do Realizador: o resumo é só da pessoa ─────────────────────────────────
+      .get(
+        '/members/activity-attempts/:attemptId/summary',
+        ({ headers, params }) => {
+          if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+          return deps.realizador.own(learner(headers), params.attemptId)
+        },
+        { params: t.Object({ attemptId: Uuid }) },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId/share-links',
+        ({ headers, params }) => {
+          if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+          return deps.realizador.links(learner(headers), params.attemptId)
+        },
+        { params: t.Object({ attemptId: Uuid }) },
+      )
+      .delete(
+        '/members/activity-attempts/:attemptId/share-links/:linkId',
+        async ({ headers, params, set }) => {
+          if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+          await deps.realizador.revokeLink(learner(headers), params.attemptId, params.linkId)
+          set.status = 204
+        },
+        { params: t.Object({ attemptId: Uuid, linkId: Uuid }) },
+      )
+      // A página pública do link: sem sessão; o token vai no corpo (nunca no caminho, que vai
+      // para o log), e a resposta é a mesma (404) para token ruim, vencido ou desfeito.
+      .post(
+        '/members/public/assessment-shares/lookup',
+        ({ body }) => {
+          if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+          const token = (body as { token?: unknown } | null)?.token
+          return deps.realizador.shared(typeof token === 'string' ? token : '')
+        },
+        { body: Body },
+      )
+      .get('/members/realizador/placement', ({ headers }) => {
+        if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+        return deps.realizador.placement(learner(headers))
+      })
+      .put(
+        '/members/realizador/placement',
+        ({ headers, body }) => {
+          if (!deps.realizador) throw new ValidationError('Ação desconhecida.')
+          return deps.realizador.savePlacement(learner(headers), body)
+        },
+        { body: Body },
       )
       .get(
         '/members/activity-attempts/:attemptId/assessment-plan',
