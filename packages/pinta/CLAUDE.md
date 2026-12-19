@@ -33,6 +33,12 @@ guarda 30 dias (o host, lote 2), nome novo só pelo Família. Só a Faísca muda
   desenho?"), leitura que falha ("Seus desenhos não vieram agora…", "Tentar de novo", "Desenhar
   mesmo assim"; nunca o vazio) e o desenho do responsável ("Chegou um desenho que um adulto mandou
   para você.", com "Ver" no primeiro que chegou; o toast antigo segue nas outras faixas).
+- **Marcas do host (lote 2):** `PintaHostAdapter.drawingMarks?` (`PintaDrawingMarks`, o contrato do
+  Estúdio) e `state/drawingMarks.ts` (`usePintaDrawingMarks`): lido uma vez por galeria, depois da
+  primeira leitura; os tirados somem em TODA faixa (os nomes seguem em uso: `takenNames` sai de
+  `allAssets`), os vencidos neste aparelho são apagados pelo relógio do SERVIDOR (`checkedAt`; sem
+  ele, só esconde) e o nome novo é aplicado com `uniqueName`. Com o adaptador, o "Tirar daqui" grava
+  a marca em vez de apagar. Teste: o bloco "as marcas do host" de `faiscaGalleryUi.test.tsx`.
 - Frases em `faisca/faiscaGaleriaCopy.ts`, FORA do `COPY` (o player regional gerado não muda).
 - Testes: `gallery/faisca/faiscaGalleryUi.test.tsx`, `templates/cenaViva.test.ts`,
   `core/displayName.test.ts`; ajustados `galleryHeaderUi`, `faiscaEditorUi` e

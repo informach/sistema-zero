@@ -18,6 +18,7 @@ export type { PintaProjectRef } from './core/project'
  */
 export { PINTA_TOOL_PRESETS, type PintaToolPreset } from './core/toolCuration'
 export type {
+  PintaDrawingMarks,
   PintaExportedAsset,
   PintaGuardianInbox,
   PintaGuardianInboxItem,

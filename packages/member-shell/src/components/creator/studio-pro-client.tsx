@@ -20,6 +20,7 @@ import {
   pensaRestoreRevision,
   reconcilePensaOpen,
 } from '../../lib/pensa-restore-pending'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { reportStudioError } from '../../lib/studio-error'
@@ -125,11 +126,17 @@ function StudioProClientSession({
   const [loadIssue, setLoadIssue] = useState<string | null>(null)
   const [loadAttempt, setLoadAttempt] = useState(0)
   const [syncing, setSyncing] = useState(false)
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.

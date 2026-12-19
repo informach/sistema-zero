@@ -32,6 +32,7 @@ import {
   type MoldaPersistenceLike,
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFaiscaEditorHost } from './faisca-editor-help'
@@ -380,8 +381,14 @@ export function MoldaClient({
     [viewerId, audience, voiceInputEnabled],
   )
   const pintaSketches = useMemo(
-    () => (audience === 'kids' ? createInventorPintaSketches(localNamespace) : undefined),
-    [audience, localNamespace],
+    () =>
+      audience === 'kids'
+        ? createInventorPintaSketches(localNamespace, {
+            // Os desenhos tirados da galeria do Pinta não aparecem (19/12/2026).
+            ...(viewerId ? { hidden: pintaHiddenDrawings(viewerId) } : {}),
+          })
+        : undefined,
+    [audience, localNamespace, viewerId],
   )
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({

@@ -6,6 +6,8 @@ import { sessionFetch } from './session-fetch'
 
 /** Onde mora o BFF das marcas no Kids. */
 export const STUDIO_GAME_MARKS_API = '/api/criacoes/jogos-do-estudio'
+/** As marcas dos desenhos do Pinta (19/12/2026): o mesmo cliente, outro endereço. */
+export const PINTA_DRAWING_MARKS_API = '/api/criacoes/desenhos-do-pinta'
 
 export interface StudioGameMarksClient {
   /** As marcas abertas do perfil (os jogos tirados e os nomes novos que esperam). */

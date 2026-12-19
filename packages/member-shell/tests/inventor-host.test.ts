@@ -61,3 +61,14 @@ test('o esboço do Pinta lista só desenhos com imagem, no namespace do perfil',
     'export:erro:perfil-1',
   ])
 })
+
+test('o desenho que a criança tirou da galeria do Pinta não aparece no Molda (19/12/2026)', async () => {
+  const sketches = createInventorPintaSketches('perfil-1', {
+    listGallery: async () => [
+      { id: 'a', name: 'nave', thumbDataUrl: PNG },
+      { id: 'c', name: 'gato', thumbDataUrl: PNG },
+    ],
+    hidden: async () => new Set(['c']),
+  })
+  expect(await sketches.list()).toEqual([{ id: 'a', name: 'nave' }])
+})

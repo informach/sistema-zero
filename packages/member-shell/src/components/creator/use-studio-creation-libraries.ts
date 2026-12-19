@@ -2,6 +2,7 @@
 
 import type { StudioMoldaLibraryAdapter, StudioPintaLibraryAdapter } from '@sistemazero/studio'
 import { useLayoutEffect, useMemo } from 'react'
+import type { PintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { sessionFetch } from '../../lib/session-fetch'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 
@@ -16,6 +17,8 @@ export function useStudioCreationLibraries(
   pintaOwned: boolean,
   moldaOwned: boolean,
   pessoaId?: string | null,
+  /** Os desenhos que a criança tirou da galeria do Pinta (19/12/2026): a gaveta não os mostra. */
+  hiddenPinta?: PintaHiddenDrawings,
 ) {
   const pintaOwner = useMemo(
     () => ({
@@ -67,30 +70,35 @@ export function useStudioCreationLibraries(
         signal.throwIfAborted()
         const lib = await import('@sistemazero/pinta/studio-library')
         signal.throwIfAborted()
-        const drawings = await lib.listGalleryForStudio({
-          namespace,
-          signal,
-          ...(includeImageSelection ? { includeImageSelection: true } : {}),
-        })
+        const [drawings, hidden] = await Promise.all([
+          lib.listGalleryForStudio({
+            namespace,
+            signal,
+            ...(includeImageSelection ? { includeImageSelection: true } : {}),
+          }),
+          hiddenPinta ? hiddenPinta() : null,
+        ])
         signal.throwIfAborted()
-        return drawings.map((d) => ({
-          id: d.id,
-          name: d.name,
-          role: d.role,
-          style: d.style ?? undefined,
-          updatedAt: d.updatedAt,
-          thumbDataUrl: d.thumbDataUrl,
-          ...(d.projectName ? { projectName: d.projectName } : {}),
-          ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
-          ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
-          // Os números do cartão das janelas por faixa (opcionais: só os que se aplicam).
-          ...(d.frames !== undefined ? { frames: d.frames } : {}),
-          ...(d.width !== undefined ? { width: d.width } : {}),
-          ...(d.height !== undefined ? { height: d.height } : {}),
-          ...(d.tiles !== undefined ? { tiles: d.tiles } : {}),
-          ...(d.cols !== undefined ? { cols: d.cols } : {}),
-          ...(d.rows !== undefined ? { rows: d.rows } : {}),
-        }))
+        return drawings
+          .filter((d) => !hidden?.has(d.id))
+          .map((d) => ({
+            id: d.id,
+            name: d.name,
+            role: d.role,
+            style: d.style ?? undefined,
+            updatedAt: d.updatedAt,
+            thumbDataUrl: d.thumbDataUrl,
+            ...(d.projectName ? { projectName: d.projectName } : {}),
+            ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
+            ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
+            // Os números do cartão das janelas por faixa (opcionais: só os que se aplicam).
+            ...(d.frames !== undefined ? { frames: d.frames } : {}),
+            ...(d.width !== undefined ? { width: d.width } : {}),
+            ...(d.height !== undefined ? { height: d.height } : {}),
+            ...(d.tiles !== undefined ? { tiles: d.tiles } : {}),
+            ...(d.cols !== undefined ? { cols: d.cols } : {}),
+            ...(d.rows !== undefined ? { rows: d.rows } : {}),
+          }))
       },
       async importDrawings(input, options) {
         const signal = operationSignal(options?.signal)
@@ -213,7 +221,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [pintaOwner])
+  }, [pintaOwner, hiddenPinta])
 
   // "Trazer do Molda" (fluxo pull, irmão do de cima): lista a galeria 3D e importa uma
   // criação por id. O `exportAssetForStudio` já devolve o binário validado pelos tetos

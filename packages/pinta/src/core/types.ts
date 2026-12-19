@@ -263,6 +263,13 @@ export interface PintaHostAdapter {
    */
   guardianInbox?: PintaGuardianInbox
   /**
+   * As marcas dos desenhos guardadas pelo host (galeria do Pinta da Faísca, 19/12/2026). Com elas,
+   * o "Tirar daqui" ESCONDE o desenho por 30 dias (o responsável pode trazer de volta no Família) e
+   * só depois este aparelho o apaga de vez; o nome novo do responsável vale na próxima vez que a
+   * galeria abre (o aparelho renomeia como dono). Ausente = o "Tirar daqui" apaga, como antes.
+   */
+  drawingMarks?: PintaDrawingMarks
+  /**
    * O Plano do Construtor (proposta de 17/12/2026): as partes que a missão do Pensa pediu (os
    * `assetSlots` de arte da missão aberta). Com elas, o Plano mostra uma linha por parte (Fazer,
    * Fazendo, Feito, guardado neste aparelho); sem elas, a criança escreve a própria lista.
@@ -288,6 +295,20 @@ export interface PintaVoiceInputProps {
   rotulo: string
   /** O texto transcrito: vai para o campo; a criança confere e guarda. */
   onTexto: (texto: string) => void
+}
+
+/** As marcas dos desenhos (`PintaHostAdapter.drawingMarks`), o mesmo contrato do Estúdio. */
+export interface PintaDrawingMarks {
+  list(): Promise<{
+    /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca do desenho tirado. Lança quando não gravou (o desenho volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
 }
 
 /** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */

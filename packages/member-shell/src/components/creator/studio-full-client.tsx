@@ -49,6 +49,7 @@ import {
   pensaPlanIdFromStudioProjectId,
   pensaStudioProjectId,
 } from '../../lib/pensa-studio-link'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
@@ -673,11 +674,17 @@ export function StudioFullClient({
     audience,
   })
 
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só

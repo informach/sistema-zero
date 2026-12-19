@@ -58,6 +58,7 @@ import { importPintaJson } from '../../export/projectJson'
 import { zipGallery, zipRetainedRecoveryFiles } from '../../export/zip'
 import { decodeImageFile, IMPORT_ACCEPT, MAX_IMAGE_FILE_BYTES } from '../../import/decodeImage'
 import type { RGBAImage } from '../../import/quantize'
+import { usePintaDrawingMarks } from '../../state/drawingMarks'
 import { retainedRecoveryHelpReport } from '../../state/recoveryHelpReport'
 import { isRegionalGalleryCard, type PintaGalleryEntry } from '../../state/regionGalleryIndex'
 import { usePintaApp, usePintaGallery } from '../appContext'
@@ -236,7 +237,8 @@ export function GalleryScreen(): JSX.Element {
   }, [gallery, recoveryNotice, showToast])
   const completeAssets = usePintaGallery((state) => state.assets)
   const regionCards = usePintaGallery((state) => state.regionCards)
-  const assets = useMemo(
+  // Todos os desenhos deste aparelho; `assets` é o que a galeria MOSTRA (sem os tirados).
+  const allAssets = useMemo(
     () =>
       regionCards.length
         ? [...completeAssets, ...regionCards].sort((a, b) => b.updatedAt - a.updatedAt)
@@ -244,6 +246,24 @@ export function GalleryScreen(): JSX.Element {
     [completeAssets, regionCards],
   )
   const loaded = usePintaGallery((state) => state.loaded)
+  // As marcas do host (galeria do Pinta da Faísca, 19/12/2026): os tirados somem em toda faixa
+  // (por 30 dias, o responsável pode trazer de volta); os vencidos e os nomes novos, o aparelho
+  // resolve. Sem o adaptador, nada muda.
+  const drawingMarks = usePintaDrawingMarks(adapter.drawingMarks, loaded, {
+    drawings: () => {
+      const state = gallery.getState()
+      return [...state.assets, ...state.regionCards]
+    },
+    remove: (id) => gallery.getState().remove(id),
+    rename: (id, name) => gallery.getState().rename(id, name),
+  })
+  const assets = useMemo(
+    () =>
+      drawingMarks.hidden.size > 0
+        ? allAssets.filter((asset) => !drawingMarks.hidden.has(asset.id))
+        : allAssets,
+    [allAssets, drawingMarks.hidden],
+  )
   const syncing = usePintaGallery((state) => state.syncing)
   const readIssues = usePintaGallery((state) => state.readIssues)
   const needsRetainedRecovery = usePintaGallery((state) => state.needsRetainedRecovery)
@@ -336,7 +356,7 @@ export function GalleryScreen(): JSX.Element {
   const lastStyle = usePintaGallery((state) => state.lastStyle)
   // Índice por id (o mapa de tiles procura as peças dele por card) e nomes já usados — uma vez
   // por lista, não uma busca linear por card nem um `Set` novo a cada render.
-  const assetsById = useMemo(() => new Map(assets.map((a) => [a.id, a])), [assets])
+  const assetsById = useMemo(() => new Map(allAssets.map((a) => [a.id, a])), [allAssets])
   const findAsset = useCallback(
     (id: string) => {
       const asset = assetsById.get(id)
@@ -344,7 +364,8 @@ export function GalleryScreen(): JSX.Element {
     },
     [assetsById],
   )
-  const takenNames = useMemo(() => new Set(assets.map((a) => a.name)), [assets])
+  // Os tirados continuam com o nome (voltam com ele): o nome segue em uso.
+  const takenNames = useMemo(() => new Set(allAssets.map((a) => a.name)), [allAssets])
 
   // Agrupamento por jogo do Pensa: chave = projectRef.id (não o nome — dois
   // jogos homônimos não devem fundir). A ordem das seções segue o asset mais
@@ -730,12 +751,23 @@ export function GalleryScreen(): JSX.Element {
       setCreating(false)
     }
   }
-  // "Tirar daqui" depois do Desfazer. Sem as marcas do host, o Pinta apaga como antes.
-  const removeFaiscaDrawing = async (id: string): Promise<boolean> =>
-    gallery
+  // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (o desenho fica
+  // neste aparelho, escondido); sem elas, o Pinta apaga como antes.
+  const removeFaiscaDrawing = async (id: string): Promise<boolean> => {
+    if (drawingMarks.remove) {
+      const name = assetsById.get(id)?.name ?? id
+      try {
+        await drawingMarks.remove(id, name)
+        return true
+      } catch {
+        return false
+      }
+    }
+    return gallery
       .getState()
       .remove(id)
       .catch(() => false)
+  }
   // Um mapa (ou um conjunto) usa este desenho: tirar deixaria o mapa sem as peças.
   const drawingInUse = (id: string): boolean =>
     completeAssets.some((asset) => pintaAssetDependencyIds(asset).includes(id)) ||

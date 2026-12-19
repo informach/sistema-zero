@@ -24,6 +24,8 @@ type ExportResult = { ok: true; asset: { dataUrl: string } } | { ok: false }
 export interface InventorPintaSketchesDeps {
   /** Lê a galeria do perfil; padrão: o subpath `studio-library` do Pinta. */
   listGallery?: (namespace: string) => Promise<readonly GallerySummary[]>
+  /** Os desenhos que a criança tirou da galeria do Pinta (19/12/2026): não aparecem. */
+  hidden?: () => Promise<ReadonlySet<string>>
   /** Exporta um desenho; padrão: o `exportAssetForStudio` do mesmo subpath. */
   exportAsset?: (id: string, namespace: string) => Promise<ExportResult>
 }
@@ -48,9 +50,12 @@ export function createInventorPintaSketches(
   const exportAsset = deps.exportAsset ?? exportFromPinta
   return {
     async list() {
-      const gallery = await listGallery(namespace)
+      const [gallery, hidden] = await Promise.all([
+        listGallery(namespace),
+        deps.hidden ? deps.hidden() : null,
+      ])
       return gallery
-        .filter((item) => Boolean(item.thumbDataUrl))
+        .filter((item) => Boolean(item.thumbDataUrl) && !hidden?.has(item.id))
         .map((item) => ({ id: item.id, name: item.name }))
     },
     async png(id) {

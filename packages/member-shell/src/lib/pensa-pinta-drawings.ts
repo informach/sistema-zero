@@ -53,6 +53,8 @@ export async function importPensaActor(
 export interface PensaPintaDrawingsDeps {
   /** Lê a galeria do perfil; padrão: o subpath `studio-library` do Pinta. */
   listGallery?: (namespace: string, signal: AbortSignal) => Promise<readonly GallerySummary[]>
+  /** Os desenhos que a criança tirou da galeria do Pinta (19/12/2026): o quadro não os mostra. */
+  hidden?: () => Promise<ReadonlySet<string>>
   /** Redesenha a miniatura num canvas; padrão: o canvas do navegador. */
   rasterize?: (
     thumb: string,
@@ -132,13 +134,16 @@ export function createPensaPintaDrawings(
   const thumbs = new Map<string, string>()
 
   async function list(signal: AbortSignal): Promise<readonly PensaPintaDrawing[]> {
-    const gallery = await listGallery(namespace, signal)
+    const [gallery, hidden] = await Promise.all([
+      listGallery(namespace, signal),
+      deps.hidden ? deps.hidden() : null,
+    ])
     signal.throwIfAborted()
     // Uma atualização também pode retirar desenhos ou miniaturas da galeria.
     thumbs.clear()
     const drawings: PensaPintaDrawing[] = []
     for (const item of gallery) {
-      if (!item.thumbDataUrl) continue
+      if (!item.thumbDataUrl || hidden?.has(item.id)) continue
       thumbs.set(item.id, item.thumbDataUrl)
       drawings.push({ id: item.id, name: item.name, thumb: item.thumbDataUrl })
     }

@@ -19,6 +19,7 @@ import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { createPensaPintaDrawings, importPensaActor } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
@@ -142,11 +143,17 @@ export function PensaClient({
     }),
     [viewerId],
   )
+  // Os desenhos tirados da galeria do Pinta não aparecem no quadro (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary } = useStudioCreationLibraries(
     viewerId ? creatorStorageNamespace(viewerId, audience) : null,
     Boolean(studioIdeas && pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly),
     false,
     viewerId,
+    hiddenPinta,
   )
   const adapter = useMemo<PensaHostAdapter>(
     () => ({
@@ -242,7 +249,11 @@ export function PensaClient({
           }
         : {}),
       ...(pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly
-        ? { pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience)) }
+        ? {
+            pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience), {
+              ...(hiddenPinta ? { hidden: hiddenPinta } : {}),
+            }),
+          }
         : {}),
       onOpenGame: (game) =>
         navigatePensaMission(
@@ -265,6 +276,7 @@ export function PensaClient({
       studioCreationSource,
       pintaDrawings,
       pintaLibrary,
+      hiddenPinta,
     ],
   )
   return (

@@ -244,3 +244,55 @@ describe('a criança: as marcas do aparelho', () => {
     ])
   })
 })
+
+describe('os desenhos do Pinta (19/12/2026): as mesmas rotas, outro endereço', () => {
+  test('o responsável e a criança chegam aos endereços do Pinta, com as palavras dele', async () => {
+    const calls: string[] = []
+    const parentRoutes = createParentStudioGamesRoutes(
+      { getSession: async () => parent },
+      async (path: string, options: CallOpts) => {
+        calls.push(`${options.method ?? 'GET'} ${path}`)
+        if (path.endsWith('/restore')) return { status: 200, body: { id: 'd1', restored: true } }
+        return {
+          status: 404,
+          body: { error: { code: 'STUDIO_GAME_MARK_NOT_FOUND', message: 'x' } },
+        }
+      },
+      'pinta',
+    )
+    const restore = await parentRoutes.restore.POST(
+      req('/d1/restore', { method: 'POST' }),
+      params('d1'),
+    )
+    expect(await restore.json()).toEqual({ id: 'd1', restored: true })
+    const rename = await parentRoutes.name.PUT(
+      req('/d1/name', { method: 'PUT', body: JSON.stringify({ name: 'Gato' }) }),
+      params('d1'),
+    )
+    expect(rename.status).toBe(404)
+    expect(((await rename.json()) as { error: { message: string } }).error.message).toBe(
+      'Este desenho não está mais esperando aqui.',
+    )
+    const childRoutes = createStudioGameMarksRoutes({
+      session: { getSession: async () => child },
+      gateway: {
+        gatewayFetch: async (path, options) => {
+          calls.push(`${options.method} ${path}`)
+          return { status: 200, body: { removed: [], renames: [] } }
+        },
+      },
+      tool: 'pinta',
+    })
+    const list = await childRoutes.list.GET(
+      new Request('http://kids.test/api/criacoes/desenhos-do-pinta', {
+        headers: { 'x-sz-viewer': profileId },
+      }),
+    )
+    expect(list.status).toBe(200)
+    expect(calls).toEqual([
+      `POST /members/parents/children/${profileId}/pinta-drawings/d1/restore`,
+      `PUT /members/parents/children/${profileId}/pinta-drawings/d1/name`,
+      'GET /members/pinta-drawing-marks',
+    ])
+  })
+})

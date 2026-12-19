@@ -17,9 +17,10 @@ import {
   createVectorSpriteAsset,
   type PintaAsset,
 } from '../../../core/project'
-import type { PintaHostAdapter, PintaPersistence } from '../../../core/types'
+import type { PintaHostAdapter } from '../../../core/types'
 import { galleryToPintaJson } from '../../../export/projectJson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
+import type { PintaPersistence } from '../../../state/persistence'
 import { clearIdbMock } from '../../../testing/idbMock'
 import { PintaApp } from '../../PintaApp'
 import { FAISCA_GALERIA as T } from './faiscaGaleriaCopy'
@@ -228,5 +229,87 @@ describe('a galeria da Faísca: o desenho que o adulto manda', () => {
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
+  })
+})
+
+describe('a galeria da Faísca: as marcas do host (lote 2)', () => {
+  function marcas(estado: {
+    checkedAt?: string
+    removed?: { id: string; itemId: string; expiresAt: string }[]
+    renames?: { id: string; itemId: string; name: string }[]
+  }) {
+    const gravadas: Array<[string, string]> = []
+    const resolvidas: Array<[string, string]> = []
+    return {
+      gravadas,
+      resolvidas,
+      adapter: {
+        list: async () => ({
+          ...(estado.checkedAt ? { checkedAt: estado.checkedAt } : {}),
+          removed: estado.removed ?? [],
+          renames: estado.renames ?? [],
+        }),
+        remove: async (itemId: string, name: string) => {
+          gravadas.push([itemId, name])
+        },
+        resolve: async (markId: string, resolution: 'deleted' | 'applied') => {
+          resolvidas.push([markId, resolution])
+        },
+      },
+    }
+  }
+
+  test('o tirado some da lista, mas o nome segue em uso', async () => {
+    const praia = cenario('praia')
+    const { adapter } = marcas({
+      removed: [{ id: 'm1', itemId: praia.id, expiresAt: '2099-01-01T00:00:00.000Z' }],
+    })
+    await galeria([personagem('gato'), praia], { drawingMarks: adapter })
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'praia' }) === null).toBe(true))
+    expect(screen.getByRole('button', { name: 'gato' }) !== null).toBe(true)
+  })
+
+  test('com as marcas, "Tirar daqui" guarda a marca e o desenho fica no aparelho', async () => {
+    const { adapter, gravadas } = marcas({})
+    const persistence = await galeria([personagem('gato'), cenario('praia')], {
+      drawingMarks: adapter,
+    })
+    fireEvent.click(screen.getByRole('button', { name: T.mais('gato') }))
+    fireEvent.click(screen.getByRole('button', { name: T.tirar }))
+    fireEvent.click(screen.getByRole('button', { name: T.fecharAviso }))
+    await waitFor(() => expect(gravadas.length).toBe(1))
+    expect(gravadas[0]?.[1]).toBe('gato')
+    expect((await persistence.listAllAssets()).length).toBe(2)
+    expect(screen.queryByRole('button', { name: 'gato' }) === null).toBe(true)
+  })
+
+  test('o vencido sai de vez pelo relógio do servidor; o nome novo ganha o número livre', async () => {
+    const gato = personagem('gato')
+    const velho = personagem('velho')
+    const outro = personagem('bicho')
+    const { adapter, resolvidas } = marcas({
+      checkedAt: '2027-02-01T00:00:00.000Z',
+      removed: [{ id: 'm1', itemId: velho.id, expiresAt: '2027-01-15T00:00:00.000Z' }],
+      renames: [{ id: 'm2', itemId: outro.id, name: 'Gato' }],
+    })
+    const persistence = await galeria([gato, velho, outro], { drawingMarks: adapter })
+    await waitFor(() => expect(resolvidas.length).toBe(2))
+    expect(resolvidas).toEqual([
+      ['m1', 'deleted'],
+      ['m2', 'applied'],
+    ])
+    const nomes = (await persistence.listAllAssets()).map((a) => a.name).sort()
+    expect(nomes).toEqual(['gato', 'gato-2'])
+  })
+
+  test('sem o relógio do servidor, o vencido só fica escondido', async () => {
+    const velho = personagem('velho')
+    const { adapter, resolvidas } = marcas({
+      removed: [{ id: 'm1', itemId: velho.id, expiresAt: '2000-01-01T00:00:00.000Z' }],
+    })
+    const persistence = await galeria([personagem('gato'), velho], { drawingMarks: adapter })
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'velho' }) === null).toBe(true))
+    expect(resolvidas).toEqual([])
+    expect((await persistence.listAllAssets()).length).toBe(2)
   })
 })

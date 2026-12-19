@@ -38,6 +38,15 @@ describe('"Meus desenhos" do quadro da Faísca no host', () => {
     expect(namespaces).toEqual(['perfil-1'])
   })
 
+  test('o desenho que a criança tirou da galeria não aparece no quadro (19/12/2026)', async () => {
+    const drawings = createPensaPintaDrawings('perfil-1', {
+      listGallery: async () => gallery(),
+      hidden: async () => new Set(['barco']),
+      rasterize: async () => WEBP,
+    })
+    expect((await drawings.list(new AbortController().signal)).map((d) => d.id)).toEqual(['sol'])
+  })
+
   test('a imagem redesenha a miniatura guardada sem ler a galeria de novo', async () => {
     let reads = 0
     const asked: Array<[string, number]> = []

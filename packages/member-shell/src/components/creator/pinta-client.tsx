@@ -33,6 +33,7 @@ import {
 import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
+import { createStudioGameMarks, PINTA_DRAWING_MARKS_API } from '../../lib/studio-game-marks'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFaiscaEditorHost } from './faisca-editor-help'
@@ -153,6 +154,15 @@ export function PintaClient({
   // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
   const guardianInbox = useMemo(
     () => (audience === 'kids' && viewerId ? quietGuardianInbox('pinta', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  // As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026): o "Tirar daqui" esconde por
+  // 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const drawingMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId
+        ? createStudioGameMarks({ viewerId, basePath: PINTA_DRAWING_MARKS_API })
+        : undefined,
     [audience, viewerId],
   )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
@@ -399,6 +409,7 @@ export function PintaClient({
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
+      ...(drawingMarks ? { drawingMarks } : {}),
       // O Plano do Construtor (proposta de 17/12/2026): as partes de arte que a missão do Pensa
       // pediu ao Pinta. Fora de uma missão, a criança cria a lista na própria tela.
       ...(planParts.length ? { planParts } : {}),
@@ -477,6 +488,7 @@ export function PintaClient({
     stableAllowTools,
     stableDrawingSize,
     guardianInbox,
+    drawingMarks,
     presentation,
     presentationControls,
     studioAvailable,

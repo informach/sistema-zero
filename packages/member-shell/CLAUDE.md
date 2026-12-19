@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca)
+
+- `routes/guardian-studio-games.ts`: `createParentStudioGamesRoutes(session, gateway, 'pinta')` e
+  `createStudioGameMarksRoutes({..., tool: 'pinta'})` usam os endereços do Pinta no Members
+  (`pinta-drawings`, `pinta-drawing-marks`) e as palavras do desenho (`FERRAMENTA`). Sem o argumento,
+  o Estúdio de sempre.
+- `lib/studio-game-marks.ts`: `PINTA_DRAWING_MARKS_API` (`/api/criacoes/desenhos-do-pinta`); o
+  `pinta-client` passa `drawingMarks` (o mesmo cliente com esse endereço) só para a criança no Kids.
+- `lib/pinta-hidden-drawings.ts` (`pintaHiddenDrawings(viewerId)`): os desenhos tirados somem da
+  gaveta "Trazer do Pinta" do Estúdio (`useStudioCreationLibraries`, 5º argumento `hiddenPinta`), do
+  quadro do Pensa (`createPensaPintaDrawings`, `deps.hidden`) e do esboço do Inventor no Molda
+  (`createInventorPintaSketches`, `deps.hidden`). Falha = nada escondido.
+- Testes: o bloco do Pinta em `tests/guardian-studio-games-routes.test.ts` e os casos novos de
+  `tests/pensa-pinta-drawings.test.ts` e `tests/inventor-host.test.ts`.
+
 ## Realizador e Família: a ferramenta original (18/12/2026)
 
 - `useCreatorPresentationState` não monta apresentação para Pinta, Molda e Estúdio quando

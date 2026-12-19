@@ -7,6 +7,7 @@ import {
   StudioGameMarkResolvedSchema,
   StudioGameMarkResolveInputSchema,
   StudioGameMarksSchema,
+  type StudioGameMarkTool,
   StudioGameRemoveInputSchema,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { NextResponse } from 'next/server'
@@ -25,24 +26,51 @@ type Gateway = (path: string, options: CallOpts) => Promise<GatewayResponse>
 type ProfileParams = { id: string }
 type GameParams = ProfileParams & { gameId: string }
 
-const invalid = () => error('VALIDATION_ERROR', 'O pedido dos jogos é inválido.', 400)
+/**
+ * As palavras e os caminhos de cada ferramenta (19/12/2026): os jogos do Estúdio e os desenhos do
+ * Pinta seguem as mesmas regras e as mesmas rotas do Members, cada uma no seu endereço.
+ */
+const FERRAMENTA = {
+  studio: {
+    parent: 'studio-games',
+    marks: 'studio-game-marks',
+    os: 'os jogos',
+    dos: 'dos jogos',
+    o: 'o jogo',
+    este: 'Este jogo',
+    tirado: 'O jogo tirado',
+  },
+  pinta: {
+    parent: 'pinta-drawings',
+    marks: 'pinta-drawing-marks',
+    os: 'os desenhos',
+    dos: 'dos desenhos',
+    o: 'o desenho',
+    este: 'Este desenho',
+    tirado: 'O desenho tirado',
+  },
+} as const satisfies Record<StudioGameMarkTool, Record<string, string>>
+type Palavras = (typeof FERRAMENTA)[StudioGameMarkTool]
+
+const invalid = (p: Palavras = FERRAMENTA.studio) =>
+  error('VALIDATION_ERROR', `O pedido ${p.dos} é inválido.`, 400)
 const unavailable = () =>
   error('STUDIO_GAMES_UNAVAILABLE', 'Não conseguimos falar com a conta da criança agora.', 503)
 
 /** A resposta do Members que não é 200, em palavras para o responsável. */
-function upstreamFailure(result: GatewayResponse) {
+function upstreamFailure(result: GatewayResponse, p: Palavras) {
   const code = (result.body as { error?: { code?: unknown } } | null)?.error?.code
   if (result.status === 401)
     return error('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
   if (result.status === 403)
     return error('FORBIDDEN', 'Esta ação não está disponível para a sua conta.', 403)
   if (code === 'STUDIO_GAME_NAME_INVALID')
-    return error('STUDIO_GAME_NAME_INVALID', 'Escreva um nome para o jogo.', 400)
+    return error('STUDIO_GAME_NAME_INVALID', `Escreva um nome para ${p.o}.`, 400)
   if (code === 'STUDIO_GAME_MARK_NOT_FOUND')
-    return error('STUDIO_GAME_MARK_NOT_FOUND', 'Este jogo não está mais esperando aqui.', 404)
+    return error('STUDIO_GAME_MARK_NOT_FOUND', `${p.este} não está mais esperando aqui.`, 404)
   if (result.status === 404)
-    return error('GUARDIAN_CREATION_NOT_FOUND', 'Este jogo não está mais na conta da criança.', 404)
-  if (result.status === 400) return invalid()
+    return error('GUARDIAN_CREATION_NOT_FOUND', `${p.este} não está mais na conta da criança.`, 404)
+  if (result.status === 400) return invalid(p)
   return unavailable()
 }
 
@@ -74,8 +102,11 @@ function target(params: GameParams) {
 export function createParentStudioGamesRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: Gateway,
+  /** Os desenhos do Pinta (19/12/2026) usam as mesmas rotas, com `pinta`. */
+  tool: StudioGameMarkTool = 'studio',
 ) {
-  const base = (profileId: string) => `/members/parents/children/${profileId}/studio-games`
+  const p = FERRAMENTA[tool]
+  const base = (profileId: string) => `/members/parents/children/${profileId}/${p.parent}`
 
   const list = createParentReportRoute(session, gateway, (params: ProfileParams) => {
     const profile = IdentityUuidSchema.safeParse(params.id)
@@ -102,7 +133,7 @@ export function createParentStudioGamesRoutes(
     if (!sameOrigin(request))
       return error('FORBIDDEN', 'Abra a área dos responsáveis para continuar.', 403)
     const game = target(await context.params)
-    if (!game || new URL(request.url).searchParams.size > 0) return invalid()
+    if (!game || new URL(request.url).searchParams.size > 0) return invalid(p)
     let result: GatewayResponse
     try {
       result = await gateway(`${base(game.profileId)}/${game.gameId}/${suffix}`, {
@@ -115,7 +146,7 @@ export function createParentStudioGamesRoutes(
       request.signal.throwIfAborted()
       return unavailable()
     }
-    if (result.status !== 200) return upstreamFailure(result)
+    if (result.status !== 200) return upstreamFailure(result, p)
     const parsed = GuardianStudioGameActionSchema.safeParse(result.body)
     if (!parsed.success || parsed.data.id !== game.gameId) return unavailable()
     return response(parsed.data)
@@ -131,7 +162,7 @@ export function createParentStudioGamesRoutes(
       PUT: async (request: Request, context: { params: Promise<GameParams> }) => {
         const raw = await request.json().catch(() => null)
         const parsed = GuardianStudioRenameInputSchema.safeParse(raw)
-        if (!parsed.success) return invalid()
+        if (!parsed.success) return invalid(p)
         return write(request, context, 'PUT', 'name', parsed.data)
       },
       DELETE: (request: Request, context: { params: Promise<GameParams> }) =>
@@ -149,17 +180,21 @@ export function createParentStudioGamesRoutes(
 export function createStudioGameMarksRoutes({
   session,
   gateway,
+  tool = 'studio',
 }: {
   session: Pick<SessionModule, 'getSession'>
   gateway: { gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
+  /** As marcas dos desenhos do Pinta (19/12/2026): o mesmo jeito, com `pinta`. */
+  tool?: StudioGameMarkTool
 }) {
+  const p = FERRAMENTA[tool]
   const headers = { 'Cache-Control': 'private, no-store' }
   const fail = (status: number, code: string, message: string) =>
     NextResponse.json({ error: { code, message } }, { status, headers })
   const upstream = (result: GatewayResponse) =>
     NextResponse.json(
       result.body ?? {
-        error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível ler os jogos agora.' },
+        error: { code: 'UPSTREAM_ERROR', message: `Não foi possível ler ${p.os} agora.` },
       },
       { status: result.status === 200 ? 502 : result.status, headers },
     )
@@ -195,12 +230,12 @@ export function createStudioGameMarksRoutes({
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
         // Antes da leitura: uma resposta demorada não pode antecipar o fim da recuperação.
         const checkedAt = new Date().toISOString()
-        const result = await call(req, '/members/studio-game-marks', 'GET')
-        if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível ler os jogos agora.')
+        const result = await call(req, `/members/${p.marks}`, 'GET')
+        if (!result) return fail(502, 'UPSTREAM_ERROR', `Não foi possível ler ${p.os} agora.`)
         if (result.status !== 200) return upstream(result)
         const parsed = StudioGameMarksSchema.safeParse(result.body)
         if (!parsed.success)
-          return fail(502, 'UPSTREAM_ERROR', 'A leitura dos jogos não foi confirmada.')
+          return fail(502, 'UPSTREAM_ERROR', `A leitura ${p.dos} não foi confirmada.`)
         return NextResponse.json(parsed.data, {
           headers: { ...headers, 'x-sz-marks-checked-at': checkedAt },
         })
@@ -213,12 +248,12 @@ export function createStudioGameMarksRoutes({
         const parsed = StudioGameRemoveInputSchema.safeParse(await req.json().catch(() => null))
         if (!parsed.success)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
-        const result = await call(req, '/members/studio-game-marks/removed', 'POST', parsed.data)
+        const result = await call(req, `/members/${p.marks}/removed`, 'POST', parsed.data)
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível guardar agora.')
         if (result.status !== 200) return upstream(result)
         const mark = StudioGameMarksSchema.shape.removed.element.safeParse(result.body)
         if (!mark.success || mark.data.itemId !== parsed.data.itemId)
-          return fail(502, 'UPSTREAM_ERROR', 'O jogo tirado não foi registrado.')
+          return fail(502, 'UPSTREAM_ERROR', `${p.tirado} não foi registrado.`)
         return NextResponse.json(mark.data, { headers })
       },
     },
@@ -233,7 +268,7 @@ export function createStudioGameMarksRoutes({
         if (!markId.success || !parsed.success)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
         const id = markId.data.toLowerCase()
-        const result = await call(req, `/members/studio-game-marks/${id}/resolve`, 'POST', {
+        const result = await call(req, `/members/${p.marks}/${id}/resolve`, 'POST', {
           resolution: parsed.data.resolution,
         })
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível confirmar agora.')

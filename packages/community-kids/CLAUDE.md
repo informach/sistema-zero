@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## As marcas dos desenhos do Pinta (19/12/2026)
+
+Atalhos `api/criacoes/desenhos-do-pinta` (GET), `.../tirados` (POST) e `.../[markId]/resolver`
+(POST), sobre `createStudioGameMarksRoutes({..., tool: 'pinta'})` do member-shell. O Pinta da
+criança recebe o adaptador pelo `pinta-client` (CLAUDE.md do pinta e do member-shell).
+
 ## O Arquipélago no rodapé do menu (19/12/2026)
 
 Pedido dela: o link era um `<Link>` sem ícone nem estilo (e fazia navegação interna, quando o jogo
@@ -15,8 +21,8 @@ O "Tirar daqui" da galeria do Estúdio da Faísca grava uma marca (`studio_game_
 as duas grades do Criar, o acervo (`/api/plataforma/acervo/[tool]`) e o Mural ("Mostrar uma
 criação") liam o índice da conta direto, e o jogo tirado continuava lá. Agora todos passam pelo
 `listOwnCreationIndex` (`server/own-creation-index.ts`), que lê as marcas uma vez por pedido
-(`server/hidden-creations.ts`, `hiddenCreationIds`; só o Estúdio tem marcas, falha = nada
-escondido), pede a mais o número de tirados (`limitWithHidden`, teto 500) e os tira da página
+(`server/hidden-creations.ts`, `hiddenCreationIds`; o Estúdio e, desde o lote 2 do mesmo dia, o
+Pinta (`/members/pinta-drawing-marks`); falha = nada escondido), pede a mais o número de tirados (`limitWithHidden`, teto 500) e os tira da página
 (`withoutHiddenCreations`, `lib/own-creation-index.ts`). A página não é cortada de volta ao
 `limit` (cortar perderia itens antes do cursor). Teste: `tests/own-creation-index-hidden.test.ts`.
 
