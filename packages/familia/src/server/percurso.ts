@@ -131,7 +131,9 @@ export async function readPercurso(): Promise<PreviaOuDados<PercursoDados>> {
           ? lido({ foraDoPlano: false, xpDoMes: board.data.me?.xp ?? null })
           : board.state === 'not-in-plan'
             ? lido({ foraDoPlano: true, xpDoMes: null })
-            : FALHOU,
+            : board.state === 'classification-required'
+              ? lido({ pendente: true as const })
+              : FALHOU,
       readOnly: Boolean(session && isReadonlyImpersonation(session)),
     },
   }
