@@ -1,12 +1,20 @@
-import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, expect, mock, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import type { ReactNode } from 'react'
-import { AppSidebar } from '../src/components/kids/app-sidebar'
-import { FocusModeProvider } from '../src/components/kids/focus-mode'
-import { KidsTeacherUnreadProvider } from '../src/components/kids/teacher-unread-provider'
+import { type ReactNode, useContext } from 'react'
 import type { SessionUserWithAvatar } from '../src/lib/types'
+
+// No Bun, outros testes podem ter substituído a rota por um caminho fixo.
+// Leia a rota da moldura em cada renderização e restaure o módulo ao sair.
+const previousNavigation = { ...(await import('next/navigation')) }
+mock.module('next/navigation', () => ({
+  ...previousNavigation,
+  usePathname: () => useContext(PathnameContext),
+}))
+const { AppSidebar } = await import('../src/components/kids/app-sidebar')
+const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
+const { KidsTeacherUnreadProvider } = await import('../src/components/kids/teacher-unread-provider')
 
 const viewerId = '11111111-1111-4111-8111-111111111111'
 const user: SessionUserWithAvatar = {
@@ -33,6 +41,7 @@ beforeAll(() => {
   globalThis.fetch = (async () => new Response('{}', { status: 404 })) as unknown as typeof fetch
 })
 afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
   globalThis.fetch = realFetch
 })
 afterEach(cleanup)
