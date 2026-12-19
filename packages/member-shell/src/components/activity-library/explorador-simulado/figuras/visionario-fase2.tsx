@@ -127,12 +127,12 @@ function Juros({ v }: Readonly<{ v: Valores }>) {
           <CartaoDoMes x={xs[0]} y={f.y} valor={inicial} moeda={moeda} />
           <CartaoDoMes x={xs[1]} y={f.y} valor={f.mes1} moeda={moeda} />
           <CartaoDoMes x={xs[2]} y={f.y} valor={null} moeda={moeda} />
-          {[0, 1].map((i) => (
-            <g key={i}>
-              <Txt x={xs[i] + 116} y={f.y + 22} size={15} fill={AZUL}>
+          {xs.slice(0, -1).map((x) => (
+            <g key={x}>
+              <Txt x={x + 116} y={f.y + 22} size={15} fill={AZUL}>
                 {f.regra}
               </Txt>
-              <Seta de={[xs[i] + 98, f.y + 40]} para={[xs[i] + 134, f.y + 40]} />
+              <Seta de={[x + 98, f.y + 40]} para={[x + 134, f.y + 40]} />
             </g>
           ))}
         </g>
