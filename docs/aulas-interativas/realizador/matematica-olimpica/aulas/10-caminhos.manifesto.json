@@ -29,45 +29,182 @@
       "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
     },
     {
-      "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: ponha 1 no ponto inicial e, em cada encontro, some as contagens das entradas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima.",
+                "hints": ["Some o número de baixo com o da esquerda."],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 1,
+                  "direita": 3,
+                  "cima": 2,
+                  "caminho": true,
+                  "dados": [[1, 1], [2, 1], [1, 2]],
+                  "toque": [],
+                  "pontos": [[3, 1], [2, 2], [3, 2]],
+                  "registro": [2, 2, 2],
+                  "plano": ["Um caminho", "Somar as entradas", "Chegar à estrela"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Todo caminho até a estrela tem 5 passos. Quantos caminhos diferentes existem?",
+                    "opcoes": ["5, um por passo", "Mais que 5"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa pizzaria, você escolhe 2 coberturas diferentes entre 5. Quantas pizzas de 2 coberturas dá para montar?",
+                    "metodos": [
+                      "Escolher 2 lugares entre 5: C(5,2)",
+                      "Multiplicar 5 × 4",
+                      "Pedir a sugestão do garçom"
+                    ],
+                    "pergunta": "O que garante as 10 pizzas?",
+                    "razoes": [
+                      "Cada cobertura combina com 4, e 5 × 4 dá o total.",
+                      "A ordem não importa: é escolher 2 lugares em 5, como os passos.",
+                      "São 5 coberturas, então dá 5 pizzas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 4,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 6,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 10,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    }
+                  ],
+                  "explanation": "Isso! 10 caminhos chegam à estrela: 3 para a direita e 2 para cima.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: como os 2 passos para cima entre 5. C(5,2) = 10 pizzas.",
+                      "5 × 4 = 20 conta cada pizza duas vezes: tomate com milho é a mesma que milho com tomate.",
+                      "Faz sentido na pizzaria, mas não responde: a sugestão não diz quantas pizzas existem."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "5 × 4 conta cada pizza 2 vezes, uma em cada ordem: 20 ÷ 2 = 10.",
+                      "Isso! 10 caminhos chegam à estrela: 3 para a direita e 2 para cima.",
+                      "Isso confunde o tamanho com a contagem: cada pizza usa 2 coberturas, e as duplas são 10."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em cada encontro, some as contagens das entradas possíveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
+                "hints": ["Some o número de baixo com o da esquerda."],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 2,
+                  "direita": 4,
+                  "cima": 2,
+                  "dados": [],
+                  "toque": [[1, 1], [2, 1], [3, 1], [4, 1]],
+                  "pontos": [[1, 2], [2, 2], [3, 2], [4, 2]],
+                  "registro": [2, 2, 2, 2],
+                  "plano": ["Somar as entradas", "Chegar à estrela"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Agora são 4 para a direita, e não 3. Os 10 caminhos passam a ser…",
+                    "opcoes": ["11, só um a mais", "Bem mais que 11"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa semana de 6 dias de trabalho, cada pessoa escolhe 2 dias de folga. De quantas formas dá para escolher?",
+                    "metodos": [
+                      "Folgar nos dias de menos movimento",
+                      "Escolher 2 dias entre 6: C(6,2)",
+                      "Multiplicar 6 dias × 2 folgas"
+                    ],
+                    "pergunta": "Por que confiar em 15 formas?",
+                    "razoes": [
+                      "A folga ocupa 2 dos 6 dias: 6 − 2 = 4 formas.",
+                      "Um dia a mais dá 1 forma a mais: de 5 para 6 dias, 10 vira 11.",
+                      "Listando: o 1º dia faz par com 5, o 2º com mais 4… 5+4+3+2+1 = 15."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 3,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 6,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 10,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é só para 2 e 2. Continue somando até a estrela."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    }
+                  ],
+                  "explanation": "Isso! 15 caminhos chegam à estrela.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido no trabalho, mas não responde: a pergunta é quantas escolhas existem.",
+                      "É a mesma matemática da aula: 2 dias entre 6, como 2 passos para cima entre 6. São 15.",
+                      "6 × 2 = 12 não conta pares de dias: cada escolha é uma dupla de dias entre os 6."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "4 são os dias de trabalho, não as escolhas. Isso confunde tamanho com contagem.",
+                      "O dia novo faz par com cada um dos 5 dias antigos: 10 + 5 = 15, não 11.",
+                      "Isso! 15 caminhos chegam à estrela."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15.0"
-              },
-              {
-                "id": "b",
-                "label": "16.0"
-              },
-              {
-                "id": "c",
-                "label": "17.0"
-              },
-              {
-                "id": "d",
-                "label": "18.0"
-              },
-              {
-                "id": "e",
-                "label": "19.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
-          }
-        ]
-      }
+      "key": "video-10-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +293,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
@@ -168,20 +319,7 @@
         "version": 1,
         "blockIds": ["video-10-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

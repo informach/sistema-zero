@@ -13,40 +13,176 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 65-analitica-espacial.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "6.0"
-              },
-              {
-                "id": "b",
-                "label": "7.0"
-              },
-              {
-                "id": "c",
-                "label": "8.0"
-              },
-              {
-                "id": "d",
-                "label": "9.0"
-              },
-              {
-                "id": "e",
-                "label": "10.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: t + 2t + 3t = 36, então t = 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 36? Substitua primeiro.",
+                "hints": ["Troque x, y e z da equação do plano por t, 2t e 3t."],
+                "config": {
+                  "mechanic": "aula_vis_reta3d",
+                  "momento": 1,
+                  "total": 36,
+                  "plano": ["Substituir", "Achar t", "Conferir no desenho"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "O t que leva P ao plano x + y + z = 36 é:",
+                    "opcoes": ["t = 36", "Menor que 36", "Maior que 36"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa vaquinha, 3 colegas depositam por semana R$ 10, R$ 20 e R$ 30. Em quantas semanas o total chega a R$ 360?",
+                    "metodos": [
+                      "Dividir 360 por 30, o maior depósito",
+                      "Esperar e ir olhando o saldo",
+                      "Escrever o total da semana t e igualar a 360"
+                    ],
+                    "pergunta": "O que garante as 6 semanas?",
+                    "razoes": [
+                      "Em 6 semanas: 60 + 120 + 180 = 360. A conta fecha.",
+                      "Porque dividir por 60 sempre dá semanas inteiras.",
+                      "Porque o maior depósito, R$ 30, manda na conta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_reta3d",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Só 3t olha o z. Junte os três: t + 2t + 3t."
+                        }
+                      ],
+                      "outro": "Junte os termos: t, 2t e 3t são quantos t ao todo?"
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 36,
+                          "fala": "36 é o lado direito. A reta dá t + 2t + 3t = 6t = 36: t é bem menor."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "36 − 6 tira. 6t quer dizer 6 vezes t."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "360 ÷ 30 = 12 olha um depósito só. Os três entram juntos: R$ 60 por semana.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas semanas, antes de começar.",
+                      "É a mesma matemática da aula: 10t + 20t + 30t = 60t = 360. São 6 semanas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! t = 6: P = (6, 12, 18) e 6 + 12 + 18 = 36.",
+                      "Nem sempre: com meta de R$ 390, 390 ÷ 60 = 6,5. Aqui deu inteiro.",
+                      "Só com os R$ 30 seriam 12 semanas. Os três juntos chegam em 6."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "t+2t+3t=36; t=6."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: t + 2t + 3t = 36 deu t = 6. Agora o plano é x + y + z = 24.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o plano é x + y + z = 24. Qual t põe P nele?",
+                "hints": ["A reta é a mesma: x + y + z continua sendo 6t."],
+                "config": {
+                  "mechanic": "aula_vis_reta3d",
+                  "momento": 2,
+                  "total": 24,
+                  "plano": ["Achar t", "Conferir no desenho"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "Agora o plano é x + y + z = 24. O t fica:",
+                    "opcoes": ["Menor que 6", "Igual a 6", "Maior que 6"]
+                  },
+                  "situacao": {
+                    "contexto": "Dois ônibus saem da mesma rodoviária em sentidos opostos, a 50 km/h e a 70 km/h. Em quantas horas ficam a 480 km um do outro?",
+                    "metodos": [
+                      "Somar o que os dois andam em t horas",
+                      "Dividir 480 por 70, o mais rápido",
+                      "Ver no aplicativo de mapas"
+                    ],
+                    "pergunta": "Por que dá para confiar nas 4 horas?",
+                    "razoes": [
+                      "Porque viagens de ônibus costumam levar 4 horas.",
+                      "Porque 480 é múltiplo de 4.",
+                      "Em 4 h: 200 km + 280 km = 480 km. A conta fecha."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_reta3d",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 é o lado direito. A reta dá t + 2t + 3t = 6t = 24: t é bem menor."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "24 − 6 tira. 6t quer dizer 6 vezes t."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "3t = 24 olha só o z. A soma toda é t + 2t + 3t."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "2t = 24 olha só o y. A soma toda é t + 2t + 3t."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 50t + 70t = 120t = 480. São 4 horas.",
+                      "480 ÷ 70 dá quase 7 h: olha um ônibus só. Os dois se afastam juntos.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quando ficam a 480 km um do outro."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Costume não prova: a 40 km/h cada um, levariam 6 h. Quem decide é a conta.",
+                      "480 também é múltiplo de 6 e de 8: ser múltiplo não escolhe a hora certa.",
+                      "Com t = 4, P = (4, 8, 12) e 4 + 8 + 12 = 24: P está no plano."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +216,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

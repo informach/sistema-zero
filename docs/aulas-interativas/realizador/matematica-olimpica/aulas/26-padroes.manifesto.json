@@ -29,6 +29,218 @@
       "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: posições com diferença múltipla de três têm o mesmo símbolo: 25 e 28.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... O 25 tem estrela? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 25. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 25,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["O bloco", "Pular blocos", "A sobra", "Mesmo símbolo"],
+                  "tema": "#a51957",
+                  "mesmo": {
+                    "de": 26,
+                    "ate": 30
+                  },
+                  "previsao": {
+                    "pergunta": "O 25 tem estrela. De 26 a 30, quantas posições também têm?",
+                    "opcoes": ["Nenhuma", "Uma", "Duas"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala repete sempre: manhã, tarde, noite. O dia 1 é de manhã. Em quais dias, de 10 a 15, o turno é de manhã?",
+                    "metodos": [
+                      "Ver quais diferem do dia 1 por múltiplo de 3",
+                      "Os dias que terminam em 1: só o 11",
+                      "Conferir a escala do mês passado"
+                    ],
+                    "pergunta": "O que garante que 10 e 13 são de manhã?",
+                    "razoes": [
+                      "Porque 10 e 13 estão perto um do outro.",
+                      "Testei os dias 1, 4 e 7, e deu certo.",
+                      "O turno repete a cada 3 dias: diferença múltipla de 3, mesmo turno."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "estrela",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 27."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "Os blocos param no 24, e o 25 vem depois: sobra alguma posição."
+                        }
+                      ],
+                      "outro": "De 24 até 25 faltam quantas?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "circulo",
+                      "text": "Sobra 1: é o 1º do bloco, não o 2º.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco. Sobra 1: é o 1º.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 25 e 28 têm estrela: a diferença, 3, é um bloco inteiro.",
+                  "mesmo": {
+                    "pedido": "Isso: sobra 1, o 1º do bloco. Agora generalize: de 26 a 30, onde mais há estrela?",
+                    "porques": [
+                      {
+                        "posicao": 26,
+                        "text": "26 − 25 = 1: anda 1 dentro do bloco. É círculo."
+                      },
+                      {
+                        "posicao": 27,
+                        "text": "27 − 25 = 2: anda 2 dentro do bloco. É quadrado."
+                      },
+                      {
+                        "posicao": 29,
+                        "text": "29 − 25 = 4: um bloco e mais 1. É círculo."
+                      },
+                      {
+                        "posicao": 30,
+                        "text": "30 − 25 = 5, que não é múltiplo de 3. O 30 fecha bloco: quadrado."
+                      }
+                    ]
+                  },
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 10 − 1 = 9 e 13 − 1 = 12. Manhã nos dias 10 e 13.",
+                      "O final do número não decide: 11 − 1 = 10, que não é múltiplo de 3. O 11 é tarde.",
+                      "Faz sentido na vida, mas não responde: o mês passado pode ter começado em outro turno."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "11 e 12 estão ainda mais perto, e são tarde e noite.",
+                      "Testar casos ajuda, mas não prova. O que garante é o bloco de 3 que se repete sempre.",
+                      "Isso! 25 e 28 têm estrela: a diferença, 3, é um bloco inteiro."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Se o 25 tem estrela, o 30 também tem?",
+                    "opcoes": ["Tem estrela", "Não tem"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aplicativo de treino repete 3 exercícios: flexão, agachamento, prancha. Qual é o 30º exercício do mês?",
+                    "metodos": [
+                      "Fazer o que tiver vontade no dia",
+                      "30 é par: cai no 2º, o agachamento",
+                      "Dividir 30 por 3 e olhar o resto"
+                    ],
+                    "pergunta": "Por que o resto 0 leva à prancha?",
+                    "razoes": [
+                      "Resto 0 quer dizer que o 30 fecha um bloco: é o último, a prancha.",
+                      "Porque o resto 0 indica o primeiro do bloco.",
+                      "Porque 30 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a sequência marca no 30º.",
+                      "Par ou ímpar não decide: o bloco tem 3. 30 ÷ 3 = 10, sem sobra.",
+                      "É a mesma matemática da aula: 30 = 10 blocos de 3, resto 0. É o 3º: prancha."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                      "Resto 1 é o primeiro: 1º, 4º, 7º. Os que fecham bloco, como 3º, 6º e 30º, têm resto 0.",
+                      "Redondo não decide: 20 = 6 blocos de 3 + 2, e o 20º é o agachamento."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-26-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 26-padroes.roteiro.md, Parte 7."
     }
@@ -116,6 +328,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-26-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

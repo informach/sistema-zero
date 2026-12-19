@@ -13,40 +13,190 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Calcule 4006−1756 e confira pela operação inversa.",
-            "choices": [
-              {
-                "id": "a",
-                "label": "2254.0"
-              },
-              {
-                "id": "b",
-                "label": "2250.0"
-              },
-              {
-                "id": "c",
-                "label": "2251.0"
-              },
-              {
-                "id": "d",
-                "label": "2252.0"
-              },
-              {
-                "id": "e",
-                "label": "2253.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.",
+                "hints": [
+                  "Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 4006,
+                  "b": 1756,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "4006 − 1756 dá mais ou menos que 2000?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "situacao": {
+                    "contexto": "Você tinha R$ 2.005 na conta e pagou um aluguel de R$ 1.380. Quanto sobrou? Confira antes de anotar.",
+                    "metodos": [
+                      "Tirar o menor do maior em cada ordem",
+                      "Olhar o saldo no aplicativo do banco",
+                      "Trocar quando falta e conferir somando"
+                    ],
+                    "pergunta": "O que garante que sobraram R$ 625?",
+                    "razoes": [
+                      "Porque 625 é menor que 1.380.",
+                      "625 + 1.380 = 2.005: a soma de volta reconstrói o saldo.",
+                      "Porque as trocas sempre diminuem o resultado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 4006,
+                      "erros": [
+                        {
+                          "valor": 494,
+                          "fala": "Para conferir, some: 2250 mais 1756."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Dá 1.385: nas dezenas, 0 − 8 virou 8 − 0. Quando falta, é preciso trocar.",
+                      "Faz sentido na vida, mas não responde: a pergunta é fazer e conferir a conta.",
+                      "É a mesma matemática da aula: 2.005 − 1.380 = 625, e 625 + 1.380 volta a 2.005."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Ser menor não prova: 525 também é, e 525 + 1.380 = 1.905, não 2.005.",
+                      "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
+                      "A troca não muda o valor: 1 centena vale o mesmo que 10 dezenas."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 3005,
+                  "b": 1248,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "3005 − 1248 vai precisar de troca?",
+                    "opcoes": ["Vai", "Não vai"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma obra recebeu 3.000 tijolos e já usou 1.465. Quantos tijolos restam no canteiro?",
+                    "metodos": [
+                      "Trocar a partir do milhar e conferir somando",
+                      "Calcular no olho, pelo tamanho da pilha",
+                      "Pôr 0 onde não dá para tirar"
+                    ],
+                    "pergunta": "Por que dá para confiar em 1.535?",
+                    "razoes": [
+                      "Porque 1.535 fica perto da metade de 3.000.",
+                      "Porque sempre se tira o menor algarismo do maior.",
+                      "1.535 + 1.465 = 3.000: somar o que saiu reconstrói o total."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 1757,
+                      "erros": [
+                        {
+                          "valor": 2243,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 1767,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 1857,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 3005,
+                      "erros": [
+                        {
+                          "valor": 509,
+                          "fala": "Para conferir, some: 1757 mais 1248."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 3.000 − 1.465 = 1.535, e 1.535 + 1.465 = 3.000.",
+                      "Faz sentido na vida, mas não responde: a pilha dá uma ideia, não o número exato.",
+                      "Dá 2.000 e esquece as trocas: 0 − 5 não é 0. Troque 1 milhar e desça até as unidades."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Perto não prova: 1.500 também fica, e 1.500 + 1.465 = 2.965, não 3.000.",
+                      "Assim 0 − 5 vira 5 − 0 e o resultado erra. Quando falta, troca-se da ordem de cima.",
+                      "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +230,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

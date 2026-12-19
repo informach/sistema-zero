@@ -13,40 +13,241 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "61.0"
-              },
-              {
-                "id": "b",
-                "label": "62.0"
-              },
-              {
-                "id": "c",
-                "label": "63.0"
-              },
-              {
-                "id": "d",
-                "label": "64.0"
-              },
-              {
-                "id": "e",
-                "label": "60.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pirâmide tem base 90 e altura 2. V = 90 × 2 ÷ 3 = 60.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o prisma de base 90 e altura 2, uma camada por vez.",
+                "hints": [
+                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 1,
+                  "largura": 10,
+                  "profundidade": 9,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
+                  },
+                  "situacao": {
+                    "contexto": "Na cozinha, um copo de medida cônico e um cilíndrico têm a mesma boca e a mesma altura. O cilíndrico leva 300 ml. E o cônico?",
+                    "metodos": [
+                      "Tirar a metade: o cone é mais fino",
+                      "Dividir o volume do cilindro por 3",
+                      "Encher no olho e ver se transborda"
+                    ],
+                    "pergunta": "O que garante os 100 ml?",
+                    "razoes": [
+                      "Porque todo copo cônico leva 100 ml.",
+                      "Porque o cone tem a mesma boca do cilindro.",
+                      "Mesma base e mesma altura: o cone é um terço do cilindro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 180,
+                      "erros": [
+                        {
+                          "valor": 92,
+                          "fala": "90 + 2 soma. São 2 camadas de 90: 90 × 2."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "90 é uma camada só. O prisma tem 2 camadas."
+                        }
+                      ],
+                      "outro": "Conte: são 2 camadas de 90 cubinhos."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é a área da base, e também a metade do prisma. A pirâmide enche um terço."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é um terço da base. A pirâmide é um terço do prisma todo."
+                        }
+                      ],
+                      "outro": "Três pirâmides fazem 180. Divida 180 em 3 partes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 90,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 30,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "Isso! O prisma tem 180, e a pirâmide enche um terço: 60.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Metade daria 150 ml. Com mesma base e altura, 3 cones enchem o cilindro: é um terço.",
+                      "É a mesma matemática da aula: mesma base e mesma altura, um terço. 300 ÷ 3 = 100 ml.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos ml, antes de encher."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não há esse padrão: junto de um cilindro de 600 ml, o cone igual levaria 200 ml.",
+                      "Só a boca não basta: com metade da altura, o cone levaria 50 ml, não 100.",
+                      "Isso! O prisma tem 180, e a pirâmide enche um terço: 60."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "V=Ab×h/3=90×2/3=60."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: identifique a base e a altura perpendicular. V = Ab × h ÷ 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
+                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 2,
+                  "largura": 8,
+                  "profundidade": 6,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher", "O volume"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "Base menor (48), mesma altura. O volume passa de 60?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa obra, um monte de areia tem forma de pirâmide, com base quadrada de 3 m por 3 m e 2 m de altura. Quantos m³ de areia há?",
+                    "metodos": [
+                      "Base vezes altura, dividido por 3",
+                      "Base vezes altura: 9 × 2 = 18 m³",
+                      "Pedir um caminhão e ver se dá"
+                    ],
+                    "pergunta": "Por que dividir por 3 serve aqui?",
+                    "razoes": [
+                      "Porque volume em m³ sempre se divide por 3.",
+                      "A pirâmide é um terço da caixa de mesma base e altura: 18 ÷ 3 = 6.",
+                      "Porque a altura, 2 m, é menor que 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 é o prisma inteiro."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é a área da base."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Um terço de 96, e não de 48."
+                        }
+                      ],
+                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 96,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: base 3 × 3 = 9 m², e 9 × 2 ÷ 3 = 6 m³.",
+                      "18 m³ é uma caixa com essa base e altura. A pirâmide é um terço dela.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos m³ há no monte."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não: uma caixa de 3 × 3 × 2 tem 18 m³, sem dividir. O ÷ 3 é da pirâmide.",
+                      "A pirâmide tem 32: um terço do prisma de 96.",
+                      "A altura não decide: com 6 m, ainda seria um terço da caixa, 54 ÷ 3 = 18 m³."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +281,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

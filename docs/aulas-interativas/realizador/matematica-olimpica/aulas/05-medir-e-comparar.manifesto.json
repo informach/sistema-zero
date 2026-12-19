@@ -29,45 +29,201 @@
       "plannedVideo": "Título: Qual medida usar?\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 6."
     },
     {
-      "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: uma fita mede 2 m e outra 235 cm. 2 m é igual a 200 cm; a diferença é 35 cm.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros.",
+                "hints": [
+                  "Primeiro tudo em cm: toque em cada bloco de 1 m. Depois alinhe os começos."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_fios",
+                  "momento": 1,
+                  "metros": 2,
+                  "centimetros": 235,
+                  "troca": true,
+                  "plano": ["Tudo em cm", "Alinhar os começos", "Ver a diferença"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Um fio tem 2 m e outro tem 235 cm. Qual é o mais comprido?",
+                    "opcoes": ["O de 2 m", "O de 235 cm"]
+                  },
+                  "situacao": {
+                    "contexto": "A vaga do fogão na cozinha tem 1 m de largura. O fogão novo mede 76 cm. Quantos centímetros de folga sobram?",
+                    "metodos": [
+                      "Fazer 76 − 1 = 75",
+                      "Passar 1 m para 100 cm e tirar 76",
+                      "Levar o fogão e testar se entra"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 24 cm?",
+                    "razoes": [
+                      "Porque o número maior é sempre a medida maior.",
+                      "Porque a folga é sempre pequena.",
+                      "As duas medidas estão em cm antes da conta: 100 − 76 = 24."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_fios",
+                  "registro": [
+                    {
+                      "certo": 200,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "1 m tem 100 cm, não 10. Some os dois blocos."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é a medida em metros. Em cm, cada metro vira 100."
+                        }
+                      ],
+                      "outro": "Some os blocos: 100 cm cada."
+                    },
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 233,
+                          "fala": "235 está em cm e 2 em metros: misturou unidades. 2 m = 200 cm."
+                        },
+                        {
+                          "valor": 435,
+                          "fala": "Isso soma os dois fios. A diferença é só a sobra além do fio A."
+                        },
+                        {
+                          "valor": 235,
+                          "fala": "235 é a medida de um fio. A pergunta é a diferença entre eles."
+                        },
+                        {
+                          "valor": 200,
+                          "fala": "200 é a medida de um fio. A pergunta é a diferença entre eles."
+                        }
+                      ],
+                      "outro": "Conte a sobra: de 200 cm até 235 cm."
+                    }
+                  ],
+                  "explanation": "Isso! 2 m são 200 cm. De 200 até 235 sobram 35 cm.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "76 está em cm e 1 em metro: misturou unidades. 1 m = 100 cm, então 100 − 76 = 24.",
+                      "É a mesma matemática da aula: 100 − 76 = 24. Sobram 24 cm de folga.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos cm de folga sobram."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não: 1 m é maior que 76 cm, mesmo com o número 1 menor que 76.",
+                      "Folga pode ser grande: numa vaga de 2 m, sobrariam 124 cm.",
+                      "Isso! 2 m são 200 cm. De 200 até 235 sobram 35 cm."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: use a mesma unidade e observe a diferença entre início e fim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 m e 435 cm. Troque os metros, alinhe os começos e diga a diferença em cm.",
+                "hints": ["Troque os metros por cm, alinhe os começos e leia a sobra."],
+                "config": {
+                  "mechanic": "aula_rea_fios",
+                  "momento": 2,
+                  "metros": 4,
+                  "centimetros": 435,
+                  "troca": false,
+                  "plano": ["Tudo em cm", "Alinhar os começos", "Ver a diferença"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora são 4 m e 435 cm. A diferença muda em relação aos 35 cm?",
+                    "opcoes": ["Aumenta", "Fica igual", "Diminui"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma fileira de piso tem 3 m de comprimento e vai levar réguas de 50 cm, sem cortar. Quantas réguas cabem na fileira?",
+                    "metodos": [
+                      "Comprar réguas a mais e ir colocando",
+                      "Comparar 3 com 50: não cabe nenhuma",
+                      "Passar 3 m para 300 cm e dividir por 50"
+                    ],
+                    "pergunta": "O que garante as 6 réguas?",
+                    "razoes": [
+                      "Na mesma unidade, 300 cm = 6 × 50 cm.",
+                      "Porque piso sempre vem em caixas de 6.",
+                      "Porque 3 m é uma medida pequena."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_fios",
+                  "registro": [
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 431,
+                          "fala": "435 está em cm e 4 em metros: misturou unidades. 4 m = 400 cm."
+                        },
+                        {
+                          "valor": 835,
+                          "fala": "Isso soma os dois fios. A diferença é só a sobra além do fio A."
+                        },
+                        {
+                          "valor": 435,
+                          "fala": "435 é a medida de um fio. A pergunta é a diferença entre eles."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "400 é a medida de um fio. A pergunta é a diferença entre eles."
+                        }
+                      ],
+                      "outro": "Passe 4 m para cm e veja quanto o fio B passa do fio A."
+                    }
+                  ],
+                  "explanation": "Isso! 4 m são 400 cm. De 400 até 435 sobram 35 cm.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas réguas cabem.",
+                      "3 é menor que 50, mas são 3 metros: 300 cm. As unidades não batem.",
+                      "É a mesma matemática da aula: 300 ÷ 50 = 6. Cabem 6 réguas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 4 m são 400 cm. De 400 até 435 sobram 35 cm.",
+                      "Caixa é jeito de vender, não medida: com réguas de 60 cm, caberiam 5.",
+                      "3 parece pequeno, mas 3 m são 300 cm: o número depende da unidade."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "35.0"
-              },
-              {
-                "id": "b",
-                "label": "36.0"
-              },
-              {
-                "id": "c",
-                "label": "37.0"
-              },
-              {
-                "id": "d",
-                "label": "38.0"
-              },
-              {
-                "id": "e",
-                "label": "39.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "4 m=400 cm; a diferença é 35 cm."
-          }
-        ]
-      }
+      "key": "video-5-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +312,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
@@ -168,20 +338,7 @@
         "version": 1,
         "blockIds": ["video-5-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

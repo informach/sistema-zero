@@ -13,6 +13,7 @@ import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpi
 import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
 import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
 import { comFacaVoceInventor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-inventor'
+import { comFacaVoceRealizador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-realizador'
 import { comFacaVoceVisionario } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-visionario'
 
 const root = resolve(import.meta.dir, '../../..')
@@ -291,6 +292,24 @@ test('visionario: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
     // Aulas 1–23: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 24–42: depois do vídeo 2.
     if (numero <= 23) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('realizador: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/realizador/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(68)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceRealizador(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–47: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 48–68: depois do vídeo 2.
+    if (numero <= 47) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
     else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })

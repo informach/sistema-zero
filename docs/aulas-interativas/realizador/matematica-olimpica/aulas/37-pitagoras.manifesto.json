@@ -29,45 +29,177 @@
       "plannedVideo": "Título: Pitágoras para argumentar\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 6."
     },
     {
-      "key": "video-37-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: lado 10 e diagonal 26. 676 − 100 = 576; o outro lado é 24.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.",
+                "hints": ["A hipotenusa fica de frente para o ângulo reto: é a diagonal."],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 1,
+                  "lado": 10,
+                  "diagonal": 26,
+                  "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "O outro lado vai dar mais ou menos que 26 − 10 = 16?",
+                    "opcoes": ["Mais que 16", "Exatamente 16", "Menos que 16"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escada de 5 m está apoiada num muro, com o pé a 3 m da parede. Até que altura do muro ela chega?",
+                    "metodos": [
+                      "Fazer 5 − 3 = 2 m",
+                      "Fazer 5² − 3² = 16 e tirar a raiz",
+                      "Encostar a escada e conferir no olho"
+                    ],
+                    "pergunta": "Por que usar os quadrados aqui?",
+                    "razoes": [
+                      "Muro e chão formam ângulo reto, e a escada é a hipotenusa: 3² + 4² = 5².",
+                      "Porque toda escada forma um triângulo.",
+                      "Porque 3, 4 e 5 são números seguidos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 24,
+                  "registro": [
+                    {
+                      "certo": 576,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "Isso tira os lados. Aqui são os quadrados: 676 − 100."
+                        },
+                        {
+                          "valor": 776,
+                          "fala": "Você somou. A hipotenusa tem o quadrado maior: tire 100 de 676."
+                        }
+                      ],
+                      "outro": "Confira a conta: 676 − 100."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 = 26 − 10 tira os lados. 16 × 16 = 256, não 576."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Tirar os comprimentos não vale: 2² + 3² = 13, não 25. A conta usa os quadrados.",
+                      "É a mesma matemática da aula: 25 − 9 = 16, e a raiz é 4. A escada chega a 4 m.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede a altura antes de subir."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100.",
+                      "Formar triângulo não basta: sem ângulo reto, a² + b² = c² não vale.",
+                      "Ser seguido não garante: 4, 5 e 6 são seguidos, e 16 + 25 = 41, não 36."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: lado 15 e diagonal 39. 1521 − 225 = 1296; o outro lado é 36.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora lado 20 e diagonal 52. Toque na hipotenusa.",
+                "hints": ["Tire os quadrados, não os lados: 2704 − 400."],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 2,
+                  "lado": 20,
+                  "diagonal": 52,
+                  "plano": ["Achar a hipotenusa", "O outro lado"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora lado 20 e diagonal 52: o dobro de 10 e 26. O outro lado também dobra?",
+                    "opcoes": ["Dobra", "Não dobra"]
+                  },
+                  "situacao": {
+                    "contexto": "A tela de uma TV tem 100 cm de diagonal e 60 cm de altura. Qual é a largura da tela?",
+                    "metodos": [
+                      "Fazer 100² + 60² e tirar a raiz",
+                      "Medir com uma fita na loja",
+                      "Fazer 100² − 60² e tirar a raiz"
+                    ],
+                    "pergunta": "O que garante os 80 cm?",
+                    "razoes": [
+                      "Porque 100 − 60 = 40, e o dobro dá 80.",
+                      "Conferindo: 60² + 80² = 3.600 + 6.400 = 10.000 = 100².",
+                      "Porque a largura é maior que a altura."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "52 − 20 = 32 tira os lados. 32 × 32 = 1024, e o quadrado do outro lado é 2704 − 400."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "52 + 20 soma os lados. Um cateto é menor que a hipotenusa 52."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Aqui a diagonal é a hipotenusa. Somar os quadrados dá um lado maior que a diagonal.",
+                      "Faz sentido na vida, mas não responde: a diagonal e a altura já dão a largura.",
+                      "É a mesma matemática da aula: 10.000 − 3.600 = 6.400, e a raiz é 80. São 80 cm."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Bate por acaso: com diagonal 13 e altura 5, daria 16, mas a largura é 12.",
+                      "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
+                      "Isso só diz que passa de 60: com 70, 60² + 70² = 8.500, não 10.000."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "50.0"
-              },
-              {
-                "id": "b",
-                "label": "51.0"
-              },
-              {
-                "id": "c",
-                "label": "52.0"
-              },
-              {
-                "id": "d",
-                "label": "48.0"
-              },
-              {
-                "id": "e",
-                "label": "49.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Outro lado²=(52)²−(20)²=2304; lado=48."
-          }
-        ]
-      }
+      "key": "video-37-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 37-pitagoras.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +288,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
@@ -168,20 +314,7 @@
         "version": 1,
         "blockIds": ["video-37-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

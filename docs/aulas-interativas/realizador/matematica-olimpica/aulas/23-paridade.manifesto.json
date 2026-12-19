@@ -29,6 +29,185 @@
       "plannedVideo": "Título: Ciclos numéricos\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois ímpares somam um par; somar outro ímpar produz ímpar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Três ímpares podem somar um número par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "Três entregas custaram R$ 13, R$ 17 e R$ 21. Dá para dividir o total entre 2 pessoas, em partes iguais e sem centavos?",
+                    "metodos": [
+                      "Dois ímpares dão par, então o total é par",
+                      "Ver a paridade: somar três valores ímpares",
+                      "Um paga R$ 1 a mais e pronto"
+                    ],
+                    "pergunta": "O que garante que não dá para dividir igual?",
+                    "razoes": [
+                      "Ímpar + ímpar é par; par + ímpar é ímpar. O total, 51, é ímpar.",
+                      "Tentei dividir de dois jeitos e não deu.",
+                      "Porque o maior valor, 21, é ímpar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Conte de novo: 3 + 5 dá 8, mais 7."
+                    }
+                  ],
+                  "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Dois ímpares dão par, mas o terceiro ímpar deixa 1 sem par: 13 + 17 + 21 = 51, ímpar.",
+                      "É a mesma matemática da aula: ímpar + ímpar + ímpar dá ímpar. 51 não divide em 2 iguais.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se dá para dividir igual."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                      "Tentativas que falham não provam. Quem decide é a paridade do total: 51 é ímpar.",
+                      "O maior não decide sozinho: 13 + 18 + 21 = 52, que divide em 26 e 26."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: há 25 casas, número ímpar, e cada dominó cobre duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 5,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de plantão pede duplas fixas. A equipe tem 15 pessoas e ninguém pode ficar sem dupla. Dá para montar?",
+                    "metodos": [
+                      "Deixar quem sobrar de folga",
+                      "Montar duplas até não conseguir mais",
+                      "Ver se 15 se divide em grupos de 2 sem sobra"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "Porque 15 é um número grande.",
+                      "Cada dupla usa 2 pessoas: duplas somam sempre um número par, e 15 é ímpar.",
+                      "Porque toda equipe tem alguém sobrando."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "25 é ímpar: de 2 em 2, não fecha. Olhe a casa 25."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é se todos ficam em duplas.",
+                      "Tentar ajuda a ver, mas uma tentativa não prova que nenhum arranjo dá.",
+                      "É a mesma matemática da aula: 15 = 7 duplas e 1 pessoa. Ímpar: sempre sobra uma."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "O tamanho não decide: com 16 pessoas saem 8 duplas, sem sobra.",
+                      "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                      "Não é regra: com 14 pessoas saem 7 duplas e ninguém sobra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-23-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 7."
     }
@@ -116,6 +295,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-23-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

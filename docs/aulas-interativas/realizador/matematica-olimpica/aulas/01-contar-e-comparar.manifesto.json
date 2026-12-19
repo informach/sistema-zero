@@ -29,45 +29,174 @@
       "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
     },
     {
-      "key": "video-1-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "hints": [
+                  "A casa das centenas vale mais: comece por ela, com o maior cartão.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 1,
+                  "cartas": [3, 0, 4],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
+                    "opcoes": ["Passa de 400", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aplicativo pede um código de 3 dígitos usando 2, 7 e 0, cada um uma vez. Qual é o maior código possível?",
+                    "metodos": [
+                      "Somar os dígitos: 2 + 7 + 0",
+                      "Pôr o maior dígito na casa que vale mais",
+                      "Usar um código fácil de lembrar"
+                    ],
+                    "pergunta": "Por que esse caminho dá o maior código?",
+                    "razoes": [
+                      "Cada casa vale 10 vezes a da direita: o maior dígito rende mais à esquerda.",
+                      "Porque códigos sempre começam pelo maior dígito.",
+                      "Porque o zero não conta em nenhuma casa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 430,
+                  "registro": [
+                    {
+                      "certo": 430,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                        },
+                        {
+                          "valor": 403,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 340,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 304,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        }
+                      ],
+                      "outro": "Confira: 400 mais 30 mais 0."
+                    }
+                  ],
+                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Somar dá 9, mas a pergunta é a posição: cada casa vale diferente.",
+                      "É a mesma matemática da aula: 7 na centena, 2 na dezena, 0 na unidade. Dá 720.",
+                      "Faz sentido na vida, mas não responde: a pergunta é sobre o valor das casas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                      "Não há essa regra: 270 também é um código. 720 é o maior por causa do valor das casas.",
+                      "O zero conta: em 720 ele ocupa a unidade e mantém o 7 nas centenas."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "hints": [
+                  "Siga o plano: o maior cartão na centena, depois a dezena.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 2,
+                  "cartas": [4, 0, 5],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
+                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma conta de R$ 405 vai ser paga com notas de 100, de 10 e moedas de 1, usando o mínimo de peças. Quantas notas de 100?",
+                    "metodos": [
+                      "Contar os algarismos de 405: 3",
+                      "Pagar com o que estiver na carteira",
+                      "Ler o algarismo da casa das centenas"
+                    ],
+                    "pergunta": "O que garante que são 4 notas de 100?",
+                    "razoes": [
+                      "O 4 é o maior algarismo de 405.",
+                      "O 4 está na casa das centenas: vale 4 × 100 = 400.",
+                      "O zero do meio pode ser ignorado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 540,
+                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "3 é quantos algarismos há, não quantas notas de 100.",
+                      "Resolve na prática, mas não diz quantas notas de 100 o valor pede.",
+                      "É a mesma matemática da aula: o 4 está nas centenas. São 4 notas de 100."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Em 459 o maior é 9, e ele está na unidade: o que conta é a casa, não o tamanho.",
+                      "540 é o maior. A maior casa ficou com o maior cartão.",
+                      "Sem o zero, 405 viraria 45: o zero segura a casa das dezenas."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
-            "choices": [
-              {
-                "id": "a",
-                "label": "541.0"
-              },
-              {
-                "id": "b",
-                "label": "542.0"
-              },
-              {
-                "id": "c",
-                "label": "543.0"
-              },
-              {
-                "id": "d",
-                "label": "544.0"
-              },
-              {
-                "id": "e",
-                "label": "540.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
-          }
-        ]
-      }
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +285,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
@@ -168,20 +311,7 @@
         "version": 1,
         "blockIds": ["video-1-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

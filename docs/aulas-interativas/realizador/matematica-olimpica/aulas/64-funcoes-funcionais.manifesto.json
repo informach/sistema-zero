@@ -13,40 +13,170 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 64-funcoes-funcionais.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=6. Quanto vale f(5)?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "34.0"
-              },
-              {
-                "id": "b",
-                "label": "30.0"
-              },
-              {
-                "id": "c",
-                "label": "31.0"
-              },
-              {
-                "id": "d",
-                "label": "32.0"
-              },
-              {
-                "id": "e",
-                "label": "33.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: f(1) = 6. Somar 1 a si mesmo 5 vezes dá f(5) = 5 · f(1) = 30.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "f(x + y) = f(x) + f(y) e f(1) = 6. Escolha x e y para revelar f(5).",
+                "hints": ["Use entradas que a tabela já tem. Com x = 1 e y = 1, sai f(2)."],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 1,
+                  "f1": 6,
+                  "alvo": 5,
+                  "plano": ["Escolher x e y", "Registrar o novo", "Chegar a f(5)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "f(1) = 6. Quanto você acha que vale f(5)?",
+                    "opcoes": ["6 + 5 = 11", "5 × 6 = 30", "Não dá para saber"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa gráfica, a tinta de 2 pedidos juntos é a soma da tinta de cada um. 3 caixas de folhetos gastam 12 ml. Quanto gastam 5 caixas?",
+                    "metodos": [
+                      "Somar 2 ao 12: são 2 caixas a mais",
+                      "Achar 1 caixa e juntar 5 vezes",
+                      "Comprar um cartucho a mais, por garantia"
+                    ],
+                    "pergunta": "O que garante os 20 ml?",
+                    "razoes": [
+                      "Juntar pedidos soma a tinta: 5 caixas são 1 + 1 + 1 + 1 + 1, de 4 ml cada.",
+                      "Porque mais caixas sempre gastam mais tinta.",
+                      "Porque toda gráfica gasta 4 ml por caixa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 12
+                    },
+                    {
+                      "certo": 18
+                    },
+                    {
+                      "certo": 24
+                    },
+                    {
+                      "certo": 30
+                    }
+                  ],
+                  "explanation": "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "12 + 2 = 14 soma caixas com mililitros. 2 caixas gastam 2 × 4 = 8 ml, não 2.",
+                      "É a mesma matemática da aula: 3 caixas = 12 ml, então 1 caixa = 4 ml. 5 caixas = 20 ml.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto 5 caixas gastam."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha.",
+                      "Gastar mais não diz quanto: 14 ml também é mais que 12, e está errado.",
+                      "Os 4 ml saíram destes dados: 12 ÷ 3. Com outro folheto, o gasto por caixa muda."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Somar 1 a si mesmo 5 vezes dá f(5)=5f(1)=30."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: f(5) = 5 · f(1). Aqui f(1) = 7 e o alvo é f(4).",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(1) = 7. Escolha x e y até revelar f(4).",
+                "hints": ["Some saídas que você já conhece até chegar a f(4)."],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 2,
+                  "f1": 7,
+                  "alvo": 4,
+                  "plano": ["Escolher x e y", "Chegar a f(4)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora f(1) vira 7 e o alvo é f(4). Como fica f(4)?",
+                    "opcoes": ["4 × 7 = 28", "7 + 4 = 11", "4 × 6 = 24"]
+                  },
+                  "situacao": {
+                    "contexto": "Um estacionamento cobra R$ 5 de entrada mais R$ 3 por hora. 2 horas custam R$ 11. Quanto custam 4 horas?",
+                    "metodos": [
+                      "Dobrar: 2 × R$ 11 = R$ 22",
+                      "Pagar e ver no comprovante",
+                      "Separar a entrada e somar só as horas"
+                    ],
+                    "pergunta": "Por que R$ 17, e não R$ 22?",
+                    "razoes": [
+                      "Porque estacionamento sempre dá desconto.",
+                      "Só a parte por hora soma: 4 h = 2 h + 2 h. A entrada é paga uma vez.",
+                      "Porque 17 é ímpar, como 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 7
+                    },
+                    {
+                      "certo": 14
+                    },
+                    {
+                      "certo": 21
+                    },
+                    {
+                      "certo": 28
+                    },
+                    {
+                      "certo": 35
+                    }
+                  ],
+                  "explanation": "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Dobrar cobra a entrada 2 vezes: 22 = 5 + 5 + 12. A entrada é uma só.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto vai custar antes de pagar.",
+                      "É a mesma matemática da aula: só as horas somam, 4 × 3 = 12. Com a entrada, R$ 17."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não é desconto: 1 hora custa 5 + 3 = R$ 8, mais que a metade de 11.",
+                      "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
+                      "3 horas custam 5 + 9 = R$ 14, que é par: ser ímpar ou par não decide."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +210,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

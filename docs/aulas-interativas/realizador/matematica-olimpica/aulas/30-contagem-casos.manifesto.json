@@ -29,45 +29,178 @@
       "plannedVideo": "Título: Contagem para argumentar\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 6."
     },
     {
-      "key": "video-30-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para cada símbolo há 3 molduras; 5 × 3 = 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num símbolo para testar cada moldura. Aqui todo par vale.",
+                "hints": ["Toque num símbolo: ele testa cada moldura. Depois troque o símbolo."],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 1,
+                  "simbolos": ["estrela", "lua", "coracao", "gota", "raio"],
+                  "molduras": ["circulo", "quadrado", "triangulo"],
+                  "proibido": null,
+                  "contas": ["todos"],
+                  "registro": [2],
+                  "plano": ["Todos os pares", "5 × 3", "Contar"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Cada símbolo vai com 3 molduras. O total sai de qual conta?",
+                    "opcoes": ["5 + 3", "5 × 3"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma lanchonete monta lanches com 1 de 4 pães e 1 de 6 recheios. Quantos lanches diferentes ela pode anunciar?",
+                    "metodos": [
+                      "Somar as opções: 4 + 6",
+                      "Contar os lanches que mais saem",
+                      "Cada pão com cada recheio: 4 × 6"
+                    ],
+                    "pergunta": "Por que multiplicar dá todos os lanches?",
+                    "razoes": [
+                      "Cada um dos 4 pães combina com os 6 recheios: 4 linhas de 6, sem repetir.",
+                      "Multiplicar sempre dá mais que somar.",
+                      "São duas escolhas, então o total dobra."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "5 mais 3 conta as peças, não os pares. Cada linha tem 3 casas."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é uma linha só. São 5 linhas de 3."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são os símbolos. Cada um faz 3 pares."
+                        }
+                      ],
+                      "outro": "Conte as casas: 5 linhas de 3."
+                    }
+                  ],
+                  "proximos": [],
+                  "explanation": "Isso! 5 símbolos, cada um com 3 molduras: 5 × 3 = 15 pares.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "4 + 6 = 10 conta as opções, não os lanches. Cada pão vai com cada um dos 6 recheios.",
+                      "Faz sentido no balcão, mas não responde: a pergunta é quantos lanches diferentes existem.",
+                      "É a mesma matemática da aula: 4 linhas de 6. São 24 lanches diferentes."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 5 símbolos, cada um com 3 molduras: 5 × 3 = 15 pares.",
+                      "Nem sempre: 1 × 6 = 6 é menos que 1 + 6 = 7. Multiplica porque cada pão vai com cada recheio.",
+                      "Dobrar daria 2 × 10 = 20. Cada um dos 4 pães abre 6 recheios: 4 × 6."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte todos os pares e retire só o proibido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
+                "hints": ["Conte a tabela toda e tire só o proibido."],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 2,
+                  "simbolos": ["estrela", "lua", "coracao", "gota"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
+                  "proibido": [2, 1],
+                  "contas": ["podem"],
+                  "registro": [2],
+                  "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Agora há 1 par proibido. Ele tira quantos pares da tabela?",
+                    "opcoes": ["Só 1", "Uma linha inteira"]
+                  },
+                  "situacao": {
+                    "contexto": "Para chegar ao trabalho, você pega 1 de 3 ônibus e depois 1 de 4 trens. Um ônibus não conecta com um trem. Quantos trajetos servem?",
+                    "metodos": [
+                      "Tirar um ônibus inteiro: 3 × 4 − 4",
+                      "Todos menos o que não serve: 3 × 4 − 1",
+                      "Ir sempre pelo trajeto de costume"
+                    ],
+                    "pergunta": "O que garante que são 11 trajetos?",
+                    "razoes": [
+                      "Um par que não conecta tira o ônibus inteiro.",
+                      "Porque 3 + 4 + 4 = 11.",
+                      "A tabela 3 × 4 tem 12 trajetos, cada um uma vez; só 1 par sai: 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 é a tabela toda. Um par é proibido."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "4 mais 4 conta as peças, não os pares."
+                        }
+                      ],
+                      "outro": "Conte os pares de cada linha e some."
+                    }
+                  ],
+                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Só aquele par não conecta. 12 − 4 joga fora 3 trajetos que servem.",
+                      "É a mesma matemática da aula: 3 × 4 = 12 trajetos, menos o que não conecta: 11.",
+                      "Faz sentido no dia a dia, mas não responde: a pergunta é quantos trajetos servem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Esse ônibus ainda conecta com os outros 3 trens: só aquele par sai.",
+                      "Bate por acaso: com 2 pares que não conectam, 3 + 4 + 4 ainda daria 11, mas são 10.",
+                      "Isso! 16 pares na tabela, menos o proibido: 15."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15.0"
-              },
-              {
-                "id": "b",
-                "label": "16.0"
-              },
-              {
-                "id": "c",
-                "label": "17.0"
-              },
-              {
-                "id": "d",
-                "label": "18.0"
-              },
-              {
-                "id": "e",
-                "label": "19.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "16 pares totais menos um proibido: 15."
-          }
-        ]
-      }
+      "key": "video-30-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 30-contagem-casos.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +289,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
@@ -168,20 +315,7 @@
         "version": 1,
         "blockIds": ["video-30-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

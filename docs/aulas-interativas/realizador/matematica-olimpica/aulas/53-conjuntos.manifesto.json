@@ -13,40 +13,186 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "24.0"
-              },
-              {
-                "id": "b",
-                "label": "25.0"
-              },
-              {
-                "id": "c",
-                "label": "21.0"
-              },
-              {
-                "id": "d",
-                "label": "22.0"
-              },
-              {
-                "id": "e",
-                "label": "23.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
+                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 13,
+                  "b": 11,
+                  "ab": 3,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
+                    "opcoes": ["Dá 24", "Dá menos"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe, 9 pessoas falam inglês, 7 falam espanhol e 4 falam as duas línguas. Quantas falam pelo menos uma das duas?",
+                    "metodos": [
+                      "Somar e tirar quem foi contado duas vezes",
+                      "Somar os dois grupos: 9 + 7 = 16",
+                      "Perguntar no grupo do trabalho"
+                    ],
+                    "pergunta": "O que garante que são 12 pessoas?",
+                    "razoes": [
+                      "Porque 12 é menor que 16.",
+                      "Porque sempre se tira o menor número dos dados.",
+                      "Só inglês 5, as duas 4, só espanhol 3: 5 + 4 + 3 = 12."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
+                    },
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Os 3 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Faltou o meio: os 3 que usam os dois."
+                        }
+                      ],
+                      "outro": "Some as três regiões: 10, 3 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 9 + 7 − 4 = 12. Quem fala as duas conta uma vez só.",
+                      "16 conta duas vezes as 4 pessoas que falam as duas línguas.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede a conta com 9, 7 e 4."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser menor não basta: 11 também é, e a conta 9 + 7 − 4 dá 12, não 11.",
+                      "Sai quem está nos dois grupos, não o menor. Com 9, 7 e 0 nos dois, são 16.",
+                      "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Some e retire a interseção: 13+11−3=21."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o desenho precisa distinguir só A, ambos, só B e nenhum.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 2,
+                  "a": 15,
+                  "b": 12,
+                  "ab": 5,
+                  "lacunas": [2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num mutirão de documentos, 30 pessoas tiraram RG, 18 tiraram CPF e 10 tiraram os dois. Quantas pessoas foram atendidas?",
+                    "metodos": [
+                      "Contar as senhas distribuídas no dia",
+                      "Somar e tirar uma vez os 10: 30 + 18 − 10",
+                      "Tirar os 10 duas vezes: 30 + 18 − 10 − 10"
+                    ],
+                    "pergunta": "Por que dá para confiar em 38?",
+                    "razoes": [
+                      "Só RG 20, os dois 10, só CPF 8: 20 + 10 + 8 = 38.",
+                      "Porque o total passa do maior grupo, 30.",
+                      "Porque 38 é a soma menos alguma coisa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 22,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Os 5 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Tirou o meio duas vezes."
+                        }
+                      ],
+                      "outro": "Conte cada região uma vez: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: as senhas não estão nos dados. Os dados são 30, 18 e 10.",
+                      "É a mesma matemática da aula: 30 + 18 − 10 = 38. Quem tirou os dois conta uma vez.",
+                      "Dá 28 e apaga quem tirou os dois documentos: essas 10 pessoas também foram atendidas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                      "Passar de 30 não basta: 48 também passa, e conta 10 pessoas duas vezes.",
+                      "Não serve tirar qualquer coisa: só sai quem foi contado duas vezes, os 10."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +226,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

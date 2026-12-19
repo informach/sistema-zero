@@ -29,45 +29,245 @@
       "plannedVideo": "Título: Coordenadas e decisões no espaço\n\nFala integral e direção visual no roteiro 29-espaco.roteiro.md, Parte 6."
     },
     {
-      "key": "video-29-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 29-espaco.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pirâmide tem base 30 e altura 2. V = 30 × 2 ÷ 3 = 20.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o prisma de base 30 e altura 2, uma camada por vez.",
+                "hints": [
+                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 1,
+                  "largura": 6,
+                  "profundidade": 5,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
+                  },
+                  "situacao": {
+                    "contexto": "Na obra, um monte de areia tem forma de pirâmide, com base de 9 m² e altura 2 m. Quantos m³ de areia há no monte?",
+                    "metodos": [
+                      "Base vezes altura: 9 × 2",
+                      "Base × altura ÷ 3: 9 × 2 ÷ 3",
+                      "Pedir um caminhão cheio, por garantia"
+                    ],
+                    "pergunta": "O que garante a divisão por 3?",
+                    "razoes": [
+                      "O monte tem 3 dimensões.",
+                      "A altura de 2 m é pequena.",
+                      "Três pirâmides de mesma base e altura enchem a caixa: cada uma é um terço."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "30 + 2 soma. São 2 camadas de 30: 30 × 2."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é uma camada só. O prisma tem 2 camadas."
+                        }
+                      ],
+                      "outro": "Conte: são 2 camadas de 30 cubinhos."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "30 é a área da base."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 é o prisma todo. A pirâmide enche um terço."
+                        },
+                        {
+                          "valor": 57,
+                          "fala": "60 − 3 tira 3. A pirâmide é um terço: divida 60 em 3."
+                        }
+                      ],
+                      "outro": "Três pirâmides fazem 60. Divida 60 em 3 partes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 30,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "Isso! O prisma tem 60, e a pirâmide enche um terço: 20.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "9 × 2 = 18 m³ seria uma caixa de mesma base e altura. O monte, em pirâmide, ocupa menos.",
+                      "É a mesma matemática da aula: a pirâmide é um terço da caixa. 9 × 2 ÷ 3 = 6 m³.",
+                      "Faz sentido na obra, mas não responde: a pergunta é quanto de areia há no monte."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Uma caixa também tem 3 dimensões, e o volume dela é 9 × 2, sem dividir por 3.",
+                      "A altura não decide: com 6 m, a pirâmide ainda é um terço da caixa, 9 × 6 ÷ 3 = 18.",
+                      "Isso! O prisma tem 60, e a pirâmide enche um terço: 20."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o volume da pirâmide é a base vezes a altura, dividido por 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
+                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 2,
+                  "largura": 8,
+                  "profundidade": 6,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher", "O volume"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Base maior (48), mesma altura. O volume passa de 20?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma vela artesanal tem forma de pirâmide, com base de 36 cm² e altura 10 cm. Quantos cm³ de parafina gasta cada vela?",
+                    "metodos": [
+                      "Base × altura ÷ 3: 36 × 10 ÷ 3",
+                      "Base ÷ 3, sem a altura: 36 ÷ 3",
+                      "Comprar pelo que costuma sobrar"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 120 cm³?",
+                    "razoes": [
+                      "A caixa de mesma base e altura tem 360 cm³; a pirâmide é um terço: 120.",
+                      "Toda pirâmide de base 36 tem 120 cm³.",
+                      "A base da vela é quadrada."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 é o prisma inteiro."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é a área da base."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Um terço de 96, e não de 48."
+                        }
+                      ],
+                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 96,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: um terço da caixa de mesma base e altura. 120 cm³ por vela.",
+                      "36 ÷ 3 = 12 esquece a altura: o volume pede base vezes altura, e só então ÷ 3.",
+                      "Faz sentido na vida, mas não responde: a sobra muda; a conta diz quanto cada vela gasta."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "A pirâmide tem 32: um terço do prisma de 96.",
+                      "Depende da altura: base 36 e altura 5 dá 36 × 5 ÷ 3 = 60 cm³.",
+                      "O formato da base não muda a regra: base retangular de 36 cm², mesma altura, também dá 120."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "36.0"
-              },
-              {
-                "id": "b",
-                "label": "32.0"
-              },
-              {
-                "id": "c",
-                "label": "33.0"
-              },
-              {
-                "id": "d",
-                "label": "34.0"
-              },
-              {
-                "id": "e",
-                "label": "35.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "V=Ab×h/3=48×2/3=32."
-          }
-        ]
-      }
+      "key": "video-29-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 29-espaco.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +356,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
@@ -168,20 +382,7 @@
         "version": 1,
         "blockIds": ["video-29-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

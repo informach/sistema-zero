@@ -29,45 +29,207 @@
       "plannedVideo": "Título: Restos para provar\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 6."
     },
     {
-      "key": "video-22-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 16 = 3 × 5 + 1; 1 é menor que 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "16 peças. Faça grupos de 3: toque em \"+1 grupo de 3\".",
+                "hints": [
+                  "Faça grupos de 3 até não caber mais nenhum. O que fica solto é o resto."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_restos",
+                  "momento": 1,
+                  "divisor": 3,
+                  "pecas": 16,
+                  "plano": ["Grupos de 3", "Ver a sobra", "Registrar"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "16 em grupos de 3: vai sobrar alguma peça?",
+                    "opcoes": ["Sobra", "Não sobra"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma van leva 8 passageiros. 30 pessoas vão a um evento. Enchendo o máximo de vans, quantas pessoas sobram para a última?",
+                    "metodos": [
+                      "Escrever 30 = 8 × 2 + 14: sobram 14",
+                      "Escrever 30 = 8 × 3 + 6",
+                      "Chamar mais uma van e pronto"
+                    ],
+                    "pergunta": "O que garante que sobram 6?",
+                    "razoes": [
+                      "8 × 3 + 6 = 30, e 6 é menor que 8: não cabe outra van cheia.",
+                      "Porque o resto é sempre perto da metade do divisor.",
+                      "Porque 30 é par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_restos",
+                  "resto": 1,
+                  "quociente": 5,
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "Com 4 sobrando, ainda cabe um grupo de 3."
+                        }
+                      ],
+                      "outro": "Conte as bandejas cheias."
+                    },
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Ainda tem peça fora das bandejas. Olhe a sobra."
+                        }
+                      ],
+                      "outro": "Conte as peças que ficaram fora das bandejas."
+                    }
+                  ],
+                  "grande": "O resto é sempre menor que 3. Com {n} soltas, ainda cabe um grupo.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "14 é maior que 8: ainda cabe uma van cheia. O resto precisa ser menor que 8.",
+                      "É a mesma matemática da aula: 3 vans cheias e sobram 6. O resto, 6, é menor que 8.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas pessoas sobram."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 16 = 3 × 5 + 1. O resto, 1, é menor que 3.",
+                      "Não há essa regra: com 33 pessoas, 33 = 8 × 4 + 1, sobra só 1.",
+                      "Ser par não decide: 32 também é par, e 32 = 8 × 4 não deixa ninguém de fora."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 3 × 2 + 1 = 7, cujo resto por 5 é 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.",
+                "hints": ["Toque num cartão e veja onde o ponteiro para. Depois teste outro."],
+                "config": {
+                  "mechanic": "aula_inv_restos",
+                  "momento": 2,
+                  "divisor": 5,
+                  "cartoes": [7, 12, 17],
+                  "vezes": 3,
+                  "mais": 1,
+                  "plano": ["Testar um número", "Testar outro", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Um número deixa resto 2 por 5. O triplo mais 1 deixa que resto?",
+                    "opcoes": ["Sempre o mesmo", "Depende do número"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma caixa tem 22 latas. Com 3 caixas e mais 1 lata, você monta fardos de 5 latas. Quantas latas ficam fora dos fardos?",
+                    "metodos": [
+                      "Deixar as soltas para o próximo pedido",
+                      "Usar o resto 2 e dizer que sobram 7",
+                      "Trocar 22 pelo resto 2: 3 × 2 + 1, e reduzir"
+                    ],
+                    "pergunta": "Por que dá para usar só o resto?",
+                    "razoes": [
+                      "Porque 22 e 2 terminam no mesmo algarismo.",
+                      "Os 20 de cada caixa formam fardos inteiros; só os restos decidem a sobra.",
+                      "Porque o resto nunca muda numa conta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_restos",
+                  "resto": 2,
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "outro": "Olhe a casa onde o ponteiro parou."
+                    },
+                    {
+                      "certo": 2,
+                      "outro": "Olhe a casa onde o ponteiro parou."
+                    },
+                    {
+                      "certo": 2,
+                      "outro": "Nos dois testes o ponteiro parou na mesma casa. Qual?"
+                    }
+                  ],
+                  "grande": "O resto por 5 vai de 0 a 4.",
+                  "voltas": "{n} são as voltas completas. O resto é onde o ponteiro parou.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "ponteiro"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "ponteiro"
+                    }
+                  ],
+                  "explanation": "O resto é sempre 2: só o resto do número importa.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas latas ficam fora.",
+                      "3 × 2 + 1 = 7, mas 7 ainda forma 1 fardo de 5. O resto por 5 é 2.",
+                      "É a mesma matemática da aula: 3 × 2 + 1 = 7, e 7 deixa 2 por 5. Sobram 2 latas."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Terminar igual não basta: por 3, 22 deixa 1 e 2 deixa 2. Vale porque 20 é múltiplo de 5.",
+                      "O resto é sempre 2: só o resto do número importa.",
+                      "Muda, sim: o resto 2 virou 7 na conta e só voltou a 2 ao reduzir por 5."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "4.0"
-              },
-              {
-                "id": "b",
-                "label": "5.0"
-              },
-              {
-                "id": "c",
-                "label": "6.0"
-              },
-              {
-                "id": "d",
-                "label": "2.0"
-              },
-              {
-                "id": "e",
-                "label": "3.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "3×2+1=7, cujo resto por 5 é 2."
-          }
-        ]
-      }
+      "key": "video-22-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 22-restos.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +318,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
@@ -168,20 +344,7 @@
         "version": 1,
         "blockIds": ["video-22-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

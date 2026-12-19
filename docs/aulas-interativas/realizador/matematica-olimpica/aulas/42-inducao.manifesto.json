@@ -29,6 +29,177 @@
       "plannedVideo": "Título: Generalizar com cuidado\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a soma dos 7 primeiros ímpares é 7² = 49.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o quadrado por camadas. Cada camada é um ímpar: toque nela e no quadrado.",
+                "hints": ["A camada nova abraça o quadrado: um braço de cada lado e o canto."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 1,
+                  "cartoes": [5, 1, 11, 3, 13, 7, 9],
+                  "plano": ["Camada nova em L", "Até o lado 7", "Somar tudo"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Cada ímpar vira uma camada em L. Depois de 7 camadas, a figura é um quadrado?",
+                    "opcoes": ["É um quadrado", "Fica torta"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa obra, quem está num degrau da escada sempre consegue subir ao próximo. O pedreiro está no 1º degrau. Ele chega ao 30º?",
+                    "metodos": [
+                      "Base e passo: está no 1º e sempre sobe 1",
+                      "Subir até o 5º e concluir",
+                      "Ver se ele parece cansado"
+                    ],
+                    "pergunta": "O que garante que ele chega ao 30º?",
+                    "razoes": [
+                      "Ele já subiu 5 degraus sem problema.",
+                      "Começa no 1º e, de qualquer degrau, sobe ao próximo: a cadeia não para.",
+                      "Escadas de obra têm no máximo 30 degraus."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 49,
+                  "registro": [
+                    {
+                      "certo": 49,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 = 7 + 7 só conta dois lados. O quadrado tem 7 linhas de 7."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é só a última camada. Some todas, ou conte o quadrado."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é o quadrado 6 × 6: falta a camada 13."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "64 é 8 × 8, mas o quadrado tem lado 7."
+                        }
+                      ],
+                      "outro": "Conte os quadradinhos do quadrado: são 7 linhas iguais."
+                    }
+                  ],
+                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: a base (1º degrau) e o passo (ao próximo) levam a todos. Chega.",
+                      "Até o 5º são só 5 exemplos. O que garante o 30º é o passo valer em todo degrau.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que as duas condições garantem."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "5 exemplos não bastam: o que leva ao 30º é subir de qualquer degrau ao próximo.",
+                      "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
+                      "Isso nem está nos dados: com 50 degraus, a cadeia também chegaria ao fim."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o termo novo é 2k + 1, e k² + 2k + 1 = (k + 1)².",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O quadrado antigo tem lado k = 4. Qual camada leva ao lado k + 1?",
+                "hints": ["Conte a camada nova: dois braços de k e o canto."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 2,
+                  "k": 4,
+                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 4"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Antes, 7 camadas uma a uma. Para valer em todo k, é preciso montar todas?",
+                    "opcoes": ["É preciso", "Não: basta o passo"]
+                  },
+                  "situacao": {
+                    "contexto": "Num grupo de 20 pessoas, quem recebe um aviso repassa a quem ainda não recebeu. Ninguém recebeu ainda. Todos vão saber?",
+                    "metodos": [
+                      "Sim: cada um repassa ao próximo",
+                      "Conferir se alguém recebeu o 1º aviso",
+                      "Esperar para ver o que acontece"
+                    ],
+                    "pergunta": "Por que a resposta é não?",
+                    "razoes": [
+                      "O passo só leva adiante se a cadeia começar: falta a base, o 1º aviso.",
+                      "20 pessoas é gente demais para um aviso.",
+                      "Se todos vão saber, então alguém já recebeu antes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 25,
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 81,
+                          "fala": "81 é (2k + 1)² = 9 × 9, não o quadrado novo."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 = 16 + 1: a camada nova tem 9 quadradinhos, não 1."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "16 + 8 esquece o canto: a camada tem 9."
+                        }
+                      ],
+                      "outro": "Some os 16 da parte antiga com os 9 da camada nova."
+                    }
+                  ],
+                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "O passo existe, mas ninguém recebeu: sem o 1º caso, a cadeia nem começa.",
+                      "É a mesma ideia da aula: sem a base, o passo não leva a ninguém. Assim, ninguém fica sabendo.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a regra garante."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
+                      "O número não importa: com um 1º aviso, o repasse chegaria aos 20.",
+                      "Isso usa a conclusão como premissa: parte do que se quer provar."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-42-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 42-inducao.roteiro.md, Parte 7."
     }
@@ -116,6 +287,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-42-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

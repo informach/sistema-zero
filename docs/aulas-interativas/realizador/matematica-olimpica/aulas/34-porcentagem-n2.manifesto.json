@@ -29,45 +29,224 @@
       "plannedVideo": "Título: Porcentagem para decidir\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 6."
     },
     {
-      "key": "video-34-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 300 vezes 1,2 vezes 0,75 é igual a 270.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 300.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 300,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "300 sobe 20% e depois desce 25%. O final é quanto do início?",
+                    "opcoes": ["90%", "95%", "100%"]
+                  },
+                  "situacao": {
+                    "contexto": "Depois de um desconto de 25%, um tênis sai por R$ 180. Qual era o preço antes do desconto?",
+                    "metodos": [
+                      "Somar 25% de 180: 180 + 45 = R$ 225",
+                      "Dividir 180 por 0,75",
+                      "Perguntar o preço antigo na loja"
+                    ],
+                    "pergunta": "O que garante que eram R$ 240?",
+                    "razoes": [
+                      "Tirar 25% e pôr 25% de volta se anulam.",
+                      "Porque 240 é um número redondo.",
+                      "Conferindo: 25% de 240 é 60, e 240 − 60 = 180, o preço pago."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "30 é 10%, uma coluna só. 20% são duas colunas."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é a taxa, não o valor. Cada coluna vale 10% de 300."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 300. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 360,
+                      "outro": "Confira: 300 mais os 60 do aumento."
+                    },
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 75,
+                          "fala": "75 é 25% de 300. Os 25% são do novo valor, 360."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta 360 em 4 partes iguais."
+                    },
+                    {
+                      "certo": 270,
+                      "erros": [
+                        {
+                          "valor": 285,
+                          "fala": "285 tira 25% de 300. A base agora é 360: tire os 90."
+                        }
+                      ],
+                      "outro": "Confira: 360 menos os 90 que saíram."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 300. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 300? Use o teclado.",
+                    "Isso: 20% de 300 é 60. Agora 300 + 60.",
+                    "300 aumentou para 360. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 360. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 360?",
+                    "Isso: um quarto de 360 é 90. Agora 360 − 90."
+                  ],
+                  "explanation": "Isso! 300 virou 360, e 25% de 360 é 90: sobram 270.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Os 25% eram do preço antigo, não de 180. 225 com 25% de desconto dá 168,75.",
+                      "É a mesma matemática da aula: sobraram 75% do preço. 180 ÷ 0,75 = R$ 240.",
+                      "Faz sentido na vida, mas não responde: o desconto e o preço pago já dão o preço antigo."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não se anulam: 180 + 25% dá 225, e 225 − 25% dá 168,75, não 180.",
+                      "Ser redondo não prova: 200 também é, e 200 com 25% de desconto dá 150.",
+                      "Isso! 300 virou 360, e 25% de 360 é 90: sobram 270."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 400."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 400,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Com 400 no lugar de 300, o final ainda é 90% do início?",
+                    "opcoes": ["Ainda é", "Não é mais"]
+                  },
+                  "situacao": {
+                    "contexto": "Um salário teve aumento de 10% e passou a ser R$ 2.200. Qual era o salário antes do aumento?",
+                    "metodos": [
+                      "Dividir 2.200 por 1,1",
+                      "Tirar 10% de 2.200: 2.200 − 220",
+                      "Lembrar o valor do contracheque antigo"
+                    ],
+                    "pergunta": "Por que dividir por 1,1 funciona?",
+                    "razoes": [
+                      "Porque dividir sempre desfaz uma porcentagem.",
+                      "O aumento multiplicou por 1,1; dividir por 1,1 volta: 2.000 × 1,1 = 2.200.",
+                      "Porque 10% de 2.200 é 220."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 360,
+                      "erros": [
+                        {
+                          "valor": 380,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Aumentar 20% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 480,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 20% de 400 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                    "Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: o novo é 110% do antigo. 2.200 ÷ 1,1 = R$ 2.000.",
+                      "Os 10% eram do salário antigo. 1.980 com 10% de aumento dá 2.178, não 2.200.",
+                      "Faz sentido na vida, mas não responde: o aumento e o salário novo já dão o antigo."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Só com o fator certo: 2.200 ÷ 0,9 dá 2.444, e isso não volta a 2.200.",
+                      "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.",
+                      "220 é 10% do salário novo. O aumento foi 10% do antigo: 200."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "364.0"
-              },
-              {
-                "id": "b",
-                "label": "360.0"
-              },
-              {
-                "id": "c",
-                "label": "361.0"
-              },
-              {
-                "id": "d",
-                "label": "362.0"
-              },
-              {
-                "id": "e",
-                "label": "363.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "400×1,2×0,75=360."
-          }
-        ]
-      }
+      "key": "video-34-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 34-porcentagem-n2.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +335,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
@@ -168,20 +361,7 @@
         "version": 1,
         "blockIds": ["video-34-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

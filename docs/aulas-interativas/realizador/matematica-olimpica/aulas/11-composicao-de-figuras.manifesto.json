@@ -29,45 +29,202 @@
       "plannedVideo": "Título: Mover sem mudar\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 6."
     },
     {
-      "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.",
+                "hints": ["Conte uma linha: 7. Quantas linhas de 7 há?"],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 7,
+                  "linhas": 5,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "O pedaço de 3 por 2 cobre quantos quadradinhos?",
+                    "opcoes": ["5", "6", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma sala de 5 m por 7 m vai receber piso, menos um canto de 3 m por 2 m onde fica um armário fixo. Quantos m² de piso?",
+                    "metodos": [
+                      "Área toda menos a área do canto",
+                      "Tirar 3 + 2 = 5 da área toda",
+                      "Comprar umas caixas a mais e ver no que dá"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Porque piso sempre se compra com 10% de sobra.",
+                      "Porque o armário fica num canto.",
+                      "Recortar uma parte não muda a área dela: o todo é a soma das partes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 mais 7 não conta os quadradinhos. São 5 linhas de 7."
+                        }
+                      ],
+                      "outro": "Conte: são 5 linhas, cada uma com 7 quadradinhos."
+                    },
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "35 era antes de tirar."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "24 é o contorno. A área conta os quadradinhos."
+                        }
+                      ],
+                      "outro": "Confira: 35 menos os 6 quadradinhos do pedaço."
+                    }
+                  ],
+                  "proximos": ["Isso, 35! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
+                  "explanation": "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 5 × 7 = 35 m², menos 3 × 2 = 6 m². São 29 m² de piso.",
+                      "3 + 2 = 5 soma lados, não superfície: o canto cobre 3 × 2 = 6 quadrados de 1 m².",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos m² o piso precisa cobrir."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A sobra é decisão de compra, depois da conta: a área a cobrir continua 29 m².",
+                      "O lugar não muda a conta: no meio da sala, o armário tiraria os mesmos 6 m².",
+                      "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.",
+                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 2,
+                  "colunas": 7,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["sobra"],
+                  "registro": [2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Com uma linha de 7 a mais, o que sobra aumenta quanto?",
+                    "opcoes": ["7", "6", "1"]
+                  },
+                  "situacao": {
+                    "contexto": "Um banner junta 2 lonas lado a lado, sem sobrepor: uma de 4 m por 3 m e outra de 2 m por 3 m. Quantos m² de lona há?",
+                    "metodos": [
+                      "Pedir à gráfica que meça",
+                      "Somar as áreas das duas lonas",
+                      "Somar os lados: 4 + 3 + 2 + 3"
+                    ],
+                    "pergunta": "O que garante que são 18 m²?",
+                    "razoes": [
+                      "As lonas não se sobrepõem: a área do todo é a soma das áreas das partes.",
+                      "Porque juntar duas peças sempre dobra a área.",
+                      "Porque o contorno do banner também dá 18."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "42 era antes de tirar."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Tirar diminui."
+                        }
+                      ],
+                      "outro": "Confira: a área toda, 6 linhas de 7, menos o pedaço."
+                    }
+                  ],
+                  "diminui": "Tirar diminui.",
+                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a área sai das medidas que você já tem.",
+                      "É a mesma matemática da aula: 4 × 3 = 12 e 2 × 3 = 6. Juntas, 18 m².",
+                      "4 + 3 + 2 + 3 = 12 soma medidas de lado. Só a lona grande já cobre 12 m²."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 42 menos 6: sobram 36 quadradinhos.",
+                      "Não dobra: as lonas têm 12 e 6 m². O total é 12 + 6 = 18, não 24.",
+                      "É coincidência: 6 + 3 + 6 + 3 = 18 mede a borda. Com lonas de 4 por 4 e 2 por 4, não bate."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "37.0"
-              },
-              {
-                "id": "b",
-                "label": "38.0"
-              },
-              {
-                "id": "c",
-                "label": "39.0"
-              },
-              {
-                "id": "d",
-                "label": "40.0"
-              },
-              {
-                "id": "e",
-                "label": "36.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Área total 42, menos 6: 36."
-          }
-        ]
-      }
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +313,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
@@ -168,20 +339,7 @@
         "version": 1,
         "blockIds": ["video-11-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -500,6 +500,13 @@ const giros = defineExplorador(
  * depois de tirar o pedaço (`areaContorno`; tirar um canto não muda o contorno, a borda só muda de
  * lugar). Não é uma lacuna: a criança não digita o contorno, só o vê; o registro continua o mesmo.
  * O número do contorno digitado como área acende a borda (`contorno`), como no Construtor.
+ *
+ * O contorno medido do Realizador (R17, “Contorno e área”): com `mede: 'contorno'` (desligado por
+ * padrão; pede `contorno: true` e o pedaço num canto), as lacunas perguntam o contorno, não a área:
+ * `total` é o contorno do retângulo (“6 + 4 + 6 + 4 = ☐☐”) e `sobra`, o contorno depois de tirar
+ * o canto (“sem o canto = ☐☐”; a borda só dobra para dentro, o número fica). O contador mostra
+ * “?” até a lacuna do momento estar certa. O erro acende a borda (`contorno`) ou, depois de
+ * tirar, a borda nova (`borda-nova`); a área que sobra digitada como contorno acende a borda.
  */
 export const AREA_CONTAS = ['total', 'sobra'] as const
 export type AreaConta = (typeof AREA_CONTAS)[number]
@@ -518,6 +525,8 @@ const areaConfig = z
     registro: algarismos,
     /** Inventor: a borda pintada e o contador do contorno (desligado por padrão). */
     contorno: z.literal(true).optional(),
+    /** Realizador: as lacunas medem o contorno, não a área (desligado por padrão). */
+    mede: z.literal('contorno').optional(),
     card: card.optional(),
     ...KIT_CONFIG,
   })
@@ -590,14 +599,24 @@ export const areaContorno = (
 ) => areaBorda(config, tirou).length
 /** A fala de quando o pedaço sai e falta o que sobra (com o contorno, ela o mostra). */
 export function areaFalaTirou(config: AreaConfig): string {
+  if (config.mede === 'contorno')
+    return 'O canto saiu: a área diminuiu. Siga a borda nova: quanto mede o contorno agora?'
   const { total, pedaco, contorno } = areaMedidas(config)
   if (!config.contorno || !areaContas(config).includes('total'))
     return 'O pedaço saiu. Quantos quadradinhos sobram?'
   const depois = areaContorno(config, true)
   return `O pedaço saiu. Olhe o contorno: ${depois === contorno ? 'ainda' : 'agora'} ${depois}. E a área: ${total} − ${pedaco} dá quanto?`
 }
-/** O número certo de cada conta. */
+/** A fala de quando a criança tenta tirar o pedaço antes do registro de antes de tirar. */
+export function areaFalaAntes(config: Pick<AreaConfig, 'colunas' | 'linhas' | 'mede'>): string {
+  const { colunas: c, linhas: l } = config
+  return config.mede === 'contorno'
+    ? `Primeiro o contorno: complete ${c} + ${l} + ${c} + ${l} no registro.`
+    : `Primeiro a área toda: complete ${l} × ${c} no registro.`
+}
+/** O número certo de cada conta (a área ou, com `mede: 'contorno'`, o contorno). */
 function areaCerto(config: AreaConfig, conta: AreaConta): number {
+  if (config.mede === 'contorno') return areaContorno(config, conta === 'sobra')
   const medidas = areaMedidas(config)
   return conta === 'total' ? medidas.total : medidas.sobra
 }
@@ -605,6 +624,8 @@ function areaCerto(config: AreaConfig, conta: AreaConta): number {
 const AREA_ETAPA: Readonly<Record<AreaConta, number>> = { total: 1, sobra: 3 }
 /** O que acende no material quando o número da conta está errado. */
 function areaMarca(config: AreaConfig, conta: AreaConta, valor: number | null | undefined) {
+  if (config.mede === 'contorno')
+    return conta === 'total' || valor === areaMedidas(config).sobra ? 'contorno' : 'borda-nova'
   if (conta === 'total' || valor == null) return 'linhas'
   const { total, contorno } = areaMedidas(config)
   if (valor === contorno || (config.contorno && valor === areaContorno(config, true)))
@@ -632,6 +653,11 @@ const area = defineExplorador(
         return [['pedaco'], 'O pedaço fica dentro do retângulo.']
       if (w * h >= config.colunas * config.linhas)
         return [['pedaco'], 'O pedaço é menor que o retângulo.']
+      if (config.mede === 'contorno') {
+        if (!config.contorno) return [['mede'], 'Medir o contorno pede o contador do contorno.']
+        if ((x !== 0 && x + w !== config.colunas) || (y !== 0 && y + h !== config.linhas))
+          return [['pedaco'], 'Para medir o contorno, o pedaço sai de um canto.']
+      }
       return null
     },
     solutionIssue(config, solution) {
@@ -644,6 +670,8 @@ const area = defineExplorador(
       const tirar = contas.indexOf('sobra')
       if (tirar > 0 && !solution.proximos?.[tirar - 1])
         return 'Falta a fala que pede para tirar o pedaço.'
+      if (config.mede === 'contorno' && solution.diminui)
+        return 'Medindo o contorno, tirar não diminui: sem a fala `diminui`.'
       return null
     },
     initialPlay: (config) => ({
@@ -658,7 +686,7 @@ const area = defineExplorador(
       const contas = areaContas(config)
       const tirar = contas.indexOf('sobra')
       if (play.tirou && contas.slice(0, tirar).some((_, i) => play.registro[i] == null))
-        return 'Primeiro a área toda.'
+        return config.mede === 'contorno' ? 'Primeiro o contorno.' : 'Primeiro a área toda.'
       if (!play.tirou && play.registro.slice(tirar).some((valor) => valor != null))
         return 'Primeiro tire o pedaço.'
       return null
@@ -682,7 +710,14 @@ const area = defineExplorador(
         }
         const valor = reg[i] ?? null
         const comFala = solution.lacunas[i]?.erros?.some((erro) => erro.valor === valor)
-        if (conta === 'sobra' && solution.diminui && valor !== null && valor > total && !comFala) {
+        if (
+          conta === 'sobra' &&
+          solution.diminui &&
+          config.mede !== 'contorno' &&
+          valor !== null &&
+          valor > total &&
+          !comFala
+        ) {
           jogo = xnotYet(solution.diminui, `Lacuna ${i + 1}: ${valor}.`, [
             'lacuna',
             `lacuna-${i}`,
@@ -697,9 +732,11 @@ const area = defineExplorador(
         ])
         if (conferida.tipo === 'falta') {
           jogo = xnotYet(
-            conta === 'total'
-              ? `Quantos quadradinhos tem o retângulo todo, de ${config.linhas} por ${config.colunas}?`
-              : areaFalaTirou(config),
+            conta !== 'total'
+              ? areaFalaTirou(config)
+              : config.mede === 'contorno'
+                ? `Quanto mede o contorno do retângulo de ${config.colunas} por ${config.linhas}? Complete o registro.`
+                : `Quantos quadradinhos tem o retângulo todo, de ${config.linhas} por ${config.colunas}?`,
             texto,
             [etapa],
           )
@@ -729,19 +766,34 @@ const area = defineExplorador(
  *
  * As marcas do porquê: `contas-todas` (quantas casas cada linha tem), `contas` (quantos pares
  * cada linha pode), `proibido` (o X pisca).
+ *
+ * Opções do Realizador, desligadas por padrão (os outros cursos não mudam): a 6ª moldura
+ * (`pentagono`, R18), o 5º símbolo (`raio`, R30) e a tabela sem par proibido (`proibido: null`,
+ * R30): todo par vale, o registro é só “5 × 3 = ☐☐” (`contas: ['todos']`, o passo 2 do plano) e
+ * as falas dizem “Aqui todo par vale” e “5 linhas de 3”.
  */
-export const TABELA_SIMBOLOS = ['estrela', 'lua', 'coracao', 'gota'] as const
-export const TABELA_MOLDURAS = ['circulo', 'quadrado', 'triangulo', 'losango', 'hexagono'] as const
+export const TABELA_SIMBOLOS = ['estrela', 'lua', 'coracao', 'gota', 'raio'] as const
+export const TABELA_MOLDURAS = [
+  'circulo',
+  'quadrado',
+  'triangulo',
+  'losango',
+  'hexagono',
+  'pentagono',
+] as const
 export const TABELA_CONTAS = ['todos', 'podem'] as const
 export type TabelaConta = (typeof TABELA_CONTAS)[number]
 const tabelaConfig = z
   .strictObject({
     mechanic: z.literal('aula_con_tabela'),
     momento,
-    simbolos: z.array(z.enum(TABELA_SIMBOLOS)).min(2).max(4).refine(xunique).readonly(),
-    molduras: z.array(z.enum(TABELA_MOLDURAS)).min(2).max(5).refine(xunique).readonly(),
-    /** O par proibido (linha, coluna). */
-    proibido: z.tuple([xint(0, 3), xint(0, 4)]).readonly(),
+    simbolos: z.array(z.enum(TABELA_SIMBOLOS)).min(2).max(5).refine(xunique).readonly(),
+    molduras: z.array(z.enum(TABELA_MOLDURAS)).min(2).max(6).refine(xunique).readonly(),
+    /** O par proibido (linha, coluna); `null`: todo par vale (Realizador R30). */
+    proibido: z
+      .tuple([xint(0, 4), xint(0, 5)])
+      .readonly()
+      .nullable(),
     /** O que cada lacuna do registro pergunta, na ordem (`podem` fecha). */
     contas: z.array(z.enum(TABELA_CONTAS)).min(1).max(2).refine(xunique).readonly(),
     registro: algarismos,
@@ -777,12 +829,32 @@ export const tabelaCasa = (
   coluna: number,
 ) => linha * config.molduras.length + coluna
 /** As contas da tabela: as casas todas e os pares permitidos. */
-export function tabelaContas(config: Pick<TabelaConfig, 'simbolos' | 'molduras'>) {
+export function tabelaContas(config: Pick<TabelaConfig, 'simbolos' | 'molduras' | 'proibido'>) {
   const todas = config.simbolos.length * config.molduras.length
-  return { todas, permitidos: todas - 1 }
+  return { todas, permitidos: todas - (config.proibido ? 1 : 0) }
+}
+/** A fala do começo (a tabela vazia): sem proibido, “Aqui todo par vale.” */
+export const tabelaFalaComeco = (config: Pick<TabelaConfig, 'proibido'>) =>
+  config.proibido
+    ? 'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.'
+    : 'Toque num símbolo para testar cada moldura. Aqui todo par vale.'
+/** A fala da tabela cheia, que abre o registro. */
+export function tabelaFalaPronta(
+  config: Pick<TabelaConfig, 'simbolos' | 'molduras' | 'proibido' | 'contas'>,
+) {
+  const s = config.simbolos.length
+  const m = config.molduras.length
+  if (!config.proibido)
+    return `Tabela pronta: ${s} linhas de ${m}. Registro: ${s} × ${m} é igual a quanto?`
+  return config.contas[0] === 'todos'
+    ? 'Tabela pronta. Registro: quantos pares há ao todo, contando o proibido?'
+    : 'Tabela pronta. Quantos pares podem ser feitos?'
 }
 /** O passo do plano (1 a 3): todos os pares, tirar o proibido, contar. */
 const TABELA_ETAPA: Readonly<Record<TabelaConta, number>> = { todos: 1, podem: 2 }
+/** Sem proibido, a conta de todos é o passo 2 do plano (“5 × 3”). */
+const tabelaEtapa = (config: TabelaConfig, conta: TabelaConta) =>
+  config.proibido ? TABELA_ETAPA[conta] : 2
 function tabelaMarca(config: TabelaConfig, conta: TabelaConta, valor: number | null | undefined) {
   if (conta === 'todos') return ['contas-todas']
   const { todas, permitidos } = tabelaContas(config)
@@ -803,11 +875,15 @@ const tabela = defineExplorador(
     },
     configIssue(config) {
       if (config.card) return [['card'], 'A experiência da aula não tem cartão.']
+      if (config.registro.length !== config.contas.length)
+        return [['registro'], 'Uma lacuna para cada conta.']
+      if (!config.proibido)
+        return config.contas.length === 1 && config.contas[0] === 'todos'
+          ? null
+          : [['contas'], 'Sem par proibido, o registro conta todos os pares.']
       const [i, j] = config.proibido
       if (i >= config.simbolos.length || j >= config.molduras.length)
         return [['proibido'], 'O par proibido fica dentro da tabela.']
-      if (config.registro.length !== config.contas.length)
-        return [['registro'], 'Uma lacuna para cada conta.']
       if (config.contas.at(-1) !== 'podem')
         return [['contas'], 'O registro fecha com os que podem.']
       return null
@@ -834,8 +910,10 @@ const tabela = defineExplorador(
       if (kit) return kit
       const { todas, permitidos } = tabelaContas(config)
       if (play.casas.some((casa) => casa >= todas)) return 'Casa desconhecida.'
-      const [i, j] = config.proibido
-      if (play.casas.includes(tabelaCasa(config, i, j))) return 'Esse par é proibido.'
+      if (config.proibido) {
+        const [i, j] = config.proibido
+        if (play.casas.includes(tabelaCasa(config, i, j))) return 'Esse par é proibido.'
+      }
       if (preenchidas(play.registro) && play.casas.length < permitidos)
         return 'Primeiro encha a tabela.'
       return null
@@ -847,25 +925,17 @@ const tabela = defineExplorador(
       const texto = `${play.casas.length} de ${permitidos} pares. ${resumo(reg)}`
       let jogo: FaiscaGameEvaluation = xok(solution.explanation, texto)
       if (play.casas.length < permitidos)
-        jogo = xnotYet(
-          'Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.',
-          texto,
-          ['etapa-1'],
-        )
+        jogo = xnotYet(tabelaFalaComeco(config), texto, ['etapa-1'])
       else
         for (const [i, conta] of config.contas.entries()) {
-          const etapa = `etapa-${TABELA_ETAPA[conta]}`
+          const etapa = `etapa-${tabelaEtapa(config, conta)}`
           const conferida = confere(solution.lacunas, reg, i, [
             etapa,
             ...tabelaMarca(config, conta, reg[i]),
           ])
           if (conferida.tipo === 'falta') {
             const fala =
-              i > 0
-                ? (solution.proximos?.[i - 1] ?? 'E agora?')
-                : conta === 'todos'
-                  ? 'Tabela pronta. Registro: quantos pares há ao todo, contando o proibido?'
-                  : 'Tabela pronta. Quantos pares podem ser feitos?'
+              i > 0 ? (solution.proximos?.[i - 1] ?? 'E agora?') : tabelaFalaPronta(config)
             jogo = xnotYet(fala, texto, [etapa])
             break
           }

@@ -29,45 +29,216 @@
       "plannedVideo": "Título: Medidas em representações\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-17-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 6 mais 4 mais 6 mais 4 é igual a 20 cm. Acompanhe só o contorno externo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um retângulo de 6 cm por 4 cm. Quanto mede o contorno? Complete o registro.",
+                "hints": ["Siga a borda com o dedo e some cada lado, em cm."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 6,
+                  "linhas": 4,
+                  "pedaco": {
+                    "x": 3,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "contorno": true,
+                  "plano": ["Medir a borda", "Tirar o canto", "Medir de novo"],
+                  "tema": "#b5470a",
+                  "mede": "contorno",
+                  "previsao": {
+                    "pergunta": "Tirar um canto de 3 por 2 diminui a área. E o contorno?",
+                    "opcoes": ["Diminui também", "Pode ficar igual"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma sala retangular de 5 m por 3 m vai ganhar rodapé em toda a volta. Quantos metros de rodapé são precisos?",
+                    "metodos": [
+                      "Multiplicar 5 × 3 = 15",
+                      "Somar os 4 lados: 5 + 3 + 5 + 3",
+                      "Levar o rodapé e cortar na hora"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "O rodapé cobre só a borda: é um comprimento, não a superfície do piso.",
+                      "Porque a sala é pequena.",
+                      "Porque somar e multiplicar dão quase o mesmo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 conta os quadradinhos de dentro: é a área. O contorno mede a borda."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "6 + 4 é só meia volta. A borda tem 4 lados: some os 4."
+                        }
+                      ],
+                      "outro": "Siga a borda vermelha: um lado de 6, um de 4, outro de 6 e outro de 4."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "20 − 6 tira quadradinhos, que são área. Siga a borda nova, lado a lado."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "18 é a área que sobra: 24 − 6 quadradinhos. A pergunta é a borda."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "Saíram 3 + 2 de borda, mas o recorte criou 3 + 2 novos. Siga a borda nova."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Saíram 3 + 2 de borda, mas o recorte criou 3 + 2 novos. Siga a borda nova."
+                        }
+                      ],
+                      "outro": "Siga a borda nova com o dedo e some cada trecho."
+                    }
+                  ],
+                  "proximos": [
+                    "Isso, 20 cm de contorno. Agora tire o canto: arraste o pedaço para fora ou toque nele."
+                  ],
+                  "explanation": "Isso! Sem o canto, o contorno continua 20 cm: a borda só dobrou para dentro.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "5 × 3 = 15 é a área do piso, em m². O rodapé corre pela borda, em metros.",
+                      "É a mesma matemática da aula: o rodapé segue o contorno. 5 + 3 + 5 + 3 = 16 m.",
+                      "Faz sentido na vida, mas não responde: antes de comprar, é preciso saber quantos metros."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Sem o canto, o contorno continua 20 cm: a borda só dobrou para dentro.",
+                      "O tamanho não muda a pergunta: numa sala de 10 m por 6 m, o rodapé também soma os lados.",
+                      "Aqui deu 16 e 15 por acaso. Numa sala de 10 m por 6 m: 32 m de rodapé e 60 m² de piso."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.",
+                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 2,
+                  "colunas": 7,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["sobra"],
+                  "registro": [2],
+                  "contorno": true,
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Na malha de 7 por 6, o contorno é 26. A área que sobra é 26?",
+                    "opcoes": ["É 26", "É outro número"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma parede de 4 m por 3 m tem uma janela de 2 m por 1 m. Uma lata de tinta cobre 10 m². Quantos m² serão pintados?",
+                    "metodos": [
+                      "Comprar a lata maior para garantir",
+                      "Somar o contorno: 4 + 3 + 4 + 3",
+                      "Área da parede menos a da janela"
+                    ],
+                    "pergunta": "O que garante os 10 m²?",
+                    "razoes": [
+                      "Porque uma lata cobre 10 m².",
+                      "A tinta cobre a superfície: área da parede menos a área da janela.",
+                      "Porque o contorno da janela é 6 m."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "42 era antes de tirar."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Tirar diminui."
+                        }
+                      ],
+                      "outro": "Confira: a área toda, 6 linhas de 7, menos o pedaço."
+                    }
+                  ],
+                  "diminui": "Tirar diminui.",
+                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos m² serão pintados.",
+                      "14 m é o contorno da parede. A tinta cobre a superfície: a pergunta é a área.",
+                      "É a mesma matemática da aula: 4 × 3 = 12 m², menos 2 × 1 = 2 m². São 10 m²."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "É coincidência: com uma janela de 2 m por 2 m, seriam 8 m², e a lata seria a mesma.",
+                      "Isso! 42 menos 6: sobram 36 quadradinhos.",
+                      "O contorno mede a borda da janela. O que sai da pintura é a área dela: 2 × 1 = 2 m²."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "38.0"
-              },
-              {
-                "id": "b",
-                "label": "39.0"
-              },
-              {
-                "id": "c",
-                "label": "40.0"
-              },
-              {
-                "id": "d",
-                "label": "36.0"
-              },
-              {
-                "id": "e",
-                "label": "37.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Área total 42, menos 6: 36."
-          }
-        ]
-      }
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +327,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
@@ -168,20 +353,7 @@
         "version": 1,
         "blockIds": ["video-17-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

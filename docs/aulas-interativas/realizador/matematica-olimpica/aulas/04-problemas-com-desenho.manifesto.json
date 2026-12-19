@@ -29,45 +29,215 @@
       "plannedVideo": "Título: Explicar a resposta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 6."
     },
     {
-      "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: duas peças iguais e mais 2 somam 12. Retire 2: sobram 10; divida por duas peças: 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o desenho de \"2 peças iguais e mais 2 somam 12\": leve os blocos para baixo do total.",
+                "hints": [
+                  "Monte o desenho com 2 peças e o bloco de 2. Depois tire primeiro o que foi somado por último."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_barras",
+                  "momento": 1,
+                  "total": 12,
+                  "unidades": 2,
+                  "blocos": [2, 4],
+                  "registro": "partes",
+                  "plano": ["Montar o desenho", "Tirar as unidades", "Repartir em 2"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Duas peças iguais e mais 2 somam 12. Cada peça vale mais ou menos que 6?",
+                    "opcoes": ["Mais que 6", "Menos que 6", "Exatamente 6"]
+                  },
+                  "situacao": {
+                    "contexto": "Você pediu 2 marmitas iguais e pagou R$ 6 de entrega. O total deu R$ 46. Quanto custou cada marmita?",
+                    "metodos": [
+                      "Tirar os R$ 6 e repartir 40 em 2",
+                      "Dividir 46 por 2 e depois tirar 6",
+                      "Usar o preço que costuma pagar"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Porque é sempre melhor começar subtraindo.",
+                      "A entrega foi somada por último; desfazendo de trás para frente, sai primeiro.",
+                      "Porque 46 é par e dá para dividir."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_barras",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Tiramos 2: o total diminui, não aumenta."
+                        }
+                      ],
+                      "outro": "Conte os quadradinhos do total que ficaram sem risco."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "Repartir em 2 não é tirar 2: são 2 partes iguais."
+                        }
+                      ],
+                      "outro": "Reparta 10 em 2 partes iguais: uma para cada peça."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 14,
+                      "marca": "total"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "total"
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 2 do total, sobram 10 para as 2 peças. 10 ÷ 2 = 5.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 46 − 6 = 40, e 40 ÷ 2 = 20. Cada marmita custou R$ 20.",
+                      "46 ÷ 2 − 6 = 17: desfez na mesma ordem. A entrega foi somada por último, sai primeiro.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o preço com estes números."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não é regra: em 2 × (preço + 6) = 46, primeiro se divide por 2.",
+                      "Isso! Tirando 2 do total, sobram 10 para as 2 peças. 10 ÷ 2 = 5.",
+                      "Ser par não basta: 46 ÷ 2 − 6 = 17, e 17 + 17 + 6 = 40, não 46."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: mostre o que os dois lados representam e preserve a equivalência.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 2 peças iguais e mais 4 somam 12. Monte o desenho, tire as unidades e diga quanto vale cada peça.",
+                "hints": ["O desenho precisa dos números da pergunta: 2 peças e 4 unidades."],
+                "config": {
+                  "mechanic": "aula_rea_barras",
+                  "momento": 2,
+                  "total": 12,
+                  "unidades": 4,
+                  "blocos": [2, 4],
+                  "registro": "direto",
+                  "plano": ["Montar o desenho", "Tirar as unidades", "Repartir em 2"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Agora são 4 unidades a mais, e não 2. Cada peça vai valer:",
+                    "opcoes": ["Mais que antes", "Menos que antes", "O mesmo"]
+                  },
+                  "situacao": {
+                    "contexto": "Num trabalho de fim de semana, você ganhou R$ 150 a mais que um colega. Juntos, ganharam R$ 450. Quanto ganhou o colega?",
+                    "metodos": [
+                      "Dividir meio a meio, para ser justo",
+                      "Tirar 150 de 450 e parar: R$ 300",
+                      "Barras: tirar os 150 a mais e repartir"
+                    ],
+                    "pergunta": "O que garante os R$ 150 do colega?",
+                    "razoes": [
+                      "Conferindo: 150 + 300 = 450, e 300 é 150 a mais que 150.",
+                      "Porque 150 já aparece no enunciado.",
+                      "Porque fim de semana paga mais."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_barras",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é das 2 peças juntas. Reparta em 2."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "12 ÷ 2 reparte as unidades junto. Elas já saíram: reparta só o que sobrou."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "De trás para frente, as 4 unidades saem do total: 12 − 4, não 12 + 4."
+                        }
+                      ],
+                      "outro": "Tire as 4 do total e reparta o resto em 2."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 8,
+                      "marca": "total"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 6,
+                      "marca": "total"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "total"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "total"
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 4 do total, sobram 8. Cada peça vale 4.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: meio a meio ignora os R$ 150 a mais.",
+                      "300 é das duas barras iguais juntas. Falta repartir: 300 ÷ 2 = 150.",
+                      "É a mesma matemática da aula: 450 − 150 = 300, e 300 ÷ 2 = 150. O colega ganhou R$ 150."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Tirando 4 do total, sobram 8. Cada peça vale 4.",
+                      "É coincidência: com R$ 100 a mais, o colega teria R$ 175, que não aparece.",
+                      "Isso fala da vida, não da conta: o que garante é conferir 150 + 300 = 450."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Retire 4: sobram 8; divida por duas peças: 4."
-          }
-        ]
-      }
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +326,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
@@ -168,20 +352,7 @@
         "version": 1,
         "blockIds": ["video-4-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

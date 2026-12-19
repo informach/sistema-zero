@@ -13,40 +13,214 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 61-algoritmos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "7.0"
-              },
-              {
-                "id": "b",
-                "label": "8.0"
-              },
-              {
-                "id": "c",
-                "label": "9.0"
-              },
-              {
-                "id": "d",
-                "label": "10.0"
-              },
-              {
-                "id": "e",
-                "label": "6.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a máquina dobra e soma 5; saiu 17. Desfaça ao contrário: (17 − 5) ÷ 2 = 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.",
+                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 1,
+                  "passos": [
+                    {
+                      "op": "vezes",
+                      "n": 2
+                    },
+                    {
+                      "op": "mais",
+                      "n": 5
+                    }
+                  ],
+                  "saida": 17,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "A máquina dobra e soma 5. Saiu 17. A entrada passa de 10?",
+                    "opcoes": ["Passa de 10", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma loja somou R$ 10 de frete ao preço e depois deu 20% de desconto no total. Você pagou R$ 80. Qual era o preço?",
+                    "metodos": [
+                      "Tirar o frete primeiro: 80 − 10 = 70",
+                      "Desfazer do último ao primeiro: ÷ 0,8 e − 10",
+                      "Procurar o preço na nota"
+                    ],
+                    "pergunta": "Como saber que R$ 90 está certo?",
+                    "razoes": [
+                      "Refazendo para a frente: 90 + 10 = 100, e 80% de 100 = 80.",
+                      "Frete e desconto se cancelam, então tanto faz a ordem.",
+                      "90 é um preço comum de loja."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "Desfazer o + 5 é tirar 5, não somar."
+                        }
+                      ],
+                      "outro": "Confira: 17 menos 5."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Desfazer o × 2 é dividir por 2, não dobrar."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Desfazer o × 2 é dividir por 2, não tirar 2."
+                        }
+                      ],
+                      "outro": "Reparta 12 em 2 partes iguais."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Falta o + 5: 6 × 2 dá 12, e depois soma 5."
+                        }
+                      ],
+                      "outro": "Rode na ordem da máquina: primeiro × 2, depois + 5."
+                    }
+                  ],
+                  "explanation": "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Isso desfaz na mesma ordem. O desconto veio por último: desfaça ele primeiro.",
+                      "É a mesma ideia da aula: 80 ÷ 0,8 = 100, depois 100 − 10 = 90. O preço era R$ 90.",
+                      "Faz sentido na vida, mas não responde: a pergunta é desfazer as contas da loja."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                      "Não se cancelam: na outra ordem dá 70 ÷ 0,8 = 87,50, e não 90.",
+                      "Preço comum não confere nada: o que confere é refazer as contas e chegar a 80."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Desfaça na ordem inversa: (17−5)/2=6."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: desfaça na ordem inversa, do último passo para o primeiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.",
+                "hints": ["A máquina terminou com × 3. Desfaça esse primeiro."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 2,
+                  "passos": [
+                    {
+                      "op": "mais",
+                      "n": 3
+                    },
+                    {
+                      "op": "vezes",
+                      "n": 3
+                    }
+                  ],
+                  "saida": 33,
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora a soma vem antes: + 3 e depois × 3. Ainda se desfaz do último para o primeiro?",
+                    "opcoes": ["Sim, do último", "Não: agora do primeiro"]
+                  },
+                  "situacao": {
+                    "contexto": "Você tem 30 m de cabo azul e 18 m de vermelho e quer cortar pedaços iguais, do maior tamanho possível, sem sobra. Qual o tamanho?",
+                    "metodos": [
+                      "Trocar o par pelo menor e o resto, até dar 0",
+                      "Fazer 30 − 18 = 12 m",
+                      "Cortar de 1 em 1 metro, por garantia"
+                    ],
+                    "pergunta": "Por que o procedimento para no 6?",
+                    "razoes": [
+                      "6 é o menor número do par.",
+                      "6 é o primeiro número par que aparece.",
+                      "O resto deu 0: 6 divide 12, e cada troca guarda os divisores comuns."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Confira: (10 + 3) × 3 = 39. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é o meio do caminho: falta desfazer o + 3."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "33 − 3 desfaz o + 3 primeiro. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        }
+                      ],
+                      "outro": "Desfaça os dois passos: primeiro o × 3, depois o + 3."
+                    }
+                  ],
+                  "explanation": "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: 30 e 18 → 18 e 12 → 12 e 6 → 6 e 0. Pedaços de 6 m.",
+                      "12 m não divide os 18 m: sobram 6. Esse é só o 1º passo; falta seguir até a parada.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede o maior pedaço sem sobra."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Menor não basta: no par 18 e 12, o 12 era o menor e ainda deixava resto.",
+                      "18 e 12 também são pares. O que para é o resto 0: 12 ÷ 6 sai exato.",
+                      "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +254,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

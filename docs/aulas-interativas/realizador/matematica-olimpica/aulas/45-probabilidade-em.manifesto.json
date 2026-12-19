@@ -29,45 +29,240 @@
       "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 6."
     },
     {
-      "key": "video-45-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o contrário é nenhuma cara, com chance 1/4. Logo, 1 − 1/4 = 3/4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.",
+                "hints": ["Toque numa face da 1ª moeda: ela testa as duas faces da 2ª."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 1,
+                  "objeto": "moedas",
+                  "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Com 2 moedas, sair 0, 1 ou 2 caras: os três têm a mesma chance?",
+                    "opcoes": ["Mesma chance", "Não têm"]
+                  },
+                  "situacao": {
+                    "contexto": "Você mandou 2 currículos. Cada empresa responde com chance 1/2, uma sem influenciar a outra. Qual a chance de ao menos 1 resposta?",
+                    "metodos": [
+                      "Pelo contrário: nenhuma resposta é 1/4",
+                      "Somar: 1/2 + 1/2 = 1, certeza",
+                      "Mandar mais currículos por garantia"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 3/4?",
+                    "razoes": [
+                      "Ou responde ou não: são só 2 casos, 1/2 cada.",
+                      "Respostas independentes: os 4 casos (sim-sim, sim-não…) têm a mesma chance.",
+                      "Com 2 tentativas, a chance sempre dobra."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 são as moedas. Cada uma tem 2 faces: conte as casas, 2 linhas de 2."
+                        }
+                      ],
+                      "outro": "Conte as casas da tabela: 2 linhas de 2."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 conta também coroa-coroa, que não tem cara. Tire esse caso."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Cara-coroa e coroa-cara são casos diferentes, e os dois têm cara."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Ao menos uma cara vale também para as casas com uma cara só."
+                        }
+                      ],
+                      "outro": "Confira: 4 menos o caso sem cara."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 2,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "sem-cara"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 2,
+                      "marca": "contas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 1,
+                      "marca": "contas"
+                    }
+                  ],
+                  "explanation": "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: nenhuma resposta é 1 caso em 4. Ao menos 1: 1 − 1/4 = 3/4.",
+                      "Somar conta 2 vezes o caso em que as duas respondem. E as duas podem não responder.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a chance com estes 2."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "São 4 casos, não 2: sim-sim, sim-não, não-sim e não-não.",
+                      "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                      "Dobrar daria 1/2 × 2 = 1, certeza. Mas não-não ainda pode acontecer."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os resultados de dois lançamentos são pares, e as somas não têm a mesma chance.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
+                "hints": ["Preencha a tabela e procure as casas com soma 7."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 2,
+                  "objeto": "dados",
+                  "soma": 7,
+                  "plano": ["Todos os pares", "Marcar soma 7", "A chance"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Agora 2 dados. Soma 7 e soma 12: qual sai mais?",
+                    "opcoes": ["A 7", "Mesma chance", "A 12"]
+                  },
+                  "situacao": {
+                    "contexto": "De 30 clientes, 12 pagaram no cartão e 4 desses pediram nota. Sorteando 1 que pagou no cartão, qual a chance de ter pedido nota?",
+                    "metodos": [
+                      "Pensar que pouca gente pede nota",
+                      "4 em 30: quem pediu nota entre todos",
+                      "Contar só quem pagou no cartão: 4 em 12"
+                    ],
+                    "pergunta": "O que garante o 1/3?",
+                    "razoes": [
+                      "O sorteio é entre os 12 do cartão, cada um com a mesma chance; 4 pediram.",
+                      "Nota fiscal sai em 1 de cada 3 compras.",
+                      "Quanto mais clientes, menor a chance."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas, de 2 a 12, mas não valem igual: a 7 tem 6 casas; a 2, só 1."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 são todos os pares. A soma 7 tem 6 deles: 6 em 36 é 1 em quantas?"
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma pedida. A chance vem das casas: 6 em 36."
+                        }
+                      ],
+                      "outro": "Separe as 36 casas em grupos de 6, um para cada soma 7 marcada."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "soma"
+                    }
+                  ],
+                  "explanation": "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a chance sai da contagem dos casos.",
+                      "4/30 olha todos os clientes. A pergunta já diz que pagou no cartão: o universo é 12.",
+                      "É a mesma matemática da aula: a condição restringe o universo. 4 em 12 = 1/3."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                      "Isso não está nos dados: entre todos, 4 de 30 pediram, bem menos que 1/3.",
+                      "O total não entra: com 300 clientes e os mesmos 12 no cartão, ainda é 4/12."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "0.75"
-              },
-              {
-                "id": "b",
-                "label": "1.75"
-              },
-              {
-                "id": "c",
-                "label": "2.75"
-              },
-              {
-                "id": "d",
-                "label": "3.75"
-              },
-              {
-                "id": "e",
-                "label": "4.75"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4."
-          }
-        ]
-      }
+      "key": "video-45-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +351,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
@@ -168,20 +377,7 @@
         "version": 1,
         "blockIds": ["video-45-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

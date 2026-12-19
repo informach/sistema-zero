@@ -29,6 +29,197 @@
       "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.",
+                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 1,
+                  "montes": [5],
+                  "alvo": [12],
+                  "jogadas": 4,
+                  "lacunas": [1, 1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Começando em 5, com +2 e −2, dá para chegar a 12?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Sem troco no caixa, você só tem notas de R$ 2. A conta deu R$ 15. Dá para pagar o valor exato?",
+                    "metodos": [
+                      "Testar 3 quantias e seguir o padrão",
+                      "Ver a paridade: notas de 2 só somam par",
+                      "Pagar R$ 16 e deixar o troco"
+                    ],
+                    "pergunta": "O que garante que não dá?",
+                    "razoes": [
+                      "Testei até R$ 10 e nunca deu ímpar.",
+                      "R$ 15 é um valor grande demais.",
+                      "Cada nota de R$ 2 soma um par: o total começa em 0 e fica sempre par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 são os pares. A sobra é a peça sem par."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são todas as peças. Quantas ficam sem par?"
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "Olhe o desenho: uma peça ficou sem par."
+                        }
+                      ],
+                      "outro": "Se sobrassem 2, elas formariam mais um par."
+                    },
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Os 2 que entram formam um par novo: a sobra não muda."
+                        }
+                      ],
+                      "outro": "A jogada mexe só em pares: a sobra continua a de antes."
+                    }
+                  ],
+                  "explanation": "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Testar 2, 4 e 6 sugere, mas não prova: é preciso ver que toda nota mantém o total par.",
+                      "É a mesma matemática da aula: cada nota de 2 mantém o total par. 15 é ímpar: não dá.",
+                      "Faz sentido no caixa, mas não responde: a pergunta é se dá para pagar o valor exato."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Testar até 10 não cobre 12, 14, 16… A prova é: cada nota soma 2, e par + 2 é par.",
+                      "Não é o tamanho: R$ 16, maior que 15, sai com 8 notas. O que conta é ser par.",
+                      "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 2,
+                  "montes": [3, 9],
+                  "alvo": [5, 8],
+                  "jogadas": 3,
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "No app do banco, a poupança tem R$ 300 e a corrente R$ 900. Você só transfere entre as duas. Dá para ficar com R$ 500 e R$ 800?",
+                    "metodos": [
+                      "Comparar os totais: 300 + 900 e 500 + 800",
+                      "Perguntar ao gerente do banco",
+                      "Olhar só a poupança: 300 vira 500"
+                    ],
+                    "pergunta": "Por que dá para ter certeza de que não dá?",
+                    "razoes": [
+                      "A corrente nunca pode diminuir.",
+                      "Transferir tira de uma e põe na outra: o total fica 1200; o alvo soma 1300.",
+                      "Tentei 3 transferências e não deu."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
+                        }
+                      ],
+                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
+                    },
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                        }
+                      ],
+                      "outro": "Confira: some 5 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: transferir não muda o total, 1200. O alvo soma 1300: não dá.",
+                      "Faz sentido na vida, mas não responde: a conta mostra se o alvo é possível.",
+                      "300 vira 500 com 200 da corrente, mas ela cai para 700, não 800. Olhe as duas juntas."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Pode: cada transferência para a poupança tira da corrente. O que não muda é o total.",
+                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                      "3 tentativas não cobrem todas. A prova é o total: 1200 depois de qualquer transferência."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-32-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 7."
     }
@@ -116,6 +307,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-32-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

@@ -29,45 +29,214 @@
       "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as medidas são 2, 4 e 9. Estão em ordem; a mediana é a do centro: 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Três medidas no gráfico. Primeiro leia a escala: quanto mede a barra A? Use o teclado.",
+                "hints": [
+                  "Cada linha da escala vale 2. Depois toque nas barras da menor para a maior."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 1,
+                  "medidas": [9, 2, 4],
+                  "ler": 0,
+                  "plano": ["Ler a escala", "Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Nas barras A, B e C, a mediana é a barra do meio, a B?",
+                    "opcoes": ["É a B", "Não é a B"]
+                  },
+                  "situacao": {
+                    "contexto": "Três orçamentos para consertar o celular: R$ 180, R$ 90 e R$ 120. Qual é o orçamento mediano?",
+                    "metodos": [
+                      "Pegar o do meio da lista: R$ 90",
+                      "Pôr em ordem e pegar o do centro",
+                      "Escolher a loja mais conhecida"
+                    ],
+                    "pergunta": "O que garante que R$ 120 é a mediana?",
+                    "razoes": [
+                      "Porque 120 é a média dos três.",
+                      "Porque estava na última posição da lista.",
+                      "Em ordem, um valor fica abaixo e um acima dele: é o centro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 4,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        }
+                      ],
+                      "outro": "Leia na escala, à esquerda: onde fica o topo da barra A?"
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a média: 15 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é a maior, a última da fila. A mediana fica no centro."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "R$ 90 está no meio da lista, mas a lista não está em ordem. Em ordem: 90, 120, 180.",
+                      "É a mesma matemática da aula: em ordem, 90, 120 e 180. A mediana é R$ 120.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o valor mediano."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A média é 390 ÷ 3 = 130, não 120. A mediana é o valor do centro.",
+                      "A posição na lista não decide: o centro só aparece depois de ordenar.",
+                      "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: leia categorias, unidade e escala antes de comparar números.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem rótulos. Toque nas barras da mais baixa para a mais alta.",
+                "hints": [
+                  "Ponha em ordem, da barra mais baixa para a mais alta. A mediana fica no centro."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 2,
+                  "medidas": [6, 11, 4],
+                  "plano": ["Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora cada medida tem 2 cm a mais. A mediana também aumenta 2?",
+                    "opcoes": ["Aumenta 2", "Não muda", "Aumenta mais de 2"]
+                  },
+                  "situacao": {
+                    "contexto": "O ônibus levou 30, 25 e 95 minutos em três dias; no de 95 houve um acidente. Qual é o tempo mediano?",
+                    "metodos": [
+                      "Contar com o pior dia, por segurança",
+                      "Somar e dividir por 3: 150 ÷ 3 = 50",
+                      "Ordenar 25, 30, 95 e pegar o centro"
+                    ],
+                    "pergunta": "Por que a mediana é 30, e não 50?",
+                    "razoes": [
+                      "Um valor extremo não move o centro: com 95 ou 200, a mediana segue 30.",
+                      "Porque 30 é o tempo que mais se repete.",
+                      "Porque sempre se descarta o maior valor."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a média: 21 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é a maior, a última da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é contar linhas. Cada linha vale 2: leia o número da escala."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: planejar folga é outra decisão. A pergunta é a mediana.",
+                      "50 é a média, puxada pelo dia de 95. A mediana é o valor do centro, em ordem.",
+                      "É a mesma matemática da aula: em ordem, 25, 30 e 95. O tempo mediano é 30 minutos."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                      "Nenhum tempo se repete aqui. O que mais se repete é a moda, não a mediana.",
+                      "Nada é descartado: o 95 fica no fim da fila. A mediana é a do centro."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "9.0"
-              },
-              {
-                "id": "b",
-                "label": "10.0"
-              },
-              {
-                "id": "c",
-                "label": "6.0"
-              },
-              {
-                "id": "d",
-                "label": "7.0"
-              },
-              {
-                "id": "e",
-                "label": "8.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Os valores estão em ordem; a mediana é o central."
-          }
-        ]
-      }
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +325,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
@@ -168,20 +351,7 @@
         "version": 1,
         "blockIds": ["video-8-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -29,45 +29,209 @@
       "plannedVideo": "Título: Identidades para resolver\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 6."
     },
     {
-      "key": "video-40-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: pelo teorema do resto, P(2) = 8 + 4 + 5 = 17.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.",
+                "hints": ["Procure na tabela o x em que x − 2 vale zero."],
+                "config": {
+                  "mechanic": "aula_vis_polinomio",
+                  "momento": 1,
+                  "linear": 2,
+                  "constante": 5,
+                  "plano": ["Zerar o divisor", "Somar as parcelas", "Ler o resto"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Para achar o resto de x³ + 2x + 5 por x − 2, é preciso fazer a divisão toda?",
+                    "opcoes": ["É preciso", "Não é preciso"]
+                  },
+                  "situacao": {
+                    "contexto": "Um técnico cobra (h − 2) × R$ 40 + R$ 90 por h horas de serviço, com h ≥ 2. Quanto custa um serviço de 2 horas?",
+                    "metodos": [
+                      "Trocar h por 2: o fator h − 2 zera",
+                      "Fazer 2 × 40 + 90 = R$ 170",
+                      "Pedir orçamento a outro técnico"
+                    ],
+                    "pergunta": "O que garante os R$ 90?",
+                    "razoes": [
+                      "R$ 90 é a taxa de visita de todo técnico.",
+                      "Em h = 2, h − 2 = 0: a parcela de R$ 40 por hora vira 0.",
+                      "Basta riscar os dois 2 da conta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_polinomio",
+                  "resto": 17,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "2³ não é 2 + 3: são três fatores 2 multiplicados."
+                        }
+                      ],
+                      "outro": "2³ é 2 · 2 · 2."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "2x é 2 vezes x, não o número 22."
+                        }
+                      ],
+                      "outro": "2x com x = 2 é 2 vezes 2."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "Faltou a parcela 2 · 2: são três parcelas."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Faltou o 5: o termo constante também entra."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Faltou a parcela 2³: são três parcelas."
+                        }
+                      ],
+                      "outro": "Some as três parcelas do registro: 8, 4 e 5."
+                    }
+                  ],
+                  "explanation": "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: em h = 2, h − 2 = 0 e a parcela some. Custa R$ 90.",
+                      "Isso troca h − 2 por 2. Em h = 2, h − 2 vale 0: a conta é 0 × 40 + 90.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto esta regra cobra."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Isso não está nos dados: o 90 sobra porque (2 − 2) × 40 = 0.",
+                      "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                      "Riscar parcelas não vale: a parcela some porque 0 × 40 = 0, pela conta."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: dividir por x − a deixa resto igual a P(a).",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora x³ + 4x + 4 por x − 2, sem as parcelas. Ache o x e o resto.",
+                "hints": ["O resto por x − 2 é o valor de P onde x − 2 zera."],
+                "config": {
+                  "mechanic": "aula_vis_polinomio",
+                  "momento": 2,
+                  "linear": 4,
+                  "constante": 4,
+                  "plano": ["Zerar o divisor", "Calcular P(2)", "Ler o resto"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Só os números mudaram: 4x e 4. O atalho de trocar x por 2 ainda serve?",
+                    "opcoes": ["Serve", "Não: tem de dividir"]
+                  },
+                  "situacao": {
+                    "contexto": "Plano A: R$ 20 + R$ 5 por GB. Plano B: R$ 10 por GB. Com 4 GB, os dois dão R$ 40. Eles custam sempre igual?",
+                    "metodos": [
+                      "Sim: deram igual com 4 GB",
+                      "Escolher o plano que os amigos usam",
+                      "Testar outro valor, como 10 GB"
+                    ],
+                    "pergunta": "Por que 1 teste a mais já decide?",
+                    "razoes": [
+                      "\"Sempre igual\" exige bater em todo GB: 1 valor diferente já derruba.",
+                      "10 GB é o uso mais comum.",
+                      "Se as contas batem em 1 valor, batem em todos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_polinomio",
+                  "resto": 20,
+                  "registro": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é P(1), a soma dos coeficientes. Aqui x vale 2, não 1."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 era o resto de x³ + 2x + 5. Aqui as parcelas mudaram."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                        }
+                      ],
+                      "outro": "Troque x por 2 em cada parcela de x³ + 4x + 4 e some."
+                    }
+                  ],
+                  "explanation": "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Igual em 4 GB não é igual sempre: com 10 GB, A dá R$ 70 e B dá R$ 100.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se as contas batem sempre.",
+                      "É a mesma matemática da aula: com 10 GB, A = 70 e B = 100. Não custam sempre igual."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
+                      "O uso não importa: com 5 GB, A dá R$ 45 e B dá R$ 50, também diferentes.",
+                      "Não: batem em 4 GB, mas em 10 GB dão R$ 70 e R$ 100."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Qual é o resto de x³+4x+4 na divisão por x−2?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "20.0"
-              },
-              {
-                "id": "b",
-                "label": "21.0"
-              },
-              {
-                "id": "c",
-                "label": "22.0"
-              },
-              {
-                "id": "d",
-                "label": "23.0"
-              },
-              {
-                "id": "e",
-                "label": "24.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "Pelo teorema do resto, P(2)=8+8+4=20."
-          }
-        ]
-      }
+      "key": "video-40-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +320,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
@@ -168,20 +346,7 @@
         "version": 1,
         "blockIds": ["video-40-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

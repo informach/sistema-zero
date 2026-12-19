@@ -29,45 +29,295 @@
       "plannedVideo": "Título: Mapas e instruções\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 6."
     },
     {
-      "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2 caminhos até (1,1) e 2 depois: passam 4. São 6 ao todo; evitam 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Caminhos de (0,0) a (2,2), só → ou ↑. Primeiro, toque no ponto (1,1).",
+                "hints": [
+                  "Conte em dois trechos: até (1,1) e de (1,1) até a estrela. Depois junte."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 1,
+                  "direita": 2,
+                  "cima": 2,
+                  "passaPor": [1, 1],
+                  "somar": "2 + 2 dá 4 só por acaso. Com 3 trechos antes e 2 depois, somar daria 5, mas são 3 × 2 = 6.",
+                  "dados": [],
+                  "toque": [],
+                  "pontos": [],
+                  "registro": [1, 1, 1, 2, 2],
+                  "plano": ["Marcar (1,1)", "Passam por ele", "Total e evitam"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "De (0,0) a (2,2), só → ou ↑: todos os caminhos passam por (1,1)?",
+                    "opcoes": ["Todos passam", "Nem todos"]
+                  },
+                  "situacao": {
+                    "contexto": "Um entregador vai 2 quadras a leste e 2 ao norte, sem voltar. A esquina do meio está em obras. Quantos trajetos a evitam?",
+                    "metodos": [
+                      "Seguir o desvio que o aplicativo mostrar",
+                      "Total menos os que passam: 6 − 2 × 2",
+                      "Nenhum: todo trajeto cruza o meio"
+                    ],
+                    "pergunta": "O que garante que são 2 trajetos?",
+                    "razoes": [
+                      "Porque a obra fica bem no meio do caminho.",
+                      "Porque metade dos trajetos desvia.",
+                      "Cada trajeto passa ou não pela obra: 6 − 4 = 2, sem contar duas vezes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 1,
+                          "fala": "1 é só uma entrada. Ao (1,1) se chega por baixo e pela esquerda: some as duas."
+                        }
+                      ],
+                      "outro": "Some as duas entradas de (1,1): a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 1,
+                          "fala": "1 é só uma entrada. À estrela se chega por baixo e pela esquerda: some as duas."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 conta desde a partida. Aqui é só de (1,1) até a estrela: o (1,1) vale 1."
+                        }
+                      ],
+                      "outro": "Recomece em (1,1) com 1 e some as entradas da estrela."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é um trecho só. Cada um dos 2 trechos até (1,1) segue por 2 depois: 2 × 2."
+                        }
+                      ],
+                      "outro": "Multiplique: 2 trechos antes vezes 2 depois."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 são só os que passam por (1,1). O total conta também os caminhos pela borda."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "3 × 3 não conta caminhos: cada caminho chega por uma entrada só. Some."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da estrela: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "0 seria se todos passassem por (1,1). Há caminhos pela borda: →→↑↑ e ↑↑→→."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "6 + 4 conta duas vezes: os 4 já estão dentro dos 6. Tire: 6 − 4."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é o total. Tire os 4 que passam por (1,1)."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os que passam. Os que evitam são o resto: 6 − 4."
+                        }
+                      ],
+                      "outro": "Do total, tire os que passam por (1,1): 6 − 4."
+                    }
+                  ],
+                  "explanation": "Isso! Passam 4 por (1,1), de 6 caminhos: 2 evitam o ponto.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos trajetos evitam a esquina.",
+                      "É a mesma matemática da aula: 6 trajetos, 2 × 2 = 4 passam pela obra. Evitam 2.",
+                      "Nem todos cruzam o meio: pela borda, leste, leste, norte, norte desvia da obra."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A posição sozinha não conta trajetos. A conta é total menos os que passam: 6 − 4.",
+                      "Não é metade: dos 6, só 2 desviam. Com a obra em outra esquina, o número muda.",
+                      "Isso! Passam 4 por (1,1), de 6 caminhos: 2 evitam o ponto."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: marque partida, destino e os movimentos permitidos antes de contar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
+                "hints": [
+                  "Some o número de baixo com o da esquerda, linha por linha, até a estrela."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 2,
+                  "direita": 4,
+                  "cima": 2,
+                  "dados": [],
+                  "toque": [[1, 1], [2, 1], [3, 1], [4, 1]],
+                  "pontos": [[1, 2], [2, 2], [3, 2], [4, 2]],
+                  "registro": [2, 2, 2, 2],
+                  "plano": ["Somar as entradas", "Chegar à estrela"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Antes, 2 → e 2 ↑ davam 6 caminhos. Com 4 → e 2 ↑, quantos são?",
+                    "opcoes": ["Até 8", "Entre 9 e 12", "Mais de 12"]
+                  },
+                  "situacao": {
+                    "contexto": "Um time vai jogar 6 partidas. De quantas maneiras pode terminar com exatamente 2 vitórias e 4 derrotas, em qualquer ordem?",
+                    "metodos": [
+                      "Como na malha: 4 de um tipo e 2 do outro",
+                      "Multiplicar: 4 × 2 = 8",
+                      "Ver o resultado da temporada passada"
+                    ],
+                    "pergunta": "Por que dá para confiar em 15?",
+                    "razoes": [
+                      "Porque 6 partidas dão sempre 15 ordens.",
+                      "Porque o time costuma ganhar 1 em cada 3 jogos.",
+                      "Cada ordem é um caminho de 4 → e 2 ↑ na malha: são os 15 da aula."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "3 × 3 não conta caminhos: cada caminho chega por uma entrada. Some."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "4 × 6 não conta caminhos: cada caminho chega por uma entrada. Some."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é o tamanho de um caminho: 4 + 2 passos. Aqui é quantos caminhos."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é só uma entrada. Some as duas: a de baixo e a da esquerda."
+                        },
+                        {
+                          "valor": 50,
+                          "fala": "5 × 10 não conta caminhos: cada caminho chega por uma entrada. Some."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    }
+                  ],
+                  "explanation": "Isso! 15 caminhos de 6 passos chegam à estrela.",
+                  "previsao": 2,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: cada ordem é um caminho de 4 → e 2 ↑. São 15 maneiras.",
+                      "4 × 2 não conta as ordens: as 2 vitórias podem cair em 15 pares de jogos diferentes.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas ordens são possíveis."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não sempre: com 3 vitórias e 3 derrotas, as mesmas 6 partidas dão 20 ordens.",
+                      "Isso é o histórico do time, não a conta. A pergunta é quantas ordens existem.",
+                      "Isso! 15 caminhos de 6 passos chegam à estrela."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "16.0"
-              },
-              {
-                "id": "b",
-                "label": "17.0"
-              },
-              {
-                "id": "c",
-                "label": "18.0"
-              },
-              {
-                "id": "d",
-                "label": "19.0"
-              },
-              {
-                "id": "e",
-                "label": "15.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
-          }
-        ]
-      }
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +406,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
@@ -168,20 +432,7 @@
         "version": 1,
         "blockIds": ["video-6-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

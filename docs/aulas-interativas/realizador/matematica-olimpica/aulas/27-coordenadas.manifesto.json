@@ -29,45 +29,232 @@
       "plannedVideo": "Título: Coordenadas para argumentar\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-27-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: A = (0, 0) e B = (18, 24). 324 + 576 = 900, e 30 × 30 = 900: AB = 30.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6.",
+                "hints": ["Primeiro x: para a direita até 18. Depois y: para cima até 24."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 6,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A reta AB é menor que 18 + 24?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "situacao": {
+                    "contexto": "Na obra, uma escada vai do chão, a 1,8 m do muro, até o alto do muro, a 2,4 m. Qual é o comprimento da escada?",
+                    "metodos": [
+                      "Somar: 1,8 + 2,4 = 4,2 m",
+                      "Triângulo retângulo: somar os quadrados",
+                      "Pegar a escada que já está na obra"
+                    ],
+                    "pergunta": "O que garante que 3 m alcançam o alto do muro?",
+                    "razoes": [
+                      "Chão e muro fazem ângulo reto: 3,24 + 5,76 = 9 = 3 × 3.",
+                      "Porque 3 m fica entre 1,8 e 4,2.",
+                      "Medi o desenho da planta com a régua."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 900,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "18 + 24 soma os lados. Aqui some os quadrados: 324 + 576."
+                        },
+                        {
+                          "valor": 324,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 576,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados: 324 e 576."
+                    },
+                    {
+                      "certo": 30,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "Pela malha são 42. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 900,
+                          "fala": "900 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 42,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 42,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 30. A reta é mais curta que os 42 pela malha.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "4,2 m é o caminho pelo chão e pelo muro. A escada vai em linha reta: é mais curta.",
+                      "É a mesma matemática da aula: 1,8 × 1,8 + 2,4 × 2,4 = 9 = 3 × 3. Escada de 3 m.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o comprimento que alcança o alto."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! AB = 30. A reta é mais curta que os 42 pela malha.",
+                      "Ficar entre não basta: 3,5 m também fica, e 3,5 × 3,5 = 12,25, não 9.",
+                      "A planta pode ter escalas diferentes nos eixos. A conta dos quadrados garante."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: Pitágoras. Some os quadrados dos lados e ache o número que, vezes ele mesmo, dá a soma.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
+                "hints": [
+                  "Cada quadrado vale 8. Chegue a B; depois, que número vezes ele mesmo dá 1600?"
+                ],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 8,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Agora B = (24, 32). A distância AB vai ser…",
+                    "opcoes": ["Maior que 30", "Igual a 30", "Menor que 30"]
+                  },
+                  "situacao": {
+                    "contexto": "Um drone de entregas sai do depósito e voa em linha reta até um ponto 600 m a leste e 800 m ao norte. Quantos metros voa?",
+                    "metodos": [
+                      "Ver no aplicativo de mapa do celular",
+                      "Somar: 600 + 800 = 1.400 m",
+                      "Somar os quadrados e achar a raiz"
+                    ],
+                    "pergunta": "Por que dá para confiar em 1.000 m?",
+                    "razoes": [
+                      "Porque 1.000 é um número redondo.",
+                      "Leste e norte fazem ângulo reto: 360.000 + 640.000 = 1.000 × 1.000.",
+                      "Porque a reta é sempre a metade do caminho."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "Pela malha são 56. AB é a reta."
+                        },
+                        {
+                          "valor": 1600,
+                          "fala": "1600 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 56,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 40: 24 × 24 + 32 × 32 = 1600 = 40 × 40.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: o mapa mede ruas, e a pergunta é a linha reta.",
+                      "1.400 m é o caminho em L, pelas ruas. Em linha reta o drone voa menos.",
+                      "É a mesma matemática da aula: 600 × 600 + 800 × 800 = 1.000 × 1.000. Voa 1.000 m."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Redondo não prova: 1.200 também é, e 1.200 × 1.200 = 1.440.000, não 1.000.000.",
+                      "AB = 40: 24 × 24 + 32 × 32 = 1600 = 40 × 40.",
+                      "A metade de 1.400 é 700, e 700 × 700 = 490.000, não 1.000.000."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "42.0"
-              },
-              {
-                "id": "b",
-                "label": "43.0"
-              },
-              {
-                "id": "c",
-                "label": "44.0"
-              },
-              {
-                "id": "d",
-                "label": "40.0"
-              },
-              {
-                "id": "e",
-                "label": "41.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Pitágoras: raiz de 576+1024=40."
-          }
-        ]
-      }
+      "key": "video-27-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 27-coordenadas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +343,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
@@ -168,20 +369,7 @@
         "version": 1,
         "blockIds": ["video-27-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -29,45 +29,209 @@
       "plannedVideo": "Título: Montar e ver\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-3-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: três colunas de 2, 3 e 4, apoiadas na mesa. Somando as alturas: 9.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Três colunas de cubinhos, apoiadas na mesa. Quantos cubinhos há? Escolha uma vista.",
+                "hints": ["Toque em \"de frente\" e depois em cada coluna para contar."],
+                "config": {
+                  "mechanic": "aula_rea_vistas",
+                  "momento": 1,
+                  "alturas": [2, 3, 4],
+                  "parcelas": true,
+                  "plano": ["Ver de frente", "Contar as colunas", "Somar"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Olhando de cima, quantos quadrados você vai ver?",
+                    "opcoes": ["3", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "No depósito há 3 pilhas de caixas iguais, com 5, 7 e 6 caixas. Vistas de cima, aparecem só 3 tampas. Quantas caixas há?",
+                    "metodos": [
+                      "Contar as tampas que aparecem: 3",
+                      "Somar a altura de cada pilha",
+                      "Estimar pelo tamanho do depósito"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Porque de cima dá para ver tudo.",
+                      "Porque as pilhas estão em ordem de altura.",
+                      "Cada caixa está em uma pilha só: somar as pilhas conta todas, sem repetir."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_vistas",
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é o que se vê de cima: só os topos. Embaixo de cada topo há uma coluna."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é só a coluna mais alta. As outras também têm cubinhos."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Nem toda coluna tem 4: os tracejados não existem. Conte cada coluna como ela é."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "Multiplicar as alturas não conta cubinhos: cada cubinho está numa coluna só."
+                        }
+                      ],
+                      "outro": "Confira o registro: a soma das três alturas."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 3,
+                      "marca": "cima"
+                    },
+                    {
+                      "valor": 4,
+                      "marca": "alta"
+                    },
+                    {
+                      "valor": 12,
+                      "marca": "cheias"
+                    }
+                  ],
+                  "explanation": "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "3 são só os topos. Embaixo de cada tampa há uma pilha inteira.",
+                      "É a mesma matemática da aula: 5 + 7 + 6 = 18 caixas, cada pilha com sua altura.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede o número exato de caixas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "De cima só aparecem 3 tampas: as caixas de baixo ficam escondidas.",
+                      "A ordem não muda nada: em qualquer ordem, 5 + 7 + 6 = 18.",
+                      "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora colunas de 4, 5 e 6. Quantos cubinhos há ao todo? Use as vistas e o teclado.",
+                "hints": [
+                  "Uma vista sozinha pode esconder cubinhos. Qual vista mostra as alturas?"
+                ],
+                "config": {
+                  "mechanic": "aula_rea_vistas",
+                  "momento": 2,
+                  "alturas": [4, 5, 6],
+                  "parcelas": false,
+                  "plano": ["Ver de frente", "Somar as colunas"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Cada coluna ganhou 2 cubinhos. O total aumenta quanto?",
+                    "opcoes": ["2", "6", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma estante tem 4 prateleiras. De frente, aparecem 6 livros em cada uma, mas atrás de cada livro há outro. Quantos livros há?",
+                    "metodos": [
+                      "Contar a fileira da frente e somar a de trás",
+                      "Contar só o que aparece: 24",
+                      "Tirar uma foto da estante e contar"
+                    ],
+                    "pergunta": "O que garante os 48 livros?",
+                    "razoes": [
+                      "Porque estante cheia tem uns 50 livros.",
+                      "Cada livro da frente tem um escondido atrás: são 2 fileiras de 24.",
+                      "Porque 24 é par, e dá para dobrar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_vistas",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é o que se vê de cima: só os topos. Embaixo de cada topo há uma coluna."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é só a coluna mais alta. As outras também têm cubinhos."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Nem toda coluna tem 6: os tracejados não existem. Conte cada coluna como ela é."
+                        }
+                      ],
+                      "outro": "Olhe de frente e some a altura de cada coluna."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 3,
+                      "marca": "cima"
+                    },
+                    {
+                      "valor": 6,
+                      "marca": "alta"
+                    },
+                    {
+                      "valor": 18,
+                      "marca": "cheias"
+                    }
+                  ],
+                  "explanation": "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 4 × 6 = 24 na frente, mais 24 atrás. São 48 livros.",
+                      "24 é só a fileira da frente. Atrás de cada livro há outro, escondido.",
+                      "Faz sentido na vida, mas não responde: a foto de frente mostra só a primeira fileira."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Estimativa não prova: com 5 livros por prateleira, seriam 40.",
+                      "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                      "Ser par não tem a ver: o que dobra a conta é a fileira escondida atrás."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "18.0"
-              },
-              {
-                "id": "b",
-                "label": "19.0"
-              },
-              {
-                "id": "c",
-                "label": "15.0"
-              },
-              {
-                "id": "d",
-                "label": "16.0"
-              },
-              {
-                "id": "e",
-                "label": "17.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Somando as alturas: 4+5+6=15."
-          }
-        ]
-      }
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +320,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
@@ -168,20 +346,7 @@
         "version": 1,
         "blockIds": ["video-3-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

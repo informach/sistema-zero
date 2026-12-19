@@ -29,45 +29,194 @@
       "plannedVideo": "Título: Distribuições e limites\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-13-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
+                "hints": [
+                  "Espalhe: ponha nas caixas por igual, sem deixar 4 numa.",
+                  "Toque numa caixa para pôr a próxima peça."
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 1,
+                  "caixas": 2,
+                  "limite": 3,
+                  "pecas": 8,
+                  "lacunas": [1, 1],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças?",
+                    "opcoes": ["Bastam", "Precisa mais"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa gaveta escura há meias pretas e brancas, misturadas. Quantas meias tirar, sem olhar, para garantir 4 da mesma cor?",
+                    "metodos": [
+                      "Pior caso: 3 de cada cor, e mais 1",
+                      "Tirar 4: pode sair tudo da mesma cor",
+                      "Acender a luz e escolher"
+                    ],
+                    "pergunta": "O que garante 4 iguais com 7 meias?",
+                    "razoes": [
+                      "Na média, 7 meias dão 3,5 de cada cor.",
+                      "Com 6, ainda pode ser 3 e 3; a 7ª meia força uma cor a ter 4.",
+                      "Porque são só 2 cores."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "outro": "Conte as peças nas duas caixas: 3 e 3."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "Com 6 dá para não ter 4. Conte a peça a mais."
+                        }
+                      ],
+                      "outro": "Some a peça que fez 4: 6 mais 1."
+                    }
+                  ],
+                  "falas": [
+                    "Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.",
+                    "3 em cada: é o pior caso. Complete o registro: 3 + 3 é quanto?",
+                    "6 peças e ainda nenhuma caixa com 4. Ponha mais uma.",
+                    "Mais uma fez 4 numa caixa! Complete: 6 + 1 é quanto?"
+                  ],
+                  "explanation": "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 3 pretas e 3 brancas são 6 sem 4 iguais. A 7ª garante.",
+                      "Pode sair, mas não é garantido: 2 pretas e 2 brancas também são 4 meias.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas tirar sem olhar."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Média não garante: o pior caso com 6 é 3 e 3, e nenhuma cor chega a 4.",
+                      "Isso! No pior caso, 3 em cada: 6. Mais uma garante 4: 7.",
+                      "As 2 cores entram na conta, mas sozinhas não dão o 7: são 2 × 3 + 1."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para garantir, pense no pior caso: espalhe o máximo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                "hints": [
+                  "Encha todas as caixas por igual, uma de cada vez.",
+                  "Com todas com 3, o que faz a próxima peça?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_caixas",
+                  "momento": 2,
+                  "caixas": 4,
+                  "limite": 3,
+                  "pecas": 16,
+                  "lacunas": [2],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Com 4 caixas, precisa de 14 peças ou mais?",
+                    "opcoes": ["Menos de 14", "14 ou mais"]
+                  },
+                  "situacao": {
+                    "contexto": "Num grupo, cada pessoa nasceu numa das 4 estações do ano. Quantas pessoas garantem 4 nascidas na mesma estação?",
+                    "metodos": [
+                      "Fazer uma enquete no grupo",
+                      "4 pessoas por estação: 4 × 4 = 16",
+                      "Pior caso: 3 por estação, e mais 1"
+                    ],
+                    "pergunta": "Por que dá para confiar em 13?",
+                    "razoes": [
+                      "Com 12 pode haver 3 em cada estação; com 13, alguma passa de 3.",
+                      "Porque 13 é o dobro de 6, mais 1.",
+                      "Porque cada estação tem 3 meses."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_caixas",
+                  "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Com 12 todas ficam com 3."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "16 é 4 em todas. Basta uma caixa com 4."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é numa caixa só, se tiver sorte. Garantir é no pior caso."
+                        }
+                      ],
+                      "outro": "Conte as peças postas: o pior caso e mais uma."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                    "Todas com 3: é o pior caso. E a próxima peça?",
+                    "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
+                  ],
+                  "explanation": "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas pessoas garantem, em qualquer grupo.",
+                      "16 garante, mas não é o menor: com 13 já não dá para ter só 3 em cada estação.",
+                      "É a mesma matemática da aula: 3 × 4 = 12 ainda pode ter 3 em cada. A 13ª pessoa garante 4."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
+                      "É conta solta: 2 × 6 + 1 = 13 por acaso. O que conta é 4 estações × 3 + 1.",
+                      "Os meses não entram: com 6 estações seriam 6 × 3 + 1 = 19 pessoas."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "16.0"
-              },
-              {
-                "id": "b",
-                "label": "17.0"
-              },
-              {
-                "id": "c",
-                "label": "13.0"
-              },
-              {
-                "id": "d",
-                "label": "14.0"
-              },
-              {
-                "id": "e",
-                "label": "15.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro."
-          }
-        ]
-      }
+      "key": "video-13-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 13-gavetas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +305,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
@@ -168,20 +331,7 @@
         "version": 1,
         "blockIds": ["video-13-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

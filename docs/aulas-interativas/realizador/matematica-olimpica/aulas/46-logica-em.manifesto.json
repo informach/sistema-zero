@@ -29,6 +29,177 @@
       "plannedVideo": "Título: Argumentos válidos\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo triângulo.",
+                  "O cartão é um triângulo. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "A regra diz \"todo triângulo é listrado\". Pode existir um triângulo liso?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "No contrato, toda parcela paga depois do dia 10 tem multa de R$ 5. A parcela de março foi paga no dia 14. Ela tem multa?",
+                    "metodos": [
+                      "Lembrar se já pagou multa antes",
+                      "Nem toda parcela tem multa: então não",
+                      "Aplicar o \"toda\": 14 é depois do dia 10"
+                    ],
+                    "pergunta": "O que garante a multa?",
+                    "razoes": [
+                      "14 é maior que 10 e é par.",
+                      "\"Toda\" não deixa exceção: qualquer parcela paga depois do dia 10 entra.",
+                      "Quem atrasa uma vez sempre paga multa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: quem decide é a regra para esta parcela.",
+                      "Nem toda tem, mas a regra fala de toda parcela paga depois do dia 10. E 14 é depois.",
+                      "É a mesma lógica da aula: toda parcela depois do dia 10 tem multa, e 14 > 10. Tem multa de R$ 5."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Ser par não importa: paga no dia 13, ímpar, a parcela também teria multa.",
+                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "A regra é por parcela: uma outra paga no dia 8 não teria multa."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Se é triângulo, então é listrado. E \"se é listrado, então é triângulo\" também vale?",
+                    "opcoes": ["Vale também", "Não vale"]
+                  },
+                  "situacao": {
+                    "contexto": "O gerente diz: todos os 8 caixas aceitam cartão. Um cliente quer mostrar que ele está errado. O que basta mostrar?",
+                    "metodos": [
+                      "Achar 1 caixa que não aceita cartão",
+                      "Mostrar que nenhum caixa aceita cartão",
+                      "Juntar reclamações de outros clientes"
+                    ],
+                    "pergunta": "Por que 1 caixa basta?",
+                    "razoes": [
+                      "1 em 8 é pouco e não muda a média.",
+                      "\"Todos\" e \"nenhum\" são o contrário um do outro.",
+                      "Negar \"todos aceitam\" é dizer \"pelo menos 1 não aceita\"."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma lógica da aula: para negar \"todos\", basta 1 contraexemplo. Um caixa sem cartão.",
+                      "É mais do que precisa: com 7 aceitando e 1 não, o gerente já errou.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que derruba o \"todos\"."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não é média: \"todos\" cai com 1 caixa fora, seja em 8 ou em 100.",
+                      "Não são a negação: com 7 aceitando e 1 não, as duas frases são falsas.",
+                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-46-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 46-logica-em.roteiro.md, Parte 7."
     }
@@ -116,6 +287,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-46-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar argumentos com quantificadores e conectivos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

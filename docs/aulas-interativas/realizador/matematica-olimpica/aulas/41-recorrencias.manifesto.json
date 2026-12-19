@@ -29,45 +29,245 @@
       "plannedVideo": "Título: Sequências para decidir\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 6."
     },
     {
-      "key": "video-41-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a₁ = 1, a₂ = 3; depois a₃ = 4, a₄ = 7 e a₅ = 11.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "a₁ = 1 e a₂ = 3. Leve à máquina os dois termos que geram o próximo.",
+                "hints": ["Leve à máquina os dois termos logo antes do próximo."],
+                "config": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "momento": 1,
+                  "a1": 1,
+                  "a2": 3,
+                  "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Você tem a₁ e a₂. Quantas somas faltam para chegar ao a₅?",
+                    "opcoes": ["2", "3", "5"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma conta tem R$ 300 no mês 1. Todo mês entram R$ 150 e saem R$ 50 de tarifa. Qual é o saldo no mês 6?",
+                    "metodos": [
+                      "Olhar o extrato do ano passado",
+                      "Fazer 300 + 6 × 100 = R$ 900",
+                      "Somar 100 por mês: do mês 1 ao 6, 5 passos"
+                    ],
+                    "pergunta": "O que garante os R$ 800?",
+                    "razoes": [
+                      "Toda conta que cresce soma sempre o mesmo por mês.",
+                      "Cada mês vem do anterior + 100, e do mês 1 ao 6 há 5 passos.",
+                      "São R$ 100 somados 6 vezes, uma por mês."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "termos": [1, 3, 4, 7, 11],
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 junta os algarismos. A máquina soma os dois."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina: 1 + 3."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 1,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "34 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "43 junta os algarismos. A máquina soma os dois."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina: 3 + 4."
+                    },
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "A máquina soma, não subtrai."
+                        },
+                        {
+                          "valor": 47,
+                          "fala": "47 junta os algarismos. A máquina soma os dois."
+                        },
+                        {
+                          "valor": 74,
+                          "fala": "74 junta os algarismos. A máquina soma os dois."
+                        }
+                      ],
+                      "outro": "Some as duas entradas da máquina: 4 + 7."
+                    }
+                  ],
+                  "explanation": "Isso! a₃ = 4, a₄ = 7 e a₅ = 11.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: o saldo de agora vem da regra, mês a mês.",
+                      "Do mês 1 ao mês 6 são 5 passos, não 6: R$ 900 conta um mês a mais.",
+                      "É a mesma ideia da aula: cada mês vem do anterior + 100. São 5 passos: R$ 800."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Nem toda: com juros, cada mês soma mais que o anterior. Aqui a regra fixa é + 100.",
+                      "Isso! a₃ = 4, a₄ = 7 e a₅ = 11.",
+                      "6 vezes dá R$ 900: o mês 1 já começa com R$ 300, sem passo antes dele."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada termo é a soma dos dois anteriores.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a₁ = 1 e a₂ = 4, sem as entradas da máquina. Digite a₃, a₄ e a₅.",
+                "hints": ["Some os dois termos logo antes do próximo."],
+                "config": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "momento": 2,
+                  "a1": 1,
+                  "a2": 4,
+                  "plano": ["Gerar o a₃", "Gerar o a₄", "Gerar o a₅"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "O a₂ passou de 3 para 4. O a₅ também sobe só 1?",
+                    "opcoes": ["Sobe só 1", "Sobe mais que 1"]
+                  },
+                  "situacao": {
+                    "contexto": "Um vídeo teve 200 visualizações no dia 1. A cada dia, as visualizações do dia dobram. Quantas no dia 5?",
+                    "metodos": [
+                      "Seguir a regra: 400, 800, 1.600, 3.200",
+                      "Somar 200 por dia: 200 + 4 × 200",
+                      "Ver quanto vídeos parecidos tiveram"
+                    ],
+                    "pergunta": "O que garante as 3.200?",
+                    "razoes": [
+                      "Cada dia é o dobro do anterior, e do dia 1 ao 5 há 4 dobras.",
+                      "Todo número que cresce aumenta sempre do mesmo tanto.",
+                      "São 5 dias, então são 5 dobras."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_recorrencia",
+                  "termos": [1, 4, 5, 9, 14],
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 = 4 + 4: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 = 4 − 1: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₃."
+                    },
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 = 5 + 5: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 = 5 + 1: pulou o a₂. Use os dois termos logo antes do a₄."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 = 5 − 4: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₄."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 18,
+                          "fala": "18 = 9 + 9: somou o último com ele mesmo. A regra soma os dois anteriores."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 = 9 + 4: pulou o a₃. Use os dois termos logo antes do a₅."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 = 9 − 5: a regra soma, não subtrai."
+                        }
+                      ],
+                      "outro": "Some os dois termos logo antes do a₅."
+                    }
+                  ],
+                  "explanation": "a₅ = 14: a sequência é 1, 4, 5, 9, 14.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma ideia da aula: cada dia vem do anterior pela regra. Do dia 1 ao 5, 4 dobras: 3.200.",
+                      "Isso trata como PA. A regra dobra: o aumento cresce a cada dia, não é sempre 200.",
+                      "Faz sentido na vida, mas não responde: a resposta sai da regra, dia a dia."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "a₅ = 14: a sequência é 1, 4, 5, 9, 14.",
+                      "Não aqui: de 200 para 400 sobe 200; de 1.600 para 3.200 sobe 1.600.",
+                      "5 dobras dariam 6.400: o dia 1 já tem 200, sem dobra antes dele."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma sequência tem a1=1, a2=4; depois cada termo é a soma dos dois anteriores. Qual é a5?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15.0"
-              },
-              {
-                "id": "b",
-                "label": "16.0"
-              },
-              {
-                "id": "c",
-                "label": "17.0"
-              },
-              {
-                "id": "d",
-                "label": "18.0"
-              },
-              {
-                "id": "e",
-                "label": "14.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "a3=5; a4=9; a5=14."
-          }
-        ]
-      }
+      "key": "video-41-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 41-recorrencias.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +356,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar sequências definidas pelo próximo passo, conferindo condições e resultado.",
@@ -168,20 +382,7 @@
         "version": 1,
         "blockIds": ["video-41-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

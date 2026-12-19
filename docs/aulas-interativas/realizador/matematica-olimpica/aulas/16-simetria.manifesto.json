@@ -29,45 +29,185 @@
       "plannedVideo": "Título: Compor transformações\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 6."
     },
     {
-      "key": "video-16-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a cada passo, a roda avança um quarto de volta. Depois de 12 passos, tire as voltas de 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A roda gira um quarto de volta a cada passo. Dê 12 passos com o botão +1 quarto.",
+                "hints": ["Gire de quarto em quarto. A cada 4 passos, a seta volta para cima."],
+                "config": {
+                  "mechanic": "aula_rea_giros",
+                  "momento": 1,
+                  "passos": 12,
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "12 quartos de volta. A seta termina na posição do início?",
+                    "opcoes": ["Na mesma posição", "Em outra posição"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de 4 dias se repete: manhã, tarde, noite, folga. Hoje é manhã. Daqui a 12 dias, qual será o turno?",
+                    "metodos": [
+                      "Perguntar à chefia qual é o turno",
+                      "Dividir 12 por 4 e olhar o resto: 0",
+                      "Fazer 12 ÷ 4 = 3 e ir ao 3º turno: noite"
+                    ],
+                    "pergunta": "Por que o resto decide o turno?",
+                    "razoes": [
+                      "Porque 12 é um número par.",
+                      "Porque a escala sempre começa de manhã.",
+                      "A cada 4 dias a escala volta à manhã: as voltas inteiras não mudam o turno."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_giros",
+                  "resto": 0,
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os passos. Cada 4 passos fazem uma volta."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os quartos de uma volta. Conte as voltas."
+                        }
+                      ],
+                      "outro": "Conte os grupos de 4 passos: cada grupo é uma volta."
+                    },
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos fecham mais uma volta. Sobra algum passo?"
+                        }
+                      ],
+                      "outro": "Olhe os grupos: depois de 3 voltas, sobra algum passo?"
+                    }
+                  ],
+                  "explanation": "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a escala que se repete já dá o turno pela conta.",
+                      "É a mesma matemática da aula: 12 = 3 × 4 + 0. Resto 0: volta ao início, manhã.",
+                      "3 são as voltas inteiras da escala. Quem diz o turno é o que sobra delas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "14 também é par, e daqui a 14 dias é noite, não manhã: resto 2.",
+                      "Começar de manhã é só o ponto de partida: daqui a 13 dias é tarde, não manhã.",
+                      "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: quatro quartos de volta completam uma volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 14 passos. Gire a roda; o +1 volta já está liberado.",
+                "hints": ["Tire as voltas de 4. Quantos passos ficam fora delas?"],
+                "config": {
+                  "mechanic": "aula_rea_giros",
+                  "momento": 2,
+                  "passos": 14,
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora são 14 passos, 2 a mais. Para onde a seta vai apontar?",
+                    "opcoes": ["Para cima", "Para baixo", "Para a direita"]
+                  },
+                  "situacao": {
+                    "contexto": "Hoje é segunda-feira e uma parcela vence daqui a 30 dias. Em que dia da semana ela vence?",
+                    "metodos": [
+                      "Fazer 30 ÷ 7 e usar o 4: sexta-feira",
+                      "Ver a data no aplicativo do banco",
+                      "Tirar as semanas inteiras e contar o resto"
+                    ],
+                    "pergunta": "Por que tirar as semanas inteiras funciona?",
+                    "razoes": [
+                      "Porque todo mês tem 30 dias.",
+                      "A cada 7 dias o dia da semana se repete: só os 2 dias que sobram mudam o dia.",
+                      "Porque 30 é um número par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_giros",
+                  "resto": 2,
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as voltas inteiras. A pergunta é o que sobra."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos já fecham uma volta. Conte o que sobra."
+                        }
+                      ],
+                      "outro": "Tire as voltas de 4. Conte os passos que ficam fora delas."
+                    }
+                  ],
+                  "explanation": "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "4 são as semanas inteiras. O dia da semana vem do que sobra delas.",
+                      "Faz sentido na vida, mas não responde: a conta dos dias já dá o dia da semana.",
+                      "É a mesma matemática da aula: 30 = 4 × 7 + 2. Segunda mais 2 dias: quarta-feira."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Nem todo mês tem 30 dias, e a conta nem usa o mês: usa 30 dias a partir de hoje.",
+                      "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos.",
+                      "Ser par não decide: daqui a 28 dias, que é par, cai numa segunda, não numa quarta."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "3.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "2.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Reduza 14 módulo quatro: resto 2."
-          }
-        ]
-      }
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +296,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
@@ -168,20 +322,7 @@
         "version": 1,
         "blockIds": ["video-16-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
