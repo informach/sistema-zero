@@ -16,7 +16,6 @@ import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { ArqStats, ArqTile, arqCor } from './arquiteto/arquiteto-parts'
 import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
-import { useFocusMode } from './focus-mode'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
@@ -33,6 +32,7 @@ import {
 } from './nav'
 import { RecadosBell } from './recados-bell'
 import { StreakWidget } from './streak-widget'
+import { useNavigationFocus } from './use-navigation-focus'
 import { UserMenu } from './user-menu'
 
 // A régua de "que item acende" mora no `nav.ts`, junto do mapa; fica exportada daqui
@@ -344,7 +344,7 @@ export function AppSidebar({
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
   // página de aula + desktop; ver focus-mode.tsx). Colapsa a barra no lugar.
-  const { navCollapsed, galleryNav } = useFocusMode()
+  const { navCollapsed, galleryNav } = useNavigationFocus()
   // Qual grupo está aberto. `null` = segue a PÁGINA (decisão da dona): entrar no Estúdio
   // já deixa o Criar aberto, e o Pinta a um clique. Um clique em outro grupo o abre só
   // até a próxima navegação, quando o menu volta a refletir onde a criança está.
