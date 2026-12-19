@@ -1,5 +1,5 @@
 import { M } from './arquiteto-intermediario-calculos'
-import nativeRI from './realizador-intermediario-pratica.json'
+import midQuestions from './realizador-intermediario-pratica.json'
 export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e8d;background:#edf4ff;border-radius:16px;border:1px solid #b5cdfb;padding:11px 14px;line-height:1.3;font-size:16px}
 .riMini,.riCompare>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .riMini b{flex-basis:100%}
@@ -127,6 +127,7 @@ export function mountStudy({
   safeV,
   persist,
   saveTextVI,
+  advanced,
   getFair,
   calcV,
   localOK,
@@ -137,50 +138,53 @@ export function mountStudy({
   const vocab = [null, ...games.map((g) => g.words)],
     vd = $('library')
   const range = (k) => Array.from({ length: k }, (_, j) => j)
-  const practiceTips = [
-    'O que cada pessoa poderia fazer se a venda e a compra ocorressem em momentos diferentes?',
-    'Compare o serviço de pagamento com a proteção contra um risco.',
-    'Que consequência ficar sem a bicicleta teria para cada pessoa?',
-    'Comece com o que entrou, desconte a saída e some a última entrada.',
-    'Inclua a entrega em cada total. Subtraia o menor total do maior.',
-    'Desconte o que já existe. Divida o que falta pelo valor de uma rodada e verifique se precisa de mais uma.',
-    'Divida a coleção em dois grupos iguais.',
-    'Calcule o aumento primeiro. Sobre qual preço incide o desconto?',
-    'Calcule os juros de um período sobre o capital inicial. Some ao capital os juros de todos os períodos.',
-    'Depois de cada período, use o novo saldo como base do seguinte.',
-    'Multiplique o número de prestações pelo valor de cada uma e compare com o preço à vista.',
-    'Compare o crescimento da quantia disponível com o dos preços no mesmo intervalo.',
-    'Separe uma decisão de juros de uma medição dos preços.',
-    'A produção total mostra como a renda é distribuída?',
-    'Identifique a origem de cada valor que entrou na caixa.',
-    'Compare a data de uso com a primeira data em que o dinheiro estará disponível.',
-    'Separe a regra contratada do valor futuro do indicador.',
-    'Converta o percentual da referência em um fator e multiplique pelo rendimento da referência.',
-    'Confira separadamente a data de saque e o aniversário do depósito.',
-    'Observe por quantos anos cada título organiza pagamentos.',
-    'Há uma dívida a devolver ou uma parte da empresa a compartilhar?',
-    'Veja qual produto foi emitido e por quem. A vitrine do aplicativo é só o canal.',
-    'Some a venda e a distribuição. Desconte o que foi pago no início.',
-    'Procure a estratégia que tenta reproduzir a composição de um índice.',
-    'Divida o fator de crescimento do saldo pelo da cesta. O resultado é maior ou menor que 1?',
-    'Para voltar um período, divida pelo fator de crescimento. Repita até chegar a hoje.',
-    'Some todos os custos obrigatórios para o mesmo prazo de uso.',
-    'Identifique se a pergunta inclui ou exclui o capital inicial.',
-    'Confira o setor de cada operação antes de escolher o órgão responsável.',
-    'Qual indicador acompanha os preços ao consumidor?',
-    'Procure a regra que informa quando o rendimento é creditado.',
-    'Compare uma regra de taxa fixa com uma regra atrelada ao desempenho de um indicador.',
-    'Converta cada prazo em meses para comparar o número de pagamentos.',
-    'Procure as condições de disponibilidade do serviço nos horários de manutenção.',
-    'Compare emprestar a um emissor com ser dono de um imóvel.',
-    'Identifique o tipo de instituição emissora antes de comparar os depósitos.',
-    'O mesmo aplicativo oferece ativos distintos. Confira o tipo de cada um.',
-    'Investigue a composição da carteira de cada fundo.',
-    'Compare os ativos dos índices que os fundos acompanham.',
-    'Além da venda, o investidor recebeu outros valores durante o período?',
-    'Use 70% como fator decimal e mantenha a unidade anual.',
-    'Some os créditos elegíveis do mesmo conglomerado e compare com o teto informado.',
-  ]
+  const nativeRI = advanced?.nativeRI ?? midQuestions
+  const practiceTips = advanced
+    ? games.map((g) => g.rounds[2].h)
+    : [
+        'O que cada pessoa poderia fazer se a venda e a compra ocorressem em momentos diferentes?',
+        'Compare o serviço de pagamento com a proteção contra um risco.',
+        'Que consequência ficar sem a bicicleta teria para cada pessoa?',
+        'Comece com o que entrou, desconte a saída e some a última entrada.',
+        'Inclua a entrega em cada total. Subtraia o menor total do maior.',
+        'Desconte o que já existe. Divida o que falta pelo valor de uma rodada e verifique se precisa de mais uma.',
+        'Divida a coleção em dois grupos iguais.',
+        'Calcule o aumento primeiro. Sobre qual preço incide o desconto?',
+        'Calcule os juros de um período sobre o capital inicial. Some ao capital os juros de todos os períodos.',
+        'Depois de cada período, use o novo saldo como base do seguinte.',
+        'Multiplique o número de prestações pelo valor de cada uma e compare com o preço à vista.',
+        'Compare o crescimento da quantia disponível com o dos preços no mesmo intervalo.',
+        'Separe uma decisão de juros de uma medição dos preços.',
+        'A produção total mostra como a renda é distribuída?',
+        'Identifique a origem de cada valor que entrou na caixa.',
+        'Compare a data de uso com a primeira data em que o dinheiro estará disponível.',
+        'Separe a regra contratada do valor futuro do indicador.',
+        'Converta o percentual da referência em um fator e multiplique pelo rendimento da referência.',
+        'Confira separadamente a data de saque e o aniversário do depósito.',
+        'Observe por quantos anos cada título organiza pagamentos.',
+        'Há uma dívida a devolver ou uma parte da empresa a compartilhar?',
+        'Veja qual produto foi emitido e por quem. A vitrine do aplicativo é só o canal.',
+        'Some a venda e a distribuição. Desconte o que foi pago no início.',
+        'Procure a estratégia que tenta reproduzir a composição de um índice.',
+        'Divida o fator de crescimento do saldo pelo da cesta. O resultado é maior ou menor que 1?',
+        'Para voltar um período, divida pelo fator de crescimento. Repita até chegar a hoje.',
+        'Some todos os custos obrigatórios para o mesmo prazo de uso.',
+        'Identifique se a pergunta inclui ou exclui o capital inicial.',
+        'Confira o setor de cada operação antes de escolher o órgão responsável.',
+        'Qual indicador acompanha os preços ao consumidor?',
+        'Procure a regra que informa quando o rendimento é creditado.',
+        'Compare uma regra de taxa fixa com uma regra atrelada ao desempenho de um indicador.',
+        'Converta cada prazo em meses para comparar o número de pagamentos.',
+        'Procure as condições de disponibilidade do serviço nos horários de manutenção.',
+        'Compare emprestar a um emissor com ser dono de um imóvel.',
+        'Identifique o tipo de instituição emissora antes de comparar os depósitos.',
+        'O mesmo aplicativo oferece ativos distintos. Confira o tipo de cada um.',
+        'Investigue a composição da carteira de cada fundo.',
+        'Compare os ativos dos índices que os fundos acompanham.',
+        'Além da venda, o investidor recebeu outros valores durante o período?',
+        'Use 70% como fator decimal e mantenha a unidade anual.',
+        'Some os créditos elegíveis do mesmo conglomerado e compare com o teto informado.',
+      ]
   const routesRI = [
     [
       'wallet',
@@ -207,8 +211,10 @@ export function mountStudy({
       [10, 18, 25, 45],
     ],
   ]
-  const pathsR = routesRI
-  const reviewIds = [1, 4, 5, 6, 8, 9, 10, 11, 12, 27, 15, 16, 17, 18, 20, 35, 41, 42, 23, 39]
+  const pathsR = advanced?.routesRI ?? routesRI
+  const reviewIds = advanced?.reviewIds ?? [
+    1, 4, 5, 6, 8, 9, 10, 11, 12, 27, 15, 16, 17, 18, 20, 35, 41, 42, 23, 39,
+  ]
   const topicsRI = [
     ['Finanças básicas', 0, 10],
     ['Renda fixa', 10, 18],
@@ -258,11 +264,11 @@ export function mountStudy({
             .join('') +
           '</div><small>' +
           (closed.length - second.length) +
-          ' na primeira tentativa · ' +
+          ' de primeira · ' +
           second.length +
-          ' após revisão · ' +
+          ' após rever · ' +
           (ids.length - closed.length) +
-          ' por resolver</small></section>'
+          ' por fazer</small></section>'
         )
       })
       .join('')
@@ -274,14 +280,15 @@ export function mountStudy({
         '</div></details>'
       : ''
     vOpen(
-      'project',
+      advanced ? 'project revisionRA' : 'project',
       'Revisão de 20 questões',
       head +
-        '<p>Resolva no seu ritmo. A revisão fica separada das estrelas do mapa.</p>' +
+        '<p>A revisão não altera as estrelas do mapa.</p>' +
         parts +
         again +
         '<div class="vFoot">' +
         btn('bankRI', 'Prática por tema') +
+        (advanced ? btn('transfers', 'Novos casos') : '') +
         (done || redo.length ? btn('resetRI', 'Refazer revisão') : '') +
         (next
           ? btn('quizRI:' + next, book.reviewAt ? 'Continuar' : 'Começar', 'primary')
@@ -474,6 +481,7 @@ export function mountStudy({
       send = vd.querySelector('[data-do=verifyRI]'),
       input = $('answerRI'),
       buttons = [...vd.querySelectorAll('.quizVA button')]
+    if (input && !writing) advanced?.calcRA(reply, input)
     function mark() {
       for (const [i, b] of buttons.entries()) {
         b.classList.toggle('active', record.answer === i)
@@ -539,7 +547,10 @@ export function mountStudy({
       buttons.forEach((b) => {
         b.disabled = true
       })
-      if (input && !writing) input.readOnly = true
+      if (input && !writing) {
+        input.readOnly = true
+        vd.querySelector('.calcRA')?.remove()
+      }
       reply.className = 'good'
       reply.innerHTML = writing
         ? '<b>Para comparar com sua resposta</b><p>' +
@@ -739,7 +750,17 @@ export function mountStudy({
     else if (a === 'confirmClear') {
       bankState = { term: '', filter: 'all', anchor: 0 }
       book.entries = {}
-      for (const k of ['fair', 'practice', 'reviewAt', 'route', 'returnGoal']) delete book[k]
+      for (const k of [
+        'film',
+        'extra',
+        'application',
+        'fair',
+        'practice',
+        'reviewAt',
+        'route',
+        'returnGoal',
+      ])
+        delete book[k]
       persist()
       vd.close()
       menu()
@@ -780,7 +801,7 @@ export function mountStudy({
           btn('notesVI', ico('BookOpen') + ' Meus registros') +
           (pathsR[book.route] ? btn('freeR', 'Sair do percurso') : '') +
           btn('finder', ico('Search') + ' Buscar no mapa') +
-          btn('projects', 'Feira do bairro', 'primary') +
+          btn('projects', advanced ? 'Mostra de cinema' : 'Feira do bairro', 'primary') +
           '</div><small>' +
           (localOK()
             ? 'O projeto, a prática e os textos do caderno ficam nesta aba. Baixe uma cópia antes de fechar.'
@@ -1036,6 +1057,7 @@ export function mountStudy({
     persist()
   }
   return {
+    readValueRI,
     actRI,
     routeNext,
     navigate,

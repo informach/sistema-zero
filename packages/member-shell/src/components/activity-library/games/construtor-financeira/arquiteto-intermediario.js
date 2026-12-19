@@ -1,6 +1,7 @@
 import {
   arquitetoAdvancedGames,
   arquitetoIntermediateGames,
+  realizadorAdvancedGames,
   realizadorIntermediateGames,
   visionarioAdvancedGames,
   visionarioIntermediateGames,
@@ -13,6 +14,7 @@ import {
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
 import { realizadorStyles } from './realizador'
+import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { mountStudy, stylesRI } from './realizador-intermediario'
 import adultCases from './realizador-intermediario-cenarios.json'
 import { mountEvidence } from './realizador-intermediario-evidencias'
@@ -157,21 +159,24 @@ const styles = `
 `
 // As duas edições compartilham o tabuleiro, o caderno, o áudio e o ciclo de tentativas.
 export function mountInvestigation(element, host, images, baseStyles, escapeText) {
-  const realizador = host.tier === 'realizador-intermediario'
+  const adultAdvanced = host.tier === 'realizador-avancado'
+  const realizador = adultAdvanced || host.tier === 'realizador-intermediario'
   const practice = realizador ? adultCases : defaultCases
-  const visionAdvanced = host.tier === 'visionario-avancado'
+  const visionAdvanced = adultAdvanced || host.tier === 'visionario-avancado'
   const advanced = visionAdvanced || host.tier === 'arquiteto-avancado'
   const vision = realizador || visionAdvanced || host.tier === 'visionario-intermediario'
   let bonus = false
-  const games = realizador
-    ? realizadorIntermediateGames
-    : visionAdvanced
-      ? visionarioAdvancedGames
-      : vision
-        ? visionarioIntermediateGames
-        : advanced
-          ? arquitetoAdvancedGames
-          : arquitetoIntermediateGames
+  const games = adultAdvanced
+    ? realizadorAdvancedGames
+    : realizador
+      ? realizadorIntermediateGames
+      : visionAdvanced
+        ? visionarioAdvancedGames
+        : vision
+          ? visionarioIntermediateGames
+          : advanced
+            ? arquitetoAdvancedGames
+            : arquitetoIntermediateGames
   const DATA = games.map((g) => [g.title, g.img, g.words[0], g.original, g.skill])
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]
@@ -180,6 +185,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     ...images,
     ...Object.fromEntries(
       Object.entries({
+        cinemaRA:
+          '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round"><rect fill="#2765eb" x="12" y="40" width="96" height="62" rx="9"/><path fill="#fff" d="M12 40h96v16H12z"/><path fill="#193256" d="M22 40h16L25 56H12zM52 40h16L55 56H39zM82 40h16L85 56H69z"/><g transform="rotate(-14 12 40)"><rect fill="#fff" x="12" y="24" width="96" height="16" rx="3"/><path fill="#193256" d="M12 24h16l10 16H22zM42 24h16l10 16H52zM72 24h16l10 16H82z"/></g><path d="M50 65l24 13-24 14z" fill="#ffca2c" stroke="#102350"/></svg>',
         gamepad:
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#121e37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#7964ff" d="M18 33 Q25 18 43 25 Q60 31 78 25 Q98 20 104 40 L114 83 Q113 103 98 98 L77 80 H43 L22 98 Q1 101 7 76Z"/><path fill="#f5fafc" stroke-width="3" d="M26 44h9v-9h10v9h9v10h-9v9H35v-9h-9Z"/><circle cx="76" cy="54" r="7" fill="#ffca34"/><circle cx="93" cy="40" r="7" fill="#f9749c"/></svg>',
         novel:
@@ -194,7 +201,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     baseStyles +
     styles +
     (visionAdvanced
-      ? advancedStyles + visionStyles + stylesVI + stylesVA
+      ? advancedStyles +
+        visionStyles +
+        stylesVI +
+        stylesVA +
+        (adultAdvanced ? realizadorStyles + stylesRI + stylesRA : '')
       : vision
         ? visionStyles + stylesVI + (realizador ? realizadorStyles + stylesRI : '')
         : advanced
@@ -284,6 +295,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     d.scrollTop = 0
   }
   function syncProof() {
+    if (adultAdvanced) return notebook.adult.syncProof()
     if (visionAdvanced) {
       const out = $('proofResult')
       if (!out) return
@@ -342,6 +354,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     announceRead('Teste registrado no caderno.')
   }
   function comparePanel() {
+    if (adultAdvanced && r === 2) return notebook.adult.comparePanel()
     if (realizador && r === 2) return proof.comparePanel()
     const entry = logbook(),
       d = $('library')
@@ -984,13 +997,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = realizador
-    ? 'Educação Financeira · Realizador · Intermediário'
-    : visionAdvanced
-      ? 'Educação Financeira · Visionário · Avançado'
-      : vision
-        ? 'Educação Financeira · Visionário · Intermediário'
-        : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
+  const band = adultAdvanced
+    ? 'Educação Financeira · Realizador · Avançado'
+    : realizador
+      ? 'Educação Financeira · Realizador · Intermediário'
+      : visionAdvanced
+        ? 'Educação Financeira · Visionário · Avançado'
+        : vision
+          ? 'Educação Financeira · Visionário · Intermediário'
+          : 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
   const groups = [
     [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
@@ -1013,6 +1028,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     range = (k) => Array.from({ length: k }, (_, i) => i),
     range3 = range(3)
   function forwardMsg() {
+    if (adultAdvanced && r === 2)
+      return logbook().verified
+        ? 'Agora escolha a conclusão que os dados sustentam.'
+        : 'Agora, teste sua conclusão com uma mudança.'
     if (realizador && r === 2)
       return proof.readyRI()
         ? 'Agora escolha a conclusão que os dados sustentam.'
@@ -1119,8 +1138,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       reason,
       ...(r === 1 && entry.guess ? { guess: entry.guess } : {}),
       ...(n === 22 ? { audit: entry.audit, opened: entry.opened } : {}),
-      ...(realizador && r === 2 ? { investigation: proof.mask() } : {}),
-      ...(visionAdvanced && r === 2 && entry.verified
+      ...(realizador && r === 2
+        ? {
+            investigation: adultAdvanced
+              ? Number(!!entry.previousCase) + 2 * Number(!!entry.savedCase)
+              : proof.mask(),
+          }
+        : {}),
+      ...(!adultAdvanced && visionAdvanced && r === 2 && entry.verified
         ? { investigation: entry.investigation }
         : {}),
       trials: entry.trials.map((t) => [...t]),
@@ -1184,7 +1209,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function noteKey() {
     return (
       (realizador
-        ? 'zero.realizador.intermediario.rodada.'
+        ? adultAdvanced
+          ? 'zero.realizador.avancado.rodada.'
+          : 'zero.realizador.intermediario.rodada.'
         : visionAdvanced
           ? 'zero.visionario.avancado.rodada.'
           : vision
@@ -1333,7 +1360,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
               ? btn('goalsR', ico('Compass') + 'Por objetivo') +
                 btn('reviewRI', ico('Target') + 'Revisão')
               : '') +
-            (visionAdvanced
+            (!adultAdvanced && visionAdvanced
               ? btn(
                   'reviewVA',
                   ico('Target') + 'Revisão',
@@ -1369,7 +1396,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       n,
       r,
       visionAdvanced
-        ? (id, level, x, y) => calculateAdvanced(id, level, x, y, true)
+        ? (id, level, x, y) =>
+            calculateAdvanced(id, level, x, y, true, games[id - 1].rounds[level].visual.opening)
         : advanced
           ? calculateAdvanced
           : undefined,
@@ -1393,7 +1421,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           entry.previousVerified = false
           entry.verified = false
         }
-        if (realizador) entry.pairs = structuredClone(info.pairs)
+        if (realizador && !adultAdvanced) entry.pairs = structuredClone(info.pairs)
         entry.text = info.text
         entry.alternateText = info.alternateText
         entry.savedOn = info.savedOn
@@ -1402,11 +1430,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         entry.previousCase = info.previousCase
       }
     }
+    if (adultAdvanced && r === 2) notebook.adult.restore(prev?.play?.investigation ?? 0)
     entry.pin = false
     if (prev) {
       const p = prev.play
-      if (realizador && r === 2 && p.investigation) proof.restore(p.investigation)
-      if (visionAdvanced && r === 2 && p.investigation === investigationIndex(n)) {
+      if (proof && r === 2 && p.investigation) proof.restore(p.investigation)
+      if (
+        !adultAdvanced &&
+        visionAdvanced &&
+        r === 2 &&
+        p.investigation === investigationIndex(n)
+      ) {
         entry.investigation = p.investigation
         entry.verified = true
         entry.previousVerified = !!(entry.previousCase && notebook.read(key())?.previousVerified)
@@ -1534,6 +1568,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       '</div><div class="wordActions single">' +
       btn('close', 'Voltar à atividade', 'primary') +
       '</div>'
+    if (adultAdvanced) notebook.adult.calcRA($('library').querySelector('.wordActions'))
     $('library').setAttribute('aria-label', caption)
     $('library').showModal()
     $('library').scrollTop = 0
@@ -1659,7 +1694,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function extraChart(x, y, a, b, bars) {
     if (m.series) return seriesView(x, y)
     if (advanced)
-      return advancedChart(n, r, x, y, a, b, bars, { btn, title, pr, ico, pic, range, strip })
+      return advancedChart(n, r, x, y, a, b, bars, {
+        btn,
+        title,
+        pr,
+        ico,
+        pic,
+        range,
+        strip,
+        exchange: adultAdvanced && demo ? stage : null,
+      })
     if (n === 1) {
       const t = m.start + x * 18 + y * 6,
         ok = r ? x + y <= 3 && t >= m.price + 6 : t === m.price,
@@ -1801,6 +1845,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function labView() {
     const [x, y] = m.values(S)
     let [out, desc, a, b] = m.read(S)
+    if (adultAdvanced && demo && n === 1) {
+      const gap = (r ? 60 : 30) - 10 * x - 20 * y
+      desc =
+        x +
+        y +
+        (x + y === 1 ? ' nota' : ' notas') +
+        ' · ' +
+        (gap ? 'Faltam ' + M(gap) : 'Valor exato')
+    }
     if (!advanced && n === 1 && r === 1 && x + y > 3)
       out = 'Revise a venda de ' + (x + y - 3) + (x + y === 4 ? ' item' : ' itens')
     const cash = m.money
@@ -2227,7 +2280,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${text}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
  <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.turn ? casesCard(true) : wonNow && r === 2 ? summary() : board}</div>
- <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (m.turn ? 'Decisão' : realizador ? (proof.gateRI() ? 'Investigar' : 'Justificar') : 'E se…') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (m.turn ? 'Decisão' : realizador ? (proof?.gateRI() || (adultAdvanced && !logbook().verified) ? 'Investigar' : 'Justificar') : 'E se…') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
  ${
    demo
@@ -2327,17 +2380,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       )
     if (vision && wonNow) {
       const row = side.querySelector('button[data-do=map]')
-      if (realizador && r < 2 && n <= 42)
-        row.insertAdjacentHTML(
-          'beforebegin',
-          btn('practiceRI:' + n + ':' + r, 'Prática do tema', 'example'),
-        )
       row.insertAdjacentHTML(
         'beforebegin',
         (r === 2
           ? btn(
               'other',
-              ico('RotateCcw') + (bonus ? ' Resultado original' : ' Outro cenário'),
+              adultAdvanced
+                ? ico('Search') + ' Prática extra'
+                : ico('RotateCcw') + (bonus ? ' Resultado original' : ' Outro cenário'),
               'example',
             )
           : '') +
@@ -2355,7 +2405,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       $('check').hidden = false
       $('check').innerHTML = ico('Search') + ' Comparar dados'
       $('check').setAttribute('data-pair', '')
-    } else if (realizador && isWhy && r === 2) {
+    } else if (proof && isWhy && r === 2) {
       if (innerWidth < 741)
         $('work').innerHTML =
           '<details class="caseR"><summary>Dados iniciais</summary>' +
@@ -2498,8 +2548,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('play').scrollTop = 0
     if (phase === 'win') $('play').querySelector('[data-do=next]')?.focus({ preventScroll: true })
     if (phase === 'why' && type === 'ok') {
-      if (proof?.gateRI()) $('check').focus({ preventScroll: true })
-      root.querySelector('.choices button')?.focus({ preventScroll: true })
+      if (proof?.gateRI())
+        $('check')
+          .focus({ preventScroll: true })(
+            root.querySelector('.choices:not([hidden]) button') || $('check'),
+          )
+          ?.focus({ preventScroll: true })
       if (innerWidth < 741)
         root.querySelector('#play .side h2')?.scrollIntoView({ block: 'nearest' })
     }
@@ -3029,7 +3083,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (str === 'tryIt') {
       silence()
-      if (realizador) {
+      if (proof) {
         if (experimentVI(n, experiments, bonus)) {
           tryIt()
           trialTools()
@@ -3209,7 +3263,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (
       realizador &&
       ['listen', 'voice', 'prompt'].includes(a) &&
-      proof.gateRI() &&
+      (proof?.gateRI() || (adultAdvanced && phase === 'why' && r === 2 && !logbook().verified)) &&
       !$('play').hidden
     )
       return say([m.ask, forwardMsg()])
@@ -3325,6 +3379,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (a === 'restart') {
       if (phase === 'win') return transact(() => host.restart())
+      if (adultAdvanced && r === 2) notebook.adult.restore(0)
       if (visionAdvanced)
         logbook().verified = logbook().lastVerified = logbook().previousVerified = false
       delete logbook().axis
@@ -3615,39 +3670,44 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (!busy && e.key === 'Escape' && !$('library').open && !$('play').hidden)
       demo ? endDemo(true) : leave()
   })
-  const proof = realizador
-    ? mountEvidence({
-        $,
-        ico,
-        logbook,
-        save,
-        silence,
-        announceRead,
-        safeV: escapeText,
-        feedback,
-        forwardMsg,
-        resetReason: () => {
-          reason = -1
-        },
-        current: () => ({
-          n,
-          r,
-          m,
-          bonus,
-          phase,
-          demo,
-          sources: (bonus && practice[n - 1].sources) || evidenceSets[n],
-        }),
-        caseFor: (j, other) => (other ? practice[j - 1] : games[j - 1].rounds[2]),
-        experimentVI: () => experimentVI(n, experiments, bonus),
-      })
-    : null
+  const proof =
+    realizador && !adultAdvanced
+      ? mountEvidence({
+          $,
+          ico,
+          logbook,
+          save,
+          silence,
+          announceRead,
+          safeV: escapeText,
+          feedback,
+          forwardMsg,
+          resetReason: () => {
+            reason = -1
+          },
+          current: () => ({
+            n,
+            r,
+            m,
+            bonus,
+            phase,
+            demo,
+            sources: (bonus && practice[n - 1].sources) || evidenceSets[n],
+          }),
+          caseFor: (j, other) => (other ? practice[j - 1] : games[j - 1].rounds[2]),
+          experimentVI: () => experimentVI(n, experiments, bonus),
+        })
+      : null
   const notebook = vision
     ? (visionAdvanced ? mountAdvanced : mountNotebook)({
         practice,
+        mountAdultAdvanced: adultAdvanced ? mountAdultAdvanced : undefined,
+        resetReason: () => {
+          reason = -1
+        },
         mountStudy: realizador ? mountStudy : undefined,
         menu,
-        current: () => ({ n, m }),
+        current: () => ({ n, m, phase, exploring }),
         logbook,
         keepCase,
         save,

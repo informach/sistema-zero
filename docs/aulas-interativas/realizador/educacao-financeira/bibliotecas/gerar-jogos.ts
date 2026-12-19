@@ -2,16 +2,19 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
+  realizadorAdvancedGames,
   realizadorGames,
   realizadorIntermediateGames,
   realizadorTitle,
 } from '../../../../../packages/core/src/activity-games/arquiteto-financas'
 import {
+  realizadorAdvancedCatalogue,
   realizadorCatalogue,
   realizadorIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-realizador'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
+import advancedPractice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-avancado-pratica.json'
 import cases from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-intermediario-cenarios.json'
 import topics from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-intermediario-pratica.json'
 import practice from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/realizador-pratica.json'
@@ -20,11 +23,20 @@ import {
   testsV,
 } from '../../../../../packages/member-shell/src/components/activity-library/games/construtor-financeira/visionario.js'
 
-for (const tier of ['basico', 'intermediario'] as const) {
-  const mid = tier === 'intermediario',
-    label = mid ? 'Intermediário' : 'Básico',
-    games = mid ? realizadorIntermediateCatalogue : realizadorCatalogue,
-    scenes = mid ? realizadorIntermediateGames : realizadorGames
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado',
+    mid = tier === 'intermediario',
+    label = advanced ? 'Avançado' : mid ? 'Intermediário' : 'Básico',
+    games = advanced
+      ? realizadorAdvancedCatalogue
+      : mid
+        ? realizadorIntermediateCatalogue
+        : realizadorCatalogue,
+    scenes = advanced
+      ? realizadorAdvancedGames
+      : mid
+        ? realizadorIntermediateGames
+        : realizadorGames
   const slug = 'educacao-financeira-realizador-' + tier
   const path = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
   const source = ['01', '02'].flatMap((part) => {
@@ -39,7 +51,116 @@ for (const tier of ['basico', 'intermediario'] as const) {
     throw new Error('Faltam missões no mapa.')
   const ns = 'informach.educacao-financeira'
   const lines = new Set<string>()
-  if (mid) {
+  if (advanced) {
+    const { nativeRI, quizVA, filmLines } = advancedPractice
+    if (nativeRI.length !== 48 || nativeRI.flat().length !== 84 || quizVA.length !== 48)
+      throw Error('Banco do avançado incompleto')
+    for (const task of nativeRI.flat()) {
+      for (const line of [task.q, ...task.opts, task.why, ...task.rubric]) lines.add(line)
+      if (typeof task.a === 'string') lines.add(task.a)
+    }
+    for (const text of [
+      ...quizVA.flat(),
+      ...filmLines,
+      ...[
+        'Notas de R$ 10',
+        'Diferença ao receber R$ 50',
+        'R$ 50 recebidos menos o valor das notas entregues.',
+        'Estojos necessários',
+        'Economia do conjunto',
+        'Compare o conjunto de R$ 105 com uma mochila de R$ 90 e só os estojos necessários. Valor negativo indica gasto extra.',
+        'Entrada extra',
+        'Saldo final',
+        'Caixa mais entrada, menos compromisso e compra.',
+        'Peças necessárias',
+        'Economia com o pacote',
+        'Preço das peças avulsas menos R$ 79. Valor negativo indica gasto extra.',
+        'Aporte por rodada',
+        'Após quatro rodadas',
+        'Some R$ 20 a quatro aportes iguais. Busque o mínimo para R$ 135.',
+        'Fração de B',
+        'Peças de B',
+        'O grupo A separou 60 peças. O grupo B tem 240 peças.',
+        'Desconto',
+        'Preço após desconto',
+        'A alta leva a R$ 240. O desconto atua sobre essa nova base.',
+        'Meses',
+        'Juros simples, saldo',
+        'O capital de R$ 200 rende R$ 20 por mês.',
+        'Meses',
+        'Juros compostos, saldo',
+        'A cada mês multiplique o saldo anterior por 1,10.',
+        'Entrada hoje',
+        'Após pagamento e reserva',
+        'Dos R$ 300 mais a entrada, retire a compra e a reserva.',
+        'Inflação',
+        'Ganho real',
+        'Divida R$ 112 pelo novo preço de uma cesta de R$ 100. Compare a razão com 1.',
+        'Mudança do volume',
+        'Receita',
+        'A receita de R$ 1.000 já subiu 20% pelo preço. Aplique a variação do volume.',
+        'Referência',
+        'Taxa neste cenário',
+        'Neste modelo de um período, 110% da referência equivale a 1,1 vez a taxa.',
+        'Segundo crédito',
+        'Dentro do limite',
+        'Mesmo titular e grupo. Some ao crédito de R$ 180 mil e limite a R$ 250 mil.',
+        'Venda',
+        'Resultado total',
+        'Some o repasse de R$ 8 ao preço de venda e retire o custo de R$ 100.',
+        'Tarifa adicional',
+        'Ganho real',
+        'A tarifa reduz o saldo de R$ 112. A cesta custa R$ 106.',
+        'Pagamento em um mês',
+        'Diferença na data futura',
+        'Hoje são R$ 100. Em um mês a 10%, equivalem a R$ 110. Compare na mesma data.',
+        'CDI suposto',
+        'Ganho bruto simulado',
+        'Capital de R$ 1.000 vezes 110% da taxa do cenário.',
+        'Aporte',
+        'Rendimento',
+        'Diferença entre os saldos de R$ 135 e R$ 100 menos o dinheiro novo.',
+        'Agrupamento',
+        'Dentro dos limites',
+        'Dois saldos de R$ 180 mil. Cada grupo independente admite até R$ 250 mil nas condições informadas.',
+        'Meses',
+        'Taxa acumulada',
+        'O fator mensal 1,005 se repete. Arredonde só no fim.',
+        'Histórico na janela',
+        'Pagamento possível',
+        'Use o menor valor entre R$ 250 mil e a margem global restante.',
+        'Meses',
+        'Aporte mínimo',
+        'Divida os R$ 1.600 que faltam pelos meses. Se preciso, arredonde para cima ao centavo.',
+        'Meses',
+        'Compostos menos simples',
+        'Compare R$ 1.500 sob os dois regimes à taxa de 1,5% ao mês.',
+        'Peso de A',
+        'Variação da cesta',
+        'A sobe 15% e B cai 10%. O peso de B é o que falta para 100%.',
+        'Mês de liberação',
+        'Disponibilidade',
+        'O recurso precisa estar liberado até o mês 9.',
+        'Frete de B',
+        'Pedido B',
+        'B precisa de três pacotes a R$ 16 e um frete. A custa R$ 64.',
+        'Segunda queda',
+        'Retorno acumulado',
+        'Aplique a queda depois da alta de 15%. Subtraia 1 do fator acumulado.',
+      ],
+      'Qual evidência ajuda a responder?',
+      'Escolha uma fonte para conferir a mudança.',
+      'Registre a referência. Depois, mude a condição e registre o novo resultado.',
+      'No mapa, escolha uma atividade, um objetivo ou a revisão. Você também pode abrir seu projeto.',
+      'Escolha uma situação do seu dia a dia. Cada percurso sugere quatro atividades. Você pode começar por qualquer uma.',
+      'Registre a referência e a mudança antes de concluir.',
+      'Agora escolha a conclusão que os dados sustentam.',
+      'Você usou o resultado para decidir.',
+      'Use o resultado do teste para decidir.',
+      'Agora, teste sua conclusão com uma mudança.',
+    ])
+      if (typeof text === 'string' && text) lines.add(text)
+  } else if (mid) {
     if (topics.length !== 48 || topics.flat().length !== 84 || cases.length !== 48)
       throw Error('Prática incompleta')
     for (const row of topics)
@@ -92,7 +213,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
     if (game.sources) for (const t of game.sources) lines.add(t)
     for (const word of game.words) lines.add(word)
     for (const scene of game.rounds) {
-      if (mid && scene.cue) lines.add(scene.cue)
+      if ((advanced || mid) && scene.cue) lines.add(scene.cue)
       if (scene.training) lines.add(scene.training.q)
       if ('lines' in scene && scene.lines) for (const t of scene.lines) lines.add(t)
       for (const t of scene.speech) lines.add(t)
@@ -129,7 +250,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
       content: {
         ...old.content,
         description: skill,
-        title: realizadorTitle(title, mid ? tier : undefined),
+        title: realizadorTitle(title, tier === 'basico' ? undefined : tier),
         startingInstructions: rounds[0].prompt,
         objectives: old.content.objectives.map((o) => ({ ...o, criterionKeys: keys })),
         criteria: keys.map((k, j) => ({
@@ -158,9 +279,11 @@ for (const tier of ['basico', 'intermediario'] as const) {
               'Demonstração em quatro quadros, leitura em voz alta e pistas.',
               'Caderno de investigação com duas tentativas para comparar.',
               'Simulação ou comparação de fontes na terceira estrela.',
-              mid
-                ? 'Feira do bairro com duas propostas, gráfico de saldos e parecer. Prática por tema e revisão de 20 questões.'
-                : 'Projeto de orçamento com dois planos, simulação de atraso e justificativa. Revisão livre de 20 questões.',
+              advanced
+                ? 'Mostra de cinema com dois planos, gráfico de sensibilidade, fluxo de caixa e parecer. Prática por tema, revisão e 48 novos casos.'
+                : mid
+                  ? 'Feira do bairro com duas propostas, gráfico de saldos e parecer. Prática por tema e revisão de 20 questões.'
+                  : 'Projeto de orçamento com dois planos, simulação de atraso e justificativa. Revisão livre de 20 questões.',
               'Toque como alternativa ao arraste.',
             ],
             steps: rounds.map((round, j) => {
@@ -183,7 +306,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
               if (round.solution.detail) lines.add(round.solution.detail)
               return {
                 key: keys[j],
-                title: ['Explorar', 'Comparar', 'Argumentar'][j],
+                title: (advanced
+                  ? ['Investigar', 'Comparar', 'Defender']
+                  : ['Explorar', 'Comparar', 'Argumentar'])[j],
                 learnerDocument: null,
                 workspace: {
                   kind: 'interactive',

@@ -5,7 +5,7 @@ import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
-export function calculateAdvanced(n, r, x, y, vision = false) {
+export function calculateAdvanced(n, r, x, y, vision = false, opening = undefined) {
   const two = (a, b) => (r ? b : a)
   const data = (out, caption, name, a, label, b, fmt = M, extra = []) => [
     out,
@@ -44,7 +44,7 @@ export function calculateAdvanced(n, r, x, y, vision = false) {
       )
     }
     case 4: {
-      const start = vision ? two(1020, 1040) : two(520, 540)
+      const start = opening ?? (vision ? two(1020, 1040) : two(520, 540))
       return data(
         'Saldo final · ' + M(start - x - y),
         'Livre antes da compra · ' + M(start - x),

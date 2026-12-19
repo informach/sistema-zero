@@ -1,16 +1,21 @@
 /** Autoria e importação. O player recebe somente as cenas. */
 import {
   arquitetoIssue,
+  realizadorAdvancedGames,
   realizadorGames,
   realizadorIntermediateGames,
   realizadorSolution,
 } from './arquiteto-financas'
+import advKeys from './realizador-avancado-gabarito.json'
 import keys from './realizador-gabarito.json'
 import midKeys from './realizador-intermediario-gabarito.json'
 
-function catalogue(tier?: 'intermediario') {
-  return (tier ? realizadorIntermediateGames : realizadorGames).map((game, i) => {
-    const source = (tier ? midKeys : keys)[i]
+function catalogue(tier?: 'intermediario' | 'avancado') {
+  const advanced = tier === 'avancado'
+  return (
+    advanced ? realizadorAdvancedGames : tier ? realizadorIntermediateGames : realizadorGames
+  ).map((game, i) => {
+    const source = (advanced ? advKeys : tier ? midKeys : keys)[i]
     if (source?.rounds.length !== 3 || game.rounds.length !== 3)
       throw Error('Atividade incompleta.')
     return {
@@ -35,3 +40,4 @@ function catalogue(tier?: 'intermediario') {
 }
 export const realizadorCatalogue = catalogue()
 export const realizadorIntermediateCatalogue = catalogue('intermediario')
+export const realizadorAdvancedCatalogue = catalogue('avancado')
