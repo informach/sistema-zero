@@ -312,3 +312,55 @@ test('o limite de registros cabe no quadro e retoma sem perder ideias', async ({
   await page.getByRole('button', { name: 'Abrir quadro', exact: true }).click()
   await expect(page.locator('[data-node-id]')).toHaveCount(100)
 })
+
+test.describe('Faísca no celular', () => {
+  test.use({ hasTouch: true })
+  test('Sumir e Aparecer chegam ao Estúdio sem cortes na história', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    await page.goto('/?faixa=faisca&shell=0')
+    const dialog = page.getByRole('dialog')
+    const checkDialog = async () => {
+      await expect(dialog).toBeVisible()
+      const cortes = await dialog.evaluate((el) =>
+        [el, ...el.querySelectorAll('h2, button, .pz-fx-dot, .pz-fx-bridge__caption')]
+          .filter((item) => item.scrollWidth > item.clientWidth + 1)
+          .map((item) => item.className),
+      )
+      expect(cortes).toEqual([])
+    }
+    const choose = async (name: string) => {
+      await checkDialog()
+      await dialog.getByRole('button', { name, exact: true }).tap()
+    }
+    await page.getByRole('button', { name: 'Nova ideia', exact: true }).first().tap()
+    await page.getByRole('button', { name: 'Pôr algo em Quem?' }).tap()
+    await choose('Escolher figura')
+    await choose('sapo')
+    await page.getByRole('button', { name: 'Pôr algo em Onde?' }).tap()
+    await choose('Escolher figura')
+    await choose('lagoa')
+    for (const [step, action] of [
+      ['Primeiro', 'Sumir'],
+      ['Depois', 'Aparecer'],
+      ['No final', 'Aparecer'],
+    ] as const) {
+      await page.getByRole('button', { name: `Pôr algo em ${step}` }).tap()
+      await checkDialog()
+      await dialog.getByRole('button', { name: 'O que faz' }).tap()
+      await choose(action)
+    }
+    await page.getByRole('button', { name: 'Ver minha história' }).tap()
+    for (const verb of ['some', 'aparece', 'aparece']) {
+      await choose('Próximo')
+      await expect(dialog.getByText(`O sapo ${verb}.`)).toBeVisible()
+    }
+    await choose('Contar de novo')
+    await choose('Voltar ao quadro')
+    await page.getByRole('button', { name: 'Fazer no Estúdio' }).tap()
+    await checkDialog()
+    await expect(dialog.getByRole('img', { name: 'Bloco Aparecer, na gaveta Jeito' })).toHaveCount(
+      2,
+    )
+    await expect(dialog.getByRole('img', { name: 'Bloco Sumir, na gaveta Jeito' })).toHaveCount(1)
+  })
+})
