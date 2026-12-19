@@ -34,6 +34,7 @@ export const FAISCA_PARTE_DO_MENU: Readonly<Record<string, FaiscaParte>> = {
   '/mural-dos-criadores': 'rosa',
   '/comunidade': 'rosa',
   '/perfil': 'espaco',
+  '/arquipelago': 'molda',
 }
 
 export function corDa(parte: FaiscaParte): CSSProperties {

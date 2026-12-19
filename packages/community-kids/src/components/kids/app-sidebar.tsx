@@ -21,6 +21,7 @@ import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
+  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
@@ -122,6 +123,8 @@ function ItemIcon({
     />
   )
 }
+
+const ARQUIPELAGO_ITEM = NAV_ITEMS.find((item) => item.href === '/arquipelago')
 
 function NavLink({
   item,
@@ -449,14 +452,24 @@ export function AppSidebar({
       </nav>
 
       <div className={cn('flex flex-col gap-3.5 pt-4 pb-7', 'shrink-0')}>
-        {arquipelagoLiberado ? (
-          <Link
-            href="/arquipelago"
-            prefetch={false}
-            className="inline-flex min-h-11 items-center px-3 font-semibold"
-          >
-            Arquipélago
-          </Link>
+        {/* O Arquipélago fica no rodapé (só a equipe o vê hoje), com a mesma cara dos itens do
+            menu: ícone, ladrilho da faixa e o estado da página atual. O `ArquipelagoNavLink` faz a
+            navegação completa que o jogo pede (a resposta dele traz o COEP). */}
+        {arquipelagoLiberado && ARQUIPELAGO_ITEM ? (
+          visual ? (
+            <FaiscaNavLink
+              item={ARQUIPELAGO_ITEM}
+              active={isNavActive(pathname, ARQUIPELAGO_ITEM.href)}
+              tamanho={tamanhoFx(visual) ?? undefined}
+            />
+          ) : (
+            <NavLink
+              item={ARQUIPELAGO_ITEM}
+              active={isNavActive(pathname, ARQUIPELAGO_ITEM.href)}
+              tile={tile}
+              traco={traco}
+            />
+          )
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
         <HelpShortcut

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Arquipélago no rodapé do menu (19/12/2026)
+
+Pedido dela: o link era um `<Link>` sem ícone nem estilo (e fazia navegação interna, quando o jogo
+pede a página inteira por causa do COEP). Agora o `app-sidebar.tsx` desenha o item `/arquipelago`
+do `NAV_ITEMS` com as mesmas peças dos outros destinos: `FaiscaNavLink` nas faixas com ladrilho,
+`NavLink` nas outras (tile do Arquiteto, traço do Visionário e do Realizador), sempre pelo
+`ArquipelagoNavLink`. Cor da parte: o azul-petróleo (`molda` na Faísca, `#0e7c86` no Arquiteto).
+Teste: `tests/sidebar-arquipelago.test.tsx`.
 
 ## Os jogos tirados somem do Início, do Criar e do acervo (19/12/2026)
 
@@ -11,6 +19,7 @@ criação") liam o índice da conta direto, e o jogo tirado continuava lá. Agor
 escondido), pede a mais o número de tirados (`limitWithHidden`, teto 500) e os tira da página
 (`withoutHiddenCreations`, `lib/own-creation-index.ts`). A página não é cortada de volta ao
 `limit` (cortar perderia itens antes do cursor). Teste: `tests/own-creation-index-hidden.test.ts`.
+
 ## O menu na galeria das ferramentas da Faísca (18/12/2026)
 
 Decisão dela (canvas "Galeria do Estúdio da Faísca"): na Faísca, a galeria do Estúdio, do Pinta, do
