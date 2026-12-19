@@ -274,6 +274,9 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'guardian_creation_drops', owner: 'profile' },
   // As marcas dos jogos do Estúdio ficam com os jogos de que falam, que ficam em S.
   { table: 'studio_game_marks', owner: 'profile' },
+  // Não transferir consentimento para compartilhar nem substituir a escolha do outro perfil.
+  { table: 'activity_assessment_share_links', owner: 'profile' },
+  { table: 'realizador_placements', owner: 'profile' },
   // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
   // rodada em F grava o dela.
   { table: 'studio_student_test_runs', owner: 'subject' },

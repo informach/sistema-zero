@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, not, sql } from 'drizzle-orm'
 import { ActivityAssessmentGradeNotFoundError } from '../../../domain/activity-attempts/activity-assessment-grade.errors'
 import { assertAssessmentGradable } from '../../../domain/activity-attempts/assessment-grade-rules'
 import type {
@@ -11,6 +11,7 @@ import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { realizadorAttempt } from './realizador-attempt'
 import { activityAssessmentGrades, activityAttempts } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -99,7 +100,7 @@ export class DrizzleActivityAssessmentGradesRepository
         variantId: activityAttempts.variantId,
       })
       .from(activityAttempts)
-      .where(eq(activityAttempts.id, command.attemptId))
+      .where(and(eq(activityAttempts.id, command.attemptId), not(realizadorAttempt)))
       .limit(1)
       .for('share')
     if (!attempt || attempt.profileId !== command.profileId)

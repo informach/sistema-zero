@@ -140,6 +140,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('a nota do item c: gravar e trocar', (
       body,
     )
 
+  test('a prova do Realizador não recebe nota pelo responsável, mesmo com o id da tentativa', async () => {
+    const { kid, view } = await start(publication('simulado-realizador:aberta:q1:c'))
+    const parent = h.parentOf(kid)
+    const answered = await answer(kid, view, { kind: 'justification', answer: 'São 28 lugares.' })
+    expect((await grade(parent, kid, answered, { points: 6 })).status).toBe(404)
+    const done = await complete(kid, answered)
+    expect((await grade(parent, kid, done, { points: 6 })).status).toBe(404)
+  })
+
   test('o responsável marca, troca, e o relatório lê a nota; as recusas não gravam', async () => {
     const family = 'simulado-inventor:obmep-1-fase-2:q1:c'
     const { kid, view: opened } = await start(publication(family))
