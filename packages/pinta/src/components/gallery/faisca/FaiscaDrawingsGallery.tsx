@@ -16,6 +16,7 @@ import { displayDrawingName } from '../../../core/displayName'
 import type { PintaGalleryEntry } from '../../../state/regionGalleryIndex'
 import { usePintaApp } from '../../appContext'
 import { FaiscaApoios, OuvirAparelho } from '../../editor/faisca/FaiscaZappy'
+import { IconeOuvir } from '../../editor/faisca/icones'
 import { HostMenuButton, usePintaHostChrome } from '../../hostChrome'
 import { GalleryEntryThumb } from '../AssetCard'
 import { FAISCA_GALERIA as T } from './faiscaGaleriaCopy'
@@ -133,13 +134,11 @@ function OuvirNome({ nome }: { nome: string }): JSX.Element | null {
   return (
     <button
       type="button"
-      className="pin-faisca-ouvir pin-faisca-ouvir--redondo"
+      className="pin-faisca-ouvir pin-faisca-ouvir--redondo pin-fx-ouvir-nome"
       aria-label={T.ouvirNome(nome)}
       onClick={() => falarNoAparelho(nome)}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z" />
-      </svg>
+      <IconeOuvir />
     </button>
   )
 }

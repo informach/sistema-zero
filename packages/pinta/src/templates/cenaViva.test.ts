@@ -81,6 +81,17 @@ describe('as figuras da Cena Viva como modelos do Pinta', () => {
     expect(corpo?.type === 'path' ? corpo.d : '').toBe('M 70 40 L 60 40 Z')
   })
 
+  test('caminho sem contorno na arte fica sem contorno (o pincel poria um traço preto)', () => {
+    const [orelha, borda] = svgParaFormas(
+      '<svg viewBox="0 0 10 10"><path d="M0 0L5 5Z" fill="#ffb347"/><path d="M0 0L5 5Z" fill="none" stroke="#3b2b1a" stroke-width="2"/></svg>',
+      10,
+      10,
+    )
+    expect(orelha?.stroke).toBeNull()
+    expect(orelha?.fill).toBe('#ffb347')
+    expect(borda?.stroke?.color).toBe('#3b2b1a')
+  })
+
   test('elemento que o conversor não entende avisa, nunca vira desenho torto', () => {
     expect(() =>
       svgParaFormas('<svg viewBox="0 0 10 10"><polyline points="0 0 1 1"/></svg>', 10, 10),

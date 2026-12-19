@@ -5426,6 +5426,16 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+/* O Ouvir do nome do ladrilho: do tamanho do "⋯" ao lado, com o alto-falante das outras pílulas. */
+[data-pinta-theme] .pin-faisca-ouvir--redondo.pin-fx-ouvir-nome {
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 3.5rem;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo.pin-fx-ouvir-nome > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
 [data-pinta-theme] .pin-fx-mais {
   display: grid;
   flex: none;

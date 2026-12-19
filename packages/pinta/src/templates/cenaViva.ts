@@ -242,8 +242,13 @@ function formaDeCaminho(
   m: Matriz,
   estilo: ShapeStyle,
 ): VectorShape {
-  // O `makePath` nasce sem preenchimento (é o pincel): aqui a figura reacende o dela.
-  return { ...makePath(caminhoDe(segmentos, m), estilo), fill: estilo.fill }
+  // O `makePath` é o pincel: nasce sem preenchimento e, sem contorno, com o traço preto padrão.
+  // A figura reacende o preenchimento dela e fica com o contorno da arte (sem contorno = nenhum).
+  return {
+    ...makePath(caminhoDe(segmentos, m), estilo),
+    fill: estilo.fill,
+    stroke: estilo.stroke,
+  }
 }
 
 function semGiro(m: Matriz): boolean {
