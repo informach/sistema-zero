@@ -584,6 +584,9 @@ function LessonSectionsContent({
   // biome-ignore lint/correctness/useExhaustiveDependencies: montagem, uma vez só
   useEffect(() => {
     if (registrouAbertura.current || preview || !selected) return
+    // A aula em preparação só exibe avisos. A seção provisória não aceita navegação
+    // e não deve substituir a última parte estudada na retomada do curso.
+    if (lesson.blocks.some((block) => block.kind === 'coming_soon')) return
     registrouAbertura.current = true
     void apiSend(
       `/api/members/lessons/${encodeURIComponent(lesson.id)}/navigation`,
