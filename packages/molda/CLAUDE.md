@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/molda
 
+## As marcas dos modelos (19/12/2026, lote 3 das galerias da Faísca)
+
+`MoldaHostAdapter.modelMarks?: MoldaModelMarks` (`list`/`remove`/`resolve`, o contrato do Pinta) e
+`state/modelMarks.ts` (`useMoldaModelMarks`, cópia por valor do `usePintaDrawingMarks`): lê uma vez
+por galeria montada, esconde os tirados em TODA faixa (`GalleryScreen`: `allAssets` é tudo o que o
+aparelho tem, `assets` o que a galeria mostra; nomes e avisos de leitura usam `allAssets`), apaga de
+vez os vencidos pelo relógio do servidor e aplica o nome novo (`normalizeAssetName` +
+`uniqueAssetName`). Com as marcas, o "Tirar daqui" da Faísca grava a marca e o modelo fica no
+aparelho; sem elas, apaga como antes. O host (member-shell) só passa na criança do Kids. O nome que
+o responsável escolhe passa pelo `moldaModelName` do core (corta em 48; o Molda recusa acima):
+`core/moldaModelNameParity.test.ts`. Testes: o bloco "as marcas do host" de
+`faiscaModelsGalleryUi.test.tsx`.
+
 ## A galeria "Meus modelos" da Faísca (19/12/2026)
 
 Canvas "Galerias do Pensa e do Molda da Faísca (5–6 anos): proposta"

@@ -115,11 +115,13 @@ function capaDoAparelho(thumb: string | null | undefined): string | null {
 
 /** A capa: o lugar ao fundo e quem brinca na frente; sem os dois, a lâmpada tracejada. */
 function Capa({ item }: { item: FaiscaGalleryItem }) {
-  const place = faiscaFigure(item.faisca?.onde ?? null)
-  const who = faiscaFigure(item.faisca?.quem ?? null)
-  const desenho = place || who ? null : capaDoAparelho(item.thumb)
+  // A capa feita no aparelho (um desenho no Quem ou no Onde) vale mais que as figuras: ela tem
+  // as duas coisas. Sem ela, o Onde ao fundo e o Quem na frente.
+  const desenho = capaDoAparelho(item.thumb)
+  const place = desenho ? null : faiscaFigure(item.faisca?.onde ?? null)
+  const who = desenho ? null : faiscaFigure(item.faisca?.quem ?? null)
   return (
-    <span className={`pz-fxg-capa${place ? '' : ' is-blank'}`} aria-hidden="true">
+    <span className={`pz-fxg-capa${place || desenho ? '' : ' is-blank'}`} aria-hidden="true">
       {desenho ? (
         <img className="pz-fx-cover__place" src={desenho} alt="" draggable={false} />
       ) : null}

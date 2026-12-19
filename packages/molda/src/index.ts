@@ -9,6 +9,7 @@ export type {
   MoldaGuardianInbox,
   MoldaHostAdapter,
   MoldaInitialModel,
+  MoldaModelMarks,
   MoldaPintaSketches,
   MoldaPlatformListen,
   MoldaVoiceInput,

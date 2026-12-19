@@ -65,6 +65,25 @@ conta adulta do Família muda; o Kids e os editores das aulas continuam com o `P
     e baixar cópia, arquivo errado, Tab da barra, menu do host, cartão que fica) e
     `board/adulto/model-b.test.ts`.
 
+## As marcas das ideias e a capa feita no aparelho (19/12/2026, lote 3 das galerias da Faísca)
+
+- `PensaHostAdapter.ideaMarks?: PensaIdeaMarks` (o contrato do Pinta) e `board/faisca/ideaMarks.ts`
+  (`usePensaIdeaMarks`): uma leitura por montagem do `PensaBoardApp`, depois da lista; esconde as
+  tiradas em TODA faixa (`shownItems`) e aplica o nome novo do responsável por `state.writeById`
+  (régua `pensaIdeaName` do core), confirmando `applied`. As vencidas o SERVIDOR apaga de vez ao
+  listar as marcas (o Pensa não apaga nada sozinho). Com as marcas, o "Tirar daqui" da galeria grava
+  a marca (sem `DELETE`); sem elas, apaga como antes.
+- **Capa feita no aparelho** (decisão 4): `board/faisca/capa.ts` (`faiscaPrecisaDeCapa`,
+  `faiscaCapa`): só quando o Quem ou o Onde é desenho (traços ou desenho do Pinta), o Onde ao fundo
+  e o Quem na frente num canvas 160 × 120, WebP (JPEG onde não há), até 20 000 caracteres; sem
+  canvas, `null`. `usePensaBoard(..., coverFor)` calcula UMA vez por tentativa de gravação e manda
+  `cover` no PUT (a repetição leva a mesma); o `PensaBoardApp` liga só na Faísca, fora da aula. O
+  Members guarda a capa na miniatura do quadro da Faísca. Na galeria, a capa do aparelho (`thumb`
+  `data:image/webp|jpeg|png`) vence as figuras (ela tem as duas coisas).
+- Testes: o bloco "as marcas das ideias" de `PensaBoardApp.gallery.test.tsx`, `capa.test.ts` e o
+  caso da capa em `usePensaBoard.test.tsx`. O desenho da capa só se confere num navegador de
+  verdade (happy-dom sem canvas).
+
 ## Regras do produto
 
 - Missões mostram objetivo, regras e como conferir. Nunca transforme o plano em tutorial de blocos, linhas de código ou checklist de implementação.

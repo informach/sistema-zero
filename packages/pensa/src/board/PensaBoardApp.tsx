@@ -42,6 +42,7 @@ import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
+import { faiscaCapa } from './faisca/capa'
 import { FaiscaBoard } from './faisca/FaiscaBoard'
 import { FaiscaGallery } from './faisca/FaiscaGallery'
 import {
@@ -49,6 +50,7 @@ import {
   FAISCA_HISTORIAS_PRONTAS,
   quadroDaHistoria,
 } from './faisca/historiasProntas'
+import { usePensaIdeaMarks } from './faisca/ideaMarks'
 import { faiscaSlots, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
@@ -89,7 +91,15 @@ function BoardWorkspace({
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
 }) {
-  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
+  // A capa feita no aparelho (decisão 4, 19/12/2026): só na Faísca, fora da aula.
+  const capaDaFaisca = creatorBandVisual(presentation.band) === 'faisca' && !lesson
+  const state = usePensaBoard(
+    adapter.transport,
+    adapter.readOnly === true,
+    initialBoardId,
+    lesson,
+    capaDaFaisca ? faiscaCapa : undefined,
+  )
   const [focusNewId, setFocusNewId] = useState<string | null>(null)
   const [selection, setSelection] = useState<string | null>(null),
     [drawing, setDrawing] = useState(false),
@@ -132,6 +142,13 @@ function BoardWorkspace({
       })
     return () => controller.abort()
   }, [ideasInStudio, boardIdsKey])
+  // As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026): as tiradas somem em
+  // toda faixa (por 30 dias; depois o servidor as apaga) e o nome novo do responsável é aplicado.
+  // Sem o adaptador, nada muda.
+  const ideaMarks = usePensaIdeaMarks(adapter.ideaMarks, !state.loading && !state.error, {
+    ideas: () => state.items,
+    rename: (id, title) => state.writeById(id, (document) => ({ ...document, title })),
+  })
   useEffect(() => {
     if (editing) setDrawing(false)
   }, [editing])
@@ -398,13 +415,17 @@ function BoardWorkspace({
   // Nas faixas, as últimas ideias primeiro; nas tabelas (Construtor, Inventor e Realizador), a
   // ordem que a criança escolher.
   const tabela = bandVisual === 'construtor' || look === 'realizador'
+  const shownItems =
+    ideaMarks.hidden.size > 0
+      ? state.items.filter((item) => !ideaMarks.hidden.has(item.id))
+      : state.items
   const galleryItems = look
-    ? sortCreatorGallery(state.items, tabela ? order : 'recentes', (item) => ({
+    ? sortCreatorGallery(shownItems, tabela ? order : 'recentes', (item) => ({
         name: item.title,
         updatedAt: Date.parse(item.updatedAt),
       }))
-    : state.items
-  const galeriaVazia = !state.loading && state.items.length === 0
+    : shownItems
+  const galeriaVazia = !state.loading && shownItems.length === 0
   const faiscaItems = galleryItems.map((item) => ({ ...item, inStudio: inStudio.has(item.id) }))
   // Os avisos da tela (suporte, erro, recado e conflito): nas telas da Faísca, logo abaixo do
   // cabeçalho próprio delas.
@@ -610,7 +631,17 @@ function BoardWorkspace({
               if (historia) state.create(quadroDaHistoria(historia))
             }}
             onOpen={(id) => void state.open(id)}
-            onDelete={(id) => state.removeById(id)}
+            onDelete={async (id) => {
+              // Com as marcas do host, "Tirar daqui" guarda por 30 dias; sem elas, apaga.
+              if (!ideaMarks.remove) return state.removeById(id)
+              const title = state.items.find((item) => item.id === id)?.title ?? id
+              try {
+                await ideaMarks.remove(id, title)
+                return true
+              } catch {
+                return false
+              }
+            }}
             onDuplicate={(id) =>
               state.writeById(
                 id,

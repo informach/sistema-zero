@@ -98,6 +98,26 @@ export interface PensaHostAdapter {
    * Pinta), a seção não aparece.
    */
   pintaDrawings?: PensaPintaDrawings
+  /**
+   * As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026), o mesmo contrato das
+   * marcas do Pinta e do Molda. Com elas, o "Tirar daqui" ESCONDE a ideia por 30 dias (o
+   * responsável pode trazer de volta no Família; depois o servidor a apaga de vez) e o nome novo
+   * do responsável vale na próxima vez que a galeria abre. Ausente = o "Tirar daqui" apaga.
+   */
+  ideaMarks?: PensaIdeaMarks
+}
+
+/** As marcas das ideias (`PensaHostAdapter.ideaMarks`). */
+export interface PensaIdeaMarks {
+  list(): Promise<{
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca da ideia tirada. Lança quando não gravou (a ideia volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho aplicou o nome novo (`applied`); `deleted` fica para o servidor. */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
 }
 
 export interface PensaPintaDrawing {
