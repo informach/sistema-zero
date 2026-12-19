@@ -157,3 +157,61 @@ export function fraseDoEnvio(status: number, body: unknown): string {
   if (status === 401) return 'Entre de novo na área dos responsáveis.'
   return 'Não deu para mandar o arquivo agora. Tente de novo.'
 }
+
+/** "17 de janeiro" (dia de São Paulo; o ano só quando não é o de agora). */
+function diaCurto(iso: string, agora = new Date()): string {
+  const data = new Date(iso)
+  const mesmoAno =
+    data.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', year: 'numeric' }) ===
+    agora.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', year: 'numeric' })
+  return data.toLocaleDateString('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: 'numeric',
+    month: 'long',
+    ...(mesmoAno ? {} : { year: 'numeric' }),
+  })
+}
+
+/** "Tirado em 18 de dezembro. Pode voltar até 17 de janeiro de 2027." */
+export function prazoDoJogoTirado(removedAt: string, expiresAt: string, agora = new Date()) {
+  return `Tirado em ${diaCurto(removedAt, agora)}. Pode voltar até ${diaCurto(expiresAt, agora)}.`
+}
+
+/** Os jogos do Estúdio (18/12/2026): trazer de volta, o nome novo e desistir dele. */
+export async function acaoDoJogo(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  profileId: string,
+  gameId: string,
+  acao: { tipo: 'trazer' } | { tipo: 'nome'; nome: string } | { tipo: 'desistir' },
+): Promise<{ ok: true } | { ok: false; frase: string }> {
+  const base = `/api/familia/children/${encodeURIComponent(profileId)}/studio-games/${encodeURIComponent(gameId)}`
+  const response = await fetcher(acao.tipo === 'trazer' ? `${base}/restore` : `${base}/name`, {
+    method: acao.tipo === 'trazer' ? 'POST' : acao.tipo === 'nome' ? 'PUT' : 'DELETE',
+    cache: 'no-store',
+    ...(acao.tipo === 'nome'
+      ? {
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ name: acao.nome }),
+        }
+      : {}),
+  }).catch(() => null)
+  if (response?.ok) return { ok: true }
+  const erro = (
+    (await response?.json().catch(() => null)) as {
+      error?: { code?: string; message?: string }
+    } | null
+  )?.error
+  if (
+    erro?.message &&
+    [
+      'STUDIO_GAME_NAME_INVALID',
+      'STUDIO_GAME_MARK_NOT_FOUND',
+      'GUARDIAN_CREATION_NOT_FOUND',
+      'FORBIDDEN',
+    ].includes(erro.code ?? '')
+  )
+    return { ok: false, frase: erro.message }
+  if (response?.status === 401)
+    return { ok: false, frase: 'Entre de novo na área dos responsáveis.' }
+  return { ok: false, frase: 'Não deu para fazer isso agora. Tente de novo.' }
+}

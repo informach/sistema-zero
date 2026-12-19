@@ -1,5 +1,9 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
+import type { StudioGameMarkKind } from '@sistemazero/core/parent-controls/guardian-studio-games'
+
+/** A ferramenta que o leitor das criações lê: as da aba Criações e o Estúdio (os jogos). */
+export type GuardianReadableTool = GuardianCreationTool | 'studio'
 
 /** Uma criação viva da criança, lida pela mesma fonte da galeria dela. */
 export interface GuardianCreationRow {
@@ -24,10 +28,16 @@ export interface GuardianCreationFile extends GuardianCreationRow {
  * excluído recusado. A autorização (`read_progress`) é do serviço, antes desta fronteira.
  */
 export interface GuardianCreationsReader {
-  list(profileId: string, tool: GuardianCreationTool, limit: number): Promise<GuardianCreationRow[]>
+  list(profileId: string, tool: GuardianReadableTool, limit: number): Promise<GuardianCreationRow[]>
+  /** As vivas com estes ids (os jogos tirados, que podem estar além das 60 mais novas). */
+  items(
+    profileId: string,
+    tool: GuardianReadableTool,
+    itemIds: readonly string[],
+  ): Promise<GuardianCreationRow[]>
   item(
     profileId: string,
-    tool: GuardianCreationTool,
+    tool: GuardianReadableTool,
     itemId: string,
   ): Promise<GuardianCreationFile | null>
 }
@@ -74,4 +84,60 @@ export interface GuardianCreationDropRepository {
     context: LearningStorageContext,
     dropId: string,
   ): Promise<{ state: 'imported'; objectKey: string } | { state: 'already' } | null>
+}
+
+/** Uma marca aberta de um jogo do Estúdio (`studio_game_marks`). */
+export interface StudioGameMarkRow {
+  id: string
+  profileId: string
+  itemId: string
+  kind: StudioGameMarkKind
+  name: string
+  createdAt: Date
+}
+
+/**
+ * As marcas dos jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026). O lado do responsável
+ * passa pela autorização do serviço (sem a sessão da criança), conferindo a cerca do perfil; o lado
+ * da criança, pelo contexto qualificado da sessão dela.
+ */
+export interface StudioGameMarksRepository {
+  /** As marcas abertas do perfil (os dois tipos), das mais novas às mais antigas. */
+  open(profileId: string): Promise<StudioGameMarkRow[]>
+  /**
+   * O responsável trouxe o jogo de volta: resolve a marca `removed` aberta, só se ela foi criada
+   * depois de `since` (dentro dos 30 dias). `false` quando não havia.
+   */
+  restore(profileId: string, itemId: string, since: Date, at: Date): Promise<boolean>
+  /** O nome novo: troca o que esperava (`replaced`) e grava o novo, sob a trava do perfil. */
+  rename(input: {
+    id: string
+    profileId: string
+    itemId: string
+    name: string
+    createdBy: string
+    at: Date
+  }): Promise<StudioGameMarkRow>
+  /** O responsável desistiu do nome novo. `false` quando não havia. */
+  cancelRename(profileId: string, itemId: string, at: Date): Promise<boolean>
+  /** A criança na própria sessão: as marcas abertas. */
+  openForChild(context: LearningStorageContext): Promise<StudioGameMarkRow[]>
+  /**
+   * A criança tirou o jogo: grava a marca `removed` (ou devolve a que já estava aberta). Recusa
+   * acima de `max` abertas.
+   */
+  removeForChild(
+    context: LearningStorageContext,
+    input: { id: string; itemId: string; name: string },
+    max: number,
+  ): Promise<StudioGameMarkRow>
+  /**
+   * O aparelho da criança fez o que a marca pedia. `resolved` na primeira vez, `already` quando
+   * já estava resolvida assim, `null` quando não é dela ou o tipo não combina.
+   */
+  resolveForChild(
+    context: LearningStorageContext,
+    markId: string,
+    resolution: 'deleted' | 'applied',
+  ): Promise<'resolved' | 'already' | null>
 }

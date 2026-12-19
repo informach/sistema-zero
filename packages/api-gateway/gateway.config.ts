@@ -3478,6 +3478,41 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): a lista com os tirados
+    // (`read_progress`), trazer de volta e o nome novo (`manage_consents`). Só a sessão do
+    // responsável: a política Kids fecha `/members/parents/*` à criança.
+    {
+      id: 'members-guardian-studio-games',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/studio-games',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-studio-game-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-studio-game-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     // O diário de testes do Inventor no acompanhamento (11/12/2026): só a sessão do responsável (a
     // política Kids fecha `/members/parents/*` à criança; o Members confere `read_progress`).
     {
@@ -4124,6 +4159,41 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos jogos do Estúdio, o lado da criança (18/12/2026): o "Tirar daqui" grava a
+    // marca e o host do Estúdio lê e confirma as abertas. A política Kids deixa a criança em
+    // `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-studio-game-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/studio-game-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-game-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-studio-game-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
     {

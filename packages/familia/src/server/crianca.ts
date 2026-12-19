@@ -26,6 +26,7 @@ import {
   GuardianCreationsSchema,
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
+import { GuardianStudioGamesSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
   LeituraDoLimiteDaFamiliaSchema,
@@ -77,6 +78,7 @@ import {
   parentLessonInvestigations,
   parentLessonNotes,
   parentMuralPedidos,
+  parentStudioGames,
 } from '@/server/guardian-management'
 import { listChildAvatarsReadonly } from '@/server/members'
 import { multiplayerControlsOffered } from '@/server/multiplayer-controls'
@@ -441,10 +443,26 @@ async function lerCriacoes(
     )
     return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
   }
+  // Os jogos do Estúdio (18/12/2026): os vivos com o nome novo que espera e os tirados que voltam.
+  const jogos = async () => {
+    const url = new URL(`/api/familia/children/${encodeURIComponent(id)}/studio-games`, request.url)
+    const response = await Promise.resolve()
+      .then(() =>
+        parentStudioGames.list.GET(
+          new Request(url, { headers: request.headers, signal: request.signal }),
+          { params: Promise.resolve({ id }) },
+        ),
+      )
+      .catch(() => null)
+    const body = response?.ok ? await response.json().catch(() => null) : null
+    const parsed = GuardianStudioGamesSchema.safeParse(body)
+    return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
+  }
   const decide = permissoes.decide
-  const [pinta, molda, enviosPinta, enviosMolda, controles] = await Promise.all([
+  const [pinta, molda, estudio, enviosPinta, enviosMolda, controles] = await Promise.all([
     lista('pinta'),
     lista('molda'),
+    jogos(),
     decide ? envios('pinta') : null,
     decide ? envios('molda') : null,
     decide ? lerControles(request, routes, id) : null,
@@ -452,6 +470,7 @@ async function lerCriacoes(
   return {
     pinta,
     molda,
+    estudio,
     envios: enviosPinta && enviosMolda ? { pinta: enviosPinta, molda: enviosMolda } : null,
     folha:
       controles === null || controles.state === 'ausente'

@@ -14,12 +14,24 @@ export function renderZappyPlatformListen({
   textos,
   rotulo,
   textoLivre = false,
+  compacto = false,
+  className,
 }: {
   textos: readonly string[]
   rotulo?: string
   textoLivre?: boolean
+  /** Só o ícone, num círculo (o "Ouvir" ao lado de um nome). */
+  compacto?: boolean
+  /** A pele da faixa (`fx-ouvir` na galeria do Estúdio da Faísca). */
+  className?: string
 }): ReactNode {
   return (
-    <ZappyOuvirButton textos={textos} textoLivre={textoLivre} {...(rotulo ? { rotulo } : {})} />
+    <ZappyOuvirButton
+      textos={textos}
+      textoLivre={textoLivre}
+      compacto={compacto}
+      {...(rotulo ? { rotulo } : {})}
+      {...(className ? { className } : {})}
+    />
   )
 }

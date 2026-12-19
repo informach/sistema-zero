@@ -185,6 +185,7 @@
     "./palette": "./src/palette/index.ts",
     "./parent-controls": "./src/parent-controls/index.ts",
     "./parent-controls/guardian-creations": "./src/parent-controls/guardian-creations.ts",
+    "./parent-controls/guardian-studio-games": "./src/parent-controls/guardian-studio-games.ts",
     "./usage-time": "./src/usage-time/index.ts",
     "./skills": "./src/skills/index.ts",
     "./institutions": "./src/institutions/index.ts",

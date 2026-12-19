@@ -129,6 +129,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   activity_assessment_grades: deleted,
   // O plano da prova do Arquiteto (18/12/2026): sai com as tentativas da criança.
   activity_assessment_plans: deleted,
+  // As marcas dos jogos do Estúdio (tirado e nome novo, 18/12/2026). `created_by` do nome novo é
+  // a conta do responsável, guardada só como autoria.
+  studio_game_marks: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth

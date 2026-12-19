@@ -313,6 +313,14 @@ modelos 3D"). A regra de 15/12 vale só para o Mural.
   `.../drops` (GET, POST) e `.../drops/[dropId]` (DELETE), atalhos de `parentCreations`
   (`server/guardian-management.ts`). ⚠️ `.../drops` fica FORA do matcher do `proxy.ts`: o proxy só
   bufferiza 10 MB e o arquivo vai até 64 MB; a rota confere a sessão e a origem.
+- **Jogos do Estúdio (18/12/2026, galeria do Estúdio da Faísca, lote 2):** na mesma aba,
+  `crianca/jogos-do-estudio.tsx` (`JogosDoEstudio`): os jogos vivos com "Nome novo esperando: …",
+  "Mudar o nome" e "Manter o nome de agora" (o nome vale na próxima vez que a criança abrir o
+  Estúdio), e "Jogos tirados" (só com algum) com "Tirado em … Pode voltar até …" e "Trazer de
+  volta". Os botões só com `manage_consents`. Leitura em `lerCriacoes` (`estudio`, pelo
+  `parentStudioGames` em processo); ações por `acaoDoJogo` (`lib/criacoes.ts`) nas rotas
+  `api/familia/children/[id]/studio-games[/[gameId]/restore|name]`. Baixar e trazer um jogo do
+  Estúdio ainda não existem (o jogo é guardado em partes, às vezes selado).
 - Testes: `tests/criacoes-regras.test.ts`, o bloco "a aba Criações" de
   `tests/crianca-pagina.test.tsx` e o caso Criações de `tests/fixtures/crianca-server.fixture.ts`.
 

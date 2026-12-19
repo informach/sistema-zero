@@ -475,5 +475,44 @@ describe('a aba Criações (16/12/2026)', () => {
     )
     expect(screen.queryByRole('heading', { name: 'Tamanho da folha nova' }) === null).toBe(true)
     expect(screen.getByText(/ficam com quem decide pela criança/)).toBeTruthy()
+    // Os jogos do Estúdio aparecem, sem os botões de quem decide.
+    expect(screen.getByRole('heading', { name: 'Jogos do Estúdio' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Mudar o nome' }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /Trazer de volta/ }) === null).toBe(true)
+  })
+
+  test('os jogos do Estúdio: o nome novo espera a criança e o tirado volta (18/12/2026)', async () => {
+    const chamadas = install((chamada) =>
+      chamada.url.endsWith('/restore')
+        ? Response.json({ id: 'praia-1', restored: true })
+        : Response.json({ id: 'nave-1', pendingName: 'Foguete' }),
+    )
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'criacoes' })} />)
+    expect(screen.getByRole('heading', { name: 'Jogos do Estúdio' })).toBeTruthy()
+    expect(screen.getByText('Nome novo esperando: Nave do Theo')).toBeTruthy()
+    expect(screen.getByText(/Pode voltar até/)).toBeTruthy()
+    // Mudar o nome: o pedido leva o nome, e a etiqueta troca.
+    fireEvent.click(screen.getByRole('button', { name: 'Mudar o nome' }))
+    fireEvent.change(screen.getByLabelText('Nome novo'), { target: { value: 'Foguete' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar o nome' }))
+    await waitFor(() =>
+      expect(screen.queryByText('Nome novo esperando: Foguete') !== null).toBe(true),
+    )
+    const put = chamadas.find((chamada) => chamada.method === 'PUT')
+    expect(put?.url).toBe(`/api/familia/children/${THEO}/studio-games/nave-1/name`)
+    expect(put?.body).toEqual({ name: 'Foguete' })
+    // Trazer de volta: o jogo sai dos tirados e volta para a lista.
+    fireEvent.click(screen.getByRole('button', { name: /Trazer de volta/ }))
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Jogos tirados' }) === null).toBe(true),
+    )
+    expect(screen.getByText('Zappy na praia')).toBeTruthy()
+    expect(
+      chamadas.some(
+        (chamada) =>
+          chamada.method === 'POST' &&
+          chamada.url === `/api/familia/children/${THEO}/studio-games/praia-1/restore`,
+      ),
+    ).toBe(true)
   })
 })

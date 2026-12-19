@@ -36,6 +36,9 @@
 /* Os tokens de cada uma das 7 faixas (toque, raio, relevo, interruptor), em `[data-band]`. */
 @import "./faixa-tokens.css";
 /* A apresentação da Faísca (5–6 anos): peças `fx-*`, só nas telas dessa faixa. */
+/* As primitivas da Faísca (bloco, peça, balão, botão, Ouvir, carta, espera) moram no ui, para o
+   Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
+@import "@sistemazero/ui/faixa-faisca.css";
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./arquiteto.css";

@@ -7,6 +7,15 @@
 o põe por cima do Pinta, do Molda e do Estúdio originais; o `EditorFrameHeader` completo segue no
 Pensa.
 
+## `faixa-faisca.css`: as primitivas da Faísca (18/12/2026)
+
+`./faixa-faisca.css` (`src/styles/faixa-faisca.css`): `fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`
+(`--g`, `--amarelo`, `--branco`), `fx-ouvir`, `fx-carta` e a espera (`fx-espera`, `fx-pontos`), com
+os MESMOS nomes e regras que estavam no `faisca.css` do Kids, para a galeria do Estúdio da Faísca
+(pacote) usar as peças das páginas. Quem usa importa este arquivo antes do `faisca.css` do Kids e
+do `studio.css` (o Kids e o playground do Estúdio). Mudou aqui, muda nas páginas da Faísca também.
+
+
 ## A moldura dos editores do Família: `editor-frame` (17/12/2026, Pensa do Família, lote D)
 
 `src/components/ui/editor-frame.tsx` (`@sistemazero/ui/editor-frame`) é a moldura comum do Pensa,

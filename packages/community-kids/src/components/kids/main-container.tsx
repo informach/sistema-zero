@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { isEmbeddedAppPath } from '@/lib/embedded-app-path'
 import { isLessonPath, isLiveRoomPath } from '@/lib/lesson-path'
+import { useFocusMode } from './focus-mode'
 
 /**
  * Container do conteúdo da área do aluno. TRÊS regimes:
@@ -27,6 +28,7 @@ import { isLessonPath, isLiveRoomPath } from '@/lib/lesson-path'
  */
 export function MainContainer({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? ''
+  const { galleryNav } = useFocusMode()
   // Pensa e Pinta seguem a régua do Estúdio: app embarcado quer largura E altura
   // totais (kanban/Modo Missão no Pensa; canvas + painéis de animação no Pinta).
   if (isEmbeddedAppPath(pathname)) {
@@ -63,11 +65,17 @@ export function MainContainer({ children }: { children: ReactNode }) {
     // do app e das ferramentas são os MESMOS primitivos, então não há emenda.
     //
     // O Molda segue o mesmo regime; a calha antiga do puxador não volta.
+    // A galeria de uma ferramenta na Faísca (18/12/2026) segue com o menu da faixa: no tablet em pé
+    // ficam a barra de cima e a de baixo (até 1024px), então a altura e a reserva vão até o `lg`.
     return (
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex h-[calc(100dvh-3.5rem)] min-h-0 w-full flex-col overflow-hidden pb-24 md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0"
+        className={
+          galleryNav
+            ? 'flex h-[calc(100dvh-3.5rem)] min-h-0 w-full flex-col overflow-hidden pb-24 md:min-h-[34rem] lg:h-dvh lg:flex-none lg:pb-0'
+            : 'flex h-[calc(100dvh-3.5rem)] min-h-0 w-full flex-col overflow-hidden pb-24 md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0'
+        }
       >
         {children}
       </main>

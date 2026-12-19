@@ -37,13 +37,14 @@ import {
 } from '@/lib/criacoes'
 import type { CriacoesDaCrianca, CriancaPagina } from '@/lib/crianca-data'
 import type { Read } from '@/lib/home-data'
+import { JogosDoEstudio } from './jogos-do-estudio'
 import { NaoDeuParaLer, Secao } from './partes'
 
 const FERRAMENTAS: readonly GuardianCreationTool[] = ['pinta', 'molda']
 
 /**
- * A aba Criações (decisão de 16/12/2026): o que a criança fez no Pinta e no Molda, publicado ou
- * não (a regra de não ler antes de publicar vale só para o Mural). O adulto baixa a imagem, o
+ * A aba Criações (decisão de 16/12/2026): o que a criança fez no Pinta, no Molda e, desde
+ * 18/12/2026, no Estúdio (os jogos, os tirados e o nome novo), publicado ou não (a regra de não ler antes de publicar vale só para o Mural). O adulto baixa a imagem, o
  * modelo 3D ou o arquivo de cada criação, traz um arquivo para a criança (que entra na ferramenta
  * dela na próxima vez que ela abrir) e escolhe o tamanho da folha nova do Pinta. Baixar e trazer
  * ficam aqui, longe da tela da criança.
@@ -53,6 +54,7 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
   const criacoes: CriacoesDaCrianca = pagina.criacoes ?? {
     pinta: { state: 'falhou' },
     molda: { state: 'falhou' },
+    estudio: { state: 'falhou' },
     envios: null,
     folha: null,
   }
@@ -67,6 +69,12 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             leitura={criacoes[tool]}
           />
         ))}
+        <JogosDoEstudio
+          profileId={crianca.id}
+          nome={crianca.name}
+          decide={permissoes.decide}
+          leitura={criacoes.estudio}
+        />
       </div>
       <div className="flex min-w-0 flex-col gap-5">
         {criacoes.envios ? (

@@ -92,6 +92,7 @@ export {
   renderProjectToPreviewDoc,
   renderProjectToPreviewDocAsync,
 } from './preview/renderProject'
+export type { StudioGameMarksAdapter } from './projects/gameMarks'
 export {
   adoptCloudProjectThumbs,
   discardImportedProjectSnapshot,

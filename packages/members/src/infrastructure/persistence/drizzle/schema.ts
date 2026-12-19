@@ -216,6 +216,13 @@ import {
   GUARDIAN_CREATION_TOOLS,
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
+import {
+  GUARDIAN_STUDIO_GAME_NAME_MAX,
+  STUDIO_GAME_MARK_KINDS,
+  STUDIO_GAME_MARK_RESOLUTIONS,
+  type StudioGameMarkKind,
+  type StudioGameMarkResolution,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
 import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '@sistemazero/core/socioemotional'
@@ -8995,6 +9002,50 @@ export const guardianCreationDrops = members.table(
     check(
       'guardian_creation_drops_closed_check',
       sql`(${t.status} = 'imported') = (${t.importedAt} is not null) and (${t.status} = 'canceled') = (${t.canceledAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * As marcas dos jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026). Decisões dela: o
+ * "Tirar daqui" da criança ESCONDE o jogo (`removed`, gravada pela criança na própria sessão); o
+ * responsável pode "Trazer de volta" por 30 dias (resolve com `restored`) e, depois, o aparelho da
+ * criança apaga de vez (`deleted`). O nome novo que o responsável escolhe (`rename`) espera a
+ * criança abrir o Estúdio, e o aparelho dela renomeia como dona (`applied`); um nome novo troca o
+ * que esperava (`replaced`) e o adulto pode desistir (`canceled`). Uma marca aberta por perfil,
+ * jogo e tipo. Só ids e o nome: nunca o projeto. É dado da criança: sai na exclusão do perfil e na
+ * purga, e fica no perfil da escola na junção (o jogo continua lá) — `learner-removal-coverage.ts`
+ * e `members-merge-plan.ts`.
+ */
+export const studioGameMarks = members.table(
+  'studio_game_marks',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    itemId: text('item_id').notNull(),
+    kind: text('kind').$type<StudioGameMarkKind>().notNull(),
+    /** No `removed`, o nome do jogo quando saiu; no `rename`, o nome novo. */
+    name: text('name').notNull(),
+    /** Quem marcou: o perfil da criança (`removed`) ou a conta do responsável (`rename`). */
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    resolution: text('resolution').$type<StudioGameMarkResolution>(),
+  },
+  (t) => [
+    uniqueIndex('studio_game_marks_open_uq')
+      .on(t.profileId, t.itemId, t.kind)
+      .where(sql`${t.resolvedAt} is null`),
+    index('studio_game_marks_profile_idx').on(t.profileId, t.kind, t.resolvedAt),
+    check('studio_game_marks_kind_check', sql`${t.kind} in (${sqlList(STUDIO_GAME_MARK_KINDS)})`),
+    check('studio_game_marks_item_check', sql`${t.itemId} ~ '^[A-Za-z0-9_-]{1,64}$'`),
+    check(
+      'studio_game_marks_name_check',
+      sql`char_length(${t.name}) between 1 and 200 and (${t.kind} <> 'rename' or char_length(${t.name}) <= ${sql.raw(String(GUARDIAN_STUDIO_GAME_NAME_MAX))})`,
+    ),
+    check(
+      'studio_game_marks_resolution_check',
+      sql`(${t.resolvedAt} is null) = (${t.resolution} is null) and (${t.resolution} is null or (${t.resolution} in (${sqlList(STUDIO_GAME_MARK_RESOLUTIONS)}) and (${t.kind} = 'removed') = (${t.resolution} in ('restored', 'deleted'))))`,
     ),
   ],
 )

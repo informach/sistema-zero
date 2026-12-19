@@ -53,6 +53,7 @@ import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
+import { createStudioGameMarks } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
@@ -74,6 +75,7 @@ import { useStudioCreationLibraries } from './use-studio-creation-libraries'
 import { useStudioShare } from './use-studio-share'
 import { useStudioTaskSession } from './use-studio-task-session'
 import { useKidsStudioTutor } from './use-studio-tutor'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
 // isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
@@ -191,6 +193,12 @@ export function StudioFullClient({
   preferencesReadOnly?: boolean
 }) {
   const localNamespace = creatorStorageNamespace(viewerId, audience)
+  // As marcas dos jogos (18/12/2026): o "Tirar daqui" esconde por 30 dias e o nome novo do
+  // responsável é aplicado aqui. Só o perfil da criança no Kids (o adulto não tem marcas).
+  const studioGameMarks = useMemo(
+    () => (audience === 'kids' && viewerId ? createStudioGameMarks({ viewerId }) : undefined),
+    [audience, viewerId],
+  )
   const router = useRouter()
   const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
   const {
@@ -776,6 +784,24 @@ export function StudioFullClient({
   // O menu lateral é controlado pela alça do shell Kids (`hostChrome.menu` é null).
   // UM provider cobre as duas raízes (lista e editor).
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame, hostBack })
+  // O "Ouvir" da plataforma (a voz do Zappy) para a galeria do Estúdio da Faísca (18/12/2026). Só o
+  // desenho do botão; quem decide o que é texto da criança (voz do aparelho) é a galeria.
+  const studioHostChrome = useMemo(
+    () => ({ ...hostChrome, listen: renderZappyPlatformListen }),
+    [hostChrome],
+  )
+  // A Faísca com um jogo aberto (galeria do Estúdio da Faísca, 18/12/2026): a tela cheia da Faísca,
+  // como no Pinta e no Molda (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids). A
+  // galeria segue com o menu (e o tablet em pé com a barra de baixo); o jogo aberto ocupa a tela, sem
+  // a barra de abas do celular por cima do editor.
+  const faiscaJogoAberto =
+    tier.presentationPolicy?.band === 'faisca' && (view.name === 'editor' || view.name === 'pro')
+  useEffect(() => {
+    if (!faiscaJogoAberto) return
+    const raiz = document.documentElement
+    raiz.setAttribute('data-faisca-tela-cheia', '')
+    return () => raiz.removeAttribute('data-faisca-tela-cheia')
+  }, [faiscaJogoAberto])
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
@@ -930,7 +956,7 @@ export function StudioFullClient({
         // host (sr-only, absoluta: também fora do fluxo).
         <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
-            <mod.StudioHostChromeProvider value={hostChrome}>
+            <mod.StudioHostChromeProvider value={studioHostChrome}>
               <HostChromeAnnouncer text={announcement} />
               {view.name === 'list' ? (
                 <div className="flex h-full min-h-0 flex-col">
@@ -977,6 +1003,7 @@ export function StudioFullClient({
                       showExamples={showExamples}
                       exampleFilesBaseUrl={exampleFilesBaseUrl}
                       sections={projectSections}
+                      gameMarks={studioGameMarks}
                     />
                   </div>
                 </div>

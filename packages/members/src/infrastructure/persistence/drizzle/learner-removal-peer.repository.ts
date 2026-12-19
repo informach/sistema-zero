@@ -74,7 +74,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v15'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v16'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -652,6 +652,15 @@ const STAGES: readonly ((context: StageContext) => Promise<Partial<Tally>>)[] = 
     }
     const ledger = await eraseProfileMergeLedgerOn(tx, profileId, budget)
     if (ledger) deleted.profile_merge_ledger = ledger
+    // As marcas dos jogos do Estúdio (tirado e nome novo, 18/12/2026; a regra passou a
+    // `members-learner-v16`). ⚠️ A chave só entra no recibo quando havia marca: o `deleted` aceita
+    // 100 chaves.
+    await budget()
+    const marks = await count(
+      tx,
+      sql`delete from ${T('studio_game_marks')} where ${byProfile(profileId)} returning 1`,
+    )
+    if (marks) deleted.studio_game_marks = marks
     return { deleted }
   },
   async ({ tx, profileId, budget }) => {

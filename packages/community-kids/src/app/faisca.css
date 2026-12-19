@@ -9,6 +9,10 @@
  * Cores: só os tokens da paleta (`--sz-*`, gerados em `ui/src/styles/palettes/community.css`) e
  * as identidades das ferramentas e das gavetas que já existem. Dentro de `@layer components`
  * para as utilitárias do Tailwind continuarem vencendo (ver o CLAUDE.md do pacote).
+ *
+ * As primitivas (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`, `fx-carta`, a espera)
+ * moram em `@sistemazero/ui/faixa-faisca.css` desde 18/12/2026 (a galeria do Estúdio da Faísca as
+ * usa); o `globals.css` importa aquele antes deste.
  */
 @layer components {
   /* Herói de cada parte: a cor da parte, o degrau por baixo e a arte por trás. */
@@ -36,74 +40,6 @@
     text-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
   }
 
-  /* Bloco de cor clicável (Aprender, Criar, Meu espaço, as ferramentas, os temas da ajuda). */
-  .fx-bloco {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 1.875rem;
-    color: #fff;
-    background: var(--fx-cor);
-    box-shadow: 0 8px 0 var(--fx-degrau);
-    transition:
-      translate 0.12s ease,
-      box-shadow 0.12s ease;
-  }
-  .fx-bloco:hover {
-    translate: 0 -2px;
-    box-shadow: 0 10px 0 var(--fx-degrau);
-  }
-  .fx-bloco:active {
-    translate: 0 6px;
-    box-shadow: 0 2px 0 var(--fx-degrau);
-  }
-  .fx-bloco:focus-visible {
-    outline: 4px solid var(--sz-ink);
-    outline-offset: 4px;
-  }
-
-  /* Peça branca sobre a cor (o ícone grande dos blocos, as setas). */
-  .fx-peca {
-    display: grid;
-    place-items: center;
-    border-radius: 1.5rem;
-    background: #fff;
-    box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
-  }
-  /* O ladrilho da imagem da ferramenta: é desenho dentro do cartão, não botão, então sem relevo. */
-  .fx-peca--plana {
-    box-shadow: none;
-  }
-
-  /* Balão de fala do Zappy, com a ponta virada para ele. */
-  .fx-balao {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    border-radius: 1.625rem;
-    background: #fff;
-    color: var(--sz-ink);
-    padding: 1rem 1rem 1rem 1.5rem;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 5px 0 2px var(--sz-card-step);
-  }
-  .fx-balao::before {
-    content: "";
-    position: absolute;
-    left: -13px;
-    top: 50%;
-    margin-top: -12px;
-    width: 24px;
-    height: 24px;
-    background: #fff;
-    transform: rotate(45deg);
-    box-shadow: -2px 2px 0 0 var(--sz-line);
-  }
-
   /* As estrelas acesas (amarelo da marca com o degrau âmbar) e as apagadas. */
   .fx-estrela {
     color: #c9d3e3;
@@ -119,86 +55,6 @@
     stroke: #b98100;
     stroke-width: 1.75;
     stroke-dasharray: 3 2.5;
-  }
-
-  /* Botão grande da Faísca (o "Continuar", o "Começar"). */
-  .fx-botao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-height: 4.25rem;
-    min-width: 0;
-    max-width: 100%;
-    padding: 0.75rem 1.25rem;
-    border-radius: 1.375rem;
-    font-weight: 900;
-    font-size: 1.4rem;
-    white-space: normal;
-    text-align: center;
-    color: #fff;
-    background: var(--fx-cor, var(--sz-green));
-    box-shadow: 0 6px 0 var(--fx-degrau, #005639);
-    transition:
-      translate 0.12s ease,
-      box-shadow 0.12s ease;
-  }
-  .fx-botao:active {
-    translate: 0 5px;
-    box-shadow: 0 1px 0 var(--fx-degrau, #005639);
-  }
-  .fx-botao:focus-visible {
-    outline: 4px solid var(--sz-ink);
-    outline-offset: 4px;
-  }
-  .fx-botao--g {
-    min-height: 5.25rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 1.75rem;
-    border-radius: 1.625rem;
-  }
-  .fx-botao > svg {
-    flex-shrink: 0;
-  }
-  @media (min-width: 640px) {
-    .fx-botao {
-      padding-inline: 2.25rem;
-    }
-    .fx-botao--g {
-      padding-inline: 2.75rem;
-    }
-  }
-  /* A ação principal sobre um herói colorido (o "Continuar" do Início, 15/12/2026). */
-  .fx-botao--amarelo {
-    color: var(--sz-ink);
-    background: var(--sz-yellow);
-    box-shadow: 0 6px 0 #b98100;
-  }
-  .fx-botao--amarelo:active {
-    box-shadow: 0 1px 0 #b98100;
-  }
-  .fx-botao--amarelo.fx-botao--g {
-    min-height: 5.5rem;
-    font-size: 2rem;
-  }
-  .fx-botao--branco {
-    color: var(--sz-action);
-    background: #fff;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 6px 0 2px var(--sz-card-step);
-  }
-
-  /* O "Ouvir" da Faísca: pílula branca com relevo, alvo grande. */
-  .fx-ouvir {
-    min-height: 3.25rem;
-    border: 0;
-    background: #fff;
-    color: var(--sz-action);
-    font-weight: 800;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 4px 0 2px var(--sz-card-step);
   }
 
   /* Menu da Faísca: ladrilho colorido atrás do ícone, item mais alto. */
@@ -368,20 +224,6 @@
     background: color-mix(in oklab, #8b5cf6 8%, white);
   }
 
-  /* Cartão branco com degrau (as colunas do Explorador: missões, liga, dias seguidos). */
-  .fx-carta {
-    border-radius: 1.75rem;
-    background: #fff;
-    box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 5px 0 2px var(--sz-card-step);
-  }
-  .fx-carta-plana {
-    border-radius: 1.75rem;
-    background: #fff;
-    box-shadow: 0 0 0 2px var(--sz-line);
-  }
-
   /* Barra de progresso com relevo (missões, aula). */
   .fx-barra {
     display: flex;
@@ -441,17 +283,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fx-bloco,
-  .fx-botao {
-    transition: none;
-  }
-}
-[data-sz-reduced-motion="true"] :is(.fx-bloco, .fx-botao) {
-  transition: none;
-  translate: none;
-}
-
 /* ============================================================
    A TELA DE JOGO DA FAÍSCA (canvas "A tela é o jogo", 15/12/2026): enquanto a abertura, as
    rodadas ou o fim de um jogo estão abertos (`FaiscaTelaDeJogo` marca o <html>), o menu do Kids
@@ -465,73 +296,4 @@ html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
 }
 html[data-faisca-tela-cheia] #main-content {
   padding-bottom: 0;
-}
-
-/* ============================================================
-   OS ESTADOS DA FAÍSCA (canvas "Estados da Faísca: carregando, falha e vazio", 16/12/2026):
-   a espera aparece só depois de 0,4 s (a espera curta não pisca), a figura da ferramenta
-   flutua e os três pontinhos pulam na cor dela. Com menos movimento, tudo parado.
-   ============================================================ */
-@layer components {
-  .fx-espera {
-    animation: fx-espera-aparece 0.2s ease-out 0.4s both;
-  }
-  .fx-espera-figura {
-    animation: fx-espera-flutua 2.4s ease-in-out infinite;
-  }
-  .fx-pontos {
-    display: inline-flex;
-    gap: 0.625rem;
-  }
-  .fx-pontos > span {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 9999px;
-    background: var(--fx-cor, var(--sz-action));
-    animation: fx-espera-pula 1.2s ease-in-out infinite;
-  }
-  .fx-pontos > span:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  .fx-pontos > span:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-}
-
-@keyframes fx-espera-aparece {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes fx-espera-flutua {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -0.5rem;
-  }
-}
-@keyframes fx-espera-pula {
-  0%,
-  60%,
-  100% {
-    translate: 0 0;
-  }
-  30% {
-    translate: 0 -0.625rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-espera-figura,
-  .fx-pontos > span {
-    animation: none;
-  }
-}
-[data-sz-reduced-motion="true"] :is(.fx-espera-figura, .fx-pontos > span) {
-  animation: none !important;
 }

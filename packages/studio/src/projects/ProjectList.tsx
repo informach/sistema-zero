@@ -69,6 +69,8 @@ import {
 import { type StudioHostChromeStatus, useStudioHostChrome } from '../studio/host-chrome'
 import { useSharedT } from '../studio/shared-i18n'
 import { type StudioTheme, StudioThemeProvider } from '../studio/theme'
+import type { FaiscaModel } from './faisca/faiscaModels'
+import { type StudioGameMarksAdapter, useStudioGameMarks } from './gameMarks'
 import {
   matchesNormalizedName,
   matchesProjectMode,
@@ -104,6 +106,15 @@ const LazyNewProjectModal = lazy(async () => {
 const LazyCenaVivaStartDialog = lazy(async () => {
   const module = await import('../components/projects/CenaVivaStartDialog')
   return { default: module.CenaVivaStartDialog }
+})
+
+/**
+ * A galeria da Faísca (18/12/2026, canvas "Galeria do Estúdio da Faísca"): as peças das páginas da
+ * Faísca no Kids. SOB DEMANDA: a lista está no teto do pacote inicial (`initialBundleBudget.test.ts`).
+ */
+const LazyFaiscaGamesGallery = lazy(async () => {
+  const module = await import('./faisca/FaiscaGamesGallery')
+  return { default: module.FaiscaGamesGallery }
 })
 
 /** A extensão da nova criação das faixas Faísca e Explorador. */
@@ -179,6 +190,12 @@ export interface ProjectListProps {
    * todas as seções, e o contador segue contando tudo. Sem seções, a galeria é a de sempre.
    */
   sections?: readonly ProjectListSection[]
+  /**
+   * As marcas dos jogos guardadas pelo host (galeria do Estúdio da Faísca, 18/12/2026): esconde os
+   * jogos tirados, aplica os nomes novos do responsável e apaga de vez os tirados há mais de 30
+   * dias. Com ela, o "Tirar daqui" da Faísca guarda a marca em vez de apagar. Ver `gameMarks.ts`.
+   */
+  gameMarks?: StudioGameMarksAdapter
 }
 
 /** Uma seção da galeria (ver `ProjectListProps.sections`). */
@@ -256,6 +273,7 @@ export function ProjectList({
   showExamples = false,
   exampleFilesBaseUrl,
   sections,
+  gameMarks,
 }: ProjectListProps): JSX.Element {
   const t = useSharedT()
   // A tela inicial por faixa (11/12/2026): Faísca em cartões grandes com o "Criar um jogo"
@@ -273,7 +291,11 @@ export function ProjectList({
   const hasNewCard = creatorGalleryHasNewCard(look)
   /** As versões e a publicação aparecem no portfólio e na tabela (só quando o dado existe). */
   const showMeta = look === 'visionario' || look === 'realizador'
-  const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
+  const [storedProjects, setProjects] = useState<ProjectSummary[] | null>(null)
+  // A leitura da lista falhou (a galeria da Faísca mostra "Seus jogos não vieram agora").
+  const [loadFailed, setLoadFailed] = useState(false)
+  /** Os nomes em uso, para o nome do jogo novo da Faísca (lidos na hora de criar). */
+  const takenNamesRef = useRef<ReadonlySet<string>>(new Set())
   const [search, setSearch] = useState('')
   // Filtro de modo (Blocos × Código): junto da busca, é o que mantém a lista navegável
   // sem teto de quantidade de projetos.
@@ -339,7 +361,7 @@ export function ProjectList({
       fresh = await loadProjectSummariesByIds(list)
     } catch {
       // Leitura incremental falhou: volta para a leitura completa (o card não fica velho).
-      void reloadRef.current()
+      void reloadRef.current().catch(() => {})
       return
     }
     setProjects((current) => {
@@ -357,7 +379,14 @@ export function ProjectList({
     })
   }, [])
   const reload = useCallback(async () => {
-    const list = await perfSpanAsync('studio:list:load', () => listAllProjects())
+    let list: ProjectSummary[]
+    try {
+      list = await perfSpanAsync('studio:list:load', () => listAllProjects())
+    } catch (error) {
+      setLoadFailed(true)
+      throw error
+    }
+    setLoadFailed(false)
     setProjects(list)
     // O que mudou DURANTE a leitura (restauro da nuvem, capa) entra por cima agora.
     const missed = missedIds.current
@@ -369,22 +398,22 @@ export function ProjectList({
   reloadRef.current = reload
 
   useEffect(() => {
-    void reload()
+    void reload().catch(() => {})
   }, [reload])
 
   // Medição: do início da leitura até a PRIMEIRA renderização com os cards (uma vez).
   const renderedMeasured = useRef(false)
   useEffect(() => {
-    if (projects !== null && !renderedMeasured.current) {
+    if (storedProjects !== null && !renderedMeasured.current) {
       renderedMeasured.current = true
       perfMeasure('studio:list:rendered', 'studio:list:load:start')
     }
-  }, [projects])
+  }, [storedProjects])
 
   const refreshProject = useCallback(
     (id: string | undefined) => {
       if (!id) {
-        void reload()
+        void reload().catch(() => {})
         return
       }
       if (!pendingIds.current) {
@@ -401,6 +430,18 @@ export function ProjectList({
       pendingIds.current.add(id)
     },
     [reload, refreshProjects],
+  )
+
+  // As marcas do host (18/12/2026): o jogo tirado fica escondido por 30 dias (o responsável pode
+  // trazer de volta); o nome novo do responsável é aplicado aqui, como dono.
+  const storedIds = useMemo(() => storedProjects?.map((p) => p.id) ?? null, [storedProjects])
+  const marks = useStudioGameMarks(gameMarks, storedIds, refreshProject)
+  const projects = useMemo(
+    () =>
+      storedProjects && marks.hidden.size > 0
+        ? storedProjects.filter((p) => !marks.hidden.has(p.id))
+        : storedProjects,
+    [storedProjects, marks.hidden],
   )
 
   // A miniatura é gravada em 2º plano DEPOIS que o aluno volta à lista (captura
@@ -497,15 +538,17 @@ export function ProjectList({
   // incremental (uma capa pronta) trocava a referência e re-renderizava TODOS os cards.
   const namesKey = useMemo(
     () =>
-      (projects ?? [])
+      (storedProjects ?? [])
         .map((p) => p.name)
         .sort()
         .join('\u0000'),
-    [projects],
+    [storedProjects],
   )
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `namesKey` é a chave derivada de `projects`.
-  const existingNames = useMemo(() => (projects ?? []).map((p) => p.name), [namesKey])
+  // Os escondidos também contam: o jogo tirado pode voltar, e dois "Zappy na praia" confundiriam.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `namesKey` é a chave derivada de `storedProjects`.
+  const existingNames = useMemo(() => (storedProjects ?? []).map((p) => p.name), [namesKey])
   const takenNames = useMemo(() => new Set(existingNames), [existingNames])
+  takenNamesRef.current = takenNames
   // O nome de cada projeto pelo id: o cartão do Pro convertido diz de qual cópia em blocos veio.
   const nameById = useMemo(
     () => new Map((projects ?? []).map((project) => [project.id, project.name])),
@@ -645,6 +688,68 @@ export function ProjectList({
 
   const handleImported = (id: string) => {
     onOpenProject(id)
+  }
+
+  // O nome de um jogo novo da Cena Viva: na Faísca, o da escolha ("Zappy na praia"); nas outras
+  // faixas, o "Meu projeto N" de sempre. Sob demanda (o módulo dos nomes não entra no pacote inicial).
+  const createCenaViva = async (palco: '2d' | '3d') => {
+    let name = defaultName
+    if (faisca) {
+      const { FAISCA_STAGE_GAME_NAME, faiscaUniqueName } = await import('./faisca/faiscaNames')
+      name = faiscaUniqueName(FAISCA_STAGE_GAME_NAME[palco], takenNamesRef.current)
+    }
+    await handleCreate(name, { kind: 'cena-viva', palco })
+  }
+
+  /**
+   * "Começar de um modelo" na Faísca: um exemplo da Cena Viva vira um jogo novo da criança, com o
+   * nome do modelo. Os mesmos portões do começo da Cena Viva: a oferta, o JavaScript liberado pelo
+   * host (`authorizeJavaScript`) e os blocos do repertório (`grantedBlockIds`).
+   */
+  const handleCreateFromModel = async (model: FaiscaModel) => {
+    const scope = captureProjectStorageScope()
+    const sequence = ++creationSequence.current
+    const offered = () =>
+      isJavaScriptCreationSelectionOffered(
+        [CENA_VIVA_EXTENSION_ID],
+        creationPresentation.current.allowedExtensions,
+        creationPresentation.current.extensionPresentation,
+      )
+    const current = () =>
+      creationMounted.current &&
+      creationSequence.current === sequence &&
+      captureProjectStorageScope() === scope &&
+      creationJavaScriptAvailable.current &&
+      offered()
+    if (!offered())
+      throw new StudioCreationRefusedError(
+        'Esta criação não está sendo oferecida agora. Escolha outro ponto de partida.',
+      )
+    try {
+      const [{ buildProjectFromIR, unavailableJavaScriptStarterBlocksFromIR }, { persistProject }] =
+        await Promise.all([import('./projectFromIR'), import('../state/persistence')])
+      if (!current()) return
+      const granted = creationPresentation.current.grantedBlockIds
+      if (
+        granted !== undefined &&
+        unavailableJavaScriptStarterBlocksFromIR(model.ir, granted).length > 0
+      )
+        throw new StudioCreationRefusedError(
+          'Este ponto de partida usa blocos que você ainda não conquistou.',
+        )
+      await javaScriptAuthorization.current?.('classic', scope.signal)
+      if (!current()) return
+      const { faiscaUniqueName } = await import('./faisca/faiscaNames')
+      const project = buildProjectFromIR(
+        faiscaUniqueName(model.name, takenNamesRef.current),
+        model.ir,
+      )
+      await persistProject(project, {}, scope)
+      if (!current()) return
+      onOpenProject(project.id)
+    } catch (error) {
+      if (current()) throw error
+    }
   }
 
   // O chrome do host (community-kids): o menu lateral, a seta de volta para Criar, o selo da nuvem
@@ -847,263 +952,265 @@ export function ProjectList({
             Molda. As receitas `sz-tool-*` vêm de `@sistemazero/ui/tool-chrome.css` (o host importa;
             ver docs/embedding.md). Nada de `<main>`: a lista mora dentro do `<main>` do host. */}
         <div className="min-h-0 flex-1 overflow-auto">
-          <div className="sz-tool-bands">
-            <header className="sz-tool-band sz-tool-band--creme">
-              {/* 48px em cima e 36px embaixo a partir de 1024px: o respiro medido na imagem
-                  (o título desce um pouco mais que o das outras faixas). */}
-              <div className="sz-tool-band__inner lg:pt-12 lg:pb-9">
-                <div className="sz-tool-header">
-                  <div className="sz-tool-header__lead">
-                    {/* O menu da comunidade e a seta de volta para Criar vêm ANTES do título, no
-                        quadrado das barras da imagem. */}
-                    {hostChrome?.menu || hostChrome?.back ? (
-                      <div className="sz-tool-header__nav">
-                        {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                        {/* Na Faísca os apoios vão para a direita do cabeçalho (com a nuvem). */}
-                        {faisca ? null : (
-                          <Suspense fallback={null}>
-                            <LazyCreatorPresentationControls />
-                          </Suspense>
-                        )}
-                        {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
-                      </div>
-                    ) : null}
-                    <div className="sz-tool-header__title">
-                      <h1 className="sz-tool-title">{t('projects.heroTitle')}</h1>
-                      <p className="sz-tool-subtitle">{t('projects.subtitle')}</p>
-                    </div>
-                  </div>
-                  <div className="sz-tool-header__actions">
-                    {pill ? <HostStatusPill status={pill} /> : null}
-                    {themeProp === undefined && <ThemeToggle className="sz-tool-icon-btn" />}
-                    <ImportButton
-                      ref={importRef}
-                      hidden={faisca}
-                      javascriptAvailable={javascriptAvailable}
-                      authorizeJavaScript={authorizeJavaScript}
-                      authorizePython={authorizePythonImport}
-                      onImported={handleImported}
-                      allowedExtensions={allowedExtensions}
-                    />
-                    {/* Nas faixas o começar é o botão grande da abertura, logo abaixo. */}
-                    {bandVisual ? null : (
-                      <button
-                        type="button"
-                        className="sz-tool-pill sz-tool-pill--primary"
-                        onClick={openCreation}
-                      >
-                        + {t('projects.new')}
-                      </button>
-                    )}
-                    {faisca ? (
-                      <Suspense fallback={null}>
-                        <LazyCreatorPresentationControls lado="fim" />
-                      </Suspense>
-                    ) : null}
-                  </div>
+          {faisca ? (
+            <Suspense
+              fallback={
+                <div className="sz-fx-galeria">
+                  <p role="status" className="sz-fx-espera fx-espera">
+                    Abrindo os seus jogos
+                  </p>
                 </div>
-
-                {bandVisual ? (
-                  <CreatorGalleryBandIntro
-                    tool="estudio"
-                    visual={bandVisual}
-                    onStart={openCreation}
-                    zappy={projects?.length !== 0}
-                    extra={
-                      faisca ? (
-                        // O "Importar" da Faísca é um bloco branco na linha do Zappy (o mesmo
-                        // input e o mesmo aviso do botão do cabeçalho, pelo `importRef`).
-                        <button
-                          type="button"
-                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
-                          onClick={() => importRef.current?.open()}
-                        >
-                          <IconUpload />
-                          {t('projects.import')}
-                        </button>
-                      ) : null
-                    }
-                    end={
-                      // Os filtros, a busca e a ordenação moram no "Procurar", à direita da
-                      // linha do Zappy (poucas palavras na frente).
-                      faisca ? (
-                        <details className="sz-tool-band-search">
-                          <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                            <IconSearch />
-                            Procurar
-                          </summary>
-                          {toolbar}
-                        </details>
-                      ) : null
-                    }
+              }
+            >
+              <LazyFaiscaGamesGallery
+                projects={projects}
+                failed={loadFailed}
+                onRetry={() => void reload().catch(() => {})}
+                onOpenProject={onOpenProject}
+                onCreate={openCreation}
+                stageChoice={cenaVivaOffered}
+                models={cenaVivaOffered ? { grantedBlockIds, onPick: handleCreateFromModel } : null}
+                takenNames={takenNames}
+                onChanged={refreshProject}
+                onRemove={marks.remove}
+                apoios={
+                  <Suspense fallback={null}>
+                    <LazyCreatorPresentationControls lado="fim" />
+                  </Suspense>
+                }
+                renderRecoveryCard={(summary) => (
+                  <ProjectCard
+                    summary={summary}
+                    takenNames={takenNames}
+                    onChanged={refreshProject}
+                    onOpen={onOpenProject}
+                    layout="block"
                   />
-                ) : null}
-
-                {/* Linha 2: os filtros de modo e os jogos prontos à esquerda, a busca e a
-                    ordenação à direita. 28px abaixo do título, como na imagem. */}
-                {faisca ? null : toolbar}
-              </div>
-            </header>
-
-            <section aria-labelledby="sz-projects-title" className="sz-tool-band sz-tool-band--ceu">
-              <div className="sz-tool-band__inner">
-                {/* O heading da seção segue no DOM para o leitor de tela; visualmente o título
-                    da página já diz tudo. */}
-                <h2 id="sz-projects-title" className="sr-only">
-                  {t('projects.title')}
-                </h2>
-
-                {/* Os jogos prontos abrem ENTRE a linha de ferramentas e a grade. No primeiro
-                    uso a galeria já vem aberta, junto do recado da lista vazia. */}
-                {showExamples && hasProjects && kitsOpen ? (
-                  <div id="sz-kits-panel" ref={kitsRef} className="sz-tool-card mb-6 p-5">
-                    <Suspense
-                      fallback={
-                        <p role="status" className="text-sm text-sz-fg-soft">
-                          {t('kits.loading')}
-                        </p>
-                      }
-                    >
-                      <LazyKitGallery
-                        onOpenProject={onOpenProject}
+                )}
+              />
+            </Suspense>
+          ) : (
+            <div className="sz-tool-bands">
+              <header className="sz-tool-band sz-tool-band--creme">
+                {/* 48px em cima e 36px embaixo a partir de 1024px: o respiro medido na imagem
+                  (o título desce um pouco mais que o das outras faixas). */}
+                <div className="sz-tool-band__inner lg:pt-12 lg:pb-9">
+                  <div className="sz-tool-header">
+                    <div className="sz-tool-header__lead">
+                      {/* O menu da comunidade e a seta de volta para Criar vêm ANTES do título, no
+                        quadrado das barras da imagem. */}
+                      {hostChrome?.menu || hostChrome?.back ? (
+                        <div className="sz-tool-header__nav">
+                          {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                          {/* Na Faísca os apoios vão para a direita do cabeçalho (com a nuvem). */}
+                          {faisca ? null : (
+                            <Suspense fallback={null}>
+                              <LazyCreatorPresentationControls />
+                            </Suspense>
+                          )}
+                          {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
+                        </div>
+                      ) : null}
+                      <div className="sz-tool-header__title">
+                        <h1 className="sz-tool-title">{t('projects.heroTitle')}</h1>
+                        <p className="sz-tool-subtitle">{t('projects.subtitle')}</p>
+                      </div>
+                    </div>
+                    <div className="sz-tool-header__actions">
+                      {pill ? <HostStatusPill status={pill} /> : null}
+                      {themeProp === undefined && <ThemeToggle className="sz-tool-icon-btn" />}
+                      <ImportButton
+                        ref={importRef}
+                        hidden={faisca}
                         javascriptAvailable={javascriptAvailable}
                         authorizeJavaScript={authorizeJavaScript}
-                        exampleFilesBaseUrl={exampleFilesBaseUrl}
-                        professional={professional}
-                        pythonCreation={
-                          pythonCreation?.authorizeExample
-                            ? {
-                                ...pythonCreation,
-                                authorizeExample: pythonCreation.authorizeExample,
-                              }
-                            : undefined
-                        }
-                        pythonDiscovery={pythonDiscovery}
+                        authorizePython={authorizePythonImport}
+                        onImported={handleImported}
+                        allowedExtensions={allowedExtensions}
                       />
-                    </Suspense>
-                  </div>
-                ) : null}
-
-                {filtered === null ? (
-                  // Skeleton na MESMA grade dos cartões (h-72): sem layout shift nem tela
-                  // "travada" enquanto o IndexedDB responde.
-                  <output aria-label="Carregando projetos" className="block">
-                    <div className="sz-tool-grid">
-                      {[0, 1, 2, 3].map((i) => (
-                        <div
-                          key={i}
-                          className="h-72 animate-pulse rounded-[1.25rem] bg-sz-panel motion-reduce:animate-none"
-                        />
-                      ))}
-                    </div>
-                  </output>
-                ) : filtered.length === 0 && projects?.length === 0 ? (
-                  // Primeiro uso: o recado, os jogos prontos (só onde os exemplos estão
-                  // liberados, o playground) e o cartão "Novo projeto" sozinho na grade.
-                  <div className="flex flex-col gap-6">
-                    {look ? (
-                      <CreatorGalleryEmpty tool="estudio" look={look} />
-                    ) : (
-                      <p className="font-semibold text-base text-sz-fg-soft">
-                        {t('projects.empty')}
-                      </p>
-                    )}
-                    {showExamples ? (
-                      <div className="sz-tool-card p-5">
-                        <Suspense
-                          fallback={
-                            <p role="status" className="text-sm text-sz-fg-soft">
-                              {t('kits.loading')}
-                            </p>
-                          }
+                      {/* Nas faixas o começar é o botão grande da abertura, logo abaixo. */}
+                      {bandVisual ? null : (
+                        <button
+                          type="button"
+                          className="sz-tool-pill sz-tool-pill--primary"
+                          onClick={openCreation}
                         >
-                          <LazyKitGallery
-                            onOpenProject={onOpenProject}
-                            javascriptAvailable={javascriptAvailable}
-                            authorizeJavaScript={authorizeJavaScript}
-                            exampleFilesBaseUrl={exampleFilesBaseUrl}
-                            professional={professional}
-                            pythonCreation={
-                              pythonCreation?.authorizeExample
-                                ? {
-                                    ...pythonCreation,
-                                    authorizeExample: pythonCreation.authorizeExample,
-                                  }
-                                : undefined
-                            }
-                            pythonDiscovery={pythonDiscovery}
-                          />
+                          + {t('projects.new')}
+                        </button>
+                      )}
+                      {faisca ? (
+                        <Suspense fallback={null}>
+                          <LazyCreatorPresentationControls lado="fim" />
                         </Suspense>
-                      </div>
-                    ) : null}
-                    {/* Nas faixas o convite é o ÚNICO botão de começar (a abertura até o Inventor, o
-                        do cabeçalho depois), e o recado é o estado vazio da faixa. */}
-                    {hasNewCard ? <div className="sz-tool-grid">{newCard}</div> : null}
+                      ) : null}
+                    </div>
                   </div>
-                ) : filtered.length === 0 ? (
-                  <div className="flex flex-col items-start gap-3">
-                    <p className="font-semibold text-base text-sz-fg-soft">
-                      {t('projects.emptySearch')}
-                    </p>
-                    <button
-                      type="button"
-                      className="sz-tool-pill sz-tool-pill--quiet"
-                      onClick={clearFilters}
-                    >
-                      {t('projects.searchClearAll')}
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    {/* A grade principal: os projetos sem seção (com o "Novo projeto" na frente
-                        quando não há filtro). Com filtro e nenhum projeto aqui, ela some. */}
-                    {cardLayout === 'row' && grouped?.main.length ? (
-                      // A cabeça da tabela de projetos (decorativa: cada linha diz tudo).
-                      <CreatorGalleryTableHead tipo={look === 'realizador'} />
-                    ) : null}
-                    {(!filtering && hasNewCard) || grouped?.main.length ? (
-                      <div className={gridClass}>
-                        {filtering || !hasNewCard ? null : newCard}
-                        {grouped?.main.map((summary) => (
-                          <ProjectCard
-                            key={summary.id}
-                            summary={summary}
-                            takenNames={takenNames}
-                            originName={
-                              summary.originProjectId
-                                ? nameById.get(summary.originProjectId)
-                                : undefined
-                            }
-                            onChanged={refreshProject}
-                            onOpen={onOpenProject}
-                            layout={cardLayout}
-                            meta={showMeta}
+
+                  {bandVisual ? (
+                    <CreatorGalleryBandIntro
+                      tool="estudio"
+                      visual={bandVisual}
+                      onStart={openCreation}
+                      zappy={projects?.length !== 0}
+                      extra={
+                        faisca ? (
+                          // O "Importar" da Faísca é um bloco branco na linha do Zappy (o mesmo
+                          // input e o mesmo aviso do botão do cabeçalho, pelo `importRef`).
+                          <button
+                            type="button"
+                            className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                            onClick={() => importRef.current?.open()}
+                          >
+                            <IconUpload />
+                            {t('projects.import')}
+                          </button>
+                        ) : null
+                      }
+                      end={
+                        // Os filtros, a busca e a ordenação moram no "Procurar", à direita da
+                        // linha do Zappy (poucas palavras na frente).
+                        faisca ? (
+                          <details className="sz-tool-band-search">
+                            <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
+                              <IconSearch />
+                              Procurar
+                            </summary>
+                            {toolbar}
+                          </details>
+                        ) : null
+                      }
+                    />
+                  ) : null}
+
+                  {/* Linha 2: os filtros de modo e os jogos prontos à esquerda, a busca e a
+                    ordenação à direita. 28px abaixo do título, como na imagem. */}
+                  {faisca ? null : toolbar}
+                </div>
+              </header>
+
+              <section
+                aria-labelledby="sz-projects-title"
+                className="sz-tool-band sz-tool-band--ceu"
+              >
+                <div className="sz-tool-band__inner">
+                  {/* O heading da seção segue no DOM para o leitor de tela; visualmente o título
+                    da página já diz tudo. */}
+                  <h2 id="sz-projects-title" className="sr-only">
+                    {t('projects.title')}
+                  </h2>
+
+                  {/* Os jogos prontos abrem ENTRE a linha de ferramentas e a grade. No primeiro
+                    uso a galeria já vem aberta, junto do recado da lista vazia. */}
+                  {showExamples && hasProjects && kitsOpen ? (
+                    <div id="sz-kits-panel" ref={kitsRef} className="sz-tool-card mb-6 p-5">
+                      <Suspense
+                        fallback={
+                          <p role="status" className="text-sm text-sz-fg-soft">
+                            {t('kits.loading')}
+                          </p>
+                        }
+                      >
+                        <LazyKitGallery
+                          onOpenProject={onOpenProject}
+                          javascriptAvailable={javascriptAvailable}
+                          authorizeJavaScript={authorizeJavaScript}
+                          exampleFilesBaseUrl={exampleFilesBaseUrl}
+                          professional={professional}
+                          pythonCreation={
+                            pythonCreation?.authorizeExample
+                              ? {
+                                  ...pythonCreation,
+                                  authorizeExample: pythonCreation.authorizeExample,
+                                }
+                              : undefined
+                          }
+                          pythonDiscovery={pythonDiscovery}
+                        />
+                      </Suspense>
+                    </div>
+                  ) : null}
+
+                  {filtered === null ? (
+                    // Skeleton na MESMA grade dos cartões (h-72): sem layout shift nem tela
+                    // "travada" enquanto o IndexedDB responde.
+                    <output aria-label="Carregando projetos" className="block">
+                      <div className="sz-tool-grid">
+                        {[0, 1, 2, 3].map((i) => (
+                          <div
+                            key={i}
+                            className="h-72 animate-pulse rounded-[1.25rem] bg-sz-panel motion-reduce:animate-none"
                           />
                         ))}
                       </div>
-                    ) : null}
-                    {grouped?.groups.map(({ section, items }, index) => (
-                      <section
-                        key={section.key}
-                        aria-labelledby={`sz-projects-section-${section.key}`}
-                        className={index === 0 && filtering && !grouped.main.length ? '' : 'mt-10'}
-                      >
-                        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-                          <div className="min-w-0">
-                            <h3
-                              id={`sz-projects-section-${section.key}`}
-                              className="sz-tool-section-title"
-                            >
-                              {section.title}
-                            </h3>
-                            {section.description ? (
-                              <p className="sz-tool-section-text">{section.description}</p>
-                            ) : null}
-                          </div>
-                          {section.action ? <SectionAction action={section.action} /> : null}
+                    </output>
+                  ) : filtered.length === 0 && projects?.length === 0 ? (
+                    // Primeiro uso: o recado, os jogos prontos (só onde os exemplos estão
+                    // liberados, o playground) e o cartão "Novo projeto" sozinho na grade.
+                    <div className="flex flex-col gap-6">
+                      {look ? (
+                        <CreatorGalleryEmpty tool="estudio" look={look} />
+                      ) : (
+                        <p className="font-semibold text-base text-sz-fg-soft">
+                          {t('projects.empty')}
+                        </p>
+                      )}
+                      {showExamples ? (
+                        <div className="sz-tool-card p-5">
+                          <Suspense
+                            fallback={
+                              <p role="status" className="text-sm text-sz-fg-soft">
+                                {t('kits.loading')}
+                              </p>
+                            }
+                          >
+                            <LazyKitGallery
+                              onOpenProject={onOpenProject}
+                              javascriptAvailable={javascriptAvailable}
+                              authorizeJavaScript={authorizeJavaScript}
+                              exampleFilesBaseUrl={exampleFilesBaseUrl}
+                              professional={professional}
+                              pythonCreation={
+                                pythonCreation?.authorizeExample
+                                  ? {
+                                      ...pythonCreation,
+                                      authorizeExample: pythonCreation.authorizeExample,
+                                    }
+                                  : undefined
+                              }
+                              pythonDiscovery={pythonDiscovery}
+                            />
+                          </Suspense>
                         </div>
+                      ) : null}
+                      {/* Nas faixas o convite é o ÚNICO botão de começar (a abertura até o Inventor, o
+                        do cabeçalho depois), e o recado é o estado vazio da faixa. */}
+                      {hasNewCard ? <div className="sz-tool-grid">{newCard}</div> : null}
+                    </div>
+                  ) : filtered.length === 0 ? (
+                    <div className="flex flex-col items-start gap-3">
+                      <p className="font-semibold text-base text-sz-fg-soft">
+                        {t('projects.emptySearch')}
+                      </p>
+                      <button
+                        type="button"
+                        className="sz-tool-pill sz-tool-pill--quiet"
+                        onClick={clearFilters}
+                      >
+                        {t('projects.searchClearAll')}
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      {/* A grade principal: os projetos sem seção (com o "Novo projeto" na frente
+                        quando não há filtro). Com filtro e nenhum projeto aqui, ela some. */}
+                      {cardLayout === 'row' && grouped?.main.length ? (
+                        // A cabeça da tabela de projetos (decorativa: cada linha diz tudo).
+                        <CreatorGalleryTableHead tipo={look === 'realizador'} />
+                      ) : null}
+                      {(!filtering && hasNewCard) || grouped?.main.length ? (
                         <div className={gridClass}>
-                          {items.map((summary) => (
+                          {filtering || !hasNewCard ? null : newCard}
+                          {grouped?.main.map((summary) => (
                             <ProjectCard
                               key={summary.id}
                               summary={summary}
@@ -1120,61 +1227,103 @@ export function ProjectList({
                             />
                           ))}
                         </div>
-                      </section>
-                    ))}
-                  </>
-                )}
+                      ) : null}
+                      {grouped?.groups.map(({ section, items }, index) => (
+                        <section
+                          key={section.key}
+                          aria-labelledby={`sz-projects-section-${section.key}`}
+                          className={
+                            index === 0 && filtering && !grouped.main.length ? '' : 'mt-10'
+                          }
+                        >
+                          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                            <div className="min-w-0">
+                              <h3
+                                id={`sz-projects-section-${section.key}`}
+                                className="sz-tool-section-title"
+                              >
+                                {section.title}
+                              </h3>
+                              {section.description ? (
+                                <p className="sz-tool-section-text">{section.description}</p>
+                              ) : null}
+                            </div>
+                            {section.action ? <SectionAction action={section.action} /> : null}
+                          </div>
+                          <div className={gridClass}>
+                            {items.map((summary) => (
+                              <ProjectCard
+                                key={summary.id}
+                                summary={summary}
+                                takenNames={takenNames}
+                                originName={
+                                  summary.originProjectId
+                                    ? nameById.get(summary.originProjectId)
+                                    : undefined
+                                }
+                                onChanged={refreshProject}
+                                onOpen={onOpenProject}
+                                layout={cardLayout}
+                                meta={showMeta}
+                              />
+                            ))}
+                          </div>
+                        </section>
+                      ))}
+                    </>
+                  )}
 
-                {/* Rodapé: o contador (frase permanente; `role="status"` só ao filtrar) e a
+                  {/* Rodapé: o contador (frase permanente; `role="status"` só ao filtrar) e a
                     ajuda, que abre os jogos prontos (só quando eles existem). */}
-                {hasProjects && filtered ? (
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 font-semibold text-sm text-sz-fg-soft">
-                    {filtering ? <p role="status">{countText}</p> : <p>{countText}</p>}
-                    {showExamples ? (
-                      <button
-                        type="button"
-                        className="font-bold text-sz-accent hover:underline"
-                        onClick={openKits}
-                      >
-                        {t('projects.help')}
-                      </button>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-            </section>
-
-            {/* O fechamento da página (faixa lilás, só com projetos): onde eles estão guardados
-                e o segundo caminho do import, a pílula creme da imagem. */}
-            {hasProjects ? (
-              <section
-                aria-labelledby="sz-projects-saved"
-                className="sz-tool-band sz-tool-band--lilas"
-              >
-                <div className="sz-tool-band__inner">
-                  <div className="sz-tool-cta-card">
-                    <span className="sz-tool-tile sz-tool-tile--new" aria-hidden="true">
-                      <IconCamera />
-                    </span>
-                    <div className="sz-tool-cta-card__body">
-                      <h2 id="sz-projects-saved" className="sz-tool-cta-card__title">
-                        {savedText}
-                      </h2>
-                      <p className="sz-tool-cta-card__text">{t('projects.saved.hint')}</p>
+                  {hasProjects && filtered ? (
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-2 font-semibold text-sm text-sz-fg-soft">
+                      {filtering ? <p role="status">{countText}</p> : <p>{countText}</p>}
+                      {showExamples ? (
+                        <button
+                          type="button"
+                          className="font-bold text-sz-accent hover:underline"
+                          onClick={openKits}
+                        >
+                          {t('projects.help')}
+                        </button>
+                      ) : null}
                     </div>
-                    <button
-                      type="button"
-                      className="sz-tool-pill sz-tool-pill--creme"
-                      onClick={() => importRef.current?.open()}
-                    >
-                      <IconUpload />
-                      {t('projects.importCta')}
-                    </button>
-                  </div>
+                  ) : null}
                 </div>
               </section>
-            ) : null}
-          </div>
+
+              {/* O fechamento da página (faixa lilás, só com projetos): onde eles estão guardados
+                e o segundo caminho do import, a pílula creme da imagem. */}
+              {hasProjects ? (
+                <section
+                  aria-labelledby="sz-projects-saved"
+                  className="sz-tool-band sz-tool-band--lilas"
+                >
+                  <div className="sz-tool-band__inner">
+                    <div className="sz-tool-cta-card">
+                      <span className="sz-tool-tile sz-tool-tile--new" aria-hidden="true">
+                        <IconCamera />
+                      </span>
+                      <div className="sz-tool-cta-card__body">
+                        <h2 id="sz-projects-saved" className="sz-tool-cta-card__title">
+                          {savedText}
+                        </h2>
+                        <p className="sz-tool-cta-card__text">{t('projects.saved.hint')}</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="sz-tool-pill sz-tool-pill--creme"
+                        onClick={() => importRef.current?.open()}
+                      >
+                        <IconUpload />
+                        {t('projects.importCta')}
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              ) : null}
+            </div>
+          )}
         </div>
 
         {modalOpen ? (
@@ -1217,7 +1366,7 @@ export function ProjectList({
               open
               mode={cenaVivaCreation}
               onClose={() => setStageChoiceOpen(false)}
-              onCreate={(palco) => handleCreate(defaultName, { kind: 'cena-viva', palco })}
+              onCreate={createCenaViva}
               onOther={
                 otherGamesOffered
                   ? () => {

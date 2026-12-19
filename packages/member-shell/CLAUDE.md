@@ -17,6 +17,23 @@
 - Testes: `tests/studio-presentation.test.ts` (Realizador sem recorte) e, no Kids,
   `community-kids/tests/molda-conformance.test.ts` (o `hostBack` no `useHostChrome` do Molda).
 
+## A galeria do Estúdio da Faísca no host (18/12/2026)
+
+- `studio-full-client.tsx`: o chrome do Estúdio ganha `listen: renderZappyPlatformListen` (o Ouvir da
+  galeria da Faísca com a voz do Zappy; `compacto` e `className` novos no renderizador) e, na
+  Faísca com um jogo aberto (`editor`/`pro`), marca `html[data-faisca-tela-cheia]` como o Pinta e o Molda.
+- `focus-mode.tsx`: `galleryNav` (faixa `faisca` lida da raiz, rota de ferramenta, sem jogo aberto):
+  o menu não recolhe e a alça some. No servidor e no primeiro quadro não há faixa (segue recolhido).
+- **Jogos do Estúdio (lote 2):** `routes/guardian-studio-games.ts` (subpath
+  `./routes/guardian-studio-games`): `createParentStudioGamesRoutes(session, gateway)` → `{list: {GET},
+  restore: {POST}, name: {PUT, DELETE}}` para o Família (sessão do documento, mesma origem, contrato
+  `@sistemazero/core/parent-controls/guardian-studio-games`) e `createStudioGameMarksRoutes({session,
+  gateway})` → `{list, remove, resolve}` para o Kids (`x-sz-viewer`; o suporte só lê). Cliente do host:
+  `lib/studio-game-marks.ts` (`createStudioGameMarks({viewerId})`, sobre `/api/criacoes/jogos-do-estudio`),
+  que o `studio-full-client` passa como `gameMarks` à `ProjectList` só com `audience === 'kids'`.
+  Teste: `tests/guardian-studio-games-routes.test.ts`.
+
+
 ## A Proposta da parte e o Visionário nos blocos (18/12/2026)
 
 Plano "Pinta e Molda do Visionário", seção 5.

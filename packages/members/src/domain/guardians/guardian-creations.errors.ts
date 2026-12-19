@@ -55,3 +55,27 @@ export class GuardianCreationsUnavailableError extends DomainError {
     super('Não foi possível ler as criações agora. Tente de novo.')
   }
 }
+
+/** O jogo não está tirado (já voltou, passou dos 30 dias) ou a marca não é deste perfil. */
+export class StudioGameMarkNotFoundError extends DomainError {
+  readonly code = 'STUDIO_GAME_MARK_NOT_FOUND'
+  constructor(message = 'Este jogo não está mais esperando aqui.') {
+    super(message)
+  }
+}
+
+/** Jogos tirados demais esperando os 30 dias. */
+export class StudioGameRemovedFullError extends DomainError {
+  readonly code = 'STUDIO_GAME_REMOVED_FULL'
+  constructor(readonly max: number) {
+    super(`Já há ${max} jogos tirados esperando. Peça a um adulto para olhar.`)
+  }
+}
+
+/** O nome novo do jogo não serve (vazio depois de limpar). */
+export class StudioGameNameInvalidError extends DomainError {
+  readonly code = 'STUDIO_GAME_NAME_INVALID'
+  constructor() {
+    super('Escreva um nome para o jogo.')
+  }
+}

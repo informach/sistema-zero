@@ -341,7 +341,7 @@ export function AppSidebar({
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
   // página de aula + desktop; ver focus-mode.tsx). Colapsa a barra no lugar.
-  const { navCollapsed } = useFocusMode()
+  const { navCollapsed, galleryNav } = useFocusMode()
   // Qual grupo está aberto. `null` = segue a PÁGINA (decisão da dona): entrar no Estúdio
   // já deixa o Criar aberto, e o Pinta a um clique. Um clique em outro grupo o abre só
   // até a próxima navegação, quando o menu volta a refletir onde a criança está.
@@ -359,7 +359,7 @@ export function AppSidebar({
   const traco = tema === 'visionario' || tema === 'realizador' ? tema : null
   // Na Faísca e no Explorador o menu do computador começa em 1024px nas páginas: no tablet em pé
   // fica a barra de baixo.
-  const tabletBar = bandTabletBar(presentationBand, pathname)
+  const tabletBar = bandTabletBar(presentationBand, pathname, galleryNav)
 
   return (
     <aside
