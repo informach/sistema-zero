@@ -1,9 +1,11 @@
 /** bun docs/aulas-interativas/faisca/computacao/bibliotecas/gerar.ts */
+
 import { randomUUID } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { games as ritmo } from '../../../../../packages/community-kids/public/computacao-faisca/intermediario/roteiro.json'
 import {
-  games,
+  games as basico,
   label,
 } from '../../../../../packages/community-kids/public/computacao-faisca/roteiro.json'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
@@ -11,12 +13,13 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { atividadeIntermediaria } from './intermediario'
 
 const names: Record<string, string> = label
-const key = 'computacao-faisca-basico'
+
 const sourceNamespace = 'informach.computacao'
-const slugs = ['farol', 'mesa', 'guardar', 'ligado', 'mostrar', 'festa']
-const areas = [
+const slugsBasico = ['farol', 'mesa', 'guardar', 'ligado', 'mostrar', 'festa']
+const areasBasico = [
   'pc-algoritmos-sequencia',
   'pc-algoritmos-sequencia',
   'pc-padroes-classificacao',
@@ -110,78 +113,106 @@ function interaction([kind, prompt, hint, explanation, items, goal, fixed, error
   if (kind !== 'choice') throw Error(kind)
   return choice(items.map(option), String(goal), String(fixed) + ' ' + prompt)
 }
-const manifest = ActivityManifestSchema.parse({
-  schemaVersion: 1,
-  kind: 'library',
-  sourceNamespace,
-  key,
-  contentVersion: 1,
-  library: {
-    slug: key,
-    title: 'Computação • Faísca • Básico',
-    description:
-      'Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.',
-    curriculumFramework: 'BNCC',
-  },
-  activities: games.map((game, i) => {
-    const criteria = game.steps.map((_, j) => 'rodada-' + (j + 1))
-    return {
-      sourceNamespace,
-      key: key + '-' + slugs[i],
-      contentVersion: 1,
-      content: {
-        title: game.t,
-        description: game.goal,
-        objectives: [{ key: 'jogar', observableResult: game.goal, criterionKeys: criteria }],
-        criteria: game.steps.map((step, j) => ({
-          key: criteria[j],
-          statement: step + '.',
-          verification: 'interactive_check',
-          scope: 'creator_action',
-          requiresAuthorialChange: false,
-          ruleRef: 'interactive-response-v1',
-        })),
-        skillsPracticed: ['planejar', 'testar'],
-        curricularReferences: game.code.split(' · ').map((code) => ({
-          framework: 'BNCC',
-          code,
-          sourceDocument:
-            'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
-          practice: 'playing',
-        })),
-        startingInstructions: game.home,
-        playtestProcedure: [],
-        homeGuide: null,
-        professionalGuide: null,
-        homeGuidance: [game.adult, game.see],
-        professionalGuidance: [game.goal, game.see, game.adult],
-        record: {
-          ageBand: 'faisca',
-          levels: { from: 0, to: 1 },
-          suggestedAges: { from: 5, to: 6 },
-          primaryArea: areas[i],
-          secondaryAreas: [],
-          learningArea: 'computacao',
-          pedagogicalClassifications: [
-            {
-              ageBand: 'faisca',
-              topic: 'Computação',
-              difficulty: { from: 'basic', to: 'basic' },
-              status: 'reviewed',
-              rationale: game.see,
-              objective: game.goal,
-              prerequisites: [
-                'Indicar uma figura por toque, fala ou gesto, com apoio se precisar.',
-              ],
-              supports: ['Instruções faladas, figuras grandes e mediação de um adulto.'],
-              rubricVersion: 1,
-            },
-          ],
-        },
-        variants: [
-          {
-            key: 'jogar',
-            title: 'Brincar nas ilhas',
+for (const nivel of ['basico', 'intermediario'] as const) {
+  const ehIntermediario = nivel === 'intermediario'
+  const key = 'computacao-faisca-' + nivel
+  const games = ehIntermediario ? ritmo : basico
+  const slugs = ehIntermediario
+    ? ['batida', 'luzes', 'campainha', 'som', 'pausa', 'recado']
+    : slugsBasico
+  const areas = ehIntermediario
+    ? [
+        'pc-padroes-classificacao',
+        'pc-padroes-classificacao',
+        'pc-codigos-maquinas',
+        'pc-codigos-maquinas',
+        'pc-logica-decisoes',
+        'pc-codigos-maquinas',
+      ]
+    : areasBasico
+  const difficulty = ehIntermediario ? 'intermediate' : 'basic'
+  const referencias = (code: string) =>
+    code.split(' · ').map((ref) => ref.replace(' (retomada)', ''))
+  const manifest = ActivityManifestSchema.parse({
+    schemaVersion: 1,
+    kind: 'library',
+    sourceNamespace,
+    key,
+    contentVersion: 1,
+    library: {
+      slug: key,
+      title: ehIntermediario
+        ? 'Computação • Faísca • Intermediário'
+        : 'Computação • Faísca • Básico',
+      description: ehIntermediario
+        ? 'Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.'
+        : 'Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.',
+      curriculumFramework: 'BNCC',
+    },
+    activities: games.map((game, i) => {
+      const criteria = game.steps.map((_, j) => 'rodada-' + (j + 1))
+      return {
+        sourceNamespace,
+        key: key + '-' + slugs[i],
+        contentVersion: 1,
+        content: {
+          title: game.t,
+          description: game.goal,
+          objectives: [{ key: 'jogar', observableResult: game.goal, criterionKeys: criteria }],
+          criteria: game.steps.map((step, j) => ({
+            key: criteria[j],
+            statement: step + '.',
+            verification: 'interactive_check',
+            scope: 'creator_action',
+            requiresAuthorialChange: false,
+            ruleRef: 'interactive-response-v1',
+          })),
+          skillsPracticed: ['planejar', 'testar'],
+          curricularReferences: referencias(game.code).map((code) => ({
+            framework: 'BNCC',
+            code,
+            sourceDocument:
+              'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
+            practice: 'playing',
+          })),
+          startingInstructions: game.home,
+          playtestProcedure: [],
+          homeGuide: null,
+          professionalGuide: null,
+          homeGuidance: [game.adult, game.see],
+          professionalGuidance: [game.goal, game.see, game.adult],
+          record: {
+            ageBand: 'faisca',
+            levels: { from: 0, to: 1 },
+            suggestedAges: { from: 5, to: 6 },
+            primaryArea: areas[i],
+            secondaryAreas: [],
+            learningArea: 'computacao',
+            pedagogicalClassifications: [
+              {
+                ageBand: 'faisca',
+                topic: 'Computação',
+                difficulty: { from: difficulty, to: difficulty },
+                status: 'reviewed',
+                rationale: game.see,
+                objective: game.goal,
+                prerequisites: [
+                  'Indicar uma figura por toque, fala ou gesto, com apoio se precisar.',
+                ],
+                supports: ['Instruções faladas, figuras grandes e mediação de um adulto.'],
+                rubricVersion: 1,
+              },
+            ],
+          },
+          variants: (ehIntermediario && i === 5
+            ? [
+                ['ball', 'Convite para jogar bola'],
+                ['cake', 'Convite para o lanche'],
+              ]
+            : [['jogar', 'Brincar nas ilhas']]
+          ).map(([variant, title]) => ({
+            key: variant,
+            title,
             modality: 'interactive',
             interactionPolicy: { mode: 'mastery' },
             audience: 'home',
@@ -199,35 +230,40 @@ const manifest = ActivityManifestSchema.parse({
               key: criteria[j],
               title: game.steps[j],
               learnerDocument: null,
-              workspace: { kind: 'interactive', interaction: interaction(row as Round) },
+              workspace: {
+                kind: 'interactive',
+                interaction: ehIntermediario
+                  ? atividadeIntermediaria(row as string[], variant!)
+                  : interaction(row as Round),
+              },
               criterionKeys: [criteria[j]],
               assets: [],
             })),
-          },
-        ],
-      },
-    }
-  }),
-})
-if (manifest.kind !== 'library') throw Error()
-for (const item of manifest.activities) {
-  const draft = materializeActivityManifestContent(item.content, () => randomUUID())
-  const { issues } = diagnoseActivityDraft(draft, manifest.library)
-  if (issues.length) throw Error(JSON.stringify(issues))
+          })),
+        },
+      }
+    }),
+  })
+  if (manifest.kind !== 'library') throw Error()
+  for (const item of manifest.activities) {
+    const draft = materializeActivityManifestContent(item.content, () => randomUUID())
+    const { issues } = diagnoseActivityDraft(draft, manifest.library)
+    if (issues.length) throw Error(JSON.stringify(issues))
+  }
+  const save = (name: string, value: unknown) =>
+    writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
+  save(nivel, manifest)
+  save('mapa-' + nivel, {
+    biblioteca: key,
+    versao: 1,
+    paradas: games.map((a, i) => ({
+      numero: i + 1,
+      atividade: manifest.activities[i]?.key,
+      titulo: a.t,
+      ilha: Math.floor(i / 2) + 1,
+      desafio: i === 5,
+      bncc: referencias(a.code),
+      rodadas: a.steps,
+    })),
+  })
 }
-const save = (name: string, value: unknown) =>
-  writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
-save('basico', manifest)
-save('mapa-basico', {
-  biblioteca: key,
-  versao: 1,
-  paradas: games.map((a, i) => ({
-    numero: i + 1,
-    atividade: manifest.activities[i]?.key,
-    titulo: a.t,
-    ilha: Math.floor(i / 2) + 1,
-    desafio: i === 5,
-    bncc: a.code.split(' · '),
-    rodadas: a.steps,
-  })),
-})

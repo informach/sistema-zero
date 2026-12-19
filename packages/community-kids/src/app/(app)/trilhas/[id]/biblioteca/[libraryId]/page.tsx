@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
-import { titulos } from '@/components/kids/faisca/computacao/catalogo'
+import { nivelDasIlhas } from '@/components/kids/faisca/computacao/catalogo'
 import { KidsBand } from '@/components/kids/kids-band'
 import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { bandTrackReadonly } from '@/server/members'
@@ -32,11 +32,7 @@ export default async function EtapaBibliotecaPage({
     (entry) => entry.kind === 'library' && entry.id === libraryId.toLowerCase(),
   )
   if (!item?.library) notFound()
-  const activities = item.library.activities
-  if (
-    activities.length === titulos.length &&
-    titulos.every((title) => activities.some((a) => a.title === title))
-  ) {
+  if (nivelDasIlhas(item.library.activities)) {
     return (
       <LibraryActivities
         subjectKey={session.id}

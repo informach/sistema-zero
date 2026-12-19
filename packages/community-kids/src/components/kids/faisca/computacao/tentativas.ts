@@ -1,12 +1,13 @@
 import {
   ActivityAttemptCardSchema,
   type ActivityPlayerView,
+  ActivityPlayerViewSchema,
   LearnerLibraryAccessSchema,
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import type { Item } from './catalogo'
+import { type Convite, convites, type Item, intermediario } from './catalogo'
 
 type View = ActivityPlayerView
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -65,6 +66,8 @@ export async function conectar(
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
   const opened = new Map<number, string>(),
     starts = new Map<number, string>()
+  // O convite fica na variante da tentativa. Outra sessão recupera a mesma mensagem.
+  let invite: Convite = 'ball'
   const stars = await Promise.all(
     items.map(async (item, game) => {
       const mine = cards.filter((c) => c.activityId === item.activityId)
@@ -74,6 +77,10 @@ export async function conectar(
         const view = await api.get(card.attemptId)
         if (view.attempt.revisionId !== item.revisionId) continue
         validate(view, item)
+        if (item.title === intermediario[5]) {
+          const chosen = item.variants.find((v) => v.id === view.attempt.variantId)
+          invite = chosen?.title === convites.cake ? 'cake' : 'ball'
+        }
         opened.set(game, card.attemptId)
         return feitas(view)
       }
@@ -86,13 +93,15 @@ export async function conectar(
       a.libraryId !== library ||
       a.sharedSessionId ||
       a.activityId !== item.activityId ||
-      a.variantId !== item.variants[0]?.id ||
+      !item.variants.some((v) => v.id === a.variantId) ||
+      view.content.variantId !== a.variantId ||
       a.revisionId !== item.revisionId ||
       view.revisionWithdrawn ||
       view.content.steps.length !== 3
     )
       throw Error()
   }
+  const changes = new Map<string, string>()
   let last = { key: '', id: '' }
   async function submit({ game, round, answer, helped }: Play) {
     const item = items[game]
@@ -107,6 +116,15 @@ export async function conectar(
       throw Error()
     if ((stars[game] ?? 0) > round) return true
     if (stars[game] !== round) throw Error()
+    const recado = item.title === intermediario[5]
+    if (recado && round === 0) {
+      if (answer !== 'ball' && answer !== 'cake') throw Error()
+      invite = answer
+    }
+    const variant = recado
+      ? item.variants.find((v) => v.title === convites[invite])
+      : item.variants[0]
+    if (!variant) throw Error()
     let id = opened.get(game)
     if (!id) {
       const operationId = starts.get(game) ?? crypto.randomUUID()
@@ -118,7 +136,7 @@ export async function conectar(
         body: JSON.stringify({
           operationId,
           revisionId: item.revisionId,
-          variantId: item.variants[0]?.id,
+          variantId: variant.id,
           origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
         }),
       })
@@ -130,6 +148,31 @@ export async function conectar(
     }
     let view = await api.get(id)
     validate(view, item)
+    // Uma queda entre abrir e registrar o convite pode deixar uma tentativa vazia.
+    // Só nesse caso a criança ainda pode escolher a outra variante ao voltar.
+    if (view.attempt.variantId !== variant.id) {
+      if (!recado || round !== 0 || feitas(view) !== 0 || !active.has(view.attempt.state))
+        return false
+      const changeKey = [id, view.attempt.version, variant.id].join(':')
+      const operationId = changes.get(changeKey) ?? crypto.randomUUID()
+      changes.set(changeKey, operationId)
+      const changed = await request(base + '/tentativas/' + id + '/variant-successors', {
+        method: 'POST',
+        signal,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          operationId,
+          expectedVersion: view.attempt.version,
+          variantId: variant.id,
+        }),
+      })
+      if (!changed.ok) throw Error()
+      view = ActivityPlayerViewSchema.parse(await changed.json())
+      validate(view, item)
+      if (view.attempt.variantId !== variant.id) throw Error()
+      id = view.attempt.id
+      opened.set(game, id)
+    }
     if (view.attempt.state === 'paused') view = await api.resume(id, view.attempt.version)
     const step = view.content.steps[round]
     if (!step || signal.aborted || feitas(view) < round) throw Error()
@@ -165,5 +208,11 @@ export async function conectar(
     stars[game] = feitas(view)
     return true
   }
-  return { stars, submit }
+  return {
+    stars,
+    submit,
+    get invite() {
+      return invite
+    },
+  }
 }

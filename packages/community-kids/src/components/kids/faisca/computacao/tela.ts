@@ -1,13 +1,16 @@
+import type { Nivel } from './catalogo'
+
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
-export async function carregarTela(signal: AbortSignal) {
+export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
   async function resource(path: string) {
     const response = await fetch(path, { signal })
     if (!response.ok || response.redirected) throw Error('Recurso da biblioteca indisponível.')
     return response
   }
   const path = '/computacao-faisca/'
-  const text = async (name: string) => (await resource(path + name)).text()
+  const pasta = nivel === 'intermediario' ? path + 'intermediario/' : path
+  const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
     return new Promise<string>((resolve, reject) => {
@@ -17,8 +20,9 @@ export async function carregarTela(signal: AbortSignal) {
       reader.readAsDataURL(blob)
     })
   }
-  const [style, baloo, nunito, images, roteiro, icons, jogos] = await Promise.all([
-    text('style.css'),
+  const [style, extra, baloo, nunito, images, roteiro, icons, jogos] = await Promise.all([
+    resource(path + 'style.css').then((r) => r.text()),
+    nivel === 'intermediario' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
     Promise.all(
@@ -51,7 +55,8 @@ export async function carregarTela(signal: AbortSignal) {
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <style>@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
  @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
- ${style}</style></head><body><main></main><dialog></dialog><script>
+ ${style}
+${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data

@@ -12,8 +12,15 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import ritmo from '../public/computacao-faisca/intermediario/roteiro.json'
 import roteiro from '../public/computacao-faisca/roteiro.json'
-import { ordemDosJogos, titulos } from '../src/components/kids/faisca/computacao/catalogo'
+import {
+  convites,
+  intermediario,
+  nivelDasIlhas,
+  ordemDosJogos,
+  titulos,
+} from '../src/components/kids/faisca/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/faisca/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 
@@ -175,4 +182,117 @@ test('retoma pelo histórico e só concede a última estrela após concluir no s
   await resume.submit(play(2))
   expect(resume.stars).toEqual([3])
   expect(commands.length).toBe(3)
+})
+
+const second = parseActivityManifestJson(read('intermediario.json'))
+if (second.kind !== 'library') throw Error()
+const middle = second.activities.map((a) => {
+  const draft = materializeActivityManifestContent(a.content, () => crypto.randomUUID())
+  const { issues, content } = diagnoseActivityDraft(draft, second.library)
+  if (!content || issues.length) throw Error(JSON.stringify(issues))
+  return content
+})
+const catalogue = middle.map((game, i) => ({
+  ...items[i]!,
+  title: game.title,
+  variants: game.variants.map(({ id, title }) => ({ id, title })).reverse(),
+}))
+test('distingue as ilhas por nível e exige os dois convites na última parada', () => {
+  expect(nivelDasIlhas(items)).toBe('basico')
+  expect(nivelDasIlhas(catalogue)).toBe('intermediario')
+  expect(ordemDosJogos([...catalogue].reverse())).toEqual(catalogue)
+  expect(ordemDosJogos([...catalogue.slice(0, 5), items[5]!])).toBeNull()
+  expect(
+    ordemDosJogos(catalogue.map((i) => ({ ...i, variants: i.variants.slice(0, 1) }))),
+  ).toBeNull()
+  expect(ordemDosJogos(catalogue.map((i) => ({ ...i, ageBand: 'explorador' })))).toBeNull()
+})
+test('as 18 rodadas do intermediário avaliam a resposta e ambos os percursos de convite', () => {
+  const map = JSON.parse(read('mapa-intermediario.json'))
+  const firstFive = [
+    ['clap-foot', 'clap-foot', 'p13'],
+    ['shoe', 'sun', 'moon-sun'],
+    ['bell', 'bell', 'knock'],
+    ['tablet', 'keys', 'keys-tablet'],
+    ['step', 'up', 'rest'],
+  ]
+  expect(middle).toHaveLength(6)
+  expect(
+    [...new Set(middle.flatMap((x) => x.curricularReferences.map((y) => y.code)))].sort(),
+  ).toEqual(['EF01CO04', 'EI03CO01', 'EI03CO04', 'EI03CO08', 'EI03CO09', 'EI03CO11'])
+  for (const [i, content] of middle.entries()) {
+    expect(content.title).toBe(intermediario[i]!)
+    expect(ritmo.games[i]?.t).toBe(content.title)
+    expect(map.paradas[i].rodadas).toEqual(ritmo.games[i]?.steps)
+    expect(content.record?.pedagogicalClassifications?.[0]?.difficulty.from).toBe('intermediate')
+    for (const variant of content.variants) {
+      const home = toLearnerActivityContent(content, variant.id)!
+      const expected =
+        firstFive[i] ??
+        (variant.title === convites.cake
+          ? ['cake', 'cake', 'bell-bell']
+          : ['ball', 'ball', 'clap-clap'])
+      expect(variant.steps).toHaveLength(3)
+      for (const [r, step] of home.steps.entries()) {
+        const def = variant.steps[r]!.workspace
+        if (def.kind !== 'interactive' || def.interaction.kind !== 'choice') throw Error()
+        for (const choice of def.interaction.config.choices) {
+          const outcome = evaluateActivityInteraction(def.interaction, resposta(step, choice.id))
+          expect(outcome.result === 'passed').toBe(choice.id === expected[r])
+        }
+      }
+    }
+  }
+})
+
+test('recupera o convite do servidor sem depender da ordem das variantes ou dos dados locais', async () => {
+  const game = middle[5]!
+  const item = catalogue[5]!
+  for (const variant of game.variants) {
+    const content = toLearnerActivityContent(game, variant.id)!
+    const invitation = variant.title === convites.cake ? 'cake' : 'ball'
+    const template = playerView({ content })
+    const view: ActivityPlayerView = {
+      ...template,
+      attempt: { ...template.attempt, activityId: item.activityId, variantId: variant.id },
+      interactions: [
+        {
+          stepId: content.steps[0]!.id,
+          state: { kind: 'choice', choiceId: invitation },
+          result: 'passed',
+          summary: 'Ok',
+          feedback: 'Ok',
+          recordedAt: new Date().toISOString(),
+          withSupport: false,
+        },
+      ],
+    }
+    const session = await conectar(
+      ids.library,
+      catalogue,
+      new AbortController().signal,
+      { ...createActivityPlayerApi('/api/bibliotecas'), get: async () => view },
+      async (url) =>
+        String(url).includes('/acesso/')
+          ? Response.json({
+              title: 'Computação',
+              description: '',
+              libraryId: ids.library,
+              libraryLicenseId: ids.license,
+            })
+          : Response.json([
+              {
+                attemptId: ids.attempt,
+                activityId: item.activityId,
+                activityTitle: item.title,
+                libraryId: ids.library,
+                sharedSessionId: null,
+                state: 'in_progress',
+                updatedAt: new Date().toISOString(),
+              },
+            ]),
+    )
+    expect(session.invite).toBe(invitation)
+    expect(session.stars).toEqual([0, 0, 0, 0, 0, 1])
+  }
 })

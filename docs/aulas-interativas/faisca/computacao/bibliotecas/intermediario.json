@@ -1,0 +1,1562 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-faisca-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-intermediario",
+    "title": "Computação • Faísca • Intermediário",
+    "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-batida",
+      "contentVersion": 1,
+      "content": {
+        "title": "A batida que volta",
+        "description": "Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Monte a batida.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Repita duas vezes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Mude o primeiro som.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Qual pedacinho da música volta?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Façam palma e pé, duas vezes. Aponte para o primeiro cartão e pergunte o que vai mudar com o som escolhido. Os cartões acendem junto com os sons.",
+          "A criança prevê as duas posições que mudam? Experimentem de novo com gestos inventados por ela."
+        ],
+        "professionalGuidance": [
+          "Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.",
+          "A criança prevê as duas posições que mudam? Experimentem de novo com gestos inventados por ela.",
+          "Façam palma e pé, duas vezes. Aponte para o primeiro cartão e pergunte o que vai mudar com o som escolhido. Os cartões acendem junto com os sons."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Monte a batida",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça como no palco. Toque na palma e depois no pé.",
+                    "hints": ["Toque na figura que vem primeiro no palco."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "clap-clap",
+                          "label": "Palma → Palma"
+                        },
+                        {
+                          "id": "clap-foot",
+                          "label": "Palma → Pé"
+                        },
+                        {
+                          "id": "foot-clap",
+                          "label": "Pé → Palma"
+                        },
+                        {
+                          "id": "foot-foot",
+                          "label": "Pé → Pé"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "clap-foot",
+                      "feedbackByChoiceId": {
+                        "clap-clap": "Veja o que ficou diferente. Toque na peça para trocar.",
+                        "foot-clap": "Veja o que ficou diferente. Toque na peça para trocar.",
+                        "foot-foot": "Veja o que ficou diferente. Toque na peça para trocar."
+                      },
+                      "explanation": "Palma e pé! Você tocou a batida do palco."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Repita duas vezes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Palma, pé, palma, pé. Qual par se repete?",
+                    "hints": ["Olhe só os dois primeiros sons."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "foot-clap",
+                          "label": "Pé → Palma"
+                        },
+                        {
+                          "id": "clap-foot",
+                          "label": "Palma → Pé"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "clap-foot",
+                      "feedbackByChoiceId": {
+                        "foot-clap": "Compare o primeiro som do seu par com o do palco."
+                      },
+                      "explanation": "Palma e pé, palma e pé! O mesmo par voltou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mude o primeiro som",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Trocamos a palma em “palma, pé, palma, pé”. Onde aparece o novo som?",
+                    "hints": ["Marque o começo de cada volta."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "p12",
+                          "label": "Lugares 1 e 2"
+                        },
+                        {
+                          "id": "p13",
+                          "label": "Lugares 1 e 3"
+                        },
+                        {
+                          "id": "p14",
+                          "label": "Lugares 1 e 4"
+                        },
+                        {
+                          "id": "p23",
+                          "label": "Lugares 2 e 3"
+                        },
+                        {
+                          "id": "p24",
+                          "label": "Lugares 2 e 4"
+                        },
+                        {
+                          "id": "p34",
+                          "label": "Lugares 3 e 4"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "p13",
+                      "feedbackByChoiceId": {
+                        "p12": "Veja onde o novo som tocou. Mude as marcas no palco.",
+                        "p14": "Veja onde o novo som tocou. Mude as marcas no palco.",
+                        "p23": "Veja onde o novo som tocou. Mude as marcas no palco.",
+                        "p24": "Veja onde o novo som tocou. Mude as marcas no palco.",
+                        "p34": "Veja onde o novo som tocou. Mude as marcas no palco."
+                      },
+                      "explanation": "O som novo toca no início das duas voltas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-padroes-classificacao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança prevê as duas posições que mudam? Experimentem de novo com gestos inventados por ela.",
+              "objective": "Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-luzes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Luzes da festa",
+        "description": "Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Complete a fila.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Descubra a luz que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Monte as luzes da festa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Vamos seguir as pegadas e acender o palco?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Aponte as figuras em pares. Façam uma fila com objetos e cubram uma peça. Pergunte o que cabe ali.",
+          "A criança mantém o par quando mudam as figuras? Observe se usa a forma da luz, além da cor."
+        ],
+        "professionalGuidance": [
+          "Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.",
+          "A criança mantém o par quando mudam as figuras? Observe se usa a forma da luz, além da cor.",
+          "Aponte as figuras em pares. Façam uma fila com objetos e cubram uma peça. Pergunte o que cabe ali."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Complete a fila",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Patinha, sapato, patinha... Qual é a próxima pegada?",
+                    "hints": ["Veja o que veio depois da primeira patinha."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "shoe",
+                          "label": "Sapato"
+                        },
+                        {
+                          "id": "paw",
+                          "label": "Patinha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "shoe",
+                      "feedbackByChoiceId": {
+                        "paw": "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+                      },
+                      "explanation": "Patinha e sapato. A fila ficou completa!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Descubra a luz que falta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sol, lua, uma luz escondida e lua. Qual luz ficou escondida?",
+                    "hints": ["Veja a luz que vem logo antes da lua."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "moon",
+                          "label": "Lua"
+                        },
+                        {
+                          "id": "sun",
+                          "label": "Sol"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "sun",
+                      "feedbackByChoiceId": {
+                        "moon": "Olhe o primeiro par. O que vem antes da lua?"
+                      },
+                      "explanation": "Sol e lua! O desenho das luzes voltou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Monte as luzes da festa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Que par se repete em “lua, sol, lua, sol”?",
+                    "hints": ["Veja a primeira dupla de luzes."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "sun-sun",
+                          "label": "Sol → Sol"
+                        },
+                        {
+                          "id": "sun-moon",
+                          "label": "Sol → Lua"
+                        },
+                        {
+                          "id": "moon-sun",
+                          "label": "Lua → Sol"
+                        },
+                        {
+                          "id": "moon-moon",
+                          "label": "Lua → Lua"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "moon-sun",
+                      "feedbackByChoiceId": {
+                        "sun-sun": "Compare as duas primeiras luzes com o seu par.",
+                        "sun-moon": "Compare as duas primeiras luzes com o seu par.",
+                        "moon-moon": "Compare as duas primeiras luzes com o seu par."
+                      },
+                      "explanation": "Lua e sol, lua e sol. O palco acendeu!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-padroes-classificacao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança mantém o par quando mudam as figuras? Observe se usa a forma da luz, além da cor.",
+              "objective": "Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-campainha",
+      "contentVersion": 1,
+      "content": {
+        "title": "A campainha",
+        "description": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Toque na porta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Chame pela tela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Encontre o botão novo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Bia está em casa. Como avisar que chegamos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa.",
+          "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?"
+        ],
+        "professionalGuidance": [
+          "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
+          "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+          "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Toque na porta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Toque no sino ao lado da porta.",
+                    "hints": ["Procure o botão com o desenho de um sino."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "lamp",
+                          "label": "Luz"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bell",
+                      "feedbackByChoiceId": {
+                        "lamp": "A luz acendeu. Qual botão faz barulho?"
+                      },
+                      "explanation": "Dlim, dlom! Bia ouviu e abriu a porta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Chame pela tela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora chame a Bia pela tela.",
+                    "hints": ["Procure na tela o mesmo sino da porta."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        },
+                        {
+                          "id": "lamp",
+                          "label": "Luz"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bell",
+                      "feedbackByChoiceId": {
+                        "lamp": "Você ligou a luz. Que desenho chama a Bia?"
+                      },
+                      "explanation": "O sino da tela também chamou a Bia!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Encontre o botão novo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino sumiu! Toque no desenho de quem bate à porta.",
+                    "hints": ["Procure uma mão batendo na porta."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "lamp",
+                          "label": "Luz"
+                        },
+                        {
+                          "id": "knock",
+                          "label": "Bater à porta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "knock",
+                      "feedbackByChoiceId": {
+                        "lamp": "A luz mudou. Para chamar a Bia, procure a mão."
+                      },
+                      "explanation": "Toc, toc! Um desenho diferente chamou a Bia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+              "objective": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-som",
+      "contentVersion": 1,
+      "content": {
+        "title": "Um som de dois jeitos",
+        "description": "Experimentar toque em uma tela e tecla em um computador para produzir um som.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Experimentar toque em uma tela e tecla em um computador para produzir um som.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Toque na tela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Aperte uma tecla.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Troque de aparelho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Vamos tocar o mesmo tambor de dois jeitos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Demonstre a tecla ilustrada. Se houver teclado, a barra de espaço também toca o tambor quando o computador aparece. A criança pode indicar a tecla para você.",
+          "A criança encontra o comando em cada aparelho? Pode mostrar o mesmo som de dois jeitos?"
+        ],
+        "professionalGuidance": [
+          "Experimentar toque em uma tela e tecla em um computador para produzir um som.",
+          "A criança encontra o comando em cada aparelho? Pode mostrar o mesmo som de dois jeitos?",
+          "Demonstre a tecla ilustrada. Se houver teclado, a barra de espaço também toca o tambor quando o computador aparece. A criança pode indicar a tecla para você."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Toque na tela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No tablet, toque no tambor.",
+                    "hints": ["Olhe a figura no meio da tela do tablet."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        },
+                        {
+                          "id": "tablet",
+                          "label": "Tocar no tambor do tablet"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "tablet",
+                      "feedbackByChoiceId": {
+                        "bell": "Você tocou o sino. Onde está o tambor?"
+                      },
+                      "explanation": "Tum! Seu toque fez o tambor soar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Aperte uma tecla",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No computador, aperte a tecla do tambor.",
+                    "hints": ["Procure o tambor no teclado, abaixo da tela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "keys",
+                          "label": "Apertar a tecla do tambor"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "keys",
+                      "feedbackByChoiceId": {
+                        "bell": "Essa tecla toca o sino. Procure o tambor."
+                      },
+                      "explanation": "Tum! A tecla fez o mesmo som."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Troque de aparelho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça o tambor tocar uma vez em cada aparelho.",
+                    "hints": ["Use a tela do tablet e a tecla do computador."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "tablet",
+                          "label": "Tocar no tambor do tablet"
+                        },
+                        {
+                          "id": "keys",
+                          "label": "Apertar a tecla do tambor"
+                        },
+                        {
+                          "id": "keys-tablet",
+                          "label": "Usar a tecla e a tela, em qualquer ordem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "keys-tablet",
+                      "feedbackByChoiceId": {
+                        "tablet": "O sino tocou. Tente o desenho do tambor.",
+                        "keys": "O sino tocou. Tente o desenho do tambor."
+                      },
+                      "explanation": "Dois jeitos de fazer o mesmo som!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança encontra o comando em cada aparelho? Pode mostrar o mesmo som de dois jeitos?",
+              "objective": "Experimentar toque em uma tela e tecla em um computador para produzir um som.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-pausa",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pausa combinada",
+        "description": "Ajustar o espaço ao corpo e experimentar uma pausa em companhia.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ajustar o espaço ao corpo e experimentar uma pausa em companhia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Apoie os pés.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Arrume a tela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Faça uma pausa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Que tal deixar o nosso cantinho confortável?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Adaptem o apoio e a tela ao corpo da criança. Na pausa, escolham um movimento confortável ou descansem o olhar. Não há relógio. Para voltar, basta tocar no botão.",
+          "A criança mostra um ajuste no próprio espaço? A estrela registra a escolha feita no jogo. Observe a pausa real junto com ela."
+        ],
+        "professionalGuidance": [
+          "Ajustar o espaço ao corpo e experimentar uma pausa em companhia.",
+          "A criança mostra um ajuste no próprio espaço? A estrela registra a escolha feita no jogo. Observe a pausa real junto com ela.",
+          "Adaptem o apoio e a tela ao corpo da criança. Na pausa, escolham um movimento confortável ou descansem o olhar. Não há relógio. Para voltar, basta tocar no botão."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Apoie os pés",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os pés da Bia estão no ar. O que ajuda a apoiar?",
+                    "hints": ["Escolha uma base firme que fique perto dos pés."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        },
+                        {
+                          "id": "step",
+                          "label": "Apoio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "step",
+                      "feedbackByChoiceId": {
+                        "ball": "A bola rola. Procure uma base firme."
+                      },
+                      "explanation": "Agora os pés descansam no apoio!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Arrume a tela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tela está baixa. Como deixar a Bia olhando para a frente?",
+                    "hints": ["Escolha a seta que aponta para cima."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "up",
+                          "label": "Subir"
+                        },
+                        {
+                          "id": "down",
+                          "label": "Descer"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "up",
+                      "feedbackByChoiceId": {
+                        "down": "Assim a tela fica baixa. Tente a outra seta."
+                      },
+                      "explanation": "A tela subiu! Bia pode olhar para a frente."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Faça uma pausa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegou a pausa combinada. O que fazemos agora?",
+                    "hints": ["Vamos descansar um pouco longe da tela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "video",
+                          "label": "Outro vídeo"
+                        },
+                        {
+                          "id": "rest",
+                          "label": "Pausa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "rest",
+                      "feedbackByChoiceId": {
+                        "video": "Outro vídeo pode esperar. Que tal descansar?"
+                      },
+                      "explanation": "Pausa feita! Podemos voltar quando quisermos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança mostra um ajuste no próprio espaço? A estrela registra a escolha feita no jogo. Observe a pausa real junto com ela.",
+              "objective": "Ajustar o espaço ao corpo e experimentar uma pausa em companhia.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-intermediario-recado",
+      "contentVersion": 1,
+      "content": {
+        "title": "O recado viajou",
+        "description": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Guarde o desenho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ache o recado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Envie com sons.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Vamos mandar um convite para a Bia com sons?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela.",
+          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende."
+        ],
+        "professionalGuidance": [
+          "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
+          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+          "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela."
+        ],
+        "variants": [
+          {
+            "key": "ball",
+            "title": "Convite para jogar bola",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Guarde o desenho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual desenho convida para jogar bola?",
+                    "hints": ["A bola é para jogar. O bolo é para o lanche."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cake",
+                          "label": "Bolo"
+                        },
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ball",
+                      "feedbackByChoiceId": {
+                        "cake": "Esse é o lanche. Você tinha escolhido jogar bola."
+                      },
+                      "explanation": "O convite ficou guardado na caixa!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Ache o recado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual era o convite para jogar bola?",
+                    "hints": ["Na caixa ficou o desenho da bola."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cake",
+                          "label": "Bolo"
+                        },
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ball",
+                      "feedbackByChoiceId": {
+                        "cake": "Esse é o lanche. Você tinha escolhido jogar bola."
+                      },
+                      "explanation": "Você achou o mesmo recado!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Envie com sons",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Bia para jogar bola.",
+                    "hints": ["Duas palmas para jogar bola."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "clap-clap",
+                          "label": "Palma → Palma"
+                        },
+                        {
+                          "id": "clap-bell",
+                          "label": "Palma → Sino"
+                        },
+                        {
+                          "id": "bell-clap",
+                          "label": "Sino → Palma"
+                        },
+                        {
+                          "id": "bell-bell",
+                          "label": "Sino → Sino"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "clap-clap",
+                      "feedbackByChoiceId": {
+                        "clap-bell": "Os sons ficaram diferentes. Veja como eles se repetem.",
+                        "bell-clap": "Os sons ficaram diferentes. Veja como eles se repetem.",
+                        "bell-bell": "Os sinos chamam para o lanche. E para jogar bola?"
+                      },
+                      "explanation": "Duas palmas! Bia entendeu e trouxe a bola."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "cake",
+            "title": "Convite para o lanche",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Guarde o desenho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual desenho convida para o lanche?",
+                    "hints": ["A bola é para jogar. O bolo é para o lanche."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cake",
+                          "label": "Bolo"
+                        },
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cake",
+                      "feedbackByChoiceId": {
+                        "ball": "Essa é a bola. Você tinha escolhido o lanche."
+                      },
+                      "explanation": "O convite ficou guardado na caixa!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Ache o recado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual era o convite para o lanche?",
+                    "hints": ["Na caixa ficou o desenho do bolo."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cake",
+                          "label": "Bolo"
+                        },
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cake",
+                      "feedbackByChoiceId": {
+                        "ball": "Essa é a bola. Você tinha escolhido o lanche."
+                      },
+                      "explanation": "Você achou o mesmo recado!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Envie com sons",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Bia para o lanche.",
+                    "hints": ["Dois sinos para o lanche."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "clap-clap",
+                          "label": "Palma → Palma"
+                        },
+                        {
+                          "id": "clap-bell",
+                          "label": "Palma → Sino"
+                        },
+                        {
+                          "id": "bell-clap",
+                          "label": "Sino → Palma"
+                        },
+                        {
+                          "id": "bell-bell",
+                          "label": "Sino → Sino"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bell-bell",
+                      "feedbackByChoiceId": {
+                        "clap-clap": "As palmas chamam para jogar bola. E para o lanche?",
+                        "clap-bell": "Os sons ficaram diferentes. Veja como eles se repetem.",
+                        "bell-clap": "Os sons ficaram diferentes. Veja como eles se repetem."
+                      },
+                      "explanation": "Dois sinos! Bia entendeu e trouxe o bolo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+              "objective": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

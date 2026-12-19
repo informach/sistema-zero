@@ -4,7 +4,7 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import type { Item } from './catalogo'
+import { type Item, nivelDasIlhas } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
@@ -19,6 +19,7 @@ export function ComputacaoFaisca({
   subject: string
   voltar: string
 }) {
+  const nivel = nivelDasIlhas(items)
   const active = useRef<{ id: number; port: MessagePort } | null>(null)
   const onPart = useCallback((index: number) => {
     const request = active.current
@@ -41,7 +42,7 @@ export function ComputacaoFaisca({
 
   useEffect(() => {
     const node = frame.current
-    if (!node || failure) return
+    if (!node || failure || !nivel) return
     const controller = new AbortController()
     const { signal } = controller
     const channel = new MessageChannel()
@@ -51,9 +52,9 @@ export function ComputacaoFaisca({
       library,
       ...items.map((i) => i.revisionId),
     ].join(':')
-    async function open(host: HTMLIFrameElement) {
+    const open = async (host: HTMLIFrameElement) => {
       const [{ html, falas }, session] = await Promise.all([
-        carregarTela(signal),
+        carregarTela(signal, nivel),
         conectar(library, items, signal),
       ])
       if (signal.aborted) return
@@ -126,7 +127,7 @@ export function ComputacaoFaisca({
         if (signal.aborted) return
         host.onload = null
         host.contentWindow?.postMessage(
-          { stars: session.stars, last, drafts, storage, narracao },
+          { stars: session.stars, invite: session.invite, last, drafts, storage, narracao },
           '*',
           [channel.port2],
         )
@@ -144,7 +145,7 @@ export function ComputacaoFaisca({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao])
+  }, [items, library, subject, failure, router, voltar, narracao, nivel])
   if (failure)
     return (
       <KidsAccessUnavailable
@@ -158,7 +159,11 @@ export function ComputacaoFaisca({
     <iframe
       ref={frame}
       sandbox="allow-scripts"
-      title="Computação · Faísca · Básico"
+      title={
+        nivel === 'intermediario'
+          ? 'Computação · Faísca · Intermediário'
+          : 'Computação · Faísca · Básico'
+      }
       className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
     />
   )
