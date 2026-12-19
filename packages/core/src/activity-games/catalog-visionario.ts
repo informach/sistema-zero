@@ -2,16 +2,23 @@
 
 import {
   arquitetoIssue,
+  visionarioAdvancedGames,
   visionarioGames,
   visionarioIntermediateGames,
   visionarioSolution,
 } from './arquiteto-financas'
+import advKeys from './visionario-avancado-gabarito.json'
 import keys from './visionario-gabarito.json'
 import midKeys from './visionario-intermediario-gabarito.json'
 
-const catalogue = (tier?: 'intermediario') =>
-  (tier ? visionarioIntermediateGames : visionarioGames).map((game, i) => {
-    const source = (tier ? midKeys : keys)[i]
+const catalogue = (tier?: 'intermediario' | 'avancado') =>
+  (tier === 'avancado'
+    ? visionarioAdvancedGames
+    : tier
+      ? visionarioIntermediateGames
+      : visionarioGames
+  ).map((game, i) => {
+    const source = (tier === 'avancado' ? advKeys : tier ? midKeys : keys)[i]
     if (source?.rounds.length !== 3 || game.rounds.length !== 3)
       throw Error('Atividade incompleta.')
     return {
@@ -35,4 +42,5 @@ const catalogue = (tier?: 'intermediario') =>
     }
   })
 export const visionarioCatalogue = catalogue()
+export const visionarioAdvancedCatalogue = catalogue('avancado')
 export const visionarioIntermediateCatalogue = catalogue('intermediario')

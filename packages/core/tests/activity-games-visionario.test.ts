@@ -6,12 +6,14 @@ import {
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
+  visionarioAdvancedGames,
   visionarioGames,
   visionarioIntermediateGames,
   visionarioTitle,
 } from '../src/activity-games/arquiteto-financas'
 import {
   visionarioCatalogue as catalogue,
+  visionarioAdvancedCatalogue,
   visionarioIntermediateCatalogue,
 } from '../src/activity-games/catalog-visionario'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
@@ -24,10 +26,19 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-for (const level of ['basico', 'intermediario'] as const) {
-  const mid = level === 'intermediario',
-    games = mid ? visionarioIntermediateGames : visionarioGames,
-    roundsByGame = mid ? visionarioIntermediateCatalogue : catalogue
+for (const level of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = level === 'avancado',
+    mid = level === 'intermediario',
+    games = advanced
+      ? visionarioAdvancedGames
+      : mid
+        ? visionarioIntermediateGames
+        : visionarioGames,
+    roundsByGame = advanced
+      ? visionarioAdvancedCatalogue
+      : mid
+        ? visionarioIntermediateCatalogue
+        : catalogue
   const slug = 'educacao-financeira-visionario-' + level
   const path = 'visionario/educacao-financeira/nativo/' + slug
   async function read(part: string) {
@@ -61,7 +72,9 @@ for (const level of ['basico', 'intermediario'] as const) {
         expect(activity.contentVersion).toBeGreaterThan(prior.contentVersion)
         expect(activity.sourceNamespace).toBe(prior.sourceNamespace)
         expect(activity.content.learning).toEqual(prior.content.learning)
-        expect(activity.content.title).toBe(visionarioTitle(game.title, mid ? level : undefined))
+        expect(activity.content.title).toBe(
+          visionarioTitle(game.title, level === 'basico' ? undefined : level),
+        )
         expect(activity.content.objectives.map((o) => o.observableResult)).toEqual(
           prior.content.objectives.map((o) => o.observableResult),
         )
@@ -109,6 +122,9 @@ for (const level of ['basico', 'intermediario'] as const) {
               mechanic: config.mechanic,
               values,
               trials: [values, values],
+              ...(solution.investigation !== undefined
+                ? { investigation: solution.investigation }
+                : {}),
               reason: solution.reason,
               proving: solution.reason >= 0,
             }
@@ -142,7 +158,7 @@ for (const level of ['basico', 'intermediario'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(mid ? 146 : 154)
+      expect(passed).toBe(advanced ? 183 : mid ? 146 : 154)
     },
   )
 
@@ -195,6 +211,14 @@ for (const level of ['basico', 'intermediario'] as const) {
         expect(third?.lines).toHaveLength(4)
         expect(third?.training?.items).not.toEqual(third?.visual.items)
       }
+      if (advanced) {
+        expect(roundsByGame[0]?.rounds[0]?.config.tier).toBe(level)
+        expect(roundsByGame[0]?.rounds[0]?.solution.accepted).toEqual([
+          [1, 2],
+          [3, 1],
+        ])
+        return
+      }
       if (mid) {
         expect(roundsByGame[0]?.rounds[0]?.config.tier).toBe(level)
         expect(roundsByGame[3]?.rounds[0]?.solution.accepted).toEqual([[3, 1]])
@@ -220,4 +244,26 @@ test('Visionário intermediário reconhece a saída correta e orienta apenas o a
   expect(attempt.result).toBe('not_yet')
   expect(attempt.feedback).toBe('Um dado já confere. Aumente o valor de “Entrada extra”.')
   expect(attempt.marks).toEqual(['controle-1'])
+})
+
+test('A terceira estrela do Visionário avançado exige a investigação do caso correto', () => {
+  for (const game of visionarioAdvancedCatalogue) {
+    const third = game.rounds[2]
+    if (!third) throw Error('Sem terceira estrela')
+    const { config, solution } = third
+    const submit = (investigation?: number) =>
+      evaluateFaiscaGame(config, solution, {
+        kind: 'faisca_game',
+        play: {
+          mechanic: config.mechanic,
+          values: solution.accepted[0],
+          reason: solution.reason,
+          proving: true,
+          investigation,
+        },
+      })
+    expect(submit().result).toBe('not_yet')
+    expect(submit(solution.investigation === 0 ? 1 : 0).result).toBe('not_yet')
+    expect(submit(solution.investigation).result).toBe('passed')
+  }
 })
