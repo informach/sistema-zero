@@ -38,8 +38,9 @@ const req = (path: string, init: RequestInit = {}) =>
     ...init,
     headers: { 'x-sz-session': sid, 'sec-fetch-site': 'same-origin', ...(init.headers ?? {}) },
   })
-const params = (gameId?: string) => ({
-  params: Promise.resolve({ id: profileId, ...(gameId ? { gameId } : {}) }),
+const profileParams = () => ({ params: Promise.resolve({ id: profileId }) })
+const params = (gameId: string) => ({
+  params: Promise.resolve({ id: profileId, gameId }),
 })
 
 const lista = {
@@ -70,14 +71,14 @@ describe('o responsável: os jogos, trazer de volta e o nome novo', () => {
       status: 200,
       body: lista,
     }))
-    const ok = await routes.list.GET(req(''), params())
+    const ok = await routes.list.GET(req(''), profileParams())
     expect(ok.status).toBe(200)
     expect(await ok.json()).toEqual(lista)
     const outra = createParentStudioGamesRoutes({ getSession: async () => parent }, async () => ({
       status: 200,
       body: { ...lista, profileId: sid },
     }))
-    expect((await outra.list.GET(req(''), params())).status).toBe(503)
+    expect((await outra.list.GET(req(''), profileParams())).status).toBe(503)
   })
 
   test('trazer de volta e o nome novo chegam ao Members com o jogo do endereço', async () => {
@@ -212,7 +213,7 @@ describe('a criança: as marcas do aparelho', () => {
 
   test('o host usa a hora fornecida pelo servidor e ignora datas inválidas', async () => {
     for (const value of ['2026-12-19T12:00:00.000Z', 'inválida']) {
-      const fetcher = (async () =>
+      const fetcher = (async (_input: RequestInfo | URL, _init?: RequestInit) =>
         new Response(JSON.stringify(marks), {
           headers: { 'x-sz-marks-checked-at': value },
         })) as typeof fetch
