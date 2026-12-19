@@ -331,7 +331,7 @@ test('as doze paradas abrem e voltam ao mapa com o código comum e a voz desativ
       play(`open:${i}`)
       expect(page.querySelector('h1')?.textContent).toContain(game.t)
       play('play')
-      expect(page.querySelector('.bubble')?.textContent).toBe(game.rounds[0]?.[1])
+      expect(page.querySelector('.bubble')?.textContent).toBe(String(game.rounds[0]?.[1]))
       play('map')
       expect(page.querySelectorAll('.node')).toHaveLength(6)
     }
