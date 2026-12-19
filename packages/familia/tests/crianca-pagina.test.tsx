@@ -515,4 +515,70 @@ describe('a aba Criações (16/12/2026)', () => {
       ),
     ).toBe(true)
   })
+
+  test('os desenhos do Pinta (19/12/2026): o tirado sai do baixar e o nome segue o Pinta', async () => {
+    const chamadas = install(() => Response.json({ id: 'gato-1', pendingName: 'gatao-laranja' }))
+    const pagina = paginaDoTheo({ aba: 'criacoes' })
+    if (pagina.criacoes)
+      pagina.criacoes = {
+        ...pagina.criacoes,
+        pinta: {
+          state: 'ok',
+          value: {
+            profileId: THEO,
+            tool: 'pinta',
+            items: [
+              ...(pagina.criacoes.pinta.state === 'ok' ? pagina.criacoes.pinta.value.items : []),
+              {
+                id: 'praia-2',
+                name: 'praia',
+                kind: 'vector',
+                updatedAt: '2026-12-15T12:00:00.000Z',
+                bytes: 900,
+                formatVersion: 1,
+                thumb: null,
+              },
+            ],
+          },
+        },
+        pintaGaleria: {
+          state: 'ok',
+          value: {
+            profileId: THEO,
+            items: [
+              {
+                id: 'gato-1',
+                name: 'gato',
+                updatedAt: '2026-12-15T12:00:00.000Z',
+                thumb: null,
+                pendingName: null,
+              },
+            ],
+            removed: [
+              {
+                id: 'praia-2',
+                name: 'praia',
+                thumb: null,
+                removedAt: '2026-12-18T12:00:00.000Z',
+                expiresAt: '2027-01-17T12:00:00.000Z',
+              },
+            ],
+          },
+        },
+      }
+    render(<CriancaPaginaView pagina={pagina} />)
+    expect(screen.getByRole('heading', { name: 'Desenhos tirados' })).toBeTruthy()
+    // O tirado não aparece no "baixar": uma imagem só (a do gato).
+    expect(screen.getAllByRole('button', { name: 'Baixar imagem' })).toHaveLength(1)
+    const galeria = within(screen.getByRole('list', { name: 'Desenhos da galeria do Pinta' }))
+    fireEvent.click(galeria.getByRole('button', { name: 'Mudar o nome' }))
+    fireEvent.change(galeria.getByLabelText('Nome novo'), { target: { value: 'Gatão Laranja' } })
+    expect(galeria.getByText('Fica assim no Pinta: gatao-laranja')).toBeTruthy()
+    fireEvent.click(galeria.getByRole('button', { name: 'Guardar o nome' }))
+    await waitFor(() =>
+      expect(screen.queryByText('Nome novo esperando: gatao-laranja') !== null).toBe(true),
+    )
+    const put = chamadas.find((chamada) => chamada.method === 'PUT')
+    expect(put?.url).toBe(`/api/familia/children/${THEO}/pinta-drawings/gato-1/name`)
+  })
 })

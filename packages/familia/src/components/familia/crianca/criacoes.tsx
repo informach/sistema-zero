@@ -66,9 +66,21 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             key={tool}
             profileId={crianca.id}
             tool={tool}
-            leitura={criacoes[tool]}
+            leitura={
+              tool === 'pinta' ? semTirados(criacoes.pinta, criacoes.pintaGaleria) : criacoes[tool]
+            }
           />
         ))}
+        {/* Os desenhos do Pinta (19/12/2026): o nome novo e os tirados, como os jogos. */}
+        {criacoes.pintaGaleria ? (
+          <JogosDoEstudio
+            profileId={crianca.id}
+            nome={crianca.name}
+            decide={permissoes.decide}
+            leitura={criacoes.pintaGaleria}
+            ferramenta="pinta"
+          />
+        ) : null}
         <JogosDoEstudio
           profileId={crianca.id}
           nome={crianca.name}
@@ -92,6 +104,20 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
       </div>
     </div>
   )
+}
+
+/** A lista para baixar sem os desenhos que a criança tirou (eles aparecem em "Desenhos tirados"). */
+function semTirados(
+  lista: Read<GuardianCreations>,
+  galeria: CriacoesDaCrianca['pintaGaleria'],
+): Read<GuardianCreations> {
+  if (lista.state !== 'ok' || galeria?.state !== 'ok' || galeria.value.removed.length === 0)
+    return lista
+  const tirados = new Set(galeria.value.removed.map((item) => item.id))
+  return {
+    ...lista,
+    value: { ...lista.value, items: lista.value.items.filter((item) => !tirados.has(item.id)) },
+  }
 }
 
 function ListaDaFerramenta({

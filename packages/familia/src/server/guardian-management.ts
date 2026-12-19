@@ -115,3 +115,9 @@ export const parentStudioGames = createParentStudioGamesRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )
+// Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): as mesmas regras dos jogos.
+export const parentPintaDrawings = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'pinta',
+)

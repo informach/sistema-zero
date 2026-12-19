@@ -181,6 +181,20 @@ mock.module('@/server/guardian-management', () => ({
       },
     },
   },
+  // Os desenhos do Pinta (19/12/2026): as mesmas regras dos jogos.
+  parentPintaDrawings: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+        const { id } = await context.params
+        chamadas.push({
+          fonte: 'desenhos-do-pinta',
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json('desenhos-do-pinta', { profileId: id, items: [], removed: [] })
+      },
+    },
+  },
   parentGames: {
     GET: rota('games', (id) => ({
       profileId: id,
@@ -604,8 +618,13 @@ test('Criações: as duas listas, os envios e a folha; a falha de uma não leva 
       'envios-pinta',
       'envios-molda',
       'jogos-do-estudio',
+      'desenhos-do-pinta',
     ]),
   )
+  expect(p.criacoes?.pintaGaleria).toEqual({
+    state: 'ok',
+    value: { profileId: THEO, items: [], removed: [] },
+  })
   falhar.add('criacoes-molda')
   const falhou = (await pagina({ aba: 'criacoes' })).criacoes
   expect(falhou?.molda).toEqual({ state: 'falhou' })

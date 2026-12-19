@@ -183,8 +183,11 @@ export async function acaoDoJogo(
   profileId: string,
   gameId: string,
   acao: { tipo: 'trazer' } | { tipo: 'nome'; nome: string } | { tipo: 'desistir' },
+  /** Os desenhos do Pinta (19/12/2026) usam as mesmas ações, no endereço deles. */
+  ferramenta: 'studio' | 'pinta' = 'studio',
 ): Promise<{ ok: true } | { ok: false; frase: string }> {
-  const base = `/api/familia/children/${encodeURIComponent(profileId)}/studio-games/${encodeURIComponent(gameId)}`
+  const pasta = ferramenta === 'pinta' ? 'pinta-drawings' : 'studio-games'
+  const base = `/api/familia/children/${encodeURIComponent(profileId)}/${pasta}/${encodeURIComponent(gameId)}`
   const response = await fetcher(acao.tipo === 'trazer' ? `${base}/restore` : `${base}/name`, {
     method: acao.tipo === 'trazer' ? 'POST' : acao.tipo === 'nome' ? 'PUT' : 'DELETE',
     cache: 'no-store',

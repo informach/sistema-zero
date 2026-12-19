@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Os desenhos do Pinta na aba Criações (19/12/2026, galeria do Pinta da Faísca)
+
+`JogosDoEstudio` ganhou `ferramenta` (`studio` padrão, `pinta`): as palavras, o ícone, o teto do
+nome (48) e, no Pinta, a prévia "Fica assim no Pinta: …" (`pintaDrawingName` do core; o botão fica
+desligado sem letra nem número). `lerCriacoes` lê também `pintaGaleria` pelo `parentPintaDrawings`
+(`server/guardian-management.ts`, rotas `api/familia/children/[id]/pinta-drawings[/[gameId]/restore|name]`);
+a aba mostra "Desenhos da galeria do Pinta" e "Desenhos tirados", e o desenho tirado sai da lista
+de baixar (`semTirados`). `acaoDoJogo(..., ferramenta)`. Testes: o caso do Pinta em
+`tests/crianca-pagina.test.tsx` e em `tests/fixtures/crianca-server.fixture.ts`.
+
 ## Pinta, Molda e Estúdio: cabeçalho do Família sobre a ferramenta original (18/12/2026)
 
 Decisão dela: no Família só o Pensa muda; o Pinta, o Molda e o Estúdio são os originais.

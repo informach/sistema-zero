@@ -220,6 +220,11 @@ export interface CriacoesDaCrianca {
   molda: Read<GuardianCreations>
   /** Os jogos do Estúdio (18/12/2026): os vivos, o nome novo que espera e os tirados que voltam. */
   estudio: Read<GuardianStudioGames>
+  /**
+   * Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca): o nome novo que
+   * espera e os tirados que voltam. Opcional: sem ele, a aba fica como antes.
+   */
+  pintaGaleria?: Read<GuardianStudioGames>
   /** Os envios que esperam; `null` para quem não decide pela criança. */
   envios: { pinta: Read<GuardianCreationDrops>; molda: Read<GuardianCreationDrops> } | null
   /** O tamanho da folha nova; `null` para quem não decide (ou sem as chaves ainda). */
