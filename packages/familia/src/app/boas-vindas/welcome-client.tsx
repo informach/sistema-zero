@@ -53,14 +53,14 @@ const PURPOSES: readonly {
     value: 'criar',
     icon: Sparkles,
     label: WELCOME_PURPOSE_LABELS.criar,
-    text: 'Usar as ferramentas, mesmo sem saber programar.',
+    text: 'Desenhar no Pinta e criar jogos no Estúdio, mesmo sem saber programar.',
     parte: 'sz-parte-criar',
   },
   {
     value: 'acompanhar',
     icon: Users,
     label: WELCOME_PURPOSE_LABELS.acompanhar,
-    text: 'Cadastrar o perfil dela, ver o que aprende e cria, e cuidar dos aparelhos e limites.',
+    text: 'Em Minha família, criar o perfil, autorizar aparelhos e acompanhar as atividades e criações.',
     parte: 'sz-parte-familia',
   },
 ]

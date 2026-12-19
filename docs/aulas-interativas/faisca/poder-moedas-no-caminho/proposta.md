@@ -25,8 +25,7 @@ quantidade** (a meta). O Farol ensinou uma informação verdadeira ou falsa (`te
 informação passa a ser uma quantidade que cresce a cada coleta, e o Se/senão passa a comparar
 essa quantidade com uma meta.
 
-Fontes conferidas: [Jornada do Criador](../../../jornada-do-criador.md), [currículo editorial,
-posto Faísca](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json)
+Fontes conferidas: [Jornada do Criador](../../../jornada-do-criador.md), [registro histórico do currículo](../../../jornada-criador-seed.md)
 (Poder 1: "Contador numérico e objetivo por quantidade"; aplicação: "acrescentar moedas ao
 caminho do Farol e exigir uma quantidade para uma recompensa opcional"; critério: "cada moeda
 conta uma vez; coletar menos que a meta não libera a recompensa"), [seed](../../../jornada-criador-seed.md),

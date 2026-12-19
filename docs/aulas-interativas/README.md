@@ -13,9 +13,11 @@ Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas
 | [Faísca](faisca/README.md) | A Chave do Farol (trilha 2D), A Ilha do Farol (trilha 3D), Cadê Todo Mundo? (extra) e missão O Jardim Secreto (2D e 3D) |
 | [Construtor(a)](construtor/README.md) | Nave Contra Asteroides (trilha 2D), Patrulha Espacial (trilha 3D), O Jogo do Meu Jeito (extra) e missão A Estação de Reciclagem (2D e 3D) |
 | [Inventor(a)](inventor/README.md) | Corre, Dino! (trilha 2D) |
-| [Explorador(a) de Mundos](explorador/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
+| [Explorador(a) de Mundos](explorador/README.md) | Educação financeira e Matemática olímpica |
 | [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
-| [Arquiteto(a) de Mundos](arquiteto/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
+| [Arquiteto(a) de Mundos](arquiteto/README.md) | Educação financeira e Matemática olímpica |
+| [Visionário](visionario/README.md) | Educação financeira e Matemática olímpica |
+| [Realizador](realizador/README.md) | Educação financeira e Matemática olímpica, com três percursos de simulados de Matemática |
 | [Gênio da Criação](genio/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
 | [Lenda](lenda/README.md) | Especialização e participação; sem nova missão obrigatória |
 | [Para pais](pais/README.md) | Cursos para os responsáveis, na área dos pais: Transformando o vilão em aliado (voz no ElevenLabs e avatar da Helena) o bônus Como ajudar seu filho autista a lidar com frustrações e evitar crises (avatar da Vivianne Lima) e Tecnologia para aprender a vida toda (avatar do Júlio) |
@@ -36,7 +38,7 @@ Os papéis seguem a [Jornada do Criador](../jornada-do-criador.md). Pastas e pro
 | Como ajudar seu filho autista a lidar com frustrações e evitar crises (para pais, bônus) | 5 | [Abrir](pais/como-ajudar-seu-filho-autista-nas-frustracoes/README.md) | [Apostila](pais/como-ajudar-seu-filho-autista-nas-frustracoes/apostila.pdf) |
 | Tecnologia para aprender a vida toda (para pais) | 8 | [Abrir](pais/tecnologia-para-aprender-a-vida-toda/README.md) | [Apostila](pais/tecnologia-para-aprender-a-vida-toda/apostila.pdf) |
 
-Em cada aula:
+Nos cursos de criação da tabela acima, cada aula inclui os seguintes itens.
 
 - `.md`: proposta e orientações pedagógicas.
 - `.manifesto.json`: conteúdo para importar no Admin.

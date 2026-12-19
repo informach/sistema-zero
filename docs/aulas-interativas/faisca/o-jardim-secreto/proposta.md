@@ -15,8 +15,8 @@ A promessa do Faísca é **“Eu faço o jogo lembrar e decidir.”** O que muda
 Fontes conferidas:
 
 - [Jornada do Criador](../../../jornada-do-criador.md): sequência, abertura da missão, Poderes e promoção.
-- [Currículo editorial, posto Faísca](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json): promessa, missão, preparação, critérios e exclusões.
-- [Seed e preservação das identidades](../../../jornada-criador-seed.md) e [planejador do seed](../../../../packages/members/src/application/creator-journey/creator-journey-seed.ts): um curso de missão, duas aulas preservadas, públicos Kids/adulto.
+- [histórico da configuração de trilhas](../../../jornada-criador-seed.md): promessa, missão, preparação, critérios e exclusões.
+- [Seed e preservação das identidades](../../../jornada-criador-seed.md) e [histórico da configuração de trilhas](../../../jornada-criador-seed.md): um curso de missão, duas aulas preservadas, públicos Kids/adulto.
 - [Projeção da jornada](../../../../packages/core/src/journey/creator-curriculum.ts): conclusão do par, missão e um Poder distinto aplicado.
 - [A Chave do Farol](../desafio-primeiro-jogo/README.md) e [A Ilha do Farol](../a-ilha-do-farol/README.md): repertório efetivamente autorado, montagem, projetos, quiz e critérios.
 - [Diretrizes pedagógicas](../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md), [descoberta guiada](../../../aulas-interativas-tecnico/DESCOBERTA-GUIADA.md), [roteiro](../../../aulas-interativas-tecnico/ESPEC-ROTEIRO.md) e [voz](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md): clareza, exploração, instruções completas quando oferecidas, padrão visual e produção.

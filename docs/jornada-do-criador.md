@@ -2,7 +2,7 @@
 
 Contrato implementado em 25/10/2026 para Kids e adultos. A política publicada continua sendo a autoridade; este documento não afirma que houve deploy ou ativação em produção.
 
-A proposta editorial aprovada está em [currículo completo](../packages/members/src/infrastructure/config/creator-journey-curriculum.json). Os comandos, os vínculos dos cursos e os cuidados de ativação estão em [seed e publicação](jornada-criador-seed.md).
+Esta proposta é histórica. Consulte as [trilhas por faixa](implantacao/trilhas-faixas/README.md) para a configuração atual e o [registro do cadastro](jornada-criador-seed.md) para a versão anterior.
 
 ## Como o aluno avança
 

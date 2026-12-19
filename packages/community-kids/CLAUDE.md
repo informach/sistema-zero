@@ -1,5 +1,7 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+> **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
+
 ## O Simulado do Realizador no Kids (19/12/2026)
 
 - `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,

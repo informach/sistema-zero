@@ -5,7 +5,7 @@ realizada.
 
 ## 1. O que é
 
-Fonte no currículo ([`creator-journey-curriculum.json`](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json),
+Fonte no currículo ([histórico da configuração de trilhas](../../../jornada-criador-seed.md),
 extras do Construtor, trilha 3D): "Conhecer Molda, salvar um modelo e importá-lo em uma cena
 preparada." Origem: o Molda e o exemplo "Meu herói do Molda" do Estúdio. Extra opcional: não conta
 para subir de posto, e nenhuma base depende da peça feita aqui.

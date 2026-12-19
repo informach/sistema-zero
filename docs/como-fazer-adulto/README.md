@@ -1,18 +1,22 @@
 # Como fazer: a biblioteca de ajuda da comunidade adulta
 
+## Revisão de 19/12/2026
+
+Os 67 endereços de tutoriais responderam em staging. A revisão na fonte atualiza 13 tutoriais, preserva os endereços e retira imagens desatualizadas dos passos alterados. Validar o lote antes de publicar no Admin e conferir depois o texto pelo perfil de destino. Uma página que abre pode servir uma revisão anterior. As seções datadas abaixo registram lotes anteriores.
+
 `como-fazer.json` é o conteúdo da biblioteca **Como fazer** da comunidade adulta
-(`packages/community`, páginas `/ajuda` e `/como-fazer`): **8 coleções e 67 tutoriais** curtos, por
+(`packages/familia`, páginas `/ajuda` e `/como-fazer`): **8 coleções e 67 tutoriais** curtos, por
 tarefa, em português do Brasil. O lote segue a prancha aprovada (Canvas "Comunidade adulta · direção
-de arte", quadros Como fazer e Tutorial). **Nada deste arquivo está publicado.**
+de arte", quadros Como fazer e Tutorial).
 
 | Posição | Coleção | Tutoriais |
 | --- | --- | --- |
-| 0 | `primeiros-passos` · Primeiros passos | 6 |
-| 1 | `aulas` · Aulas e cursos | 9 |
+| 0 | `primeiros-passos` · Primeiros passos | 7 |
+| 1 | `aulas` · Aulas e cursos | 10 |
 | 2 | `estudio` · Estúdio | 10 |
 | 3 | `pinta` · Pinta | 7 |
 | 4 | `pensa` · Pensa | 8 |
-| 5 | `molda` · Molda | 6 |
+| 5 | `molda` · Molda | 7 |
 | 6 | `comunidade` · Comunidade e oficinas | 7 |
 | 7 | `conta` · Conta e acesso | 11 |
 
@@ -39,12 +43,12 @@ e o `draft`, um `HelpTutorialDocument`). Ícones, tons e `toolRef` vêm das allo
   nome da tela (**Missões** em Seu progresso, as missões do Pensa). "Mural", nunca "Mostra".
 - O recurso tem nome, sem "IA" solta: **o Zappy** (o tutor do Estúdio), **o Pensa**,
   **créditos** e **assistente virtual** (o vocabulário da comunidade adulta,
-  `packages/community/CLAUDE.md`).
+  `packages/familia/CLAUDE.md`).
 - O menu: no computador é o **menu da esquerda** (os seis destinos, Recados e, no pé, o cartão com
   a foto que abre o menu do perfil); no celular são as **abas de baixo** (Início, Cursos, Criar,
   Comunidade e **Mais**). Escreva "no menu" e, quando o caminho no celular for outro, diga qual.
 - Nome de botão, campo ou mensagem **em negrito, do jeito que está na tela**, conferido no código
-  atual (`packages/community`, `member-shell`, `studio` em pt-BR, Pinta, Pensa e Molda). Rótulo
+  atual (`packages/familia`, `member-shell`, `studio` em pt-BR, Pinta, Pensa e Molda). Rótulo
   que só existe para o leitor de tela (`aria-label`, como a alça da lista de aulas) não vai em
   negrito: descreva o que a pessoa vê. Botão e controle é "clique em", nunca "toque" ou "aperte".
 - De 3 a 6 passos por tutorial, sem travessão, sem números, prazos ou preços inventados.

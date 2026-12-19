@@ -12,7 +12,7 @@ Completo, então tudo acontece nos blocos da aula: um bloco de Pinta para o dese
 Estúdio com o jogo pronto. O desenho chega sozinho aos materiais do jogo pela **vaga de arte**
 `minha-chave` (nada de baixar e reenviar arquivo).
 
-Fonte no currículo ([`creator-journey-curriculum.json`](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json),
+Fonte no currículo ([histórico da configuração de trilhas](../../../jornada-criador-seed.md),
 extras do Faísca): "Criar uma imagem e usá-la no próprio Farol. É uma exploração de ferramenta, não
 um Poder de lógica." Extra opcional: não conta para subir de posto.
 

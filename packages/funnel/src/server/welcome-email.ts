@@ -120,7 +120,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
         // A conta nova nasce SEM perfil: primeiro "Adicionar filho(a)" (Minha família, no Família),
         // depois o aparelho. O Família só gera o código; a criança o digita em "Eu sou criador(a)".
         guidance =
-          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar filho(a), preencha os dados e clique em Criar o perfil. Na página da criança, clique em Autorizar aparelho e escolha o prazo. O Família mostra um código: no computador da criança, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ela entra pelo próprio perfil.'
+          'Crie sua senha e entre no Sistema Zero Família. Em Minha família, clique em Adicionar filho(a), preencha os dados e clique em Criar o perfil. Na página da criança, clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código: no computador da criança, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ela entra pelo próprio perfil.'
         variables = { nome: firstName, link }
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
