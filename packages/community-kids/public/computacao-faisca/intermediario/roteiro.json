@@ -1,0 +1,317 @@
+{
+  "games": [
+    {
+      "t": "A batida que volta",
+      "icon": "drum",
+      "c": 0,
+      "code": "EI03CO01 · EI03CO04 (retomada)",
+      "home": "Qual pedacinho da música volta?",
+      "steps": ["Monte a batida", "Repita duas vezes", "Mude o primeiro som"],
+      "goal": "Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.",
+      "adult": "Façam palma e pé, duas vezes. Aponte para o primeiro cartão e pergunte o que vai mudar com o som escolhido. Os cartões acendem junto com os sons.",
+      "see": "A criança prevê as duas posições que mudam? Experimentem de novo com gestos inventados por ela.",
+      "rounds": [
+        [
+          "duo",
+          "Faça como no palco. Toque na palma e depois no pé.",
+          "Toque na figura que vem primeiro no palco.",
+          "Palma e pé! Você tocou a batida do palco.",
+          "Veja o que ficou diferente. Toque na peça para trocar."
+        ],
+        [
+          "pair",
+          "Qual par se repete na música do palco?",
+          "Olhe só os dois primeiros sons.",
+          "Palma e pé, palma e pé! O mesmo par voltou.",
+          "Compare o primeiro som do seu par com o do palco."
+        ],
+        [
+          "swap",
+          "No lugar da palma, escolha o sino ou o tambor.",
+          "O som que você escolher vai começar o par.",
+          "O sino tocou no começo das duas voltas!",
+          "Veja onde o novo som tocou. Mude as marcas no palco."
+        ]
+      ]
+    },
+    {
+      "t": "Luzes da festa",
+      "icon": "sun",
+      "c": 0,
+      "code": "EI03CO01",
+      "home": "Vamos seguir as pegadas e acender o palco?",
+      "steps": ["Complete a fila", "Descubra a luz que falta", "Monte as luzes da festa"],
+      "goal": "Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.",
+      "adult": "Aponte as figuras em pares. Façam uma fila com objetos e cubram uma peça. Pergunte o que cabe ali.",
+      "see": "A criança mantém o par quando mudam as figuras? Observe se usa a forma da luz, além da cor.",
+      "rounds": [
+        [
+          "foot",
+          "Qual pegada vem depois da patinha?",
+          "Veja o que veio depois da primeira patinha.",
+          "Patinha e sapato. A fila ficou completa!",
+          "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+        ],
+        [
+          "light",
+          "Falta uma luz no meio. Qual é?",
+          "Veja a luz que vem logo antes da lua.",
+          "Sol e lua! O desenho das luzes voltou.",
+          "Olhe o primeiro par. O que vem antes da lua?"
+        ],
+        [
+          "lights",
+          "Faça o par que acende a festa igual ao modelo.",
+          "Veja a primeira dupla de luzes.",
+          "Lua e sol, lua e sol. O palco acendeu!",
+          "Compare as duas primeiras luzes com o seu par."
+        ]
+      ]
+    },
+    {
+      "t": "A campainha",
+      "icon": "bell",
+      "c": 1,
+      "code": "EI03CO08",
+      "home": "Bia está em casa. Como avisar que chegamos?",
+      "steps": ["Toque na porta", "Chame pela tela", "Encontre o botão novo"],
+      "goal": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
+      "adult": "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa.",
+      "see": "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+      "rounds": [
+        [
+          "door",
+          "Toque no sino ao lado da porta.",
+          "Procure o botão com o desenho de um sino.",
+          "Dlim, dlom! Bia ouviu e abriu a porta.",
+          "A luz acendeu. Qual botão faz barulho?"
+        ],
+        [
+          "screen",
+          "Agora chame a Bia pela tela.",
+          "Procure na tela o mesmo sino da porta.",
+          "O sino da tela também chamou a Bia!",
+          "Você ligou a luz. Que desenho chama a Bia?"
+        ],
+        [
+          "visitor",
+          "O sino sumiu! Toque no desenho de quem bate à porta.",
+          "Procure uma mão batendo na porta.",
+          "Toc, toc! Um desenho diferente chamou a Bia.",
+          "A luz mudou. Para chamar a Bia, procure a mão."
+        ]
+      ]
+    },
+    {
+      "t": "Um som de dois jeitos",
+      "icon": "keyboard",
+      "c": 1,
+      "code": "EI03CO09",
+      "home": "Vamos tocar o mesmo tambor de dois jeitos?",
+      "steps": ["Toque na tela", "Aperte uma tecla", "Troque de aparelho"],
+      "goal": "Experimentar toque em uma tela e tecla em um computador para produzir um som.",
+      "adult": "Demonstre a tecla ilustrada. Se houver teclado, a barra de espaço também toca o tambor quando o computador aparece. A criança pode indicar a tecla para você.",
+      "see": "A criança encontra o comando em cada aparelho? Pode mostrar o mesmo som de dois jeitos?",
+      "rounds": [
+        [
+          "tablet",
+          "No tablet, toque no tambor.",
+          "Olhe a figura no meio da tela do tablet.",
+          "Tum! Seu toque fez o tambor soar.",
+          "Você tocou o sino. Onde está o tambor?"
+        ],
+        [
+          "keys",
+          "No computador, aperte a tecla do tambor.",
+          "Procure o tambor no teclado, abaixo da tela.",
+          "Tum! A tecla fez o mesmo som.",
+          "Essa tecla toca o sino. Procure o tambor."
+        ],
+        [
+          "both",
+          "Faça o tambor tocar uma vez em cada aparelho.",
+          "Use a tela do tablet e a tecla do computador.",
+          "Dois jeitos de fazer o mesmo som!",
+          "O sino tocou. Tente o desenho do tambor."
+        ]
+      ]
+    },
+    {
+      "t": "Pausa combinada",
+      "icon": "tree-pine",
+      "c": 2,
+      "code": "EI03CO11",
+      "home": "Que tal deixar o nosso cantinho confortável?",
+      "steps": ["Apoie os pés", "Arrume a tela", "Faça uma pausa"],
+      "goal": "Ajustar o espaço ao corpo e experimentar uma pausa em companhia.",
+      "adult": "Adaptem o apoio e a tela ao corpo da criança. Na pausa, escolham um movimento confortável ou descansem o olhar. Não há relógio. Para voltar, basta tocar no botão.",
+      "see": "A criança mostra um ajuste no próprio espaço? A estrela registra a escolha feita no jogo. Observe a pausa real junto com ela.",
+      "rounds": [
+        [
+          "feet",
+          "Os pés da Bia estão no ar. O que ajuda a apoiar?",
+          "Escolha uma base firme que fique perto dos pés.",
+          "Agora os pés descansam no apoio!",
+          "A bola rola. Procure uma base firme."
+        ],
+        [
+          "desk",
+          "A tela está baixa. Como deixar a Bia olhando para a frente?",
+          "Escolha a seta que aponta para cima.",
+          "A tela subiu! Bia pode olhar para a frente.",
+          "Assim a tela fica baixa. Tente a outra seta."
+        ],
+        [
+          "rest",
+          "Chegou a pausa combinada. O que fazemos agora?",
+          "Vamos descansar um pouco longe da tela.",
+          "Pausa feita! Podemos voltar quando quisermos.",
+          "Outro vídeo pode esperar. Que tal descansar?"
+        ]
+      ]
+    },
+    {
+      "t": "O recado viajou",
+      "icon": "mail",
+      "c": 3,
+      "code": "EF01CO04 · EI03CO01 (retomada)",
+      "home": "Vamos mandar um convite para a Bia com sons?",
+      "steps": ["Guarde o desenho", "Ache o recado", "Envie com sons"],
+      "goal": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
+      "adult": "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela.",
+      "see": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+      "rounds": [
+        [
+          "save",
+          "O que vamos fazer com a Bia? Escolha um convite.",
+          "A bola é para jogar. O bolo é para o lanche.",
+          "O convite ficou guardado na caixa!",
+          "Escolha um desenho para guardar."
+        ],
+        [
+          "read",
+          "Toque na caixa para achar seu convite.",
+          "Toque na tampa da caixa.",
+          "Você achou o mesmo recado!",
+          "Procure o desenho que você guardou."
+        ],
+        [
+          "send",
+          "Monte o som do convite e envie para a Bia.",
+          "Veja o som que combina com o desenho do seu convite.",
+          "Duas palmas! Bia entendeu e trouxe a bola.",
+          "Vamos ouvir os dois sons do combinado outra vez."
+        ]
+      ]
+    }
+  ],
+  "label": {
+    "clap": "Palma",
+    "foot": "Pé",
+    "bell": "Sino",
+    "drum": "Tambor",
+    "sun": "Sol",
+    "moon": "Lua",
+    "paw": "Patinha",
+    "shoe": "Sapato",
+    "lamp": "Luz",
+    "knock": "Bater à porta",
+    "ball": "Bola",
+    "cake": "Bolo",
+    "up": "Subir",
+    "down": "Descer",
+    "step": "Apoio",
+    "rest": "Pausa",
+    "video": "Outro vídeo",
+    "tablet": "Tablet",
+    "keys": "Computador",
+    "palmas": "Duas palmas",
+    "sinos": "Dois sinos"
+  },
+  "names": ["Ilha do ritmo", "Ilha dos sons", "Ilha do encontro"],
+  "profile": "Computação · Faísca · Intermediário",
+  "themes": [
+    ["#1b5cf3", "#1343b8", "#dbe6ff", "#a9cdf0"],
+    ["#0d874b", "#0a6e3c", "#d5f2e1", "#9fd8b8"],
+    ["#6d3bf5", "#4b22c9", "#e5e0f7", "#c8bdf0"],
+    ["#0f1a33", "#000000", "#d6deea", "#9fb3c8"]
+  ],
+  "allDone": "Você ganhou todas as estrelas! Que tal jogar de novo?",
+  "prompts": {
+    "done": "Três rodadas, três estrelas!"
+  },
+  "mapVoice": "Vamos brincar? Escolha uma parada nas ilhas.",
+  "cues": {
+    "welcome": "Vamos continuar de onde paramos?",
+    "ready": "Agora toque em conferir.",
+    "predict": "Onde o sino vai tocar? Marque dois lugares no palco.",
+    "predictTip": "Marque o começo de cada par. Toque outra vez para tirar.",
+    "full": "Toque em uma peça para tirar e escolha outra.",
+    "other": "Agora faça o som no outro aparelho.",
+    "open": "Qual desenho estava no convite para jogar?",
+    "break": "Vamos olhar para longe ou espreguiçar? Volte quando quiser.",
+    "code": "Duas palmas para jogar bola. Dois sinos para o lanche.",
+    "miss": "Falta um lugar. Toque onde vai o outro sino.",
+    "move": "Escolha outro lugar ou toque de novo para desmarcar.",
+    "check": "Conferir",
+    "twice": "Duas voltas",
+    "listen": "Ouvir o modelo",
+    "again": "Jogar de novo",
+    "next": "Próxima parada",
+    "resume": "Continuar o jogo",
+    "start": "Vamos!",
+    "back": "Voltei!",
+    "box": "Abrir a caixa",
+    "drumWin": "O tambor tocou no começo das duas voltas!",
+    "drumPredict": "Onde o tambor vai tocar? Marque dois lugares.",
+    "drumFirst": "Primeiro o tambor. Depois o pé.",
+    "drumAgain": "Onde mais o tambor vai tocar?",
+    "bellAgain": "Onde mais o sino vai tocar?",
+    "begin": "Toque no primeiro cartão. Veja como o par se repete.",
+    "nextFoot": "E agora? Qual é o próximo som?",
+    "nextSun": "Qual é a outra luz do par?",
+    "compare": "Agora veja o que o seu par toca.",
+    "retry": "Toque na peça marcada para trocá-la.",
+    "swap": "Trocar a ordem",
+    "mark": "Marque o começo de cada volta.",
+    "change": "Mudar o som",
+    "same": "Veja a outra figura. Você repetiu a primeira.",
+    "lightOff": "A luz apagou. Como chamar a Bia?",
+    "screen": "Essa tela mostra o som. Toque em uma tecla abaixo dela.",
+    "keyboard": "Aperte a tecla com o tambor.",
+    "pad": "Agora toque no tambor na tela do tablet.",
+    "newDesk": "A tela está baixa. Como deixar a Bia olhando para a frente?",
+    "breakAsk": "Olhar para longe ou se espreguiçar? Escolha uma pausa.",
+    "far": "Olhar longe",
+    "stretch": "Espreguiçar",
+    "restFar": "Olhe para algo longe da tela. Volte quando quiser.",
+    "restMove": "Espreguice do seu jeito. Volte quando quiser.",
+    "save": "Guardar",
+    "saveBall": "Vamos jogar bola! Toque na caixa para guardar.",
+    "saveCake": "Vamos lanchar! Toque na caixa para guardar.",
+    "read": "Qual convite você guardou?",
+    "lostBall": "Esse é o lanche. Você tinha escolhido jogar bola.",
+    "lostCake": "Essa é a bola. Você tinha escolhido o lanche.",
+    "hintBall": "Na caixa ficou o desenho da bola.",
+    "hintCake": "Na caixa ficou o desenho do bolo.",
+    "recoveredBall": "A bola! Você achou o convite para jogar.",
+    "recoveredCake": "O bolo! Você achou o convite para o lanche.",
+    "sendBall": "Monte os sons para chamar a Bia para jogar bola.",
+    "sendCake": "Monte os sons para chamar a Bia para o lanche.",
+    "forBall": "Duas palmas para jogar bola.",
+    "forCake": "Dois sinos para o lanche.",
+    "readySend": "Toque no envelope para enviar.",
+    "send": "Enviar",
+    "one": "Falta um som. Toque de novo.",
+    "receivedCake": "Dois sinos! Bia entendeu e trouxe o bolo.",
+    "badBall": "Os sinos chamam para o lanche. E para jogar bola?",
+    "badCake": "As palmas chamam para jogar bola. E para o lanche?",
+    "mixed": "Os sons ficaram diferentes. Veja como eles se repetem.",
+    "chooseAgain": "Toque no som que quer tirar.",
+    "see": "Veja o que a Bia recebeu.",
+    "keep": "Guarde o convite na caixa.",
+    "listenCard": "Toque no desenho para ouvir o combinado.",
+    "reopen": "Abrir a caixa",
+    "backMap": "Voltar ao mapa"
+  }
+}
