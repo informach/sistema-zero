@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
@@ -295,4 +296,147 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
     expect(session.invite).toBe(invitation)
     expect(session.stars).toEqual([0, 0, 0, 0, 0, 1])
   }
+})
+
+// O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
+function scriptsDasIlhas(nivel: 'basico' | 'intermediario') {
+  const jogo = nivel === 'basico' ? 'jogos.js' : 'intermediario/jogos.js'
+  return ['ilhas.js', jogo]
+    .map((file) =>
+      readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
+    )
+    .join('\n')
+}
+
+test('as doze paradas abrem e voltam ao mapa com o código comum e a voz desativada', () => {
+  for (const nivel of ['basico', 'intermediario'] as const) {
+    const page = document.implementation.createHTMLDocument()
+    page.body.innerHTML = '<main></main><dialog></dialog>'
+    const guide = nivel === 'basico' ? roteiro : ritmo
+    const messages: string[] = []
+    const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
+      document: page,
+      window: { scrollTo() {} },
+      roteiro: guide,
+      icons: {},
+      images: {},
+      port: {
+        postMessage(m: { type: string }) {
+          messages.push(m.type)
+        },
+      },
+      initial: { stars: [0, 0, 0, 0, 0, 0], drafts: {}, last: 0, storage: true, narracao: false },
+    })
+    for (const [i, game] of guide.games.entries()) {
+      play(`open:${i}`)
+      expect(page.querySelector('h1')?.textContent).toContain(game.t)
+      play('play')
+      expect(page.querySelector('.bubble')?.textContent).toBe(game.rounds[0]?.[1])
+      play('map')
+      expect(page.querySelectorAll('.node')).toHaveLength(6)
+    }
+    expect(messages).not.toContain('narrate')
+    expect(messages).not.toContain('submit')
+  }
+})
+
+test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', () => {
+  const js = scriptsDasIlhas('intermediario')
+  for (const pause of [null, 'far', 'stretch', 'invalida']) {
+    const page = document.implementation.createHTMLDocument()
+    page.body.innerHTML = '<main></main><dialog></dialog>'
+    const draft = { r: 2, picks: [], marked: [], used: [], rest: true, pause }
+    runInNewContext(`${js}\nhandle('open:4'); handle('play')`, {
+      document: page,
+      window: { scrollTo() {} },
+      roteiro: ritmo,
+      icons: {},
+      images: {},
+      port: { postMessage() {} },
+      initial: {
+        stars: [0, 0, 0, 0, 2, 0],
+        drafts: { 4: draft },
+        last: 4,
+        storage: true,
+        narracao: false,
+      },
+    })
+    const escolhida = pause === 'far' || pause === 'stretch'
+    expect(page.querySelectorAll('[data-go^="pause:"]').length).toBe(escolhida ? 0 : 2)
+    expect(!!page.querySelector('[data-go="returned"]')).toBe(escolhida)
+    expect(page.querySelector('.bubble')?.textContent).toBe(
+      pause === 'far'
+        ? ritmo.cues.restFar
+        : pause === 'stretch'
+          ? ritmo.cues.restMove
+          : ritmo.cues.breakAsk,
+    )
+  }
+})
+
+test('se a abertura perdeu a resposta, repete o mesmo pedido antes de trocar o convite vazio', async () => {
+  const game = middle[5]!
+  const item = catalogue[5]!
+  const view = (title: string, id: string) => {
+    const variant = game.variants.find((v) => v.title === title)!
+    return playerView({
+      attempt: { ...playerView().attempt, id, activityId: item.activityId, variantId: variant.id },
+      content: toLearnerActivityContent(game, variant.id)!,
+    })
+  }
+  const ball = view(convites.ball, ids.attempt)
+  const cake = view(convites.cake, crypto.randomUUID())
+  const requests: unknown[] = []
+  const session = await conectar(
+    ids.library,
+    catalogue,
+    new AbortController().signal,
+    {
+      ...createActivityPlayerApi('/api/bibliotecas'),
+      get: async () => ball,
+      interact: async (id, command) => {
+        expect(id).toBe(cake.attempt.id)
+        const cmd = RecordActivityInteractionCommandSchema.parse(command)
+        expect(cmd.state).toEqual({ kind: 'choice', choiceId: 'cake' })
+        return {
+          ...cake,
+          interactions: [
+            {
+              stepId: cmd.stepId,
+              state: cmd.state,
+              result: 'passed',
+              summary: 'Ok',
+              feedback: 'Ok',
+              recordedAt: new Date().toISOString(),
+              withSupport: false,
+            },
+          ],
+        }
+      },
+    },
+    async (url, init) => {
+      if (String(url).includes('/acesso/'))
+        return Response.json({
+          title: 'Computação',
+          description: '',
+          libraryId: ids.library,
+          libraryLicenseId: ids.license,
+        })
+      if (init?.method !== 'POST') return Response.json([])
+      const body = JSON.parse(String(init.body))
+      if (String(url).endsWith('/variant-successors')) {
+        expect(body.variantId).toBe(cake.attempt.variantId)
+        return Response.json(cake)
+      }
+      requests.push(body)
+      if (requests.length === 1) throw Error('resposta perdida')
+      expect(body).toEqual(requests[0])
+      return Response.json(ball)
+    },
+  )
+  const play = { game: 5, round: 0, answer: 'ball', helped: false }
+  await expect(session.submit(play)).rejects.toThrow('resposta perdida')
+  expect(await session.submit({ ...play, answer: 'cake' })).toBe(true)
+  expect(session.invite).toBe('cake')
+  expect(session.stars[5]).toBe(1)
 })

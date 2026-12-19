@@ -127,18 +127,22 @@ export async function conectar(
     if (!variant) throw Error()
     let id = opened.get(game)
     if (!id) {
-      const operationId = starts.get(game) ?? crypto.randomUUID()
-      starts.set(game, operationId)
+      // O servidor associa o operationId ao corpo completo. Se a resposta se
+      // perder, recupere a abertura original antes de trocar a variante vazia.
+      const body =
+        starts.get(game) ??
+        JSON.stringify({
+          operationId: crypto.randomUUID(),
+          revisionId: item.revisionId,
+          variantId: variant.id,
+          origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
+        })
+      starts.set(game, body)
       const result = await request(base + '/tentativas', {
         signal,
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          operationId,
-          revisionId: item.revisionId,
-          variantId: variant.id,
-          origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
-        }),
+        body,
       })
       if (!result.ok) throw Error()
       const created = await result.json()

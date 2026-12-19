@@ -20,7 +20,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, extra, baloo, nunito, images, roteiro, icons, jogos] = await Promise.all([
+  const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
     resource(path + 'style.css').then((r) => r.text()),
     nivel === 'intermediario' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
@@ -33,7 +33,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     ),
     text('roteiro.json'),
     text('icons.json'),
-    text('jogos.js?v=zappy'),
+    resource(path + 'ilhas.js').then((r) => r.text()),
+    text('jogos.js?v=ilhas'),
   ])
   // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
   const falas = new Set([
@@ -61,6 +62,7 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
  const {images,roteiro,icons}=${config}
+ ${ilhas}
  ${jogos}
  },{once:true})
  </script></body></html>`
