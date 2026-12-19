@@ -219,6 +219,8 @@ export const ActivityAssessmentReviewSchema = z
         estimateBand: ActivityEstimateBandSchema.optional(),
         /** Visionário: o valor para mexer na correção. */
         investigate: ActivityInvestigateSchema.optional(),
+        /** Realizador: "Onde isso aparece". */
+        whereItAppears: z.string().trim().min(1).max(400).optional(),
       })
       .readonly(),
   )
@@ -245,12 +247,14 @@ export function toActivityAssessmentReview(
         comparison?: ActivityComparison
         estimateBand?: ActivityEstimateBand
         investigate?: ActivityInvestigate
+        whereItAppears?: string
       }) => ({
         ...(solution.alternatePath ? { alternatePath: solution.alternatePath } : {}),
         ...(solution.variation ? { variation: solution.variation } : {}),
         ...(solution.comparison ? { comparison: solution.comparison } : {}),
         ...(solution.estimateBand !== undefined ? { estimateBand: solution.estimateBand } : {}),
         ...(solution.investigate ? { investigate: solution.investigate } : {}),
+        ...(solution.whereItAppears ? { whereItAppears: solution.whereItAppears } : {}),
       })
       if (interaction.kind === 'choice')
         return [

@@ -92,6 +92,7 @@
     "./activity-manifests": "./src/activity-manifests/index.ts",
     "./activity-manifests/pilot": "./src/activity-manifests/pilot.ts",
     "./activity-learning": "./src/activity-learning/index.ts",
+    "./activity-learning/*": "./src/activity-learning/*.ts",
     "./activity-games": "./src/activity-games/index.ts",
     "./activity-games/*": "./src/activity-games/*.ts",
     "./activity-pieces": "./src/activity-pieces/index.ts",

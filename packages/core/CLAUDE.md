@@ -30,6 +30,33 @@ as marcas para o aparelho da criança (`StudioGameMarksSchema`) e o tirar e o co
 ferramentas da aba Criações (`GUARDIAN_CREATION_TOOLS`) NÃO mudaram: baixar e trazer um jogo do
 Estúdio ficam para depois. Teste: `tests/guardian-studio-games.test.ts`.
 
+## O Simulado do Realizador (19/12/2026)
+
+- Faixa `simulado-realizador:` (`REALIZADOR_SIMULADO_FAMILY_PREFIX`; a olímpica usa
+  `simulado-realizador:olimpica:<prova>` para a régua do Canguru e da 2ª fase reconhecer a prova),
+  `skillKey` `realizador-aula-NN` (68 aulas). `activity-games/realizador-basico.ts`: os 25 jogos do
+  Básico, `JOGO_DA_AULA_DO_REALIZADOR` (pelas chaves das rodadas), `realizadorLessonOf`, a ideia de
+  usar no dia a dia por jogo (`CASA_DO_JOGO_DO_REALIZADOR`); `lessonOfSkill` e o `practice` leem.
+- Questão: `config.readingParts?` (`{know: 1..5, asks}`, "Ler em partes", pública) na escolha e
+  no número; `solution.whereItAppears?` ("Onde isso aparece", só na correção, pelo
+  `toActivityAssessmentReview`). Apoio: `calculator?` (uma vez `true`, fica).
+- Investigue: `linear-vs-linear` (dois planos fixo + por unidade, `money`), `thousands: 'dot'`
+  (milhar com ponto) e `compound-doubling` com `params.ruleOf` 70 (padrão, o Visionário) ou 72.
+- Plano: `ASSESSMENT_PLAN_GOALS` ganhou `0` (sem meta; o members só aceita no Realizador) e
+  `calculator` (`on|off|null`, a olímpica).
+- Relatório: `activityAssessmentReport({ audience })` só muda o Realizador: `owner` (tudo),
+  `link-scores`/`link-process` (o recorte do link, `shareLevel` scores/process) e `guardian` ou
+  ausente (só a entrega, `done`). Sem tempo por questão nem Ouvir em nenhum.
+- O link do resumo: `ASSESSMENT_SHARE_LINK_DAYS` (30), `ASSESSMENT_SHARE_LINKS_MAX` (5), o token
+  (`ASSESSMENT_SHARE_TOKEN_PATTERN`, 32 bytes base64url), `AssessmentShareLink*Schema`,
+  `assessmentShareLinkExpiresAt`/`Live`, `RealizadorOwnSummarySchema` e `AssessmentSharedSummarySchema`.
+- A sondagem: subpath `@sistemazero/core/activity-learning/realizador-placement` (SEM zod: a tela
+  roda no navegador) com os itens, os objetivos, os percursos e `realizadorPlacementSuggestion`
+  (até 3 certas → base; objetivo base até 4 → base; ir longe com 6 → olímpica; senão a
+  intermediária); `RealizadorPlacementInputSchema` no índice (só objetivo, sugestão e escolha).
+- Desenhos: `explorador-desenhos-realizador-{base,intermediaria}.ts` (`rb-`, `ri-`, `ra-`).
+- Teste: `tests/activity-assessment-realizador.test.ts` e `tests/realizador-basico.test.ts`.
+
 ## O Simulado do Visionário (18/12/2026)
 
 - Apoio da resposta (`ActivityInteractionSupportSchema`): `estimate` (0|1|2, vale a mais nova),
