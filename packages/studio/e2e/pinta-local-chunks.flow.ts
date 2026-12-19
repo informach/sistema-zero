@@ -76,7 +76,7 @@ test('oficina sob pressão: 32 camadas, rolagem, edição e histórico conservam
     }))
     await p.createPintaPersistence({ namespace }).persistAssets([tiles, map])
   }, namespace)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   await page.getByRole('button', { name: 'Abrir mapa-pressao (Mapa)', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -556,7 +556,7 @@ test('oficina: apagar, desfazer, refazer e reabrir conserva o mapa em chunks', a
   const namespace = `chunk-ui-${Date.now()}-${info.project.name}`
   await open(page)
   const id = await seed(page, namespace)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   const reopen = page.getByRole('button', { name: 'Abrir mapa-chunks (Mapa)', exact: true })
   await reopen.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
