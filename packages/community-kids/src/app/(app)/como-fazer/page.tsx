@@ -79,6 +79,7 @@ export default async function ComoFazerPage() {
               'Quer montar? Clique em Montar no Molda.',
               'Quer inventar uma história? Clique em Nova ideia no Pensa.',
               'Para continuar outro dia, abra a mesma ferramenta e toque no que você fez.',
+              'Tocou em Tirar daqui sem querer? Toque logo em Desfazer. Se o botão sumiu, chame um adulto.',
             ]}
           />
           {comTutorial.length ? (
