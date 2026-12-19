@@ -11,6 +11,8 @@ import {
   GuardianStudioGameActionSchema,
   GuardianStudioGamesSchema,
   GuardianStudioRenameInputSchema,
+  pintaDrawingName,
+  type StudioGameMarkTool,
   studioGameName,
   studioGameRemovedExpiresAt,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
@@ -53,8 +55,17 @@ export class GuardianStudioGamesService {
       marks: Pick<StudioGameMarksRepository, 'open' | 'restore' | 'rename' | 'cancelRename'>
       clock: () => Date
       newId?: () => string
+      /**
+       * A ferramenta (19/12/2026): os jogos do Estúdio (padrão) ou os desenhos do Pinta, com as
+       * mesmas regras. No Pinta o nome novo segue a régua dele (`pintaDrawingName`).
+       */
+      tool?: StudioGameMarkTool
     },
   ) {}
+
+  private get tool(): StudioGameMarkTool {
+    return this.deps.tool ?? 'studio'
+  }
 
   private async authorize(
     actor: ParentProfileActor,
@@ -84,7 +95,7 @@ export class GuardianStudioGamesService {
     // Pede a mais para a lista continuar com 60 mesmo com os tirados entre os mais novos.
     const rows = await this.deps.creations.list(
       perfil,
-      'studio',
+      this.tool,
       GUARDIAN_STUDIO_GAMES_LIMIT + removed.size,
     )
     const stillComing = [...removed].filter(
@@ -92,7 +103,7 @@ export class GuardianStudioGamesService {
     )
     const removedRows = await this.deps.creations.items(
       perfil,
-      'studio',
+      this.tool,
       stillComing.map(([itemId]) => itemId),
     )
     const removedById = new Map(removedRows.map((row) => [row.itemId, row]))
@@ -149,14 +160,22 @@ export class GuardianStudioGamesService {
   async rename(actor: ParentProfileActor, profileId: string, gameId: string, input: unknown) {
     const itemId = GuardianCreationItemIdSchema.parse(gameId)
     const parsed = GuardianStudioRenameInputSchema.safeParse(input)
-    const name = parsed.success ? studioGameName(parsed.data.name) : null
+    const name = parsed.success
+      ? this.tool === 'pinta'
+        ? pintaDrawingName(parsed.data.name)
+        : studioGameName(parsed.data.name)
+      : null
     if (!name) throw new StudioGameNameInvalidError()
     const current = await this.authorize(actor, profileId, 'manage_consents')
     const perfil = current.authorization.profileId
     const marks = await this.deps.marks.open(perfil)
     if (marks.some((mark) => mark.kind === 'removed' && mark.itemId === itemId))
-      throw new StudioGameMarkNotFoundError('Traga o jogo de volta antes de mudar o nome.')
-    const game = await this.deps.creations.item(perfil, 'studio', itemId)
+      throw new StudioGameMarkNotFoundError(
+        this.tool === 'pinta'
+          ? 'Traga o desenho de volta antes de mudar o nome.'
+          : 'Traga o jogo de volta antes de mudar o nome.',
+      )
+    const game = await this.deps.creations.item(perfil, this.tool, itemId)
     if (!game) throw new GuardianCreationNotFoundError()
     const row = await this.deps.marks.rename({
       id: (this.deps.newId ?? (() => crypto.randomUUID()))(),

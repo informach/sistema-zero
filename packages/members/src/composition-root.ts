@@ -1236,6 +1236,15 @@ export async function createApplication(env: Env): Promise<Application> {
     marks: studioGameMarks,
     clock,
   })
+  // Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): a mesma tabela, `tool: pinta`.
+  const pintaDrawingMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pinta')
+  const guardianPintaDrawings = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: pintaDrawingMarks,
+    clock,
+    tool: 'pinta',
+  })
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2144,6 +2153,7 @@ export async function createApplication(env: Env): Promise<Application> {
       lessonNotes: guardianLessonNotes,
       creations: guardianCreations,
       studioGames: guardianStudioGames,
+      pintaDrawings: guardianPintaDrawings,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     muralPedidos: {
@@ -2165,6 +2175,7 @@ export async function createApplication(env: Env): Promise<Application> {
     creationDrops: {
       service: new CreationDropsService({ drops: guardianCreationDrops }),
       studioGameMarks: new StudioGameMarksService({ marks: studioGameMarks }),
+      pintaDrawingMarks: new StudioGameMarksService({ marks: pintaDrawingMarks }),
       learner,
       clock,
       internalToken: env.INTERNAL_API_TOKEN,

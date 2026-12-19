@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca, migration 0343)
+
+As regras dos jogos do Estúdio (seção abaixo) valem também para os desenhos do Pinta: o "Tirar
+daqui" guarda por 30 dias, o responsável traz de volta e o nome novo espera o aparelho da criança.
+- **Mesma tabela:** `studio_game_marks.tool` (`studio|pinta`, padrão `studio`, CHECK
+  `studio_game_marks_tool_check`); o índice único aberto virou `studio_game_marks_open_tool_uq`
+  (perfil, ferramenta, item, tipo). `0343_creation_marks_tool` gerada.
+- **O repositório recebe a ferramenta no construtor** (`new DrizzleStudioGameMarksRepository(db,
+  clock, 'pinta')`) e filtra e grava por ela em TODAS as consultas; os serviços não mudaram de
+  forma: o `GuardianStudioGamesService` ganhou `tool` (lê as criações do Pinta e o nome novo passa
+  por `pintaDrawingName` do core, sem acento e com hífen, até 48).
+- **Rotas:** criança `GET /members/pinta-drawing-marks`, `POST .../removed`, `POST .../:markId/resolve`
+  (`creation-drops.routes.ts`); responsável `GET /members/parents/children/:profileId/pinta-drawings`,
+  `POST .../:gameId/restore`, `PUT|DELETE .../:gameId/name` (`guardian-progress.routes.ts`). A exclusão,
+  a purga e a junção já cobrem a tabela.
+- Teste: o bloco "os desenhos do Pinta" de `tests/unit/guardian-studio-games.test.ts`.
+
 ## Os jogos do Estúdio na área do responsável (18/12/2026, galeria do Estúdio da Faísca, migration 0342)
 
 Decisões dela: o "Tirar daqui" da criança ESCONDE o jogo (uma marca), o responsável pode "Trazer

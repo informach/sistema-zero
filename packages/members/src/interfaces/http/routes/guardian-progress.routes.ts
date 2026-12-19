@@ -29,6 +29,8 @@ export function guardianProgressRoutes(deps: {
   >
   /** Os jogos do Estúdio: os tirados, o trazer de volta e o nome novo (18/12/2026). */
   studioGames?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
+  /** Os desenhos do Pinta (19/12/2026): o mesmo serviço, com a ferramenta `pinta`. */
+  pintaDrawings?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   internalToken: string | undefined
 }) {
   const creations = () => {
@@ -38,6 +40,10 @@ export function guardianProgressRoutes(deps: {
   const studioGames = () => {
     if (!deps.studioGames) throw new ParentAuthorityUnavailableError()
     return deps.studioGames
+  }
+  const pintaDrawings = () => {
+    if (!deps.pintaDrawings) throw new ParentAuthorityUnavailableError()
+    return deps.pintaDrawings
   }
   const gameParams = t.Object({
     profileId: t.String({ format: 'uuid' }),
@@ -172,6 +178,53 @@ export function guardianProgressRoutes(deps: {
           const actor = resolveParentActor(headers)
           noQuery(request, 'Desistir do nome não aceita filtros.')
           return studioGames().cancelRename(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      // Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): as mesmas regras dos jogos.
+      .get(
+        '/members/parents/children/:profileId/pinta-drawings',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta dos desenhos não aceita filtros.')
+          return pintaDrawings().list(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/pinta-drawings/:gameId/restore',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Trazer de volta não aceita filtros.')
+          return pintaDrawings().restore(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      .put(
+        '/members/parents/children/:profileId/pinta-drawings/:gameId/name',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O nome novo não aceita filtros.')
+          return pintaDrawings().rename(actor, params.profileId, params.gameId, body)
+        },
+        {
+          params: gameParams,
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            { name: t.String({ minLength: 1, maxLength: 200 }) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/pinta-drawings/:gameId/name',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Desistir do nome não aceita filtros.')
+          return pintaDrawings().cancelRename(actor, params.profileId, params.gameId)
         },
         { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
       )

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## As marcas valem para o Pinta (19/12/2026)
+
+`parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` (`studio`, `pinta`, vira CHECK no
+members), `PINTA_DRAWING_NAME_MAX` (48) e `pintaDrawingName` (a régua do nome do Pinta: sem acento,
+minúsculas, hífen, cortado em 48; CÓPIA do `normalizeAssetName` do Pinta, conferida pelo teste de
+paridade `pinta/src/core/pintaDrawingNameParity.test.ts`). Teste: o bloco novo de
+`tests/guardian-studio-games.test.ts`.
+
 ## Realizador = a ferramenta original (18/12/2026)
 
 `creator-tools/band-visual.ts`: `creatorToolIsOriginalForBand(tool, band)` é verdadeiro para

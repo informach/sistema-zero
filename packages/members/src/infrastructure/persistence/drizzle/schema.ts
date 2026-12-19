@@ -220,8 +220,10 @@ import {
   GUARDIAN_STUDIO_GAME_NAME_MAX,
   STUDIO_GAME_MARK_KINDS,
   STUDIO_GAME_MARK_RESOLUTIONS,
+  STUDIO_GAME_MARK_TOOLS,
   type StudioGameMarkKind,
   type StudioGameMarkResolution,
+  type StudioGameMarkTool,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
@@ -9022,6 +9024,8 @@ export const studioGameMarks = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
+    /** A ferramenta (19/12/2026): os jogos do Estúdio ou os desenhos do Pinta. */
+    tool: text('tool').$type<StudioGameMarkTool>().notNull().default('studio'),
     itemId: text('item_id').notNull(),
     kind: text('kind').$type<StudioGameMarkKind>().notNull(),
     /** No `removed`, o nome do jogo quando saiu; no `rename`, o nome novo. */
@@ -9033,11 +9037,12 @@ export const studioGameMarks = members.table(
     resolution: text('resolution').$type<StudioGameMarkResolution>(),
   },
   (t) => [
-    uniqueIndex('studio_game_marks_open_uq')
-      .on(t.profileId, t.itemId, t.kind)
+    uniqueIndex('studio_game_marks_open_tool_uq')
+      .on(t.profileId, t.tool, t.itemId, t.kind)
       .where(sql`${t.resolvedAt} is null`),
     index('studio_game_marks_profile_idx').on(t.profileId, t.kind, t.resolvedAt),
     check('studio_game_marks_kind_check', sql`${t.kind} in (${sqlList(STUDIO_GAME_MARK_KINDS)})`),
+    check('studio_game_marks_tool_check', sql`${t.tool} in (${sqlList(STUDIO_GAME_MARK_TOOLS)})`),
     check('studio_game_marks_item_check', sql`${t.itemId} ~ '^[A-Za-z0-9_-]{1,64}$'`),
     check(
       'studio_game_marks_name_check',

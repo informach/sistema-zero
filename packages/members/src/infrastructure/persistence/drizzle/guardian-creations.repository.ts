@@ -1,7 +1,10 @@
 import { PINTA_PALETTE_LIBRARY_ITEM_ID } from '@sistemazero/core/creations'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
-import { GUARDIAN_STUDIO_REMOVED_MS } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import {
+  GUARDIAN_STUDIO_REMOVED_MS,
+  type StudioGameMarkTool,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import {
@@ -363,13 +366,21 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
+    /** A ferramenta das marcas (19/12/2026): os jogos do Estúdio ou os desenhos do Pinta. */
+    private readonly tool: StudioGameMarkTool = 'studio',
   ) {}
 
   private openOn(tx: Tx, profileId: string) {
     return tx
       .select(markColumns)
       .from(studioGameMarks)
-      .where(and(eq(studioGameMarks.profileId, profileId), isNull(studioGameMarks.resolvedAt)))
+      .where(
+        and(
+          eq(studioGameMarks.profileId, profileId),
+          eq(studioGameMarks.tool, this.tool),
+          isNull(studioGameMarks.resolvedAt),
+        ),
+      )
       .orderBy(desc(studioGameMarks.createdAt), desc(studioGameMarks.id))
   }
 
@@ -396,6 +407,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .where(
             and(
               eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.itemId, itemId),
               eq(studioGameMarks.kind, 'removed'),
               isNull(studioGameMarks.resolvedAt),
@@ -419,6 +431,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .where(
             and(
               eq(studioGameMarks.profileId, input.profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.itemId, input.itemId),
               eq(studioGameMarks.kind, 'rename'),
               isNull(studioGameMarks.resolvedAt),
@@ -429,6 +442,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .values({
             id: input.id,
             profileId: input.profileId,
+            tool: this.tool,
             itemId: input.itemId,
             kind: 'rename',
             name: input.name,
@@ -453,6 +467,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .where(
             and(
               eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.itemId, itemId),
               eq(studioGameMarks.kind, 'rename'),
               isNull(studioGameMarks.resolvedAt),
@@ -493,6 +508,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .where(
             and(
               eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.itemId, input.itemId),
               eq(studioGameMarks.kind, 'removed'),
               isNull(studioGameMarks.resolvedAt),
@@ -507,6 +523,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .where(
             and(
               eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.kind, 'removed'),
               isNull(studioGameMarks.resolvedAt),
             ),
@@ -518,6 +535,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .values({
             id: input.id,
             profileId,
+            tool: this.tool,
             itemId: input.itemId,
             kind: 'removed',
             name: input.name,
@@ -554,6 +572,7 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
             and(
               eq(studioGameMarks.id, markId),
               eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
               eq(studioGameMarks.kind, kind),
               resolution === 'deleted'
                 ? lte(
@@ -570,7 +589,13 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
         const [done] = await tx
           .select({ resolution: studioGameMarks.resolution })
           .from(studioGameMarks)
-          .where(and(eq(studioGameMarks.id, markId), eq(studioGameMarks.profileId, profileId)))
+          .where(
+            and(
+              eq(studioGameMarks.id, markId),
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
+            ),
+          )
           .limit(1)
         return done?.resolution === resolution ? 'already' : null
       },

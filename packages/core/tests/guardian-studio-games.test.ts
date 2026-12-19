@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import {
   GUARDIAN_STUDIO_GAME_NAME_MAX,
   GuardianStudioGamesSchema,
+  PINTA_DRAWING_NAME_MAX,
+  pintaDrawingName,
+  STUDIO_GAME_MARK_TOOLS,
   StudioGameMarkResolveInputSchema,
   StudioGameMarksSchema,
   studioGameName,
@@ -67,5 +70,21 @@ describe('os jogos do Estúdio na área do responsável (18/12/2026)', () => {
     expect(StudioGameMarkResolveInputSchema.safeParse({ resolution: 'restored' }).success).toBe(
       false,
     )
+  })
+})
+
+describe('os desenhos do Pinta (19/12/2026)', () => {
+  test('as marcas valem para o Estúdio e o Pinta', () => {
+    expect([...STUDIO_GAME_MARK_TOOLS]).toEqual(['studio', 'pinta'])
+  })
+
+  test('o nome como o Pinta guarda: sem acento, com hífen, até 48', () => {
+    expect(pintaDrawingName('Meu Cenário Azul')).toBe('meu-cenario-azul')
+    expect(pintaDrawingName('  Dragão_do  Céu!! ')).toBe('dragao-do-ceu')
+    expect(pintaDrawingName('---')).toBe(null)
+    expect(pintaDrawingName('🙂')).toBe(null)
+    const longo = pintaDrawingName(`${'a'.repeat(47)} b c`)
+    expect(longo?.length).toBe(47)
+    expect((pintaDrawingName('x'.repeat(80)) ?? '').length).toBe(PINTA_DRAWING_NAME_MAX)
   })
 })

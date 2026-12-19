@@ -96,3 +96,29 @@ test('os jogos do Estúdio (18/12/2026): o responsável pela sessão dele, a cri
   expect(kidsMayAccess(support, '/members/studio-game-marks/removed', 'POST', ID)).toBe(false)
   expect(kidsMayAccess(school, '/members/studio-game-marks', 'GET', ID)).toBe(false)
 })
+
+test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a criança só as marcas', () => {
+  const drawings = `/members/parents/children/${ID}/pinta-drawings`
+  for (const [method, path, id] of [
+    ['GET', drawings, 'members-guardian-pinta-drawings'],
+    ['POST', `${drawings}/d1/restore`, 'members-guardian-pinta-drawing-restore'],
+    ['PUT', `${drawings}/d1/name`, 'members-guardian-pinta-drawing-name'],
+    ['DELETE', `${drawings}/d1/name`, 'members-guardian-pinta-drawing-name'],
+    ['GET', '/members/pinta-drawing-marks', 'members-pinta-drawing-marks-get'],
+    ['POST', '/members/pinta-drawing-marks/removed', 'members-pinta-drawing-marks-removed'],
+    ['POST', `/members/pinta-drawing-marks/${DROP}/resolve`, 'members-pinta-drawing-mark-resolve'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id]).toEqual([method, path, id])
+    expect(route?.transforms).toEqual(reference?.transforms)
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  for (const claim of [student, support, school]) {
+    expect(kidsMayAccess(claim, drawings, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${drawings}/d1/restore`, 'POST', ID)).toBe(false)
+  }
+  expect(kidsMayAccess(student, '/members/pinta-drawing-marks', 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, '/members/pinta-drawing-marks/removed', 'POST', ID)).toBe(true)
+  expect(kidsMayAccess(support, '/members/pinta-drawing-marks/removed', 'POST', ID)).toBe(false)
+  expect(kidsMayAccess(school, '/members/pinta-drawing-marks', 'GET', ID)).toBe(false)
+})

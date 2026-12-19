@@ -122,18 +122,22 @@ const jogo = (itemId: string, name: string, dia: number): GuardianCreationRow =>
   thumb: null,
 })
 
-function setup(rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia', 16)]) {
+function setup(
+  rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia', 16)],
+  tool: 'studio' | 'pinta' = 'studio',
+) {
   const marks = new InMemoryMarks()
   const requests: string[] = []
   const creations = {
-    async list(_: string, tool: GuardianReadableTool, limit: number) {
-      expect(tool).toBe('studio')
+    async list(_: string, lida: GuardianReadableTool, limit: number) {
+      expect(lida).toBe(tool)
       return rows.slice(0, limit)
     },
     async items(_: string, __: GuardianReadableTool, ids: readonly string[]) {
       return rows.filter((row) => ids.includes(row.itemId))
     },
-    async item(_: string, __: GuardianReadableTool, id: string) {
+    async item(_: string, lida: GuardianReadableTool, id: string) {
+      expect(lida).toBe(tool)
       const row = rows.find((item) => item.itemId === id)
       return row ? { ...row, storageRef: 'x', partCount: 0 } : null
     },
@@ -154,6 +158,7 @@ function setup(rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia',
     },
     creations,
     marks,
+    tool,
   })
   const kid = new StudioGameMarksService({ marks })
   return { guardian, kid, marks, requests }
@@ -252,6 +257,39 @@ describe('as marcas para o aparelho da criança', () => {
     )
     await expect(kid.resolve(child, a.id, { resolution: 'restored' })).rejects.toBeInstanceOf(
       StudioGameMarkNotFoundError,
+    )
+  })
+})
+
+describe('os desenhos do Pinta para o responsável (19/12/2026)', () => {
+  const desenho = (itemId: string, name: string, dia: number): GuardianCreationRow => ({
+    ...jogo(itemId, name, dia),
+    kind: 'vector-sprite',
+  })
+
+  test('lê as criações do Pinta e o tirado volta como no Estúdio', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup(
+      [desenho('d1', 'gato', 17), desenho('d2', 'praia', 16)],
+      'pinta',
+    )
+    await kid.remove(child, { itemId: 'd2', name: 'praia' })
+    const lista = await guardian.list(actor, PERFIL)
+    expect(lista.items.map((item) => item.id)).toEqual(['d1'])
+    expect(lista.removed.map((item) => item.id)).toEqual(['d2'])
+    expect(await guardian.restore(actor, PERFIL, 'd2')).toEqual({ id: 'd2', restored: true })
+  })
+
+  test('o nome novo segue a régua do Pinta (sem acento, com hífen)', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup([desenho('d1', 'gato', 17)], 'pinta')
+    expect(await guardian.rename(actor, PERFIL, 'd1', { name: 'Gatão Laranja' })).toEqual({
+      id: 'd1',
+      pendingName: 'gatao-laranja',
+    })
+    expect((await kid.list(child)).renames.map((item) => item.name)).toEqual(['gatao-laranja'])
+    await expect(guardian.rename(actor, PERFIL, 'd1', { name: '!!!' })).rejects.toBeInstanceOf(
+      StudioGameNameInvalidError,
     )
   })
 })

@@ -39,6 +39,36 @@ export const STUDIO_GAME_MARK_RESOLUTIONS = [
 ] as const
 export type StudioGameMarkResolution = (typeof STUDIO_GAME_MARK_RESOLUTIONS)[number]
 
+/**
+ * As ferramentas com marcas (19/12/2026): os jogos do Estúdio e, desde a galeria do Pinta da
+ * Faísca, os desenhos do Pinta. As mesmas regras (tirar por 30 dias, nome novo do adulto) valem
+ * para as duas; a coluna `tool` da tabela separa uma da outra.
+ */
+export const STUDIO_GAME_MARK_TOOLS = ['studio', 'pinta'] as const
+export type StudioGameMarkTool = (typeof STUDIO_GAME_MARK_TOOLS)[number]
+
+/** O teto do nome de um desenho no Pinta (`PINTA_LIMITS.maxNameChars`). */
+export const PINTA_DRAWING_NAME_MAX = 48
+
+/**
+ * O nome como o Pinta guarda (CÓPIA de `normalizeAssetName` do Pinta, conferida por teste de
+ * paridade lá): sem acento, minúsculas, espaço vira hífen, só letras, números e hífen, até 48
+ * (o nome comprido é cortado, não recusado). `null` quando não sobra nada.
+ */
+export function pintaDrawingName(input: string): string | null {
+  const name = input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, PINTA_DRAWING_NAME_MAX)
+    .replace(/-+$/g, '')
+  return /^[a-z0-9][a-z0-9-]*$/.test(name) ? name : null
+}
+
 /** Quando o jogo tirado deixa de poder voltar (e o aparelho da criança o apaga de vez). */
 export function studioGameRemovedExpiresAt(removedAt: Date): Date {
   return new Date(removedAt.getTime() + GUARDIAN_STUDIO_REMOVED_MS)

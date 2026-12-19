@@ -36,6 +36,8 @@ export function creationDropsRoutes(deps: {
   service: Pick<CreationDropsService, 'list' | 'ack'> | undefined
   /** As marcas dos jogos do Estúdio, o lado da criança (18/12/2026). */
   studioGameMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  /** As marcas dos desenhos do Pinta (19/12/2026): as mesmas regras, outra ferramenta. */
+  pintaDrawingMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   learner?: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
   internalToken: string | undefined
@@ -48,6 +50,21 @@ export function creationDropsRoutes(deps: {
     if (!deps.studioGameMarks) throw new GuardianCreationsUnavailableError()
     return deps.studioGameMarks
   }
+  const drawingMarks = () => {
+    if (!deps.pintaDrawingMarks) throw new GuardianCreationsUnavailableError()
+    return deps.pintaDrawingMarks
+  }
+  const removedBody = t.Object(
+    {
+      itemId: t.String({ pattern: GUARDIAN_CREATION_ITEM_ID_PATTERN }),
+      name: t.String({ minLength: 1, maxLength: 200 }),
+    },
+    { additionalProperties: false },
+  )
+  const resolveBody = t.Object(
+    { resolution: t.Union([t.Literal('deleted'), t.Literal('applied')]) },
+    { additionalProperties: false },
+  )
   const context = async (headers: Record<string, string | undefined>) => {
     const child = criancaDoEnvio(headers)
     if (!deps.learner) throw new GuardianCreationsUnavailableError()
@@ -112,11 +129,25 @@ export function creationDropsRoutes(deps: {
           marks().resolve(await context(headers), params.markId, body),
         {
           params: t.Object({ markId: t.String({ format: 'uuid' }) }),
-          body: t.Object(
-            { resolution: t.Union([t.Literal('deleted'), t.Literal('applied')]) },
-            { additionalProperties: false },
-          ),
+          body: resolveBody,
         },
+      )
+      // As marcas dos desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): o mesmo jeito.
+      .get(
+        '/members/pinta-drawing-marks',
+        async ({ headers }) => drawingMarks().list(await context(headers)),
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/pinta-drawing-marks/removed',
+        async ({ headers, body }) => drawingMarks().remove(await context(headers), body),
+        { body: removedBody },
+      )
+      .post(
+        '/members/pinta-drawing-marks/:markId/resolve',
+        async ({ headers, params, body }) =>
+          drawingMarks().resolve(await context(headers), params.markId, body),
+        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
   )
 }
