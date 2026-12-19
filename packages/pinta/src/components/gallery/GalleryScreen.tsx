@@ -49,7 +49,7 @@ import {
 } from '../../core/gallerySearch'
 import { expandSelection } from '../../core/gallerySelection'
 import { perfMeasure } from '../../core/perf'
-import { isTilesetKind, tilemapUsesTileset } from '../../core/project'
+import { isTilesetKind, pintaAssetDependencyIds, tilemapUsesTileset } from '../../core/project'
 import type { PintaHostChromeStatus, PintaInitialIntent } from '../../core/types'
 import { isTilemapBundle } from '../../export/assetJson'
 import { type PintaBackupReadFailure, readPintaBackupFile } from '../../export/backupFile'
@@ -61,7 +61,6 @@ import type { RGBAImage } from '../../import/quantize'
 import { retainedRecoveryHelpReport } from '../../state/recoveryHelpReport'
 import { isRegionalGalleryCard, type PintaGalleryEntry } from '../../state/regionGalleryIndex'
 import { usePintaApp, usePintaGallery } from '../appContext'
-import { FaiscaOuvir } from '../editor/faisca/FaiscaZappy'
 import { HostBackLink, HostCloudStatus, HostMenuButton, usePintaHostChrome } from '../hostChrome'
 import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -78,7 +77,6 @@ import {
   Puzzle,
   Search,
   Shapes,
-  Sparkles,
   SquareCheckBig,
   Upload,
   X,
@@ -96,7 +94,13 @@ import { useGallerySelection } from './useGallerySelection'
 const LazyImportImageDialog = lazy(() =>
   import('./ImportImageDialog').then((m) => ({ default: m.ImportImageDialog })),
 )
+// A galeria da Faísca (19/12/2026): pedaço próprio, carregado só nessa faixa.
+const LazyFaiscaDrawingsGallery = lazy(() =>
+  import('./faisca/FaiscaDrawingsGallery').then((m) => ({ default: m.FaiscaDrawingsGallery })),
+)
 
+import type { FaiscaChegada } from './faisca/FaiscaDrawingsGallery'
+import type { FaiscaModelo } from './faisca/faiscaModelos'
 import { NewAssetDialog, type NewAssetRole } from './NewAssetDialog'
 
 /**
@@ -594,12 +598,16 @@ export function GalleryScreen(): JSX.Element {
   // Falha não confirma (o arquivo volta na próxima vez) e não assusta a criança: fica no console.
   const guardianInbox = adapter.guardianInbox
   const inboxStarted = useRef(false)
+  const [chegada, setChegada] = useState<FaiscaChegada | null>(null)
+  const faiscaRef = useRef(faisca)
+  faiscaRef.current = faisca
   useEffect(() => {
     if (!guardianInbox || !loaded || inboxStarted.current) return
     inboxStarted.current = true
     let vivo = true
     void (async () => {
       let chegaram = 0
+      const antes = new Set(gallery.getState().assets.map((asset) => asset.id))
       try {
         const itens = await guardianInbox.list()
         for (const item of itens) {
@@ -624,13 +632,21 @@ export function GalleryScreen(): JSX.Element {
       } catch (error) {
         console.warn('[pinta] não consegui ler os desenhos do responsável', error)
       }
-      if (vivo && chegaram > 0)
-        showToast(chegaram === 1 ? COPY.faisca.inboxOne : COPY.faisca.inboxMany(chegaram))
+      if (!vivo || chegaram === 0) return
+      if (faiscaRef.current) {
+        // Na Faísca o recado fica na galeria, com o Ouvir e o "Ver" (o primeiro que chegou).
+        const novo = gallery
+          .getState()
+          .assets.find((asset) => !antes.has(asset.id) && !isTilesetKind(asset))
+        setChegada({ quantos: chegaram, abrir: novo?.id ?? null })
+        return
+      }
+      showToast(chegaram === 1 ? COPY.faisca.inboxOne : COPY.faisca.inboxMany(chegaram))
     })()
     return () => {
       vivo = false
     }
-  }, [guardianInbox, loaded, showToast])
+  }, [gallery, guardianInbox, loaded, showToast])
 
   // A pílula do cabeçalho diz o que acontece AGORA (o selo do host) ou, em repouso, que a nuvem
   // da conta está ligada: a imagem-modelo mostra "Guardado na sua conta" sem nada acontecendo.
@@ -669,23 +685,16 @@ export function GalleryScreen(): JSX.Element {
     setOnlyTemplates(false)
     setCreateOpen(true)
   }
-  /** Faísca (decisão da dona, 12/12/2026): só os modelos prontos, sem o passo de pixel/vetor. */
-  const openTemplates = (): void => {
-    if (selectionMode) exitSelection()
-    setOnlyTemplates(true)
-    setCreateOpen(true)
-  }
 
   // Faísca (17/12/2026): o "Desenhar" pergunta antes se é personagem ou cenário. Antes tudo nascia
   // cenário, e no Estúdio o desenho não aparecia em "Quem vai entrar?" (que só lista personagens).
-  const [drawWhatOpen, setDrawWhatOpen] = useState(false)
   const startDrawing = async (what: 'personagem' | 'cenario') => {
-    setDrawWhatOpen(false)
     if (creating) return
     setCreating(true)
     if (selectionMode) exitSelection()
     const names = new Set(assets.map((asset) => asset.name))
-    const base = what === 'personagem' ? 'meu-personagem' : 'meu-desenho'
+    // O cenário nasce "meu-cenario" (19/12/2026: a galeria mostra "meu cenário").
+    const base = what === 'personagem' ? 'meu-personagem' : 'meu-cenario'
     let name = base
     for (let number = 2; names.has(name); number += 1) name = `${base}-${number}`
     const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
@@ -705,6 +714,32 @@ export function GalleryScreen(): JSX.Element {
       setCreating(false)
     }
   }
+
+  // A Faísca: o modelo vira um desenho da criança (nome com número se já existir) e abre.
+  const pickFaiscaModel = async (modelo: FaiscaModelo): Promise<boolean> => {
+    if (creating) return false
+    setCreating(true)
+    try {
+      const asset = await gallery.getState().createPrepared(modelo.montar())
+      if (!asset) return false
+      openAsset(asset.id)
+      return true
+    } catch {
+      return false
+    } finally {
+      setCreating(false)
+    }
+  }
+  // "Tirar daqui" depois do Desfazer. Sem as marcas do host, o Pinta apaga como antes.
+  const removeFaiscaDrawing = async (id: string): Promise<boolean> =>
+    gallery
+      .getState()
+      .remove(id)
+      .catch(() => false)
+  // Um mapa (ou um conjunto) usa este desenho: tirar deixaria o mapa sem as peças.
+  const drawingInUse = (id: string): boolean =>
+    completeAssets.some((asset) => pintaAssetDependencyIds(asset).includes(id)) ||
+    regionCards.some((card) => card.dependencies.includes(id))
 
   // O cartão "Criar novo" que abre a grade (a imagem-modelo): creme com o fio amarelo e o "+"
   // num círculo amarelo. É um BOTÃO de verdade, com nome próprio (título + dica), diferente do
@@ -821,6 +856,356 @@ export function GalleryScreen(): JSX.Element {
     </div>
   )
 
+  // As janelas (criar, foto, crédito, renomear, apagar): as mesmas em toda faixa.
+  const dialogs = (
+    <>
+      {/* Montado só quando aberto: o passo de estilo nasce do lastStyle ATUAL. */}
+      <NewAssetDialog
+        key={`${createOpen}-${onlyTemplates}`}
+        open={createOpen}
+        onlyTemplates={onlyTemplates}
+        templateStyle={faisca ? 'vector' : null}
+        tilesets={tilesets}
+        takenNames={takenNames}
+        nativeWriterVersion={persistence.nativeWriterVersion}
+        creating={creating}
+        initialStyle={intent?.style && intent.style !== 'either' ? intent.style : lastStyle}
+        initialRole={intent?.artKind ?? null}
+        initialName={intent?.artKind ? suggestName(intent.artKind, takenNames) : ''}
+        projectName={intent?.projectRef.name ?? null}
+        onClose={() => {
+          // Fechar descarta o intent: o próximo "Criar novo" volta ao normal.
+          setIntent(null)
+          setCreateOpen(false)
+        }}
+        onCreate={(input) => {
+          setCreating(true)
+          const projectRef = intent?.projectRef
+          void gallery
+            .getState()
+            .create(projectRef ? { ...input, projectRef } : input)
+            .then((asset) => {
+              setCreating(false)
+              if (asset) {
+                setIntent(null)
+                setCreateOpen(false)
+                setJustCreatedId(asset.id)
+                openAsset(asset.id)
+              } else {
+                // Sempre avisa (fallback) — nunca clique-morto se o create falhar.
+                showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
+              }
+            })
+        }}
+        onCreateFromTemplate={(input) => {
+          setCreating(true)
+          void gallery
+            .getState()
+            .createFromTemplate({ ...input, projectRef: intent?.projectRef })
+            .then((asset) => {
+              setCreating(false)
+              if (asset) {
+                setIntent(null)
+                setCreateOpen(false)
+                setJustCreatedId(asset.id)
+                openAsset(asset.id)
+              } else {
+                // Sempre avisa (fallback) — nunca clique-morto se o create falhar.
+                showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
+              }
+            })
+        }}
+        // O cenário grande só existe no armazenamento da oficina, e fica fora do pedido de arte
+        // de uma missão (que entrega o desenho pelo caminho de sempre).
+        {...(persistence.workshopReader && !intent
+          ? {
+              onCreateRegionMap: (input: {
+                name: string
+                tilesetId: string
+                projection?: 'isometric' | 'hexagonal'
+              }) => {
+                setCreating(true)
+                void gallery
+                  .getState()
+                  .createRegionMap(input)
+                  .then((asset) => {
+                    setCreating(false)
+                    if (asset) {
+                      setCreateOpen(false)
+                      setJustCreatedId(asset.id)
+                      openAsset(asset.id)
+                    } else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
+                  })
+              },
+            }
+          : {})}
+      />
+
+      {importImage !== null ? (
+        // Enquanto o diálogo (pedaço separado do bundle) carrega: um aviso, não tela morta.
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
+              <div className="pin-panel px-5 py-3 font-bold text-pin-fg">
+                {COPY.importImage.loading}
+              </div>
+            </div>
+          }
+        >
+          <LazyImportImageDialog
+            open
+            image={importImage}
+            onClose={() => {
+              setImportImage(null)
+              setCreditoAceito(null)
+            }}
+            onImport={(asset) => {
+              // O Inventor: o crédito da foto vai para o desenho criado (o personagem e o cenário
+              // de pixel levam `credits`; o conjunto de peças não tem onde guardar).
+              const comCredito =
+                creditoAceito &&
+                (asset.kind === 'pixel-sprite' || asset.kind === 'pixel-background')
+                  ? {
+                      ...asset,
+                      credits: [
+                        { id: newInventorId('c'), kind: 'reuso' as const, text: creditoAceito },
+                      ],
+                    }
+                  : asset
+              setCreditoAceito(null)
+              void gallery
+                .getState()
+                .importAssets([comCredito])
+                .then(({ added }) => {
+                  showToast(
+                    added > 0
+                      ? COPY.gallery.importDone
+                      : (gallery.getState().mutateError ?? COPY.gallery.importDecodeError),
+                  )
+                })
+            }}
+          />
+        </Suspense>
+      ) : null}
+
+      <Dialog
+        open={fotoSemCredito !== null}
+        onClose={() => setFotoSemCredito(null)}
+        title={COPY.inventor.fotoTitulo}
+      >
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const texto = creditoDaFoto.replace(/\s+/g, ' ').trim().slice(0, 80)
+            if (!texto) {
+              showToast(COPY.inventor.fotoVazio)
+              return
+            }
+            setCreditoAceito(texto)
+            setImportImage(fotoSemCredito)
+            setFotoSemCredito(null)
+          }}
+        >
+          <p className="text-sm text-pin-muted">{COPY.inventor.fotoTexto}</p>
+          <input
+            name="pinta-foto-credito"
+            autoComplete="off"
+            maxLength={80}
+            value={creditoDaFoto}
+            onChange={(event) => setCreditoDaFoto(event.target.value)}
+            aria-label={COPY.inventor.fotoCampo}
+            placeholder={COPY.inventor.fotoCampo}
+            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => setFotoSemCredito(null)}>
+              {COPY.inventor.fotoCancelar}
+            </Button>
+            <Button type="submit" variant="primary">
+              {COPY.inventor.fotoSeguir}
+            </Button>
+          </div>
+        </form>
+      </Dialog>
+
+      <Dialog
+        open={renameTarget !== null}
+        onClose={() => setRenameId(null)}
+        title={COPY.gallery.rename}
+      >
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!renameTarget) return
+            void gallery
+              .getState()
+              .rename(renameTarget.id, renameValue)
+              .then((ok) => {
+                if (ok) {
+                  setRenameId(null)
+                } else {
+                  const error = gallery.getState().mutateError
+                  if (error) showToast(error)
+                }
+              })
+          }}
+        >
+          <input
+            name="pinta-asset-name"
+            autoComplete="off"
+            value={renameValue}
+            onChange={(event) => setRenameValue(event.target.value)}
+            aria-label={COPY.newAsset.nameTitle}
+            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
+          />
+          <p className="text-sm text-pin-muted">{COPY.newAsset.nameHelp}</p>
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => setRenameId(null)}>
+              {COPY.gallery.cancel}
+            </Button>
+            <Button type="submit" variant="primary">
+              {COPY.gallery.rename}
+            </Button>
+          </div>
+        </form>
+      </Dialog>
+
+      <Dialog
+        open={removeTarget !== null}
+        onClose={() => setRemoveId(null)}
+        title={
+          dependentMaps.length > 0
+            ? COPY.gallery.removeTilesetTitle
+            : COPY.gallery.removeConfirmTitle
+        }
+      >
+        <p className="text-base text-pin-muted">
+          {dependentMaps.length > 0
+            ? COPY.gallery.removeTilesetBody
+            : COPY.gallery.removeConfirmBody}
+        </p>
+        {dependentMaps.length > 0 ? (
+          <ul className="mt-3 list-inside list-disc text-pin-text text-sm">
+            {dependentMaps.map((map) => (
+              <li key={map.id}>{map.name}</li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="mt-4 flex justify-end gap-2">
+          <Button variant="ghost" onClick={() => setRemoveId(null)}>
+            {COPY.gallery.cancel}
+          </Button>
+          {dependentMaps.length === 0 ? (
+            <Button
+              variant="danger"
+              onClick={() => {
+                if (!removeTarget) return
+                void gallery
+                  .getState()
+                  .remove(removeTarget.id)
+                  .then((ok) => {
+                    if (ok) setRemoveId(null)
+                    else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
+                  })
+              }}
+            >
+              {COPY.gallery.removeConfirm}
+            </Button>
+          ) : null}
+        </div>
+      </Dialog>
+    </>
+  )
+
+  // Os avisos que valem em toda faixa (formato novo, recuperação): no topo da lista.
+  const avisos =
+    readIssues.length > 0 || needsRetainedRecovery ? (
+      <>
+        {readIssues.length > 0 ? (
+          // O desenho segue inteiro na conta: este código não o abre para não o cortar.
+          <div
+            role="alert"
+            className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
+          >
+            <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
+              {COPY.gallery.newerFormat(readIssues.length)}
+            </p>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              {COPY.gallery.newerFormatReload}
+            </Button>
+          </div>
+        ) : null}
+        {needsRetainedRecovery ? (
+          <div
+            role="alert"
+            className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
+          >
+            <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
+              {hostChrome?.help ? COPY.gallery.retainedRecoveryHelp : COPY.gallery.retainedRecovery}
+            </p>
+            {hostChrome?.help ? (
+              <Button
+                variant="pillPrimary"
+                // Depois do envio o pedido já está com a equipe: o botão não manda de novo.
+                disabled={recoveryHelp !== null}
+                onClick={() => void handleRecoveryHelp()}
+              >
+                <MessageCircle aria-hidden="true" />
+                {COPY.gallery.recoveryHelp}
+              </Button>
+            ) : null}
+            <Button
+              variant="pillSoft"
+              disabled={zipping}
+              onClick={() => void handleDownloadRecovery()}
+            >
+              <Download aria-hidden="true" />
+              {COPY.gallery.downloadRetainedRecovery}
+            </Button>
+            {recoveryHelp && recoveryHelp !== 'sending' ? (
+              <p className="w-full text-pin-text text-sm">
+                {COPY.gallery.recoveryHelpAnswer(recoveryHelp.label)}{' '}
+                <a className="font-semibold underline" href={recoveryHelp.href}>
+                  {COPY.gallery.recoveryHelpSeeConversation}
+                </a>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </>
+    ) : null
+
+  // A Faísca (19/12/2026, canvas "Galeria do Pinta da Faísca"): a galeria dela, no lugar das
+  // três faixas. A leitura, a criação e a caixa do responsável continuam aqui.
+  if (faisca)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div data-pin-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={null}>
+            <LazyFaiscaDrawingsGallery
+              assets={assets}
+              findAsset={findAsset}
+              ready={ready}
+              failed={Boolean(loadError)}
+              onRetry={() => void gallery.getState().load()}
+              onOpen={openAsset}
+              onDraw={startDrawing}
+              onPickModel={pickFaiscaModel}
+              onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
+              onRemove={removeFaiscaDrawing}
+              inUse={drawingInUse}
+              chegada={chegada}
+              onChegadaVista={() => setChegada(null)}
+              avisos={avisos}
+            />
+          </Suspense>
+        </div>
+        {dialogs}
+      </div>
+    )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
@@ -844,7 +1229,7 @@ export function GalleryScreen(): JSX.Element {
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                      {faisca ? null : <CreatorPresentationControls />}
+                      <CreatorPresentationControls />
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}
@@ -899,8 +1284,6 @@ export function GalleryScreen(): JSX.Element {
                       {COPY.gallery.create}
                     </Button>
                   )}
-                  {/* Na Faísca o "Ouvir" e os "Apoios" ficam no canto direito do cabeçalho. */}
-                  {faisca ? <CreatorPresentationControls lado="fim" /> : null}
                 </div>
               </div>
 
@@ -909,40 +1292,11 @@ export function GalleryScreen(): JSX.Element {
                   tool="pinta"
                   visual={bandVisual}
                   disabled={creating}
-                  onStart={bandVisual === 'faisca' ? () => setDrawWhatOpen(true) : openCreate}
+                  onStart={openCreate}
                   zappy={!(ready && assets.length === 0)}
-                  extra={
-                    faisca ? (
-                      <>
-                        {/* O segundo bloco da Faísca, no mesmo desenho do "Desenhar". */}
-                        <button
-                          type="button"
-                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
-                          disabled={creating}
-                          onClick={openTemplates}
-                        >
-                          <Sparkles aria-hidden="true" />
-                          {COPY.gallery.startFromTemplate}
-                        </button>
-                      </>
-                    ) : null
-                  }
-                  end={
-                    faisca && ready && assets.length > 0 ? (
-                      // Faísca: poucas palavras na frente. Os filtros e a busca seguem aqui,
-                      // guardados no "Procurar" (aberto, é a mesma linha de sempre).
-                      <details className="sz-tool-band-search">
-                        <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                          <Search aria-hidden="true" />
-                          Procurar
-                        </summary>
-                        {toolbar}
-                      </details>
-                    ) : null
-                  }
                 />
               ) : null}
-              {ready && assets.length > 0 && !faisca ? toolbar : null}
+              {ready && assets.length > 0 ? toolbar : null}
             </div>
           </header>
 
@@ -954,59 +1308,7 @@ export function GalleryScreen(): JSX.Element {
                 // Com o selo do host no cabeçalho ("Buscando…"), a linha some: seria dito 2×.
                 <p className="mb-5 font-semibold text-pin-muted text-sm">{COPY.gallery.syncing}</p>
               ) : null}
-              {readIssues.length > 0 ? (
-                // O desenho segue inteiro na conta: este código não o abre para não o cortar.
-                <div
-                  role="alert"
-                  className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
-                >
-                  <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
-                    {COPY.gallery.newerFormat(readIssues.length)}
-                  </p>
-                  <Button variant="primary" onClick={() => window.location.reload()}>
-                    {COPY.gallery.newerFormatReload}
-                  </Button>
-                </div>
-              ) : null}
-              {needsRetainedRecovery ? (
-                <div
-                  role="alert"
-                  className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
-                >
-                  <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
-                    {hostChrome?.help
-                      ? COPY.gallery.retainedRecoveryHelp
-                      : COPY.gallery.retainedRecovery}
-                  </p>
-                  {hostChrome?.help ? (
-                    <Button
-                      variant="pillPrimary"
-                      // Depois do envio o pedido já está com a equipe: o botão não manda de novo.
-                      disabled={recoveryHelp !== null}
-                      onClick={() => void handleRecoveryHelp()}
-                    >
-                      <MessageCircle aria-hidden="true" />
-                      {COPY.gallery.recoveryHelp}
-                    </Button>
-                  ) : null}
-                  <Button
-                    variant="pillSoft"
-                    disabled={zipping}
-                    onClick={() => void handleDownloadRecovery()}
-                  >
-                    <Download aria-hidden="true" />
-                    {COPY.gallery.downloadRetainedRecovery}
-                  </Button>
-                  {recoveryHelp && recoveryHelp !== 'sending' ? (
-                    <p className="w-full text-pin-text text-sm">
-                      {COPY.gallery.recoveryHelpAnswer(recoveryHelp.label)}{' '}
-                      <a className="font-semibold underline" href={recoveryHelp.href}>
-                        {COPY.gallery.recoveryHelpSeeConversation}
-                      </a>
-                    </p>
-                  ) : null}
-                </div>
-              ) : null}
+              {avisos}
               {loading && !loaded ? (
                 <p className="py-12 text-center font-semibold text-base text-pin-muted">
                   {COPY.gallery.loading}
@@ -1197,293 +1499,7 @@ export function GalleryScreen(): JSX.Element {
         </div>
       ) : null}
 
-      {/* Montado só quando aberto: o passo de estilo nasce do lastStyle ATUAL. */}
-      <NewAssetDialog
-        key={`${createOpen}-${onlyTemplates}`}
-        open={createOpen}
-        onlyTemplates={onlyTemplates}
-        templateStyle={faisca ? 'vector' : null}
-        tilesets={tilesets}
-        takenNames={takenNames}
-        nativeWriterVersion={persistence.nativeWriterVersion}
-        creating={creating}
-        initialStyle={intent?.style && intent.style !== 'either' ? intent.style : lastStyle}
-        initialRole={intent?.artKind ?? null}
-        initialName={intent?.artKind ? suggestName(intent.artKind, takenNames) : ''}
-        projectName={intent?.projectRef.name ?? null}
-        onClose={() => {
-          // Fechar descarta o intent: o próximo "Criar novo" volta ao normal.
-          setIntent(null)
-          setCreateOpen(false)
-        }}
-        onCreate={(input) => {
-          setCreating(true)
-          const projectRef = intent?.projectRef
-          void gallery
-            .getState()
-            .create(projectRef ? { ...input, projectRef } : input)
-            .then((asset) => {
-              setCreating(false)
-              if (asset) {
-                setIntent(null)
-                setCreateOpen(false)
-                setJustCreatedId(asset.id)
-                openAsset(asset.id)
-              } else {
-                // Sempre avisa (fallback) — nunca clique-morto se o create falhar.
-                showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
-              }
-            })
-        }}
-        onCreateFromTemplate={(input) => {
-          setCreating(true)
-          void gallery
-            .getState()
-            .createFromTemplate({ ...input, projectRef: intent?.projectRef })
-            .then((asset) => {
-              setCreating(false)
-              if (asset) {
-                setIntent(null)
-                setCreateOpen(false)
-                setJustCreatedId(asset.id)
-                openAsset(asset.id)
-              } else {
-                // Sempre avisa (fallback) — nunca clique-morto se o create falhar.
-                showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
-              }
-            })
-        }}
-        // O cenário grande só existe no armazenamento da oficina, e fica fora do pedido de arte
-        // de uma missão (que entrega o desenho pelo caminho de sempre).
-        {...(persistence.workshopReader && !intent
-          ? {
-              onCreateRegionMap: (input: {
-                name: string
-                tilesetId: string
-                projection?: 'isometric' | 'hexagonal'
-              }) => {
-                setCreating(true)
-                void gallery
-                  .getState()
-                  .createRegionMap(input)
-                  .then((asset) => {
-                    setCreating(false)
-                    if (asset) {
-                      setCreateOpen(false)
-                      setJustCreatedId(asset.id)
-                      openAsset(asset.id)
-                    } else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
-                  })
-              },
-            }
-          : {})}
-      />
-
-      {importImage !== null ? (
-        // Enquanto o diálogo (pedaço separado do bundle) carrega: um aviso, não tela morta.
-        <Suspense
-          fallback={
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-              <div className="pin-panel px-5 py-3 font-bold text-pin-fg">
-                {COPY.importImage.loading}
-              </div>
-            </div>
-          }
-        >
-          <LazyImportImageDialog
-            open
-            image={importImage}
-            onClose={() => {
-              setImportImage(null)
-              setCreditoAceito(null)
-            }}
-            onImport={(asset) => {
-              // O Inventor: o crédito da foto vai para o desenho criado (o personagem e o cenário
-              // de pixel levam `credits`; o conjunto de peças não tem onde guardar).
-              const comCredito =
-                creditoAceito &&
-                (asset.kind === 'pixel-sprite' || asset.kind === 'pixel-background')
-                  ? {
-                      ...asset,
-                      credits: [
-                        { id: newInventorId('c'), kind: 'reuso' as const, text: creditoAceito },
-                      ],
-                    }
-                  : asset
-              setCreditoAceito(null)
-              void gallery
-                .getState()
-                .importAssets([comCredito])
-                .then(({ added }) => {
-                  showToast(
-                    added > 0
-                      ? COPY.gallery.importDone
-                      : (gallery.getState().mutateError ?? COPY.gallery.importDecodeError),
-                  )
-                })
-            }}
-          />
-        </Suspense>
-      ) : null}
-
-      <Dialog
-        open={drawWhatOpen}
-        onClose={() => setDrawWhatOpen(false)}
-        title={COPY.faisca.drawWhat}
-      >
-        <div className="pin-faisca-desenhar">
-          <FaiscaOuvir texto={COPY.faisca.drawWhat} />
-          <div className="pin-faisca-desenhar__opcoes">
-            <button
-              type="button"
-              className="pin-faisca-desenhar__opcao"
-              disabled={creating}
-              onClick={() => void startDrawing('personagem')}
-            >
-              <PersonStanding aria-hidden="true" />
-              {COPY.faisca.drawCharacter}
-            </button>
-            <button
-              type="button"
-              className="pin-faisca-desenhar__opcao"
-              disabled={creating}
-              onClick={() => void startDrawing('cenario')}
-            >
-              <ImageIcon aria-hidden="true" />
-              {COPY.faisca.drawScene}
-            </button>
-          </div>
-        </div>
-      </Dialog>
-
-      <Dialog
-        open={fotoSemCredito !== null}
-        onClose={() => setFotoSemCredito(null)}
-        title={COPY.inventor.fotoTitulo}
-      >
-        <form
-          className="flex flex-col gap-3"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const texto = creditoDaFoto.replace(/\s+/g, ' ').trim().slice(0, 80)
-            if (!texto) {
-              showToast(COPY.inventor.fotoVazio)
-              return
-            }
-            setCreditoAceito(texto)
-            setImportImage(fotoSemCredito)
-            setFotoSemCredito(null)
-          }}
-        >
-          <p className="text-sm text-pin-muted">{COPY.inventor.fotoTexto}</p>
-          <input
-            name="pinta-foto-credito"
-            autoComplete="off"
-            maxLength={80}
-            value={creditoDaFoto}
-            onChange={(event) => setCreditoDaFoto(event.target.value)}
-            aria-label={COPY.inventor.fotoCampo}
-            placeholder={COPY.inventor.fotoCampo}
-            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
-          />
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setFotoSemCredito(null)}>
-              {COPY.inventor.fotoCancelar}
-            </Button>
-            <Button type="submit" variant="primary">
-              {COPY.inventor.fotoSeguir}
-            </Button>
-          </div>
-        </form>
-      </Dialog>
-
-      <Dialog
-        open={renameTarget !== null}
-        onClose={() => setRenameId(null)}
-        title={COPY.gallery.rename}
-      >
-        <form
-          className="flex flex-col gap-3"
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (!renameTarget) return
-            void gallery
-              .getState()
-              .rename(renameTarget.id, renameValue)
-              .then((ok) => {
-                if (ok) {
-                  setRenameId(null)
-                } else {
-                  const error = gallery.getState().mutateError
-                  if (error) showToast(error)
-                }
-              })
-          }}
-        >
-          <input
-            name="pinta-asset-name"
-            autoComplete="off"
-            value={renameValue}
-            onChange={(event) => setRenameValue(event.target.value)}
-            aria-label={COPY.newAsset.nameTitle}
-            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
-          />
-          <p className="text-sm text-pin-muted">{COPY.newAsset.nameHelp}</p>
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setRenameId(null)}>
-              {COPY.gallery.cancel}
-            </Button>
-            <Button type="submit" variant="primary">
-              {COPY.gallery.rename}
-            </Button>
-          </div>
-        </form>
-      </Dialog>
-
-      <Dialog
-        open={removeTarget !== null}
-        onClose={() => setRemoveId(null)}
-        title={
-          dependentMaps.length > 0
-            ? COPY.gallery.removeTilesetTitle
-            : COPY.gallery.removeConfirmTitle
-        }
-      >
-        <p className="text-base text-pin-muted">
-          {dependentMaps.length > 0
-            ? COPY.gallery.removeTilesetBody
-            : COPY.gallery.removeConfirmBody}
-        </p>
-        {dependentMaps.length > 0 ? (
-          <ul className="mt-3 list-inside list-disc text-pin-text text-sm">
-            {dependentMaps.map((map) => (
-              <li key={map.id}>{map.name}</li>
-            ))}
-          </ul>
-        ) : null}
-        <div className="mt-4 flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => setRemoveId(null)}>
-            {COPY.gallery.cancel}
-          </Button>
-          {dependentMaps.length === 0 ? (
-            <Button
-              variant="danger"
-              onClick={() => {
-                if (!removeTarget) return
-                void gallery
-                  .getState()
-                  .remove(removeTarget.id)
-                  .then((ok) => {
-                    if (ok) setRemoveId(null)
-                    else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
-                  })
-              }}
-            >
-              {COPY.gallery.removeConfirm}
-            </Button>
-          ) : null}
-        </div>
-      </Dialog>
+      {dialogs}
     </div>
   )
 }

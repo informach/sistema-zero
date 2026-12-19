@@ -585,7 +585,8 @@ describe('a galeria da Faísca', () => {
   test('sem Trazer foto, Trazer de volta, Trazer mapa, Baixar tudo e Selecionar', async () => {
     await galeria({}, [desenho()])
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: /Abrir meu-gato/ }) !== null).toBe(true),
+      // A galeria da Faísca (19/12/2026): o ladrilho tem o nome como a criança lê.
+      expect(screen.queryByRole('button', { name: 'meu gato' }) !== null).toBe(true),
     )
     for (const nome of [
       COPY.gallery.importImage,

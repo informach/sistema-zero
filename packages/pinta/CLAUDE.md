@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## A galeria "Meus desenhos" da Faísca (19/12/2026)
+
+Canvas "Galeria do Pinta da Faísca (5–6 anos): proposta" (https://claude.ai/artifact/Sywifu1ChSZM3WeJjM9x1k);
+decisões dela: modelos com as figuras da Cena Viva, cenário nasce `meu-cenario`, "Tirar daqui"
+guarda 30 dias (o host, lote 2), nome novo só pelo Família. Só a Faísca muda.
+- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as três faixas pela
+  `gallery/faisca/FaiscaDrawingsGallery.tsx`, carregada SOB DEMANDA. Leitura, criação, nuvem, caixa
+  do responsável, avisos (`avisos`, formato novo e recuperação) e janelas (`dialogs`) seguem na
+  `GalleryScreen`; a galeria só desenha. O arranjo é o da galeria do Estúdio da Faísca (`.pin-fx-*`
+  no fim do `pinta.css`, sem camada e com `[data-pinta-theme]`), sobre as peças `fx-*` de
+  `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
+- **Tela:** "Meus desenhos" com o Ouvir da página (nunca nome de desenho), o selo de guardar e os
+  Apoios (`FaiscaApoios`); o Zappy; "Continuar" (o mais novo); "Desenhar" (a janela personagem ou
+  cenário, `JanelaDesenhar`) e "Começar de um modelo"; ladrilhos 4:3, "Ver mais desenhos" depois
+  de 6. Saem busca, filtros, cartão lilás e as três ações à vista.
+- **Ladrilho:** a miniatura é o botão (`GalleryEntryThumb`, exportada do `AssetCard`), selo pelo
+  papel (`faiscaTipoDoDesenho`: personagem e cenário vetoriais; o resto "Outro desenho"), o nome
+  como a criança lê (`core/displayName.ts`: hífen vira espaço, acento só nas palavras da
+  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
+  (`gallery.duplicate`, o número vem do `uniqueName`) e "Tirar daqui" (some na hora, Desfazer por
+  6 s; ao vencer, ao abrir outro, ao fechar o aviso ou ao desmontar chama `onRemove`, que hoje é o
+  `gallery.remove`). Peças usadas por um mapa recusam antes (`drawingInUse`).
+- **Modelos** (`faisca/faiscaModelos.ts`, `FaiscaModelosDialog.tsx`): fantasminha e céu com sol do
+  catálogo + gato, sapo, peixe, estrela, praia e lagoa da Cena Viva, criados por
+  `gallery.createPrepared`. ⭐ As figuras são lidas NA HORA do `@sistemazero/core/cena-art`
+  (`templates/cenaViva.ts`, `svgParaFormas`): `circle`/`ellipse`/`rect`/`path` (M/L/H/V/C/Q/T/Z) e
+  `g` com scale/rotate/translate viram formas do Pinta, caminho só com M/L/C/Z absolutos; elemento
+  desconhecido LANÇA (o teste pega a arte nova). Personagem 128 com os dois desenhos do palco
+  (animação "mexer"), cenário 590 x 300 (o palco à metade). Ficam FORA do `PINTA_TEMPLATES`.
+- **Estados:** espera (`fx-espera` com o pincel), primeira vez ("Vamos fazer o seu primeiro
+  desenho?"), leitura que falha ("Seus desenhos não vieram agora…", "Tentar de novo", "Desenhar
+  mesmo assim"; nunca o vazio) e o desenho do responsável ("Chegou um desenho que um adulto mandou
+  para você.", com "Ver" no primeiro que chegou; o toast antigo segue nas outras faixas).
+- Frases em `faisca/faiscaGaleriaCopy.ts`, FORA do `COPY` (o player regional gerado não muda).
+- Testes: `gallery/faisca/faiscaGalleryUi.test.tsx`, `templates/cenaViva.test.ts`,
+  `core/displayName.test.ts`; ajustados `galleryHeaderUi`, `faiscaEditorUi` e
+  `pedagogicalPresentationUi` (o cenário nasce `meu-cenario`).
+
 
 ## Sem as "Dicas rápidas" de primeiro uso (18/12/2026)
 

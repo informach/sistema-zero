@@ -134,7 +134,8 @@ test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica 
   )
   const saved = await persistence.listAllAssets()
   expect(saved.length).toBe(1)
-  expect(saved[0]?.name).toBe('meu-desenho')
+  // O cenário nasce "meu-cenario" (19/12/2026, decisão dela: a galeria mostra "meu cenário").
+  expect(saved[0]?.name).toBe('meu-cenario')
   expect(saved[0]?.kind).toBe('vector-background')
   if (saved[0]?.kind === 'vector-background') expect(saved[0].shapes).toEqual([])
 })
