@@ -193,13 +193,17 @@ export function createStudioGameMarksRoutes({
         if (user instanceof Response) return user
         if (new URL(req.url).searchParams.size > 0)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
+        // Antes da leitura: uma resposta demorada não pode antecipar o fim da recuperação.
+        const checkedAt = new Date().toISOString()
         const result = await call(req, '/members/studio-game-marks', 'GET')
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível ler os jogos agora.')
         if (result.status !== 200) return upstream(result)
         const parsed = StudioGameMarksSchema.safeParse(result.body)
         if (!parsed.success)
           return fail(502, 'UPSTREAM_ERROR', 'A leitura dos jogos não foi confirmada.')
-        return NextResponse.json(parsed.data, { headers })
+        return NextResponse.json(parsed.data, {
+          headers: { ...headers, 'x-sz-marks-checked-at': checkedAt },
+        })
       },
     },
     remove: {

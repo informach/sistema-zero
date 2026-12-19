@@ -384,6 +384,33 @@ describe('ProjectList × faixa', () => {
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Nave' }) === null).toBe(true))
   })
 
+  it('só apaga o jogo quando o servidor confirma o fim do prazo, mesmo no limite', async () => {
+    const itemId = '01J00000000000000000000AAA'
+    await persistProject(createEmptyProject(itemId, 'Sol'))
+    const resolved: string[] = []
+    const expiresAt = '2999-01-01T00:00:00.000Z'
+    const gameMarks = {
+      async list() {
+        return { checkedAt: expiresAt, removed: [{ id: 'm3', itemId, expiresAt }], renames: [] }
+      },
+      async remove() {},
+      async resolve(id: string, action: string) {
+        resolved.push(`${id} ${action}`)
+      },
+    }
+    render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'faisca')}>
+        <ProjectList onOpenProject={() => {}} theme="light" gameMarks={gameMarks} />
+      </CreatorPresentationProvider>,
+    )
+    await waitFor(() => expect(resolved).toEqual(['m3 deleted']))
+    expect(
+      [...dbs.values()].some((kv) =>
+        [...kv.keys()].some((k) => String(k).endsWith(`project-meta:${itemId}`)),
+      ),
+    ).toBe(false)
+  })
+
   it('Faísca com as marcas do host: esconde o tirado, aplica o nome novo e "Tirar" guarda a marca', async () => {
     const AAA = '01J00000000000000000000AAA'
     const BBB = '01J00000000000000000000BBB'
@@ -393,7 +420,9 @@ describe('ProjectList × faixa', () => {
     const gameMarks = {
       async list() {
         return {
-          removed: [{ id: 'm1', itemId: BBB, expiresAt: '2999-01-01T00:00:00.000Z' }],
+          // O aparelho já passou do prazo, o servidor ainda permite restaurar.
+          checkedAt: '2020-01-01T00:00:00.000Z',
+          removed: [{ id: 'm1', itemId: BBB, expiresAt: '2020-01-02T00:00:00.000Z' }],
           renames: [{ id: 'm2', itemId: AAA, name: 'Foguete' }],
         }
       },
