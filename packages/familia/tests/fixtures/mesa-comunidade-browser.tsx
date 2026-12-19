@@ -247,7 +247,8 @@ const jogo = (
   playId: `21111111-aaaa-4111-8111-${String(n).padStart(12, '0')}`,
   title,
   coverImageUrl: null,
-  createdAt: atras(dias * 24 * 60 * MIN + 30 * MIN),
+  // Zero dias representa hoje, inclusive nos primeiros 30 minutos do dia em Brasília.
+  createdAt: atras(dias * 24 * 60 * MIN),
   authorKind,
   authorId,
   displayName,
