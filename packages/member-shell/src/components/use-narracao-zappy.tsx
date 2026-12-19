@@ -51,8 +51,8 @@ async function arquivosDaAutoria(
 /** Narração editorial. A rota escolhe o áudio da voz atual mesmo quando o
  * dicionário da aula contém uma gravação antiga. O texto pessoal nunca entra
  * nessa rota. Uma fila incompleta não pode ser ouvida com vozes diferentes. */
-export function useNarracaoZappy(textoLivre = false) {
-  const voz = useSceneVoice()
+export function useNarracaoZappy(textoLivre = false, onPart?: (index: number) => void) {
+  const voz = useSceneVoice(onPart)
   const politica = usePoliticaDeVoz()
   const fallbackNavegador = useFallbackNavegador()
   const hospedada = politica !== null && !textoLivre

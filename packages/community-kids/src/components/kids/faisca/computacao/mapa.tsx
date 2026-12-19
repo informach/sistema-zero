@@ -1,7 +1,8 @@
 'use client'
 
+import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import type { Item } from './catalogo'
 import { carregarTela } from './tela'
@@ -18,6 +19,22 @@ export function ComputacaoFaisca({
   subject: string
   voltar: string
 }) {
+  const active = useRef<{ id: number; port: MessagePort } | null>(null)
+  const onPart = useCallback((index: number) => {
+    const request = active.current
+    request?.port.postMessage({ type: 'voice', id: request.id, index })
+  }, [])
+  const voice = useNarracaoZappy(false, onPart)
+  const narracao = voice.hospedada && voice.temVoz
+  const latest = useRef(voice)
+  latest.current = voice
+  const [request, setRequest] = useState<number | null>(null)
+  useEffect(() => {
+    const current = active.current
+    if (!current || current.id !== request || voice.carregando || voice.falando) return
+    current.port.postMessage({ type: 'voice', id: current.id, done: true })
+    active.current = null
+  }, [request, voice.carregando, voice.falando])
   const frame = useRef<HTMLIFrameElement>(null)
   const router = useRouter()
   const [failure, fail] = useState(false)
@@ -35,7 +52,7 @@ export function ComputacaoFaisca({
       ...items.map((i) => i.revisionId),
     ].join(':')
     async function open(host: HTMLIFrameElement) {
-      const [{ html, audio }, session] = await Promise.all([
+      const [{ html, falas }, session] = await Promise.all([
         carregarTela(signal),
         conectar(library, items, signal),
       ])
@@ -58,6 +75,29 @@ export function ComputacaoFaisca({
       let busy = false
       channel.port1.onmessage = async ({ data }) => {
         if (!data || signal.aborted) return
+        if (data.type === 'stopNarration') {
+          active.current = null
+          latest.current.parar()
+          return
+        }
+        if (data.type === 'narrate') {
+          const { texts, id } = data
+          if (
+            !narracao ||
+            !Number.isSafeInteger(id) ||
+            !Array.isArray(texts) ||
+            !texts.length ||
+            texts.length > 8 ||
+            !texts.every((t) => falas.has(t))
+          ) {
+            channel.port1.postMessage({ type: 'voice', id, done: true })
+            return
+          }
+          active.current = { id, port: channel.port1 }
+          setRequest(id)
+          latest.current.falar(texts)
+          return
+        }
         if (data.type === 'exit') {
           router.push(voltar)
           return
@@ -86,9 +126,9 @@ export function ComputacaoFaisca({
         if (signal.aborted) return
         host.onload = null
         host.contentWindow?.postMessage(
-          { stars: session.stars, last, drafts, storage, audio },
+          { stars: session.stars, last, drafts, storage, narracao },
           '*',
-          [channel.port2, audio],
+          [channel.port2],
         )
       }
       host.srcdoc = html
@@ -97,12 +137,14 @@ export function ComputacaoFaisca({
       if (!signal.aborted) fail(true)
     })
     return () => {
+      active.current = null
+      latest.current.parar()
       controller.abort()
       node.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar])
+  }, [items, library, subject, failure, router, voltar, narracao])
   if (failure)
     return (
       <KidsAccessUnavailable

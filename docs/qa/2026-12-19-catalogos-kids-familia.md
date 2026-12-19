@@ -20,6 +20,11 @@ Inventário das fontes de [Matemática](../aulas-interativas/matematica-olimpica
 - Educação financeira tem 127 aulas e 34 bibliotecas, com 956 atividades contando as avaliações. Cada coluna de prática segue a ordem básico, intermediário e avançado.
 - O número de aulas considera os manifestos. Confira a disponibilidade dos vídeos finais e dos materiais separadamente.
 
+## Novas bibliotecas de 19/12
+
+- [Computação da Faísca](../aulas-interativas/faisca/computacao/bibliotecas/README.md) acrescenta uma biblioteca básica fora dos totais acima. São seis paradas com três rodadas cada. No mapa, teste ouvir uma instrução e interrompê-la. Inverter pilha e botão deve dar uma pista sem ganhar estrela. Desconecte a rede na gravação, repita o envio e confira uma única estrela ao voltar. Na parada da foto, a recusa deve ser respeitada.
+- [Educação financeira do Realizador](../aulas-interativas/realizador/educacao-financeira/bibliotecas/) tem 48 atividades no Avançado, com três rodadas cada. A edição de jogos substitui as duas partes anteriores no catálogo. Confira as chaves para evitar contar as edições em duplicidade. Em **Meu projeto**, compare as salas de 60 e 100 lugares com 90 interessados a R$ 10. Na maior, a queda de 21 pessoas ainda cobre a meta de R$ 150 com saldo de R$ 152. A queda de 22 deixa R$ 144. Com a venda depois do aluguel, faltam R$ 100 no caixa inicial dessa sala.
+
 ## Verificação do perfil de teste
 
 Em 19/12, antes da importação editorial, a trilha de Matemática da Faísca mostrava 13 atividades por nível. A de Educação financeira mostrava 16 por nível e um desafio. Essa diferença impede atestar a homologação financeira. Mesmo quando o total coincide, confira as chaves e revisões vigentes.

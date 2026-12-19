@@ -17,7 +17,7 @@ export async function carregarTela(signal: AbortSignal) {
       reader.readAsDataURL(blob)
     })
   }
-  const [style, baloo, nunito, images, roteiro, icons, clips, audio, jogos] = await Promise.all([
+  const [style, baloo, nunito, images, roteiro, icons, jogos] = await Promise.all([
     text('style.css'),
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
@@ -29,15 +29,24 @@ export async function carregarTela(signal: AbortSignal) {
     ),
     text('roteiro.json'),
     text('icons.json'),
-    text('falas.json'),
-    resource(path + 'falas.bin').then((response) => response.arrayBuffer()),
-    text('jogos.js'),
+    text('jogos.js?v=zappy'),
+  ])
+  // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
+  const falas = new Set([
+    'Vamos!',
+    'Continuar o jogo',
+    'Jogar de novo',
+    'Próxima parada',
+    'O jogo mudou. Vamos refazer esta rodada?',
+    'Não consegui guardar a estrela. Vamos tentar de novo?',
   ])
   const config = JSON.stringify({
     images: Object.fromEntries(images),
-    roteiro: JSON.parse(roteiro),
+    roteiro: JSON.parse(roteiro, (_, value) => {
+      if (typeof value === 'string') falas.add(value)
+      return value
+    }),
     icons: JSON.parse(icons),
-    clips: JSON.parse(clips),
   }).replaceAll('<', '\\u003c')
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <style>@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
@@ -46,15 +55,9 @@ export async function carregarTela(signal: AbortSignal) {
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
- const {images,roteiro,icons,clips}=${config}
- const voices={}
- const speech=new Blob([initial.audio],{type:'audio/mpeg'})
- for(const [phrase,[from,to]] of Object.entries(clips)){
- voices[phrase]=URL.createObjectURL(speech.slice(from,to,'audio/mpeg'))
- }
- window.addEventListener('pagehide',()=>Object.values(voices).forEach(url=>URL.revokeObjectURL(url)))
+ const {images,roteiro,icons}=${config}
  ${jogos}
  },{once:true})
  </script></body></html>`
-  return { html, audio }
+  return { html, falas }
 }

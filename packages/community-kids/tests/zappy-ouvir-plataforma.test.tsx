@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import {
   resetVozDoZappyNaPlataformaForTests,
   VozDoZappyNaPlataforma,
@@ -55,6 +56,7 @@ function sinteseFalsa() {
   class Fala {
     lang = ''
     voice: unknown = null
+    onstart: (() => void) | null = null
     onend: (() => void) | null = null
     onerror: (() => void) | null = null
     constructor(public text: string) {}
@@ -62,7 +64,10 @@ function sinteseFalsa() {
   janela.speechSynthesis = {
     getVoices: () => [{ lang: 'pt-BR', name: 'Luciana' }],
     cancel: () => {},
-    speak: (f: Fala) => falas.push(f.text),
+    speak: (f: Fala) => {
+      falas.push(f.text)
+      f.onstart?.()
+    },
   }
   janela.SpeechSynthesisUtterance = Fala
   return {
@@ -288,3 +293,47 @@ test('cancelar durante a espera não dispara a contingência e o suporte continu
     fetchMock.mockRestore()
   }
 })
+
+for (const fallback of [false, true]) {
+  test(
+    'Computação destaca os trechos em ordem na fila ' + (fallback ? 'de contingência' : 'do Zappy'),
+    async () => {
+      const fetchMock = espiarRota()
+      const indices: number[] = []
+      const onPart = (index: number) => {
+        indices.push(index)
+      }
+      const textos = ['Acenda o farol', 'O barco precisa de luz. Vamos acender o farol?']
+      function Mapa() {
+        const voice = useNarracaoZappy(false, onPart)
+        return (
+          <button type="button" onClick={() => voice.falar(textos)}>
+            Ouvir
+          </button>
+        )
+      }
+      try {
+        if (fallback) responder = () => Response.json({ audios: [MP3(1), null] })
+        render(
+          <VozDoZappyNaPlataforma ativa fallbackNavegador={fallback}>
+            <Mapa />
+          </VozDoZappyNaPlataforma>,
+        )
+        fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+        await waitFor(() => expect(indices[0]).toBe(0))
+        if (fallback) {
+          expect(indices).toEqual([0, 1, 1])
+          expect(audio.falas()).toEqual([])
+        } else {
+          expect(indices).toEqual([0])
+          act(() => audio.terminar())
+          expect(indices).toEqual([0, 1])
+          expect(sintese.falas).toEqual([])
+        }
+        expect(pedidos).toHaveLength(1)
+      } finally {
+        fetchMock.mockRestore()
+      }
+    },
+  )
+}

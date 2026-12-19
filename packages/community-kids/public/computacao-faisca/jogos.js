@@ -686,73 +686,48 @@ let id = 0,
   state = {},
   say = '',
   tone = '',
-  audio = new Audio(),
   seq = 0,
   busy = false,
   auto = true,
   playing = 0
 let keyboard = false,
-  releaseVoice = null
+  phrases = []
 const game = () => games[id],
   row = () => game().rounds[r],
   current = () => (data.stars[data.last] < 3 ? data.last : data.stars.findIndex((a) => a < 3))
 const total = () => data.stars.reduce((a, b) => a + b, 0)
-function stopVoice() {
-  playing++
-  if (releaseVoice) {
-    releaseVoice()
-    releaseVoice = null
-  }
+function highlight(m) {
   document.querySelectorAll('.spoken').forEach((el) => {
     el.classList.remove('spoken')
   })
-  if (window.speechSynthesis?.speaking) window.speechSynthesis.cancel()
-  audio.pause()
+  if (!m) return
+  const focus = Array.from(
+    document.querySelectorAll('.cards .piece,.basket,.node,.actions .big'),
+  ).find(
+    (b) => b.getAttribute('aria-label') === m || b.querySelector('.spotName')?.textContent === m,
+  )
+  focus?.classList.add('spoken')
+}
+function stopVoice() {
+  if (phrases.length) port.postMessage({ type: 'stopNarration' })
+  playing++
+  phrases = []
+  highlight()
   showVoice(false)
 }
-async function speak(...msg) {
+function speak(...msg) {
   stopVoice()
-  const n = playing
-
+  if (!initial.narracao) return
+  phrases = msg.filter(Boolean)
   showVoice(true)
-  for (const m of msg) {
-    if (n !== playing) break
-    if (!voices[m]) continue
-    const focus = Array.from(
-      document.querySelectorAll('.cards .piece,.basket,.node,.actions .big'),
-    ).find(
-      (b) => b.getAttribute('aria-label') === m || b.querySelector('.spotName')?.textContent === m,
-    )
-    focus?.classList.add('spoken')
-    audio.src = voices[m]
-    try {
-      await new Promise((resolve, reject) => {
-        releaseVoice = resolve
-        audio.onended = resolve
-        audio.onerror = reject
-        audio.onpause = () => {
-          if (n !== playing || audio.ended) resolve()
-        }
-        audio.play().catch(reject)
-      })
-    } catch {
-      if (n === playing && 'speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(m)
-        u.lang = 'pt-BR'
-        speechSynthesis.speak(u)
-      }
-    }
-    if (n === playing) focus?.classList.remove('spoken')
-  }
-  if (n === playing) {
-    releaseVoice = null
-    showVoice(false)
-  }
+  port.postMessage({ type: 'narrate', id: playing, texts: phrases })
 }
 const btn = (go, name, inner, cls = '', attrs = '') =>
   `<button type="button" class="${cls}" data-go="${go}" aria-label="${name}" ${attrs}>${inner}</button>`
 const sound = () =>
-  btn('listen', 'Ouvir', icon('volume-2') + '<span>Ouvir</span>', 'btn sunny listen')
+  !initial.narracao
+    ? ''
+    : btn('listen', 'Ouvir', icon('volume-2') + '<span>Ouvir</span>', 'btn sunny listen')
 function showVoice(on) {
   const b = document.querySelector('.listen')
   if (!b) return
@@ -1255,6 +1230,15 @@ function submit() {
   port.postMessage(pending)
 }
 port.onmessage = ({ data: msg }) => {
+  if (msg.type === 'voice') {
+    if (msg.id !== playing) return
+    highlight(phrases[msg.index])
+    if (msg.done) {
+      phrases = []
+      showVoice(false)
+    }
+    return
+  }
   if (msg.type === 'storage') {
     storage = false
     return
