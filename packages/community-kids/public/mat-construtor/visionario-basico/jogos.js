@@ -2163,4 +2163,7 @@ window.addEventListener('message', (event) => {
   for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
   port.onmessage = (event) => result(event.data)
   menu()
+  // O "Treinar: jogo NN" da correção do simulado do Visionário abre direto no jogo.
+  const pedido = event.data.jogo
+  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })

@@ -1,0 +1,310 @@
+{
+  "id": "canguru-j",
+  "titulo": "Canguru J · 1º e 2º anos",
+  "band": "visionario",
+  "versao": 2,
+  "questoes": 30,
+  "pausas": [10, 20],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Unidades e velocidade",
+      "aula": 36,
+      "jogo": 5,
+      "prompt": "Uma ciclista pedala a 18 km/h, sempre na mesma velocidade. Quantos metros ela percorre em 1 minuto?",
+      "correctChoice": "C",
+      "answer": "300 m",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Substituir numa expressão",
+      "aula": 8,
+      "jogo": 14,
+      "prompt": "Numa planilha, a coluna B calcula P(x) = x² + 4x − 1, com x na coluna A. Que valor aparece em B quando A tem −3?",
+      "correctChoice": "A",
+      "answer": "−4",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Porcentagem e pontos percentuais",
+      "aula": 4,
+      "jogo": 15,
+      "prompt": "A taxa de aprovação de uma escola passou de 40% para 50%. Em quantos por cento a taxa aumentou?",
+      "correctChoice": "D",
+      "answer": "25%",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Função afim",
+      "aula": 7,
+      "jogo": 11,
+      "prompt": "Um patinete de aluguel cobra R$ 4 para desbloquear e R$ 0,50 por minuto. Com R$ 19, quantos minutos, no máximo, dá para andar?",
+      "correctChoice": "B",
+      "answer": "30 min",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Equação do 1º grau",
+      "aula": 6,
+      "jogo": 12,
+      "prompt": "Um prêmio de R$ 9 000 é dividido entre três jogadores. Ana recebe o dobro de Bia, e Caio recebe R$ 600 a mais que Bia. Quanto recebe Bia?",
+      "correctChoice": "E",
+      "answer": "R$ 2 100",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Média",
+      "aula": 28,
+      "jogo": 9,
+      "prompt": "A média de Lia em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?",
+      "correctChoice": "B",
+      "answer": "9",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Progressão aritmética",
+      "aula": 3,
+      "jogo": 16,
+      "prompt": "Numa progressão aritmética, o 3º termo é 17 e o 8º termo é 42. Qual é o 20º termo?",
+      "correctChoice": "D",
+      "answer": "102",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Probabilidade simples",
+      "aula": 20,
+      "jogo": 9,
+      "prompt": "Sorteia-se um número inteiro de 1 a 50. Qual é a chance de ele ser múltiplo de 3 ou de 5?",
+      "correctChoice": "A",
+      "answer": "46%",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Ângulos de um polígono regular",
+      "aula": 14,
+      "jogo": 20,
+      "prompt": "Cada ângulo interno de um polígono regular mede 150°. Quantos lados tem esse polígono?",
+      "correctChoice": "E",
+      "answer": "12",
+      "points": 3
+    },
+    {
+      "numero": 10,
+      "tema": "Potências e notação científica",
+      "aula": 34,
+      "jogo": 13,
+      "prompt": "A luz percorre 3 × 10⁸ m por segundo. O Sol está a 1,5 × 10¹¹ m da Terra. Quanto tempo a luz do Sol leva para chegar aqui?",
+      "correctChoice": "C",
+      "answer": "500 s",
+      "points": 3
+    },
+    {
+      "numero": 11,
+      "tema": "Semelhança e área",
+      "aula": 15,
+      "jogo": 15,
+      "prompt": "Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. A área fica quantas vezes maior?",
+      "correctChoice": "A",
+      "answer": "6,25",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "Seno no triângulo retângulo",
+      "aula": 19,
+      "jogo": 23,
+      "prompt": "Uma rampa reta vence 1,5 m de altura e faz 30° com o chão. Qual é o comprimento da rampa? Use sen 30° = 0,5 e cos 30° ≈ 0,87.",
+      "correctChoice": "E",
+      "answer": "3 m",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Progressão geométrica",
+      "aula": 3,
+      "jogo": 16,
+      "prompt": "Uma bola cai de 256 cm de altura. Em cada quique, ela sobe 3/4 da altura anterior. Que altura ela atinge no 4º quique?",
+      "correctChoice": "C",
+      "answer": "81 cm",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Área do círculo",
+      "aula": 14,
+      "jogo": 20,
+      "prompt": "Uma pizza de 30 cm de diâmetro custa o mesmo que duas de 20 cm. Quanto de pizza a grande tem a mais que as duas pequenas juntas?",
+      "correctChoice": "D",
+      "answer": "25π cm²",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Sistema de equações e retas",
+      "aula": 31,
+      "jogo": 12,
+      "prompt": "As retas y = 2x + 1 e y = −x + 10 se cruzam num ponto. Quais são as coordenadas desse ponto?",
+      "correctChoice": "B",
+      "answer": "(3, 7)",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Juros simples e compostos",
+      "aula": 7,
+      "jogo": 11,
+      "prompt": "No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?",
+      "correctChoice": "E",
+      "answer": "62 moedas",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Probabilidade em duas etapas",
+      "aula": 20,
+      "jogo": 9,
+      "prompt": "Uma caixa tem 3 bolas azuis e 2 vermelhas. Tira-se uma, ela volta para a caixa, e tira-se outra. Qual é a chance de saírem cores diferentes?",
+      "correctChoice": "C",
+      "answer": "12/25",
+      "points": 4
+    },
+    {
+      "numero": 18,
+      "tema": "Função quadrática",
+      "aula": 8,
+      "jogo": 14,
+      "prompt": "Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 20t − 5t², com t em segundos. Quanto tempo ela fica no ar?",
+      "correctChoice": "A",
+      "answer": "4 s",
+      "points": 4
+    },
+    {
+      "numero": 19,
+      "tema": "Logaritmo como expoente",
+      "aula": 34,
+      "jogo": 13,
+      "prompt": "Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?",
+      "correctChoice": "D",
+      "answer": "2 h",
+      "points": 4
+    },
+    {
+      "numero": 20,
+      "tema": "Combinações com uma condição",
+      "aula": 11,
+      "jogo": 6,
+      "prompt": "Num grupo de 8 pessoas, forma-se uma comissão de 3. Ana e Beto não podem ficar juntos na comissão. Quantas comissões são possíveis?",
+      "correctChoice": "B",
+      "answer": "50",
+      "points": 4
+    },
+    {
+      "numero": 21,
+      "tema": "Garantir pelo pior caso",
+      "aula": 13,
+      "jogo": 8,
+      "prompt": "Um baralho tem 52 cartas, 13 de cada naipe. Sem olhar, quantas cartas é preciso tirar para garantir 4 cartas do mesmo naipe?",
+      "correctChoice": "D",
+      "answer": "13",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Contraexemplo",
+      "aula": 23,
+      "jogo": 10,
+      "prompt": "Lia diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?",
+      "correctChoice": "B",
+      "answer": "√2 e −√2",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "Gráfico enganoso",
+      "aula": 28,
+      "jogo": 9,
+      "prompt": "As vendas subiram de 100 mil para 150 mil. No infográfico, o lado do quadrado que representa as vendas também cresceu 50%. Quanto cresceu a área do quadrado?",
+      "correctChoice": "E",
+      "answer": "125%",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Contagem com simetria: o cubo pintado",
+      "aula": 18,
+      "jogo": 24,
+      "prompt": "Um cubo 5 × 5 × 5, montado com cubinhos, tem as faces de fora pintadas e depois é desmontado. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "correctChoice": "A",
+      "answer": "36",
+      "points": 5
+    },
+    {
+      "numero": 25,
+      "tema": "Volumes do cilindro e do cone",
+      "aula": 26,
+      "jogo": 25,
+      "prompt": "Uma vela em cilindro, de raio 3 cm e altura 12 cm, é derretida para fazer cones de raio 3 cm e altura 4 cm. Quantos cones saem, sem sobra?",
+      "correctChoice": "C",
+      "answer": "9",
+      "points": 5
+    },
+    {
+      "numero": 26,
+      "tema": "Lógica: quem diz a verdade",
+      "aula": 21,
+      "jogo": 10,
+      "prompt": "Um vaso quebrou, e foi um só destes três. Ana: “Foi o Caio.” Bia: “Não fui eu.” Caio: “A Ana mente.” Só um diz a verdade. Quem quebrou?",
+      "correctChoice": "E",
+      "answer": "Bia",
+      "points": 5
+    },
+    {
+      "numero": 27,
+      "tema": "Área no plano cartesiano",
+      "aula": 17,
+      "jogo": 7,
+      "prompt": "No plano cartesiano, os pontos A(0, 0), B(6, 2) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?",
+      "correctChoice": "A",
+      "answer": "16",
+      "points": 5
+    },
+    {
+      "numero": 28,
+      "tema": "O que não muda",
+      "aula": 22,
+      "jogo": 10,
+      "prompt": "No quadro estão os números de 1 a 10. A cada passo, apagam-se dois deles, a e b, e escreve-se a + b − 1. Que número sobra no fim?",
+      "correctChoice": "C",
+      "answer": "46",
+      "points": 5
+    },
+    {
+      "numero": 29,
+      "tema": "Máximo de uma receita",
+      "aula": 38,
+      "jogo": 1,
+      "prompt": "Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais no preço faz vender 10 ingressos a menos. Que preço dá a maior receita?",
+      "correctChoice": "B",
+      "answer": "R$ 25",
+      "points": 5
+    },
+    {
+      "numero": 30,
+      "tema": "Recorrência",
+      "aula": 9,
+      "jogo": 17,
+      "prompt": "Uma escada tem 8 degraus. A cada passo, sobe-se 1 ou 2 degraus. De quantos jeitos diferentes dá para subir a escada toda?",
+      "correctChoice": "D",
+      "answer": "34",
+      "points": 5
+    }
+  ]
+}

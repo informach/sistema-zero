@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## O nível do adulto e o plano do dia do Simulado do Visionário (18/12/2026, migration 0341)
+
+- `activity_assessment_plans` ganhou `share_level` (done|scores|process; nulo = não escolheu) e
+  `today_sections` (1|2; nulo = a prova toda), com CHECK. Gravar `shareLevel` atualiza
+  `share_process` (= `process`); gravar `shareProcess` (Arquiteto) zera o nível. O plano do dia só
+  muda com a prova aberta (409 depois de entregar); o nível, também depois.
+- O SQL de `assessmentReports` lê os campos novos, o apoio (`estimate`, `consulted`, `skipReason`) e
+  a `estimateBand` da revisão; quem corta pelo nível é o core. Com `done`, o histórico do responsável
+  sai com `correctItems`/`recordedExplanations` nulos e a soma por habilidade do responsável
+  (`report(..., 'guardian')`) não conta a prova. A visão da própria pessoa não muda.
+- Avaliador `activity-interactions-v14`.
+- Testes: `tests/unit/activity-assessment-plan.test.ts` e o caso do Visionário em
+  `tests/db/activity-assessment-plans.test.ts`.
+
 ## O plano da prova e o processo privado do Simulado do Arquiteto (18/12/2026, migration 0339)
 
 Decisão da dona: o processo da prova do Arquiteto (como a criança conferiu cada resposta, o que riscou

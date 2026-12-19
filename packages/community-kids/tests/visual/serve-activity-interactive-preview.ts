@@ -35,6 +35,7 @@ import {
   simuladoDoArquitetoDeTeste,
   simuladoDoConstrutorDeTeste,
   simuladoDoInventorDeTeste,
+  simuladoDoVisionarioDeTeste,
   simuladoPublicado,
   type TentativaDoSimulado,
   tentativaDoSimulado,
@@ -185,7 +186,10 @@ let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // `.v2.json` existir; `inventor/exemplo` é a prova pequena dos testes, com escolha, número e uma
 // questão em itens) e o do Arquiteto (`?simulado=arquiteto/obmep-2-fase-1`, `arquiteto/obmep-2-fase-2`,
 // `arquiteto/canguru-b` e `arquiteto/canguru-c` quando o `.v2.json` existir; `arquiteto/exemplo` e
-// `arquiteto/exemplo-canguru` são a prova pequena dos testes): a prova do manifesto, numa tentativa em memória com as regras da prova (sem
+// `arquiteto/exemplo-canguru` são a prova pequena dos testes) e o do Visionário
+// (`?simulado=visionario/obmep-3-fase-1`, `visionario/obmep-3-fase-2`, `visionario/canguru-j` e
+// `visionario/canguru-s` quando o `.v2.json` existir; `visionario/exemplo` é a prova pequena dos
+// testes com a questão em itens e `visionario/exemplo-objetiva` a objetiva, com o plano do dia): a prova do manifesto, numa tentativa em memória com as regras da prova (sem
 // correção até entregar). `&entregue=1` já abre entregue; `&tela=ficha` mostra a ficha (a
 // abertura com Começar).
 const simulados = new Map<string, TentativaDoSimulado>()
@@ -269,6 +273,8 @@ const server = Bun.serve({
         'inventor/exemplo',
         'arquiteto/exemplo',
         'arquiteto/exemplo-canguru',
+        'visionario/exemplo',
+        'visionario/exemplo-objetiva',
       ].includes(prova)
       if (!exemplo && !manifestoDoSimulado(prova))
         return new Response('Prova inexistente', { status: 404 })
@@ -279,9 +285,13 @@ const server = Bun.serve({
             ? simuladoDoArquitetoDeTeste()
             : prova === 'arquiteto/exemplo-canguru'
               ? simuladoDoArquitetoDeTeste({ titulo: 'Canguru B · exemplo' })
-              : exemplo
-                ? simuladoDoConstrutorDeTeste()
-                : simuladoPublicado(prova)
+              : prova === 'visionario/exemplo'
+                ? simuladoDoVisionarioDeTeste()
+                : prova === 'visionario/exemplo-objetiva'
+                  ? simuladoDoVisionarioDeTeste({ objetiva: true })
+                  : exemplo
+                    ? simuladoDoConstrutorDeTeste()
+                    : simuladoPublicado(prova)
       // A certa e uma errada de cada questão (a alternativa, ou o número na de número).
       const gabarito = (publicacao.variants[0]?.steps ?? []).map((step) => {
         const interacao = step.workspace.kind === 'interactive' ? step.workspace.interaction : null

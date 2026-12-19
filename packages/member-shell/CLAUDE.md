@@ -125,6 +125,43 @@ Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualqu
   `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
   `current-owned-lesson-creations`.
 
+## A casca do Visionário no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'visionario', …})` e `AberturaDoSimulado({faixa: 'visionario'})`
+  abrem a casca do Arquiteto no modo Visionário (`PlayerDoArquiteto({faixa: 'visionario'})`,
+  `AberturaDoArquiteto({faixa})`), fiel ao canvas do Visionário (`gen-vis/sim.py` e
+  `discursiva.py`). As peças novas ligam só nesse modo; o Arquiteto não muda. Arquivos:
+  `modelo-visionario.tsx` (puro: os 12 cartões da consulta, motivos e dicas da segunda volta,
+  escopos e "plano de hoje cumprido", os três níveis do adulto, textos do resultado e da
+  correção, critérios do item c), `consulta-visionario.tsx` (a folha: `lado` no lugar do plano no
+  computador, `sobre` por cima do enunciado na questão em itens, `tela` no celular com a questão
+  no topo; cabeçalho fixo; sem voz) e `pecas-visionario.tsx` (estimativa, "Por que vai pular?",
+  faixa da segunda volta, "Hoje eu faço", "O que o adulto vê", Investigue). As telas do Arquiteto
+  ganharam slots opcionais (`antes`/`lembrete` na questão, `onPararPorHoje` na pausa, `combinado`
+  no resultado, `extra`/`investigue` nas correções, `rotulos`/`criterios`/`vazias` no item c);
+  `PlanoDoInventor({comPulada})` pinta a pulada de laranja e `BarraDoInventor({extra})` leva o
+  botão da consulta.
+- `lerSimulado` aceita a faixa `visionario` (itens e cinco alternativas): a de escolha ganha
+  `estimativa` (`config.estimate.bands`) e o item c, `partes` (`config.partPrompts`). ⚠️ Com
+  `partes`, a `answer` é `justificationPartsAnswer(partes, rótulos da questão)`
+  (`textoDaExplicacao(e, questao.partes)`), senão o servidor recusa; `limiteDaParte(limite,
+  rótulos)` faz a junção caber. `corrigir` traz `faixaCerta` e `investigue`; `aulaDaHabilidade`
+  lê `visionario-aula-NN`; o treino usa `jogoDaAulaDoVisionario`.
+- `useSimulado({comVisionario})`: `estimate` (trocar de faixa pode, tirar não: o servidor guarda a
+  mais nova), `consulted` (a folha aberta com a questão na tela, uma vez) e `skipReason`
+  (`pularPor`) no apoio, na chave do pedido e no `bandeiraEmDia`; reabrir lê do `support`.
+  `pararPorHoje()` grava no aparelho a questão seguinte e sai: a volta abre no trecho seguinte.
+- Plano (`planoDoSimulado`): também `todaySections` ("Hoje eu faço", só nas objetivas: trechos e
+  sem itens; conta os trechos desde o começo da sessão) e `shareLevel` (nulo = "Acertos e
+  tempo"; o Visionário nunca manda `shareProcess`). Falha de rede: o nível volta e mostra "Não deu
+  para guardar agora. Tente de novo."; a frase da privacidade segue o nível.
+- Testes: `tests/visionario-simulado.test.ts` (modelo, contas, provas v2 que existirem, wrapper) +
+  `tests/fixtures/visionario-simulado-dom.fixture.tsx` (só toques: hoje eu faço, consulta,
+  estimativa, pular com motivo e "Só pular", parar por hoje e voltar, a dica da segunda volta, o
+  nível com a rede caída, o Investigue, o plano abrindo a correção, a 2ª fase com o item c em
+  parte, o celular) sobre `simuladoDoVisionarioDeTeste({titulo?, objetiva?})`. O servidor falso
+  recusa a junção das partes com outros rótulos, como o de verdade.
+
 ## A casca do Arquiteto no player de prova (18/12/2026)
 
 - `SimuladoDoExplorador({faixa: 'arquiteto', gravarFala?, midia?, plano?})` e

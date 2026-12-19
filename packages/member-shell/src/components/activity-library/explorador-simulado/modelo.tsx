@@ -4,13 +4,17 @@ import {
   ACTIVITY_ACTIVE_SECONDS_MAX,
   ACTIVITY_CHECK_METHODS,
   ACTIVITY_READ_ALOUD_MAX,
+  ACTIVITY_SKIP_REASONS,
   type ActivityAlternatePath,
   type ActivityCheckMethod,
   type ActivityChoiceVisual,
   type ActivityComparison,
   type ActivityErrorKind,
+  type ActivityEstimateBand,
   type ActivityInteractionFigure,
   type ActivityInteractionState,
+  type ActivityInvestigate,
+  type ActivitySkipReason,
   type ActivityVariation,
   type ExamDrawingRef,
   type ExamVoiceRef,
@@ -21,7 +25,7 @@ import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
- * O simulado (Explorador, Construtor, Inventor e Arquiteto) lido do conteúdo publicado (sem nada da correção): as
+ * O simulado (Explorador, Construtor, Inventor, Arquiteto e Visionário) lido do conteúdo publicado (sem nada da correção): as
  * questões, os trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o
  * player e para os testes.
  */
@@ -75,7 +79,13 @@ export type Questao = Readonly<{
   item?: ItemDaQuestao
   /** Só na explicada: o tamanho máximo do texto. */
   limite?: number
+  /** Visionário, na de escolha: as três faixas de "Antes da conta: quanto deve dar?". */
+  estimativa?: readonly [string, string, string]
+  /** Visionário, no item c: os rótulos e os exemplos das três partes (`partPrompts`). */
+  partes?: readonly PromptDaParte[]
 }>
+/** O rótulo e o exemplo de uma parte do item c (Visionário, `config.partPrompts`). */
+export type PromptDaParte = Readonly<{ label: string; placeholder: string }>
 export type Trecho = Readonly<{ inicio: number; fim: number }>
 export type Simulado = Readonly<{
   titulo: string
@@ -107,9 +117,9 @@ function temaDo(statement: string | undefined): string | null {
 }
 
 /** As faixas com a 2ª fase em itens (a questão explicada é o item c). */
-const COM_ITENS = new Set(['inventor', 'arquiteto'])
+const COM_ITENS = new Set(['inventor', 'arquiteto', 'visionario'])
 /** As faixas cuja questão de escolha tem sempre cinco alternativas e a sexta, em branco. */
-const CINCO_ALTERNATIVAS = new Set(['construtor', 'inventor', 'arquiteto'])
+const CINCO_ALTERNATIVAS = new Set(['construtor', 'inventor', 'arquiteto', 'visionario'])
 
 /**
  * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
@@ -149,14 +159,18 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       continue
     }
     if (interaction.kind === 'justification') {
-      // Só o Inventor e o Arquiteto têm a questão explicada (o item c da 2ª fase).
+      // Só o Inventor, o Arquiteto e o Visionário têm a questão explicada (o item c da 2ª fase).
       if (!COM_ITENS.has(content.ageBand ?? '')) return null
+      const partes = interaction.config.partPrompts
       questoes.push({
         ...base,
         tipo: 'explicacao',
         alternativas: [],
         unidade: null,
         limite: interaction.config.maxLength,
+        ...(partes
+          ? { partes: partes.map((p) => ({ label: p.label, placeholder: p.placeholder })) }
+          : {}),
       })
       continue
     }
@@ -177,7 +191,14 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       (alternativas.length !== 5 || interaction.config.choices.length !== 6)
     )
       return null
-    questoes.push({ ...base, tipo: 'escolha', alternativas, unidade: null })
+    const faixas = interaction.config.estimate?.bands
+    questoes.push({
+      ...base,
+      tipo: 'escolha',
+      alternativas,
+      unidade: null,
+      ...(faixas ? { estimativa: [faixas[0], faixas[1], faixas[2]] as const } : {}),
+    })
   }
   const lidas = COM_ITENS.has(content.ageBand ?? '') ? agruparItens(questoes) : questoes
   if (!lidas) return null
@@ -258,9 +279,12 @@ export type Explicacao = Readonly<{
   nota?: NotaDoItem
 }>
 export const EXPLICACAO_VAZIA: Explicacao = { texto: '' }
-/** O texto que vai na `answer`: a junção das partes (Arquiteto) ou o texto. */
-export const textoDaExplicacao = (e: Explicacao) =>
-  e.partes ? justificationPartsAnswer(e.partes) : e.texto
+/**
+ * O texto que vai na `answer`: a junção das partes (Arquiteto e Visionário) ou o texto. Com os
+ * rótulos da questão (Visionário, `partPrompts`), a junção usa os rótulos dela: o servidor confere.
+ */
+export const textoDaExplicacao = (e: Explicacao, rotulos?: readonly PromptDaParte[]) =>
+  e.partes ? justificationPartsAnswer(e.partes, rotulos) : e.texto
 export const explicacaoFeita = (e: Explicacao | null | undefined) =>
   !!e && (textoDaExplicacao(e).trim() !== '' || !!e.desenho || !!e.fala)
 
@@ -335,6 +359,39 @@ export function riscadasGuardadas(simulado: Simulado, view: ActivityPlayerView):
   })
 }
 
+/** A faixa estimada de cada questão (Visionário), pelo apoio do servidor; vale a mais nova. */
+export function estimativasGuardadas(
+  simulado: Simulado,
+  view: ActivityPlayerView,
+): (ActivityEstimateBand | null)[] {
+  return simulado.questoes.map((questao) => {
+    const faixa = view.interactions?.find((item) => item.stepId === questao.stepId)?.support
+      ?.estimate
+    return questao.estimativa && (faixa === 0 || faixa === 1 || faixa === 2) ? faixa : null
+  })
+}
+
+/** As questões com a folha de consulta aberta (Visionário), pelo apoio do servidor. */
+export function consultadasGuardadas(simulado: Simulado, view: ActivityPlayerView): boolean[] {
+  return simulado.questoes.map(
+    (questao) =>
+      view.interactions?.find((item) => item.stepId === questao.stepId)?.support?.consulted ===
+      true,
+  )
+}
+
+/** Por que pulou cada questão (Visionário), pelo apoio do servidor; vale o mais novo. */
+export function motivosGuardados(
+  simulado: Simulado,
+  view: ActivityPlayerView,
+): (ActivitySkipReason | null)[] {
+  return simulado.questoes.map((questao) => {
+    const motivo = view.interactions?.find((item) => item.stepId === questao.stepId)?.support
+      ?.skipReason
+    return motivo && ACTIVITY_SKIP_REASONS.includes(motivo) ? motivo : null
+  })
+}
+
 /** As questões que já foram vistas com o relógio à vista (Inventor), pelo apoio do servidor. */
 export function relogioGuardado(simulado: Simulado, view: ActivityPlayerView): boolean[] {
   return simulado.questoes.map(
@@ -388,7 +445,7 @@ export function estadoDaResposta(
     return explicacaoFeita(explicacao) && explicacao
       ? {
           kind: 'justification',
-          answer: textoDaExplicacao(explicacao),
+          answer: textoDaExplicacao(explicacao, questao.partes),
           ...(explicacao.desenho ? { drawing: explicacao.desenho } : {}),
           ...(explicacao.fala ? { voice: explicacao.fala } : {}),
           ...doArquiteto,
@@ -397,7 +454,7 @@ export function estadoDaResposta(
         ? { kind: 'justification', answer: '', blank: true }
         : {
             kind: 'justification',
-            answer: explicacao ? textoDaExplicacao(explicacao) : '',
+            answer: explicacao ? textoDaExplicacao(explicacao, questao.partes) : '',
             ...doArquiteto,
           }
   }
@@ -463,9 +520,13 @@ export type Correcao = Readonly<{
   outroCaminho?: ActivityAlternatePath
   eSe?: ActivityVariation
   comparacao?: ActivityComparison
+  /** Visionário: a faixa da estimativa em que a certa está (as faixas são da questão). */
+  faixaCerta?: ActivityEstimateBand
+  /** Visionário: o valor para mexer na correção (a conta é do core, `investigateActivity`). */
+  investigue?: ActivityInvestigate
 }>
 
-const AULA = /^(?:explorador|construtor|inventor|arquiteto)-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor|inventor|arquiteto|visionario)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN
@@ -523,6 +584,8 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       ...(review?.alternatePath ? { outroCaminho: review.alternatePath } : {}),
       ...(review?.variation ? { eSe: review.variation } : {}),
       ...(review?.comparison ? { comparacao: review.comparison } : {}),
+      ...(review?.estimateBand !== undefined ? { faixaCerta: review.estimateBand } : {}),
+      ...(review?.investigate ? { investigue: review.investigate } : {}),
     }
   })
 }

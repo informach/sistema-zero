@@ -456,6 +456,16 @@ export const ActivityInteractionDefinitionSchema = z
         })
       }
     }
+    if (
+      definition.kind === 'choice' &&
+      (definition.config.estimate === undefined) !==
+        (definition.solution.estimateBand === undefined)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['solution', 'estimateBand'],
+        message: 'As faixas da estimativa e a faixa certa vêm juntas.',
+      })
     if (definition.kind === 'choice') {
       const ids = new Set(definition.config.choices.map((choice) => choice.id))
       if (!ids.has(definition.solution.answerId))
@@ -783,7 +793,11 @@ export function parseActivityInteractionState(
   if (
     state.kind === 'justification' &&
     state.parts &&
-    state.answer !== justificationPartsAnswer(state.parts)
+    state.answer !==
+      justificationPartsAnswer(
+        state.parts,
+        definition.kind === 'justification' ? definition.config.partPrompts : undefined,
+      )
   )
     throw new Error('A resposta precisa juntar as três partes do argumento.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)

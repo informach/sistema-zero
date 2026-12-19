@@ -5,6 +5,10 @@ import {
   type ActivityComparison,
   ActivityComparisonSchema,
   ActivityErrorKindSchema,
+  type ActivityEstimateBand,
+  ActivityEstimateBandSchema,
+  type ActivityInvestigate,
+  ActivityInvestigateSchema,
   type ActivityVariation,
   ActivityVariationSchema,
   LearnerActivityInteractionSchema,
@@ -211,6 +215,10 @@ export const ActivityAssessmentReviewSchema = z
         alternatePath: ActivityAlternatePathSchema.optional(),
         variation: ActivityVariationSchema.optional(),
         comparison: ActivityComparisonSchema.optional(),
+        /** Visionário: a faixa da estimativa em que a certa está (as faixas são da questão). */
+        estimateBand: ActivityEstimateBandSchema.optional(),
+        /** Visionário: o valor para mexer na correção. */
+        investigate: ActivityInvestigateSchema.optional(),
       })
       .readonly(),
   )
@@ -235,10 +243,14 @@ export function toActivityAssessmentReview(
         alternatePath?: ActivityAlternatePath
         variation?: ActivityVariation
         comparison?: ActivityComparison
+        estimateBand?: ActivityEstimateBand
+        investigate?: ActivityInvestigate
       }) => ({
         ...(solution.alternatePath ? { alternatePath: solution.alternatePath } : {}),
         ...(solution.variation ? { variation: solution.variation } : {}),
         ...(solution.comparison ? { comparison: solution.comparison } : {}),
+        ...(solution.estimateBand !== undefined ? { estimateBand: solution.estimateBand } : {}),
+        ...(solution.investigate ? { investigate: solution.investigate } : {}),
       })
       if (interaction.kind === 'choice')
         return [
