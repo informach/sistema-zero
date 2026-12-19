@@ -1078,6 +1078,30 @@ describe('aula por seções', () => {
     expect(input.isConnected).toBe(true)
   })
 
+  test('abrir uma aula ainda em gravação não grava retomada em uma seção provisória', () => {
+    const requests: string[] = []
+    globalThis.fetch = (async (url: RequestInfo | URL) => {
+      requests.push(String(url))
+      return Response.json({ ok: true })
+    }) as unknown as typeof fetch
+    render(
+      <LessonPlayerProvider value={player}>
+        <LessonSections
+          lesson={{
+            ...lesson,
+            sections: undefined,
+            blocks: [
+              { id: 'aviso', kind: 'coming_soon', sortOrder: 0, content: { kind: 'coming_soon' } },
+            ],
+          }}
+          renderBlocks={() => <p>Em gravação</p>}
+        />
+      </LessonPlayerProvider>,
+    )
+    expect(screen.getByText('Em gravação')).toBeTruthy()
+    expect(requests.filter((url) => url.endsWith('/navigation'))).toEqual([])
+  })
+
   test('trocar de perfil no meio da aula não oferece "tentar novamente"', async () => {
     // 409 VIEWER_CHANGED: aqui repetir NUNCA funciona, então o recado é o do
     // servidor e o botão some. Antes a criança lia "tentar novamente" para um

@@ -1075,9 +1075,19 @@ export function toLessonDetailView(
   // aula inteira (é como a autoria confere pelo "Ver como aluno"). O gate da
   // conclusão vive no mark-lesson-complete; aqui é só a projeção.
   const comingSoon = hasComingSoonBlock(lesson.blocks) && !privileged
-  const visibleBlocks = comingSoon
-    ? lesson.blocks.filter((b) => b.content.kind === 'coming_soon')
-    : lesson.blocks
+  let visibleBlocks = lesson.blocks
+  if (comingSoon) {
+    // Cada vídeo pendente pode trazer o mesmo recado. Preserve a primeira ocorrência
+    // na ordem da aula e os textos diferentes. A prévia mantém os blocos originais.
+    const messages = new Set<string>()
+    visibleBlocks = lesson.blocks.filter(({ content }) => {
+      if (content.kind !== 'coming_soon') return false
+      const message = content.message?.trim() ?? ''
+      if (messages.has(message)) return false
+      messages.add(message)
+      return true
+    })
+  }
   const anexos = new Map(lesson.attachments.map((a) => [a.id, a]))
 
   return {
