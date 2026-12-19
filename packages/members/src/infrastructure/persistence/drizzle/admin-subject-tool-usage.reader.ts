@@ -216,6 +216,9 @@ export class DrizzleAdminSubjectToolUsageReader implements AdminSubjectToolUsage
               string,
               Awaited<ReturnType<typeof readCreationHistoryKeys>>[number]
             >()
+            // O histórico é capturado em UTC. O JSON de uma linha inclui datas com fuso,
+            // então a conferência deve usar o mesmo fuso só nesta transação de leitura.
+            if (keys.length) await tx.execute(sql`set local time zone 'UTC'`)
             for (let offset = 0; offset < keys.length; offset += 200) {
               await budget()
               for (const summary of await readCreationHistoryKeys(
