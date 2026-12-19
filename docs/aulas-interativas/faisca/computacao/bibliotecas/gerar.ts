@@ -1,0 +1,233 @@
+/** bun docs/aulas-interativas/faisca/computacao/bibliotecas/gerar.ts */
+import { randomUUID } from 'node:crypto'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+  games,
+  label,
+} from '../../../../../packages/community-kids/public/computacao-faisca/roteiro.json'
+import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
+import {
+  ActivityManifestSchema,
+  materializeActivityManifestContent,
+} from '../../../../../packages/core/src/activity-manifests'
+
+const names: Record<string, string> = label
+const key = 'computacao-faisca-basico'
+const sourceNamespace = 'informach.computacao'
+const slugs = ['farol', 'mesa', 'guardar', 'ligado', 'mostrar', 'festa']
+const areas = [
+  'pc-algoritmos-sequencia',
+  'pc-algoritmos-sequencia',
+  'pc-padroes-classificacao',
+  'pc-codigos-maquinas',
+  'pc-logica-decisoes',
+  'pc-logica-decisoes',
+]
+type Option = { id: string; label: string }
+type Round = [
+  string,
+  string,
+  string,
+  string,
+  string[],
+  string | string[] | number[] | [string, number][],
+  number | number[] | string,
+  string?,
+]
+function interaction([kind, prompt, hint, explanation, items, goal, fixed, error]: Round) {
+  const common = { version: 1, hints: [hint], prompt }
+  function choice(choices: Option[], answerId: string, question = prompt) {
+    return {
+      ...common,
+      prompt: question,
+      kind: 'choice',
+      config: { choices },
+      solution: {
+        answerId,
+        explanation,
+        feedbackByChoiceId: Object.fromEntries(
+          choices.filter((o) => o.id !== answerId).map((o) => [o.id, error ?? hint]),
+        ),
+      },
+    }
+  }
+  const option = (id: string) => ({ id, label: names[id] })
+  if (kind === 'table' || kind === 'plan') {
+    const order = (goal as string[]).slice(kind === 'table' ? Number(fixed) : 0)
+    if (kind === 'plan' && items.length > 2) {
+      const orders = items.flatMap((a) =>
+        items
+          .filter((b) => b !== a)
+          .map((b) => ({ id: a + '-' + b, label: names[a] + ' → ' + names[b] })),
+      )
+      return choice(orders, order.join('-'))
+    }
+    const steps = items.filter((t) => order.includes(t)).map(option)
+    return {
+      ...common,
+      kind: 'ordering',
+      config: { steps },
+      solution: { mode: 'exact', order, explanation },
+    }
+  }
+  if (kind === 'probe')
+    return choice(
+      ['battery', 'light'].map(option),
+      'battery',
+      'O farol tem lâmpada, mas não acendeu. Qual peça falta para dar energia?',
+    )
+  if (kind === 'find') return choice(['book', 'tv'].map(option), 'tv')
+  if (kind === 'switch') {
+    return choice(
+      ['00', '10', '01', '11'].map((bits) => ({
+        id: 's' + bits,
+        label: items
+          .map((t, i) => names[t] + (bits[i] === '1' ? ' com energia' : ' sem energia'))
+          .join(' · '),
+      })),
+      's' + (fixed as number[]).join(''),
+    )
+  }
+  if (kind === 'sort') {
+    const pairs = goal as [string, number][]
+    const choices = ['0011', '0101', '0110', '1001', '1010', '1100'].map((bits) => ({
+      id: 's' + bits,
+      label: items
+        .map(
+          (box, i) =>
+            names[box] +
+            ': ' +
+            pairs
+              .filter((_, j) => bits[j] === String(i))
+              .map(([t]) => names[t])
+              .join(' e '),
+        )
+        .join(' · '),
+    }))
+    return choice(choices, 's' + pairs.map((p) => p[1]).join(''))
+  }
+  if (kind !== 'choice') throw Error(kind)
+  return choice(items.map(option), String(goal), String(fixed) + ' ' + prompt)
+}
+const manifest = ActivityManifestSchema.parse({
+  schemaVersion: 1,
+  kind: 'library',
+  sourceNamespace,
+  key,
+  contentVersion: 1,
+  library: {
+    slug: key,
+    title: 'Computação • Faísca • Básico',
+    description:
+      'Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.',
+    curriculumFramework: 'BNCC',
+  },
+  activities: games.map((game, i) => {
+    const criteria = game.steps.map((_, j) => 'rodada-' + (j + 1))
+    return {
+      sourceNamespace,
+      key: key + '-' + slugs[i],
+      contentVersion: 1,
+      content: {
+        title: game.t,
+        description: game.goal,
+        objectives: [{ key: 'jogar', observableResult: game.goal, criterionKeys: criteria }],
+        criteria: game.steps.map((step, j) => ({
+          key: criteria[j],
+          statement: step + '.',
+          verification: 'interactive_check',
+          scope: 'creator_action',
+          requiresAuthorialChange: false,
+          ruleRef: 'interactive-response-v1',
+        })),
+        skillsPracticed: ['planejar', 'testar'],
+        curricularReferences: game.code.split(' · ').map((code) => ({
+          framework: 'BNCC',
+          code,
+          sourceDocument:
+            'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
+          practice: 'playing',
+        })),
+        startingInstructions: game.home,
+        playtestProcedure: [],
+        homeGuide: null,
+        professionalGuide: null,
+        homeGuidance: [game.adult, game.see],
+        professionalGuidance: [game.goal, game.see, game.adult],
+        record: {
+          ageBand: 'faisca',
+          levels: { from: 0, to: 1 },
+          suggestedAges: { from: 5, to: 6 },
+          primaryArea: areas[i],
+          secondaryAreas: [],
+          learningArea: 'computacao',
+          pedagogicalClassifications: [
+            {
+              ageBand: 'faisca',
+              topic: 'Computação',
+              difficulty: { from: 'basic', to: 'basic' },
+              status: 'reviewed',
+              rationale: game.see,
+              objective: game.goal,
+              prerequisites: [
+                'Indicar uma figura por toque, fala ou gesto, com apoio se precisar.',
+              ],
+              supports: ['Instruções faladas, figuras grandes e mediação de um adulto.'],
+              rubricVersion: 1,
+            },
+          ],
+        },
+        variants: [
+          {
+            key: 'jogar',
+            title: 'Brincar nas ilhas',
+            modality: 'interactive',
+            interactionPolicy: { mode: 'mastery' },
+            audience: 'home',
+            devices: ['desktop', 'tablet', 'phone'],
+            format: 'solve',
+            authorialContribution: 'Experimentar, observar o resultado e rever a escolha.',
+            requiredChanges: [],
+            baseline: null,
+            solution: null,
+            estimatedMinutes: 6,
+            prerequisites: [],
+            supports: ['Figuras e voz do Zappy.'],
+            alternatives: ['Apontar e pedir que um adulto toque.'],
+            steps: game.rounds.map((row, j) => ({
+              key: criteria[j],
+              title: game.steps[j],
+              learnerDocument: null,
+              workspace: { kind: 'interactive', interaction: interaction(row as Round) },
+              criterionKeys: [criteria[j]],
+              assets: [],
+            })),
+          },
+        ],
+      },
+    }
+  }),
+})
+if (manifest.kind !== 'library') throw Error()
+for (const item of manifest.activities) {
+  const draft = materializeActivityManifestContent(item.content, () => randomUUID())
+  const { issues } = diagnoseActivityDraft(draft, manifest.library)
+  if (issues.length) throw Error(JSON.stringify(issues))
+}
+const save = (name: string, value: unknown) =>
+  writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
+save('basico', manifest)
+save('mapa-basico', {
+  biblioteca: key,
+  versao: 1,
+  paradas: games.map((a, i) => ({
+    numero: i + 1,
+    atividade: manifest.activities[i]?.key,
+    titulo: a.t,
+    ilha: Math.floor(i / 2) + 1,
+    desafio: i === 5,
+    bncc: a.code.split(' · '),
+    rodadas: a.steps,
+  })),
+})
