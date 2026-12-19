@@ -14,11 +14,31 @@ import {
   r2PresignPutUgc,
 } from '@sistemazero/member-shell/server/r2'
 import { cache } from 'react'
-import { causalIndexCursor, ownCreationIndex } from '@/lib/own-creation-index'
+import {
+  causalIndexCursor,
+  limitWithHidden,
+  ownCreationIndex,
+  withoutHiddenCreations,
+} from '@/lib/own-creation-index'
+import { hiddenCreationIds } from './hidden-creations'
 import { getSession } from './session'
 import { shell } from './shell-context'
 
+/**
+ * O índice das criações da conta, sem o que a criança tirou da galeria. Início, Criar, acervo e
+ * Mural leem por aqui; a galeria de cada ferramenta lê as marcas por conta própria.
+ */
 export const listOwnCreationIndex = cache(
+  async (tool: 'studio' | 'pinta' | 'molda', limit: number, cursor?: string) => {
+    const hidden = await hiddenCreationIds(tool)
+    return withoutHiddenCreations(
+      await readOwnCreationIndex(tool, limitWithHidden(limit, hidden), cursor),
+      hidden,
+    )
+  },
+)
+
+const readOwnCreationIndex = cache(
   async (tool: 'studio' | 'pinta' | 'molda', limit: number, cursor?: string) => {
     const causalCursor = tool === 'pinta' ? causalIndexCursor(cursor) : null
     const legacy = await shell.gateway.gatewayFetchReadonly(`/members/creations/${tool}`, {

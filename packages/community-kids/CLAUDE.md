@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+
+## Os jogos tirados somem do Início, do Criar e do acervo (19/12/2026)
+
+O "Tirar daqui" da galeria do Estúdio da Faísca grava uma marca (`studio_game_marks`), mas o Início,
+as duas grades do Criar, o acervo (`/api/plataforma/acervo/[tool]`) e o Mural ("Mostrar uma
+criação") liam o índice da conta direto, e o jogo tirado continuava lá. Agora todos passam pelo
+`listOwnCreationIndex` (`server/own-creation-index.ts`), que lê as marcas uma vez por pedido
+(`server/hidden-creations.ts`, `hiddenCreationIds`; só o Estúdio tem marcas, falha = nada
+escondido), pede a mais o número de tirados (`limitWithHidden`, teto 500) e os tira da página
+(`withoutHiddenCreations`, `lib/own-creation-index.ts`). A página não é cortada de volta ao
+`limit` (cortar perderia itens antes do cursor). Teste: `tests/own-creation-index-hidden.test.ts`.
 ## O menu na galeria das ferramentas da Faísca (18/12/2026)
 
 Decisão dela (canvas "Galeria do Estúdio da Faísca"): na Faísca, a galeria do Estúdio, do Pinta, do
