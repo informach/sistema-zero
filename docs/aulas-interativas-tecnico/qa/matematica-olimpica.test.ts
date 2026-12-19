@@ -7,6 +7,7 @@ import { ActivityPublicationContentSchema } from '../../../packages/core/src/act
 import { toLearnerActivityContent } from '../../../packages/core/src/activity-library/learner'
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
+import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../packages/core/src/age-bands'
 import { isLearningManifest } from '../../../packages/core/src/learning'
 import { comFacaVoceArquiteto } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto'
 import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-construtor'
@@ -117,7 +118,14 @@ test('matemática: os nove cursos têm todas as aulas em manifestos nativos', ()
 test('matemática: toda etapa publicada encontra atividades de sua própria faixa', () => {
   const staging = read(resolve(common, 'producao/catalogo-staging.json'))
   const libraries = new Map<string, any>(staging.libraries.map((l: any) => [l.slug, l]))
-  let adapted = 0
+  const adapted: string[] = []
+  const adult: string[] = []
+  const routes = read(
+    resolve(common, '../realizador/matematica-olimpica/simulados/percursos.json'),
+  ) as { atividadeNativa: string; questoes: number; discursivo: boolean }[]
+  expect(routes).toHaveLength(6)
+  expect(new Set(routes.map((route) => route.atividadeNativa)).size).toBe(6)
+  expect(routes.reduce((n, route) => n + route.questoes, 0)).toBe(92)
   for (const track of staging.tracks) {
     for (const item of track.items.filter((i: any) => i.kind === 'library')) {
       const library = libraries.get(item.slug)!
@@ -125,11 +133,29 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
       for (const file of library.files) {
         const manifest = parseActivityManifestJson(readFileSync(resolve(root, file), 'utf8'))
         if (manifest.kind !== 'library') throw Error('Etapa sem biblioteca')
-        expect(manifest.activities.some((a) => a.content.record.ageBand === track.ageBand)).toBe(
+        expect(manifest.activities.every((a) => a.content.record.ageBand === track.ageBand)).toBe(
           true,
         )
+        if (library.kind === 'simulados' && track.ageBand === 'realizador') {
+          expect(manifest.activities).toHaveLength(1)
+          const activity = manifest.activities[0]!
+          const route = routes.find((r) => r.atividadeNativa === activity.key)
+          if (!route) throw Error(`Simulado fora do percurso: ${activity.key}`)
+          adult.push(activity.key)
+          expect(activity.content.record.suggestedAges).toBeNull()
+          expect(activity.content.learning?.sourceKey).toBe(activity.key)
+          expect(activity.content.variants).toHaveLength(1)
+          expect(activity.content.variants[0]!.steps).toHaveLength(
+            route.questoes * (route.discursivo ? 3 : 1),
+          )
+        }
         if (!file.includes('/adaptado-')) continue
-        adapted++
+        adapted.push(item.slug)
+        const definition = AGE_BAND_DEFINITIONS[AgeBandSchema.parse(track.ageBand)]
+        expect(manifest.activities[0]!.content.record.suggestedAges).toEqual({
+          from: definition.minAge,
+          to: definition.maxAge,
+        })
         const match = /\/adaptado-([\w-]+)(\.v2)?\.json$/.exec(file)
         if (!match?.[1]) throw Error(`Nome de adaptação inválido: ${file}`)
         const examId = match[1]
@@ -184,11 +210,15 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
         }
         expect(activity.key).not.toBe(original.activities[0].key)
         expect(activity.content.learning?.sourceKey).toBe(activity.key)
-        if (track.ageBand === 'realizador') expect(activity.content.record.suggestedAges).toBeNull()
       }
     }
   }
-  expect(adapted).toBe(19)
+  expect(adapted.sort()).toEqual([
+    'avaliacao-canguru-b-inventor',
+    'avaliacao-canguru-e-construtor',
+    'avaliacao-canguru-p-explorador',
+  ])
+  expect(adult.sort()).toEqual(routes.map((route) => route.atividadeNativa).sort())
 })
 
 test('faísca: cada aula tem o "Faça você" do catálogo e nenhuma pergunta de múltipla escolha', () => {
