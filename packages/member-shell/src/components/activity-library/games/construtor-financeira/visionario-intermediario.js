@@ -1,5 +1,5 @@
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
-import practice from './visionario-pratica.json'
+import defaultPractice from './visionario-pratica.json'
 export const stylesVI = `.endActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}#play .endActions button{font-size:15px;padding:7px;min-height:45px;width:100%;margin:0}#work .goods .goodsRemove{padding:0;background:none;border:0;box-shadow:none;min-width:0;min-height:0}#work .goods .goodsRemove:hover{transform:translateY(-3px)}
 #library.vision .viWarn{background:#fff0d6!important;color:#8a3300!important}
 #previewNote{overflow-wrap:anywhere}
@@ -265,7 +265,7 @@ export function experimentVI(n, experiments, other) {
     }[n] || experiments[n]
   )
 }
-export function chartVi(n, v, other) {
+export function chartVi(n, v, other, cash = 270) {
   const money = M
   let rows, tip
   if (other && [1, 19].includes(n)) return ''
@@ -279,8 +279,8 @@ export function chartVi(n, v, other) {
       break
     case 4:
       rows = [
-        ['Hoje', 270],
-        ['Amanhã', 270 + v],
+        ['Hoje', cash],
+        ['Amanhã', cash + v],
       ]
       break
     case 5:
@@ -453,6 +453,10 @@ export function chartVi(n, v, other) {
 
 // As propostas e textos livres ficam na aba do estudante, separados das respostas avaliadas.
 export function mountNotebook({
+  practice = defaultPractice,
+  mountStudy,
+  current,
+  menu,
   $,
   btn,
   pic,
@@ -469,18 +473,38 @@ export function mountNotebook({
   speak,
   notice,
 }) {
+  const adult = !!mountStudy
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const safeKey = (k) => /^(?:[1-9]|[12]\d|3\d|4[0-8])-[012]$/.test(k)
   const same = (a, b) => a.join() === b.join()
   const range3 = [0, 1, 2]
-  const storage = host.projectKey ? 'zero.visionario.intermediario.' + host.projectKey : null
+  const storage = host.projectKey
+    ? (adult ? 'zero.realizador.intermediario.' : 'zero.visionario.intermediario.') +
+      host.projectKey
+    : null
   let localOK = !!storage
   const book = { entries: {}, done: progress.done, draft: progress.draft }
   if (storage)
     try {
       const data = JSON.parse(sessionStorage.getItem(storage) || '{}')
       book.fair = data.fair
+      if (adult) {
+        if (Number.isInteger(data.route) && data.route >= 0 && data.route < 4)
+          book.route = data.route
+        // A tentativa traz só a atividade aberta. O mapa recompõe a lista a partir do servidor.
+        if (host.screen === 'attempt' && Array.isArray(data.completed))
+          for (const k of data.completed)
+            if (typeof k === 'string' && safeKey(k) && !k.startsWith(host.game + '-'))
+              book.done[k] = 1
+        book.returnGoal = data.returnGoal === true
+        if (Number.isInteger(data.reviewAt)) book.reviewAt = data.reviewAt
+        book.practice = Object.fromEntries(
+          Object.entries(data.practice || {}).filter(
+            ([k, v]) => /^(r[0-9]{1,2}|[0-9]{1,2}-[01])$/.test(k) && v && typeof v === 'object',
+          ),
+        )
+      }
       for (const [k, e] of Object.entries(data.entries || {})) {
         if (!safeKey(k) || !e) continue
         book.entries[k] = copy(e)
@@ -491,6 +515,13 @@ export function mountNotebook({
   function copy(e) {
     const text = (t) => (typeof t === 'string' ? t.slice(0, 700) : '')
     return {
+      ...(adult
+        ? {
+            pairs: [0, 1].map((i) =>
+              Array.isArray(e.pairs?.[i]) ? e.pairs[i].slice(-2).map(text) : [],
+            ),
+          }
+        : {}),
       text: text(e.text),
       alternateText: text(e.alternateText),
       tests: Array.isArray(e.tests) ? e.tests.slice(-2).map(text) : [],
@@ -505,7 +536,18 @@ export function mountNotebook({
   function persist() {
     if (!storage) return
     try {
-      sessionStorage.setItem(storage, JSON.stringify({ entries: book.entries, fair: book.fair }))
+      sessionStorage.setItem(
+        storage,
+        JSON.stringify({
+          entries: book.entries,
+          fair: book.fair,
+          completed: adult ? Object.keys(book.done) : undefined,
+          route: book.route,
+          returnGoal: book.returnGoal,
+          practice: book.practice,
+          reviewAt: book.reviewAt,
+        }),
+      )
       localOK = true
     } catch {
       localOK = false
@@ -544,7 +586,7 @@ export function mountNotebook({
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   function finder() {
     const macro = (i) =>
-      [23, 24, 38, 39, 40].includes(i)
+      [23, 24, 38, 39, 40].includes(i) || (adult && i === 48)
         ? 3
         : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46, 48].includes(
               i,
@@ -576,6 +618,7 @@ export function mountNotebook({
             original,
             skill,
             ...games[idx].words,
+            ...(study?.questions(id) ?? []),
             ...games[idx].rounds.flatMap((t) => [t.q, t.ask, ...(t.proof || [])]),
           ].join(' '),
         )
@@ -625,7 +668,9 @@ export function mountNotebook({
     ['Preço por livro', 7, 12, 1],
     ['Procura prevista', 30, 80, 5],
   ]
-  const types = ['Grêmio estudantil', 'Equipe da gráfica', 'Conselho da escola']
+  const types = adult
+    ? ['Coletivo editorial', 'Equipe da gráfica', 'Associação do bairro']
+    : ['Grêmio estudantil', 'Equipe da gráfica', 'Conselho da escola']
   const baseVI = [40, 10, 50]
   const vInfo = (t) => '<div class="vTip">' + t + '</div>'
   function getFair() {
@@ -728,6 +773,11 @@ export function mountNotebook({
     $('vSaved').innerHTML = f.tests.length
       ? f.tests.map(labelV).join('<br>')
       : 'Guarde duas propostas diferentes para preparar o parecer.'
+    if (adult)
+      knobs.forEach(([, lo, hi], i) => {
+        vd.querySelector('[data-do="knobRI:' + i + ':-1"]').disabled = f.params[i] <= lo
+        vd.querySelector('[data-do="knobRI:' + i + ':1"]').disabled = f.params[i] >= hi
+      })
     const sameAs = f.tests.findIndex((t) => same(t, f.params))
     const button = vd.querySelector('[data-do=saveV]')
     button.disabled = sameAs !== -1
@@ -756,6 +806,9 @@ export function mountNotebook({
       scope,
       e.guess ? 'Minha previsão · ' + forecasts[j - 1][0] + ' ' + forecasts[j - 1][e.guess] : '',
       ...(e.tests || []),
+      ...(e.pairs ?? []).map((lines, i) =>
+        lines.length ? withContext(lines.join('\n'), !!i) : '',
+      ),
       withContext(e.previousCase, e.previousOn),
       withContext(e.savedCase, e.savedOn),
       withContext(e.text, false),
@@ -803,20 +856,34 @@ export function mountNotebook({
   }
   function project(step = 0) {
     const f = getFair()
-    const intro = `<div class="vHead">${pic('book')}<div><small>MEU PROJETO · FEIRA DA ESCOLA</small><h2 tabindex="-1">Quantos livros imprimir?</h2></div>${btn('speakProject:' + step, ico('Volume2'), 'cross', title('Ouvir instrução'))}${xclose()}</div>
+    if (adult) {
+      f.step = step
+      persist()
+    }
+    const intro = `<div class="vHead">${pic('book')}<div><small>MEU PROJETO · ${adult ? 'FEIRA DO BAIRRO' : 'FEIRA DA ESCOLA'}</small><h2 tabindex="-1">Quantos livros imprimir?</h2></div>${btn('speakProject:' + step, ico('Volume2'), 'cross', title('Ouvir instrução'))}${xclose()}</div>
  <div class="vSteps" role="group" aria-label="Etapas do projeto">${['Simular', 'Comparar', 'Comunicar'].map((a, i) => btn('sheet:' + i, i + 1 + ' · ' + a, step === i ? 'primary' : '', pr(step === i) + (i === 2 && f.tests.length < 2 ? ' disabled title="Guarde duas propostas antes de comunicar"' : ''))).join('')}</div>`
     if (!step) {
       vOpen(
         'project',
-        'Feira da escola',
+        adult ? 'Feira do bairro' : 'Feira da escola',
         intro +
-          `<p class="vPrompt">A turma vai vender uma coletânea de contos. Há <b>R$ 390</b> para imprimir. Cada livro deve custar até <b>R$ 10</b> ao leitor. A meta é sobrar <b>R$ 100</b> após os custos.</p>
- <div class="vGrid"><section class="vControls">${knobs.map(([l, a, b, d], i) => `<label>${l}<output id="vOut${i}" for="knob${i}"></output><input type="range" id="knob${i}" min="${a}" max="${b}" step="${d}" value="${f.params[i]}"></label>`).join('')}<div id="liveBalanceV"></div><div class="related">A gráfica cobra R$ 60 de preparação e R$ 6 por livro. A partir de 60, <b>todos</b> saem por R$ 4,50 cada. ${btn('presetVI', 'Testar 60 livros ' + ico('ArrowRight'), 'textBtn')}</div></section>
+          `<p class="vPrompt">A ${adult ? 'equipe' : 'turma'} vai vender uma coletânea de contos. Há <b>R$ 390</b> para imprimir. Cada livro deve custar até <b>R$ 10</b> ao leitor. A meta é sobrar <b>R$ 100</b> após os custos.</p>
+ <div class="vGrid"><section class="vControls">${knobs
+   .map(([l, a, b, d], i) =>
+     adult
+       ? `<div class="vKnob"><label for="knob${i}">${l}<output id="vOut${i}" for="knob${i}"></output></label><div class="adjustRI">${btn('knobRI:' + i + ':-1', ico('Minus'), '', title('Diminuir ' + l.toLowerCase()))}<input type="range" id="knob${i}" aria-label="${l}" min="${a}" max="${b}" step="${d}" value="${f.params[i]}">${btn('knobRI:' + i + ':1', ico('Plus'), '', title('Aumentar ' + l.toLowerCase()))}</div></div>
+`
+       : `<label>${l}<output id="vOut${i}" for="knob${i}"></output><input type="range" id="knob${i}" min="${a}" max="${b}" step="${d}" value="${f.params[i]}"></label>`,
+   )
+   .join(
+     '',
+   )}<div id="liveBalanceV"></div><div class="related">A gráfica cobra R$ 60 de preparação e R$ 6 por livro. A partir de 60, <b>todos</b> saem por R$ 4,50 cada. ${btn('presetVI', 'Testar 60 livros ' + ico('ArrowRight'), 'textBtn')}</div></section>
  <section class="vSheet"><h3>Planilha da feira</h3><div id="vLedger"></div><div class="vGauge" aria-hidden="true"><span>Receita</span><div><i></i></div><span>Custos</span><div><i></i></div></div><div id="vStatus" role="status"></div></section></div>
  <div class="vFoot">${btn('initialV', ico('RotateCcw') + ' Valores iniciais', '')}${btn('saveV', 'Guardar proposta', 'primary')}${btn('sheet:1', 'Comparar ' + ico('ArrowRight'), '')}</div><div class="fairBottom"><small id="vSaved" role="status"></small>${btn('clearVI', 'Reiniciar projeto', 'textBtn')}</div>`,
       )
       knobs.forEach((_x, i) => {
         $('knob' + i).oninput = () => {
+          if (adult) silence()
           f.params[i] = +$('knob' + i).value
           persist()
           drawV()
@@ -826,16 +893,17 @@ export function mountNotebook({
     } else if (step === 1) {
       const views = f.tests.map((v, i) => {
         const a = calcV(v)
-        return `<div class="vTest"><h3>Proposta ${'AB'[i]}</h3><p>${v[0]} livros a ${M(v[1])} · procura de ${v[2]}</p><p>Custo inicial de ${M(a.cost)} · saldo de ${M(a.net)}</p><strong id="after${i}"></strong><small id="stocks${i}"></small><div class="lossV" aria-hidden="true"><i></i></div><small id="req${i}"></small><div class="vTip" role="status" id="stress${i}"></div><div class="planVI">${btn('restoreV:' + i, 'Ajustar ' + 'AB'[i], '') + (!a.issues.length && v[2] - a.min <= 25 ? btn('limitTest:' + i, 'Testar limite ' + 'AB'[i], '', title('Simular a maior queda permitida na proposta ' + 'AB'[i])) : '')}</div></div>`
+        return `<div class="vTest"><h3>Proposta ${'AB'[i]}</h3><p>${v[0]} livros a ${M(v[1])} · procura de ${v[2]}</p><p>Custo inicial de ${M(a.cost)} · saldo de ${M(a.net)}</p><strong id="after${i}"></strong><small id="stocks${i}"></small><div class="lossV" aria-hidden="true"><i></i></div><small id="req${i}"></small><div class="vTip" role="status" id="stress${i}"></div><div class="planVI">${btn('restoreV:' + i, 'Ajustar ' + 'AB'[i], '') + (!a.issues.length && v[2] - a.min <= 25 ? btn('limitTest:' + i, 'Testar limite ' + 'AB'[i], '', title('Testar limite ' + 'AB'[i] + ' · Simular a maior queda permitida')) : '')}</div></div>`
       })
       vOpen(
         'project',
         'Comparar propostas',
         intro +
-          `<p class="vPrompt">O limite de impressão é R$ 390 e o preço máximo é R$ 10. Que proposta ainda deixa R$ 100 se a procura cair?</p>${views.length ? '<div class="lossRow"><label for="loss">Queda na procura</label><div class="lossAdjust">' + btn('lossVI:-1', ico('Minus'), '', title('Diminuir a queda em uma pessoa')) + '<input id="loss" type="range" min="0" max="25" step="1" value="' + f.lost + '">' + btn('lossVI:1', ico('Plus'), '', title('Aumentar a queda em uma pessoa')) + '</div><output for="loss" id="lostAmount"></output><strong id="lossLabel" role="status"></strong></div>' : ''}<div class="vGrid">${views.join('')}${views.length < 2 ? '<div class="vTest blank">' + pic('graph') + '<b>' + (!views.length ? 'Guarde duas propostas.' : 'Mude um dado e guarde outra proposta.') + '</b>' + btn('sheet:0', 'Voltar à simulação', 'primary') + '</div>' : ''}</div>${views.length === 2 ? '<div id="deltaVI" class="vTip" role="status"></div>' : ''}<div class="vFoot">${btn('sheet:0', 'Voltar à planilha', '')}${views.length === 2 ? btn('sheet:2', 'Escrever parecer ' + ico('ArrowRight'), 'primary') : ''}</div>`,
+          `<p class="vPrompt">O limite de impressão é R$ 390 e o preço máximo é R$ 10. Que proposta ainda deixa R$ 100 se a procura cair?</p>${views.length ? '<div class="lossRow"><label for="loss">Queda na procura</label><div class="lossAdjust">' + btn('lossVI:-1', ico('Minus'), '', title('Diminuir a queda em uma pessoa')) + '<input id="loss" type="range" min="0" max="25" step="1" value="' + f.lost + '">' + btn('lossVI:1', ico('Plus'), '', title('Aumentar a queda em uma pessoa')) + '</div><output for="loss" id="lostAmount"></output><strong id="lossLabel" role="status"></strong></div>' : ''}<div class="vGrid">${views.join('')}${views.length < 2 ? '<div class="vTest blank">' + pic('graph') + '<b>' + (!views.length ? 'Guarde duas propostas.' : 'Mude um dado e guarde outra proposta.') + '</b>' + btn('sheet:0', 'Voltar à simulação', 'primary') + '</div>' : ''}</div>${views.length === 2 ? '<div id="deltaVI" class="vTip" role="status"></div>' : ''}<div class="vFoot">${btn('sheet:0', 'Voltar à planilha', '')}${views.length === 2 ? (adult ? btn('csvRI', 'Baixar planilha') : '') + btn('sheet:2', 'Escrever parecer ' + ico('ArrowRight'), 'primary') : ''}</div>`,
       )
       if (!views.length) return
-      const input = $('loss')
+      const input = $('loss'),
+        updateCurve = f.tests.length === 2 ? study?.demandCurve(f) : null
       function stress() {
         fairOverview(f)
         vd.querySelector('[data-do="lossVI:-1"]').disabled = !f.lost
@@ -861,10 +929,12 @@ export function mountNotebook({
           $('stress' + j).classList.toggle('viWarn', !!a.issues.length)
         })
         if ($('deltaVI')) $('deltaVI').textContent = compareV(f)
+        updateCurve?.()
       }
       input.oninput = () => {
+        if (adult) silence()
+        if (f.lost !== +input.value) f.final = false
         f.lost = +input.value
-        f.final = false
         stress()
         persist()
       }
@@ -874,12 +944,12 @@ export function mountNotebook({
       const notes = recordKeys().map((k) => [k, book.entries[k]])
       vOpen(
         'project',
-        'Parecer para a escola',
+        adult ? 'Parecer para o coletivo' : 'Parecer para a escola',
         intro +
           `<div class="vChoose"><label>Para quem?<select id="recV">${types.map((a, i) => '<option value="' + i + '">' + a + '</option>').join('')}</select></label><label>Qual proposta defender?<select id="selV"><option value="0">Proposta A</option><option value="1">Proposta B</option></select></label></div><div id="vProof"></div>
  <label class="vWriting">Meu parecer<textarea maxlength="750" rows="3" id="textV" placeholder="Recomendo… A outra proposta… Se a procura cair… Eu mudaria de plano se…"></textarea></label>
  ${notes.length ? '<label>Incluir registro do caderno<select id="srcVI"><option value="">Sem anexo</option>' + notes.map(([k, e]) => '<option value="' + k + '">' + proofV(e, k).split('\n')[0] + '</option>').join('') + '</select></label><details id="previewNote"></details>' : '<small>Registre um teste no caderno de uma atividade para poder anexá-lo aqui.</small>'}
- <small>Use dados fictícios. Você também pode apresentar oralmente. O arquivo não é enviado à escola.</small>
+ <small>Use dados fictícios. Você também pode apresentar oralmente. ${adult ? 'O arquivo fica no seu dispositivo.' : 'O arquivo não é enviado à escola.'}</small>
  <div class="vFoot">${btn('sheet:1', 'Rever propostas', '')}${btn('reviewV', 'Conferir plano', 'primary')}${btn('docV', 'Salvar parecer (.txt)', '')}</div><div id="vCheck" role="status"></div>`,
       )
       $('recV').value = f.recipient
@@ -891,7 +961,9 @@ export function mountNotebook({
           safeV(noteV(f)) +
             '<br><b>' +
             [
-              'Como equilibrar acesso ao livro e sobra para o grêmio?',
+              adult
+                ? 'Como equilibrar acesso ao livro e sobra para o coletivo?'
+                : 'Como equilibrar acesso ao livro e sobra para o grêmio?',
               'Qual tiragem confirmar e que dado conferir antes de imprimir?',
               'Qual é o risco para o caixa se a procura cair?',
             ][f.recipient] +
@@ -905,7 +977,7 @@ export function mountNotebook({
         }
         $('vCheck').classList.remove('viWarn')
         $('vCheck').textContent = f.final
-          ? 'Plano conferido. Discuta com a turma se as evidências sustentam a conclusão.'
+          ? 'Plano conferido. Discuta com a equipe se as evidências sustentam a conclusão.'
           : f.text
             ? localOK
               ? 'Rascunho salvo nesta aba.'
@@ -928,8 +1000,17 @@ export function mountNotebook({
   }
 
   function projectAction(str) {
+    if (study?.actRI(str)) return true
     const [k, arg] = str.split(':'),
       i = +arg
+    if (adult && k === 'knobRI') {
+      const el = $('knob' + i)
+      if (+str.split(':')[2] > 0) el.stepUp()
+      else el.stepDown()
+      el.oninput()
+      if (+el.value === +el.max || +el.value === +el.min) el.focus({ preventScroll: true })
+      return true
+    }
     if (k === 'limitTest') {
       const f = getFair(),
         v = f.tests[i],
@@ -1014,8 +1095,32 @@ export function mountNotebook({
       speak(i === 0 ? [readings[0], readings[3]] : i === 1 ? viSounds[0] : readings[i])
       return true
     }
-    if (k === 'projects') project()
-    if (k === 'sheet') project(i)
+    if (k === 'projects')
+      project(
+        adult && ((f.step === 1 && f.tests.length) || (f.step === 2 && f.tests.length === 2))
+          ? f.step
+          : 0,
+      )
+    if (k === 'sheet') {
+      if (
+        adult &&
+        i > 0 &&
+        f.tests.length &&
+        !f.tests.some((t) => same(t, f.params)) &&
+        $('vSaved')
+      ) {
+        $('vSaved').innerHTML =
+          'Guarde a alteração ou retome uma proposta antes de comparar.' +
+          f.tests.map((v, j) => btn('restoreV:' + j, labelV(v, j))).join(' ')
+        $('vSaved').scrollIntoView({ block: 'nearest' })
+        return true
+      }
+      project(i)
+    }
+    if (adult && (k === 'saveV' || k === 'replaceVI') && f.tests.some((t) => same(t, f.params))) {
+      drawV()
+      return true
+    }
     if (k === 'initialV' || k === 'presetVI') {
       if (k === 'initialV') f.params = baseVI.slice()
       else f.params[0] = 60
@@ -1084,6 +1189,7 @@ export function mountNotebook({
           e.text?.trim() ||
           e.alternateText?.trim() ||
           e.tests?.length ||
+          e.pairs?.some((row) => row.length) ||
           e.savedCase ||
           e.guess ||
           e.audit?.some(Boolean)
@@ -1108,6 +1214,7 @@ export function mountNotebook({
              desc =
                e.text?.trim() ||
                e.alternateText?.trim() ||
+               e.pairs?.flat().at(-1) ||
                e.savedCase ||
                e.tests?.at(-1) ||
                (e.guess
@@ -1134,14 +1241,16 @@ export function mountNotebook({
        '</section>'
      : ''
 }
- <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto')}</div>`,
+ <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'map' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
     )
   }
   function totalVI() {
     saveTextVI(
       'caderno-visionario-intermediario',
       [
-        'Educação Financeira · Visionário · Intermediário',
+        adult
+          ? 'Educação Financeira · Realizador · Intermediário'
+          : 'Educação Financeira · Visionário · Intermediário',
         ...recordKeys().map((k) => proofV(book.entries[k], k)),
       ].join('\n\n'),
     )
@@ -1202,7 +1311,33 @@ export function mountNotebook({
     ].join('\n\n')
   }
 
+  const study = mountStudy?.({
+    $,
+    btn,
+    pic,
+    ico,
+    title,
+    pr,
+    games,
+    book,
+    count,
+    open,
+    speak,
+    silence,
+    vOpen,
+    xclose,
+    cleanV,
+    safeV,
+    persist,
+    saveTextVI,
+    getFair,
+    calcV,
+    localOK: () => localOK,
+    menu,
+    current,
+  })
   return {
+    study,
     projectAction,
     sync,
     read: (k) => book.entries[k],

@@ -41,6 +41,7 @@ const games = new Map([
   ['educacao-financeira-visionario-intermediario', 48],
   ['educacao-financeira-visionario-avancado', 48],
   ['educacao-financeira-realizador-basico', 48],
+  ['educacao-financeira-realizador-intermediario', 48],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -114,7 +115,7 @@ for (const library of catalog.libraries) {
           assert.equal(
             library.slug,
             config.mechanic === 'fin_realizador'
-              ? 'educacao-financeira-realizador-basico'
+              ? 'educacao-financeira-realizador-' + (config.tier ?? 'basico')
               : config.mechanic === 'fin_visionario'
                 ? 'educacao-financeira-visionario-' + (config.tier ?? 'basico')
                 : 'educacao-financeira-arquiteto-' + (config.tier ?? 'basico'),

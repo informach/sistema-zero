@@ -79,7 +79,7 @@ async function openGame(library: string, item: Item) {
   const edition = financeTier(item.title)
   if (
     edition?.startsWith('arquiteto') ||
-    edition === 'realizador' ||
+    edition?.startsWith('realizador') ||
     edition === 'visionario-avancado'
   ) {
     const completed = attempts.find(

@@ -198,6 +198,7 @@ function calculate(n, m, v, s) {
 /** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
 export function mountFinance(element, host) {
   const investigation =
+    host.tier === 'realizador-intermediario' ||
     host.tier === 'visionario-avancado' ||
     host.tier === 'visionario-intermediario' ||
     host.tier === 'arquiteto-intermediario' ||

@@ -147,3 +147,11 @@ bun test packages/core/tests/activity-games-realizador.test.ts packages/communit
 Após o deploy de Members, Admin e Kids em staging, confira a prévia autenticada da versão 3 para `educacao-financeira-realizador-basico`. Verifique conflitos, chaves e objetivos antes de publicar as 48 revisões. Valide no Kids com um perfil da faixa e confira se tentativas anteriores continuam acessíveis nas revisões de origem.
 
 Confira as 144 estrelas em Explorar, Comparar e Argumentar. Na atividade 1, teste a mudança do kit para R$ 35 e registre o resultado antes de justificar. Na 13, compare o anúncio com o comunicado do Copom. Valide a retomada do percurso por objetivo, as 20 questões de revisão e o efeito do atraso da entrada extra nos dois planos do projeto. O servidor corrige as estrelas, incluindo a evidência da terceira. O texto livre, o projeto e a prática extra ficam na sessão da aba, separados por perfil e biblioteca.
+
+### Realizador · Educação financeira intermediária
+
+A versão 3 usa `educacao-financeira-realizador-intermediario-jogos-03.biblioteca.json` em `realizador/educacao-financeira/nativo`. As duas partes anteriores continuam como fontes para as 48 chaves, objetivos e competências. O comando de geração do básico, sem `--check`, recompõe os dois níveis e os roteiros de voz. Execute os três comandos de verificação acima.
+
+Em staging, após o deploy dos serviços, confira a prévia autenticada somente desse manifesto. Verifique o slug, as 48 atualizações e os conflitos antes de publicar. Preserve as tentativas anteriores. No Kids, abra Caixa em movimento e confira R$ 765 e R$ 780. Na terceira estrela, registre os dois movimentos antes de justificar. Os dois registros são identificados pelos bits 1 e 2 de `investigation`. O cenário extra é prática, sem nova estrela.
+
+No projeto, compare 40 e 60 livros a R$ 10 com previsão de 50 compradores. Simule sete desistências para obter o empate em R$ 100. Teste oito e verifique que só a tiragem de 40 mantém a meta. Confira também a busca das 84 questões, os seis laboratórios e a revisão de 20. Textos livres e projeto ficam na aba, isolados por participante e biblioteca.

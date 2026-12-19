@@ -13,7 +13,7 @@ export const mil = (x) => (x ? M(x) + ' mil' : M(0))
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
-function calculate(n, r, x, y, vision = false) {
+function calculate(n, r, x, y, vision = false, opening = undefined) {
   const two = (a, b) => (r ? b : a)
   const data = (out, caption, name, a, label, b, fmt = M, extra = []) => [
     out,
@@ -50,7 +50,7 @@ function calculate(n, r, x, y, vision = false) {
       )
     }
     case 4: {
-      const init = vision ? two(1020, 1040) : two(520, 540)
+      const init = opening ?? (vision ? two(1020, 1040) : two(520, 540))
       return data(
         'Saldo · ' + M(init + y - x),
         M(init) + ' − ' + M(x) + ' + ' + M(y),
@@ -342,7 +342,10 @@ export function model(scene, n, r, simulate = calculate, vision = false) {
   if (scene.kind === 'link') return { ...scene }
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
-  const read = (s) => (vision ? calculate(n, r, ...values(s), true) : simulate(n, r, ...values(s)))
+  const read = (s) =>
+    vision
+      ? calculate(n, r, ...values(s), true, scene.visual.opening)
+      : simulate(n, r, ...values(s))
   const advanced = simulate !== calculate
   const comparison = n === 44
   const advancedSeries = (x, j) =>
