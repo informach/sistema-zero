@@ -6,9 +6,9 @@ São seis cursos infantojuvenis e três cursos para o público adulto: estudante
 
 As aulas serão todas em vídeo. Os arquivos `.roteiro.md` e `.elevenlabs.txt` têm falas integrais para produção; não são aulas em texto do aluno. As nove apostilas em Word e PDF são consulta opcional, diagramadas conforme o caderno visual do repositório.
 
-As 21 bibliotecas contêm 1.524 questões e passos escritos, com soluções em arquivos separados. Os dois papéis adultos têm outros 72 estudos de caso. As 120 atividades experimentais especificadas têm 240 casos e seis motores funcionais numa prévia local. Há cinco simulados completos e desafio Faísca. OLITEF aparece na referência interna; o nome amigável é Educação financeira.
+As 21 bibliotecas de autoria dos sete perfis de aluno contêm 1.524 questões e passos escritos, com soluções em arquivos separados. Os dois papéis adultos têm outros 72 estudos de caso. As 120 atividades experimentais especificadas têm 240 casos e seis motores funcionais numa prévia local. O catálogo nativo inclui seis avaliações e o desafio da Faísca. OLITEF aparece na referência interna; o nome amigável é Educação financeira.
 
-O portal reúne os arquivos para consulta e produção da equipe. O cadastro e a publicação em staging estão registrados no [recibo de conferência](revisao/RECIBO-STAGING.md). As gravações, a edição, a escuta e o ensaio com estudantes continuam pendentes.
+O portal reúne os arquivos para consulta e produção da equipe. O [recibo de 13/12/2026](revisao/RECIBO-STAGING.md) documenta o lote daquela data. Para homologar outras revisões, confira os [manifestos vigentes](_producao/catalogo-nativo.json), o [procedimento de publicação](_producao/REPRODUCAO.md) e a [conferência por faixa de 19/12](../../qa/2026-12-19-catalogos-kids-familia.md). As gravações, a edição, a escuta e o ensaio com estudantes continuam pendentes.
 
 Os Anos Iniciais incluem a estrutura e os macrotemas confirmados de 2027; o detalhamento dos microtemas é uma adaptação pedagógica, pois não foi localizado um caderno oficial público específico na consulta registrada. O objetivo de domínio completo orienta o treino, sem garantia de pontuação na prova.
 
