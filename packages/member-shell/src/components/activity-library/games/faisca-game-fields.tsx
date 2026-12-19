@@ -81,7 +81,7 @@ export function FaiscaGameFields({
         tier={
           config.mechanic === 'fin_visionario'
             ? config.tier
-              ? 'visionario-intermediario'
+              ? `visionario-${config.tier}`
               : 'visionario'
             : config.mechanic === 'fin_arquiteto'
               ? config.tier

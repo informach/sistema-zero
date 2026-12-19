@@ -2,6 +2,7 @@ import { z } from 'zod'
 import advanced from './arquiteto-avancado-cenas.json'
 import data from './arquiteto-cenas.json'
 import intermediate from './arquiteto-intermediario-cenas.json'
+import visionAdv from './visionario-avancado-cenas.json'
 import vision from './visionario-cenas.json'
 import visionMid from './visionario-intermediario-cenas.json'
 
@@ -37,10 +38,13 @@ type ArquitetoActivity = {
   }[]
 }
 // O Visionário usa as mesmas regras de montagem, com cenas e correção próprias.
+export const visionarioAdvancedGames: ArquitetoActivity[] = visionAdv
 export const visionarioIntermediateGames: ArquitetoActivity[] = visionMid
 export const visionarioGames: ArquitetoActivity[] = vision
-export const visionarioTitle = (title: string, tier?: 'intermediario') =>
-  title + ' · Finanças do Visionário · ' + (tier ? 'Intermediário' : 'Básico')
+export const visionarioTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
+  title +
+  ' · Finanças do Visionário · ' +
+  (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const arquitetoGames: ArquitetoActivity[] = data
 export const arquitetoIntermediateGames: ArquitetoActivity[] = intermediate
 export const arquitetoAdvancedGames: ArquitetoActivity[] = advanced
@@ -50,9 +54,11 @@ export const arquitetoTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
   (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const arquitetoCollection = (c: FinanceConfig) =>
   c.mechanic === 'fin_visionario'
-    ? c.tier
-      ? visionarioIntermediateGames
-      : visionarioGames
+    ? c.tier === 'avancado'
+      ? visionarioAdvancedGames
+      : c.tier
+        ? visionarioIntermediateGames
+        : visionarioGames
     : c.tier === 'avancado'
       ? arquitetoAdvancedGames
       : c.tier
@@ -105,13 +111,18 @@ export const visionarioConfig = arquitetoConfig
   .extend({
     mechanic: visionMechanic,
     game: z.number().int().min(1).max(vision.length),
-    tier: z.literal('intermediario').optional(),
+    tier: arquitetoConfig.unwrap().shape.tier,
   })
   .readonly()
-export const visionarioPlay = arquitetoPlay.unwrap().extend({ mechanic: visionMechanic }).readonly()
+// Na terceira estrela, o índice representa o ponto testado ou o par condição/fonte.
+const investigation = z.number().int().min(0).max(12).optional()
+export const visionarioPlay = arquitetoPlay
+  .unwrap()
+  .extend({ mechanic: visionMechanic, investigation })
+  .readonly()
 export const visionarioSolution = arquitetoSolution
   .unwrap()
-  .extend({ mechanic: visionMechanic })
+  .extend({ mechanic: visionMechanic, investigation })
   .readonly()
 export type VisionarioPlay = z.infer<typeof visionarioPlay>
 export type FinanceConfig = ArquitetoConfig | z.infer<typeof visionarioConfig>
@@ -145,6 +156,9 @@ export function arquitetoBoard(c: FinanceConfig, p: FinanceMove) {
   const valid =
     c.mechanic === p.mechanic &&
     (c.game === (c.tier ? 22 : 48) || (!p.audit && !p.opened)) &&
+    (p.mechanic !== 'fin_visionario' ||
+      p.investigation === undefined ||
+      (c.tier === 'avancado' && c.round === 3)) &&
     possible(p.values) &&
     (!p.proving || Boolean(scene.proof)) &&
     (p.guess === undefined || c.round === 2) &&
@@ -156,6 +170,11 @@ export function arquitetoIssue(c: FinanceConfig, s: FinanceAnswer) {
   const scene = arquitetoScene(c)
 
   if (c.mechanic !== s.mechanic) return 'Faixa incompatível.'
+  if (
+    s.mechanic === 'fin_visionario' &&
+    (s.investigation !== undefined) !== (c.tier === 'avancado' && c.round === 3)
+  )
+    return 'Confira a investigação da terceira estrela.'
   // Apenas o orçamento avançado permite repartir o saldo entre lazer e meta de muitas formas.
   if (s.accepted.length > 8 && !(c.tier === 'avancado' && c.game === 43 && c.round < 3))
     return 'Número excessivo de combinações.'
