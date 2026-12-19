@@ -507,9 +507,9 @@ describe('no PensaBoardApp', () => {
   test('o quadro inicial antigo abre nos cinco lugares', async () => {
     setup('faisca', oldStarter())
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Abrir Minha ideia' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: /^Minha ideia/ }) !== null).toBe(true),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Minha ideia' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Minha ideia/ }))
     await waitFor(() =>
       expect(screen.queryByRole('region', { name: 'No final' }) !== null).toBe(true),
     )
@@ -565,9 +565,9 @@ describe('no PensaBoardApp', () => {
       />,
     )
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Abrir O sapo' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: /^O sapo/ }) !== null).toBe(true),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir O sapo' }))
+    fireEvent.click(screen.getByRole('button', { name: /^O sapo/ }))
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: 'Fazer no Estúdio' }) !== null).toBe(true),
     )

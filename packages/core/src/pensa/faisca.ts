@@ -150,6 +150,54 @@ export function faiscaFigureArticle(id: string): 'o' | 'a' {
   return FEMININE_FIGURES.has(id) ? 'a' : 'o'
 }
 
+// ── O nome que nasce da história (galeria da Faísca, decisão 3, 19/12/2026) ─────────────────
+
+/** O nome da ideia antes de ter figura pronta em Quem e Onde. */
+export const FAISCA_DEFAULT_TITLE = 'Minha ideia'
+
+/** Onde a história acontece, do jeito que a frase diz: "de noite"; os outros com "na"/"no". */
+const PLACE_PREPOSITION: Readonly<Record<string, string>> = { noite: 'de' }
+
+function placePhrase(id: string, label: string): string {
+  return `${PLACE_PREPOSITION[id] ?? `n${faiscaFigureArticle(id)}`} ${label}`
+}
+
+/**
+ * O nome da ideia pelas figuras prontas de Quem e Onde: "O gato na praia", "O sapo", "Uma ideia de
+ * noite". Sem figura pronta (desenho, vazio): "Minha ideia". Só palavras da plataforma: o nome
+ * escrito pela criança nunca entra aqui.
+ */
+export function faiscaStoryTitle(
+  summary: Pick<PensaFaiscaSummary, 'quem' | 'onde'> | null | undefined,
+): string {
+  const who = summary?.quem ? cenaReadyArtById(summary.quem) : undefined
+  const place = summary?.onde ? cenaReadyArtById(summary.onde) : undefined
+  const subject =
+    who && who.kind === 'character' ? `${faiscaFigureArticle(who.id)} ${who.label}` : null
+  const where = place && place.kind === 'scene' ? placePhrase(place.id, place.label) : null
+  const title = subject
+    ? where
+      ? `${subject} ${where}`
+      : subject
+    : where
+      ? `uma ideia ${where}`
+      : null
+  return title
+    ? `${title.charAt(0).toLocaleUpperCase('pt-BR')}${title.slice(1)}`
+    : FAISCA_DEFAULT_TITLE
+}
+
+/**
+ * O nome ainda é o automático (o de fábrica ou o que a história de antes daria): só então ele
+ * acompanha a história. O nome que alguém escreveu (o adulto, no Família) fica.
+ */
+export function faiscaTitleIsAuto(
+  title: string,
+  previous: Pick<PensaFaiscaSummary, 'quem' | 'onde'> | null | undefined,
+): boolean {
+  return title === FAISCA_DEFAULT_TITLE || title === faiscaStoryTitle(previous)
+}
+
 /**
  * O id do projeto da ideia no Estúdio: estável por quadro, para "Fazer no Estúdio" abrir o MESMO
  * projeto da segunda vez. `ideia-` (e não `pensa-`): `pensa-<32 hex>` é o jogo de um plano de

@@ -1,51 +1,105 @@
 /**
- * "Minhas ideias" da Faísca no desenho do "Meus Jogos" do Estúdio (canvas "Galeria do Pensa —
- * proposta", aprovado em 16/12/2026): as faixas comuns das ferramentas (`sz-tool-*` do
- * `tool-chrome.css`). Na creme ficam o cabeçalho com título e subtítulo, o selo "Guardado" e a
- * linha do Zappy com "Nova ideia" e "Procurar". Na céu, a grade dos cartões; na
- * lilás, o fechamento. O cartão é o do Estúdio: nome com "Ouvir" e "⋯" em cima, a linha de
- * etiquetas (as cinco marcas enquanto falta, "História pronta" com tudo, "No Estúdio"), a capa e
- * "Abrir" branco. Os selos saíram de cima da capa porque se sobrepunham.
+ * "Minhas ideias" da Faísca (5–6 anos), proposta aceita em 19/12/2026 (canvas "Galerias do Pensa e
+ * do Molda da Faísca (5–6 anos): proposta", pranchas 4 a 6). O MESMO molde das galerias do Estúdio,
+ * do Pinta e do Molda da Faísca: o título com o Ouvir, o Zappy com o balão, o "Continuar", os dois
+ * começos ("Nova ideia" e "Começar de uma história"), as ideias em ladrilhos com a capa (o Onde
+ * atrás do Quem), os cinco pontinhos de quanto da história está pronto, "No Estúdio", o nome lido e
+ * o "⋯" com só duas coisas. Saem o Procurar, o Importar, o Baixar, o Mudar o nome e o "Como o Pensa
+ * ajuda a criança" (são do adulto, no Família).
  *
- * Apagar não pede confirmação: o cartão some na hora com "Desfazer" e o quadro só sai da conta
- * depois de `FAISCA_GALLERY_UNDO_MS`, ao abrir outra ideia, num segundo apagar ou ao sair da
- * galeria. O nome é da criança: o "Ouvir" dele vai com `textoLivre` (a voz do aparelho).
+ * "Tirar daqui" não pede confirmação: o ladrilho some na hora com "Desfazer" e só sai de verdade
+ * depois de `FAISCA_GALLERY_UNDO_MS`, ao abrir outra ideia, num segundo tirar, ao fechar o aviso ou
+ * ao sair da galeria. O nome é da criança (ou do adulto): o "Ouvir" dele vai com `textoLivre`.
+ *
+ * O Pensa não usa Tailwind: tudo em classes `.pz-fxg-*` no fim do `pensa.css`, sobre as peças `fx-*`
+ * de `@sistemazero/ui/faixa-faisca.css`.
  */
 
 import { svgDataUrl } from '@sistemazero/core/cena-art'
 import type { PensaFaiscaSummary } from '@sistemazero/core/pensa'
-import { CreatorGalleryBandIntro } from '@sistemazero/ui/creator-gallery-band'
-import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { HostBackLink, HostMenuButton, usePensaHostChrome } from '../../components/hostChrome'
 import {
-  FxClose,
-  FxDialog,
-  FxIcon,
-  FxMenu,
-  FxNameDialog,
-  FxPlay,
-  FxSay,
-  FxToast,
-  SlotChip,
-} from './FaiscaUi'
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { HostMenuButton, usePensaHostChrome } from '../../components/hostChrome'
+import { FxSay } from './FaiscaUi'
+import { FAISCA_HISTORIAS_PRONTAS, nomeDaHistoria, passosDaHistoria } from './historiasProntas'
 import { FAISCA_SLOTS, faiscaFigure } from './model'
 
-/** Quanto tempo o "Desfazer" do apagar fica na tela antes de o quadro sair da conta. */
+/** Quanto tempo o "Desfazer" do "Tirar daqui" fica na tela antes de a ideia sair. */
 export const FAISCA_GALLERY_UNDO_MS = 6000
+/** Quantos ladrilhos aparecem antes do "Ver mais ideias". */
+export const FAISCA_GALLERY_PRIMEIRAS = 6
+const SEGURAR_PARA_OUVIR_MS = 550
+
+/** As frases da galeria (todas da plataforma: vão à voz do Zappy). */
+export const FAISCA_IDEIAS = {
+  titulo: 'Minhas ideias',
+  zappy: 'Toque numa ideia para continuar a história. Ou comece uma nova!',
+  primeiraVez: 'Vamos contar a sua primeira ideia?',
+  continuar: 'Continuar',
+  ideia: 'Ideia',
+  nova: 'Nova ideia',
+  novaFrase: 'Conte uma história em cinco partes',
+  historia: 'Começar de uma história',
+  historiaFrase: 'Uma história pronta para mudar',
+  comecar: 'Começar uma ideia',
+  todas: 'Todas as minhas ideias',
+  verMais: 'Ver mais ideias',
+  copiar: 'Fazer uma cópia',
+  tirar: 'Tirar daqui',
+  tirou: 'Tirei esta ideia daqui.',
+  naoTirou: 'Não deu para tirar agora. A ideia continua aqui.',
+  copiou: 'Pronto! Fiz uma cópia.',
+  naoCopiou: 'Não deu para fazer a cópia agora.',
+  desfazer: 'Desfazer',
+  fecharAviso: 'Fechar o aviso',
+  naoVeio: 'Suas ideias não vieram agora. Elas continuam guardadas.',
+  tentar: 'Tentar de novo',
+  novaMesmoAssim: 'Começar uma ideia mesmo assim',
+  abrindo: 'Abrindo…',
+  esperando: 'Buscando suas ideias',
+  noEstudio: 'No Estúdio',
+  chegouUma: 'Chegou uma ideia que um adulto mandou para você.',
+  chegaram: (quantas: number) => `Chegaram ${quantas} ideias que um adulto mandou para você.`,
+  ver: 'Ver',
+  mais: (nome: string) => `Mais coisas para ${nome}`,
+  partes: (cheias: number) => `${cheias} de ${FAISCA_SLOTS.length} partes da história prontas`,
+  historias: {
+    titulo: 'Escolha uma história para mudar do seu jeito',
+    escolha: 'Escolha uma história',
+    comecarCom: (nome: string) => `Começar com ${nome.charAt(0).toLowerCase()}${nome.slice(1)}`,
+    voltar: 'Voltar',
+  },
+} as const
+const T = FAISCA_IDEIAS
 
 export interface FaiscaGalleryItem {
   id: string
   title: string
   /** O resumo dos lugares (o Members calcula ao salvar); `null`/ausente = quadro sem os lugares. */
   faisca?: PensaFaiscaSummary | null
+  /** A capa feita no aparelho (decisão 4), quando o Quem ou o Onde é desenho. */
+  thumb?: string | null
   /** A ideia já virou projeto no Estúdio deste aparelho. */
   inStudio?: boolean
 }
 
+export interface FaiscaChegada {
+  quantas: number
+  /** A ideia que o "Ver" abre (a primeira que chegou), ou `null`. */
+  abrir: string | null
+}
+
 type Listen = (textos: string[], rotulo: string, textoLivre?: boolean) => ReactNode
 
-/** O que o cartão diz de si para quem não vê a capa. */
+/** O que o ladrilho diz de si para quem não vê a capa. */
 export function faiscaGalleryStatus(item: FaiscaGalleryItem): {
   ready: boolean
   filled: number | null
@@ -54,22 +108,21 @@ export function faiscaGalleryStatus(item: FaiscaGalleryItem): {
   return { ready: filled === FAISCA_SLOTS.length, filled }
 }
 
-/** A busca do "Procurar": sem acento, sem diferença de maiúscula e sem espaço sobrando. */
-export function faiscaSearchKey(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLocaleLowerCase('pt-BR')
-    .replace(/\s+/g, ' ')
-    .trim()
+/** A capa da ideia feita no aparelho é uma imagem pequena; a miniatura de blocos (SVG) não. */
+function capaDoAparelho(thumb: string | null | undefined): string | null {
+  return thumb && /^data:image\/(webp|jpeg|png);base64,/.test(thumb) ? thumb : null
 }
 
 /** A capa: o lugar ao fundo e quem brinca na frente; sem os dois, a lâmpada tracejada. */
-function Cover({ item }: { item: FaiscaGalleryItem }) {
+function Capa({ item }: { item: FaiscaGalleryItem }) {
   const place = faiscaFigure(item.faisca?.onde ?? null)
   const who = faiscaFigure(item.faisca?.quem ?? null)
+  const desenho = place || who ? null : capaDoAparelho(item.thumb)
   return (
-    <>
+    <span className={`pz-fxg-capa${place ? '' : ' is-blank'}`} aria-hidden="true">
+      {desenho ? (
+        <img className="pz-fx-cover__place" src={desenho} alt="" draggable={false} />
+      ) : null}
       {place ? (
         <img className="pz-fx-cover__place" src={svgDataUrl(place.svg)} alt="" draggable={false} />
       ) : null}
@@ -81,11 +134,11 @@ function Cover({ item }: { item: FaiscaGalleryItem }) {
           draggable={false}
         />
       ) : null}
-      {!place && !who ? (
+      {!place && !who && !desenho ? (
         <span className="pz-fx-cover__empty">
           <svg
-            width="84"
-            height="84"
+            width="64"
+            height="64"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -99,47 +152,365 @@ function Cover({ item }: { item: FaiscaGalleryItem }) {
           </svg>
         </span>
       ) : null}
-    </>
+    </span>
   )
 }
 
-/**
- * A linha de etiquetas (o lugar do "JavaScript / Com blocos" do Estúdio). Enquanto falta algum
- * lugar, as cinco marcas, cheias ou tracejadas; com os cinco, a etiqueta "História pronta" no
- * lugar delas (as marcas todas cheias diriam o mesmo duas vezes). "No Estúdio" vai ao lado.
- */
-function Tags({ item }: { item: FaiscaGalleryItem }) {
-  const filled = item.faisca?.filled
-  const { ready } = faiscaGalleryStatus(item)
+/** Os cinco pontinhos: quanto da história está pronto (os cinco cheios ficam verdes). */
+function Pontos({ item, linha = false }: { item: FaiscaGalleryItem; linha?: boolean }) {
+  const { ready, filled } = faiscaGalleryStatus(item)
+  if (filled === null) return null
   return (
-    <div className="pz-fx-tags">
-      {ready ? (
-        <span className="pz-fx-tag pz-fx-tag--ready">
-          <FxPlay size={16} />
-          História pronta
-        </span>
-      ) : filled ? (
+    <span
+      className={`pz-fxg-pontos${linha ? ' pz-fxg-pontos--linha' : ''}${ready ? ' is-pronta' : ''}`}
+      role="img"
+      aria-label={T.partes(filled)}
+    >
+      {FAISCA_SLOTS.map((slot) => (
         <span
-          className="pz-fx-marks"
-          role="img"
-          aria-label={`${filled.length} de ${FAISCA_SLOTS.length} partes prontas`}
-        >
-          {FAISCA_SLOTS.map((slot) => (
-            <SlotChip
-              key={slot.id}
-              slot={slot}
-              size={30}
-              className={filled.includes(slot.id) ? '' : 'is-empty'}
-            />
-          ))}
-        </span>
+          key={slot.id}
+          className={`pz-fxg-ponto${item.faisca?.filled.includes(slot.id) ? ' is-cheio' : ''}`}
+        />
+      ))}
+    </span>
+  )
+}
+
+/** A arte do Pensa (a lâmpada). */
+function PensaArte({ size = 84 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#b55a00"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />
+    </svg>
+  )
+}
+
+/** Diz um texto na voz do APARELHO (o nome da ideia: nunca a voz do Zappy). */
+function falarNoAparelho(texto: string): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+  if (!('SpeechSynthesisUtterance' in window)) return
+  window.speechSynthesis.cancel()
+  const voz = new SpeechSynthesisUtterance(texto)
+  voz.lang = 'pt-BR'
+  window.speechSynthesis.speak(voz)
+}
+
+/** Segurar 550 ms diz o texto (como as portas do Início); o toque que vem depois não age. */
+function useSegurarParaOuvir(texto: string) {
+  const relogio = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const engolir = useRef(false)
+  const parar = () => {
+    if (relogio.current) clearTimeout(relogio.current)
+    relogio.current = null
+  }
+  useEffect(
+    () => () => {
+      if (relogio.current) clearTimeout(relogio.current)
+    },
+    [],
+  )
+  return {
+    onPointerDown: () => {
+      engolir.current = false
+      parar()
+      relogio.current = setTimeout(() => {
+        engolir.current = true
+        falarNoAparelho(texto)
+      }, SEGURAR_PARA_OUVIR_MS)
+    },
+    onPointerUp: parar,
+    onPointerLeave: parar,
+    onPointerCancel: parar,
+    consumir: () => {
+      const era = engolir.current
+      engolir.current = false
+      return era
+    },
+  }
+}
+
+function Icone({ d, cheio = false, size = 24 }: { d: string; cheio?: boolean; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={cheio ? 'currentColor' : 'none'}
+      stroke={cheio ? 'none' : 'currentColor'}
+      strokeWidth={2.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  )
+}
+const ICONES = {
+  voltar: 'M15 5 8 12l7 7',
+  fechar: 'M6 6l12 12M18 6 6 18',
+  continuar: 'M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z',
+  copia: 'M8 8h12v12H8zM16 4H7a3 3 0 0 0-3 3v9',
+  tirar: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  maisUm: 'M12 5v14M5 12h14',
+  livro: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h6',
+}
+
+function IconeMais() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="12" r="2.2" />
+      <circle cx="12" cy="12" r="2.2" />
+      <circle cx="19" cy="12" r="2.2" />
+    </svg>
+  )
+}
+
+function ItemDoMenu({
+  rotulo,
+  variante,
+  icone,
+  aoEscolher,
+}: {
+  rotulo: string
+  variante?: 'tirar'
+  icone: string
+  aoEscolher: () => void
+}) {
+  const segurar = useSegurarParaOuvir(rotulo)
+  return (
+    <button
+      type="button"
+      className={`pz-fxg-menu__item${variante ? ` pz-fxg-menu__item--${variante}` : ''}`}
+      onPointerDown={segurar.onPointerDown}
+      onPointerUp={segurar.onPointerUp}
+      onPointerLeave={segurar.onPointerLeave}
+      onPointerCancel={segurar.onPointerCancel}
+      onClick={() => {
+        if (segurar.consumir()) return
+        aoEscolher()
+      }}
+    >
+      <span className="pz-fxg-menu__icone">
+        <Icone d={icone} />
+      </span>
+      {rotulo}
+    </button>
+  )
+}
+
+function Ladrilho({
+  item,
+  listen,
+  readOnly,
+  abrindo,
+  menuAberto,
+  aoAlternarMenu,
+  aoFecharMenu,
+  aoAbrir,
+  aoCopiar,
+  aoTirar,
+}: {
+  item: FaiscaGalleryItem
+  listen: Listen
+  readOnly: boolean
+  abrindo: boolean
+  menuAberto: boolean
+  aoAlternarMenu: () => void
+  aoFecharMenu: () => void
+  aoAbrir: () => void
+  aoCopiar: () => void
+  aoTirar: () => void
+}) {
+  const menuRef = useRef<HTMLDivElement | null>(null)
+  const gatilhoRef = useRef<HTMLButtonElement | null>(null)
+  const segurar = useSegurarParaOuvir(item.title)
+  const { filled } = faiscaGalleryStatus(item)
+  useEffect(() => {
+    if (!menuAberto) return
+    const aoTocar = (event: PointerEvent) => {
+      const alvo = event.target as Node | null
+      if (alvo && (menuRef.current?.contains(alvo) || gatilhoRef.current?.contains(alvo))) return
+      aoFecharMenu()
+    }
+    const aoTeclar = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      aoFecharMenu()
+      gatilhoRef.current?.focus()
+    }
+    document.addEventListener('pointerdown', aoTocar)
+    document.addEventListener('keydown', aoTeclar)
+    menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
+    return () => {
+      document.removeEventListener('pointerdown', aoTocar)
+      document.removeEventListener('keydown', aoTeclar)
+    }
+  }, [menuAberto, aoFecharMenu])
+  const rotulo = [
+    item.title,
+    ...(filled === null ? [] : [T.partes(filled)]),
+    ...(item.inStudio ? [T.noEstudio] : []),
+  ].join(', ')
+  return (
+    <li className="pz-fxg-desenho" data-pz-faisca-ideia={item.id}>
+      <button
+        type="button"
+        className="fx-bloco pz-fxg-desenho__foto"
+        aria-label={rotulo}
+        aria-busy={abrindo || undefined}
+        disabled={abrindo}
+        onPointerDown={segurar.onPointerDown}
+        onPointerUp={segurar.onPointerUp}
+        onPointerLeave={segurar.onPointerLeave}
+        onPointerCancel={segurar.onPointerCancel}
+        onClick={() => {
+          if (segurar.consumir()) return
+          aoAbrir()
+        }}
+      >
+        <Capa item={item} />
+        <Pontos item={item} />
+        {item.inStudio ? <span className="pz-fxg-estudio">{T.noEstudio}</span> : null}
+        {abrindo ? <span className="pz-fxg-desenho__abrindo">{T.abrindo}</span> : null}
+      </button>
+      <div className="pz-fxg-desenho__linha">
+        <span className="pz-fxg-desenho__nome">{item.title}</span>
+        <FxSay size={56}>{listen([item.title], `Ouvir ${item.title}`, true)}</FxSay>
+        {readOnly ? null : (
+          <button
+            ref={gatilhoRef}
+            type="button"
+            className="pz-fxg-mais"
+            aria-label={T.mais(item.title)}
+            aria-expanded={menuAberto}
+            onClick={aoAlternarMenu}
+          >
+            <IconeMais />
+          </button>
+        )}
+      </div>
+      {menuAberto ? (
+        <div ref={menuRef} className="pz-fxg-menu">
+          <ItemDoMenu rotulo={T.copiar} icone={ICONES.copia} aoEscolher={aoCopiar} />
+          <ItemDoMenu rotulo={T.tirar} variante="tirar" icone={ICONES.tirar} aoEscolher={aoTirar} />
+        </div>
       ) : null}
-      {item.inStudio ? (
-        <span className="pz-fx-tag pz-fx-tag--studio">
-          <FxIcon name="estudio" size={16} stroke={2.4} />
-          No Estúdio
-        </span>
-      ) : null}
+    </li>
+  )
+}
+
+/** A capa de uma história pronta (o lugar com quem brinca na frente). */
+function CapaDaHistoria({ quem, onde }: { quem: string; onde: string }) {
+  return <Capa item={{ id: `${quem}-${onde}`, title: '', faisca: { filled: [], quem, onde } }} />
+}
+
+/** "Começar de uma história": as quatro histórias prontas, cada uma com o Ouvir fora do botão. */
+function JanelaDasHistorias({
+  listen,
+  aoFechar,
+  aoEscolher,
+}: {
+  listen: Listen
+  aoFechar: () => void
+  aoEscolher: (historiaId: string) => void
+}) {
+  const tituloId = useId()
+  const caixaRef = useRef<HTMLDivElement | null>(null)
+  const [escolhida, setEscolhida] = useState<string | null>(null)
+  useEffect(() => {
+    caixaRef.current?.querySelector<HTMLButtonElement>('.pz-fxg-modelo__escolher')?.focus()
+    const aoTeclar = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      aoFechar()
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [aoFechar])
+  const historia = FAISCA_HISTORIAS_PRONTAS.find((item) => item.id === escolhida) ?? null
+  return (
+    <div className="pz-fxg-janela" data-pz-faisca-historias="">
+      <div
+        ref={caixaRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={tituloId}
+        className="pz-fxg-janela__caixa"
+      >
+        <header className="pz-fxg-cabecalho">
+          <h2 id={tituloId} className="pz-fxg-janela__titulo pz-fxg-display">
+            {T.historias.titulo}
+          </h2>
+          {listen([T.historias.titulo], 'Ouvir')}
+          <div className="pz-fxg-cabecalho__fim">
+            <button
+              type="button"
+              className="pz-fxg-voltar"
+              aria-label={T.historias.voltar}
+              onClick={aoFechar}
+            >
+              <Icone d={ICONES.fechar} size={28} />
+            </button>
+          </div>
+        </header>
+        <ul className="pz-fxg-modelos">
+          {FAISCA_HISTORIAS_PRONTAS.map((item) => {
+            const nome = nomeDaHistoria(item)
+            const passos = passosDaHistoria(item)
+            const fala = `${nome}. Primeiro, ${passos[0]}. Depois, ${passos[1]}. No final, ${passos[2]}.`
+            return (
+              <li key={item.id} className="pz-fxg-modelo" data-escolhido={escolhida === item.id}>
+                <button
+                  type="button"
+                  className="pz-fxg-modelo__escolher"
+                  aria-pressed={escolhida === item.id}
+                  onClick={() => setEscolhida(item.id)}
+                >
+                  <span className="pz-fxg-modelo__cena" aria-hidden="true">
+                    <CapaDaHistoria quem={item.quem} onde={item.onde} />
+                  </span>
+                  <span className="pz-fxg-modelo__linha">
+                    <span className="pz-fxg-cresce">
+                      <span className="pz-fxg-modelo__nome pz-fxg-display">{nome}</span>
+                      <span className="pz-fxg-passos">
+                        {item.passos.map((acao, indice) => (
+                          <span key={acao} className="pz-fxg-passo">
+                            <b>{indice + 1}</b>
+                            {passos[indice]}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </span>
+                </button>
+                <div className="pz-fxg-modelo__ouvir">{listen([fala], `Ouvir ${nome}`)}</div>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="pz-fxg-fim">
+          <button
+            type="button"
+            className="fx-botao fx-botao--g"
+            disabled={!historia}
+            onClick={() => historia && aoEscolher(historia.id)}
+          >
+            {historia ? T.historias.comecarCom(nomeDaHistoria(historia)) : T.historias.escolha}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -147,365 +518,433 @@ function Tags({ item }: { item: FaiscaGalleryItem }) {
 export function FaiscaGallery<T extends FaiscaGalleryItem>({
   items,
   loading = false,
+  failed = false,
+  onRetry,
   readOnly,
   zappy,
-  help,
   listen,
-  onNew,
-  onOpen,
-  onOpenCopy,
-  onDownload,
-  onDelete,
-  onRename,
-  onDuplicate,
-  undoMs = FAISCA_GALLERY_UNDO_MS,
   notices,
   saved,
+  onNew,
+  onStory,
+  onOpen,
+  onDelete,
+  onDuplicate,
+  chegada = null,
+  onChegadaVista,
+  undoMs = FAISCA_GALLERY_UNDO_MS,
 }: {
-  /** Os avisos do app (suporte, erro, recado): logo abaixo do cabeçalho. */
-  notices?: ReactNode
+  /** As ideias, da mais nova à mais antiga. */
   items: readonly T[]
   loading?: boolean
+  /** A leitura falhou (as ideias continuam guardadas). */
+  failed?: boolean
+  onRetry?: () => void
   readOnly: boolean
-  /** O Zappy da linha de cima (só no Kids). */
+  /** A imagem do Zappy (só no Kids). */
   zappy?: string
-  /** "Como o Pensa ajuda a criança": o texto de apoio da faixa. */
-  help: string
   listen: Listen
-  onNew(): void
-  onOpen(id: string): void
-  onOpenCopy(): void
-  onDownload(id: string): void
-  onDelete(id: string): Promise<unknown>
-  onRename(id: string, name: string): void
-  onDuplicate(id: string): void
-  /** Só para os testes encurtarem a espera. */
-  undoMs?: number
+  /** Os avisos do app (suporte, erro, recado): logo abaixo do cabeçalho. */
+  notices?: ReactNode
   /** O selo do cabeçalho ("Guardado na sua conta", "Guardado nesta prévia"); sem ele, nada. */
   saved?: string
+  onNew(): void
+  /** "Começar de uma história": cria a ideia com a história pronta e a abre. */
+  onStory(historiaId: string): void
+  onOpen(id: string): void
+  /** "Tirar daqui", depois que o Desfazer vence. `false` = não deu (a ideia volta). */
+  onDelete(id: string): Promise<unknown>
+  /** "Fazer uma cópia". `false` = não deu. */
+  onDuplicate(id: string): Promise<boolean>
+  /** As ideias que o responsável mandou e acabaram de entrar. */
+  chegada?: FaiscaChegada | null
+  onChegadaVista?: () => void
+  /** Só para os testes encurtarem a espera. */
+  undoMs?: number
 }) {
-  const [pending, setPending] = useState<FaiscaGalleryItem | null>(null)
-  const pendingRef = useRef<FaiscaGalleryItem | null>(null)
-  // O que já foi pedido ao servidor continua escondido até a lista nova chegar (sem piscar).
-  const [gone, setGone] = useState<readonly string[]>([])
-  const [renaming, setRenaming] = useState<FaiscaGalleryItem | null>(null)
-  const [helping, setHelping] = useState(false)
-  const [query, setQuery] = useState('')
-  const searchId = useId()
-  const savedTitleId = useId()
   const chrome = usePensaHostChrome()
-  const deleteRef = useRef(onDelete)
-  deleteRef.current = onDelete
-  const alive = useRef(true)
-
-  function commit() {
-    const item = pendingRef.current
-    if (!item) return
-    pendingRef.current = null
-    if (!alive.current) {
-      void deleteRef.current(item.id)
-      return
-    }
-    setPending(null)
-    setGone((ids) => [...ids, item.id])
-    void deleteRef.current(item.id).then((ok) => {
-      // Não apagou (rede, servidor): o cartão volta e a ferramenta mostra o recado.
-      if (ok === false && alive.current) setGone((ids) => ids.filter((id) => id !== item.id))
-    })
-  }
-  function erase(item: FaiscaGalleryItem) {
-    // Um segundo apagar confirma o primeiro: um "Desfazer" só por vez.
-    commit()
-    pendingRef.current = item
-    setPending(item)
-  }
-  function undo() {
-    pendingRef.current = null
-    setPending(null)
-  }
-
-  // Os efeitos chamam sempre a versão de agora do `commit` (ela lê só refs e setters).
-  const commitRef = useRef(commit)
-  commitRef.current = commit
-
+  const [abrindo, setAbrindo] = useState<string | null>(null)
+  const [menuDe, setMenuDe] = useState<string | null>(null)
+  const [todas, setTodas] = useState(false)
+  const [historiasAberta, setHistoriasAberta] = useState(false)
+  const [aviso, setAviso] = useState<{ texto: string; desfazer?: string } | null>(null)
+  const [tirando, setTirando] = useState<string | null>(null)
+  const [foram, setForam] = useState<ReadonlySet<string>>(new Set())
+  const tirandoRef = useRef<string | null>(null)
+  const relogioDesfazer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const relogioAviso = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const apagarRef = useRef(onDelete)
+  apagarRef.current = onDelete
+  const montado = useRef(true)
   useEffect(() => {
-    if (!pending) return
-    const timer = setTimeout(() => commitRef.current(), undoMs)
-    return () => clearTimeout(timer)
-  }, [pending, undoMs])
-  // Sair da galeria (abrir uma ideia, trocar de página) confirma o que estava para sair.
-  useEffect(() => {
-    alive.current = true
+    montado.current = true
     return () => {
-      alive.current = false
-      commitRef.current()
+      montado.current = false
     }
   }, [])
 
-  const kept = items.filter((item) => item.id !== pending?.id && !gone.includes(item.id))
-  const key = faiscaSearchKey(query)
-  const visible = key ? kept.filter((item) => faiscaSearchKey(item.title).includes(key)) : kept
-  const empty = !loading && kept.length === 0
-  const prompt = empty
-    ? 'Ainda não tem ideia guardada. Vamos fazer a primeira?'
-    : 'Vamos contar uma ideia?'
-  const promptSaid = empty
-    ? prompt
-    : 'Minhas ideias. Vamos contar uma ideia? Toque em Nova ideia, ou abra uma que você já guardou.'
-  const savedText = kept.length === 1 ? '1 ideia guardada' : `${kept.length} ideias guardadas`
-  function open(id: string) {
-    commit()
+  const confirmarTirada = useCallback((id: string) => {
+    const volta = () => {
+      if (!montado.current) return
+      setForam((atual) => {
+        const proximo = new Set(atual)
+        proximo.delete(id)
+        return proximo
+      })
+      // O recado do "Tirei" ainda pode ter o relógio dele: sem isso, ele apagaria este.
+      if (relogioAviso.current) clearTimeout(relogioAviso.current)
+      setAviso({ texto: T.naoTirou })
+      relogioAviso.current = setTimeout(() => setAviso(null), 4000)
+    }
+    void apagarRef.current(id).then((ok) => {
+      if (ok === false) volta()
+    }, volta)
+  }, [])
+
+  const fecharTirada = useCallback(() => {
+    if (relogioDesfazer.current) clearTimeout(relogioDesfazer.current)
+    relogioDesfazer.current = null
+    const id = tirandoRef.current
+    tirandoRef.current = null
+    if (id) {
+      setForam((atual) => new Set(atual).add(id))
+      confirmarTirada(id)
+    }
+    setTirando(null)
+  }, [confirmarTirada])
+
+  // Sair da galeria (abrir uma ideia, trocar de página) tira de vez o que esperava o Desfazer.
+  useEffect(
+    () => () => {
+      if (relogioDesfazer.current) clearTimeout(relogioDesfazer.current)
+      if (relogioAviso.current) clearTimeout(relogioAviso.current)
+      const id = tirandoRef.current
+      tirandoRef.current = null
+      if (id) confirmarTirada(id)
+    },
+    [confirmarTirada],
+  )
+
+  const mostrarAviso = (texto: string, desfazer?: string) => {
+    if (relogioAviso.current) clearTimeout(relogioAviso.current)
+    setAviso(desfazer ? { texto, desfazer } : { texto })
+    relogioAviso.current = setTimeout(() => setAviso(null), desfazer ? undoMs : 4000)
+  }
+
+  const tirar = (item: FaiscaGalleryItem) => {
+    setMenuDe(null)
+    fecharTirada()
+    tirandoRef.current = item.id
+    setTirando(item.id)
+    relogioDesfazer.current = setTimeout(() => fecharTirada(), undoMs)
+    mostrarAviso(T.tirou, item.id)
+  }
+
+  const desfazer = () => {
+    if (relogioDesfazer.current) clearTimeout(relogioDesfazer.current)
+    relogioDesfazer.current = null
+    tirandoRef.current = null
+    setTirando(null)
+    setAviso(null)
+  }
+
+  const copiar = async (item: FaiscaGalleryItem) => {
+    setMenuDe(null)
+    const ok = await onDuplicate(item.id).catch(() => false)
+    if (montado.current) mostrarAviso(ok ? T.copiou : T.naoCopiou)
+  }
+
+  const abrir = (id: string) => {
+    setMenuDe(null)
+    fecharTirada()
+    setAbrindo(id)
     onOpen(id)
   }
+  const nova = () => {
+    fecharTirada()
+    onNew()
+  }
+
+  const visiveis = useMemo(
+    () => items.filter((item) => item.id !== tirando && !foram.has(item.id)),
+    [items, tirando, foram],
+  )
+  // A lista releu sem a ideia que saiu: ela deixa a lista das escondidas.
+  useEffect(() => {
+    if (foram.size === 0) return
+    const presentes = new Set(items.map((item) => item.id))
+    if ([...foram].some((id) => !presentes.has(id)))
+      setForam((atual) => new Set([...atual].filter((id) => presentes.has(id))))
+  }, [items, foram])
+
+  const pronta = !loading && !failed
+  const temIdeias = pronta && visiveis.length > 0
+  const ultima = temIdeias ? visiveis[0] : null
+  const mostradas = todas ? visiveis : visiveis.slice(0, FAISCA_GALLERY_PRIMEIRAS)
+  const falaDoZappy = failed ? T.naoVeio : temIdeias ? T.zappy : T.primeiraVez
+  const falaDaPagina = [
+    T.titulo,
+    ...(loading ? [] : [falaDoZappy]),
+    ...(temIdeias ? [T.continuar] : []),
+    T.nova,
+    T.historia,
+    ...(temIdeias ? [T.todas] : []),
+  ]
+  const voltar = chrome?.back ?? null
+  const aoVoltar = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (
+      !voltar ||
+      event.button !== 0 ||
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
+    event.preventDefault()
+    voltar.onNavigate()
+  }
+
+  const cabecalho = (
+    <header className="pz-fxg-cabecalho">
+      {chrome?.menu ? <HostMenuButton menu={chrome.menu} /> : null}
+      {voltar ? (
+        <a
+          href={voltar.href}
+          className="pz-fxg-voltar"
+          aria-label={voltar.label}
+          onClick={aoVoltar}
+        >
+          <Icone d={ICONES.voltar} size={28} />
+        </a>
+      ) : null}
+      <h1 className="pz-fxg-titulo pz-fxg-display">{T.titulo}</h1>
+      {listen(falaDaPagina, 'Ouvir')}
+      <div className="pz-fxg-cabecalho__fim">
+        {saved ? (
+          <span className="pz-fxg-selo-guardar" data-tom="ok">
+            {saved}
+          </span>
+        ) : null}
+      </div>
+    </header>
+  )
+
+  if (loading)
+    return (
+      <div className="pz-fxg-galeria" data-pz-faisca-galeria="">
+        {cabecalho}
+        <div className="pz-fxg-espera fx-espera" role="status">
+          <span className="fx-peca fx-espera-figura">
+            <PensaArte size={92} />
+          </span>
+          <p className="pz-fxg-espera__titulo pz-fxg-display">{T.esperando}</p>
+          <span className="fx-pontos" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        </div>
+      </div>
+    )
+
   return (
-    <div className="pz-fx pz-fx--gallery">
-      <header className="sz-tool-band sz-tool-band--creme">
-        <div className="sz-tool-band__inner pz-fx-gallery__head">
-          <div className="sz-tool-header">
-            <div className="sz-tool-header__lead">
-              {chrome?.menu || chrome?.back ? (
-                <div className="sz-tool-header__nav">
-                  {chrome.menu ? <HostMenuButton menu={chrome.menu} /> : null}
-                  {chrome.back ? <HostBackLink back={chrome.back} /> : null}
-                </div>
-              ) : null}
-              <div className="sz-tool-header__title">
-                <h1 className="sz-tool-title">Minhas ideias</h1>
-                <p className="sz-tool-subtitle">Conte suas histórias em cinco partes...</p>
-              </div>
-            </div>
-            <div className="sz-tool-header__actions">
-              {saved ? (
-                <span role="status" aria-live="off" className="sz-tool-status sz-tool-status--ok">
-                  <FxIcon name="nuvem" size={18} stroke={2.2} />
-                  {saved}
-                </span>
-              ) : null}
-              <CreatorPresentationControls lado="fim" />
-              <FxMenu
-                label="Mais coisas, para um adulto"
-                trigger="tool"
-                items={[
-                  ...(!readOnly
-                    ? [
-                        {
-                          id: 'importar',
-                          label: 'Importar uma ideia',
-                          icon: 'enviar' as const,
-                          onSelect: onOpenCopy,
-                        },
-                      ]
-                    : []),
-                  {
-                    id: 'ajuda',
-                    label: 'Como o Pensa ajuda a criança',
-                    icon: 'ajuda',
-                    onSelect: () => setHelping(true),
-                  },
-                ]}
-              />
-            </div>
-          </div>
-          {notices}
-          <CreatorGalleryBandIntro
-            tool="pensa"
-            visual="faisca"
-            disabled={readOnly}
-            onStart={onNew}
-            {...(zappy ? { zappySrc: zappy } : { zappy: false })}
-            text={prompt}
-            say={<FxSay size={44}>{listen([promptSaid], 'Ouvir o Zappy')}</FxSay>}
-            end={
-              kept.length > 0 ? (
-                <details
-                  className="pz-fx-search"
-                  onToggle={(event) => {
-                    // Fechar o "Procurar" volta a mostrar todas as ideias.
-                    if (!event.currentTarget.open) setQuery('')
-                  }}
-                >
-                  <summary className="sz-tool-pill sz-tool-pill--quiet">
-                    <FxIcon name="procurar" size={22} stroke={2.4} />
-                    Procurar
-                  </summary>
-                  <div className="pz-fx-search__row">
-                    <label className="sz-tool-search-wrap" htmlFor={searchId}>
-                      <FxIcon name="procurar" size={16} stroke={2.4} />
-                      <span className="pz-sr-only">Procurar uma ideia pelo nome</span>
-                      <input
-                        id={searchId}
-                        type="search"
-                        className="sz-tool-search"
-                        placeholder="Nome da ideia"
-                        autoComplete="off"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        onKeyDown={(event) => {
-                          if (event.key === 'Escape' && query) {
-                            event.preventDefault()
-                            setQuery('')
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                </details>
-              ) : null
-            }
-          />
-        </div>
-      </header>
+    <div className="pz-fxg-galeria" data-pz-faisca-galeria="">
+      {cabecalho}
+      {notices}
 
-      <section aria-labelledby={`${searchId}-ideias`} className="sz-tool-band sz-tool-band--ceu">
-        <div className="sz-tool-band__inner">
-          <h2 id={`${searchId}-ideias`} className="pz-sr-only">
-            Ideias guardadas
-          </h2>
-          {loading ? (
-            <p role="status" className="pz-fx-loading">
-              Abrindo suas ideias…
-            </p>
-          ) : key && visible.length === 0 ? (
-            <div className="pz-fx-nofind">
-              <p role="status">Nenhuma ideia com esse nome.</p>
-              <button
-                type="button"
-                className="sz-tool-pill sz-tool-pill--quiet"
-                onClick={() => setQuery('')}
-              >
-                Limpar busca
+      {chegada ? (
+        <div className="pz-fxg-recado" role="status">
+          <span className="pz-fxg-cresce">
+            {chegada.quantas === 1 ? T.chegouUma : T.chegaram(chegada.quantas)}
+          </span>
+          {listen([chegada.quantas === 1 ? T.chegouUma : T.chegaram(chegada.quantas)], 'Ouvir')}
+          {chegada.abrir ? (
+            <button
+              type="button"
+              className="fx-botao"
+              onClick={() => {
+                const id = chegada.abrir
+                onChegadaVista?.()
+                if (id) abrir(id)
+              }}
+            >
+              {T.ver}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="pz-fxg-aviso__fechar"
+            aria-label={T.fecharAviso}
+            onClick={() => onChegadaVista?.()}
+          >
+            <Icone d={ICONES.fechar} />
+          </button>
+        </div>
+      ) : null}
+
+      <div className="pz-fxg-zappy">
+        {zappy ? <img src={zappy} alt="" width={112} height={112} /> : null}
+        <div className="fx-balao">
+          <p>{falaDoZappy}</p>
+          {listen([falaDoZappy], 'Ouvir o Zappy')}
+        </div>
+      </div>
+
+      {failed ? (
+        <div className="fx-carta pz-fxg-nao-veio" role="alert">
+          <p className="pz-fxg-nao-veio__frase">{T.naoVeio}</p>
+          <div className="pz-fxg-botoes">
+            {onRetry ? (
+              <button type="button" className="fx-botao" onClick={onRetry}>
+                {T.tentar}
               </button>
-            </div>
-          ) : (
-            <div className="sz-tool-grid sz-tool-grid--blocks pz-fx-gallery">
-              {visible.map((item) => (
-                <article key={item.id} className="sz-tool-card pz-fx-card">
-                  <div className="pz-fx-card__name">
-                    <h3 className="sz-tool-card-title pz-fx-card__title" title={item.title}>
-                      {item.title}
-                    </h3>
-                    <FxSay size={44}>
-                      {listen([item.title], `Ouvir o nome: ${item.title}`, true)}
-                    </FxSay>
-                    {readOnly ? null : (
-                      <FxMenu
-                        label={`Mais coisas com ${item.title}, para um adulto`}
-                        trigger="round"
-                        items={[
-                          {
-                            id: 'nome',
-                            label: 'Mudar o nome',
-                            icon: 'lapis',
-                            onSelect: () => setRenaming(item),
-                          },
-                          {
-                            id: 'copia',
-                            label: 'Fazer uma cópia',
-                            icon: 'copia',
-                            onSelect: () => onDuplicate(item.id),
-                          },
-                          {
-                            id: 'baixar',
-                            label: 'Baixar uma cópia',
-                            icon: 'baixar',
-                            onSelect: () => onDownload(item.id),
-                          },
-                          {
-                            id: 'apagar',
-                            label: 'Apagar esta ideia',
-                            icon: 'apagar',
-                            danger: true,
-                            onSelect: () => erase(item),
-                          },
-                        ]}
-                      />
-                    )}
-                  </div>
-                  <Tags item={item} />
-                  {/* A capa abre também (com o mouse); o teclado e o leitor usam o "Abrir". */}
-                  <div
-                    className={`sz-tool-cover pz-fx-cover${
-                      faiscaFigure(item.faisca?.onde ?? null) ? '' : ' is-blank'
-                    }`}
-                    aria-hidden="true"
-                    onClick={() => open(item.id)}
-                  >
-                    <Cover item={item} />
-                  </div>
-                  <div className="pz-fx-card__foot">
-                    <button
-                      type="button"
-                      className="sz-tool-pill pz-fx-open"
-                      onClick={() => open(item.id)}
-                    >
-                      <FxIcon name="pasta" size={24} />
-                      Abrir<span className="pz-sr-only"> {item.title}</span>
-                    </button>
-                  </div>
-                </article>
-              ))}
-              {empty ? (
-                <button type="button" className="pz-fx-empty" disabled={readOnly} onClick={onNew}>
-                  <span className="pz-fx-empty__plus" aria-hidden="true">
-                    <FxIcon name="mais" size={48} stroke={3.4} />
-                  </span>
-                  Nova ideia
-                </button>
-              ) : null}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {!loading && kept.length > 0 ? (
-        <section aria-labelledby={savedTitleId} className="sz-tool-band sz-tool-band--lilas">
-          <div className="sz-tool-band__inner">
-            <div className="sz-tool-cta-card">
-              <span className="sz-tool-tile sz-tool-tile--pensa" aria-hidden="true">
-                <FxIcon name="ideia" size={28} stroke={2.2} />
-              </span>
-              <div className="sz-tool-cta-card__body">
-                <h2 id={savedTitleId} className="sz-tool-cta-card__title">
-                  {savedText}
-                </h2>
-                <p className="sz-tool-cta-card__text">
-                  Abra uma ideia para continuar sua história.
-                </p>
-              </div>
-            </div>
+            ) : null}
+            {readOnly ? null : (
+              <button type="button" className="fx-botao fx-botao--branco" onClick={nova}>
+                {T.novaMesmoAssim}
+              </button>
+            )}
           </div>
+        </div>
+      ) : null}
+
+      {ultima ? (
+        <section aria-labelledby="pz-fxg-continuar" className="fx-carta pz-fxg-continuar">
+          <span className="pz-fxg-continuar__foto" aria-hidden="true">
+            <Capa item={ultima} />
+          </span>
+          <div className="pz-fxg-continuar__texto">
+            <span className="pz-fxg-continuar__rotulo">
+              {T.ideia} <Pontos item={ultima} linha />
+            </span>
+            <h2 id="pz-fxg-continuar" className="pz-fxg-continuar__nome pz-fxg-display">
+              {ultima.title}
+            </h2>
+          </div>
+          <button
+            type="button"
+            className="fx-botao fx-botao--g"
+            aria-describedby="pz-fxg-continuar"
+            disabled={abrindo !== null}
+            onClick={() => abrir(ultima.id)}
+          >
+            <Icone d={ICONES.continuar} cheio size={28} />
+            {abrindo === ultima.id ? T.abrindo : T.continuar}
+          </button>
         </section>
       ) : null}
 
-      {pending ? (
-        <FxToast
-          message={`Apagou ${pending.title}`}
-          art={<FxIcon name="ideia" size={30} stroke={2.2} />}
-          onUndo={undo}
-        />
+      {failed || readOnly ? null : (
+        <nav aria-label={T.comecar} className="pz-fxg-comecos">
+          <button
+            type="button"
+            className="fx-bloco pz-fxg-comeco"
+            aria-label={T.nova}
+            aria-describedby="pz-fxg-nova-frase"
+            onClick={nova}
+          >
+            <span className="pz-fxg-comeco__arte" aria-hidden="true">
+              <span className="fx-peca fx-peca--plana pz-fxg-arte">
+                <PensaArte />
+                <span className="pz-fxg-mais-um">
+                  <Icone d={ICONES.maisUm} size={26} />
+                </span>
+              </span>
+            </span>
+            <span className="pz-fxg-comeco__texto">
+              <span className="pz-fxg-comeco__titulo pz-fxg-display">{T.nova}</span>
+              <span id="pz-fxg-nova-frase" className="pz-fxg-comeco__frase">
+                {T.novaFrase}
+              </span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="fx-bloco pz-fxg-comeco pz-fxg-comeco--branco"
+            aria-label={T.historia}
+            aria-describedby="pz-fxg-historia-frase"
+            onClick={() => setHistoriasAberta(true)}
+          >
+            <span className="pz-fxg-comeco__arte" aria-hidden="true">
+              <span className="fx-peca fx-peca--plana pz-fxg-arte pz-fxg-arte--claro">
+                <Icone d={ICONES.livro} size={64} />
+              </span>
+            </span>
+            <span className="pz-fxg-comeco__texto">
+              <span className="pz-fxg-comeco__titulo pz-fxg-display">{T.historia}</span>
+              <span id="pz-fxg-historia-frase" className="pz-fxg-comeco__frase">
+                {T.historiaFrase}
+              </span>
+            </span>
+          </button>
+        </nav>
+      )}
+
+      {temIdeias ? (
+        <section aria-labelledby="pz-fxg-todas" className="pz-fxg-secao">
+          <h2 id="pz-fxg-todas" className="pz-fxg-secao-titulo pz-fxg-display">
+            {T.todas}
+          </h2>
+          <ul className="pz-fxg-desenhos">
+            {mostradas.map((item) => (
+              <Ladrilho
+                key={item.id}
+                item={item}
+                listen={listen}
+                readOnly={readOnly}
+                abrindo={abrindo === item.id}
+                menuAberto={menuDe === item.id}
+                aoAlternarMenu={() => setMenuDe((atual) => (atual === item.id ? null : item.id))}
+                aoFecharMenu={() => setMenuDe(null)}
+                aoAbrir={() => abrir(item.id)}
+                aoCopiar={() => void copiar(item)}
+                aoTirar={() => tirar(item)}
+              />
+            ))}
+          </ul>
+          {!todas && visiveis.length > FAISCA_GALLERY_PRIMEIRAS ? (
+            <button type="button" className="pz-fxg-ver-mais" onClick={() => setTodas(true)}>
+              {T.verMais}
+            </button>
+          ) : null}
+        </section>
       ) : null}
 
-      <FxNameDialog
-        open={renaming !== null}
-        initial={renaming?.title ?? ''}
-        onClose={() => setRenaming(null)}
-        onSave={(name) => {
-          if (renaming) onRename(renaming.id, name)
-          setRenaming(null)
-        }}
-      />
-      <FxDialog
-        open={helping}
-        label="Como o Pensa ajuda a criança"
-        onClose={() => setHelping(false)}
-        width="small"
-      >
-        <div className="pz-fx-dialog__head">
-          <h2 className="pz-fx-dialog__title">Como o Pensa ajuda a criança</h2>
-          <FxClose onClick={() => setHelping(false)} />
+      {aviso ? (
+        <div className="pz-fxg-aviso" role="status">
+          <span>{aviso.texto}</span>
+          {aviso.desfazer ? (
+            <button type="button" className="pz-fxg-aviso__desfazer" onClick={desfazer}>
+              {T.desfazer}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="pz-fxg-aviso__fechar"
+            aria-label={T.fecharAviso}
+            onClick={() => {
+              if (aviso.desfazer) fecharTirada()
+              setAviso(null)
+            }}
+          >
+            <Icone d={ICONES.fechar} />
+          </button>
         </div>
-        <p className="pz-fx-dialog__text">{help}</p>
-      </FxDialog>
+      ) : null}
+
+      {historiasAberta ? (
+        <JanelaDasHistorias
+          listen={listen}
+          aoFechar={() => setHistoriasAberta(false)}
+          aoEscolher={(historiaId) => {
+            setHistoriasAberta(false)
+            fecharTirada()
+            onStory(historiaId)
+          }}
+        />
+      ) : null}
     </div>
   )
 }

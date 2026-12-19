@@ -54,43 +54,59 @@ function setup(band: AgeBand | null, quadros: readonly unknown[] = QUADROS) {
 }
 
 describe('Pensa: a tela inicial por faixa', () => {
-  test('Faísca: "Minhas ideias" com o Zappy, o "Nova ideia" e os cartões, os recentes primeiro', async () => {
+  test('Faísca: "Minhas ideias" com o Zappy, o Continuar e os ladrilhos, os recentes primeiro', async () => {
     const { paths } = setup('faisca')
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: 'Castelo' }) !== null).toBe(true),
+      expect(document.querySelector('[data-pz-faisca-ideia]') !== null).toBe(true),
     )
-    expect(screen.getByRole('heading', { name: 'Minhas ideias' })).toBeTruthy()
-    expect(screen.getByText('Vamos contar uma ideia?')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Minhas ideias' })).toBeTruthy()
+    expect(
+      screen.getByText('Toque numa ideia para continuar a história. Ou comece uma nova!'),
+    ).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Começar de uma história' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /Importar/ })).toBeNull()
     expect(screen.getByText('Guardado na sua conta')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Importar uma ideia' }))
-    const titulos = Array.from(document.querySelectorAll('.pz-fx-card__title')).map(
-      (title) => title.textContent,
+    // O Continuar é a mais nova.
+    expect(screen.getByRole('heading', { level: 2, name: 'Aventura' })).toBeTruthy()
+    const ids = Array.from(document.querySelectorAll('[data-pz-faisca-ideia]')).map((li) =>
+      li.getAttribute('data-pz-faisca-ideia'),
     )
-    expect(titulos).toEqual(['Aventura', 'Castelo'])
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Castelo' }))
+    expect(ids).toEqual([QUADROS[1]?.id ?? null, QUADROS[0]?.id ?? null])
+    fireEvent.click(screen.getByRole('button', { name: 'Castelo' }))
     await waitFor(() =>
       expect(paths.includes('/boards/00000000-0000-4000-8000-000000000001')).toBe(true),
     )
   })
 
-  test('Faísca: apagar pelo "⋯" do cartão, com Desfazer, e só então o DELETE', async () => {
+  test('Faísca: "Tirar daqui" pelo "⋯", com Desfazer, e só então o DELETE', async () => {
     const { paths } = setup('faisca')
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: 'Castelo' }) !== null).toBe(true),
+      expect(document.querySelector('[data-pz-faisca-ideia]') !== null).toBe(true),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas com Castelo, para um adulto' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Apagar esta ideia' }))
-    expect(screen.queryByRole('button', { name: 'Abrir Castelo' })).toBeNull()
-    expect(screen.getByText('Apagou Castelo')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Castelo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    expect(screen.queryByRole('button', { name: 'Castelo' })).toBeNull()
+    expect(screen.getByText('Tirei esta ideia daqui.')).toBeTruthy()
     expect(paths.some((path) => path.startsWith('DELETE'))).toBe(false)
-    // Abrir outra ideia confirma o apagar.
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Aventura' }))
+    // Abrir outra ideia confirma o tirar.
+    fireEvent.click(screen.getByRole('button', { name: 'Aventura' }))
     await waitFor(() =>
       expect(paths.includes('DELETE /boards/00000000-0000-4000-8000-000000000001')).toBe(true),
     )
+  })
+
+  test('Faísca: "Começar de uma história" cria a ideia já com as cinco partes', async () => {
+    const { paths } = setup('faisca')
+    await waitFor(() =>
+      expect(document.querySelector('[data-pz-faisca-ideia]') !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Começar de uma história' }))
+    const janela = screen.getByRole('dialog')
+    fireEvent.click(within(janela).getByRole('button', { name: /^O sapo na lagoa/ }))
+    fireEvent.click(within(janela).getByRole('button', { name: 'Começar com o sapo na lagoa' }))
+    // Gravada na hora (não é rascunho): a história pronta já é uma ideia.
+    await waitFor(() => expect(paths.some((path) => path.startsWith('PUT /boards/'))).toBe(true))
   })
 
   test('Explorador: a frase e o "Nova ideia" grande, com os cartões de sempre', async () => {
@@ -161,11 +177,10 @@ describe('Pensa: a tela inicial por faixa', () => {
   test('sem quadros: o estado vazio cita o único começo (Zappy até o Inventor, texto depois)', async () => {
     setup('faisca', [])
     await waitFor(() =>
-      expect(
-        screen.queryByText('Ainda não tem ideia guardada. Vamos fazer a primeira?') !== null,
-      ).toBe(true),
+      expect(screen.queryByText('Vamos contar a sua primeira ideia?') !== null).toBe(true),
     )
-    expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(1)
+    expect(screen.queryByRole('button', { name: 'Continuar' })).toBeNull()
     cleanup()
     setup('explorador', [])
     await waitFor(() =>

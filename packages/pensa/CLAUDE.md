@@ -235,37 +235,45 @@ final), cada um com UM item e um balão. Sem schema novo: tudo é `PensaBoardDoc
 - **A fileira do Zappy:** o selo do próximo lugar vazio, a pergunta dele e o "Ouvir"; o lugar da vez
   fica azul e o "+" dele pulsa (`pfvez`, parado com movimento reduzido). Com os cinco cheios: "Que
   história legal!", "Ver minha história" e "Fazer no Estúdio".
-- **Minhas ideias** (`FaiscaGallery`), desde 16/12/2026 no desenho do "Meus Jogos" do Estúdio
-  (canvas "Galeria do Pensa — proposta", https://claude.ai/artifact/MjUhwDjyV92w9qJke3YsmC; os
-  selos em cima da capa se sobrepunham e o cabeçalho era outro). Usa as faixas comuns
-  (`sz-tool-*` do `tool-chrome.css`), como o `ProjectList` do Estúdio e o `GalleryScreen` do Pinta.
-  - **Faixa creme**: o menu e o voltar do host, "Minhas ideias" com o subtítulo, o selo `saved`
-    (o `PensaBoardApp` passa "Guardado na sua conta" ou "Guardado nesta prévia"), os apoios e o
-    "⋯" para um adulto (só "Como o Pensa ajuda a criança").
-  - **Linha do Zappy**: o `CreatorGalleryBandIntro` do ui, com as props `text` (a pergunta muda
-    com a galeria vazia) e `say` (o "Ouvir" dentro do balão). Ao lado ficam "Nova ideia",
-    "Importar" (o MESMO `onOpenCopy` do antigo "Abrir cópia de um quadro") e, no fim, "Procurar".
-    A busca é pelo nome, sem acento (`faiscaSearchKey`). Esc limpa o campo, e fechar o
-    "Procurar" também.
-  - **Faixa céu**: a grade `sz-tool-grid--blocks`, com o cartão do Estúdio (`sz-tool-card
-    pz-fx-card`, 23rem). Em cima, o nome em até duas linhas, o "Ouvir" (`textoLivre`) e o "⋯"
-    redondo (`FxMenu trigger="round"`). Depois vem a linha de etiquetas: as cinco marcas
-    (`SlotChip` 30) enquanto falta algum lugar, ou "História pronta" no lugar delas, e "No
-    Estúdio" ao lado. ⚠️ Nada fica sobre a capa. Embaixo, a capa (o Onde ao fundo e o Quem na
-    frente; sem o Onde, o creme) e o "Abrir" BRANCO: o único azul da tela é "Nova ideia". Sem
-    ideias, aparece o cartão tracejado "Nova ideia".
-  - **Faixa lilás**: "N ideias guardadas" e "Importar uma ideia".
-  - O "⋯" do cartão tem Mudar o nome, Fazer uma cópia, Baixar uma cópia e Apagar esta ideia.
-    Mudar o nome e fazer a cópia saem pelo `state.writeById(id, edit, fresh)` (lê o quadro,
-    aplica, grava; `fresh` grava num id novo com `baseRevision 0`).
-  - ⭐ Apagar não pede confirmação: o cartão some com "Apagou … · Desfazer" e o `DELETE`
-    (`state.removeById`) só sai depois de 6 s, ao abrir outra ideia, num segundo apagar ou ao
-    sair da galeria. Até a lista nova chegar, o cartão fica escondido, e volta se o servidor
-    recusar.
-  - A tela tira a margem própria do `.pz-screen` (`:has(> .pz-fx--gallery)`): os 64/32/16px dos
-    lados vêm das faixas, como no Estúdio (antes o Zappy encostava no botão da barra lateral).
-  - O playground não tem `data-band`. Para ver as medidas da faixa, ponha
-    `data-band="faisca"` e os `--fx-*` do `community-kids/src/app/faixa-tokens.css` no `<html>`.
+- **Minhas ideias** (`FaiscaGallery`), desde 19/12/2026 no MESMO molde das galerias do Estúdio,
+  do Pinta e do Molda da Faísca (canvas "Galerias do Pensa e do Molda da Faísca (5–6 anos):
+  proposta", https://claude.ai/artifact/TmELwfP542pUUGdqGHYSGA; decisões dela: aceitas todas as
+  recomendações). O desenho de 16/12 (faixas `sz-tool-*`, Procurar, Importar) saiu.
+  - **Tela:** "Minhas ideias" com o Ouvir da página (nunca o nome de uma ideia), o selo `saved`; o
+    Zappy ("Toque numa ideia para continuar a história. Ou comece uma nova!"; vazia: "Vamos contar
+    a sua primeira ideia?"); "Continuar" (a mais nova, com a capa e os pontinhos); os dois começos
+    "Nova ideia" e "Começar de uma história"; "Todas as minhas ideias" em ladrilhos ("Ver mais
+    ideias" depois de 6). Saíram Procurar, Importar, Baixar uma cópia, Mudar o nome e o "Como o
+    Pensa ajuda a criança" (são do adulto, no Família, lote 3).
+  - **Ladrilho** (`data-pz-faisca-ideia`): a capa (o Onde ao fundo, o Quem na frente; senão a capa
+    feita no aparelho em `thumb`, se for `data:image/webp|jpeg|png`; senão a lâmpada tracejada), os
+    cinco pontinhos (`faisca.filled`; verdes com os cinco; `role="img"` "N de 5 partes da história
+    prontas"), "No Estúdio", o nome com o Ouvir da voz do APARELHO (`textoLivre`), segurar 550 ms
+    diz o nome, e o "⋯" (`Mais coisas para <nome>`) com só "Fazer uma cópia" (`state.writeById`
+    com `fresh`, "Cópia de …") e "Tirar daqui". Só leitura: sem começos nem "⋯".
+  - ⭐ **Tirar daqui** não pede confirmação: o ladrilho some com "Tirei esta ideia daqui." e
+    "Desfazer"; o `DELETE` (`state.removeById`) só sai depois de 6 s, ao abrir outra ideia, num
+    segundo tirar, ao fechar o aviso ou ao sair da galeria. Recusado, a ideia volta com o recado.
+    (Até o lote 3 apaga de vez, como antes; no lote 3 vira a marca de 30 dias.)
+  - **Começar de uma história** (`JanelaDasHistorias`, `data-pz-faisca-historias`): as quatro de
+    `board/faisca/historiasProntas.ts` (`FAISCA_HISTORIAS_PRONTAS`: sapo/lagoa, gato/praia,
+    foguete/noite, cachorro/floresta, cada uma com três ações), capa, os três passos e o Ouvir
+    (voz do Zappy); escolher e "Começar com …" = `state.create(quadroDaHistoria(h))`, gravada na
+    hora (nasce com o nome e as cinco partes).
+  - **Ideia vazia não é guardada:** "Nova ideia" chama `state.create(faiscaStarterBoard(), {
+    rascunho: true })` (`usePensaBoard.create` confirma o documento inicial, então não fica
+    `dirty`); a primeira parte posta grava. Quem sai sem pôr nada não deixa ideia.
+  - **Nome automático** (decisão 3): o `PensaBoardApp` passa toda mudança do `FaiscaBoard` por
+    `comNomeDaHistoria(antes, depois)`: enquanto o título é o automático (`faiscaTitleIsAuto` do
+    core: "Minha ideia" ou o `faiscaStoryTitle` da história de antes), ele vira o da história de
+    agora ("O gato na praia", "Uma ideia na floresta", "O foguete de noite"). O nome que um adulto
+    escreveu fica.
+  - Estados: espera ("Buscando suas ideias"), leitura que falha ("Suas ideias não vieram agora.
+    Elas continuam guardadas.", "Tentar de novo" = `state.back`, "Começar uma ideia mesmo assim") e
+    a chegada do responsável (`chegada`, lote 3).
+  - CSS: `.pensa-planner .pz-fxg-*` no fim do `pensa.css` (o arranjo `.pin-fx-*` do Pinta na cor do
+    Pensa, #b55a00/#7a3b00), sobre as peças `fx-*` de `@sistemazero/ui/faixa-faisca.css` (o Kids
+    importa; o playground passou a importar).
 - **O resumo da galeria.** O item da lista tem `faisca` (core `PensaBoardListSchema`, opcional e
   nulo): `pensaFaiscaSummary` = `{filled, quem, onde}` (os lugares cheios e as figuras de Quem e
   Onde, para a capa), que o Members calcula ao salvar (coluna `pensa_boards.faisca`, migration
@@ -304,7 +312,8 @@ final), cada um com UM item e um balão. Sem schema novo: tudo é `PensaBoardDoc
   de 700px); as janelas medem a tela. ⚠️ Não ponha `container-type` num ancestral das janelas ou do
   recado "Apagou": a contenção de layout vira bloco de contenção do `position: fixed`.
 - **Testes:** `board/faisca/model.test.ts`, `FaiscaBoard.test.tsx` (o fluxo do "+", a barra,
-  vozes, história, ponte, versões), `FaiscaGallery.test.tsx`, `faiscaStarterBoard.test.ts`, os casos
+  vozes, história, ponte, versões), `FaiscaGallery.test.tsx`, `historiasProntas.test.ts`,
+  `faiscaStarterBoard.test.ts`, os casos
   da Faísca de `PensaBoardApp.gallery.test.tsx` e os e2e da Faísca de `e2e/board.spec.ts` (1180 × 820
   e 820, sem rolagem lateral; tiram um print de cada janela, para comparar com o canvas). O
   playground imita o "Ouvir" e o "Falar" do host com a mesma estrutura, tem dois desenhos do Pinta de

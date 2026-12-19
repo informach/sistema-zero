@@ -44,6 +44,11 @@ import { DuvidasAbertas } from './DuvidasAbertas'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { FaiscaBoard } from './faisca/FaiscaBoard'
 import { FaiscaGallery } from './faisca/FaiscaGallery'
+import {
+  comNomeDaHistoria,
+  FAISCA_HISTORIAS_PRONTAS,
+  quadroDaHistoria,
+} from './faisca/historiasProntas'
 import { faiscaSlots, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
@@ -378,17 +383,18 @@ function BoardWorkspace({
   )
   /** "Nova ideia": o quadro de partida da faixa (o mesmo no cartão e no botão grande). */
   const createBoard = () =>
-    state.create(
-      presentation.band === 'faisca'
-        ? faiscaStarterBoard()
-        : presentation.band === 'explorador'
-          ? exploradorStarterBoard()
-          : presentation.band === 'construtor'
-            ? construtorStarterBoard()
-            : presentation.band === 'inventor'
-              ? inventorStarterBoard()
-              : undefined,
-    )
+    presentation.band === 'faisca'
+      ? // Na Faísca a ideia só vai à conta quando ganha a primeira parte (19/12/2026).
+        state.create(faiscaStarterBoard(), { rascunho: true })
+      : state.create(
+          presentation.band === 'explorador'
+            ? exploradorStarterBoard()
+            : presentation.band === 'construtor'
+              ? construtorStarterBoard()
+              : presentation.band === 'inventor'
+                ? inventorStarterBoard()
+                : undefined,
+        )
   // Nas faixas, as últimas ideias primeiro; nas tabelas (Construtor, Inventor e Realizador), a
   // ordem que a criança escolher.
   const tabela = bandVisual === 'construtor' || look === 'realizador'
@@ -587,9 +593,10 @@ function BoardWorkspace({
           <FaiscaGallery
             items={faiscaItems}
             loading={state.loading}
+            failed={Boolean(state.error) && faiscaItems.length === 0 && !state.loading}
+            onRetry={state.back}
             readOnly={Boolean(adapter.readOnly)}
             {...(adapter.mascotImages?.happy ? { zappy: adapter.mascotImages.happy } : {})}
-            help={presentation.help}
             notices={alerts}
             saved={
               adapter.boardStorage === 'temporary'
@@ -598,36 +605,22 @@ function BoardWorkspace({
             }
             listen={listenPlatform}
             onNew={createBoard}
+            onStory={(historiaId) => {
+              const historia = FAISCA_HISTORIAS_PRONTAS.find((item) => item.id === historiaId)
+              if (historia) state.create(quadroDaHistoria(historia))
+            }}
             onOpen={(id) => void state.open(id)}
-            onOpenCopy={() => boardFile.current?.click()}
             onDelete={(id) => state.removeById(id)}
-            onDownload={(id) => {
-              void state
-                .read(id)
-                .then(download)
-                .catch(() => setNotice('Não foi possível baixar este quadro.'))
-            }}
-            onRename={(id, name) => {
-              void state
-                .writeById(id, (document) => ({ ...document, title: name }))
-                .then((ok) => {
-                  if (!ok && alive.current) setNotice('Não consegui mudar o nome agora.')
-                })
-            }}
-            onDuplicate={(id) => {
-              void state
-                .writeById(
-                  id,
-                  (document) => ({
-                    ...document,
-                    title: `Cópia de ${document.title}`.slice(0, 120),
-                  }),
-                  true,
-                )
-                .then((ok) => {
-                  if (!ok && alive.current) setNotice('Não consegui fazer a cópia agora.')
-                })
-            }}
+            onDuplicate={(id) =>
+              state.writeById(
+                id,
+                (document) => ({
+                  ...document,
+                  title: `Cópia de ${document.title}`.slice(0, 120),
+                }),
+                true,
+              )
+            }
           />
         ) : state.loading ? (
           <p role="status">Abrindo seus quadros…</p>
@@ -850,7 +843,7 @@ function BoardWorkspace({
             doc={faiscaDoc}
             view={faiscaView}
             notices={alerts}
-            onChange={state.change}
+            onChange={(next) => state.change(comNomeDaHistoria(faiscaDoc, next))}
             blocked={blocked}
             readOnly={adapter.readOnly === true}
             saving={state.busy || state.dirty}

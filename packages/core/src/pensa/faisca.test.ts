@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import { CENA_ICONS } from '../cena-art/icons'
 import { type PensaBoardDocument, PensaBoardListSchema, pensaBoardNode } from './board'
-import { FAISCA_ACTIONS, faiscaAction, pensaFaiscaSummary, readPensaFaiscaStory } from './faisca'
+import {
+  FAISCA_ACTIONS,
+  FAISCA_DEFAULT_TITLE,
+  faiscaAction,
+  faiscaStoryTitle,
+  faiscaTitleIsAuto,
+  pensaFaiscaSummary,
+  readPensaFaiscaStory,
+} from './faisca'
 
 function board(
   fill: Record<string, { labels?: string[]; text?: string; kind?: 'text' | 'drawing' | 'image' }>,
@@ -135,4 +143,39 @@ test('a ponte usa apenas imagens válidas de Quem e Onde e a galeria continua se
   for (const node of doc.nodes)
     if (node.kind === 'image') node.image = 'https://example.invalid/externa'
   expect(readPensaFaiscaStory(doc)?.imagens).toBeUndefined()
+})
+
+describe('o nome que nasce da história (galeria da Faísca, 19/12/2026)', () => {
+  test('Quem e Onde prontos dão o nome; desenho e vazio ficam "Minha ideia"', () => {
+    expect(faiscaStoryTitle({ quem: 'gato', onde: 'praia' })).toBe('O gato na praia')
+    expect(faiscaStoryTitle({ quem: 'estrela', onde: 'lagoa' })).toBe('A estrela na lagoa')
+    expect(faiscaStoryTitle({ quem: 'foguete', onde: 'noite' })).toBe('O foguete de noite')
+    expect(faiscaStoryTitle({ quem: 'sapo', onde: null })).toBe('O sapo')
+    expect(faiscaStoryTitle({ quem: null, onde: 'floresta' })).toBe('Uma ideia na floresta')
+    expect(faiscaStoryTitle({ quem: null, onde: null })).toBe(FAISCA_DEFAULT_TITLE)
+    expect(faiscaStoryTitle(null)).toBe('Minha ideia')
+  })
+
+  test('toda figura pronta tem um nome com artigo, e todo lugar uma preposição', () => {
+    for (const quem of [
+      'gato',
+      'peixe',
+      'estrela',
+      'lampada',
+      'sapo',
+      'cachorro',
+      'passaro',
+      'robo',
+      'foguete',
+    ])
+      expect(faiscaStoryTitle({ quem, onde: null })).toMatch(/^[OA] \S/)
+    for (const onde of ['praia', 'floresta', 'noite', 'lagoa'])
+      expect(faiscaStoryTitle({ quem: null, onde })).toMatch(/^Uma ideia (na|no|de) \S/)
+  })
+
+  test('só o nome automático acompanha a história', () => {
+    expect(faiscaTitleIsAuto('Minha ideia', null)).toBe(true)
+    expect(faiscaTitleIsAuto('O gato', { quem: 'gato', onde: null })).toBe(true)
+    expect(faiscaTitleIsAuto('A aventura do Théo', { quem: 'gato', onde: null })).toBe(false)
+  })
 })

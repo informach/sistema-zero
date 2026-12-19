@@ -459,6 +459,11 @@ bolinha de cada criança no menu do Família.
   `faiscaFigureArticle` (o artigo da figura, "o sapo", "a lagoa") e `pensaIdeaProjectId(boardId)`:
   o id do projeto do Estúdio de uma ideia, `ideia-<32 hex>` (o uuid do quadro sem hífens; quadro
   inválido lança). ⚠️ `pensa-<32 hex>` é do jogo das missões do Pensa: os dois nunca se cruzam.
+- O nome que nasce da história (19/12/2026, galeria "Minhas ideias" da Faísca):
+  `FAISCA_DEFAULT_TITLE` ("Minha ideia"), `faiscaStoryTitle({quem, onde})` ("O gato na praia",
+  "O sapo", "Uma ideia na floresta", "O foguete de noite": artigo da figura de `cena-art`, "de"
+  só na noite; desenho ou nada = "Minha ideia") e `faiscaTitleIsAuto(title, anterior)` (o título
+  ainda é o de fábrica ou o automático da história de antes; só então acompanha a história).
 
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 

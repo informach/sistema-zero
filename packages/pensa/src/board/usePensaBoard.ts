@@ -166,15 +166,24 @@ export function usePensaBoard(
       if (active.current) setLoading(false)
     }
   }
-  function create(document: PensaBoardDocument = emptyPensaBoard()) {
+  /**
+   * Um quadro novo. Com `rascunho` (a "Nova ideia" da Faísca, 19/12/2026) o documento de partida
+   * fica como já confirmado: só vai à conta na primeira mudança, e quem sai sem mexer não deixa
+   * uma ideia vazia (o teto é de 100).
+   */
+  function create(
+    document: PensaBoardDocument = emptyPensaBoard(),
+    opcoes: { rascunho?: boolean } = {},
+  ) {
     if (singleBoard || readOnly || dirty || lock.current) return
     setError(null)
+    const parsed = PensaBoardDocumentSchema.parse(document)
     setBoard({
       id: crypto.randomUUID(),
       revision: 0,
-      document: PensaBoardDocumentSchema.parse(document),
+      document: parsed,
     })
-    confirmDocument(null)
+    confirmDocument(opcoes.rascunho ? JSON.stringify(parsed) : null)
     setUndo([])
     setRedo([])
   }

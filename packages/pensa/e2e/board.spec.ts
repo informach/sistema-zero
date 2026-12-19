@@ -153,30 +153,32 @@ test('quadro da Faísca: figura, ação, balão, apagar e desfazer, história e 
 
   await page.setViewportSize({ width: 1180, height: 820 })
   await page.reload()
-  // Os cinco lugares cheios: o selo "História pronta" no cartão.
-  await expect(page.getByText('História pronta', { exact: true })).toBeVisible()
+  // Minhas ideias: o nome nasceu da história e os cinco pontinhos estão cheios.
+  const ideia = page.locator('[data-pz-faisca-ideia]').first()
+  await expect(ideia.getByText('O sapo na lagoa', { exact: true })).toBeVisible()
+  await expect(ideia.getByRole('img', { name: '5 de 5 partes da história prontas' })).toBeVisible()
   await page.screenshot({ path: info.outputPath('faisca-galeria-1180.png') })
-  // Minhas ideias: o "⋯" do cartão guarda as coisas de adulto.
-  await page.getByRole('button', { name: 'Mais coisas com Minha ideia, para um adulto' }).click()
-  await expect(page.getByRole('menuitem', { name: 'Baixar uma cópia' })).toBeVisible()
+  // O "⋯" do ladrilho tem só "Fazer uma cópia" e "Tirar daqui"; tirar tem Desfazer.
+  await page.getByRole('button', { name: 'Mais coisas para O sapo na lagoa' }).click()
+  await expect(page.locator('.pz-fxg-menu__item')).toHaveText(['Fazer uma cópia', 'Tirar daqui'])
   await page.screenshot({ path: info.outputPath('faisca-galeria-menu-1180.png') })
-  await page.keyboard.press('Escape')
-  // A importação de arquivos fica no menu do adulto, inclusive na tela pequena.
-  await expect(page.getByRole('button', { name: 'Importar', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Tirar daqui' }).click()
+  await expect(page.locator('[data-pz-faisca-ideia]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Desfazer' }).click()
+  await expect(page.locator('[data-pz-faisca-ideia]')).toHaveCount(1)
+  // Saíram o Importar, o Procurar e o "Como o Pensa ajuda a criança" (são do adulto).
+  await expect(page.getByRole('button', { name: /Importar|Procurar/ })).toHaveCount(0)
+  // Começar de uma história: a janela com as quatro, também na tela pequena.
   await page.setViewportSize({ width: 320, height: 568 })
-  await page.getByRole('button', { name: 'Mais coisas, para um adulto' }).click()
-  await expect(page.getByRole('menuitem', { name: 'Como o Pensa ajuda a criança' })).toBeVisible()
-  await expect(page.getByRole('menu', { name: 'Mais coisas, para um adulto' })).toBeInViewport({
-    ratio: 1,
-  })
-  const chooser = page.waitForEvent('filechooser')
-  await page.getByRole('menuitem', { name: 'Importar uma ideia' }).click()
-  expect((await chooser).isMultiple()).toBe(false)
+  await page.getByRole('button', { name: 'Começar de uma história' }).click()
+  await expect(page.getByRole('dialog').locator('.pz-fxg-modelo')).toHaveCount(4)
+  expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: info.outputPath('faisca-historias-320.png'), fullPage: true })
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 820, height: 1180 })
   await page.screenshot({ path: info.outputPath('faisca-galeria-820.png'), fullPage: true })
   expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
-  await page.getByRole('button', { name: 'Abrir Minha ideia' }).first().click()
+  await page.getByRole('button', { name: 'Continuar' }).click()
   await expect(page.getByText('O sapo pula', { exact: true })).toBeVisible()
   await expect(page.getByText('Ele acha um peixe', { exact: true })).toBeVisible()
   // O quadro livre do mesmo documento, pelo menu do adulto: os cinco lugares e as cinco coisas.
@@ -214,10 +216,10 @@ test('quadro da Faísca: "Meus desenhos" põe o desenho do Pinta e a galeria mar
   expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
   await page.reload()
   // A galeria lê o resumo salvo: dois lugares cheios, três marcas vazias.
-  const marks = page.getByRole('img', { name: '2 de 5 partes prontas' })
+  const ideia = page.locator('[data-pz-faisca-ideia]').first()
+  const marks = ideia.getByRole('img', { name: '2 de 5 partes da história prontas' })
   await expect(marks).toBeVisible()
-  await expect(marks.locator('.pz-fx-chip.is-empty')).toHaveCount(3)
-  await expect(page.getByText('História pronta', { exact: true })).toHaveCount(0)
+  await expect(marks.locator('.pz-fxg-ponto.is-cheio')).toHaveCount(2)
   await page.screenshot({ path: info.outputPath('faisca-galeria-marcas-820.png'), fullPage: true })
 })
 
