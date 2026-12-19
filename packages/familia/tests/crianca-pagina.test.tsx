@@ -581,4 +581,84 @@ describe('a aba Criações (16/12/2026)', () => {
     const put = chamadas.find((chamada) => chamada.method === 'PUT')
     expect(put?.url).toBe(`/api/familia/children/${THEO}/pinta-drawings/gato-1/name`)
   })
+  test('os modelos do Molda (19/12/2026): o nome segue o Molda', async () => {
+    const chamadas = install(() => Response.json({ id: 'nave-1', pendingName: 'nave-azul' }))
+    const pagina = paginaDoTheo({ aba: 'criacoes' })
+    if (pagina.criacoes)
+      pagina.criacoes = {
+        ...pagina.criacoes,
+        moldaGaleria: {
+          state: 'ok',
+          value: {
+            profileId: THEO,
+            items: [
+              {
+                id: 'nave-1',
+                name: 'nave',
+                updatedAt: '2026-12-15T12:00:00.000Z',
+                thumb: null,
+                pendingName: null,
+              },
+            ],
+            removed: [],
+          },
+        },
+      }
+    render(<CriancaPaginaView pagina={pagina} />)
+    const galeria = within(screen.getByRole('list', { name: 'Modelos da galeria do Molda' }))
+    fireEvent.click(galeria.getByRole('button', { name: 'Mudar o nome' }))
+    fireEvent.change(galeria.getByLabelText('Nome novo'), { target: { value: 'Nave Azul' } })
+    expect(galeria.getByText('Fica assim no Molda: nave-azul')).toBeTruthy()
+    fireEvent.click(galeria.getByRole('button', { name: 'Guardar o nome' }))
+    await waitFor(() =>
+      expect(screen.queryByText('Nome novo esperando: nave-azul') !== null).toBe(true),
+    )
+    const put = chamadas.find((chamada) => chamada.method === 'PUT')
+    expect(put?.url).toBe(`/api/familia/children/${THEO}/molda-models/nave-1/name`)
+  })
+
+  test('as ideias do Pensa (19/12/2026): baixar, as tiradas e como o Pensa ajuda', async () => {
+    const chamadas = install(() => Response.json({}, { status: 503 }))
+    const pagina = paginaDoTheo({ aba: 'criacoes' })
+    const IDEIA = '00000000-0000-4000-8000-0000000000aa'
+    if (pagina.criacoes)
+      pagina.criacoes = {
+        ...pagina.criacoes,
+        pensaGaleria: {
+          state: 'ok',
+          value: {
+            profileId: THEO,
+            items: [
+              {
+                id: IDEIA,
+                name: 'O gato na praia',
+                updatedAt: '2026-12-15T12:00:00.000Z',
+                thumb: null,
+                pendingName: null,
+              },
+            ],
+            removed: [
+              {
+                id: '00000000-0000-4000-8000-0000000000bb',
+                name: 'O sapo',
+                thumb: null,
+                removedAt: '2026-12-18T12:00:00.000Z',
+                expiresAt: '2027-01-17T12:00:00.000Z',
+              },
+            ],
+          },
+        },
+      }
+    render(<CriancaPaginaView pagina={pagina} />)
+    expect(screen.getByRole('heading', { name: 'Ideias tiradas' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Como o Pensa ajuda a criança' })).toBeTruthy()
+    const galeria = within(screen.getByRole('list', { name: 'Ideias do Pensa' }))
+    fireEvent.click(galeria.getByRole('button', { name: 'Baixar a ideia' }))
+    await waitFor(() =>
+      expect(screen.queryByText('Não deu para baixar a ideia agora. Tente de novo.') !== null).toBe(
+        true,
+      ),
+    )
+    expect(chamadas[0]?.url).toBe(`/api/familia/children/${THEO}/pensa-ideas/${IDEIA}/download`)
+  })
 })

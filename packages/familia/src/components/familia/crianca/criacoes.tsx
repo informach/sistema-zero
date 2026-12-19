@@ -66,9 +66,10 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             key={tool}
             profileId={crianca.id}
             tool={tool}
-            leitura={
-              tool === 'pinta' ? semTirados(criacoes.pinta, criacoes.pintaGaleria) : criacoes[tool]
-            }
+            leitura={semTirados(
+              criacoes[tool],
+              tool === 'pinta' ? criacoes.pintaGaleria : criacoes.moldaGaleria,
+            )}
           />
         ))}
         {/* Os desenhos do Pinta (19/12/2026): o nome novo e os tirados, como os jogos. */}
@@ -81,12 +82,32 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             ferramenta="pinta"
           />
         ) : null}
+        {/* Os modelos do Molda (19/12/2026): o nome novo e os tirados, como os desenhos. */}
+        {criacoes.moldaGaleria ? (
+          <JogosDoEstudio
+            profileId={crianca.id}
+            nome={crianca.name}
+            decide={permissoes.decide}
+            leitura={criacoes.moldaGaleria}
+            ferramenta="molda"
+          />
+        ) : null}
         <JogosDoEstudio
           profileId={crianca.id}
           nome={crianca.name}
           decide={permissoes.decide}
           leitura={criacoes.estudio}
         />
+        {/* As ideias do Pensa (19/12/2026): baixar, o nome novo e as tiradas. */}
+        {criacoes.pensaGaleria ? (
+          <JogosDoEstudio
+            profileId={crianca.id}
+            nome={crianca.name}
+            decide={permissoes.decide}
+            leitura={criacoes.pensaGaleria}
+            ferramenta="pensa"
+          />
+        ) : null}
       </div>
       <div className="flex min-w-0 flex-col gap-5">
         {criacoes.envios ? (
@@ -95,6 +116,7 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
         {criacoes.folha ? (
           <TamanhoDaFolha profileId={crianca.id} nome={crianca.name} leitura={criacoes.folha} />
         ) : null}
+        {criacoes.pensaGaleria ? <ComoOPensaAjuda nome={crianca.name} /> : null}
         {permissoes.decide ? null : (
           <p className="sz-flat text-[0.9rem]">
             Trazer um arquivo para {crianca.name} e escolher o tamanho da folha ficam com quem
@@ -106,7 +128,27 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
   )
 }
 
-/** A lista para baixar sem os desenhos que a criança tirou (eles aparecem em "Desenhos tirados"). */
+/**
+ * "Como o Pensa ajuda a criança" (19/12/2026): saiu da tela da criança (era do "⋯" da galeria da
+ * Faísca) e vem para o adulto, junto das ideias.
+ */
+function ComoOPensaAjuda({ nome }: { nome: string }) {
+  return (
+    <Secao
+      id="criacoes-pensa-ajuda"
+      titulo="Como o Pensa ajuda a criança"
+      apoio={`No Pensa, ${nome} conta uma ideia de jogo em cinco partes: quem, onde, o que acontece primeiro, depois e no final.`}
+    >
+      <p className="text-[0.95rem]">
+        Contar a história antes de montar ajuda a pensar em ordem: começo, meio e fim. As figuras e
+        as ações são as mesmas do Estúdio, então a ideia vira o começo de um jogo quando {nome}{' '}
+        quiser. Não há certo nem errado: vale mudar uma parte e contar de novo.
+      </p>
+    </Secao>
+  )
+}
+
+/** A lista para baixar sem o que a criança tirou (aparece em "Desenhos tirados", "Modelos tirados"). */
 function semTirados(
   lista: Read<GuardianCreations>,
   galeria: CriacoesDaCrianca['pintaGaleria'],

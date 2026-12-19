@@ -3,6 +3,7 @@ import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { ExportacaoFormato } from '@sistemazero/core/creations/exportacoes'
 import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
+import { StudioGameMarksSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/core/pensa'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
@@ -127,22 +128,37 @@ async function pensaRead(read: Read): Promise<HomeCreationRead> {
   }
 }
 
+/**
+ * As ideias que a criança tirou da galeria do Pensa (19/12/2026), lidas das marcas. Falha = nada
+ * escondido: a lista nunca cai por isso.
+ */
+async function hiddenIdeas(read: Read): Promise<ReadonlySet<string>> {
+  const result = await safe(() => read('/members/pensa-idea-marks', options))
+  const marks = StudioGameMarksSchema.safeParse(result?.status === 200 ? result.body : null)
+  return new Set(marks.success ? marks.data.removed.map((mark) => mark.itemId) : [])
+}
+
 async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRead> {
-  const result = await safe(() => read('/members/pensa/boards', options))
+  const [result, hidden] = await Promise.all([
+    safe(() => read('/members/pensa/boards', options)),
+    hiddenIdeas(read),
+  ])
   const boards = PensaBoardListSchema.safeParse(result?.status === 200 ? result.body : null)
   if (!boards.success) return { items: [], complete: false }
   return {
     complete: true,
-    items: boards.data.map((board) => ({
-      kind: 'creation',
-      title: board.title,
-      updatedAt: board.updatedAt,
-      href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
-      description: 'Sua ideia guardada no Pensa.',
-      // Marco C (C3b): a miniatura desenhada do quadro (o Members gera ao salvar).
-      coverImageUrl: creationThumb(board.thumb),
-      tool: 'pensa' as const,
-    })),
+    items: boards.data
+      .filter((board) => !hidden.has(board.id))
+      .map((board) => ({
+        kind: 'creation',
+        title: board.title,
+        updatedAt: board.updatedAt,
+        href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
+        description: 'Sua ideia guardada no Pensa.',
+        // Marco C (C3b): a miniatura desenhada do quadro (o Members gera ao salvar).
+        coverImageUrl: creationThumb(board.thumb),
+        tool: 'pensa' as const,
+      })),
   }
 }
 

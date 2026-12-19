@@ -2,6 +2,7 @@
 
 import type { StudioMoldaLibraryAdapter, StudioPintaLibraryAdapter } from '@sistemazero/studio'
 import { useLayoutEffect, useMemo } from 'react'
+import type { MoldaHiddenModels } from '../../lib/molda-hidden-models'
 import type { PintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { sessionFetch } from '../../lib/session-fetch'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
@@ -19,6 +20,8 @@ export function useStudioCreationLibraries(
   pessoaId?: string | null,
   /** Os desenhos que a criança tirou da galeria do Pinta (19/12/2026): a gaveta não os mostra. */
   hiddenPinta?: PintaHiddenDrawings,
+  /** As criações tiradas da galeria do Molda (19/12/2026): a gaveta também não as mostra. */
+  hiddenMolda?: MoldaHiddenModels,
 ) {
   const pintaOwner = useMemo(
     () => ({
@@ -311,16 +314,21 @@ export function useStudioCreationLibraries(
         signal.throwIfAborted()
         const lib = await import('@sistemazero/molda/studio-library')
         signal.throwIfAborted()
-        const items = await lib.listGalleryForStudio({ namespace, signal })
+        const [items, hidden] = await Promise.all([
+          lib.listGalleryForStudio({ namespace, signal }),
+          hiddenMolda ? hiddenMolda() : null,
+        ])
         signal.throwIfAborted()
-        return items.map((item) => ({
-          id: item.id,
-          name: item.name,
-          kind: item.kind,
-          updatedAt: item.updatedAt,
-          thumbDataUrl: item.thumbDataUrl,
-          ...(Number.isFinite(item.bytes) ? { bytes: item.bytes } : {}),
-        }))
+        return items
+          .filter((item) => !hidden?.has(item.id))
+          .map((item) => ({
+            id: item.id,
+            name: item.name,
+            kind: item.kind,
+            updatedAt: item.updatedAt,
+            thumbDataUrl: item.thumbDataUrl,
+            ...(Number.isFinite(item.bytes) ? { bytes: item.bytes } : {}),
+          }))
       },
       async import(creationId, options) {
         const signal = signalFor(options?.signal),
@@ -404,7 +412,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [moldaOwner])
+  }, [moldaOwner, hiddenMolda])
 
   return { pintaLibrary, moldaLibrary }
 }

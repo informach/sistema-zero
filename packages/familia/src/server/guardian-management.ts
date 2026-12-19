@@ -121,3 +121,14 @@ export const parentPintaDrawings = createParentStudioGamesRoutes(
   shell.gateway.gatewayFetch,
   'pinta',
 )
+// Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): as mesmas regras.
+export const parentMoldaModels = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'molda',
+)
+export const parentPensaIdeas = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'pensa',
+)

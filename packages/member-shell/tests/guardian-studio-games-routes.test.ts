@@ -296,3 +296,47 @@ describe('os desenhos do Pinta (19/12/2026): as mesmas rotas, outro endereço', 
     ])
   })
 })
+
+describe('os modelos do Molda e as ideias do Pensa (19/12/2026)', () => {
+  for (const [tool, parentPath, marksPath, frase] of [
+    ['molda', 'molda-models', 'molda-model-marks', 'Este modelo não está mais esperando aqui.'],
+    ['pensa', 'pensa-ideas', 'pensa-idea-marks', 'Esta ideia não está mais esperando aqui.'],
+  ] as const)
+    test(`${tool}: os endereços e as palavras da ferramenta`, async () => {
+      const calls: string[] = []
+      const parentRoutes = createParentStudioGamesRoutes(
+        { getSession: async () => parent },
+        async (path: string, options: CallOpts) => {
+          calls.push(`${options.method ?? 'GET'} ${path}`)
+          return {
+            status: 404,
+            body: { error: { code: 'STUDIO_GAME_MARK_NOT_FOUND', message: 'x' } },
+          }
+        },
+        tool,
+      )
+      const rename = await parentRoutes.name.PUT(
+        req('/d1/name', { method: 'PUT', body: JSON.stringify({ name: 'Gato' }) }),
+        params('d1'),
+      )
+      expect(((await rename.json()) as { error: { message: string } }).error.message).toBe(frase)
+      const childRoutes = createStudioGameMarksRoutes({
+        session: { getSession: async () => child },
+        gateway: {
+          gatewayFetch: async (path, options) => {
+            calls.push(`${options.method} ${path}`)
+            return { status: 200, body: { removed: [], renames: [] } }
+          },
+        },
+        tool,
+      })
+      const list = await childRoutes.list.GET(
+        new Request('http://kids.test/api/criacoes/x', { headers: { 'x-sz-viewer': profileId } }),
+      )
+      expect(list.status).toBe(200)
+      expect(calls).toEqual([
+        `PUT /members/parents/children/${profileId}/${parentPath}/d1/name`,
+        `GET /members/${marksPath}`,
+      ])
+    })
+})

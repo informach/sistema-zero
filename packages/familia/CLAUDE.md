@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Os modelos do Molda e as ideias do Pensa na aba Criações (19/12/2026)
+
+`JogosDoEstudio` ganhou `ferramenta` `molda` (prévia "Fica assim no Molda: …", `moldaModelName`) e
+`pensa` (o nome como escrito, `pensaIdeaName`, até 120, e "Baixar a ideia", que todos que veem a aba
+têm). `TEXTOS` traz, por ferramenta, a régua do nome (`regua`), a prévia e as frases com o gênero
+certo ("Ideias tiradas", "ela fica guardada"). `lerCriacoes` lê também `moldaGaleria` e
+`pensaGaleria` (`MARCAS_DA_FERRAMENTA` em `server/crianca.ts`; `parentMoldaModels` e
+`parentPensaIdeas` em `server/guardian-management.ts`, rotas
+`api/familia/children/[id]/molda-models|pensa-ideas[/[gameId]/restore|name|download]`). O modelo
+tirado sai da lista de baixar do Molda (`semTirados`). Na coluna da direita, "Como o Pensa ajuda a
+criança" (saiu da tela da criança). `baixarIdeia` (`lib/criacoes.ts`) confere o quadro pelo
+`GuardianPensaIdeaDownloadSchema` e salva o `.pensa.json`. Testes: os casos do Molda e do Pensa em
+`tests/crianca-pagina.test.tsx` e no `tests/fixtures/crianca-server.fixture.ts`.
+
 ## Os desenhos do Pinta na aba Criações (19/12/2026, galeria do Pinta da Faísca)
 
 `JogosDoEstudio` ganhou `ferramenta` (`studio` padrão, `pinta`): as palavras, o ícone, o teto do

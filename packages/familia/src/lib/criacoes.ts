@@ -4,6 +4,7 @@ import {
   GuardianCreationDownloadSchema,
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
+import { GuardianPensaIdeaDownloadSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
 
 /**
  * A aba Criações da página da criança (16/12/2026): regras puras e as idas ao BFF que o navegador
@@ -183,10 +184,15 @@ export async function acaoDoJogo(
   profileId: string,
   gameId: string,
   acao: { tipo: 'trazer' } | { tipo: 'nome'; nome: string } | { tipo: 'desistir' },
-  /** Os desenhos do Pinta (19/12/2026) usam as mesmas ações, no endereço deles. */
-  ferramenta: 'studio' | 'pinta' = 'studio',
+  /** O Pinta, o Molda e o Pensa (19/12/2026) usam as mesmas ações, no endereço deles. */
+  ferramenta: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
 ): Promise<{ ok: true } | { ok: false; frase: string }> {
-  const pasta = ferramenta === 'pinta' ? 'pinta-drawings' : 'studio-games'
+  const pasta = {
+    studio: 'studio-games',
+    pinta: 'pinta-drawings',
+    molda: 'molda-models',
+    pensa: 'pensa-ideas',
+  }[ferramenta]
   const base = `/api/familia/children/${encodeURIComponent(profileId)}/${pasta}/${encodeURIComponent(gameId)}`
   const response = await fetcher(acao.tipo === 'trazer' ? `${base}/restore` : `${base}/name`, {
     method: acao.tipo === 'trazer' ? 'POST' : acao.tipo === 'nome' ? 'PUT' : 'DELETE',
@@ -217,4 +223,32 @@ export async function acaoDoJogo(
   if (response?.status === 401)
     return { ok: false, frase: 'Entre de novo na área dos responsáveis.' }
   return { ok: false, frase: 'Não deu para fazer isso agora. Tente de novo.' }
+}
+
+/**
+ * Baixa uma ideia do Pensa (19/12/2026): o BFF devolve o quadro e o nome do arquivo
+ * (`GuardianPensaIdeaDownloadSchema`); o conteúdo é o `.pensa.json` que o "Abrir cópia" do Pensa lê.
+ */
+export async function baixarIdeia(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  profileId: string,
+  ideiaId: string,
+): Promise<{ ok: true; nome: string; texto: string } | { ok: false; frase: string }> {
+  const frase = 'Não deu para baixar a ideia agora. Tente de novo.'
+  try {
+    const response = await fetcher(
+      `/api/familia/children/${encodeURIComponent(profileId)}/pensa-ideas/${encodeURIComponent(ideiaId)}/download`,
+      { cache: 'no-store' },
+    )
+    if (!response.ok) return { ok: false, frase }
+    const parsed = GuardianPensaIdeaDownloadSchema.safeParse(await response.json())
+    if (!parsed.success || parsed.data.id !== ideiaId) return { ok: false, frase }
+    return {
+      ok: true,
+      nome: parsed.data.fileName,
+      texto: JSON.stringify(parsed.data.document, null, 2),
+    }
+  } catch {
+    return { ok: false, frase }
+  }
 }

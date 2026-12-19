@@ -33,6 +33,7 @@ import {
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
+import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFaiscaEditorHost } from './faisca-editor-help'
@@ -161,6 +162,15 @@ export function MoldaClient({
   // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
   const guardianInbox = useMemo(
     () => (audience === 'kids' && viewerId ? quietGuardianInbox('molda', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  // As marcas dos modelos (galeria "Meus modelos" da Faísca, 19/12/2026): o "Tirar daqui" esconde
+  // por 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const modelMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId
+        ? createStudioGameMarks({ viewerId, basePath: MOLDA_MODEL_MARKS_API })
+        : undefined,
     [audience, viewerId],
   )
   const onWorkspaceChange = useCallback(
@@ -399,6 +409,7 @@ export function MoldaClient({
       renderPlatformListen: renderZappyPlatformListen,
       ...(paletteLibrary ? { paletteLibrary } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
+      ...(modelMarks ? { modelMarks } : {}),
       // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao
       // Molda. Fora de uma missão, a criança cria a lista na própria tela.
       ...(planParts.length ? { planParts } : {}),
@@ -455,6 +466,7 @@ export function MoldaClient({
     // nesta plataforma (o hook que o calculava era código morto).
     [
       guardianInbox,
+      modelMarks,
       planParts,
       studioAvailable,
       presentation,

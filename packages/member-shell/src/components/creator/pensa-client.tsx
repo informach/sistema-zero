@@ -20,6 +20,7 @@ import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mis
 import { createPensaPintaDrawings, importPensaActor } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
+import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-game-marks'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
@@ -148,6 +149,16 @@ export function PensaClient({
     () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
     [audience, viewerId],
   )
+  // As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026): o "Tirar daqui" esconde
+  // por 30 dias (depois o servidor apaga) e o nome novo do responsável é aplicado aqui. Só o perfil
+  // da criança no Kids, fora do suporte só leitura.
+  const ideaMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId && !supportReadOnly
+        ? createStudioGameMarks({ viewerId, basePath: PENSA_IDEA_MARKS_API })
+        : undefined,
+    [audience, viewerId, supportReadOnly],
+  )
   const { pintaLibrary } = useStudioCreationLibraries(
     viewerId ? creatorStorageNamespace(viewerId, audience) : null,
     Boolean(studioIdeas && pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly),
@@ -255,6 +266,7 @@ export function PensaClient({
             }),
           }
         : {}),
+      ...(ideaMarks ? { ideaMarks } : {}),
       onOpenGame: (game) =>
         navigatePensaMission(
           game.studioAuthoring === 'code'
@@ -277,6 +289,7 @@ export function PensaClient({
       pintaDrawings,
       pintaLibrary,
       hiddenPinta,
+      ideaMarks,
     ],
   )
   return (
