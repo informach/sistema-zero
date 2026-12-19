@@ -23,6 +23,7 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       'Adicionar filho(a)',
       'Acesso nos aparelhos',
       'Autorizar aparelho',
+      'Gerar código',
       'Eu sou criador(a)',
     ]) {
       expect(constants.split(label).length - 1).toBeGreaterThanOrEqual(2) // texto e HTML
@@ -47,6 +48,7 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       'sem usar a sua senha',
       'Acesso nos aparelhos',
       'Autorizar aparelho',
+      'Gerar código',
       'O Família mostra um código',
       'Eu sou criador(a)',
       'continuam guardados',

@@ -1,5 +1,9 @@
 # Como fazer: a biblioteca de ajuda do Kids
 
+## Revisão de 19/12/2026
+
+Os 83 endereços de tutoriais responderam em staging. A revisão na fonte atualiza 13 tutoriais, preserva os endereços e retira imagens desatualizadas dos passos alterados. Validar o lote antes de publicar no Admin e conferir depois o texto pelo perfil de destino. Uma página que abre pode servir uma revisão anterior. As seções datadas abaixo registram lotes anteriores.
+
 ## Atualização de 26/10/2026: 83 tutoriais
 
 Depois da auditoria de 26/10 (82 tutoriais, publicados nos dois bancos), o staging trouxe a Jornada do

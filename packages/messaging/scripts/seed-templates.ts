@@ -195,8 +195,8 @@ const divider = `<hr class="dvd" style="border:0;border-top:1px solid ${BORDER};
 
 /** Preparação do computador, em texto puro (WhatsApp) e em HTML (e-mail). */
 const DEVICE_SETUP = {
-  text: 'Depois de entrar, abra Minha família e clique em Adicionar filho(a). Se a criança já tem perfil, clique em Acesso nos aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho e escolha o prazo. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
-  html: 'Depois de entrar, abra <strong>Minha família</strong> e clique em <strong>Adicionar filho(a)</strong>. Se a criança já tem perfil, clique em <strong>Acesso nos aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em <strong>Eu sou criador(a)</strong> e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  text: 'Depois de entrar, abra Minha família. Se precisar criar o perfil, clique em Adicionar filho(a). Se a criança já tem perfil, clique em Acesso nos aparelhos no cartão dela. Na página da criança, clique em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em Eu sou criador(a) e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
+  html: 'Depois de entrar, abra <strong>Minha família</strong>. Se precisar criar o perfil, clique em <strong>Adicionar filho(a)</strong>. Se a criança já tem perfil, clique em <strong>Acesso nos aparelhos</strong> no cartão dela. Na página da criança, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código: no computador do seu filho, abra o Sistema Zero Kids, clique em <strong>Eu sou criador(a)</strong> e digite esse código. Depois disso ele entra pelo próprio perfil, sem a sua senha e sem o código do seu e-mail.',
 }
 
 /** Conta que já existia: a autorização feita antes continua valendo. */
@@ -302,7 +302,7 @@ export const seeds = [
           'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
         ),
         p(
-          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, clique em <strong>Acesso nos aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong> e escolha o prazo. O Família mostra um código para a criança digitar no computador dela.',
+          'Para isso, você prepara o computador dele uma vez. Entre no Sistema Zero Família e, em <strong>Minha família</strong>, clique em <strong>Acesso nos aparelhos</strong> no cartão da criança. Na página dela, clique em <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em <strong>Gerar código</strong>. O Família mostra um código para a criança digitar no computador dela.',
         ),
         p(
           'Nesse computador, a criança abre o Sistema Zero Kids, clica em <strong>Eu sou criador(a)</strong> e digita o código. Irmãos no mesmo computador recebem cada um a sua autorização, na página de cada criança.',
@@ -327,7 +327,7 @@ export const seeds = [
     variables: ['nome', 'link'],
     body: [
       'Olá, {{nome}}! Mudamos a forma de entrar na plataforma. Agora seu filho entra pelo próprio perfil, sem usar a sua senha nem o código que chega ao seu e-mail.',
-      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, clique em Acesso nos aparelhos no cartão da criança, em Minha família, e, na página dela, em Autorizar aparelho. O Família mostra um código para a criança digitar no computador dela.',
+      'Você prepara o computador dele uma vez: entre no Sistema Zero Família pelo link abaixo, clique em Acesso nos aparelhos no cartão da criança, em Minha família, e, na página dela, em Autorizar aparelho. Dê um nome ao aparelho, escolha o prazo e clique em Gerar código. O Família mostra um código para a criança digitar no computador dela.',
       '{{link}}',
       'Nesse computador, a criança abre o Sistema Zero Kids, clica em Eu sou criador(a) e digita o código. Os perfis, as criações e o progresso continuam guardados.',
     ].join('\n\n'),

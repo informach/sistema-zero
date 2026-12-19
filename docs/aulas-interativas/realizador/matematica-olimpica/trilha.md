@@ -2,7 +2,13 @@
 
 Nível definido pela equivalência escolar e pelas condições do regulamento vigente.
 
-Curso → biblioteca básica → intermediária → avançada → avaliação selecionada pela matrícula. As etapas admitem retomadas; a conclusão de um bloco não obriga a avançar sem compreensão.
+Curso → biblioteca básica → intermediária → avançada → simulados. É possível retomar uma etapa e praticar antes de avançar.
+
+## Escolha e privacidade no simulado
+
+A sondagem recomenda um dos três [percursos](simulados/percursos.json) de base, intermediário ou olímpico. A sugestão não é uma nota e a pessoa pode escolher outro percurso. Confira as regras de pontuação de cada prova antes de começar. Há seis provas autorais, com 92 questões em 106 etapas, contando os itens das discursivas.
+
+O resumo é privado. Quem estudou pode gerar um link com as informações que decidir compartilhar. Qualquer pessoa com o link pode ler esse recorte por até 30 dias. Use **Desfazer o link** para encerrar o acesso antes. A família não recebe automaticamente o resultado.
 
 ## Ponto de entrada
 
@@ -29,4 +35,4 @@ O laboratório HTML é um recurso local executável. As oficinas em JSON são at
 
 ## Percursos de retomada EJA
 
-As 68 aulas formam um acervo para seleção, não uma obrigação de percorrer tudo em linha. Para equivalência dos anos iniciais, começar por contagem, operações, códigos, tempo, medidas, caminhos e figuras. Para 6º–7º, acrescentar frações, proporção, restos, álgebra inicial, espaço e contagem. Para 8º–9º, incluir sistemas, funções, semelhança, Pitágoras e combinações. Para Ensino Médio, avançar para polinômios, recorrências, indução, trigonometria, probabilidade e geometria analítica. A necessidade observada decide a retomada; a matrícula decide o nível oficial. Os simulados compartilhados estão referenciados em `simulados/percursos.json`, com indicação da pasta que os contém.
+As 68 aulas formam um acervo para seleção, não uma obrigação de percorrer tudo em linha. Para equivalência dos anos iniciais, começar por contagem, operações, códigos, tempo, medidas, caminhos e figuras. Para 6º–7º, acrescentar frações, proporção, restos, álgebra inicial, espaço e contagem. Para 8º–9º, incluir sistemas, funções, semelhança, Pitágoras e combinações. Para Ensino Médio, avançar para polinômios, recorrências, indução, trigonometria, probabilidade e geometria analítica. A necessidade observada decide a retomada; a matrícula decide o nível oficial. Para a prática individual, use os seis simulados do próprio Realizador.
