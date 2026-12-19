@@ -111,7 +111,7 @@
       "tema": "Semelhança e área",
       "aula": 15,
       "jogo": 15,
-      "prompt": "Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. A área fica quantas vezes maior?",
+      "prompt": "Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. Por quanto foi multiplicada a área da foto?",
       "correctChoice": "A",
       "answer": "6,25",
       "points": 4
