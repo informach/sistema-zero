@@ -1759,7 +1759,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha quadriculada 5 × 5, quantos quadrados há, contando todos os tamanhos?",
+                    "prompt": "Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?",
                     "hints": [],
                     "kind": "choice",
                     "config": {

@@ -49,12 +49,12 @@
                     "afirmacao": "Todo quadrado mágico 3 × 3 tem soma 15 em cada linha.",
                     "casos": [
                       "1, 2, 3 / 4, 5, 6 / 7, 8, 9",
-                      "Nove vezes o 7",
+                      "9, 2, 7 / 4, 6, 8 / 5, 10, 3",
                       "8, 1, 6 / 3, 5, 7 / 4, 9, 2"
                     ],
-                    "pergunta": "Para a afirmação valer, o que o enunciado precisa exigir?",
+                    "pergunta": "Qual condição garante a soma 15 em cada linha?",
                     "condicoes": [
-                      "Os números são menores que 10.",
+                      "Os números são menores que 11.",
                       "Usa os números de 1 a 9, uma vez cada.",
                       "As diagonais também somam igual."
                     ]
@@ -107,14 +107,14 @@
                     "caso": 1,
                     "falasCasos": [
                       "As linhas somam 6, 15 e 24: não é mágico. Nem testa a afirmação.",
-                      "Tudo 7: cada linha, coluna e diagonal soma 21, não 15. A afirmação cai!",
+                      "Cada linha, coluna e diagonal soma 18. Por exemplo, 9 + 2 + 7 = 18. A afirmação cai!",
                       "São os números de 1 a 9, e tudo soma 15. Este caso só confirma."
                     ],
                     "certa": 1,
                     "falas": [
-                      "Os nove 7 são menores que 10, e cada linha soma 21.",
+                      "Os números de 2 a 10 são menores que 11 e cada linha soma 18.",
                       "Isso! Todas as linhas, colunas e diagonais somam 15.",
-                      "No quadrado só de 7, as diagonais também somam 21."
+                      "As diagonais também somam 18. Em uma delas, 9 + 6 + 3 = 18."
                     ]
                   }
                 }

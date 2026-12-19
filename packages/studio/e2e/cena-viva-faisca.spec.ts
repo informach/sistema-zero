@@ -231,7 +231,7 @@ test.describe('primeiro toque na bancada', () => {
       .tap({ position: { x: 36, y: 32 } })
   }
 
-  function checkGame(page: Page, expression: string, value: number) {
+  function checkGame(page: Page, expression: string, value: number | boolean) {
     return expect
       .poll(
         () =>
@@ -251,6 +251,14 @@ test.describe('primeiro toque na bancada', () => {
       )
       .toContain(value)
   }
+
+  test('Mudar cena deixa a criança continuar com Sumir e Aparecer', async ({ page }) => {
+    await add(page, 'Cena', /Mudar\s*cena/)
+    await add(page, 'Jeito', /Sumir/)
+    await checkGame(page, 'personagens[0]?.aparece', false)
+    await add(page, 'Jeito', /Aparecer/)
+    await checkGame(page, 'personagens[0]?.aparece', true)
+  })
 
   test('tocar em Trocar pose antes da bandeira cria uma pilha e um único Desfazer a remove', async ({
     page,

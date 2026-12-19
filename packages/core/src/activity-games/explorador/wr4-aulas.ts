@@ -518,8 +518,8 @@ const V42: readonly [PassoVis, PassoVis] = [
           fala: 'As linhas somam 6, 15 e 24: não é mágico. Nem testa a afirmação.',
         },
         {
-          t: 'Nove vezes o 7',
-          fala: 'Tudo 7: cada linha, coluna e diagonal soma 21, não 15. A afirmação cai!',
+          t: '9, 2, 7 / 4, 6, 8 / 5, 10, 3',
+          fala: 'Cada linha, coluna e diagonal soma 18. Por exemplo, 9 + 2 + 7 = 18. A afirmação cai!',
         },
         {
           t: '8, 1, 6 / 3, 5, 7 / 4, 9, 2',
@@ -527,16 +527,16 @@ const V42: readonly [PassoVis, PassoVis] = [
         },
       ],
       casoCerto: 1,
-      perg: 'Para a afirmação valer, o que o enunciado precisa exigir?',
+      perg: 'Qual condição garante a soma 15 em cada linha?',
       condicoes: [
         {
-          t: 'Os números são menores que 10.',
-          porque: 'Os nove 7 são menores que 10, e cada linha soma 21.',
+          t: 'Os números são menores que 11.',
+          porque: 'Os números de 2 a 10 são menores que 11 e cada linha soma 18.',
         },
         { t: 'Usa os números de 1 a 9, uma vez cada.', porque: '' },
         {
           t: 'As diagonais também somam igual.',
-          porque: 'No quadrado só de 7, as diagonais também somam 21.',
+          porque: 'As diagonais também somam 18. Em uma delas, 9 + 6 + 3 = 18.',
         },
       ],
       certa: 1,

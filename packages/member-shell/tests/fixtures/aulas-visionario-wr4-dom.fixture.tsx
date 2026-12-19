@@ -589,7 +589,7 @@ test('V42 M1 (base A30): prevê “Passa”; o brinquedo; a fronteira', async ()
     0,
     'As linhas somam 6, 15 e 24: não é mágico. Nem testa a afirmação.',
     2,
-    'No quadrado só de 7, as diagonais também somam 21.',
+    'As diagonais também somam 18. Em uma delas, 9 + 6 + 3 = 18.',
   )
   await game.close()
 })

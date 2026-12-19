@@ -130,7 +130,7 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 1/4; 1/4 a 1/2; mais de 1/2.
 
-[warm, playful voice] Numa malha quadriculada 5 × 5, quantos quadrados há, contando todos os tamanhos?
+[warm, playful voice] Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?
 
 [warm, clear voice] Na figura: Uma malha de 5 por 5 quadradinhos, com dois quadrados maiores destacados.
 
@@ -296,7 +296,7 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 1 minuto; de 1 minuto a 1 hora; mais de 1 hora.
 
-[warm, playful voice] Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. A área fica quantas vezes maior?
+[warm, playful voice] Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. Por quanto foi multiplicada a área da foto?
 
 [warm, clear voice] Na figura: Uma foto pequena de 10 cm por 15 cm e, ao lado, a ampliada, com o lado de 25 cm marcado e o outro lado com um ponto de interrogação.
 
@@ -498,7 +498,7 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 1/2; cerca de 1/2; mais de 1/2.
 
-[warm, playful voice] Use log 2 ≈ 0,301. Quantos algarismos tem o número 2⁵⁰, escrito por extenso?
+[warm, playful voice] O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?
 
 [warm, clear voice] Na figura: O número 2⁵⁰ escrito com casas vazias, sem dizer quantas, e o dado: log 2 ≈ 0,301.
 

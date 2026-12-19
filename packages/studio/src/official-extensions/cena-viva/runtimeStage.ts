@@ -171,7 +171,8 @@ export const cenaStageShellSource = `
 
   /** F6: a figura do bloco que roda (o passo e o som pela escolha), do mapa injetado. */
   function actUrl(m, arg) {
-    var body = ACTS.b && ACTS.b[m === 'passo' || m === 'som' ? arg : m];
+    var key = m === 'passo' || m === 'som' ? arg : m;
+    var body = ACTS.b && ACTS.b[key === 'subir' ? 'cima' : key === 'descer' ? 'baixo' : key];
     return body ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ACTS.h + body + '</svg>') : null;
   }
   /** F6: o halo amarelo e o balão com a figura do bloco sobre quem age (x, y: o meio; r: o raio). */

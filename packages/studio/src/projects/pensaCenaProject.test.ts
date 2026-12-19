@@ -222,9 +222,8 @@ test('só o primeiro jogo da ideia vincula o personagem com suas poses, sem muda
     },
   })
   const offline = await loadProjectById(id, getProjectStorageScope(other))
-  expect(offline?.assets?.[0]).toMatchObject({
-    name: 'meu-desenho',
-    source: 'upload',
-    dataUrl: image,
-  })
+  expect(offline?.assets).toMatchObject([
+    { name: 'meu-desenho', source: 'upload', dataUrl: image },
+    { name: 'meu-cenario', source: 'upload', background: true },
+  ])
 })

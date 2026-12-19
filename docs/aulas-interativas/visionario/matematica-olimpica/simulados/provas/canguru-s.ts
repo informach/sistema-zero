@@ -352,7 +352,8 @@ export const CANGURU_S: ProvaDoVisionario = {
       tema: 'Logaritmo e ordem de grandeza',
       aula: 34,
       pontos: 3,
-      enunciado: 'Use log 2 ≈ 0,301. Quantos algarismos tem o número 2⁵⁰, escrito por extenso?',
+      enunciado:
+        'O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?',
       figura: {
         desenho: 'vcs-algarismos',
         titulo: 'Os algarismos de 2⁵⁰',

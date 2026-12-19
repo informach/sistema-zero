@@ -346,6 +346,46 @@ describe('motor da Cena Viva', () => {
     expect(api.estado().personagens[0]?.tamanho).toBe(1.25)
   })
 
+  test('dá tempo de ver Sumir antes de Aparecer mesmo com os dois blocos juntos', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.mostrar("sumir"); eu.mostrar("aparecer");')),
+    )
+    advance(50)
+    expect(api.estado().personagens[0]?.aparece).toBe(false)
+    advance(1000)
+    expect(api.estado().personagens[0]?.aparece).toBe(true)
+  })
+
+  test('sem roteiros de cena, mudar o fundo continua a sequência e preserva os outros personagens', () => {
+    const api = boot(
+      scene(
+        [
+          script(
+            'comecar',
+            'pronta:gato',
+            '',
+            'eu.mudarCena("pronta:floresta"); eu.mostrar("sumir");',
+          ),
+          script('comecar', 'pronta:peixe', '', 'eu.esperar(1); eu.estrela();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 1, linha: 2 }, { quem: "pronta:peixe", coluna: 2, linha: 1 }',
+      ),
+    )
+    advance(3000)
+    expect(api.estado().cena).toBe('pronta:floresta')
+    expect(api.estado().personagens.map((actor) => actor.aparece)).toEqual([false, true])
+    expect(api.estado().estrelas).toBe(1)
+    expect(api.estado().rodando).toBe(0)
+  })
+
+  test('escolher o mesmo fundo não interrompe o próximo bloco da história', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.mudarCena("pronta:praia"); eu.estrela();')),
+    )
+    advance(1000)
+    expect(api.estado().estrelas).toBe(1)
+  })
+
   test('mudar de cena para o que estava acontecendo e começa a próxima parte', () => {
     const api = boot(
       scene(

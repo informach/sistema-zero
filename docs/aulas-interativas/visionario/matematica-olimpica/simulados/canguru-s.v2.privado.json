@@ -101,7 +101,7 @@
       "tema": "Logaritmo e ordem de grandeza",
       "aula": 34,
       "jogo": 13,
-      "prompt": "Use log 2 ≈ 0,301. Quantos algarismos tem o número 2⁵⁰, escrito por extenso?",
+      "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
       "correctChoice": "D",
       "answer": "16",
       "points": 3

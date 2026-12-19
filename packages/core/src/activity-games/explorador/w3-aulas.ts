@@ -216,12 +216,12 @@ const PASSO_34: readonly [PassoVis, PassoVis] = [
       certo: 1,
     },
     fronteira: {
-      afirmacao: 'A raiz de um número inteiro sempre fica entre dois inteiros.',
+      afirmacao: 'A raiz quadrada de um inteiro positivo nunca é inteira.',
       casos: [
         { t: '√37', fala: '36 < 37 < 49: fica entre 6 e 7. Este caso só confirma.' },
         {
           t: '√36',
-          fala: '6 × 6 = 36: √36 = 6 exato, não fica entre dois inteiros. A afirmação cai!',
+          fala: '6 × 6 = 36. Logo, √36 = 6 é um número inteiro. A afirmação cai!',
         },
         { t: '√2,25', fala: '2,25 nem é inteiro: a afirmação não fala dele. Nem testa.' },
       ],
@@ -229,8 +229,8 @@ const PASSO_34: readonly [PassoVis, PassoVis] = [
       perg: 'Para a afirmação valer, como precisa ser o número?',
       condicoes: [
         { t: 'Ser maior que 30.', porque: '36 é maior que 30, e √36 = 6 é inteiro.' },
-        { t: 'Não ser um quadrado perfeito, como 36 = 6 × 6.', porque: '' },
-        { t: 'Ser par.', porque: '36 é par, e √36 = 6 não fica entre dois inteiros.' },
+        { t: 'Não ser um quadrado perfeito. Um exemplo é 37.', porque: '' },
+        { t: 'Ser par.', porque: '36 é par e sua raiz quadrada é o inteiro 6.' },
       ],
       certa: 1,
     },

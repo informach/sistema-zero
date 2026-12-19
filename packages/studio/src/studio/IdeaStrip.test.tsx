@@ -34,7 +34,9 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
   }
   useProjectStore.setState({ project, isDirty: false })
   const onBack = mock(() => {})
-  render(<IdeaStrip save={async () => {}} idea={{ story, projectId: project.id, onBack }} />)
+  const { rerender } = render(
+    <IdeaStrip save={async () => {}} idea={{ story, projectId: project.id, onBack }} />,
+  )
 
   expect(screen.getByRole('complementary', { name: 'Minha ideia do Pensa' })).toBeTruthy()
   expect(screen.getByText('sapo')).toBeTruthy()
@@ -77,6 +79,11 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
   })
   expect(screen.getAllByText('Feito')).toHaveLength(1)
   expect(screen.getByText('1 de 2 feitos')).toBeTruthy()
+  const oneStep = { ...story, passos: story.passos.slice(0, 1) }
+  rerender(
+    <IdeaStrip save={async () => {}} idea={{ story: oneStep, projectId: project.id, onBack }} />,
+  )
+  expect(screen.getByText('Vamos testar!')).toBeTruthy()
 
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Voltar ao meu plano' }))

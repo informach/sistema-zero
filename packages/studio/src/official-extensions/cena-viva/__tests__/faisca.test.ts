@@ -44,6 +44,18 @@ describe('editor no jeito da faixa Faísca', () => {
     }
   })
 
+  test('Aparecer e Sumir usam o mesmo bloco e a mesma permissão', () => {
+    const visible = (allowed: boolean) =>
+      faiscaToolbox(undefined, {
+        allowed: (id) => allowed && id === 'sz_cv_mostrar',
+      }).contents.flatMap((drawer) => drawer.contents)
+    expect(visible(true)).toEqual([
+      { kind: 'block', type: 'sz_cv_mostrar' },
+      { kind: 'block', type: 'sz_cv_mostrar', fields: { MODO: 'sumir' } },
+    ])
+    expect(visible(false)).toEqual([])
+  })
+
   test('os "Quando" nascem com o personagem escolhido na fileira do palco', () => {
     const quando = faiscaToolbox('pronta:peixe').contents[0]
     if (quando?.kind !== 'category') throw new Error('gaveta Quando esperada')
