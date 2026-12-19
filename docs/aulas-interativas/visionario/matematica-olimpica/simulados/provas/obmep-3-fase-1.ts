@@ -746,7 +746,8 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
     {
       tema: 'Contar por tamanho',
       aula: 10,
-      enunciado: 'Numa malha quadriculada 5 × 5, quantos quadrados há, contando todos os tamanhos?',
+      enunciado:
+        'Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?',
       figura: {
         desenho: 'vf1-contar-por-tamanho',
         titulo: 'Contar por tamanho',

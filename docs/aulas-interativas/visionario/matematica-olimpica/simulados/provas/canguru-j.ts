@@ -366,7 +366,7 @@ export const CANGURU_J: ProvaDoVisionario = {
       aula: 15,
       pontos: 4,
       enunciado:
-        'Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. A área fica quantas vezes maior?',
+        'Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. Por quanto foi multiplicada a área da foto?',
       figura: {
         desenho: 'vcj-foto',
         titulo: 'A foto e a ampliação',
