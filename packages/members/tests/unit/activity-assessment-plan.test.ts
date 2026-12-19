@@ -45,6 +45,7 @@ function fakes(options: { assessment?: boolean; open?: boolean } = {}) {
           (input.shareProcess !== undefined ? null : (before?.shareLevel ?? null)),
         todaySections:
           input.todaySections !== undefined ? input.todaySections : (before?.todaySections ?? null),
+        calculator: input.calculator ?? before?.calculator ?? null,
         updatedAt: at,
       }
       rows.set(attemptId, row)
@@ -81,6 +82,7 @@ describe('o plano da prova do Arquiteto', () => {
       shareProcess: false,
       shareLevel: null,
       todaySections: null,
+      calculator: null,
       updatedAt: NOW.toISOString(),
     })
     expect(checks()).toBe(1)
@@ -148,6 +150,19 @@ describe('o plano da prova do Visionário: o nível do adulto e o plano do dia',
     )
     expect((await service.write(input, ATTEMPT, { shareLevel: 'scores' })).shareLevel).toBe(
       'scores',
+    )
+  })
+})
+
+describe('o plano da prova do Realizador', () => {
+  test('grava sem meta e a calculadora da olímpica, e devolve os dois', async () => {
+    const { service } = fakes()
+    const plano = await service.write(input, ATTEMPT, { goalMinutes: 0 })
+    expect(plano.goalMinutes).toBe(0)
+    const sem = await service.write(input, ATTEMPT, { calculator: 'off' })
+    expect(sem).toMatchObject({ goalMinutes: 0, calculator: 'off' })
+    await expect(service.write(input, ATTEMPT, { calculator: 'talvez' })).rejects.toThrow(
+      'Plano inválido',
     )
   })
 })

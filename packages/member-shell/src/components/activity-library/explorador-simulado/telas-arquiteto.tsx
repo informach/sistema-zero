@@ -140,7 +140,12 @@ export type EscolhasDoPlano = Readonly<{
   onMeta: (m: Meta) => void
   /** Visionário: "Hoje eu faço" (o plano do dia), embaixo da meta. */
   extra?: ReactNode
+  /** Realizador: as metas (com "Sem meta", o 0) e o título "(opcional)". */
+  metas?: readonly Meta[]
+  tituloDaMeta?: string
 }>
+
+const rotuloDaMeta = (m: Meta) => (m ? `${m} min` : 'Sem meta')
 
 /** "Como você vai fazer a prova" (as duas estratégias) e "Meta de tempo por trecho" (30, 38, 45). */
 function EscolhasDoPlanoDaProva({
@@ -152,30 +157,36 @@ function EscolhasDoPlanoDaProva({
   const explicacao = plano.estrategias.find(([id]) => id === plano.estrategia)?.[2] ?? ''
   return (
     <div className="flex flex-col" style={{ gap: 8 }}>
-      <b style={{ fontSize: retrato ? 15 : 17 }}>Como você vai fazer a prova</b>
-      <div role="group" aria-label="Estratégia" className="flex flex-wrap" style={{ gap: 8 }}>
-        {plano.estrategias.map(([id, nome]) => (
-          <Escolha
-            key={id}
-            rotulo={nome}
-            ligado={plano.estrategia === id}
-            onClick={() => plano.onEstrategia(id)}
-            fonte={fonte}
-          />
-        ))}
-      </div>
-      <span style={cinza(retrato, 14, 13)}>{explicacao}</span>
-      <b style={{ fontSize: retrato ? 15 : 17, marginTop: 4 }}>Meta de tempo por trecho</b>
+      {plano.estrategias.length > 0 ? (
+        <>
+          <b style={{ fontSize: retrato ? 15 : 17 }}>Como você vai fazer a prova</b>
+          <div role="group" aria-label="Estratégia" className="flex flex-wrap" style={{ gap: 8 }}>
+            {plano.estrategias.map(([id, nome]) => (
+              <Escolha
+                key={id}
+                rotulo={nome}
+                ligado={plano.estrategia === id}
+                onClick={() => plano.onEstrategia(id)}
+                fonte={fonte}
+              />
+            ))}
+          </div>
+          <span style={cinza(retrato, 14, 13)}>{explicacao}</span>
+        </>
+      ) : null}
+      <b style={{ fontSize: retrato ? 15 : 17, marginTop: plano.estrategias.length > 0 ? 4 : 0 }}>
+        {plano.tituloDaMeta ?? 'Meta de tempo por trecho'}
+      </b>
       <div
         role="group"
         aria-label="Meta por trecho"
         className="flex flex-wrap items-center"
         style={{ gap: 8 }}
       >
-        {METAS.map((m) => (
+        {(plano.metas ?? METAS).map((m) => (
           <Escolha
             key={m}
-            rotulo={`${m} min`}
+            rotulo={rotuloDaMeta(m)}
             ligado={plano.meta === m}
             onClick={() => plano.onMeta(m)}
             fonte={fonte}
@@ -208,6 +219,7 @@ export function TelaInicioDoArquiteto({
   mensagem,
   adulto,
   semPlano,
+  rodape,
 }: Readonly<{
   retrato: boolean
   titulo: string
@@ -223,6 +235,8 @@ export function TelaInicioDoArquiteto({
   tempo: TempoDaTela | null
   acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
   mensagem?: string | null
+  /** Realizador, na ficha: "Não sabe por onde começar? Faça a sondagem". */
+  rodape?: ReactNode
 }>) {
   const escolhas = plano ? (
     <EscolhasDoPlanoDaProva retrato={retrato} plano={plano} tempo={tempo} />
@@ -290,6 +304,7 @@ export function TelaInicioDoArquiteto({
             )}
           </div>
         ) : null}
+        {rodape}
       </div>
       {retrato ? null : (
         <div className="flex shrink-0 items-end justify-center" style={{ width: 150 }}>
@@ -414,6 +429,7 @@ export function TelaQuestaoDoArquiteto({
   extra,
   lembrete,
   antes,
+  partes,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -428,6 +444,11 @@ export function TelaQuestaoDoArquiteto({
   lembrete?: ReactNode
   /** Visionário: a estimativa, acima das alternativas. */
   antes?: ReactNode
+  /**
+   * Realizador: "Ler em partes". O botão fica ao lado do rabisco (no celular, acima da figura) e o
+   * painel cobre a figura; sem figura, os dois ficam acima das alternativas.
+   */
+  partes?: Readonly<{ botao: ReactNode; painel: ReactNode }>
 }>) {
   const n = questao.enunciado.length
   const topo = (
@@ -440,14 +461,26 @@ export function TelaQuestaoDoArquiteto({
       />
     </>
   )
+  const semFigura = !questao.figura
   const figura = (
-    <FiguraDaQuestao
-      key={questao.stepId}
-      questao={questao}
-      retrato={retrato}
-      comRabisco
-      largura={retrato ? 520 : 500}
-    />
+    <>
+      {partes && retrato && !semFigura ? partes.botao : null}
+      <FiguraDaQuestao
+        key={questao.stepId}
+        questao={questao}
+        retrato={retrato}
+        comRabisco
+        largura={retrato ? 520 : 500}
+        sobre={partes?.painel}
+        acoes={partes && !retrato ? partes.botao : undefined}
+      />
+      {partes && semFigura ? (
+        <>
+          {partes.botao}
+          {partes.painel}
+        </>
+      ) : null}
+    </>
   )
   const alternativas = (
     <div
@@ -589,6 +622,7 @@ export function TelaPausaDoArquiteto({
   onContinuar,
   onPlano,
   onPararPorHoje,
+  metas = METAS,
 }: Readonly<{
   retrato: boolean
   titulo: string
@@ -604,6 +638,8 @@ export function TelaPausaDoArquiteto({
   onPlano: () => void
   /** Visionário, com o plano do dia cumprido: "Parar por hoje" (sai; tudo guardado). */
   onPararPorHoje?: () => void
+  /** Realizador: as metas com "Sem meta". */
+  metas?: readonly Meta[]
 }>) {
   const fonte = retrato ? 14 : 15
   const textos = (
@@ -642,10 +678,10 @@ export function TelaPausaDoArquiteto({
         style={{ gap: 6 }}
       >
         <span style={{ fontSize: 13, fontWeight: 900, color: C.cinza }}>Meta por trecho:</span>
-        {METAS.map((m) => (
+        {metas.map((m) => (
           <Escolha
             key={m}
-            rotulo={`${m} min`}
+            rotulo={rotuloDaMeta(m)}
             ligado={meta === m}
             onClick={() => onMeta(m)}
             fonte={13}
@@ -804,6 +840,7 @@ export function TelaResultadoDoArquiteto({
   mostrar,
   onVer,
   combinado,
+  depois,
 }: Readonly<{
   retrato: boolean
   acertos: string
@@ -822,6 +859,8 @@ export function TelaResultadoDoArquiteto({
    * em cima dele no celular, no lugar da chave "Mostrar o processo ao adulto".
    */
   combinado?: ReactNode
+  /** Realizador: "Depois:" (a questão aberta e o resumo), embaixo de "Ver a correção". */
+  depois?: ReactNode
 }>) {
   const lado = retrato ? 44 : 50
   const colunas = retrato ? 5 : 10
@@ -908,7 +947,9 @@ export function TelaResultadoDoArquiteto({
             Ver a correção
           </BotaoC>
         </div>
-      ) : (
+      ) : null}
+      {combinado ? depois : null}
+      {combinado ? null : (
         <>
           <div
             className="flex flex-col"
@@ -1123,6 +1164,7 @@ export function TelaCorrecaoDoArquiteto({
   treino,
   onTreinar,
   extra,
+  depoisDoESe,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -1139,6 +1181,8 @@ export function TelaCorrecaoDoArquiteto({
   onTreinar: (href: string) => void
   /** Visionário: a estimativa e o Investigue, depois de "Por que as outras não". */
   extra?: ReactNode
+  /** Realizador: "Onde isso aparece", depois do "E se…?" e antes do Treinar. */
+  depoisDoESe?: ReactNode
 }>) {
   const branco = !correcao.escolha
   const corDaSua = branco ? C.cinza : correcao.acertou ? C.verdeEscuro : C.vermelhoEscuro
@@ -1165,6 +1209,7 @@ export function TelaCorrecaoDoArquiteto({
       ) : null}
       {extra}
       {eSe ? <ESe eSe={eSe} fonte={fonte} /> : null}
+      {depoisDoESe}
       {treino ? <BotaoDoTreino treino={treino} retrato={retrato} onTreinar={onTreinar} /> : null}
     </div>
   )
@@ -1418,6 +1463,8 @@ export function TelaCorrecaoDosItensDoArquiteto({
   midia,
   onTreinar,
   investigue,
+  depoisDoESe,
+  realizador = false,
 }: Readonly<{
   retrato: boolean
   rotulo: string
@@ -1433,6 +1480,13 @@ export function TelaCorrecaoDosItensDoArquiteto({
   onTreinar: (href: string) => void
   /** Visionário: o Investigue (na 2ª fase, o modelo e os dados), depois dos itens. */
   investigue?: ReactNode
+  /** Realizador: "Onde isso aparece", depois do "E se…?". */
+  depoisDoESe?: ReactNode
+  /**
+   * Realizador: a pessoa confere o item c ("você confere"), "Quem acompanha deu: só se você
+   * compartilhar" ao lado da sua nota e a rubrica é dela (sem "adulto").
+   */
+  realizador?: boolean
 }>) {
   const primeiro = itens[0]?.questao
   if (!primeiro) return null
@@ -1453,7 +1507,9 @@ export function TelaCorrecaoDosItensDoArquiteto({
         const letra = item.questao.item?.letra ?? ''
         const explicada = item.questao.tipo === 'explicacao'
         const tag = explicada
-          ? 'o adulto confere'
+          ? realizador
+            ? 'você confere'
+            : 'o adulto confere'
           : item.correcao.acertou
             ? 'certa'
             : item.correcao.escolha
@@ -1620,6 +1676,7 @@ export function TelaCorrecaoDosItensDoArquiteto({
         </section>
       ) : null}
       {eSe ? <ESe eSe={eSe} fonte={fonte} /> : null}
+      {depoisDoESe}
     </div>
   )
   const criterios = (
@@ -1646,23 +1703,41 @@ export function TelaCorrecaoDosItensDoArquiteto({
           <span style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.35 }}>{nivel.texto}</span>
         </div>
       ))}
-      <div
-        style={{
+      {(() => {
+        const caixa: CSSProperties = {
+          ...(realizador ? { flex: 1 } : {}),
           borderRadius: 12,
           padding: '8px 10px',
           background: CINZA_FUNDO,
           boxShadow: `inset 0 0 0 2px ${C.linha}`,
-        }}
-      >
-        <span style={{ display: 'block', fontSize: 12, fontWeight: 900, color: C.cinza }}>
-          {nota === null ? 'SUA NOTA' : 'VOCÊ SE DEU'}
-        </span>
-        <b data-sua-nota="" style={{ fontFamily: FONTE_BALOO, fontSize: 24 }}>
-          {nota === null ? 'Pendente' : String(nota)}
-        </b>
-      </div>
+        }
+        const sua = (
+          <div style={caixa}>
+            <span style={{ display: 'block', fontSize: 12, fontWeight: 900, color: C.cinza }}>
+              {nota === null ? 'SUA NOTA' : 'VOCÊ SE DEU'}
+            </span>
+            <b data-sua-nota="" style={{ fontFamily: FONTE_BALOO, fontSize: 24 }}>
+              {nota === null ? 'Pendente' : String(nota)}
+            </b>
+          </div>
+        )
+        if (!realizador) return sua
+        return (
+          <div className="flex" style={{ gap: 8 }}>
+            {sua}
+            <div style={caixa} data-quem-acompanha="">
+              <span style={{ display: 'block', fontSize: 12, fontWeight: 900, color: C.cinza }}>
+                QUEM ACOMPANHA DEU
+              </span>
+              <b style={{ fontFamily: FONTE_BALOO, fontSize: 18 }}>só se você compartilhar</b>
+            </div>
+          </div>
+        )
+      })()}
       <span style={cinza(retrato, 13, 13)}>
-        Comparar a sua nota com a do adulto é parte do treino: onde vocês discordam, vale conversar.
+        {realizador
+          ? 'A rubrica é sua: compare a sua resposta com a resposta-modelo. Se você compartilhar o resumo, quem acompanha pode dar a nota também.'
+          : 'Comparar a sua nota com a do adulto é parte do treino: onde vocês discordam, vale conversar.'}
       </span>
       {treino ? <BotaoDoTreino treino={treino} retrato={retrato} onTreinar={onTreinar} /> : null}
     </div>

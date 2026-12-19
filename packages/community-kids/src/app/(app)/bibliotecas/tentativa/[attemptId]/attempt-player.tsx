@@ -34,6 +34,8 @@ import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simula
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
+import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
+import { SimuladoDoRealizadorNaTentativa } from '@/components/kids/realizador/simulado-tela'
 import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
 import { SimuladoDoVisionarioNaTentativa } from '@/components/kids/visionario/simulado-tela'
 import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
@@ -179,6 +181,20 @@ export function AttemptPlayer({
   if (simuladoAberto && ehSimuladoDoVisionario(view.content))
     return (
       <SimuladoDoVisionarioNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Realizador: a casca do Visionário um degrau acima (a calculadora, "Ler em
+  // partes", a meta opcional, "Onde isso aparece" e o resumo da pessoa, com o link para quem
+  // acompanha).
+  if (simuladoAberto && ehSimuladoDoRealizador(view.content))
+    return (
+      <SimuladoDoRealizadorNaTentativa
         initial={view}
         api={api}
         back={activityBackTarget(view.attempt.libraryId, origin).href}

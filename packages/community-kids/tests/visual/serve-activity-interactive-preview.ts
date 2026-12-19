@@ -35,6 +35,7 @@ import {
   simuladoDoArquitetoDeTeste,
   simuladoDoConstrutorDeTeste,
   simuladoDoInventorDeTeste,
+  simuladoDoRealizadorDeTeste,
   simuladoDoVisionarioDeTeste,
   simuladoPublicado,
   type TentativaDoSimulado,
@@ -189,7 +190,10 @@ let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // `arquiteto/exemplo-canguru` são a prova pequena dos testes) e o do Visionário
 // (`?simulado=visionario/obmep-3-fase-1`, `visionario/obmep-3-fase-2`, `visionario/canguru-j` e
 // `visionario/canguru-s` quando o `.v2.json` existir; `visionario/exemplo` é a prova pequena dos
-// testes com a questão em itens e `visionario/exemplo-objetiva` a objetiva, com o plano do dia): a prova do manifesto, numa tentativa em memória com as regras da prova (sem
+// testes com a questão em itens e `visionario/exemplo-objetiva` a objetiva, com o plano do dia) e o
+// do Realizador (`?simulado=realizador/exemplo`, as questões 1, 17 e 19 da intermediária do canvas;
+// `realizador/exemplo-olimpica`, a mesma como olímpica, com a escolha da calculadora;
+// `realizador/intermediaria`, `realizador/base` etc. quando o gerador tiver escrito): a prova do manifesto, numa tentativa em memória com as regras da prova (sem
 // correção até entregar). `&entregue=1` já abre entregue; `&tela=ficha` mostra a ficha (a
 // abertura com Começar).
 const simulados = new Map<string, TentativaDoSimulado>()
@@ -275,6 +279,8 @@ const server = Bun.serve({
         'arquiteto/exemplo-canguru',
         'visionario/exemplo',
         'visionario/exemplo-objetiva',
+        'realizador/exemplo',
+        'realizador/exemplo-olimpica',
       ].includes(prova)
       if (!exemplo && !manifestoDoSimulado(prova))
         return new Response('Prova inexistente', { status: 404 })
@@ -289,9 +295,13 @@ const server = Bun.serve({
                 ? simuladoDoVisionarioDeTeste()
                 : prova === 'visionario/exemplo-objetiva'
                   ? simuladoDoVisionarioDeTeste({ objetiva: true })
-                  : exemplo
-                    ? simuladoDoConstrutorDeTeste()
-                    : simuladoPublicado(prova)
+                  : prova === 'realizador/exemplo'
+                    ? simuladoDoRealizadorDeTeste()
+                    : prova === 'realizador/exemplo-olimpica'
+                      ? simuladoDoRealizadorDeTeste({ titulo: 'OBMEP 3 · 1ª fase' })
+                      : exemplo
+                        ? simuladoDoConstrutorDeTeste()
+                        : simuladoPublicado(prova)
       // A certa e uma errada de cada questão (a alternativa, ou o número na de número).
       const gabarito = (publicacao.variants[0]?.steps ?? []).map((step) => {
         const interacao = step.workspace.kind === 'interactive' ? step.workspace.interaction : null

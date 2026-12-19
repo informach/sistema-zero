@@ -1,7 +1,12 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
-import { AVISO_DA_CONSULTA, CONSULTA_DO_VISIONARIO } from './modelo-visionario'
+import {
+  AVISO_DA_CONSULTA,
+  type CartaoDaConsulta,
+  CONSULTA_DO_VISIONARIO,
+} from './modelo-visionario'
 import { BotaoC, C } from './pecas-construtor'
 
 /**
@@ -13,6 +18,9 @@ import { BotaoC, C } from './pecas-construtor'
  * - `sobre`: na questão em itens da 2ª fase, por cima do enunciado (480 px, em duas colunas);
  * - `tela`: no celular, cobre a tela embaixo da barra e lembra a questão no topo.
  * A consulta não tem voz: o Ouvir da barra continua lendo a questão.
+ *
+ * O Realizador usa a mesma folha com outro nome ("Calculadora e consulta"), os cartões dele e a
+ * calculadora no topo (`calculadora`), fixa com o cabeçalho.
  */
 
 export function IconeLivro() {
@@ -39,12 +47,19 @@ export function BotaoDaConsulta({
   retrato,
   aberta,
   onClick,
-}: Readonly<{ retrato: boolean; aberta: boolean; onClick: () => void }>) {
+  rotulo,
+}: Readonly<{
+  retrato: boolean
+  aberta: boolean
+  onClick: () => void
+  /** Realizador: "Calculadora e consulta" (ou "Consulta", sem a calculadora). */
+  rotulo?: string
+}>) {
   return (
     <button
       type="button"
       aria-pressed={aberta}
-      aria-label={retrato ? 'Folha de consulta' : undefined}
+      aria-label={retrato ? (rotulo ?? 'Folha de consulta') : undefined}
       onClick={onClick}
       className="inline-flex shrink-0 cursor-pointer items-center justify-center active:translate-y-[3px]"
       style={{
@@ -65,7 +80,7 @@ export function BotaoDaConsulta({
       }}
     >
       <IconeLivro />
-      {retrato ? null : 'Consulta'}
+      {retrato ? null : (rotulo ?? 'Consulta')}
     </button>
   )
 }
@@ -76,11 +91,22 @@ export function FolhaDeConsulta({
   lugar,
   lembrete,
   onFechar,
+  titulo = 'Folha de consulta',
+  aviso = AVISO_DA_CONSULTA,
+  avisoSobre = 'A mesma da 1ª fase. Consultar não tira ponto.',
+  cartoes = CONSULTA_DO_VISIONARIO,
+  calculadora,
 }: Readonly<{
   lugar: LugarDaConsulta
   /** No celular, a questão aberta ("Questão 4: …"), para não perder o fio. */
   lembrete?: string | null
   onFechar: () => void
+  /** Realizador: o nome, os avisos, os cartões e a calculadora (fixa, com o cabeçalho). */
+  titulo?: string
+  aviso?: string
+  avisoSobre?: string
+  cartoes?: readonly CartaoDaConsulta[]
+  calculadora?: ReactNode
 }>) {
   const tela = lugar === 'tela'
   const sobre = lugar === 'sobre'
@@ -110,7 +136,7 @@ export function FolhaDeConsulta({
           }
   return (
     <aside
-      aria-label="Folha de consulta"
+      aria-label={titulo}
       data-consulta={lugar}
       className="flex flex-col"
       style={{ background: '#fff', boxSizing: 'border-box', ...posicao }}
@@ -120,9 +146,7 @@ export function FolhaDeConsulta({
         style={{ flex: 'none', padding: '12px 14px 8px', gap: 6, boxShadow: `0 2px 0 ${C.linha}` }}
       >
         <div className="flex items-center" style={{ gap: 8 }}>
-          <b style={{ fontFamily: FONTE_BALOO, fontSize: tela ? 22 : 20, flex: 1 }}>
-            Folha de consulta
-          </b>
+          <b style={{ fontFamily: FONTE_BALOO, fontSize: tela ? 22 : 20, flex: 1 }}>{titulo}</b>
           <BotaoC tipo="branco" onClick={onFechar} altura={44} fonte={15}>
             Fechar
           </BotaoC>
@@ -144,8 +168,9 @@ export function FolhaDeConsulta({
           </span>
         ) : null}
         <span style={{ fontSize: 12.5, fontWeight: 700, color: C.cinza, lineHeight: 1.35 }}>
-          {sobre ? 'A mesma da 1ª fase. Consultar não tira ponto.' : AVISO_DA_CONSULTA}
+          {sobre ? avisoSobre : aviso}
         </span>
+        {calculadora}
       </div>
       <div
         className={sobre ? 'grid' : 'flex flex-col'}
@@ -158,7 +183,7 @@ export function FolhaDeConsulta({
           ...(sobre ? { gridTemplateColumns: '1fr 1fr', alignContent: 'start' } : {}),
         }}
       >
-        {CONSULTA_DO_VISIONARIO.map((c) => (
+        {cartoes.map((c) => (
           <div
             key={c.id}
             style={{

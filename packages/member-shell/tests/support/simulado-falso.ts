@@ -23,7 +23,7 @@ import { materializeActivityManifestContent } from '@sistemazero/core/activity-m
 import { ActivityRequestError } from '../../src/components/activity-library/activity-player-api'
 
 /**
- * O simulado (Explorador, Construtor, Inventor e Arquiteto) em memória, com as regras do Members para a prova (modo avaliação):
+ * O simulado (do Explorador ao Realizador) em memória, com as regras do Members para a prova (modo avaliação):
  * salvar não tem resultado; entregar fica "pendente" sem retorno; encerrar exige todas
  * entregues e só então devolve o resultado, o porquê e o `assessmentReview`. Serve ao teste de
  * DOM do player e à prévia local do Kids (nada sai da máquina).
@@ -85,6 +85,20 @@ export const PROVAS_DO_VISIONARIO = [
   'visionario/canguru-s',
 ] as const
 
+const PASTA_DO_REALIZADOR = resolve(
+  import.meta.dir,
+  '../../../../docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao',
+)
+/** As provas do Realizador, com o prefixo da faixa (`realizador/intermediaria`). */
+export const PROVAS_DO_REALIZADOR = [
+  'realizador/base',
+  'realizador/intermediaria',
+  'realizador/aberta',
+  'realizador/olimpica-obmep-3-fase-1',
+  'realizador/olimpica-obmep-3-fase-2',
+  'realizador/olimpica-canguru-s',
+] as const
+
 /**
  * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
  * Construtor vêm com o prefixo `construtor/`.
@@ -94,6 +108,14 @@ export function manifestoDoSimulado(prova: string): string | null {
   const inventor = (PROVAS_DO_INVENTOR as readonly string[]).includes(prova)
   const arquiteto = (PROVAS_DO_ARQUITETO as readonly string[]).includes(prova)
   const visionario = (PROVAS_DO_VISIONARIO as readonly string[]).includes(prova)
+  if ((PROVAS_DO_REALIZADOR as readonly string[]).includes(prova)) {
+    // O gerador do Realizador escreve `importacao/<prova>.json` (já no formato novo).
+    const nome = prova.slice('realizador/'.length)
+    const caminho = [`${nome}.v2.json`, `${nome}.json`]
+      .map((arquivo) => resolve(PASTA_DO_REALIZADOR, arquivo))
+      .find((c) => existsSync(c))
+    return caminho ?? null
+  }
   if (visionario) {
     const caminho = resolve(PASTA_DO_VISIONARIO, `${prova.slice('visionario/'.length)}.v2.json`)
     return existsSync(caminho) ? caminho : null
@@ -663,6 +685,38 @@ export function simuladoDoVisionarioDeTeste(
         }
       : base.learning,
     variants: [{ ...variante, title: opcoes.titulo ?? 'OBMEP 3 · teste', steps }],
+  })
+}
+
+/**
+ * Uma prova pequena do Realizador para os testes e a prévia (`realizador/exemplo`), enquanto as
+ * provas v2 do Realizador não existem: as questões 1, 17 e 19 da prova intermediária do canvas
+ * (`gen-real/questoes.py`), no formato do gerador (`tests/fixtures/realizador-intermediaria-exemplo.v2.json`,
+ * família `simulado-realizador:intermediaria`, faixa `realizador`), com "Ler em partes"
+ * (`config.readingParts`), "Onde isso aparece" (`solution.whereItAppears`), a estimativa e o
+ * Investigue (a 17 com a regra dos 72, a 19 com os dois planos). `titulo` troca o nome da prova
+ * (com "OBMEP" no título, ela vira a olímpica: a calculadora é uma escolha).
+ */
+export function simuladoDoRealizadorDeTeste(
+  opcoes: Readonly<{ titulo?: string }> = {},
+): ActivityPublicationContent {
+  const manifesto = JSON.parse(
+    readFileSync(
+      resolve(import.meta.dir, '../fixtures/realizador-intermediaria-exemplo.v2.json'),
+      'utf8',
+    ),
+  ) as { activities: [{ content: unknown }] }
+  const publicacao = ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(manifesto.activities[0].content as never, () =>
+      randomUUID(),
+    ),
+  )
+  if (!opcoes.titulo) return publicacao
+  const variante = publicacao.variants[0]
+  if (!variante) throw new Error('Prova sem variante.')
+  return ActivityPublicationContentSchema.parse({
+    ...publicacao,
+    variants: [{ ...variante, title: opcoes.titulo }],
   })
 }
 

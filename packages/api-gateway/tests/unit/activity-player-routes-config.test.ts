@@ -206,3 +206,46 @@ test('a nota do item c: só o responsável, PUT pequeno, auditado; a criança n�
   expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
   expect(registry.resolve('DELETE', path, 'v1')).toBeUndefined()
 })
+
+test('Realizador: o resumo, o link e a sondagem da pessoa; a página pública sem login', () => {
+  for (const [method, path, id, audit] of [
+    ['GET', `/members/activity-attempts/${ID}/summary`, 'members-activity-attempt-summary', false],
+    [
+      'GET',
+      `/members/activity-attempts/${ID}/share-links`,
+      'members-activity-attempt-share-links',
+      false,
+    ],
+    [
+      'POST',
+      `/members/activity-attempts/${ID}/share-links`,
+      'members-activity-attempt-share-link-create',
+      true,
+    ],
+    [
+      'DELETE',
+      `/members/activity-attempts/${ID}/share-links/${OTHER}`,
+      'members-activity-attempt-share-link-revoke',
+      true,
+    ],
+    ['GET', '/members/realizador/placement', 'members-realizador-placement', false],
+    ['PUT', '/members/realizador/placement', 'members-realizador-placement-save', false],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(id)
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    expect(!!route?.audit).toBe(audit)
+    if (method === 'POST' || method === 'PUT') expect(route?.maxBodyBytes).toBe(1024)
+    expect(kidsMayAccess(student(), path, method, ID)).toBe(true)
+  }
+  // A página pública: o token no corpo (o caminho vai para o log), limite por IP.
+  const pub = registry.resolve('POST', '/members/public/assessment-shares/lookup', 'v1')?.route
+  expect(pub?.id).toBe('members-public-assessment-share')
+  expect(pub?.auth).toBe('public')
+  expect(pub?.rateLimit).toMatchObject({ max: 30, by: 'ip' })
+  expect(pub?.maxBodyBytes).toBe(1024)
+  expect(
+    registry.resolve('GET', `/members/public/assessment-shares/${'A'.repeat(43)}`, 'v1'),
+  ).toBeUndefined()
+})

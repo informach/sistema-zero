@@ -134,6 +134,9 @@ def generate():
     dump(COMMON/'indice-simulados.json',exams)
     # Um mesmo nível pode servir a duas faixas. Referenciar não duplica o banco reservado.
     mappings={'faisca':[],'explorador':['mirim-1-fase-1','mirim-1-fase-2','canguru-p'],'construtor':['mirim-2-fase-1','mirim-2-fase-2','canguru-p','canguru-e'],'inventor':['canguru-e','canguru-b','obmep-1-fase-1','obmep-1-fase-2'],'arquiteto':['canguru-b','canguru-c','obmep-2-fase-1','obmep-2-fase-2'],'visionario':['canguru-j','canguru-s','obmep-3-fase-1','obmep-3-fase-2'],'realizador':[e['id'] for e in exams]}
+    # O Realizador tem provas próprias (base, intermediária, questão aberta e olímpica), geradas por
+    # `realizador/.../simulados/gerar-simulados-realizador.ts`: o percurso dele não sai daqui.
+    mappings.pop('realizador',None)
     for band,keys in mappings.items():dump(folder(band)/'simulados/percursos.json',[e for e in exams if e['id'] in keys])
     print('Simulados autorais:',len(exams),'questões:',sum(e['questoes'] for e in exams))
 

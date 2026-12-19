@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
+## O Simulado do Realizador (19/12/2026, migration 0344)
+
+- 0344: em `activity_assessment_plans`, o CHECK da meta passa a (0, 30, 38, 45) e a coluna
+  `calculator` (on|off); `activity_assessment_share_links` (só o SHA-256 do token, o nível, o
+  primeiro nome guardado ao gerar, 30 dias, `revoked_at`) e `realizador_placements` (objetivo,
+  sugestão e escolha; nunca as respostas).
+- O plano só aceita a meta 0 e a calculadora quando a revisão fixada é do Realizador
+  (`starts_with(problemFamilyKey, 'simulado-realizador:')`); o resto segue recusando (400).
+- O responsável NUNCA recebe as provas do Realizador: `report(..., 'guardian')` tira as tentativas
+  delas, e o core corta para `done` se chegar.
+- `RealizadorSummaryService` (`activity-player.composition.ts`): `GET
+  /members/activity-attempts/:id/summary` (a dona, encerrada, do Realizador), `GET|POST
+  …/share-links` (o POST responde 201 com o token uma vez; teto 5 vivos, 409
+  `SHARE_LINKS_LIMIT`), `DELETE …/share-links/:linkId` (204), `POST
+  /members/public/assessment-shares/lookup` (`{token}` no corpo; o mesmo 404 para token ruim,
+  vencido ou desfeito) e `GET|PUT /members/realizador/placement`. O resumo e o link vão sem a
+  questão explicada (`explained: null`).
+- Avaliador: `activity-interactions-v15`.
+- Testes: `tests/unit/realizador-summary.test.ts`, o plano em `activity-assessment-plan.test.ts` e
+  o bloco do Realizador em `tests/db/activity-assessment-plans.test.ts` (opt-in).
+
 ## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca, migration 0343)
 
 As regras dos jogos do Estúdio (seção abaixo) valem também para os desenhos do Pinta: o "Tirar

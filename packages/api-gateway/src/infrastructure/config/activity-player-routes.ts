@@ -84,6 +84,60 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       '/members/activity-attempts/:attemptId/assessment-plan',
       120,
     ),
+    // O Simulado do Realizador (19/12/2026): o resumo é só da pessoa. Ela lê o completo, gera e
+    // desfaz o link para quem acompanha (as escritas auditadas) e grava a sondagem. O Members
+    // confere a dona da tentativa, encerrada e do Realizador.
+    read('members-activity-attempt-summary', '/members/activity-attempts/:attemptId/summary', 60),
+    read(
+      'members-activity-attempt-share-links',
+      '/members/activity-attempts/:attemptId/share-links',
+      60,
+    ),
+    {
+      ...write(
+        'members-activity-attempt-share-link-create',
+        '/members/activity-attempts/:attemptId/share-links',
+        20,
+        1024,
+      ),
+      audit: {},
+    },
+    {
+      id: 'members-activity-attempt-share-link-revoke',
+      methods: ['DELETE'],
+      pathPattern: '/members/activity-attempts/:attemptId/share-links/:linkId',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    read('members-realizador-placement', '/members/realizador/placement', 60),
+    {
+      id: 'members-realizador-placement-save',
+      methods: ['PUT'],
+      pathPattern: '/members/realizador/placement',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    // A página pública do link do resumo: sem login. O token vai no CORPO (o `gateway.access`
+    // grava o caminho; como no convite das instituições). Limite por IP; o Members responde o
+    // mesmo 404 para token ruim, vencido ou desfeito.
+    {
+      id: 'members-public-assessment-share',
+      methods: ['POST'],
+      pathPattern: '/members/public/assessment-shares/lookup',
+      service: 'members',
+      auth: 'public',
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'ip' },
+      maxBodyBytes: 1024,
+    },
     write(
       'members-activity-attempt-interactions',
       '/members/activity-attempts/:attemptId/interactions',

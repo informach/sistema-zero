@@ -1,0 +1,160 @@
+{
+  "id": "base",
+  "titulo": "Prova de base",
+  "band": "realizador",
+  "versao": 1,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Troco",
+      "aula": 54,
+      "jogo": 2,
+      "prompt": "Na padaria, a compra deu R$ 23,40. A pessoa pagou com uma nota de R$ 50,00. Quanto ela deve receber de troco?",
+      "onde": "Ao conferir o troco no caixa antes de guardar o dinheiro.",
+      "correctChoice": "C",
+      "answer": "R$ 26,60"
+    },
+    {
+      "numero": 2,
+      "tema": "Desconto",
+      "aula": 20,
+      "jogo": 7,
+      "prompt": "Uma panela de pressão custa R$ 85,00 e está com 10% de desconto. Quanto se paga por ela com o desconto?",
+      "onde": "Ao conferir, no caixa, se o desconto anunciado na etiqueta foi mesmo dado.",
+      "correctChoice": "E",
+      "answer": "R$ 76,50"
+    },
+    {
+      "numero": 3,
+      "tema": "Litros e copos",
+      "aula": 5,
+      "jogo": 6,
+      "prompt": "Uma garrafa tem 1,5 L de suco. Quantos copos de 250 mL dá para encher com ela?",
+      "onde": "Ao calcular quantas garrafas de refrigerante comprar para servir um copo a cada pessoa.",
+      "correctChoice": "A",
+      "answer": "6 copos"
+    },
+    {
+      "numero": 4,
+      "tema": "Horário de saída",
+      "aula": 2,
+      "jogo": 5,
+      "prompt": "Um turno de trabalho começa às 7h40 e dura 8 horas e 20 minutos, com o almoço incluído. A que horas ele termina?",
+      "onde": "Ao planejar a que horas pegar o ônibus de volta depois de um turno de trabalho.",
+      "correctChoice": "D",
+      "answer": "16h"
+    },
+    {
+      "numero": 5,
+      "tema": "Tabela de horários",
+      "aula": 8,
+      "jogo": 10,
+      "prompt": "Pela tabela da linha, o ônibus sai do bairro às 6h45 e chega ao centro às 7h30. Quanto tempo dura a viagem?",
+      "onde": "Ao decidir a que horas sair de casa para chegar ao trabalho no horário.",
+      "correctChoice": "B",
+      "answer": "45 minutos"
+    },
+    {
+      "numero": 6,
+      "tema": "Piso",
+      "aula": 11,
+      "jogo": 9,
+      "prompt": "Um cômodo retangular mede 3 m por 4 m. Cada caixa de piso cobre 2 m². Quantas caixas são necessárias para cobrir o chão?",
+      "onde": "Ao calcular, na loja de material de construção, quantas caixas de piso levar para um quarto.",
+      "correctChoice": "D",
+      "answer": "6 caixas"
+    },
+    {
+      "numero": 7,
+      "tema": "Escala de mapa",
+      "aula": 36,
+      "jogo": 8,
+      "prompt": "Num mapa, cada 1 cm representa 2 km. Duas cidades estão a 3,5 cm uma da outra no mapa. Qual é a distância real entre elas?",
+      "onde": "Ao estimar, num mapa impresso ou no celular, a distância de uma viagem antes de sair.",
+      "correctChoice": "A",
+      "answer": "7 km"
+    },
+    {
+      "numero": 8,
+      "tema": "Dias até o vencimento",
+      "aula": 51,
+      "jogo": 5,
+      "prompt": "Hoje é dia 27, e o mês tem 30 dias. Uma conta vence no dia 10 do mês seguinte. Quantos dias faltam para o vencimento?",
+      "onde": "Ao conferir se o salário cai antes do vencimento de um boleto.",
+      "correctChoice": "E",
+      "answer": "13 dias"
+    },
+    {
+      "numero": 9,
+      "tema": "Divisão que sobra",
+      "aula": 56,
+      "jogo": 4,
+      "prompt": "Uma excursão vai levar 50 pessoas. Cada van leva no máximo 12 pessoas. Quantas vans são necessárias para levar todo mundo?",
+      "onde": "Ao contratar vans para uma excursão ou para levar a equipe a um evento.",
+      "correctChoice": "B",
+      "answer": "5 vans"
+    },
+    {
+      "numero": 10,
+      "tema": "Média de gastos",
+      "aula": 58,
+      "jogo": 10,
+      "prompt": "Com transporte, uma pessoa gastou R$ 210 em março, R$ 190 em abril e R$ 260 em maio. Qual foi o gasto médio por mês?",
+      "onde": "Ao montar o orçamento do mês com base no que se gastou nos meses anteriores.",
+      "correctChoice": "C",
+      "answer": "R$ 220"
+    },
+    {
+      "numero": 11,
+      "tema": "Receita para mais gente",
+      "aula": 21,
+      "jogo": 8,
+      "prompt": "Uma receita de arroz leva 2 xícaras para servir 4 pessoas. Quantas xícaras de arroz são necessárias para servir 10 pessoas?",
+      "onde": "Ao cozinhar para mais gente do que a receita indica, num almoço de família ou nas marmitas da semana.",
+      "correctChoice": "B",
+      "answer": "5 xícaras"
+    },
+    {
+      "numero": 12,
+      "tema": "Preço por quilo",
+      "aula": 49,
+      "jogo": 3,
+      "prompt": "Um pacote de 400 g de biscoito custa R$ 6,00. Nesse mesmo preço, quanto custaria 1 kg do biscoito?",
+      "onde": "Ao ler, na etiqueta da prateleira, o preço do quilo para comparar embalagens de tamanhos diferentes.",
+      "correctChoice": "D",
+      "answer": "R$ 15,00"
+    },
+    {
+      "numero": 13,
+      "tema": "Parcelado ou à vista",
+      "aula": 34,
+      "jogo": 7,
+      "prompt": "Uma TV custa R$ 1.500 à vista ou 10 parcelas de R$ 165. Quanto se paga a mais no parcelado, em reais?",
+      "onde": "Ao decidir, na loja, entre pagar à vista ou parcelar no cartão.",
+      "correctChoice": "C",
+      "answer": "R$ 150"
+    },
+    {
+      "numero": 14,
+      "tema": "Gráfico com escala",
+      "aula": 8,
+      "jogo": 10,
+      "prompt": "Um gráfico mostra os visitantes de uma feira por dia. Cada quadradinho vale 50 pessoas. A barra de sábado tem 7 quadradinhos. Quantas pessoas foram à feira no sábado?",
+      "onde": "Ao ler um gráfico de público, de vendas ou de atendimentos num relatório de trabalho ou numa reportagem.",
+      "correctChoice": "E",
+      "answer": "350 pessoas"
+    },
+    {
+      "numero": 15,
+      "tema": "Estimar antes da conta",
+      "aula": 55,
+      "jogo": 3,
+      "prompt": "No mercado, uma pessoa leva 4 itens de R$ 19,90 cada. Sem fazer a conta exata, de qual valor o total fica mais perto?",
+      "onde": "Ao conferir de cabeça se o total do caixa faz sentido antes de pagar.",
+      "correctChoice": "A",
+      "answer": "R$ 80"
+    }
+  ]
+}

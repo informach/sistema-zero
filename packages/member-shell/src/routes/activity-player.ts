@@ -37,6 +37,12 @@ import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activi
 import {
   ActivityAssessmentPlanInputSchema,
   ActivityAssessmentPlanSchema,
+  AssessmentShareLinkCreatedSchema,
+  AssessmentShareLinkCreateSchema,
+  AssessmentShareLinksSchema,
+  RealizadorOwnSummarySchema,
+  RealizadorPlacementInputSchema,
+  RealizadorPlacementSchema,
 } from '@sistemazero/core/activity-learning'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -56,7 +62,7 @@ import { documentMatchesParentSession, readParentSession } from '../lib/parent-s
 import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
-type Method = 'GET' | 'POST' | 'PUT'
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE'
 export type ActivityGateway = (
   path: string,
   options: {
@@ -707,6 +713,144 @@ export function createActivityPlayerRoutes(deps: {
               command.data,
             ),
           'activity.assessment_plan_failed',
+        )
+      },
+    },
+    /**
+     * O resumo do simulado do Realizador para a própria pessoa (a prova encerrada; 404 se não é
+     * dela ou ainda não acabou). Ler vale também para o suporte.
+     */
+    summary: {
+      async GET(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Resumo não encontrado.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}/summary`,
+              'GET',
+              RealizadorOwnSummarySchema,
+            ),
+          'activity.assessment_summary_failed',
+        )
+      },
+    },
+    /**
+     * Os links do resumo para quem acompanha (Realizador): os vivos (sem o token) e gerar um novo
+     * com o nível (o token só aparece aqui, uma vez; 409 `SHARE_LINKS_LIMIT` com 5 vivos).
+     */
+    shareLinks: {
+      async GET(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Prova não encontrada.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}/share-links`,
+              'GET',
+              AssessmentShareLinksSchema,
+            ),
+          'activity.share_links_failed',
+        )
+      },
+      async POST(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Prova não encontrada.', 404)
+        const body = await bodyOf(request, 1024)
+        if (body instanceof Response) return body
+        const command = AssessmentShareLinkCreateSchema.safeParse(body)
+        if (!command.success) return failure('INVALID_BODY', 'Pedido inválido.', 400)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/share-links`,
+              'POST',
+              command.data,
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const parsed = AssessmentShareLinkCreatedSchema.safeParse(result.body)
+            return parsed.success ? reply(parsed.data, 201) : UNAVAILABLE()
+          },
+          'activity.share_link_create_failed',
+        )
+      },
+    },
+    /** Desfazer um link do resumo (Realizador): 204. */
+    shareLink: {
+      async DELETE(request: Request, { params }: Params<{ attemptId: string; linkId: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { attemptId, linkId } = await params
+        if (!uuid(attemptId) || !uuid(linkId))
+          return failure('NOT_FOUND', 'Link não encontrado.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/share-links/${linkId}`,
+              'DELETE',
+            )
+            if (result.status >= 400) return upstreamError(result)
+            return new NextResponse(null, {
+              status: 204,
+              headers: { 'cache-control': 'private, no-store' },
+            })
+          },
+          'activity.share_link_revoke_failed',
+        )
+      },
+    },
+    /**
+     * A sondagem do Realizador: o objetivo, a sugestão e a escolha (nunca as respostas). Sem
+     * sondagem ainda, 404 `NOT_FOUND`.
+     */
+    placement: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        return guarded(
+          request,
+          async () => {
+            const result = await call(request, '/members/realizador/placement', 'GET')
+            if (result.status === 404) return failure('NOT_FOUND', 'Sem sondagem ainda.', 404)
+            if (result.status >= 400) return upstreamError(result)
+            const parsed = RealizadorPlacementSchema.safeParse(result.body)
+            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+          },
+          'activity.placement_failed',
+        )
+      },
+      async PUT(request: Request) {
+        const denied = await child(true)
+        if (denied) return denied
+        const body = await bodyOf(request, 1024)
+        if (body instanceof Response) return body
+        const command = RealizadorPlacementInputSchema.safeParse(body)
+        if (!command.success) return failure('INVALID_BODY', 'Sondagem inválida.', 400)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/realizador/placement',
+              'PUT',
+              RealizadorPlacementSchema,
+              command.data,
+            ),
+          'activity.placement_failed',
         )
       },
     },

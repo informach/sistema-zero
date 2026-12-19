@@ -6,6 +6,11 @@ import {
 } from '../activity-games/arquiteto-basico'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
 import {
+  jogoDaAulaDoRealizador,
+  paradaDoJogoDoRealizador,
+  realizadorLessonOf,
+} from '../activity-games/realizador-basico'
+import {
   jogoDaAulaDoVisionario,
   paradaDoJogoDoVisionario,
   visionarioLessonOf,
@@ -28,6 +33,7 @@ import {
   ActivityErrorKindSchema,
 } from '../activity-interactions/question-schemas'
 import { IdentityUuidSchema } from '../identity'
+import { REALIZADOR_OBJECTIVES, REALIZADOR_TRACKS } from './realizador-placement'
 
 /** These observations describe tasks, never a clinical diagnosis or a mastery certification. */
 export const ACTIVITY_LEARNING_NOTICE =
@@ -289,10 +295,19 @@ export const ARQUITETO_SIMULADO_FAMILY_PREFIX = 'simulado-arquiteto:'
  * escolheu (`shareLevel`); sem a escolha, "acertos e tempo". */
 export const VISIONARIO_SIMULADO_FAMILY_PREFIX = 'simulado-visionario:'
 
-/** A aula da questão: a do Explorador (`explorador-aula-NN`), a do Arquiteto (`arquiteto-aula-NN`)
- * ou a do Visionário (`visionario-aula-NN`). */
+/** O prefixo das famílias das provas do Realizador (18 anos ou mais): o resumo é só da pessoa. O
+ * responsável nunca recebe; quem acompanha só vê o que ela escolheu ao gerar um link. */
+export const REALIZADOR_SIMULADO_FAMILY_PREFIX = 'simulado-realizador:'
+
+/** A aula da questão: a do Explorador (`explorador-aula-NN`), a do Arquiteto (`arquiteto-aula-NN`),
+ * a do Visionário (`visionario-aula-NN`) ou a do Realizador (`realizador-aula-NN`). */
 function lessonOfSkill(skillKey: string | null | undefined): number | null {
-  return exploradorLessonOf(skillKey) ?? arquitetoLessonOf(skillKey) ?? visionarioLessonOf(skillKey)
+  return (
+    exploradorLessonOf(skillKey) ??
+    arquitetoLessonOf(skillKey) ??
+    visionarioLessonOf(skillKey) ??
+    realizadorLessonOf(skillKey)
+  )
 }
 
 /**
@@ -301,7 +316,9 @@ function lessonOfSkill(skillKey: string | null | undefined): number | null {
  * processo (como conferiu, o que riscou, o que deixou para verificar) ao responsável.
  */
 export const ASSESSMENT_PLAN_STRATEGIES = ['order', 'two_passes'] as const
-export const ASSESSMENT_PLAN_GOALS = [30, 38, 45] as const
+/** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele: o tempo não entra no
+ * resultado). Quem confere a faixa é o serviço. */
+export const ASSESSMENT_PLAN_GOALS = [0, 30, 38, 45] as const
 /**
  * O que o adulto vê (Visionário, o acompanhamento combinado): só que fez a prova (`done`), os
  * acertos e o tempo (`scores`, o padrão) ou também o processo (`process`).
@@ -309,7 +326,11 @@ export const ASSESSMENT_PLAN_GOALS = [30, 38, 45] as const
 export const ASSESSMENT_SHARE_LEVELS = ['done', 'scores', 'process'] as const
 export type AssessmentShareLevel = (typeof ASSESSMENT_SHARE_LEVELS)[number]
 const planStrategy = z.enum(ASSESSMENT_PLAN_STRATEGIES)
-const planGoal = z.union([z.literal(30), z.literal(38), z.literal(45)])
+const planGoal = z.union([z.literal(0), z.literal(30), z.literal(38), z.literal(45)])
+/** A calculadora na prova olímpica do Realizador: ligada (o padrão) ou "como na OBMEP" (`off`). */
+export const ASSESSMENT_PLAN_CALCULATOR = ['on', 'off'] as const
+export type AssessmentPlanCalculator = (typeof ASSESSMENT_PLAN_CALCULATOR)[number]
+const planCalculator = z.enum(ASSESSMENT_PLAN_CALCULATOR)
 const planShareLevel = z.enum(ASSESSMENT_SHARE_LEVELS)
 /** O plano do dia (Visionário): 1 ou 2 trechos hoje; null = a prova toda. */
 const planTodaySections = z.union([z.literal(1), z.literal(2)]).nullable()
@@ -320,6 +341,7 @@ export const ActivityAssessmentPlanInputSchema = z
     shareProcess: z.boolean().optional(),
     shareLevel: planShareLevel.optional(),
     todaySections: planTodaySections.optional(),
+    calculator: planCalculator.optional(),
   })
   .refine(
     (input) =>
@@ -327,7 +349,8 @@ export const ActivityAssessmentPlanInputSchema = z
       input.goalMinutes !== undefined ||
       input.shareProcess !== undefined ||
       input.shareLevel !== undefined ||
-      input.todaySections !== undefined,
+      input.todaySections !== undefined ||
+      input.calculator !== undefined,
     'Diga o que muda no plano.',
   )
   .refine(
@@ -343,6 +366,8 @@ export const ActivityAssessmentPlanSchema = z.strictObject({
   /** null = ainda não escolheu: vale `shareProcess` (Arquiteto) ou "acertos e tempo" (Visionário). */
   shareLevel: planShareLevel.nullable(),
   todaySections: planTodaySections,
+  /** Realizador, prova olímpica: null = ligada. */
+  calculator: planCalculator.nullable(),
   updatedAt: z.iso.datetime(),
 })
 export type ActivityAssessmentPlan = z.infer<typeof ActivityAssessmentPlanSchema>
@@ -353,7 +378,64 @@ export const ASSESSMENT_PLAN_DEFAULT = {
   shareProcess: false,
   shareLevel: null,
   todaySections: null,
+  calculator: null,
 } as const
+
+/** O que se grava da sondagem do Realizador: o objetivo, a sugestão e a escolha. Nunca as
+ * respostas (a sondagem não é nota). `suggested` nulo = escolheu sem as perguntas. */
+export const RealizadorPlacementInputSchema = z.strictObject({
+  objective: z.enum(REALIZADOR_OBJECTIVES).nullable(),
+  suggested: z.enum(REALIZADOR_TRACKS).nullable(),
+  chosen: z.enum(REALIZADOR_TRACKS),
+})
+export type RealizadorPlacementInput = z.infer<typeof RealizadorPlacementInputSchema>
+export const RealizadorPlacementSchema = z.strictObject({
+  ...RealizadorPlacementInputSchema.shape,
+  updatedAt: z.iso.datetime(),
+})
+export type RealizadorPlacement = z.infer<typeof RealizadorPlacementSchema>
+
+/**
+ * O link do resumo do Realizador para quem acompanha (a escola, a turma da EJA, um mentor): a
+ * pessoa gera com o nível (só os acertos e o que treinar, ou também o processo), ele vale
+ * `ASSESSMENT_SHARE_LINK_DAYS` dias e pode ser desfeito antes. O token (32 bytes aleatórios em
+ * base64url) aparece uma vez só, na resposta de criar; o members guarda só o hash.
+ */
+export const ASSESSMENT_SHARE_LINK_DAYS = 30
+export const ASSESSMENT_SHARE_LINKS_MAX = 5
+export const ASSESSMENT_SHARE_LINK_LEVELS = ['scores', 'process'] as const
+export type AssessmentShareLinkLevel = (typeof ASSESSMENT_SHARE_LINK_LEVELS)[number]
+export const ASSESSMENT_SHARE_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/
+export const AssessmentShareTokenSchema = z.string().regex(ASSESSMENT_SHARE_TOKEN_PATTERN)
+export const AssessmentShareLinkCreateSchema = z.strictObject({
+  level: z.enum(ASSESSMENT_SHARE_LINK_LEVELS),
+})
+export const AssessmentShareLinkSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  level: z.enum(ASSESSMENT_SHARE_LINK_LEVELS),
+  createdAt: z.iso.datetime(),
+  expiresAt: z.iso.datetime(),
+})
+export type AssessmentShareLink = z.infer<typeof AssessmentShareLinkSchema>
+export const AssessmentShareLinkCreatedSchema = z.strictObject({
+  ...AssessmentShareLinkSchema.shape,
+  token: AssessmentShareTokenSchema,
+})
+export type AssessmentShareLinkCreated = z.infer<typeof AssessmentShareLinkCreatedSchema>
+export const AssessmentShareLinksSchema = z.strictObject({
+  links: z.array(AssessmentShareLinkSchema).max(ASSESSMENT_SHARE_LINKS_MAX),
+})
+/** Quando o link criado agora vence (30 dias exatos depois). */
+export function assessmentShareLinkExpiresAt(createdAt: Date): string {
+  return new Date(createdAt.getTime() + ASSESSMENT_SHARE_LINK_DAYS * 86_400_000).toISOString()
+}
+/** O link vale: não desfeito e antes do prazo. */
+export function assessmentShareLinkLive(
+  link: { readonly expiresAt: string | Date; readonly revokedAt: string | Date | null },
+  now: Date,
+): boolean {
+  return link.revokedAt === null && new Date(link.expiresAt).getTime() > now.getTime()
+}
 
 /** O nível que vale: o escolhido; sem ele, "também o processo" se o processo foi mostrado, senão
  * "acertos e tempo". */
@@ -491,6 +573,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       consulted: z.literal(true).nullable().optional(),
       /** Visionário (processo): por que pulou. */
       skipReason: z.enum(ACTIVITY_SKIP_REASONS).nullable().optional(),
+      /** Realizador (processo): usou a calculadora nesta questão. */
+      calculator: z.literal(true).nullable().optional(),
       /** A questão explicada, com o que a criança respondeu; null nas outras. */
       explained: explained.nullable(),
     })
@@ -565,6 +649,7 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
           strategy: planStrategy,
           goalMinutes: planGoal,
           todaySections: planTodaySections.optional(),
+          calculator: planCalculator.nullable().optional(),
         })
         .nullable()
         .optional(),
@@ -576,6 +661,8 @@ function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explain
       estimates: z.strictObject({ questions: count, inBand: count }).nullable().optional(),
       /** Visionário (processo): em quantas questões abriu a folha de consulta. */
       consultedQuestions: count.nullable().optional(),
+      /** Realizador (processo): em quantas questões usou a calculadora. */
+      calculatorQuestions: count.nullable().optional(),
       /** Visionário (processo): as puladas por motivo e quantas acertou depois. */
       skipReasons: z
         .array(
@@ -651,6 +738,28 @@ const viewSchemas = assessmentReportSchemas(ActivityAssessmentExplainedSchema)
 export const ActivityAssessmentQuestionSchema = viewSchemas.question
 export type ActivityAssessmentQuestion = z.infer<typeof ActivityAssessmentQuestionSchema>
 export const ActivityAssessmentReportSchema = viewSchemas.report
+
+/** O resumo do Realizador para a própria pessoa (`GET …/activity-attempts/:id/summary`): o
+ * relatório completo e o objetivo da sondagem (as ideias de usar no dia a dia seguem ele). */
+export const RealizadorOwnSummarySchema = z.strictObject({
+  title: z.string().trim().min(1).max(200),
+  completedAt: z.iso.datetime(),
+  objective: z.enum(REALIZADOR_OBJECTIVES).nullable(),
+  report: viewSchemas.report,
+})
+export type RealizadorOwnSummary = z.infer<typeof RealizadorOwnSummarySchema>
+
+/** O que o link mostra a quem acompanha: só o primeiro nome, a prova, a data e o relatório no
+ * nível escolhido (sem o tempo de cada questão, sem Ouvir, sem a sondagem). */
+export const AssessmentSharedSummarySchema = z.strictObject({
+  firstName: z.string().trim().min(1).max(40).nullable(),
+  title: z.string().trim().min(1).max(200),
+  completedAt: z.iso.datetime(),
+  level: z.enum(ASSESSMENT_SHARE_LINK_LEVELS),
+  expiresAt: z.iso.datetime(),
+  report: viewSchemas.report,
+})
+export type AssessmentSharedSummary = z.infer<typeof AssessmentSharedSummarySchema>
 export type ActivityAssessmentReport = z.infer<typeof ActivityAssessmentReportSchema>
 export const ActivityGuardianAssessmentHistoryItemSchema = viewSchemas.historyItem
 export type ActivityGuardianAssessmentHistoryItem = z.infer<
@@ -707,6 +816,8 @@ export interface ActivityAssessmentStepFact {
     readonly estimate?: number | null
     readonly consulted?: boolean | null
     readonly skipReason?: string | null
+    /** Realizador: usou a calculadora com a questão na tela. */
+    readonly calculator?: boolean | null
     /** Numérica entregue em branco (`state.blank`). */
     readonly blank?: boolean | null
   } | null
@@ -773,6 +884,7 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
         : null,
     consulted: fact.response?.consulted === true ? (true as const) : null,
     skipReason: isSkipReason(fact.response?.skipReason) ? fact.response.skipReason : null,
+    calculator: fact.response?.calculator === true ? (true as const) : null,
   }
   const response = fact.response?.submitted ? fact.response : null
   const blank = {
@@ -889,6 +1001,7 @@ const ARQUITETO_QUESTION_FIELDS = [
   'estimateInBand',
   'consulted',
   'skipReason',
+  'calculator',
 ] as const
 
 function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
@@ -915,7 +1028,14 @@ export function activityAssessmentReport(input: {
     readonly shareProcess: boolean
     readonly shareLevel?: string | null
     readonly todaySections?: number | null
+    readonly calculator?: string | null
   } | null
+  /**
+   * A quem o relatório se destina, só nas provas do Realizador: a própria pessoa (`owner`, tudo), o
+   * link que ela gerou (`link-scores`, sem o processo; `link-process`, com ele) ou o responsável
+   * (`guardian`, ou ausente): nesse caso, nada além da entrega, porque o resumo é só da pessoa.
+   */
+  audience?: 'owner' | 'guardian' | 'link-scores' | 'link-process'
 }): ActivityAssessmentStoredReport {
   const daFaixa = (prefix: string) =>
     input.steps.length > 0 && input.steps.every((fact) => fact.problemFamilyKey?.startsWith(prefix))
@@ -925,12 +1045,28 @@ export function activityAssessmentReport(input: {
   // No Visionário a pessoa combina o que o adulto vê: só a entrega, os acertos e o tempo (o
   // padrão) ou também o processo. E nunca o tempo de cada questão nem quem usou o Ouvir.
   const visionario = daFaixa(VISIONARIO_SIMULADO_FAMILY_PREFIX)
-  const shareLevel = visionario ? assessmentShareLevel(input.plan) : null
+  // No Realizador o resumo é da pessoa: ela vê tudo; o link leva o nível escolhido; o responsável,
+  // nada além da entrega (o members nem pede, mas a régua mora aqui).
+  const realizador = daFaixa(REALIZADOR_SIMULADO_FAMILY_PREFIX)
+  const shareLevel: AssessmentShareLevel | null = visionario
+    ? assessmentShareLevel(input.plan)
+    : realizador
+      ? input.audience === 'owner'
+        ? null
+        : input.audience === 'link-scores'
+          ? 'scores'
+          : input.audience === 'link-process'
+            ? 'process'
+            : 'done'
+      : null
   const processShared = arquiteto
     ? (input.plan?.shareProcess ?? false)
     : visionario
       ? shareLevel === 'process'
-      : null
+      : realizador
+        ? shareLevel !== 'scores'
+        : null
+  const semTempoPorQuestao = visionario || realizador
   if (shareLevel === 'done')
     return ActivityAssessmentReportStoredSchema.parse({
       format: 'assessment',
@@ -956,18 +1092,25 @@ export function activityAssessmentReport(input: {
       obmep: null,
     })
   const todaySections =
-    visionario && (input.plan?.todaySections === 1 || input.plan?.todaySections === 2)
+    semTempoPorQuestao && (input.plan?.todaySections === 1 || input.plan?.todaySections === 2)
       ? input.plan.todaySections
       : null
+  const calculator =
+    realizador &&
+    (ASSESSMENT_PLAN_CALCULATOR as readonly unknown[]).includes(input.plan?.calculator)
+      ? (input.plan?.calculator as AssessmentPlanCalculator)
+      : null
   const plan =
-    (arquiteto || visionario) &&
+    (arquiteto || visionario || realizador) &&
     input.plan &&
     (ASSESSMENT_PLAN_STRATEGIES as readonly string[]).includes(input.plan.strategy) &&
-    (ASSESSMENT_PLAN_GOALS as readonly number[]).includes(input.plan.goalMinutes)
+    (ASSESSMENT_PLAN_GOALS as readonly number[]).includes(input.plan.goalMinutes) &&
+    (realizador || input.plan.goalMinutes !== 0)
       ? {
           strategy: input.plan.strategy as (typeof ASSESSMENT_PLAN_STRATEGIES)[number],
           goalMinutes: input.plan.goalMinutes as (typeof ASSESSMENT_PLAN_GOALS)[number],
-          ...(visionario ? { todaySections } : {}),
+          ...(semTempoPorQuestao ? { todaySections } : {}),
+          ...(realizador ? { calculator } : {}),
         }
       : null
   const measuredQuestions = input.steps.map((fact, index) => assessmentQuestion(fact, index + 1))
@@ -984,11 +1127,21 @@ export function activityAssessmentReport(input: {
               estimateInBand: null,
               consulted: null,
               skipReason: null,
+              calculator: null,
             },
-            ['checkMethod', 'struckCorrect', 'estimateInBand', 'consulted', 'skipReason'] as const,
+            [
+              'checkMethod',
+              'struckCorrect',
+              'estimateInBand',
+              'consulted',
+              'skipReason',
+              'calculator',
+            ] as const,
           )
         : question
-    return visionario ? { ...semProcesso, activeSeconds: null, readAloud: null } : semProcesso
+    return semTempoPorQuestao
+      ? { ...semProcesso, activeSeconds: null, readAloud: null }
+      : semProcesso
   })
   const tally = (outcome: ActivityAssessmentQuestionOutcome) =>
     questions.filter((question) => question.outcome === outcome).length
@@ -1021,7 +1174,9 @@ export function activityAssessmentReport(input: {
       },
       [],
     )
-  const comCampo = <K extends 'estimateInBand' | 'consulted' | 'skipReason'>(campo: K) =>
+  const comCampo = <K extends 'estimateInBand' | 'consulted' | 'skipReason' | 'calculator'>(
+    campo: K,
+  ) =>
     questions.some((question) => {
       const value = (question as Partial<Record<K, unknown>>)[campo]
       return value !== null && value !== undefined
@@ -1051,12 +1206,14 @@ export function activityAssessmentReport(input: {
           ? jogos(jogoDaAulaDoArquiteto, paradaDoJogoDoArquiteto)
           : visionario
             ? jogos(jogoDaAulaDoVisionario, paradaDoJogoDoVisionario)
-            : lessons.flatMap((lesson) => {
-                const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
-                return stop?.home
-                  ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
-                  : []
-              }),
+            : realizador
+              ? jogos(jogoDaAulaDoRealizador, paradaDoJogoDoRealizador)
+              : lessons.flatMap((lesson) => {
+                  const stop = EXPLORADOR_BASICO_STOPS.find((entry) => entry.number === lesson)
+                  return stop?.home
+                    ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
+                    : []
+                }),
         // O tempo do trecho sai da medição de cada questão, antes de o Visionário escondê-la.
         sections: assessmentSections(measuredQuestions.length).map((section) => {
           const part = measuredQuestions.slice(section.from - 1, section.to)
@@ -1127,6 +1284,9 @@ export function activityAssessmentReport(input: {
         consultedQuestions: comCampo('consulted')
           ? questions.filter((question) => question.consulted === true).length
           : null,
+        calculatorQuestions: comCampo('calculator')
+          ? questions.filter((question) => question.calculator === true).length
+          : null,
         skipReasons: comCampo('skipReason')
           ? ACTIVITY_SKIP_REASONS.flatMap((reason) => {
               const list = questions.filter((question) => question.skipReason === reason)
@@ -1158,6 +1318,7 @@ export function activityAssessmentReport(input: {
         'shareLevel',
         'estimates',
         'consultedQuestions',
+        'calculatorQuestions',
         'skipReasons',
       ] as const,
     ),

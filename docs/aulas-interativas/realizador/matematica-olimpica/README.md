@@ -4,7 +4,7 @@
 **Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/cb6070a2-8578-48ef-a692-f631c02dc9cc) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/399d70d8-31f7-4c59-a0fa-d56b49d91d8b) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
 <!-- matematica-staging:end -->
 
-Realizador · 18–24 anos
+Realizador · 18 anos ou mais
 
 Nível definido pela equivalência escolar e pelas condições do regulamento vigente.
 

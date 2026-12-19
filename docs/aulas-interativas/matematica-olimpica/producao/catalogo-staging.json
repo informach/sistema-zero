@@ -1237,6 +1237,16 @@
       "items": 192
     },
     {
+      "slug": "avaliacao-realizador-aberta",
+      "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/aberta.json"
+      ],
+      "items": 1
+    },
+    {
       "slug": "avaliacao-canguru-b-realizador",
       "title": "Avaliação reservada · Canguru B · 7º–8º anos · Realizador",
       "profile": "realizador",
@@ -1283,16 +1293,6 @@
       "kind": "simulados",
       "files": [
         "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
-      ],
-      "items": 1
-    },
-    {
-      "slug": "avaliacao-canguru-s-realizador",
-      "title": "Avaliação reservada · Canguru S · 3º EM · Realizador",
-      "profile": "realizador",
-      "kind": "simulados",
-      "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-s.json"
       ],
       "items": 1
     },
@@ -1377,12 +1377,42 @@
       "items": 1
     },
     {
+      "slug": "avaliacao-realizador-base",
+      "title": "Avaliação reservada · Prova de base · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/base.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-realizador-intermediaria",
+      "title": "Avaliação reservada · Prova intermediária · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/intermediaria.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-s-realizador",
+      "title": "Avaliação reservada · Canguru S · 3º ano · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-canguru-s.json"
+      ],
+      "items": 1
+    },
+    {
       "slug": "avaliacao-obmep-3-fase-1-realizador",
       "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
       "profile": "realizador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-1.json"
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-1.json"
       ],
       "items": 1
     },
@@ -1392,7 +1422,7 @@
       "profile": "realizador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-2.json"
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-2.json"
       ],
       "items": 1
     }
@@ -1649,51 +1679,15 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-1-realizador"
+          "slug": "avaliacao-realizador-base"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-2-realizador"
+          "slug": "avaliacao-realizador-intermediaria"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-1-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-2-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-p-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-e-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-b-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-c-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-j-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-s-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-1-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-1-realizador"
+          "slug": "avaliacao-realizador-aberta"
         },
         {
           "kind": "library",
@@ -1701,15 +1695,11 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-2-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-2-realizador"
-        },
-        {
-          "kind": "library",
           "slug": "avaliacao-obmep-3-fase-2-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-s-realizador"
         }
       ]
     },

@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ActivityPlayerApi, ActivityRequestError } from '../activity-player-api'
 import {
   type ApoioDaQuestao,
+  calculadorasGuardadas,
   conferidasGuardadas,
   consultadasGuardadas,
   corrigir,
@@ -71,7 +72,13 @@ import {
  *   `support` de cada `save`/`submit` e ficam no `localStorage` junto das puladas.
  */
 
-export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor' | 'arquiteto' | 'visionario'
+export type FaixaDoSimulado =
+  | 'explorador'
+  | 'construtor'
+  | 'inventor'
+  | 'arquiteto'
+  | 'visionario'
+  | 'realizador'
 /** O que a criança diz da resposta (Inventor): já conferiu ou é uma hipótese a verificar. */
 export type Confianca = 'conferi' | 'verificar'
 export type SimuladoApi = Pick<
@@ -284,6 +291,7 @@ export function useSimulado({
   comMetodo = false,
   comRiscar = false,
   comVisionario = false,
+  comCalculadora = false,
   duasVoltas,
 }: PropsDoSimulado &
   Readonly<{
@@ -302,6 +310,8 @@ export function useSimulado({
     comRiscar?: boolean
     /** Visionário: a estimativa, a consulta e o motivo de pular no apoio de cada resposta. */
     comVisionario?: boolean
+    /** Realizador: o "=" da calculadora com a questão na tela vai no apoio (`calculator`). */
+    comCalculadora?: boolean
     /** Arquiteto: a estratégia de agora é a de duas voltas? (lida a cada fim de volta). */
     duasVoltas?: () => boolean
   }>) {
@@ -346,6 +356,10 @@ export function useSimulado({
     comVisionario ? motivosGuardados(simulado, initial) : simulado.questoes.map(() => null),
   )
   const motivosRef = useRef<(ActivitySkipReason | null)[]>(motivos)
+  const [calculadoras, setCalculadoras] = useState(() =>
+    comCalculadora ? calculadorasGuardadas(simulado, initial) : simulado.questoes.map(() => false),
+  )
+  const calculadorasRef = useRef<boolean[]>(calculadoras)
   const [volta, setVolta] = useState<1 | 2>(() =>
     !provaEncerrada(initial) && lerDoAparelho(chave)?.volta === 2 ? 2 : 1,
   )
@@ -470,6 +484,7 @@ export function useSimulado({
     return {
       ...(estimativa !== null ? { estimate: estimativa } : {}),
       ...(comVisionario && consultadasRef.current[index] ? { consulted: true } : {}),
+      ...(comCalculadora && calculadorasRef.current[index] ? { calculator: true } : {}),
       ...(motivo ? { skipReason: motivo } : {}),
       ...(comBandeira ? { flagged: marcadasRef.current[index] === true } : {}),
       ...(comConferi ? { checked: conferidasRef.current[index] === true } : {}),
@@ -497,8 +512,12 @@ export function useSimulado({
       ((estimativa === null || support?.estimate === estimativa) &&
         (!consultadasRef.current[index] || support?.consulted === true) &&
         (motivo === null || support?.skipReason === motivo))
+    // A calculadora, como a consulta: uma vez usada, fica.
+    const calculadoraEmDia =
+      !comCalculadora || !calculadorasRef.current[index] || support?.calculator === true
     return (
       visionarioEmDia &&
+      calculadoraEmDia &&
       (!comBandeira || (support?.flagged ?? false) === (marcadasRef.current[index] === true)) &&
       (!comConferi || (support?.checked ?? false) === (conferidasRef.current[index] === true)) &&
       // O servidor não apaga o método (vale o mais novo): sem método, basta o "conferi" desligado.
@@ -818,6 +837,16 @@ export function useSimulado({
     setConsultadas(proximas)
     guardar(q)
   }
+  /** O "=" da calculadora deu conta com a questão aberta na tela (Realizador): vai uma vez. */
+  function usarCalculadora() {
+    if (!comCalculadora || tela !== 'questao' || encerrada) return
+    if (calculadorasRef.current[q]) return
+    const proximas = [...calculadorasRef.current]
+    proximas[q] = true
+    calculadorasRef.current = proximas
+    setCalculadoras(proximas)
+    guardar(q)
+  }
   /** Pular com o motivo (Visionário): o motivo vai ao servidor e a questão fica para depois. */
   function pularPor(motivo: ActivitySkipReason, fala: string) {
     if (comVisionario && motivosRef.current[q] !== motivo) {
@@ -999,6 +1028,7 @@ export function useSimulado({
     riscadas,
     estimativas,
     consultadas,
+    calculadoras,
     motivos,
     volta,
     tempoDosTrechos,
@@ -1031,6 +1061,7 @@ export function useSimulado({
     riscar,
     estimar,
     consultar,
+    usarCalculadora,
     pularPor,
     pararPorHoje,
     pendentes,

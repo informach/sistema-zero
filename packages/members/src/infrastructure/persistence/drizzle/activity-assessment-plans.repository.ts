@@ -1,4 +1,8 @@
-import { ASSESSMENT_PLAN_DEFAULT } from '@sistemazero/core/activity-learning'
+import {
+  ASSESSMENT_PLAN_DEFAULT,
+  REALIZADOR_SIMULADO_FAMILY_PREFIX,
+} from '@sistemazero/core/activity-learning'
+import { ValidationError } from '@sistemazero/core/errors'
 import { and, eq, sql } from 'drizzle-orm'
 import { ActivityAssessmentPlanClosedError } from '../../../domain/activity-attempts/activity-assessment-plan.errors'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
@@ -21,6 +25,7 @@ const columns = {
   shareProcess: activityAssessmentPlans.shareProcess,
   shareLevel: activityAssessmentPlans.shareLevel,
   todaySections: activityAssessmentPlans.todaySections,
+  calculator: activityAssessmentPlans.calculator,
   updatedAt: activityAssessmentPlans.updatedAt,
 }
 
@@ -65,6 +70,13 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
             profileId: activityAttempts.profileId,
             state: activityAttempts.state,
             mode: sql<string | null>`${activityAttempts.policy}->>'interactionMode'`,
+            // A prova do Realizador (a família da revisão fixada): só ela aceita "sem meta" e a
+            // escolha da calculadora.
+            realizador: sql<boolean>`exists (select 1 from members.activity_revisions r
+              cross join lateral jsonb_array_elements(r.content->'variants') v
+              cross join lateral jsonb_array_elements(v->'steps') s
+              where r.id=${activityAttempts.revisionId} and v->>'id'=${activityAttempts.variantId}::text
+                and starts_with(s->'learning'->>'problemFamilyKey', ${REALIZADOR_SIMULADO_FAMILY_PREFIX}))`,
           })
           .from(activityAttempts)
           .where(eq(activityAttempts.id, command.attemptId))
@@ -73,12 +85,18 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
         if (!attempt || attempt.profileId !== command.profileId) throw attemptErrors.notFound()
         if (attempt.mode !== 'assessment')
           throw new ActivityAssessmentPlanClosedError('Esta atividade não é uma prova.')
+        if (
+          !attempt.realizador &&
+          (command.input.goalMinutes === 0 || command.input.calculator !== undefined)
+        )
+          throw new ValidationError('Plano inválido para esta prova.')
         // O nível do adulto (como o "mostrar o processo") muda também depois de entregar; a
         // estratégia, a meta e o plano do dia, só com a prova aberta.
         const changesPlan =
           command.input.strategy !== undefined ||
           command.input.goalMinutes !== undefined ||
-          command.input.todaySections !== undefined
+          command.input.todaySections !== undefined ||
+          command.input.calculator !== undefined
         if (changesPlan && !OPEN_STATES.includes(attempt.state))
           throw new ActivityAssessmentPlanClosedError()
         const [current] = await tx
@@ -108,6 +126,8 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
             command.input.todaySections !== undefined
               ? command.input.todaySections
               : (current?.todaySections ?? ASSESSMENT_PLAN_DEFAULT.todaySections),
+          calculator:
+            command.input.calculator ?? current?.calculator ?? ASSESSMENT_PLAN_DEFAULT.calculator,
         }
         const [row] = await tx
           .insert(activityAssessmentPlans)

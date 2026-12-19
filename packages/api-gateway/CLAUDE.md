@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O Simulado do Realizador (19/12/2026)
+
+Em `activity-player-routes.ts` (JWT de conta ativa, `membersInternalTransforms`):
+`members-activity-attempt-summary`, `-share-links` (GET), `-share-link-create` (POST, 1 KB,
+auditada, vence o `:action` por ser literal), `-share-link-revoke` (DELETE, auditada),
+`members-realizador-placement` (GET) e `-placement-save` (PUT, 1 KB). A página pública do link:
+`members-public-assessment-share`, `POST /members/public/assessment-shares/lookup`, `public`, 30
+por minuto por IP, 1 KB: o token vai no CORPO porque o `gateway.access` grava o caminho. Teste: o
+bloco do Realizador em `tests/unit/activity-player-routes-config.test.ts`.
+
 ## A cobrança da família (Mesa da família, lote 6, 16/12/2026)
 
 `payments-my-family-subscriptions` (GET), `payments-my-family-subscription-pause` (POST, 1 KB,

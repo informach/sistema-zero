@@ -42,17 +42,20 @@ export function Estimativa({
   valor,
   disabled,
   onEstimar,
+  titulo = 'Antes da conta: quanto deve dar?',
 }: Readonly<{
   retrato: boolean
   faixas: readonly [string, string, string]
   valor: ActivityEstimateBand | null
   disabled?: boolean
   onEstimar: (faixa: ActivityEstimateBand) => void
+  /** Realizador: "Antes da calculadora: quanto deve dar?". */
+  titulo?: string
 }>) {
   return (
     <div className="flex flex-col" data-estimativa="" style={{ gap: 6 }}>
       <span style={rotuloMaiusculo(retrato)}>
-        Antes da conta: quanto deve dar?{' '}
+        {titulo}{' '}
         <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 700 }}>(opcional)</span>
       </span>
       <div role="group" aria-label="Estimativa" className="flex flex-wrap" style={{ gap: 6 }}>

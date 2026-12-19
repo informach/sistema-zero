@@ -9110,10 +9110,16 @@ export const activityAssessmentPlans = members.table(
     shareLevel: text('share_level'),
     /** Visionário (0341): o plano do dia, 1 ou 2 trechos; null = a prova toda. */
     todaySections: smallint('today_sections'),
+    /** Realizador (0344), prova olímpica: a calculadora (`on`, `off`); null = ligada. */
+    calculator: text('calculator'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     index('activity_assessment_plans_profile_idx').on(t.profileId),
+    check(
+      'activity_assessment_plans_calculator_check',
+      sql`${t.calculator} is null or ${t.calculator} in ('on', 'off')`,
+    ),
     check(
       'activity_assessment_plans_share_level_check',
       sql`${t.shareLevel} is null or ${t.shareLevel} in ('done', 'scores', 'process')`,
@@ -9126,7 +9132,71 @@ export const activityAssessmentPlans = members.table(
       'activity_assessment_plans_strategy_check',
       sql`${t.strategy} in ('order', 'two_passes')`,
     ),
-    check('activity_assessment_plans_goal_check', sql`${t.goalMinutes} in (30, 38, 45)`),
+    // 0 = sem meta (Realizador, 0344): o serviço só aceita nas provas do Realizador.
+    check('activity_assessment_plans_goal_check', sql`${t.goalMinutes} in (0, 30, 38, 45)`),
+  ],
+)
+
+/**
+ * O link do resumo do Realizador (Simulado do Realizador, 19/12/2026, migration 0344): a pessoa
+ * gera para quem acompanha (a escola, a turma da EJA, um mentor) com o nível (`scores`: os acertos
+ * e o que treinar; `process`: também como conferiu, a calculadora e a consulta). Vale 30 dias e
+ * pode ser desfeito antes. Guarda só o SHA-256 do token (o token aparece uma vez, ao criar).
+ */
+export const activityAssessmentShareLinks = members.table(
+  'activity_assessment_share_links',
+  {
+    id: uuid('id').primaryKey(),
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    /** A pessoa (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    tokenHash: varchar('token_hash', { length: 64 }).notNull(),
+    level: text('level').notNull(),
+    /** O primeiro nome que a pessoa usa no app, guardado ao gerar o link (o members não guarda
+     * nomes): o que quem acompanha lê. Null sem o nome. */
+    firstName: varchar('first_name', { length: 40 }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('activity_assessment_share_links_token_key').on(t.tokenHash),
+    index('activity_assessment_share_links_attempt_idx').on(t.attemptId),
+    index('activity_assessment_share_links_profile_idx').on(t.profileId),
+    check('activity_assessment_share_links_level_check', sql`${t.level} in ('scores', 'process')`),
+    check('activity_assessment_share_links_hash_check', sql`${t.tokenHash} ~ '^[0-9a-f]{64}$'`),
+    check('activity_assessment_share_links_expiry_check', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * A sondagem do Realizador (0344): o objetivo, o percurso sugerido e o escolhido. Nunca as
+ * respostas (a sondagem não é nota e não vai para ninguém). Um por perfil.
+ */
+export const realizadorPlacements = members.table(
+  'realizador_placements',
+  {
+    profileId: uuid('profile_id').primaryKey(),
+    objective: text('objective'),
+    suggested: text('suggested'),
+    chosen: text('chosen').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'realizador_placements_objective_check',
+      sql`${t.objective} is null or ${t.objective} in ('base', 'dia', 'prova', 'interesse')`,
+    ),
+    check(
+      'realizador_placements_suggested_check',
+      sql`${t.suggested} is null or ${t.suggested} in ('base', 'intermediaria', 'olimpica')`,
+    ),
+    check(
+      'realizador_placements_chosen_check',
+      sql`${t.chosen} in ('base', 'intermediaria', 'olimpica')`,
+    ),
   ],
 )
 

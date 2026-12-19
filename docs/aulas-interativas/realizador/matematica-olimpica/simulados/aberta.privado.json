@@ -1,0 +1,40 @@
+{
+  "id": "aberta",
+  "titulo": "Prova intermediária · questão aberta",
+  "band": "realizador",
+  "versao": 1,
+  "questoes": 1,
+  "pausas": [],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Comparar dois planos",
+      "aula": 35,
+      "jogo": 16,
+      "prompt": "Dois planos de internet do celular. Plano A: R$ 30 por mês mais R$ 4 por GB usado. Plano B: R$ 54 por mês mais R$ 1 por GB usado.",
+      "onde": "Ao escolher um plano de celular, de luz ou de transporte: comparar pelo seu uso, não pelo preço de entrada.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "No plano A, quanto custa um mês com 10 GB?",
+          "answer": "70",
+          "unit": "reais"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Com quantos GB no mês os dois planos custam o mesmo?",
+          "answer": "8",
+          "unit": "GB"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Uma pessoa usa de 6 a 20 GB por mês. Qual plano você indicaria? Mostre com números e diga o que ainda falta saber.",
+          "sampleResponse": "O que os números mostram: Até 8 GB, o A é mais barato; acima, o B. Com 6 GB: A R$ 54, B R$ 60; com 20 GB: A R$ 110, B R$ 74. No pior caso, o B custa R$ 6 a mais (com 6 GB); o A, R$ 36 a mais (com 20 GB).\nA minha recomendação: Se a maior parte dos meses passa de 8 GB, o B tende a sair mais barato, e o risco dele é pequeno (no máximo R$ 6 a mais).\nO que ainda falta saber: Falta saber quantos meses ficam abaixo de 8 GB e se há multa ou reajuste."
+        }
+      ]
+    }
+  ]
+}

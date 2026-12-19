@@ -64,6 +64,7 @@ function view(attemptId: string, row: ActivityAssessmentPlanRow | null, now: Dat
     shareProcess: row?.shareProcess ?? ASSESSMENT_PLAN_DEFAULT.shareProcess,
     shareLevel: row?.shareLevel ?? ASSESSMENT_PLAN_DEFAULT.shareLevel,
     todaySections: row?.todaySections ?? ASSESSMENT_PLAN_DEFAULT.todaySections,
+    calculator: row?.calculator ?? ASSESSMENT_PLAN_DEFAULT.calculator,
     updatedAt: (row?.updatedAt ?? now).toISOString(),
   })
 }

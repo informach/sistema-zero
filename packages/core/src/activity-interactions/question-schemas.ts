@@ -48,6 +48,21 @@ export type ActivityEstimateConfig = z.infer<typeof ActivityEstimateConfigSchema
 export const ActivityEstimateBandSchema = z.union([z.literal(0), z.literal(1), z.literal(2)])
 export type ActivityEstimateBand = z.infer<typeof ActivityEstimateBandSchema>
 
+/**
+ * "Ler em partes" (Realizador): o enunciado separado em o que a pessoa já sabe (1 a 5 frases) e o
+ * que a pergunta pede. Público (a pessoa vê antes de responder): só o que o enunciado já diz.
+ */
+export const ActivityReadingPartsSchema = z
+  .strictObject({
+    know: z.array(z.string().trim().min(1).max(240)).min(1).max(5).readonly(),
+    asks: z.string().trim().min(1).max(240),
+  })
+  .readonly()
+export type ActivityReadingParts = z.infer<typeof ActivityReadingPartsSchema>
+
+/** "Onde isso aparece" (Realizador): onde a conta aparece na vida. Só na correção. */
+const whereItAppears = z.string().trim().min(1).max(400)
+
 export const ActivityChoiceConfigSchema = z
   .strictObject({
     choices: z
@@ -75,6 +90,8 @@ export const ActivityChoiceConfigSchema = z
     /** Visionário: "Antes da conta: quanto deve dar?", três faixas opcionais acima das
      * alternativas. A faixa certa é da solução (só sai na correção). */
     estimate: ActivityEstimateConfigSchema.optional(),
+    /** Realizador: "Ler em partes", o que eu sei e o que pede. */
+    readingParts: ActivityReadingPartsSchema.optional(),
   })
   .readonly()
 
@@ -125,6 +142,8 @@ export const ActivityChoiceSolutionSchema = z
     estimateBand: ActivityEstimateBandSchema.optional(),
     /** Visionário: o valor para mexer na correção. */
     investigate: ActivityInvestigateSchema.optional(),
+    /** Realizador: "Onde isso aparece". */
+    whereItAppears: whereItAppears.optional(),
   })
   .refine((solution) => !solution.errorKindByChoiceId?.[solution.answerId], {
     path: ['errorKindByChoiceId'],
@@ -145,6 +164,8 @@ export const ActivityNumericConfigSchema = z
       .strictObject({ symbol: z.string().trim().min(1).max(40) })
       .readonly()
       .optional(),
+    /** Realizador: "Ler em partes". */
+    readingParts: ActivityReadingPartsSchema.optional(),
   })
   .readonly()
 
@@ -178,6 +199,7 @@ export const ActivityNumericSolutionSchema = z
     alternatePath: ActivityAlternatePathSchema.optional(),
     variation: ActivityVariationSchema.optional(),
     investigate: ActivityInvestigateSchema.optional(),
+    whereItAppears: whereItAppears.optional(),
   })
   .superRefine((solution, ctx) => {
     for (const [index, misread] of solution.misreads.entries()) {
@@ -285,6 +307,8 @@ export const ActivityInteractionSupportSchema = z
     /** Por que pulou (Visionário): não sabe por onde começar, a conta é longa, quer pensar mais ou
      * só pulou; vale o mais novo. */
     skipReason: z.enum(ACTIVITY_SKIP_REASONS).optional(),
+    /** Usou a calculadora ("=") com a questão na tela (Realizador); uma vez `true`, fica. */
+    calculator: z.boolean().optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -338,6 +362,12 @@ export function mergeActivityInteractionSupport(
                 typeof previous?.support?.consulted === 'boolean'
               ? { consulted: false }
               : {}),
+          ...(current.support?.calculator || previous?.support?.calculator
+            ? { calculator: true }
+            : typeof current.support?.calculator === 'boolean' ||
+                typeof previous?.support?.calculator === 'boolean'
+              ? { calculator: false }
+              : {}),
           ...(current.support?.clockShown || previous?.support?.clockShown
             ? { clockShown: true }
             : typeof current.support?.clockShown === 'boolean' ||
@@ -364,6 +394,7 @@ export const ActivityJustificationSolutionSchema = z
     variation: ActivityVariationSchema.optional(),
     comparison: ActivityComparisonSchema.optional(),
     investigate: ActivityInvestigateSchema.optional(),
+    whereItAppears: whereItAppears.optional(),
   })
   .readonly()
 

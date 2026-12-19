@@ -39,7 +39,7 @@
       "ordem": 5,
       "tipo": "avaliacao",
       "referencia": "simulados/percursos.json",
-      "criterio": "Selecionar prova pela matrícula; aplicar a tentativa reservada e revisar depois. No Faísca, observar transferência em brincadeira sem pressão competitiva."
+      "criterio": "Começar pela sondagem (o objetivo e seis perguntas, com \"Não sei ainda\") ou escolher direto um dos três percursos: a prova de base, a intermediária (com a questão aberta) ou a olímpica. Sem pressa, com calculadora e consulta; o resumo é só da pessoa, que decide gerar um link para quem acompanha."
     }
   ]
 }

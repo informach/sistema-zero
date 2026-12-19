@@ -219,6 +219,7 @@ export function GravadorDaFala({
   disabled,
   onGravado,
   onOuvir,
+  adulto = true,
 }: Readonly<{
   /** A duração da fala já guardada (null sem fala). */
   segundosGuardados: number | null
@@ -226,6 +227,8 @@ export function GravadorDaFala({
   disabled?: boolean
   onGravado: (audio: Blob, segundos: number) => void
   onOuvir: () => void
+  /** Realizador (`false`): a gravação fica só com a pessoa; nada de "adulto". */
+  adulto?: boolean
 }>) {
   const gravador = useVoiceRecorder({ viewerId: null, onText: () => undefined, onAudio: onGravado })
   const gravando = gravador.state === 'recording' || gravador.state === 'starting'
@@ -304,7 +307,9 @@ export function GravadorDaFala({
       </span>
       {gravador.problem && PROBLEMAS[gravador.problem] ? (
         <span role="alert" style={{ fontSize: 14, fontWeight: 800, color: C.vermelhoEscuro }}>
-          {PROBLEMAS[gravador.problem]}
+          {!adulto && gravador.problem === 'blocked'
+            ? 'O microfone está bloqueado. Libere o microfone nas configurações do navegador.'
+            : PROBLEMAS[gravador.problem]}
         </span>
       ) : gravador.problem ? (
         <span role="alert" style={{ fontSize: 14, fontWeight: 800, color: C.vermelhoEscuro }}>
@@ -317,7 +322,9 @@ export function GravadorDaFala({
         </span>
       ) : null}
       <span style={{ fontSize: 13, fontWeight: 700, color: C.cinza }}>
-        {`Até ${EXAM_VOICE_MAX_SECONDS} segundos. Só você e o adulto ouvem.`}
+        {adulto
+          ? `Até ${EXAM_VOICE_MAX_SECONDS} segundos. Só você e o adulto ouvem.`
+          : `Até ${EXAM_VOICE_MAX_SECONDS} segundos. A gravação fica só com você, até você decidir compartilhar.`}
       </span>
     </div>
   )

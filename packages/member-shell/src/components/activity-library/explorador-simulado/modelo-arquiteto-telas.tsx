@@ -24,7 +24,8 @@ import {
  */
 
 export type Estrategia = 'order' | 'two_passes'
-export type Meta = 30 | 38 | 45
+/** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele). */
+export type Meta = 0 | 30 | 38 | 45
 export const METAS: readonly Meta[] = [30, 38, 45]
 
 /** As estratégias da abertura, na ordem do protótipo: o nome e a explicação. */
@@ -237,7 +238,7 @@ export function textosDaPausaDoArquiteto(input: {
 }) {
   const levou = input.tempoDoTrecho === null ? null : minutos(input.tempoDoTrecho)
   const duas = input.estrategia === 'two_passes'
-  const plano = `Meta deste trecho: ${input.meta} min.${levou === null ? '' : ` Você levou ${levou} min.`} ${
+  const plano = `${input.meta ? `Meta deste trecho: ${input.meta} min.` : 'Sem meta de tempo.'}${levou === null ? '' : ` Você levou ${levou} min.`} ${
     duas ? 'Estratégia: duas voltas.' : 'Estratégia: na ordem.'
   }`
   const partes = [
@@ -248,11 +249,11 @@ export function textosDaPausaDoArquiteto(input: {
     ? `${partes.join(' e ')}: ${duas ? 'entram na segunda volta.' : 'volte nelas no fim.'}`
     : 'Nenhuma sem resposta, nenhuma para verificar.'
   const dica =
-    levou !== null && levou > input.meta
+    input.meta && levou !== null && levou > input.meta
       ? `Passou da meta. No próximo trecho, vale pular mais cedo e deixar a questão para ${
           duas ? 'a segunda volta.' : 'o fim.'
         }`
-      : 'Dentro da meta. Se sobrar tempo no fim, ele vai para as que ficaram.'
+      : `${input.meta ? 'Dentro da meta. ' : ''}Se sobrar tempo no fim, ele vai para as que ficaram.`
   return { plano, ficaram, dica }
 }
 
@@ -341,10 +342,12 @@ export function planoEOQueAconteceu(input: {
   depois: number | null
 }): string[] {
   const duas = input.estrategia === 'two_passes'
-  const linhas = [`${duas ? 'Duas voltas' : 'Na ordem'}, meta de ${input.meta} min por trecho.`]
+  const linhas = [
+    `${duas ? 'Duas voltas' : 'Na ordem'}${input.meta ? `, meta de ${input.meta} min por trecho.` : ', sem meta de tempo.'}`,
+  ]
   input.trechos.forEach((ms, t) => {
     linhas.push(
-      `Trecho ${t + 1}: meta ${input.meta} min · ${ms === null ? 'ainda não terminou' : `levou ${minutos(ms)} min`}`,
+      `Trecho ${t + 1}${input.meta ? `: meta ${input.meta} min · ` : ': '}${ms === null ? 'ainda não terminou' : `levou ${minutos(ms)} min`}`,
     )
   })
   if (input.depois !== null)
