@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   characterPlacement,
   createPensaPintaDrawings,
+  importPensaActor,
   PENSA_BOARD_IMAGE_MAX_CHARS,
   PENSA_PINTA_IMAGE_MAX_SIDE,
   pensaPintaImageSize,
@@ -157,4 +158,30 @@ describe('o personagem do Pinta nas poses do Faísca', () => {
     await drawings.image('sol', signal, 'scene')
     expect(uses).toEqual(['character', 'scene'])
   })
+})
+
+test('a etiqueta só liga o personagem do Pinta quando a galeria do perfil confirma a imagem', async () => {
+  const saved = { id: 'sol', name: 'meu-sol', dataUrl: PNG }
+  const imported: string[] = []
+  const list = async () => [
+    { ...saved, role: 'sprite' as const, updatedAt: 1, thumbDataUrl: SVG },
+    { ...saved, id: 'fundo', role: 'background' as const, updatedAt: 1, thumbDataUrl: SVG },
+  ]
+  const library = {
+    list,
+    import: async (id: string) => {
+      imported.push(id)
+      return { ok: true as const, asset: saved }
+    },
+  }
+  const read = (id: string, image: string) =>
+    importPensaActor(library, id, image, async (src, _side, _signal, use) => {
+      expect([src, use]).toEqual([SVG, 'character'])
+      return WEBP
+    })
+  expect(await read('apagado', WEBP)).toBeNull()
+  expect(await read('fundo', WEBP)).toBeNull()
+  expect(await read('sol', PNG)).toBeNull()
+  expect(await read('sol', WEBP)).toEqual(saved)
+  expect(imported).toEqual(['sol'])
 })

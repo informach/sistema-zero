@@ -26,6 +26,30 @@ interface GallerySummary {
 
 type DrawingUse = Parameters<PensaPintaDrawings['image']>[2]
 
+type PintaLibrary = import('@sistemazero/studio').StudioPintaLibraryAdapter
+
+/** Uma etiqueta do quadro não basta para vincular a arte de um perfil. Conferir
+ * o personagem na galeria atual, com o mesmo recorte que a criança escolheu. */
+export async function importPensaActor(
+  library: Pick<PintaLibrary, 'list' | 'import'>,
+  id: string,
+  snapshot: string,
+  rasterize: NonNullable<PensaPintaDrawingsDeps['rasterize']> = rasterizeInCanvas,
+) {
+  const signal = AbortSignal.timeout(10000)
+  const drawing = (await library.list({ signal })).find((d) => d.id === id)
+  if (drawing?.role !== 'sprite' || !drawing.thumbDataUrl || drawing.regionalWorld) return null
+  const current = await rasterize(
+    drawing.thumbDataUrl,
+    PENSA_PINTA_IMAGE_MAX_SIDE,
+    signal,
+    'character',
+  )
+  if (current !== snapshot) return null
+  const result = await library.import(id, { signal })
+  return result.ok && result.asset.id === id ? result.asset : null
+}
+
 export interface PensaPintaDrawingsDeps {
   /** Lê a galeria do perfil; padrão: o subpath `studio-library` do Pinta. */
   listGallery?: (namespace: string, signal: AbortSignal) => Promise<readonly GallerySummary[]>

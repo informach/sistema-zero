@@ -18,6 +18,7 @@ import {
   type ProjectStorageScope,
 } from '../state/projectStorageRuntime'
 import { hasSynchronousExitJournal } from '../state/synchronousExitJournalProbe'
+import type { StudioPintaImportedAsset } from '../studio/pinta-library'
 
 export { pensaIdeaProjectId }
 
@@ -40,6 +41,7 @@ export async function openCenaProjectFromPensaStory(
   story: PensaFaiscaStory,
   options: {
     boardId: string
+    loadActor?: (id: string, snapshot: string) => Promise<StudioPintaImportedAsset | null>
     palco?: CenaStageKind
     namespace?: string
     signal?: AbortSignal
@@ -68,10 +70,19 @@ export async function openCenaProjectFromPensaStory(
   // Só uma ideia nova precisa dos geradores, do Blockly e do catálogo de extensões.
   const { createPensaCenaProject } = await import('./createPensaCenaProject')
   signal?.throwIfAborted()
+  // Os jogos existentes conservam seus blocos e materiais. Na primeira criação,
+  // a cópia do quadro continua funcionando sem Pinta, sem rede ou com a arte alterada.
+  const source = story.personagemPintaId
+  const image = story.imagens?.quem
+  const actor =
+    source && image && options.loadActor
+      ? await options.loadActor(source, image).catch(() => null)
+      : null
+  signal?.throwIfAborted()
   // A outra aba pode ter guardado o jogo enquanto a conta e os módulos carregavam.
   if (await loadProjectSummaryById(id, scope)) return { id, created: false }
   signal?.throwIfAborted()
-  await createPensaCenaProject(id, story, options.palco ?? '2d', scope)
+  await createPensaCenaProject(id, story, options.palco ?? '2d', scope, actor)
   return { id, created: true }
 }
 

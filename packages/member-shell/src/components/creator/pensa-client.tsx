@@ -17,13 +17,14 @@ import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
-import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
+import { createPensaPintaDrawings, importPensaActor } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { useHostChrome } from './use-host-chrome'
+import { useStudioCreationLibraries } from './use-studio-creation-libraries'
 import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 type PensaModule = typeof import('@sistemazero/pensa')
@@ -141,6 +142,12 @@ export function PensaClient({
     }),
     [viewerId],
   )
+  const { pintaLibrary } = useStudioCreationLibraries(
+    viewerId ? creatorStorageNamespace(viewerId, audience) : null,
+    Boolean(studioIdeas && pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly),
+    false,
+    viewerId,
+  )
   const adapter = useMemo<PensaHostAdapter>(
     () => ({
       transport,
@@ -196,6 +203,12 @@ export function PensaClient({
               const { id } = await studio.openCenaProjectFromPensaStory(story, {
                 boardId,
                 namespace: creatorStorageNamespace(viewerId, audience),
+                ...(pintaLibrary
+                  ? {
+                      loadActor: (drawingId: string, image: string) =>
+                        importPensaActor(pintaLibrary, drawingId, image),
+                    }
+                  : {}),
                 async existsInCloud(projectId) {
                   const { createStudioCloudTransport } = await import(
                     '../../lib/studio-cloud-transport'
@@ -251,6 +264,7 @@ export function PensaClient({
       studioIdeas,
       studioCreationSource,
       pintaDrawings,
+      pintaLibrary,
     ],
   )
   return (

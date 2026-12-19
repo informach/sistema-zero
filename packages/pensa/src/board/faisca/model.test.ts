@@ -178,6 +178,7 @@ describe('o desenho do Pinta ("Minhas criações")', () => {
     doc = put(doc, 'primeiro', { action: 'pular' })
     const story = readPensaFaiscaStory(doc)
     expect(story?.quem).toBeNull()
+    expect(story?.personagemPintaId).toBe('sol-1')
     expect(story?.passos[0]).toEqual({ lugar: 'primeiro', acao: 'pular', figura: null })
   })
 })

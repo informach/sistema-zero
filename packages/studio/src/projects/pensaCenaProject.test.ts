@@ -173,3 +173,58 @@ test('a ideia guarda os desenhos de Quem e Onde como imagens e não os substitui
   })
   expect(JSON.stringify(saved?.blocksState)).not.toContain('base64')
 })
+
+test('só o primeiro jogo da ideia vincula o personagem com suas poses, sem mudar o fundo', async () => {
+  const namespace = crypto.randomUUID()
+  const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
+  const idea = { ...story, personagemPintaId: 'nuvem', imagens: { quem: image, onde: image } }
+  let imports = 0
+  const options = {
+    namespace,
+    boardId,
+    loadActor: async () => {
+      imports++
+      return {
+        id: 'nuvem',
+        name: 'uma-nuvem',
+        dataUrl: image,
+        width: 32,
+        height: 16,
+        sprite: {
+          frameW: 16,
+          frameH: 16,
+          animations: [{ name: 'parado', from: 0, to: 1, fps: 6, loop: true }],
+        },
+        libRevision: 3,
+      }
+    },
+  }
+  const { id } = await openCenaProjectFromPensaStory(idea, options)
+  const read = () => loadProjectById(id, getProjectStorageScope(namespace))
+  expect((await read())?.assets).toMatchObject([
+    {
+      name: 'meu-desenho',
+      libId: 'personal:nuvem',
+      libOrigin: 'pinta',
+      libRevision: 3,
+      sprite: { frameW: 16 },
+    },
+    { name: 'meu-cenario', source: 'upload', background: true },
+  ])
+  await openCenaProjectFromPensaStory(idea, options)
+  expect(imports).toBe(1)
+  const other = crypto.randomUUID()
+  await openCenaProjectFromPensaStory(idea, {
+    ...options,
+    namespace: other,
+    loadActor: async () => {
+      throw Error('offline')
+    },
+  })
+  const offline = await loadProjectById(id, getProjectStorageScope(other))
+  expect(offline?.assets?.[0]).toMatchObject({
+    name: 'meu-desenho',
+    source: 'upload',
+    dataUrl: image,
+  })
+})
