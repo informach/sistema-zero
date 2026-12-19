@@ -58,7 +58,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Plus, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import {
   BalancaExtras,
   BarquinhoExtras,
@@ -348,6 +348,23 @@ function usesAdvancedMode(config: FaiscaGameConfig): boolean {
   }
 }
 
+const ROUND_BY_KEY = new Map(
+  [
+    ...ROUNDS,
+    ...ADVANCED_ROUNDS,
+    ...EXPLORER_ROUNDS,
+    ...MONEY_ROUNDS,
+    ...CONSTRUCTOR_ROUNDS,
+    ...REALIZADOR_ROUNDS,
+    ...VISIONARIO_ROUNDS,
+    ...ARQUITETO_ROUNDS,
+    ...INVENTOR_ROUNDS,
+    ...VILA_ROUNDS,
+    ...EXPLORER_INTERMEDIATE_ROUNDS,
+    ...EXPLORER_ADVANCED_ROUNDS,
+  ].map((item) => [item.key, item] as const),
+)
+
 function fromRound(key: string): GameDefinition | null {
   const fresh = NEW_MECHANICS.find((mechanic) => key === `novo-${mechanic}`)
   if (fresh) {
@@ -361,20 +378,7 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [
-    ...ROUNDS,
-    ...ADVANCED_ROUNDS,
-    ...EXPLORER_ROUNDS,
-    ...MONEY_ROUNDS,
-    ...CONSTRUCTOR_ROUNDS,
-    ...REALIZADOR_ROUNDS,
-    ...VISIONARIO_ROUNDS,
-    ...ARQUITETO_ROUNDS,
-    ...INVENTOR_ROUNDS,
-    ...VILA_ROUNDS,
-    ...EXPLORER_INTERMEDIATE_ROUNDS,
-    ...EXPLORER_ADVANCED_ROUNDS,
-  ].find((item) => item.key === key)
+  const found = ROUND_BY_KEY.get(key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -392,6 +396,208 @@ export function createDefaultFaiscaGameInteraction(): GameDefinition {
   if (!first) throw new Error('Catálogo da Faísca sem rodadas.')
   return first
 }
+
+// O catálogo é estático. Uma edição de texto ou uma troca de rodada não
+// deve recriar todos os grupos e opções do seletor.
+const RoundOptions = memo(function RoundOptions() {
+  return (
+    <>
+      <option value="">Escolha uma rodada</option>
+      {FAISCA_BASICO_ACTIVITIES.map((activity) => (
+        <optgroup key={activity.number} label={`${activity.number}. ${activity.title}`}>
+          {ROUNDS.filter((item) => item.activity === activity).map((item) => (
+            <option key={item.key} value={item.key}>
+              Rodada {item.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {FAISCA_AVANCADO_ACTIVITIES.map((activity) => (
+        <optgroup
+          key={`av-${activity.number}`}
+          label={`Avançado ${activity.number}. ${activity.title}`}
+        >
+          {ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+            <option key={item.key} value={item.key}>
+              Rodada {item.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {EXPLORADOR_BASICO_ACTIVITIES.map((activity) => (
+        <optgroup
+          key={`ex-${activity.number}`}
+          label={`Explorador ${activity.number}. ${activity.title}`}
+        >
+          {EXPLORER_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+            <option key={item.key} value={item.key}>
+              Rodada {item.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {[...FAISCA_FINANCAS_BASICO_ACTIVITIES, ...PLANOS_FINANCEIROS, ...DECISOES_FINANCEIRAS].map(
+        (activity) => (
+          <optgroup
+            key={`${activity.rounds[0].config.mechanic}-${activity.slug}`}
+            label={`Educação financeira · ${activity.rounds[0].config.mechanic === 'decisoes' ? 'Avançado' : 'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
+          >
+            {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+              <option key={item.key} value={item.key}>
+                Rodada {item.index + 1}
+              </option>
+            ))}
+          </optgroup>
+        ),
+      )}
+      {REALIZADOR_GAMES.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Realizador · ' +
+            (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {REALIZADOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {VISIONARIO_GAMES.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Visionário · ' +
+            (game.rounds[0]?.config.tier === 'avancado'
+              ? 'Avançado'
+              : game.rounds[0]?.config.tier
+                ? 'Intermediário'
+                : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {VISIONARIO_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {ARQUITETO_GAMES.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Arquiteto · ' +
+            (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {ARQUITETO_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {INVENTOR_GAMES.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Inventor · ' +
+            (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {INVENTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {FINANCE_CATALOGUE.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Construtor · ' +
+            (game.rounds[0]?.config.tier === 'avancado'
+              ? 'Avançado'
+              : game.rounds[0]?.config.tier
+                ? 'Intermediário'
+                : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {CONSTRUCTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {VILA_CATALOGUE.map((game) => (
+        <optgroup
+          key={game.key}
+          label={
+            'Educação financeira · Explorador · ' +
+            (game.rounds[0]?.config.tier === 'avancado'
+              ? 'Avançado'
+              : game.rounds[0]?.config.tier
+                ? 'Intermediário'
+                : 'Básico') +
+            ' · ' +
+            game.title
+          }
+        >
+          {VILA_ROUNDS.filter((o) => o.activity === game).map((o) => (
+            <option key={o.key} value={o.key}>
+              Rodada {o.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) => (
+        <optgroup
+          key={`exi-${activity.number}`}
+          label={`Explorador Intermediário ${activity.number}. ${activity.title}`}
+        >
+          {EXPLORER_INTERMEDIATE_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+            <option key={item.key} value={item.key}>
+              Rodada {item.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) => (
+        <optgroup
+          key={`exa-${activity.number}`}
+          label={`Explorador Avançado ${activity.number}. ${activity.title}`}
+        >
+          {EXPLORER_ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+            <option key={item.key} value={item.key}>
+              Rodada {item.index + 1}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      <optgroup label="Brincadeiras novas do Intermediário (modelo)">
+        {NEW_MECHANICS.map((mechanic) => (
+          <option key={mechanic} value={`novo-${mechanic}`}>
+            {MECHANIC_LABELS[mechanic]}
+          </option>
+        ))}
+      </optgroup>
+    </>
+  )
+})
 
 /**
  * Autoria dos jogos da Faísca (somente equipe). Toda rodada começa de uma rodada pronta do
@@ -420,203 +626,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
             if (next) onChange(next)
           }}
         >
-          <option value="">Escolha uma rodada</option>
-          {FAISCA_BASICO_ACTIVITIES.map((activity) => (
-            <optgroup key={activity.number} label={`${activity.number}. ${activity.title}`}>
-              {ROUNDS.filter((item) => item.activity === activity).map((item) => (
-                <option key={item.key} value={item.key}>
-                  Rodada {item.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {FAISCA_AVANCADO_ACTIVITIES.map((activity) => (
-            <optgroup
-              key={`av-${activity.number}`}
-              label={`Avançado ${activity.number}. ${activity.title}`}
-            >
-              {ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
-                <option key={item.key} value={item.key}>
-                  Rodada {item.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {EXPLORADOR_BASICO_ACTIVITIES.map((activity) => (
-            <optgroup
-              key={`ex-${activity.number}`}
-              label={`Explorador ${activity.number}. ${activity.title}`}
-            >
-              {EXPLORER_ROUNDS.filter((item) => item.activity === activity).map((item) => (
-                <option key={item.key} value={item.key}>
-                  Rodada {item.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {[
-            ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
-            ...PLANOS_FINANCEIROS,
-            ...DECISOES_FINANCEIRAS,
-          ].map((activity) => (
-            <optgroup
-              key={`${activity.rounds[0].config.mechanic}-${activity.slug}`}
-              label={`Educação financeira · ${activity.rounds[0].config.mechanic === 'decisoes' ? 'Avançado' : 'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
-            >
-              {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
-                <option key={item.key} value={item.key}>
-                  Rodada {item.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {REALIZADOR_GAMES.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Realizador · ' +
-                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {REALIZADOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {VISIONARIO_GAMES.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Visionário · ' +
-                (game.rounds[0]?.config.tier === 'avancado'
-                  ? 'Avançado'
-                  : game.rounds[0]?.config.tier
-                    ? 'Intermediário'
-                    : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {VISIONARIO_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {ARQUITETO_GAMES.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Arquiteto · ' +
-                (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {ARQUITETO_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {INVENTOR_GAMES.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Inventor · ' +
-                (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {INVENTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {FINANCE_CATALOGUE.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Construtor · ' +
-                (game.rounds[0]?.config.tier === 'avancado'
-                  ? 'Avançado'
-                  : game.rounds[0]?.config.tier
-                    ? 'Intermediário'
-                    : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {CONSTRUCTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {VILA_CATALOGUE.map((game) => (
-            <optgroup
-              key={game.key}
-              label={
-                'Educação financeira · Explorador · ' +
-                (game.rounds[0]?.config.tier === 'avancado'
-                  ? 'Avançado'
-                  : game.rounds[0]?.config.tier
-                    ? 'Intermediário'
-                    : 'Básico') +
-                ' · ' +
-                game.title
-              }
-            >
-              {VILA_ROUNDS.filter((o) => o.activity === game).map((o) => (
-                <option key={o.key} value={o.key}>
-                  Rodada {o.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          {EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) => (
-            <optgroup
-              key={`exi-${activity.number}`}
-              label={`Explorador Intermediário ${activity.number}. ${activity.title}`}
-            >
-              {EXPLORER_INTERMEDIATE_ROUNDS.filter((item) => item.activity === activity).map(
-                (item) => (
-                  <option key={item.key} value={item.key}>
-                    Rodada {item.index + 1}
-                  </option>
-                ),
-              )}
-            </optgroup>
-          ))}
-          {EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) => (
-            <optgroup
-              key={`exa-${activity.number}`}
-              label={`Explorador Avançado ${activity.number}. ${activity.title}`}
-            >
-              {EXPLORER_ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
-                <option key={item.key} value={item.key}>
-                  Rodada {item.index + 1}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          <optgroup label="Brincadeiras novas do Intermediário (modelo)">
-            {NEW_MECHANICS.map((mechanic) => (
-              <option key={mechanic} value={`novo-${mechanic}`}>
-                {MECHANIC_LABELS[mechanic]}
-              </option>
-            ))}
-          </optgroup>
+          <RoundOptions />
         </Select>
       </Field>
       <p className="text-sm text-muted-foreground">

@@ -185,7 +185,7 @@ test('026: RAM4 real, promoção5, páginas fechadas e recuperação offline na 
   await old.close()
   await context.setOffline(false) // Only serves the local JS; no cloud is configured/imported.
   const reopened = await context.newPage()
-  await reopened.goto(`/?namespace=${namespace}`)
+  await reopened.goto(`/?faixa=construtor&namespace=${namespace}`)
   await expect(
     reopened.getByRole('button', { name: 'Abrir rico-promovido (Mapa)', exact: true }),
   ).toBeVisible()
@@ -383,7 +383,7 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
     id = await seed(page, namespace)
   const other = await context.newPage()
   await proof(other)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   await page.getByRole('button', { name: 'Abrir vila (Mapa)', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()

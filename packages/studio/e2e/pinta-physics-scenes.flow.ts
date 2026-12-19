@@ -26,7 +26,7 @@ test('plataforma precisa: salvar, reabrir, pousar e pular no teste lateral', asy
   page,
   isMobile,
 }, info) => {
-  await page.goto(`/?namespace=platforms-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=platforms-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -78,7 +78,7 @@ test('contornos autorais: editar colisão, desfazer, refazer e reabrir', async (
   page,
   isMobile,
 }, info) => {
-  await page.goto(`/?namespace=object-physics-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=object-physics-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -118,7 +118,7 @@ test('o personagem para na peça fina de um conjunto, salva e reabre o mapa sem 
   page,
   isMobile,
 }, testInfo) => {
-  await page.goto(`/?namespace=physics-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=physics-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
