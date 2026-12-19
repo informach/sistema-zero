@@ -294,7 +294,7 @@ const V28_M2: PassoVis = {
     casoCerto: 0,
     perg: 'Quando mudar uma medida deixa a mediana igual?',
     condicoes: [
-      { t: 'Quando muda uma ponta e ela continua ponta.', porque: '' },
+      { t: 'Quando só a maior medida muda e continua sendo a maior.', porque: '' },
       {
         t: 'Quando a medida nova é maior que a antiga.',
         porque: 'O 8 virou 20, que é maior, e a mediana passou para 13.',
