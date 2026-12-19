@@ -74,7 +74,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v16'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v17'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -437,6 +437,16 @@ async function eraseLearnerAttemptsOn(
     .where(eq(activityAttempts.profileId, profileId))
     .orderBy(asc(activityAttempts.id))
     .for('update')
+  // A autorização do link e a sondagem pertencem ao perfil de origem, mesmo após junção.
+  // Limpar antes das tentativas para contar os links que a cascata também removeria.
+  for (const table of ['activity_assessment_share_links', 'realizador_placements'] as const) {
+    await beforeSql()
+    const removed = await count(
+      tx,
+      sql`delete from ${T(table)} where ${byProfile(profileId)} returning 1`,
+    )
+    if (removed) deleted[table] = removed
+  }
   const attemptIds = attempts.map((row) => row.id)
   let objectsQueued = 0,
     legacyQueued = 0

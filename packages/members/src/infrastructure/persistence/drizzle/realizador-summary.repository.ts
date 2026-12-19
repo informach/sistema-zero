@@ -34,6 +34,16 @@ const asRow = (row: {
   expiresAt: Date
 }): AssessmentShareLinkRow => ({ ...row, level: row.level as AssessmentShareLinkLevel })
 
+// A mesma trava da exclusão, inclusive para perfis sem linha canônica. Serializa também
+// a conferência do limite de links com a gravação. A consulta pública é somente leitura.
+async function lockForWrite(tx: Tx, profileId: string) {
+  await tx.execute(sql`select set_config('lock_timeout', '3000ms', true)`)
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${profileId}`},0))`,
+  )
+  if (!(await liveProfile(tx, profileId))) throw attemptErrors.notFound()
+}
+
 /** O perfil está vivo: sem a cerca da exclusão e sem `deleted_at`. */
 async function liveProfile(tx: Tx, profileId: string) {
   if (await hasLearnerProfileErasureFence(tx, profileId, async () => {})) return false
@@ -74,8 +84,7 @@ export class DrizzleAssessmentShareLinksRepository implements AssessmentShareLin
   create(command: Parameters<AssessmentShareLinksRepository['create']>[0]) {
     return withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
-        await tx.execute(sql`select set_config('lock_timeout', '3000ms', true)`)
-        if (!(await liveProfile(tx, command.profileId))) throw attemptErrors.notFound()
+        await lockForWrite(tx, command.profileId)
         const [attempt] = await tx
           .select({
             profileId: activityAttempts.profileId,
@@ -209,7 +218,7 @@ export class DrizzleRealizadorPlacementsRepository implements RealizadorPlacemen
   write(profileId: string, input: RealizadorPlacementInput, at: Date) {
     return withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
-        if (!(await liveProfile(tx, profileId))) throw attemptErrors.notFound()
+        await lockForWrite(tx, profileId)
         const values = { ...input, updatedAt: at }
         const [row] = await tx
           .insert(realizadorPlacements)
