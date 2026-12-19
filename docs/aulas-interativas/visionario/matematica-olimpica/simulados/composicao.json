@@ -24,5 +24,31 @@
         "key": "exam.mo.obmep-3-fase-2"
       }
     ]
+  },
+  {
+    "id": "avaliacao-canguru-j",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-j.v2.json"],
+    "substitui": ["canguru-j.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-j"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-s",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-s.v2.json"],
+    "substitui": ["canguru-s.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-s"
+      }
+    ]
   }
 ]

@@ -14,6 +14,8 @@ import { INVENTOR_DESENHOS_CANGURU_B } from './explorador-desenhos-inventor-cang
 import { INVENTOR_DESENHOS_CANGURU_E } from './explorador-desenhos-inventor-canguru-e'
 import { INVENTOR_DESENHOS_FASE1 } from './explorador-desenhos-inventor-fase1'
 import { INVENTOR_DESENHOS_FASE2 } from './explorador-desenhos-inventor-fase2'
+import { VISIONARIO_DESENHOS_CANGURU_J } from './explorador-desenhos-visionario-canguru-j'
+import { VISIONARIO_DESENHOS_CANGURU_S } from './explorador-desenhos-visionario-canguru-s'
 import { VISIONARIO_DESENHOS_FASE1 } from './explorador-desenhos-visionario-fase1'
 import { VISIONARIO_DESENHOS_FASE2 } from './explorador-desenhos-visionario-fase2'
 
@@ -42,6 +44,8 @@ export const EXPLORADOR_DESENHOS = [
   ...ARQUITETO_DESENHOS_CANGURU_C,
   ...VISIONARIO_DESENHOS_FASE1,
   ...VISIONARIO_DESENHOS_FASE2,
+  ...VISIONARIO_DESENHOS_CANGURU_J,
+  ...VISIONARIO_DESENHOS_CANGURU_S,
 ] as readonly string[]
 
 export type ExploradorDesenho = (typeof EXPLORADOR_DESENHOS)[number]
