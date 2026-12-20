@@ -98,7 +98,7 @@ Em ambas as larguras, 82 leituras do Família e 50 do Kids passaram no teste de 
 
 A [publicação das práticas de Educação financeira do Arquiteto](https://github.com/informach/sistema-zero/actions/runs/50642246433) confirmou as 14 aulas com dois momentos de prática e dois clipes de teste em cada uma. Os rascunhos originais foram preservados. A validação local cobriu os 28 momentos nas quatro larguras de tela. Os clipes provisórios só permitem homologar o funcionamento do player e da aula.
 
-Após o [deploy do PR 595](https://github.com/informach/sistema-zero/actions/runs/50642254786), a trilha de Computação da Faísca continuou com quatro de quatro etapas concluídas. Os cinco arquivos da Estação do Explorador conferiram com o repositório. As 12 aberturas autenticadas abaixo retornaram HTTP 200, sem desvio de rota ou rolagem horizontal.
+Após o [deploy do PR 595](https://github.com/informach/sistema-zero/actions/runs/50642254786), a trilha de Computação da Faísca continuou com quatro de quatro etapas concluídas. Os cinco arquivos da Estação do Explorador conferiram com o repositório. As [132 verificações de navegação](2026-12-20-navegacao-kids-familia.md) foram repetidas nos dois aplicativos. As 12 aberturas autenticadas abaixo retornaram HTTP 200, sem desvio de rota ou rolagem horizontal.
 
 | Aplicativo | Largura | Quarto | Estúdio | Pinta |
 | --- | ---: | ---: | ---: | ---: |
