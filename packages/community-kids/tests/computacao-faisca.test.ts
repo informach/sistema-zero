@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
@@ -12,10 +12,7 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
-import {
-  ActivityRequestError,
-  createActivityPlayerApi,
-} from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import caminhos from '../public/computacao-faisca/avancado/roteiro.json'
 import ritmo from '../public/computacao-faisca/intermediario/roteiro.json'
 import roteiro from '../public/computacao-faisca/roteiro.json'
@@ -578,26 +575,6 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
   const api = {
     ...createActivityPlayerApi('/api/bibliotecas'),
     get: async () => view,
-    interact: async (_: string, raw: unknown) => {
-      const cmd = RecordActivityInteractionCommandSchema.parse(raw)
-      interactions.push(JSON.stringify(cmd))
-      if (interactions.length === 1)
-        throw new ActivityRequestError(503, 'ACTIVITY_UNAVAILABLE', 'Temporário')
-      return {
-        ...view,
-        interactions: [
-          {
-            stepId: cmd.stepId,
-            state: cmd.state,
-            result: 'passed' as const,
-            summary: 'OK',
-            feedback: 'OK',
-            recordedAt: new Date().toISOString(),
-            withSupport: cmd.withSupport,
-          },
-        ],
-      }
-    },
   }
   const session = await conectar(ids.library, [item], ctrl.signal, api, async (url, init) => {
     if (String(url).includes('/acesso/'))
@@ -613,7 +590,34 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
       return Response.json({ error: { code: 'ACTIVITY_UNAVAILABLE' } }, { status: 503 })
     return Response.json(view)
   })
-  await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
+  const send = async (_: unknown, init?: { body?: unknown }) => {
+    const cmd = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
+    interactions.push(JSON.stringify(cmd))
+    if (interactions.length === 1)
+      return Response.json({ error: { code: 'ACTIVITY_UNAVAILABLE' } }, { status: 503 })
+    return Response.json({
+      ...view,
+      interactions: [
+        {
+          stepId: cmd.stepId,
+          state: cmd.state,
+          result: 'passed' as const,
+          summary: 'OK',
+          feedback: 'OK',
+          recordedAt: new Date().toISOString(),
+          withSupport: cmd.withSupport,
+        },
+      ],
+    })
+  }
+  const network = spyOn(globalThis, 'fetch').mockImplementation(
+    Object.assign(send, { preconnect: globalThis.fetch.preconnect }),
+  )
+  try {
+    await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
+  } finally {
+    network.mockRestore()
+  }
   expect(session.stars).toEqual([1])
   for (const requests of [starts, interactions]) {
     expect(requests).toHaveLength(2)
