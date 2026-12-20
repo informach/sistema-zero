@@ -9,7 +9,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     return response
   }
   const path = '/computacao-faisca/'
-  const pasta = nivel === 'intermediario' ? path + 'intermediario/' : path
+  const pasta = nivel === 'basico' ? path : path + nivel + '/'
   const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
@@ -22,7 +22,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
     resource(path + 'style.css').then((r) => r.text()),
-    nivel === 'intermediario' ? text('style.css') : '',
+    nivel !== 'basico' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
     Promise.all(

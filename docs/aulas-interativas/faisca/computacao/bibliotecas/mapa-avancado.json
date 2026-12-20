@@ -1,0 +1,60 @@
+{
+  "biblioteca": "computacao-faisca-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-faisca-avancado-ponte",
+      "titulo": "A ponte muda",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EI03CO05", "EI03CO06"],
+      "rodadas": ["Olhe a ponte", "Teste dois caminhos", "Troque um passo"]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-faisca-avancado-jardim",
+      "titulo": "Saídas do jardim",
+      "ilha": 1,
+      "desafio": false,
+      "bncc": ["EI03CO06", "EI03CO05"],
+      "rodadas": ["Olhe o céu", "Desvie da poça", "Teste os portões"]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-faisca-avancado-sino",
+      "titulo": "O sino da porta",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EF01CO03"],
+      "rodadas": ["Chame a Bia", "Monte um plano", "Arrume a ordem"]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-faisca-avancado-sinal",
+      "titulo": "Sinal de saída",
+      "ilha": 2,
+      "desafio": false,
+      "bncc": ["EF01CO05"],
+      "rodadas": ["Combine um gesto", "Monte uma placa", "Leia os sinais"]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-faisca-avancado-aviso",
+      "titulo": "Aviso à turma",
+      "ilha": 3,
+      "desafio": false,
+      "bncc": ["EF01CO06"],
+      "rodadas": ["Faça um desenho", "Ouça um recado", "Escolha como avisar"]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-faisca-avancado-nome",
+      "titulo": "Meu nome fica comigo",
+      "ilha": 3,
+      "desafio": true,
+      "bncc": ["EF01CO07"],
+      "rodadas": ["Mostre só a arte", "Guarde o que é seu", "Chame um adulto"]
+    }
+  ]
+}

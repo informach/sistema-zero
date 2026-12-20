@@ -116,7 +116,7 @@ export function ComputacaoFaisca({
         const { game, round } = data
         try {
           const saved = await session.submit(data)
-          channel.port1.postMessage({ round, game, saved, invalid: !saved })
+          channel.port1.postMessage({ round, game, saved, invalid: !saved, signs: session.signs })
         } catch {
           if (!signal.aborted) channel.port1.postMessage({ round, game, saved: false })
         } finally {
@@ -127,7 +127,15 @@ export function ComputacaoFaisca({
         if (signal.aborted) return
         host.onload = null
         host.contentWindow?.postMessage(
-          { stars: session.stars, invite: session.invite, last, drafts, storage, narracao },
+          {
+            stars: session.stars,
+            invite: session.invite,
+            signs: session.signs,
+            last,
+            drafts,
+            storage,
+            narracao,
+          },
           '*',
           [channel.port2],
         )
@@ -160,9 +168,11 @@ export function ComputacaoFaisca({
       ref={frame}
       sandbox="allow-scripts"
       title={
-        nivel === 'intermediario'
-          ? 'Computação · Faísca · Intermediário'
-          : 'Computação · Faísca · Básico'
+        nivel === 'avancado'
+          ? 'Computação · Faísca · Avançado'
+          : nivel === 'intermediario'
+            ? 'Computação · Faísca · Intermediário'
+            : 'Computação · Faísca · Básico'
       }
       className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
     />
