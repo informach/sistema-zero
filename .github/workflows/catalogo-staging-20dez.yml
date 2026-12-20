@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '41bf50932370b10a8e48f497ae3d2341cef66eb6'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '043cb9f3f97e03168d184d20ed83bf7318ccd73d'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -119,11 +119,15 @@ jobs:
            if(!domains.includes('community-kids-staging.up.railway.app')||!e.VIMEO_FOLDER_ID)return {error:'configuracao',kids:domains.includes('community-kids-staging.up.railway.app'),folder:!!e.VIMEO_FOLDER_ID}
            let phase='consulta'
            try{
-           const matches=known?[{uri:'/videos/'+known}]:(await v.vimeoFetch('/me/projects/'+encodeURIComponent(e.VIMEO_FOLDER_ID)+'/videos?query='+encodeURIComponent(name)+'&per_page=30&fields=data.uri,data.name')).data.filter(x=>x.name===name)
+           const folder='/me/projects/'+encodeURIComponent(e.VIMEO_FOLDER_ID)+'/videos'
+           const page=async url=>(await v.vimeoFetch(url+'&per_page=100&fields=data.uri,data.name,data.status,data.duration')).data
+           const recent=await page(folder+'?sort=date&direction=desc')
+           let matches=recent.filter(x=>x.name===name)
+           if(!matches.length)matches=(await page('/me/videos?query='+encodeURIComponent(name))).filter(x=>x.name===name)
            if(matches.length>1)throw Error('duplicado')
            let id=matches[0]&&v.parseVimeoIdFromUri(matches[0].uri)
            if(!id){
-           if(!allowCreate)return {error:'ausente'}
+           if(!allowCreate)return {error:'ausente',recent:recent.length,similar:recent.filter(x=>x.name.startsWith('SZ-STG-20261220-')).length,small:recent.filter(x=>x.duration===2).length}
            phase='ticket'
            const t=await v.createUploadTicket({name,sizeBytes:bytes.length})
            id=t.vimeoVideoId
@@ -137,7 +141,7 @@ jobs:
            }
            phase='processamento'
            let state=await v.getVideo(id)
-           for(let i=0;i<18&&state.status!=='available';i++){
+           for(let i=0;i<21&&state.status!=='available';i++){
            await new Promise(r=>setTimeout(r,4500));state=await v.getVideo(id)
            }
            if(state.status!=='available'||state.duration!==2)return {error:'video',state:state.status,seconds:state.duration}
