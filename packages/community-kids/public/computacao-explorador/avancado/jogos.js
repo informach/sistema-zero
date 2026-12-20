@@ -1444,7 +1444,7 @@ function plans() {
 }
 const extension = { sound: 'MP3', picture: 'PNG', text: 'TXT' }
 function story() {
-  let s = state,
+  const s = state,
     fruit = r ? s.fruit : 'apple',
     file = s.file
   const edit = r === 2 && s.stage && file === 'text',
