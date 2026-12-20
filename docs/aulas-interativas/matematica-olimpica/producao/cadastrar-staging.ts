@@ -91,7 +91,7 @@ if (action === 'probe' || action === 'area') {
           continue
         }
         const result = await call({
-          action: 'lessons',
+          action: key === 'simulado-final' ? 'final-lessons' : 'lessons',
           courseId: registered.id,
           moduleId: registered.modules[index].id,
           documents,
