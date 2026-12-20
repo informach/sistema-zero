@@ -138,6 +138,7 @@ const CINCO_ALTERNATIVAS = new Set([
  * questão de número) é o detector do app.
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
+  if (content.assessmentSubject === 'computacao') return null
   if (!content.steps.length) return null
   const trechos = trechosDaProva(content.steps.length)
   const criterios = new Map(content.criteria.map((item) => [item.id, item.statement]))
