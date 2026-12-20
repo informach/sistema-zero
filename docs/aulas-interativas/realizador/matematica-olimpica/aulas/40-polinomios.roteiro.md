@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Confundir uma igualdade válida num ponto com identidade, ou cancelar parcelas em vez de fatores. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Qual é o resto de x³+4x+4 na divisão por x−2?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Pelo teorema do resto, P(2)=8+8+4=20.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de valores e fatoração vinculadas ao gráfico; mudanças de coeficientes exigem previsão antes da visualização.
+Qual é o resto de P(x) = x² + x + 1 ao dividir por x − 2?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use o ponto em que o divisor se anula para achar o resto constante.
+
+**Resposta e devolutiva.** 7. P(2) = 4 + 2 + 1 = 7.
+
+### Aplique em outro caso
+
+Se P(−1) = 0, qual fator linear é garantido?
+
+**Apoio.** Escreva um fator que se anula exatamente em −1.
+
+**Resposta e devolutiva.** x + 1. x + 1 vale zero em −1. O resto da divisão por ele é zero.

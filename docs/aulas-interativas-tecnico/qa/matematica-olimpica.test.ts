@@ -9,8 +9,10 @@ import { materializeActivityManifestContent } from '../../../packages/core/src/a
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
 import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../packages/core/src/age-bands'
 import {
+  evaluateLearning,
   isLearningManifest,
   type LearningManifest,
+  publicInteractiveBlock,
   sectionCompletionIssues,
 } from '../../../packages/core/src/learning'
 import { withMaterials } from '../../aulas-interativas/matematica-olimpica/producao/apoios'
@@ -171,6 +173,53 @@ test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formati
       ).toHaveLength(i === 0 ? 1 : 0)
     }
   }
+})
+
+test('matemática para adultos: as duas práticas de cada aula validam participação e resposta', () => {
+  let praticas = 0
+  let aposentados = 0
+  for (const curso of catalog.filter((c) =>
+    ['realizador', 'pais', 'professores'].includes(c.band),
+  )) {
+    const pasta = resolve(root, curso.pasta, curso.band === 'pais' ? '.' : 'aulas')
+    for (const arquivo of new Bun.Glob('*.manifesto.json').scanSync({ cwd: pasta })) {
+      const manifesto = read(resolve(pasta, arquivo)) as LearningManifest
+      const indice = manifesto.sections.findIndex((s) => s.key === 'faca-voce')
+      const fechamento = manifesto.sections.findIndex((s) => s.key === 'conferir')
+      expect(indice, arquivo).toBe(fechamento < 0 ? manifesto.sections.length - 1 : fechamento - 1)
+      const secao = manifesto.sections[indice]
+      expect(secao.blockKeys).toEqual(['faca-voce-explorar', 'faca-voce-aplicar'])
+      expect(secao.completion?.blockIds).toEqual(secao.blockKeys)
+      expect(manifesto.blocks.some((b) => b.key === 'verificacao')).toBe(false)
+      if (manifesto.retireBlockKeys?.includes('verificacao')) aposentados++
+      for (const chave of secao.blockKeys) {
+        const item = manifesto.blocks.find((b) => b.key === chave)
+        if (!item || !('content' in item) || item.content.kind !== 'interactive')
+          throw new Error(`Prática ausente: ${arquivo}/${chave}`)
+        const bloco = item.content
+        const pergunta = bloco.checkpoint
+        if (!pergunta || bloco.activity.type !== 'html')
+          throw new Error(`Prática sem painel ou pergunta: ${arquivo}/${chave}`)
+        expect(bloco.required).toBe(true)
+        const correta = pergunta.correctChoiceId
+        const incorreta = pergunta.choices.find((opcao) => opcao.id !== correta)?.id
+        expect(evaluateLearning(bloco, { checkpoint: correta }).passed).toBe(false)
+        expect(
+          evaluateLearning(bloco, { participated: true, checkpoint: incorreta ?? '' }).passed,
+        ).toBe(false)
+        expect(evaluateLearning(bloco, { participated: true, checkpoint: correta })).toMatchObject({
+          passed: true,
+          verifiedBy: 'server',
+        })
+        const paraAluno = publicInteractiveBlock(bloco)
+        expect(paraAluno.checkpoint).toEqual({ prompt: pergunta.prompt, choices: pergunta.choices })
+        expect(bloco.activity.html).not.toContain(pergunta.explanation)
+        praticas++
+      }
+    }
+  }
+  expect(praticas).toBe(172)
+  expect(aposentados).toBe(58)
 })
 
 test('matemática: toda etapa publicada encontra atividades de sua própria faixa', () => {

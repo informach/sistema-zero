@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Trocar recíproca por contrapositiva ou inverter quantificadores sem verificar o significado. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabelas de verdade e modelos pequenos para contraexemplos; a explicação escrita acompanha a classificação.
+O que basta para refutar “todo número par é múltiplo de 4”?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Procure um par que não satisfaça a condição de divisibilidade por 4.
+
+**Resposta e devolutiva.** O número 6. 6 é par, mas deixa resto 2 na divisão por 4.
+
+### Aplique em outro caso
+
+Qual é a negação de “todos os cartões estão numerados”?
+
+**Apoio.** Um exemplo já basta para derrubar a afirmação universal.
+
+**Resposta e devolutiva.** Existe pelo menos um cartão sem número. Negar “todos” exige pelo menos uma exceção.

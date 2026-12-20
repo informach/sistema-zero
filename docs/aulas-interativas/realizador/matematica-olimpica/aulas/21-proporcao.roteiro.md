@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar regra de três sem verificar o modelo ou aplicar a escala linear diretamente à área. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 3×4000 cm=12000 cm=120 m.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabelas ligadas a barras e figuras ampliáveis; variar uma grandeza por vez e observar a relação conservada.
+Três itens iguais custam R$ 27 sem taxa fixa. Quanto custam cinco?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Encontre o preço por unidade antes de ampliar a compra.
+
+**Resposta e devolutiva.** R$ 45. Cada item custa 9. Cinco custam 45.
+
+### Aplique em outro caso
+
+Uma corrida custa R$ 6 de partida mais R$ 2 por km. Qual custo para 6 km?
+
+**Apoio.** Separe a parte fixa da parcela que cresce com a distância.
+
+**Resposta e devolutiva.** R$ 18. O custo é 6 + 2 × 6 = 18. A tarifa inicial entra uma vez.

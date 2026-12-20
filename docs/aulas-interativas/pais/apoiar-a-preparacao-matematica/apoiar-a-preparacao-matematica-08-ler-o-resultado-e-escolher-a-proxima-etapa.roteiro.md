@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte. Confira sua proposta por este critério: O próximo passo é específico, verificável e não se resume a fazer mais exercícios. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** O próximo passo é específico, verificável e não se resume a fazer mais exercícios.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.
+A criança acertou 8 de 10 questões. As duas erradas envolviam interpretação de gráficos. Qual é a próxima ação?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe o resultado geral dos tipos de raciocínio que cada item exigiu.
+
+**Resposta e devolutiva.** Rever os gráficos e investigar o que foi lido nos eixos. O padrão por tema indica uma retomada focal. A justificativa mostra se a dificuldade estava nos eixos.
+
+### Aplique em outro caso
+
+Um erro em geometria veio de um rótulo trocado, e outro veio de uma hipótese sobre toda figura. O que registrar?
+
+**Apoio.** Os resultados errados parecem iguais na pontuação, mas têm origens distintas.
+
+**Resposta e devolutiva.** Registrar a causa de cada erro e escolher uma variação para testar. Distinguir leitura de uma hipótese geométrica ajuda a escolher revisões diferentes.

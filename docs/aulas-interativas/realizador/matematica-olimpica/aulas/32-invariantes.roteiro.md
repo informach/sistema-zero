@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Observar um padrão em algumas jogadas sem justificar que toda ação permitida o conserva. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Todas as quantidades alcançadas são ímpares; 12 é par.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabuleiros e transformações com histórico comparável; ocultar o nome do invariante até depois da primeira tentativa.
+Começando em 7, uma operação soma ou subtrai 4. É possível chegar a 22?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare os restos por 4 no início e no destino.
+
+**Resposta e devolutiva.** Não, 7 e 22 deixam restos diferentes por 4. O resto fica 3. Já 22 deixa resto 2.
+
+### Aplique em outro caso
+
+Troque dois números vizinhos em uma fila. O que essa operação sempre conserva?
+
+**Apoio.** Separe propriedades da ordem de propriedades do conjunto de valores.
+
+**Resposta e devolutiva.** A soma de todos os números. Trocar posições não muda os valores que entram na soma.

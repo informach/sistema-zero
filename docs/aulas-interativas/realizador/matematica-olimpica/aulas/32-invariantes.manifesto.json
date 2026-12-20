@@ -29,6 +29,72 @@
       "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Começando em 7, uma operação soma ou subtrai 4. É possível chegar a 22?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Sim, porque 22 é maior</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Não, 7 e 22 deixam restos diferentes por 4</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Sim, porque 22 é par</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare os restos por 4 no início e no destino.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Começando em 7, uma operação soma ou subtrai 4. É possível chegar a 22?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Sim, porque 22 é maior"
+            },
+            {
+              "id": "b",
+              "label": "Não, 7 e 22 deixam restos diferentes por 4"
+            },
+            {
+              "id": "c",
+              "label": "Sim, porque 22 é par"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O resto fica 3. Já 22 deixa resto 2."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Troque dois números vizinhos em uma fila. O que essa operação sempre conserva?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A ordem dos números</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>O primeiro número</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A soma de todos os números</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe propriedades da ordem de propriedades do conjunto de valores.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Troque dois números vizinhos em uma fila. O que essa operação sempre conserva?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A ordem dos números"
+            },
+            {
+              "id": "b",
+              "label": "O primeiro número"
+            },
+            {
+              "id": "c",
+              "label": "A soma de todos os números"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Trocar posições não muda os valores que entram na soma."
+        }
+      }
+    },
+    {
       "key": "video-32-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 32-invariantes.roteiro.md, Parte 7."
     }
@@ -116,6 +182,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-32-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
       }
     },
     {

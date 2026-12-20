@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar n saltos do primeiro ao enésimo termo, ou supor que qualquer sequência com crescimento segue uma PA. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma sequência tem a1=1, a2=4; depois cada termo é a soma dos dois anteriores. Qual é a5?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** a3=5; a4=9; a5=14.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de estados, gráfico de termos e controle de regra; conservar as condições iniciais durante a comparação.
+Uma sequência começa em 2 e cada termo dobra o anterior. Qual é o quarto?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Liste os três passos realizados depois do termo inicial.
+
+**Resposta e devolutiva.** 16. Os termos são 2, 4, 8 e 16.
+
+### Aplique em outro caso
+
+A sequência começa com 1 e 3. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto?
+
+**Apoio.** Use somente os dois termos imediatamente anteriores a cada passo.
+
+**Resposta e devolutiva.** 11. O terceiro é 4, o quarto é 7 e o quinto é 11.

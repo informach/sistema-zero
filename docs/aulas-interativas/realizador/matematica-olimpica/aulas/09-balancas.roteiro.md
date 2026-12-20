@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Retire 4: sobram 8; divida por duas peças: 4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Balanças com peças equivalentes, registro das trocas e segundo caso com outra quantidade, sem mostrar a solução antecipadamente.
+Uma igualdade diz 2x + 3 = 11. Qual operação deixa apenas 2x no lado esquerdo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Imagine os pratos de uma balança recebendo a mesma mudança.
+
+**Resposta e devolutiva.** Subtrair 3 nos dois lados. A igualdade se conserva quando se subtrai a mesma quantidade dos dois membros.
+
+### Aplique em outro caso
+
+Se 3x = 18, qual valor preserva a igualdade quando você volta ao original?
+
+**Apoio.** Separe o total em três partes iguais e substitua x para conferir.
+
+**Resposta e devolutiva.** 6. Cada parte vale 6 e 3 × 6 reconstrói 18.

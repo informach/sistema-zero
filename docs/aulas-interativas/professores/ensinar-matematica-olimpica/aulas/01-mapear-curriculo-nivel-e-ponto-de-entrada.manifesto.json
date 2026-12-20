@@ -15,6 +15,72 @@
     {
       "key": "video-1-aplicar",
       "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 3."
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A turma resolve repartição com desenhos, mas ainda troca o número de grupos pela quantidade em cada grupo. Qual entrada escolher?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Propor dois problemas com os mesmos números e perguntas diferentes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Começar pela regra escrita da divisão sem contexto</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Aumentar os números para tornar a tarefa desafiadora</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A meta é interpretar quociente e divisor em situações de agrupamento.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "A turma resolve repartição com desenhos, mas ainda troca o número de grupos pela quantidade em cada grupo. Qual entrada escolher?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Propor dois problemas com os mesmos números e perguntas diferentes"
+            },
+            {
+              "id": "b",
+              "label": "Começar pela regra escrita da divisão sem contexto"
+            },
+            {
+              "id": "c",
+              "label": "Aumentar os números para tornar a tarefa desafiadora"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Variar a pergunta torna explícita a distinção entre número de grupos e tamanho de grupo."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O currículo prevê comparar frações, mas parte da turma usa inteiros de tamanhos distintos. Qual evidência recolher antes de avançar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Aplicar só uma lista de símbolos para ordenar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pedir que identifiquem o inteiro e defendam uma comparação</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Registrar apenas quem terminou primeiro</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Duas barras podem ter frações iguais de inteiros diferentes.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "O currículo prevê comparar frações, mas parte da turma usa inteiros de tamanhos distintos. Qual evidência recolher antes de avançar?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Aplicar só uma lista de símbolos para ordenar"
+            },
+            {
+              "id": "b",
+              "label": "Pedir que identifiquem o inteiro e defendam uma comparação"
+            },
+            {
+              "id": "c",
+              "label": "Registrar apenas quem terminou primeiro"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Escolher e justificar o inteiro mostra se a comparação parte de uma referência comum."
+        }
+      }
     }
   ],
   "sections": [
@@ -58,6 +124,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-1-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a evidência de aprendizagem e justificar a próxima decisão didática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
       }
     }
   ]

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Confira o mesmo par de valores nas duas condições. Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro? Pause para preparar sua ideia. Depois continue para conferir. Subtraia as duas relações: resta um ingresso inteiro, de valor 11. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Subtraia as duas relações: resta um ingresso inteiro, de valor 11.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Barras e duas relações lado a lado, seguidas de tabela e gráfico; registrar domínio e conferência.
+Dois ingressos inteiros e um reduzido custam R$ 28. Um inteiro e um reduzido custam R$ 17. Quanto custa o inteiro?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Coloque as compras lado a lado e procure o item que foi acrescentado.
+
+**Resposta e devolutiva.** R$ 11. A diferença de R$ 11 corresponde a um ingresso inteiro.
+
+### Aplique em outro caso
+
+Duas caixas pequenas e uma grande custam R$ 35. Uma pequena e uma grande custam R$ 27. Quanto custa a grande?
+
+**Apoio.** Use a diferença para achar a pequena e volte a uma compra original.
+
+**Resposta e devolutiva.** R$ 19. A pequena vale R$ 8. Assim, a grande vale R$ 27 − R$ 8 = R$ 19.

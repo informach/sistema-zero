@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Tratar somas equiprováveis porque os dados são justos, ou confundir independência com impossibilidade de acontecer junto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Urna, árvore e tabela de pares; comparar modelo teórico e simulação mantendo visíveis as hipóteses.
+Dois lançamentos independentes de moeda justa. Qual chance de sair pelo menos uma cara?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Conte o caso que fica de fora: duas coroas.
+
+**Resposta e devolutiva.** 3/4. Duas coroas têm chance 1/4. O complementar vale 3/4.
+
+### Aplique em outro caso
+
+Entre 10 pessoas, 6 usam ônibus e 2 dessas também usam bicicleta. Entre quem usa ônibus, qual fração também pedala?
+
+**Apoio.** Reduza o espaço de referência às pessoas que usam ônibus.
+
+**Resposta e devolutiva.** 1/3. A referência tem 6 pessoas. Duas em seis dão 1/3.

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de cubo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** V=Ab×h/3=48×2/3=32.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Motor nativo de cubinhos e sólidos, vistas fixas e montagem por camadas; registrar uma previsão numérica antes de conferir.
+Um prisma reto tem base de área 15 e altura 4. Qual é o volume?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Imagine quatro camadas com a mesma área da base.
+
+**Resposta e devolutiva.** 60. Volume do prisma = 15 × 4 = 60.
+
+### Aplique em outro caso
+
+Uma pirâmide tem a mesma base e altura desse prisma de volume 60. Qual é seu volume?
+
+**Apoio.** Compare sólidos com as mesmas medidas de base e altura.
+
+**Resposta e devolutiva.** 20. A pirâmide ocupa um terço do volume do prisma correspondente.

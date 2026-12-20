@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Troque três frases de julgamento por descrições de ação e próximos passos. Confira sua proposta por este critério: A linguagem respeita o estudante e o apoio não toma a decisão matemática. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Troque três frases de julgamento por descrições de ação e próximos passos.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** A linguagem respeita o estudante e o apoio não toma a decisão matemática.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Troque três frases de julgamento por descrições de ação e próximos passos.
+Depois de duas tentativas, a criança diz «sou ruim em matemática». Como responder?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Ela consegue apontar o trecho em que se perdeu, embora esteja frustrada.
+
+**Resposta e devolutiva.** Reconhecer a frustração e combinar pausa ou ajuda naquele trecho. Reconhecer a emoção e localizar uma dificuldade específica abre uma ação possível.
+
+### Aplique em outro caso
+
+A criança pede ajuda numa tarefa e diz apenas «não sei nada». Como tornar o pedido mais produtivo?
+
+**Apoio.** Há um desenho iniciado e um ponto exato em que ela parou.
+
+**Resposta e devolutiva.** Ajudá-la a mostrar o que tentou e perguntar sobre onde parou. Descrever a tentativa dá informação a quem orienta e ajuda a criança a participar da conversa.

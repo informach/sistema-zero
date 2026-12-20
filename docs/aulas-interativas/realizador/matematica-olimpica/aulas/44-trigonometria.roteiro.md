@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Trocar o cateto oposto ao mudar o ângulo, ou misturar graus e radianos na mesma conta. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um triângulo tem lados 8 e 8 formando ângulo de 30°. Qual é a área?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** A=ab·senθ/2; aqui (8)×(8)×(1/2)/2=16.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Triângulos com ângulo fixo e tamanho variável; medir depois da previsão e comparar as razões.
+Um triângulo tem dois lados de 10 e 6, com ângulo de 30 graus entre eles. Qual sua área?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use metade do produto dos lados e o seno do ângulo entre eles.
+
+**Resposta e devolutiva.** 15. 10 × 6 × sen(30°)/2 = 15.
+
+### Aplique em outro caso
+
+Em um triângulo retângulo, o cateto oposto ao ângulo mede 3 e a hipotenusa mede 5. Qual é o seno?
+
+**Apoio.** Identifique a razão entre oposto e hipotenusa.
+
+**Resposta e devolutiva.** 3/5. Seno é cateto oposto dividido pela hipotenusa.

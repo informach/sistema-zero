@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Escreva três pistas para um item e um caso de transferência que não repita sua resposta. Confira sua proposta por este critério: As pistas têm gradação real e a recomendação não rotula a pessoa. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Escreva três pistas para um item e um caso de transferência que não repita sua resposta.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** As pistas têm gradação real e a recomendação não rotula a pessoa.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Escreva três pistas para um item e um caso de transferência que não repita sua resposta.
+Um aluno responde que 25% de 80 é 25. Qual é a primeira pista?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Ainda é preciso saber se o aluno identificou a quantidade de referência.
+
+**Resposta e devolutiva.** Perguntar a que quantidade correspondem os 100%. A pergunta focaliza a base da porcentagem e revela como o aluno está interpretando a situação.
+
+### Aplique em outro caso
+
+A pista sobre a quantidade de referência não foi suficiente. Que apoio intermediário oferecer?
+
+**Apoio.** A turma já trabalhou com barras repartidas em quatro partes iguais.
+
+**Resposta e devolutiva.** Pedir que marque 100% numa barra e indique onde vê 25%. A representação dá uma entrada diferente e mantém aberta a etapa de calcular.

@@ -25,6 +25,72 @@
         "coursePhrase": "concluiu o curso Como acompanhar a preparação matemática",
         "bodyText": "Conheceu estratégias para apoiar a resolução de problemas, analisar tentativas e planejar a próxima etapa de estudo em família."
       }
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A criança acertou 8 de 10 questões. As duas erradas envolviam interpretação de gráficos. Qual é a próxima ação?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Repetir uma prova inteira sem olhar os itens</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Rever os gráficos e investigar o que foi lido nos eixos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Concluir que ela precisa estudar toda a matemática novamente</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe o resultado geral dos tipos de raciocínio que cada item exigiu.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "A criança acertou 8 de 10 questões. As duas erradas envolviam interpretação de gráficos. Qual é a próxima ação?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Repetir uma prova inteira sem olhar os itens"
+            },
+            {
+              "id": "b",
+              "label": "Rever os gráficos e investigar o que foi lido nos eixos"
+            },
+            {
+              "id": "c",
+              "label": "Concluir que ela precisa estudar toda a matemática novamente"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O padrão por tema indica uma retomada focal. A justificativa mostra se a dificuldade estava nos eixos."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Consulte o apoio, compare com sua hipótese e escolha a resposta.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um erro em geometria veio de um rótulo trocado, e outro veio de uma hipótese sobre toda figura. O que registrar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Anotar apenas a nota final</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Tratar os dois como falta de atenção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Registrar a causa de cada erro e escolher uma variação para testar</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Os resultados errados parecem iguais na pontuação, mas têm origens distintas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail.hipotese\n  mostrar(evento.detail.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Um erro em geometria veio de um rótulo trocado, e outro veio de uma hipótese sobre toda figura. O que registrar?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Anotar apenas a nota final"
+            },
+            {
+              "id": "b",
+              "label": "Tratar os dois como falta de atenção"
+            },
+            {
+              "id": "c",
+              "label": "Registrar a causa de cada erro e escolher uma variação para testar"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Distinguir leitura de uma hipótese geométrica ajuda a escolher revisões diferentes."
+        }
+      }
     }
   ],
   "sections": [
@@ -68,6 +134,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-8-aplicar", "certificado"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
       }
     }
   ]

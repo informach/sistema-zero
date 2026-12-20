@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Calcule a raiz quadrada principal de 144. Pause para preparar sua ideia. Depois continue para conferir. 12 ao quadrado é igual a 144; a raiz principal é não negativa. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Calcule a raiz quadrada principal de 144.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 12²=144; a raiz principal é não negativa.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Reta numérica e quadrados de área: comparar valor exato e aproximação sem substituir um pelo outro.
+Qual é a raiz quadrada principal de 144?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare números quadrados e lembre qual sinal tem a raiz principal.
+
+**Resposta e devolutiva.** 12. 12² = 144 e a raiz principal é não negativa.
+
+### Aplique em outro caso
+
+Qual expressão é equivalente a 2³ × 2⁴?
+
+**Apoio.** Escreva os fatores iguais que aparecem em cada produto.
+
+**Resposta e devolutiva.** 2⁷. São três fatores 2 e depois mais quatro. Juntos são sete fatores.

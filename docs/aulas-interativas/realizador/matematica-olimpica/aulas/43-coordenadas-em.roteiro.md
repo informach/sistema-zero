@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Escolher coordenadas que acrescentam uma simetria não dada, ou tentar usar inclinação finita numa reta vertical. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-A=(0,0) e B=(24,32). Qual é a distância AB?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Pitágoras: raiz de 576+1024=40.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Vistas ortogonais e coordenadas ligadas ao sólido; comparar solução geométrica e algébrica sem impor uma delas.
+Qual a inclinação da reta que passa por (1,2) e (4,8)?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare quanto y mudou por unidade de variação de x.
+
+**Resposta e devolutiva.** 2. A razão é (8 − 2)/(4 − 1) = 2.
+
+### Aplique em outro caso
+
+Qual ponto pertence à reta y = 2x + 1?
+
+**Apoio.** Teste o par substituindo a coordenada x na regra.
+
+**Resposta e devolutiva.** (3, 7). Para x = 3, a saída é 2 × 3 + 1 = 7.

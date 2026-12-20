@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência. Confira sua proposta por este critério: Todas as decisões têm uma evidência observável e um objetivo matemático explícito. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** Todas as decisões têm uma evidência observável e um objetivo matemático explícito.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência.
+A turma resolve repartição com desenhos, mas ainda troca o número de grupos pela quantidade em cada grupo. Qual entrada escolher?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** A meta é interpretar quociente e divisor em situações de agrupamento.
+
+**Resposta e devolutiva.** Propor dois problemas com os mesmos números e perguntas diferentes. Variar a pergunta torna explícita a distinção entre número de grupos e tamanho de grupo.
+
+### Aplique em outro caso
+
+O currículo prevê comparar frações, mas parte da turma usa inteiros de tamanhos distintos. Qual evidência recolher antes de avançar?
+
+**Apoio.** Duas barras podem ter frações iguais de inteiros diferentes.
+
+**Resposta e devolutiva.** Pedir que identifiquem o inteiro e defendam uma comparação. Escolher e justificar o inteiro mostra se a comparação parte de uma referência comum.
