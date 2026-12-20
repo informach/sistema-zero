@@ -17,6 +17,7 @@ import type { SectionProgressionService } from './application/learning/section-p
 import type { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { CourseRepository } from './domain/ports/course-repository.port'
+import type { CurrentLearningActorAuthority } from './domain/ports/current-learning-actor-authority.port'
 import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learning-event-delivery-lifecycle.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
@@ -42,12 +43,14 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLearningStudioBindingRepository } from './infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/persistence/drizzle/learning-submission-delivery.repository'
+import { parentLessonAdmission } from './infrastructure/persistence/drizzle/parent-lesson-admission'
 import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
   bands?: Pick<LearnerBandService, 'presentationOf'>
   db: Database
   clock: () => Date
+  parentActors?: CurrentLearningActorAuthority
   schoolSeats?: SchoolSeatAuthority
   /** C2: the badge's explicit admission before the first write (reads never admit). */
   schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
@@ -75,6 +78,9 @@ export function createLearningExecution(input: {
   return new LearningExecutionService({
     schoolAuthorization: input.schoolSeats
       ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
+      : undefined,
+    parentAdmission: input.parentActors
+      ? parentLessonAdmission(db, input.parentActors, clock)
       : undefined,
     schoolAdmission: input.schoolAdmission,
     schoolAssignments: input.schoolAssignments,

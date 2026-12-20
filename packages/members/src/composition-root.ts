@@ -1810,6 +1810,11 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     })
   const learningExecution = createLearningExecution({
+    parentActors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
     bands: learnerBands.service,
     schoolSeats,
     // C2: the badge is admitted explicitly before its first lesson write (reads never admit).
