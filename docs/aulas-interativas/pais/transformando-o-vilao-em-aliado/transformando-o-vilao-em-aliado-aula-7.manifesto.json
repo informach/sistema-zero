@@ -33,17 +33,13 @@
       "title": "Você no controle",
       "objective": "Rever os controles antes de experimentar uma atividade.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a7-plataforma"
-      ],
+      "blockKeys": ["video-a7-plataforma"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-plataforma"
-        ]
+        "blockIds": ["video-a7-plataforma"]
       }
     },
     {
@@ -51,17 +47,13 @@
       "title": "O que tem na área da criança",
       "objective": "Escolher uma ferramenta a partir da ideia da criança.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-a7-ferramentas"
-      ],
+      "blockKeys": ["video-a7-ferramentas"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-ferramentas"
-        ]
+        "blockIds": ["video-a7-ferramentas"]
       }
     },
     {
@@ -69,19 +61,13 @@
       "title": "Uma regra, duas tentativas",
       "objective": "Comparar duas tentativas e combinar um próximo passo.",
       "intent": "delivery",
-      "blockKeys": [
-        "video-a7-plano",
-        "certificado"
-      ],
+      "blockKeys": ["video-a7-plano", "certificado"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-a7-plano",
-          "certificado"
-        ]
+        "blockIds": ["video-a7-plano", "certificado"]
       }
     }
   ]
