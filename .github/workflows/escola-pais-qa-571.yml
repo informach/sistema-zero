@@ -1,0 +1,74 @@
+name: Escola de Pais • vincular ofertas aos cursos em staging
+on:
+  push:
+    branches: [ops/vinculo-pais-qa-571]
+    paths: [.github/workflows/escola-pais-qa-571.yml]
+permissions:
+  contents: read
+jobs:
+  homologacao:
+    if: github.repository == 'informach/sistema-zero' && github.actor_id == '25484941' && github.actor == github.triggering_actor && github.ref == 'refs/heads/ops/vinculo-pais-qa-571' && github.run_attempt == 1 && github.event.before == '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 46722d65227bd66c1161b672433c847ca99417f5
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+      - uses: ./.github/actions/setup-railway
+      - name: Vincular as ofertas avulsas validadas aos cursos publicados para pais
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {spawnSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          const command = `
+          import {isDeepStrictEqual} from 'node:util'
+          import {createDbConnection} from './packages/members/src/infrastructure/persistence/drizzle/db'
+          import {DrizzleCourseRepository} from './packages/members/src/infrastructure/persistence/drizzle/course.repository'
+          import {DrizzleContentAdminRepository} from './packages/members/src/infrastructure/persistence/drizzle/content-admin.repository'
+          import {CourseAdminService} from './packages/members/src/application/content-admin/content-admin.service'
+          const e=process.env
+          if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_ID!=='aa282801-ffba-477c-af6d-394b2f4f9af9'||e.RAILWAY_GIT_COMMIT_SHA!=='46722d65227bd66c1161b672433c847ca99417f5')throw Error('alvo')
+          const connection=createDbConnection(e.DATABASE_URL)
+          const lot=['pensar-tambem-se-treina','apoiar-a-preparacao-matematica','educacao-financeira-realizador-responsaveis','tecnologia-para-aprender-a-vida-toda']
+          try {
+            const receipt=await connection.db.transaction(async tx=>{
+              const courses=new DrizzleCourseRepository(tx)
+              const admin=new CourseAdminService(new DrizzleContentAdminRepository(tx),courses)
+              const result=[]
+              for(const slug of lot){
+                const c=await courses.findCourseBySlug(slug)
+                if(!c||c.status!=='published'||c.audience!=='kids'||c.learner!=='parents')throw Error('curso')
+                const ref=slug+'-avulso'
+                if(c.metadata?.salesOfferRef&&c.metadata.salesOfferRef!==ref)throw Error('oferta')
+                if(c.metadata?.salesOfferRef!==ref)await admin.update(c.id,{version:c.version,salesOfferRef:ref,salesPageUrl:c.metadata?.salesPageUrl})
+                const next=await courses.findCourseById(c.id)
+                if(!isDeepStrictEqual(next.metadata,{...c.metadata,salesOfferRef:ref})||next.status!==c.status||next.learner!==c.learner||next.slug!==slug)throw Error('leitura')
+                result.push([slug,ref])
+              }
+              return result
+            })
+            console.log('SZ_QA='+JSON.stringify(receipt))
+          }finally{await connection.close()}
+          `
+          const ssh=prepareSsh(process.env)
+          try {
+            const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+            const res=spawnSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',command],{env,encoding:'utf8',timeout:90000})
+            const line=res.stdout?.split(/\r?\n/).find(l=>l.startsWith('SZ_QA='))
+            if (!line) throw Error((res.stderr+res.stdout).match(/error: (alvo|curso|oferta|revisao|leitura)\b/)?.[0] || 'Sem confirmação do lote')
+            const rows=JSON.parse(line.slice(6))
+            if (rows.length !== 4 || rows.some(([sku,ref])=>!(/^[a-z-]+$/.test(sku) && ref===sku+'-avulso'))) throw Error('Lote divergente')
+            console.log(rows)
+          } finally {ssh.dispose()}
+          NODE
