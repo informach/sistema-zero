@@ -68,7 +68,7 @@ Alterar uma conexão entre pontos e demonstrar duas rotas. Identificar o que mud
 
 Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores 'verdadeiro' e 'falso'.
 
-Aplicar E em três cenários e OU com NÃO em outros três, inclusive quando as duas condições valem.
+Aplicar E em três cenários e OU com NÃO nas quatro combinações de vento e luz. Comparar o escuro sem vento com o caso em que ambos os sinais valem.
 
 ## EF05CO04 · Aula 5 · O robô da rega
 

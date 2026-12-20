@@ -22,7 +22,7 @@ computacao-construtor-a04-p02
 
 A regra do alerta é diferente. Ele toca se há vento OU se NÃO há luz. Não ter luz significa estar no escuro. O ou aceita uma das condições e também as duas juntas. Verifique cada cenário antes de decidir.
 
-**Na tela.** Virar o cartão de luz para mostrar o escuro e testar o caso em que os dois sinais valem.
+**Na tela.** Sem vento, virar o cartão da luz para mostrar que só o escuro já ativa o alerta. Repetir com vento e comparar as quatro combinações.
 
 **Faça você.** Ative o alerta se há vento OU se NÃO há luz.
 

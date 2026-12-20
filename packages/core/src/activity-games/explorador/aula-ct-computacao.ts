@@ -41,7 +41,7 @@ const tamanhos: Record<z.infer<typeof cena>, readonly number[]> = {
   viveiro: [3, 4],
   limite: [3, 3],
   e: [2, 2, 2],
-  ou: [2, 2, 2],
+  ou: [2, 2, 2, 2],
   rega: [2, 2, 2],
   reparo: [2, 2, 2],
   bits: [2, 2, 2, 2, 2, 2],

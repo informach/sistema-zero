@@ -3,15 +3,20 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUp,
+  BellOff,
+  BellRing,
   Bird,
   Cloud,
   CloudOff,
   Cog,
+  DoorClosed,
+  DoorOpen,
   Download,
   Droplets,
   Eye,
   FileText,
   Folder,
+  Headphones,
   House,
   Image,
   Leaf,
@@ -25,6 +30,7 @@ import {
   ShieldCheck,
   Sprout,
   Sun,
+  Tablet,
   Trees,
   Volume2,
   X,
@@ -112,7 +118,7 @@ function Grade({ p, trocar, trava, erro, n }: Painel) {
   )
 }
 const itens = ['Água', 'Lanterna', 'Mapa', 'Rádio']
-function Lista({ p, trocar, trava, erro }: Painel) {
+function Lista({ p, trocar, trava, erro, fim }: Painel) {
   function mover(i: number, j: number) {
     const a = [...p]
     const valor = a.splice(i, 1)[0]!
@@ -127,36 +133,42 @@ function Lista({ p, trocar, trava, erro }: Painel) {
             <b>
               {i + 1} · {itens[v]}
             </b>
-            <button
-              disabled={trava || !i}
-              type="button"
-              aria-label={'Subir ' + itens[v]}
-              onClick={() => mover(i, i - 1)}
-            >
-              <ArrowUp />
-            </button>
-            <button
-              disabled={trava || i === p.length - 1}
-              type="button"
-              aria-label={'Descer ' + itens[v]}
-              onClick={() => mover(i, i + 1)}
-            >
-              <ArrowDown />
-            </button>
-            <button
-              disabled={trava}
-              type="button"
-              aria-label={'Retirar ' + itens[v]}
-              onClick={() => trocar(p.filter((_, j) => i !== j))}
-            >
-              <X />
-            </button>
+            {!fim && (
+              <>
+                {' '}
+                <button
+                  disabled={trava || !i}
+                  type="button"
+                  aria-label={'Subir ' + itens[v]}
+                  onClick={() => mover(i, i - 1)}
+                >
+                  <ArrowUp />
+                </button>
+                <button
+                  disabled={trava || i === p.length - 1}
+                  type="button"
+                  aria-label={'Descer ' + itens[v]}
+                  onClick={() => mover(i, i + 1)}
+                >
+                  <ArrowDown />
+                </button>
+                <button
+                  disabled={trava}
+                  type="button"
+                  aria-label={'Retirar ' + itens[v]}
+                  onClick={() => trocar(p.filter((_, j) => i !== j))}
+                >
+                  <X />
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ol>
       <div className="mt-fita">
         {itens.map(
           (nome, i) =>
+            !fim &&
             !p.includes(i) && (
               <button type="button" disabled={trava} key={nome} onClick={() => trocar([...p, i])}>
                 <Plus /> {nome}
@@ -164,7 +176,13 @@ function Lista({ p, trocar, trava, erro }: Painel) {
             ),
         )}
       </div>
-      <p role="status">{p.length} de 3 itens para a viagem</p>
+      <p role="status">
+        {p.length > 3
+          ? 'Quatro itens. Retire um para caber na mochila.'
+          : p.length === 1
+            ? 'Um item. Ainda cabem dois.'
+            : p.length + ' de 3 itens para a viagem'}
+      </p>
     </>
   )
 }
@@ -315,8 +333,25 @@ function Pixels(q: Painel) {
                   </button>
                 ) : (
                   <span
+                    role="img"
+                    aria-label={
+                      nome +
+                      ' • Casa ' +
+                      (i + 1) +
+                      (k === 2 && n <= i
+                        ? ' ainda não recebida'
+                        : (k === 0 ? modelo[i] : v)
+                          ? ' pintada'
+                          : ' vazia')
+                    }
                     key={'pixel' + String(i)}
-                    data-cor={(k === 0 ? modelo[i] : i < n ? v : 0) === 1 ? 'Mata' : 'Branco'}
+                    data-cor={
+                      k === 2 && n <= i
+                        ? 'Pendente'
+                        : (k === 0 ? modelo[i] : v) === 1
+                          ? 'Mata'
+                          : 'Branco'
+                    }
                   />
                 ),
               )}
@@ -466,7 +501,9 @@ function Telas(q: Painel) {
   return (
     <div className="mt-slide">
       <span>Tela {indice + 1} de 2</span>
-      {indice === 0 ? (
+      {q.p[indice] === -1 ? (
+        <FileText />
+      ) : indice === 0 ? (
         q.p[0] === 0 ? (
           <Bird />
         ) : (
@@ -516,6 +553,28 @@ export function PainelMata(q: Painel) {
       return <Mudas {...q} />
     case 'e':
     case 'ou':
+      return (
+        <div className="mt-sinais" role="status">
+          {c.grupos.map((g, i) => {
+            const ativo = p[i] === 1
+            const Icone =
+              c.cena === 'e' ? (ativo ? DoorOpen : DoorClosed) : ativo ? BellRing : BellOff
+            return (
+              <div key={g.nome} data-vez={n === i + 1} data-falha={q.erro === i}>
+                <small>{g.nome}</small>
+                {n > i ? (
+                  <strong>
+                    <Icone aria-hidden />
+                    {legenda(q, i)}
+                  </strong>
+                ) : (
+                  <strong>{p[i] === -1 ? '?' : legenda(q, i) + '?'}</strong>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )
     case 'filtro':
       return (
         <div className="mt-fita">
@@ -576,7 +635,7 @@ export function PainelMata(q: Painel) {
           </span>
           <ArrowRight />
           <span>
-            {p[1] === 2 ? <Volume2 /> : <Monitor />}
+            {p[1] === 2 ? <Volume2 /> : p[1] === 0 ? <Headphones /> : <Monitor />}
             {b}
           </span>
         </div>
@@ -585,10 +644,13 @@ export function PainelMata(q: Painel) {
       return (
         <div className="mt-fita">
           <span>
-            <Server />
+            <Tablet />
             Tablet · {p[0] === 1 ? 'hoje' : 'ontem'}
           </span>
-          <span>{n ? <CloudOff /> : <Cloud />}Servidor · hoje</span>
+          <span>
+            <Server />
+            {n ? <CloudOff /> : <Cloud />}Servidor · hoje
+          </span>
           {n > 0 && (
             <span>{p[1] === 1 ? 'Sem conexão' : p[0] === 1 ? 'Mapa de hoje' : 'Mapa antigo'}</span>
           )}
@@ -620,21 +682,21 @@ export function PainelMata(q: Painel) {
     case 'fontes':
       return (
         <div className="mt-fontes">
-          <span>
+          <span data-vez={p[0] === 0}>
             Blog • Dia 4<br />
             “Visite a ponte aberta!”
           </span>
-          <span>
+          <span data-vez={p[0] === 1}>
             Equipe • Dia 12
             <br />
             Inspeção às 8 h. Ponte fechada.
           </span>
-          <span>
+          <span data-vez={p[0] === 2 || p[1] === 0}>
             Repostagem • Dia 12
             <br />
             Cópia do aviso da equipe.
           </span>
-          <span>
+          <span data-vez={p[1] === 1}>
             Guardas • Dia 12
             <br />
             Vistoria às 9 h. Ponte fechada.

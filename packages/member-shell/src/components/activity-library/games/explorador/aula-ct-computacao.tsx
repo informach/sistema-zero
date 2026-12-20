@@ -39,6 +39,10 @@ const amostras: Record<string, string> = {
   limite: 'Escolha uma regra, indique sua previsão e acompanhe as duas fileiras.',
   bits: 'Toque numa casa do meio para inverter o dígito. Ao testar, compare o desenho que chegou.',
   cores: 'Compare os pares de dígitos com a legenda. Toque em uma cor para cada casa.',
+  e: 'Faça uma previsão em cada linha. Ao testar, acompanhe a porta de cada cenário.',
+  ou: 'Compare dois casos sem vento. Mude apenas a luz e teste os alertas.',
+  fontes: 'Escolha a inspeção e uma segunda fonte. Observe quais avisos ficaram marcados.',
+  filtro: 'Inclua ou deixe de fora cada ficha. Compare o total com as fichas originais.',
   som: 'Toque em uma peça para ligar. Para trocar, retire a peça da posição ou use Desfazer.',
   reparo: 'Já há um programa montado. Teste antes de trocar uma regra.',
   cartaz: 'Mude uma opção por vez. Depois de conferir, você pode baixar sua imagem.',
@@ -147,7 +151,7 @@ export function AulaCtComputacao({ config, play, onPlay, onDecide, marks, disabl
         <div className="mt-ajuda">
           <span>{dica}</span>
           <button type="button" disabled={trava} onClick={() => ensinar(true)}>
-            {demo ? 'Exemplo em andamento…' : 'Ver exemplo'}
+            {demo ? 'Seu plano volta em instantes' : 'Ver exemplo'}
           </button>
         </div>
       )}
@@ -220,7 +224,15 @@ export function AulaCtComputacao({ config, play, onPlay, onDecide, marks, disabl
           {editando && !passo && !demo && (
             <details className="mt-anterior">
               <summary>Comparar com meu teste anterior</summary>
-              <p>{ultimo.map((v, i) => config.grupos[i]?.opcoes[v]).join(' · ')}</p>
+              <small>Antes → Agora</small>
+              <div>
+                {ultimo.map((v, i) => (
+                  <span className="mt-par" key={config.grupos[i]!.nome}>
+                    <b>{config.grupos[i]!.nome}</b>
+                    {config.grupos[i]!.opcoes[v]} → {config.grupos[i]!.opcoes[p[i] ?? -1] ?? '…'}
+                  </span>
+                ))}
+              </div>
             </details>
           )}
           <div className="mt-comandos">

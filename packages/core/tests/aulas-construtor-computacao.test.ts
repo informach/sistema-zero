@@ -12,7 +12,7 @@ const planos = [
   ['56', '11'],
   ['302', '00 21'],
   ['12', '12'],
-  ['100', '101'],
+  ['100', '1011'],
   ['011', '011'],
   ['010111', '1203'],
   ['1234', '12'],
@@ -68,6 +68,15 @@ for (const [i, par] of planos.entries()) {
             momento: j,
             ['estado' + j]: resposta(p, cena),
           })
+        if (c.cena === 'ou') {
+          const sinais = c.grupos.map((g) => [
+            !g.nome.startsWith('Sem vento'),
+            g.nome.includes('luz'),
+          ])
+          expect(new Set(sinais.map((s) => s.join())).size).toBe(4)
+          expect(avaliar(sinais.map(([vento, luz]) => Number(vento || !luz))).passed).toBe(true)
+          expect(avaliar(sinais.map(([vento]) => Number(vento))).passed).toBe(false)
+        }
         const certa = boas[0]!.split('').map(Number)
         for (let t = 0; t < certa.length; t++)
           expect(avaliar(certa.slice(0, t)).momento?.result).not.toBe('passed')

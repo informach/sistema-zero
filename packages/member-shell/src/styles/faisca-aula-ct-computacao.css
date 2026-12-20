@@ -501,3 +501,54 @@
     transition: none !important;
   }
 }
+.mt-sinais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(98px, 100%), 1fr));
+  width: 100%;
+  gap: 9px;
+}
+.mt-sinais > div {
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 5px;
+  display: grid;
+  align-content: space-between;
+  gap: 5px;
+}
+.mt-sinais strong {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95em;
+  color: #145f54;
+}
+.mt-sinais strong svg {
+  width: 21px;
+  height: 21px;
+}
+.mt-pixels [data-cor="Pendente"] {
+  background: #eef2fa;
+  border: 2px dashed #788bad;
+}
+.mt-par {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid #bac9df;
+  padding-block: 6px;
+}
+@container (max-width: 350px) {
+  .mt-sinais strong {
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .mt-sinais strong svg {
+    width: 16px;
+    height: 16px;
+  }
+  .mt-sinais > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

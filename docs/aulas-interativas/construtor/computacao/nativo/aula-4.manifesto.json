@@ -83,7 +83,7 @@
                   "cena": "ou",
                   "historia": "A regra do alerta é diferente. Ele toca se há vento OU se NÃO há luz. Não ter luz significa estar no escuro. O ou aceita uma das condições e também as duas juntas. Verifique cada cenário antes de decidir.",
                   "titulo": "Alerta para a equipe",
-                  "quadro": "Teste as três combinações.",
+                  "quadro": "Compare os quatro casos de vento e luz.",
                   "grupos": [
                     {
                       "nome": "Vento e luz",
@@ -96,13 +96,17 @@
                     {
                       "nome": "Vento e escuro",
                       "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Sem vento e no escuro",
+                      "opcoes": ["Silêncio", "Alerta"]
                     }
                   ]
                 },
                 "solution": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "ou",
-                  "planos": [[1, 0, 1]],
+                  "planos": [[1, 0, 1, 1]],
                   "ajuste": "O vento basta para ativar o alerta, mesmo de dia.",
                   "tente": "Reveja a linha marcada. Com vento ou no escuro, o alerta toca.",
                   "explanation": "O alerta ficou quieto só quando havia luz e não havia vento."
