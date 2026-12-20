@@ -1,4 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type {
@@ -7,6 +10,10 @@ import type {
   ActivityAssessmentReport,
   AssessmentShareLinkCreated,
 } from '@sistemazero/core/activity-learning'
+import {
+  ActivityManifestSchema,
+  materializeActivityManifestContent,
+} from '@sistemazero/core/activity-manifests'
 import type { ResumoDoSimulado } from '../../src/components/activity-library/explorador-simulado/api-do-realizador'
 import { simuladoDoRealizadorDeTeste, tentativaDoSimulado } from '../support/simulado-falso'
 
@@ -309,6 +316,52 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   expect(p.tem('Onde isso aparece:')).toBe(true)
   expect(p.tem('passa a ser mais que o dobro')).toBe(true)
   expect(p.tem('A regra dos 72')).toBe(true)
+})
+
+test('Educação Financeira usa a consulta da área e reserva a correção para depois da entrega', async () => {
+  const manifesto = ActivityManifestSchema.parse(
+    JSON.parse(
+      readFileSync(
+        resolve(
+          import.meta.dir,
+          '../../../../docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avaliacao-parte-01.biblioteca.json',
+        ),
+        'utf8',
+      ),
+    ),
+  )
+  if (manifesto.kind !== 'library' || !manifesto.activities[0]) throw new Error('Sem o simulado')
+  const publicacao = materializeActivityManifestContent(manifesto.activities[0].content, randomUUID)
+  const passo = publicacao.variants[0]?.steps[0]?.workspace
+  if (passo?.kind !== 'interactive' || passo.interaction.kind !== 'choice') {
+    throw new Error('Primeira questão sem alternativas')
+  }
+  const { answerId, explanation } = passo.interaction.solution
+  const tentativa = tentativaDoSimulado(publicacao)
+  const p = await montar(tentativa.view(), tentativa.api)
+  await p.tocar('Começar o simulado')
+  expect(p.tem('renda que talvez não entre')).toBe(true)
+  expect(p.tem(explanation)).toBe(false)
+  await p.tocar('Ler em partes')
+  expect(p.tem('O que pede')).toBe(true)
+  await p.tocar('Ver a figura')
+  await p.tocar('Calculadora e consulta')
+  expect(p.tem('Poder de compra')).toBe(true)
+  expect(p.tem('Triângulo retângulo')).toBe(false)
+
+  const entregue = tentativaDoSimulado(publicacao, { respostas: [answerId] })
+  let buscouQuestaoAberta = false
+  const resultado = await montar(entregue.view(), entregue.api, {
+    questaoAberta: async () => {
+      buscouQuestaoAberta = true
+      return '/bibliotecas/atividade/aberta'
+    },
+  })
+  expect(resultado.tem('Acertou 1 de 20')).toBe(true)
+  expect(buscouQuestaoAberta).toBe(false)
+  await resultado.tocar('Ver a correção')
+  await resultado.tocar('Anterior')
+  expect(resultado.tem(explanation)).toBe(true)
 })
 
 test('quem vê o seu resumo: gerar o link com a rede caída volta e avisa; gerar, ver a validade e desfazer', async () => {

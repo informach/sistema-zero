@@ -19,6 +19,7 @@ def prepare():
     for name in ['autoria','apostilas','documentos','pdf','avaliacoes','treinamento','cursos','pesquisa','planejamento-bibliotecas','audio-zappy','experiencias','ilustracoes']:(BASE/name).mkdir(exist_ok=True)
     for name in ['design-repositorio.json','contratos-didaticos.json']:copy(COMMON/'_producao'/name,BASE/'autoria'/name)
     for f in Path(__file__).parent.glob('*.py'):copy(f,BASE/'autoria'/f.name)
+    copy(Path(__file__).with_name('simulados-conceitos.txt'), BASE/'autoria/simulados-conceitos.txt')
     for f in (COMMON/'_producao/fontes').glob('*'):copy(f,BASE/'autoria/fontes'/f.name)
     for name in ['ilustracoes','pesquisa','planejamento-bibliotecas','experiencias']:
         for f in (COMMON/name).glob('*'):copy(f,BASE/name/f.name)
@@ -39,7 +40,7 @@ def prepare():
     for ext in ['json','md','html']:copy(TARGETS['faisca']/'avaliacao'/('desafio-final.'+ext),BASE/'avaliacoes'/('faisca-desafio.'+ext))
     copy(TARGETS['realizador']/'avaliacao/configuracao.json',BASE/'avaliacoes/encaminhamento-realizador.json')
     save(BASE/'autoria/cursos-compilados.json',courses[:7]);save(BASE/'autoria/cursos-realizador-papeis.json',courses[7:])
-    save(BASE/'avaliacoes/catalogo-reservado.json',[json.loads((BASE/'avaliacoes'/(b+'.json')).read_text(encoding='utf-8')) for b in ['explorador','construtor','inventor','arquiteto','visionario']])
+    save(BASE/'avaliacoes/catalogo-reservado.json',[json.loads((BASE/'avaliacoes'/(b+'.json')).read_text(encoding='utf-8')) for b in ['explorador','construtor','inventor','arquiteto','visionario','realizador']])
     banks=[json.loads((BASE/'treinamento'/b/(tier+'.json')).read_text(encoding='utf-8')) for b in list(TARGETS)[:7] for tier in ['basico','intermediario','avancado']]
     save(BASE/'treinamento/catalogo.json',banks)
     counts={b:{tier:sum(len(a['questions']) for lib in banks if lib['ageBand']==b and lib['difficultyWithinBand']==tier for a in lib['activities']) for tier in ['basico','intermediario','avancado']} for b in list(TARGETS)[:7]}

@@ -8,6 +8,8 @@ As aulas serão todas em vídeo. Os arquivos `.roteiro.md` e `.elevenlabs.txt` t
 
 As 21 bibliotecas de autoria dos sete perfis de aluno contêm 1.524 questões e passos escritos, com soluções em arquivos separados. Os dois papéis adultos têm outros 72 estudos de caso. As 120 atividades experimentais especificadas têm 240 casos e seis motores funcionais numa prévia local. O catálogo nativo inclui seis avaliações e o desafio da Faísca. OLITEF aparece na referência interna; o nome amigável é Educação financeira.
 
+Os seis simulados autorais preparam para a OLITEF nos macrotemas Educação Financeira Básica, Renda Fixa e Renda Variável. Explorador e Construtor têm 15 questões por faixa. Inventor, Arquiteto, Visionário e Realizador têm 20. O Realizador tem uma prova própria sobre decisões da vida adulta. A Faísca encerra com seis situações de compreensão, com mediação e sem nota. A participação oficial segue o regulamento e a confirmação da escola.
+
 O portal reúne os arquivos para consulta e produção da equipe. O [recibo de 13/12/2026](revisao/RECIBO-STAGING.md) documenta o lote daquela data. Para homologar outras revisões, confira os [manifestos vigentes](_producao/catalogo-nativo.json), o [procedimento de publicação](_producao/REPRODUCAO.md) e a [conferência por faixa de 19/12](../../qa/2026-12-19-catalogos-kids-familia.md). As gravações, a edição, a escuta e o ensaio com estudantes continuam pendentes.
 
 Os Anos Iniciais incluem a estrutura e os macrotemas confirmados de 2027; o detalhamento dos microtemas é uma adaptação pedagógica, pois não foi localizado um caderno oficial público específico na consulta registrada. O objetivo de domínio completo orienta o treino, sem garantia de pontuação na prova.

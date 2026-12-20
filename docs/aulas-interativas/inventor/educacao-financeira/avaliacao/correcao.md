@@ -1,82 +1,123 @@
-# Respostas comentadas • simulado
-Perfil: inventor. Conteúdo de mediação, separado da tentativa.
+# Respostas comentadas
 
-## Questão1 • C
-Unidade de conta, além de facilitar pagamentos.
-Uma unidade comum permite expressar e comparar valores.
+Faixa Inventor. Use depois da tentativa.
 
-## Questão2 • C
-Seguradora e corretora de valores, respectivamente.
-Os serviços são diferentes; é necessário reconhecer a função institucional.
+## Questão 1 • D
 
-## Questão3 • E
-R$ 160,00
-Saídas de 590; saldo de 750−590=160.
+Como compromisso com a data e o valor da fatura.
 
-## Questão4 • C
-Utilidade, custo completo e efeito sobre os outros compromissos.
-O anúncio não demonstra adequação ao orçamento ou ao objetivo.
+Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.
 
-## Questão5 • E
-A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
-Identifique as variáveis antes de relacionar efeitos.
+## Questão 2 • C
 
-## Questão6 • D
-R$ 120,00
-Um quarto de 160 é 40. Preço final 160−40=120.
+Usar o rendimento líquido e a inflação do mesmo período.
 
-## Questão7 • D
-R$ 242,00
-200 × 1,10 × 1,10=242. O segundo acréscimo usa o saldo 220.
+A comparação de poder de compra usa grandezas do mesmo período e considera os custos.
 
-## Questão8 • C
-Não; o indicador não mostra sozinho a distribuição.
-Produção agregada e distribuição são informações diferentes.
+## Questão 3 • D
 
-## Questão9 • B
-R$ 140,00
-O saldo é 60+240=300. A nova meta é 440. Faltam 140.
+R$ 205,00
 
-## Questão10 • B
-R$ 60,00
-As despesas são 630, sobra 270. Meta e compra somam 330; faltam 60.
+O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.
 
-## Questão11 • D
-A regra de remuneração, mas não necessariamente o valor nominal futuro.
-Conhecer a regra não é conhecer o valor que a referência ainda terá.
+## Questão 4 • A
 
-## Questão12 • B
-A restrição de liquidez diante do prazo necessário.
-O prazo de acesso não atende à necessidade.
+R$ 66,00
 
-## Questão13 • C
-Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.
+Multiplique cada parcela de R$ 22,00 por 3.
 
-## Questão14 • A
-Não; o produto não recebe essa cobertura por causa do canal de venda.
-A elegibilidade depende de produto, emissor e regras, não do aplicativo.
+## Questão 5 • B
 
-## Questão15 • E
-Debêntures e ações, respectivamente.
-Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.
+10%
 
-## Questão16 • E
-Confundir liquidez com o momento e a regra de crédito de rendimento.
-A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.
+A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.
 
-## Questão17 • D
-Colocar rendimentos e inflação no mesmo período de comparação.
-A comparação de poder de compra exige uma base temporal consistente.
+## Questão 6 • C
 
-## Questão18 • E
-A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
-As fontes de risco e as proteções devem ser analisadas separadamente.
+R$ 75,00
 
-## Questão19 • B
-ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
-A classificação depende da estrutura e dos ativos; não garante rendimento fixo.
+Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.
 
-## Questão20 • B
-R$ 3,00
-76+7−80=3. Considerar só a venda deixaria a distribuição de fora.
+## Questão 7 • D
+
+R$ 302,50
+
+Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.
+
+## Questão 8 • C
+
+R$ 10,00
+
+Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.
+
+## Questão 9 • A
+
+R$ 20,00
+
+O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.
+
+## Questão 10 • E
+
+R$ 225,00
+
+A redução é de R$ 25,00. Subtraia do preço original.
+
+## Questão 11 • B
+
+A regra de cálculo, que será aplicada à taxa do período.
+
+O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.
+
+## Questão 12 • A
+
+O dinheiro precisa estar disponível antes do vencimento da despesa.
+
+O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
+
+## Questão 13 • E
+
+O Banco A.
+
+O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
+
+## Questão 14 • E
+
+A empresa emissora da debênture.
+
+Distribuir o investimento e emitir a dívida são papéis diferentes.
+
+## Questão 15 • B
+
+A venda pelo banco não torna a debênture elegível à garantia ordinária.
+
+O local de contratação não muda o tipo do produto nem suas regras de cobertura.
+
+## Questão 16 • A
+
+A regra de aniversário e o menor saldo do período.
+
+Ter acesso ao dinheiro e receber o rendimento são condições diferentes.
+
+## Questão 17 • B
+
+Quem se compromete a pagar e o que pode acontecer se não pagar?
+
+Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+
+## Questão 18 • B
+
+Ler o tipo de produto e as condições de cobertura.
+
+A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.
+
+## Questão 19 • B
+
+O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
+
+O índice orienta a estratégia. O valor da cota e o resultado podem variar.
+
+## Questão 20 • E
+
+Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
+
+Distribuições variáveis e oscilação das cotas fazem parte do risco.

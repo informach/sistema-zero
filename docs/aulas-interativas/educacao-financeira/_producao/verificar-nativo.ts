@@ -1,5 +1,6 @@
 /** Conferência independente pelos contratos e avaliadores reais do servidor. */
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { initialArquitetoPlay } from '../../../../packages/core/src/activity-games/arquiteto-financas'
@@ -12,20 +13,155 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../packages/core/src/activity-manifests'
+import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../../packages/core/src/age-bands'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
-
 import { isFaiscaGameActivityCompleta } from '../../../../packages/core/src/learning/faisca-game-server'
+import { lerSimulado } from '../../../../packages/member-shell/src/components/activity-library/explorador-simulado/modelo'
 
 const root = resolve(import.meta.dir, '../../../..')
 const json = (path: string): unknown => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 type Catalog = {
   courses: { lessons: string[] }[]
-  libraries: { slug: string; activities: number; files: string[] }[]
-  tracks: unknown[]
+  libraries: { profile: string; tier: string; slug: string; activities: number; files: string[] }[]
+  tracks: { profile: string; ageBand: string; items: { kind: string; slug: string }[] }[]
 }
 const catalog = json(
   'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json',
 ) as Catalog
+type EditorialAssessment = {
+  ageBand: string
+  version: number
+  notFormalExam?: boolean
+  key?: string
+  durationMinutes?: number
+  maximumPoints?: number
+  questions: {
+    key: string
+    prompt: string
+    options: string[]
+    correctAnswer: string
+    explanation: string
+    points?: number
+  }[]
+}
+
+const assessmentSizes = {
+  faisca: 6,
+  explorador: 15,
+  construtor: 15,
+  inventor: 20,
+  arquiteto: 20,
+  visionario: 20,
+  realizador: 20,
+} as const
+const assessmentLibraries = catalog.libraries.filter(
+  ({ tier }) => tier === 'avaliacao' || tier === 'desafio',
+)
+assert.deepEqual(
+  assessmentLibraries.map(({ profile }) => profile).sort(),
+  Object.keys(assessmentSizes).sort(),
+)
+const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
+  const band = AgeBandSchema.parse(profile)
+  const young = band === 'faisca'
+  assert.equal(files.length, 1, slug)
+  const track = catalog.tracks.find((track) => track.profile === band)
+  assert.equal(track?.ageBand, band)
+  assert.deepEqual(track?.items.at(-1), { kind: 'library', slug })
+  const folder = `docs/aulas-interativas/${band}/educacao-financeira/avaliacao/`
+  const editorialPath = folder + (young ? 'desafio-final.json' : 'simulado.json')
+  const source = json(editorialPath) as EditorialAssessment
+  const path = files[0]!
+  const manifest = ActivityManifestSchema.parse(json(path))
+  assert(manifest.kind === 'library')
+  assert.equal(manifest.contentVersion, 3)
+  assert.equal(manifest.activities.length, 1)
+  const entry = manifest.activities[0]!
+  assert.equal(entry.key, slug)
+  assert.equal(entry.contentVersion, 3)
+  assert.equal(source.version, 2)
+  assert.equal(source.ageBand, band)
+  assert.equal(source.questions.length, assessmentSizes[band])
+  assert.equal(new Set(source.questions.map(({ key }) => key)).size, source.questions.length)
+  const { record } = entry.content
+  const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
+  assert.equal(record.ageBand, band)
+  assert.deepEqual(record.suggestedAges, maxAge === null ? null : { from: minAge, to: maxAge })
+  if (young) {
+    assert(source.notFormalExam)
+    assert(!Object.hasOwn(source, 'durationMinutes'))
+  } else {
+    assert.equal(
+      source.maximumPoints,
+      source.questions.reduce((total, q) => total + q.points!, 0),
+    )
+  }
+  if (band === 'realizador') {
+    const route = json(`${folder}configuracao.json`) as {
+      finalAssessment: string
+      requiresSchoolYearSelection: boolean
+    }
+    assert.equal(route.finalAssessment, source.key)
+    assert.equal(route.requiresSchoolYearSelection, false)
+  }
+  let sequence = 0
+  const content = materializeActivityManifestContent(entry.content, () => {
+    sequence++
+    return `00000000-0000-4000-8000-${sequence.toString(16).padStart(12, '0')}`
+  })
+  assert.equal(content.variants.length, 2)
+  for (const variant of content.variants) {
+    assert.equal(variant.interactionPolicy?.mode, young ? 'practice' : 'assessment')
+    assert.equal(variant.steps.length, source.questions.length)
+    if (!young) assert.equal(variant.estimatedMinutes, source.durationMinutes)
+    const learner = toLearnerActivityContent(content, variant.id)
+    assert(learner)
+    if (!young) {
+      // É o mesmo leitor que dá entrada às seis telas de prova dos perfis do Kids.
+      const exam = lerSimulado(learner)
+      assert.equal(exam?.questoes.length, source.questions.length)
+      assert(exam?.questoes.every(({ alternativas }) => alternativas.length === 5))
+    }
+    for (const [i, step] of variant.steps.entries()) {
+      const question = source.questions[i]!
+      const definition = step.workspace?.kind === 'interactive' && step.workspace.interaction
+      assert(definition && definition.kind === 'choice')
+      assert.equal(definition.prompt, question.prompt)
+      assert.equal(definition.solution.explanation, question.explanation)
+      assert.deepEqual(
+        definition.config.choices.filter(({ id }) => id !== 'blank').map(({ label }) => label),
+        question.options,
+      )
+      assert.equal(
+        definition.config.choices.some(({ id }) => id === 'blank'),
+        !young,
+      )
+      const correct = definition.config.choices.find(
+        ({ id }) => id === definition.solution.answerId,
+      )
+      assert.equal(correct?.label, question.correctAnswer)
+      assert.equal(step.learning?.sourceItemId, question.key)
+      if (!young) {
+        assert(step.learning?.problemFamilyKey?.startsWith(`simulado-${band}:educacao-financeira:`))
+      }
+      const projected = toLearnerActivityInteraction(definition)
+      assert(!Object.hasOwn(projected, 'solution'))
+      assert(!Object.hasOwn(projected, 'feedbackByChoiceId'))
+    }
+  }
+  return {
+    band,
+    kind: young ? 'desafio' : 'simulado',
+    questions: source.questions.length,
+    files: [editorialPath, path].map((file) => ({
+      file,
+      sha256: createHash('sha256')
+        .update(readFileSync(resolve(root, file)))
+        .digest('hex'),
+    })),
+  }
+})
+
 let manifests = 0
 let activities = 0
 let steps = 0
@@ -314,6 +450,7 @@ const report = {
   activities,
   steps,
   closedChecks,
+  assessments: assessmentReport,
   errors: [],
   limits: [
     'Não valida compreensão com estudantes.',

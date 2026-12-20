@@ -1,0 +1,344 @@
+{
+  "key": "olitef-realizador-simulado-autoral",
+  "publicName": "Simulado de educação financeira",
+  "internalLevel": "Percurso adulto",
+  "ageBand": "realizador",
+  "state": "autoria-local-nao-publicada",
+  "version": 2,
+  "durationMinutes": 100,
+  "questions": [
+    {
+      "prompt": "No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
+      "options": [
+        "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
+        "Contar como recebido todo orçamento enviado a clientes.",
+        "Somar o limite do cartão à renda mensal.",
+        "Assumir que o melhor mês vai se repetir.",
+        "Comprar tudo parcelado para neutralizar a variação."
+      ],
+      "correctAnswer": "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
+      "explanation": "Separar dinheiro recebido de valores esperados ajuda a ajustar compromissos quando a renda oscila.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q01",
+      "family": "avaliacao-reservada-realizador-v2-1",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+      "options": [
+        "A imagem do comprovante, mesmo sem entrada registrada.",
+        "O limite de crédito disponível para você.",
+        "O nome do banco escrito no comprovante.",
+        "O valor digitado pelo comprador no aplicativo dele.",
+        "A entrada registrada no extrato da sua conta."
+      ],
+      "correctAnswer": "A entrada registrada no extrato da sua conta.",
+      "explanation": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q02",
+      "family": "avaliacao-reservada-realizador-v2-2",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
+      "options": ["R$ 800,00", "R$ 570,00", "R$ 115,00", "R$ 685,00", "R$ 915,00"],
+      "correctAnswer": "R$ 685,00",
+      "explanation": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q03",
+      "family": "avaliacao-reservada-realizador-v2-3",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
+      "options": ["R$ 168,00", "R$ 166,00", "R$ 160,00", "R$ 28,00", "R$ 162,00"],
+      "correctAnswer": "R$ 168,00",
+      "explanation": "Multiplique cada parcela de R$ 28,00 por 6.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q04",
+      "family": "avaliacao-reservada-realizador-v2-4",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais. Qual foi o aumento percentual dessa cesta?",
+      "options": ["12,5%", "30%", "25%", "24%", "50%"],
+      "correctAnswer": "25%",
+      "explanation": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q05",
+      "family": "avaliacao-reservada-realizador-v2-5",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos. Qual é só o total de juros?",
+      "options": ["R$ 1.200,00", "R$ 2.000,00", "R$ 0,00", "R$ 200,00", "R$ 1.000,00"],
+      "correctAnswer": "R$ 1.200,00",
+      "explanation": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q06",
+      "family": "avaliacao-reservada-realizador-v2-6",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
+      "options": ["R$ 800,00", "R$ 1.000,00", "R$ 1.250,00", "R$ 1.200,00", "R$ 1.450,00"],
+      "correctAnswer": "R$ 1.250,00",
+      "explanation": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q07",
+      "family": "avaliacao-reservada-realizador-v2-7",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma pessoa recebe R$ 3.200 líquidos no mês. Aluguel e contas somam R$ 1.460, comida e transporte somam R$ 920 e a reserva planejada é de R$ 400. Quanto fica livre depois das três separações?",
+      "options": ["R$ 400,00", "R$ 420,00", "R$ 1.340,00", "R$ 1.740,00", "R$ 820,00"],
+      "correctAnswer": "R$ 420,00",
+      "explanation": "Some 1.460 + 920 + 400 = 2.780. Subtraia do rendimento de 3.200 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q08",
+      "family": "avaliacao-reservada-realizador-v2-8",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 360 e duas parcelas de R$ 350. Quanto a mais custa parcelar, considerando só esses pagamentos?",
+      "options": ["R$ 10,00", "R$ 70,00", "R$ 60,00", "R$ 700,00", "R$ 360,00"],
+      "correctAnswer": "R$ 70,00",
+      "explanation": "O parcelamento soma 360 + 350 + 350 = 1.060 reais. A diferença é de 70 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q09",
+      "family": "avaliacao-reservada-realizador-v2-9",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período. Qual é seu valor presente?",
+      "options": ["R$ 800,00", "R$ 200,00", "R$ 1.000,00", "R$ 1.200,00", "R$ 600,00"],
+      "correctAnswer": "R$ 800,00",
+      "explanation": "Divida R$ 1.000,00 pelo fator correspondente a 100% + 25%.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q10",
+      "family": "avaliacao-reservada-realizador-v2-10",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
+      "options": [
+        "Somente a duração em meses.",
+        "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.",
+        "O último valor do CDI como se fosse o valor garantido para o próximo ano.",
+        "A taxa com o custo somado ao rendimento.",
+        "Só o maior percentual destacado."
+      ],
+      "correctAnswer": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.",
+      "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q11",
+      "family": "avaliacao-reservada-realizador-v2-11",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
+      "options": [
+        "Se o investimento de seis meses é anunciado com taxa maior.",
+        "Se o nome da segunda aplicação parece mais seguro.",
+        "Se a aplicação cobra uma taxa mensal.",
+        "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
+        "Se o anúncio menciona “reserva” em alguma parte."
+      ],
+      "correctAnswer": "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
+      "explanation": "O recurso precisa estar disponível quando a despesa vence. A data de resgate é uma condição diferente da taxa.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q12",
+      "family": "avaliacao-reservada-realizador-v2-12",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
+      "options": [
+        "Toda oscilação de preço passa a ser coberta pelo FGC.",
+        "A dificuldade dessa empresa para honrar seus compromissos.",
+        "O único risco é perder o acesso ao celular.",
+        "O risco desaparece porque os nomes são diferentes.",
+        "O risco depende apenas da tela usada para comprar."
+      ],
+      "correctAnswer": "A dificuldade dessa empresa para honrar seus compromissos.",
+      "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q13",
+      "family": "avaliacao-reservada-realizador-v2-13",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
+      "options": [
+        "Os limites e critérios aplicáveis ao conjunto do conglomerado.",
+        "A quantidade de aplicativos que oferecem os CDBs.",
+        "Se há ações do grupo na bolsa.",
+        "O limite de cada oferta como se os bancos fossem sempre independentes.",
+        "Só o percentual do CDI."
+      ],
+      "correctAnswer": "Os limites e critérios aplicáveis ao conjunto do conglomerado.",
+      "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q14",
+      "family": "avaliacao-reservada-realizador-v2-14",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
+      "options": [
+        "Só o dinheiro originalmente aplicado.",
+        "O preço de venda naquele dia e os custos da operação.",
+        "A taxa da compra como se ainda fosse o preço de saída.",
+        "A nota de crédito como se fixasse qualquer preço de venda.",
+        "Só o valor prometido para o vencimento."
+      ],
+      "correctAnswer": "O preço de venda naquele dia e os custos da operação.",
+      "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q15",
+      "family": "avaliacao-reservada-realizador-v2-15",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
+      "options": [
+        "A palavra “educação” no nome do produto.",
+        "A idade dos participantes, mesmo se não mudar o fluxo.",
+        "As datas das despesas e das entradas previstas, mês a mês.",
+        "O total das mensalidades dividido pelo número de investimentos.",
+        "A soma de todas as entradas, sem considerar as datas."
+      ],
+      "correctAnswer": "As datas das despesas e das entradas previstas, mês a mês.",
+      "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q16",
+      "family": "avaliacao-reservada-realizador-v2-16",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
+      "options": [
+        "O rendimento antes de qualquer desconto.",
+        "O valor maior que aparece no anúncio.",
+        "O valor recebido após descontar as taxas e os impostos aplicáveis.",
+        "A quantidade de cobranças, sem olhar os valores.",
+        "O valor do imposto somado ao retorno bruto."
+      ],
+      "correctAnswer": "O valor recebido após descontar as taxas e os impostos aplicáveis.",
+      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q17",
+      "family": "avaliacao-reservada-realizador-v2-17",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+      "options": [
+        "Toda queda de preço prova que o emissor deixou de pagar.",
+        "O prazo contratado deixa de existir para todos.",
+        "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.",
+        "Uma venda antecipada garante o valor previsto para o vencimento.",
+        "A venda muda quem emitiu o título."
+      ],
+      "correctAnswer": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.",
+      "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q18",
+      "family": "avaliacao-reservada-realizador-v2-18",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
+      "options": [
+        "O índice pagará a diferença se alguma ação cair.",
+        "A carteira necessariamente subiu o mesmo percentual.",
+        "Precisa conferir as ações da carteira, pois o índice mede outra composição.",
+        "Toda ação brasileira subiu naquele período.",
+        "As ações passaram a ter retorno fixo."
+      ],
+      "correctAnswer": "Precisa conferir as ações da carteira, pois o índice mede outra composição.",
+      "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q19",
+      "family": "avaliacao-reservada-realizador-v2-19",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
+      "options": [
+        "Só o preço da ação no dia da compra.",
+        "Só a distribuição, pois ela compensa qualquer queda.",
+        "Só a venda, pois a distribuição não faz parte do investimento.",
+        "A alta de um índice que não contém a ação.",
+        "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
+      ],
+      "correctAnswer": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.",
+      "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v2-q20",
+      "family": "avaliacao-reservada-realizador-v2-20",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    }
+  ],
+  "maximumPoints": 74
+}

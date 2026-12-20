@@ -101,6 +101,7 @@ import {
   tituloDaAberturaDoRealizador,
 } from './modelo-realizador'
 import {
+  CONSULTA_DE_EDUCACAO_FINANCEIRA,
   CRITERIOS_DO_VISIONARIO,
   escoposDoDia,
   estimativaNaCorrecao,
@@ -523,6 +524,7 @@ export function PlayerDoArquiteto({
     () => (realizador ? simuladoSemQuebra(simuladoDoConteudo) : simuladoDoConteudo),
     [realizador, simuladoDoConteudo],
   )
+  const educacaoFinanceira = simulado.titulo === 'Simulado de educação financeira'
   const olimpica = realizador && ehProvaOlimpica(simulado)
   const [ref, retrato] = useRetrato(LARGURA_ARQUITETO)
   const unidades = useMemo(() => unidadesDaProva(simulado), [simulado])
@@ -600,7 +602,7 @@ export function PlayerDoArquiteto({
   /** Realizador: onde abre a questão aberta (lido uma vez, no resultado). */
   const [questaoAberta, setQuestaoAberta] = useState<string | null>(null)
   const questaoAbertaRef = useRef(questaoAbertaDe)
-  questaoAbertaRef.current = questaoAbertaDe
+  questaoAbertaRef.current = educacaoFinanceira ? undefined : questaoAbertaDe
   const pediuQuestaoAberta = useRef(false)
   useEffect(() => {
     const ler = questaoAbertaRef.current
@@ -1759,6 +1761,7 @@ export function PlayerDoArquiteto({
       }
       onFechar={alternarConsulta}
       {...doRealizador}
+      {...(educacaoFinanceira ? { cartoes: CONSULTA_DE_EDUCACAO_FINANCEIRA } : {})}
     />
   ) : null
   return (

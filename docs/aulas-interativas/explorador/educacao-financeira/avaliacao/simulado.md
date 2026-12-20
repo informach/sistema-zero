@@ -1,123 +1,153 @@
-# Simulado de educação financeira
-Perfil de apresentação: explorador. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Explorador
 
-## Questão1
-Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?
-- A. Criar qualquer produto desejado.
-- B. Receber um valor e usá-lo para comprar o que precisa.
-- C. Fazer todos desejarem o mesmo objeto.
-- D. Garantir que todos os preços serão iguais.
-- E. Impedir qualquer comparação de preços.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?
-- A. O saldo passou a 11 reais.
-- B. A transferência foi um rendimento.
-- C. O Pix criou mais 7 reais na conta de quem pagou.
-- D. O saldo continua 18 porque foi pagamento digital.
-- E. O saldo passou a 25 reais.
+## Questão 1
 
-## Questão3
-A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?
-- A. R$ 24,00
+Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
+
+- A. Fazer todas as bancas cobrarem o mesmo valor.
+- B. Obrigar a outra banca a aceitar o objeto.
+- C. Criar dinheiro ao trocar de banca.
+- D. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+- E. Pegar o que precisa sem combinar o pagamento.
+
+## Questão 2
+
+Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
+
+- A. Só o limite de crédito.
+- B. Só a mensagem enviada pelo vendedor.
+- C. A lista de contatos do celular.
+- D. O valor na etiqueta do produto.
+- E. O extrato da própria conta.
+
+## Questão 3
+
+Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?
+
+- A. R$ 17,00
 - B. R$ 14,00
-- C. R$ 10,00
-- D. R$ 19,00
-- E. R$ 38,00
+- C. R$ 23,00
+- D. R$ 9,00
+- E. R$ 15,00
 
-## Questão4
-A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?
-- A. Seu poder de compra aumentou.
-- B. Ela já não consegue comprar a mesma cesta inteira.
-- C. Todos os preços da economia aumentaram exatamente igual.
-- D. O preço da cesta diminuiu.
-- E. O dinheiro disponível passou a 25 automaticamente.
+## Questão 4
 
-## Questão5
-Dois itens iguais custam 18 reais juntos na loja A. Na loja B, uma unidade custa 10 reais. Comprando os dois de que precisa, quantos reais a personagem economiza em A?
-- A. R$ 9,00
-- B. R$ 18,00
-- C. R$ 1,00
-- D. R$ 2,00
-- E. R$ 10,00
+Dedé precisa de 3 cadernos iguais. O pacote com essa quantidade sai por 12 reais. Um caderno avulso custa 5 reais. Quanto o pacote economiza?
 
-## Questão6
-Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?
-- A. O segundo acréscimo foi necessariamente um depósito de 11.
-- B. O segundo acréscimo foi calculado sobre 110.
-- C. Todo saldo acima de 100 precisa resultar de um presente.
-- D. Não houve nenhum acréscimo.
-- E. A base continuou 100 e o acréscimo foi sempre 10.
+- A. R$ 1,00
+- B. R$ 4,00
+- C. R$ 3,00
+- D. R$ 5,00
+- E. R$ 12,00
 
-## Questão7
-Há 30 reais. Um compromisso já usa 12. Uma nova compra custa 20. Quanto falta para cumprir os dois sem nova entrada?
-- A. R$ 10,00
-- B. R$ 8,00
-- C. R$ 2,00
-- D. R$ 18,00
-- E. R$ 0,00
+## Questão 5
 
-## Questão8
-A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?
-- A. 4 rodadas
-- B. 7 rodadas
-- C. 6 rodadas
-- D. 5 rodadas
-- E. 3 rodadas
+Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?
 
-## Questão9
-Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?
-- A. Sim; não é necessário saber quem deve pagar.
-- B. Sim; qualquer regra significa ganho sem risco.
-- C. Não; conhecer a regra não elimina todos os riscos.
-- D. Sim; renda fixa significa preço que nunca muda.
-- E. Sim; qualquer prazo atende a qualquer objetivo.
+- A. R$ 20,00
+- B. R$ 13,00
+- C. R$ 17,00
+- D. R$ 14,00
+- E. R$ 3,00
 
-## Questão10
-Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?
-- A. O índice de inflação.
-- B. A personagem que já emprestou.
+## Questão 6
+
+Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
+
+- A. Abrir o link para ver se aparece um logotipo.
+- B. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+- C. Enviar o código e depois apagar a mensagem.
+- D. Mandar só metade do código.
+- E. Responder com o código, mas sem o nome.
+
+## Questão 7
+
+Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?
+
+- A. 5 semanas
+- B. 12 semanas
+- C. 3 semanas
+- D. 4 semanas
+- E. 7 semanas
+
+## Questão 8
+
+Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais. Quanto sobra ao fazer as duas coisas?
+
+- A. R$ 0,00
+- B. R$ 2,00
+- C. R$ 6,00
+- D. R$ 15,00
+- E. R$ 1,00
+
+## Questão 9
+
+Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+
+- A. A loja onde a pessoa faz compras.
+- B. Quem comprou o título.
+- C. O governo federal, por meio do Tesouro Nacional.
+- D. As outras pessoas da turma.
+- E. O índice de preços.
+
+## Questão 10
+
+Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+
+- A. A loja na qual se usará o dinheiro.
+- B. O índice de inflação.
 - C. O Tesouro Nacional.
-- D. O brinquedo que será comprado.
-- E. O saldo do cartão.
+- D. Quem fez a aplicação.
+- E. O Banco A.
 
-## Questão11
-Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?
-- A. Os dois são sempre ações.
-- B. CDB: governo; debênture: conta de energia.
-- C. CDB: ação; debênture: saldo.
-- D. CDB: banco; debênture: empresa emissora.
-- E. CDB: índice; debênture: brinquedo.
+## Questão 11
 
-## Questão12
-O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?
-- A. As duas, independentemente do prazo.
-- B. Nenhuma decisão precisa considerar a data de uso.
-- C. B, porque uma taxa maior substitui o acesso.
-- D. A, porque o prazo de acesso é compatível.
-- E. B, porque 90 é um número maior.
+Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
 
-## Questão13
-Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?
-- A. Apenas o nome mais curto.
-- B. Produto, emissor e regras de cobertura.
-- C. Nada; a proteção é sempre igual.
-- D. Somente a maior taxa anunciada.
-- E. Apenas a cor do aplicativo.
+- A. O nome de quem desenhou o tabuleiro.
+- B. Qual número aparece primeiro no cartão.
+- C. Em que dia as fichas poderão ser retiradas.
+- D. Qual é a banca mais visitada.
+- E. A cor do cartão.
 
-## Questão14
-O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?
-- A. A trajetória passada garante a seguinte.
-- B. O valor da participação pode variar para mais ou para menos.
-- C. Uma participação sempre paga juro fixo.
-- D. Toda participação só aumenta.
-- E. A primeira trajetória é impossível por ter diminuído.
+## Questão 12
 
-## Questão15
-Qual par distingue instituição e indicador do mercado de ações brasileiro?
-- A. B 3: inflação; Ibovespa: banco.
-- B. B 3: cartão; Ibovespa: limite.
-- C. B 3: instituição; Ibovespa: índice.
-- D. Os dois são nomes da taxa básica de juros.
-- E. B 3: produto de limpeza; Ibovespa: moeda.
+Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+
+- A. Será que toda aplicação paga a mesma coisa?
+- B. Qual é o tamanho da letra do anúncio?
+- C. A taxa maior faz o dinheiro aparecer antes?
+- D. Quem se compromete a pagar e o que pode acontecer se não pagar?
+- E. O nome do produto garante o pagamento?
+
+## Questão 13
+
+Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+
+- A. Contar quantos botões há na página.
+- B. Olhar a ordem em que os produtos aparecem.
+- C. Escolher pelo desenho da tela.
+- D. Usar a taxa como se fosse a garantia.
+- E. Ler o tipo de produto e as condições de cobertura.
+
+## Questão 14
+
+Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+
+- A. Um empréstimo ao governo federal.
+- B. Uma pequena participação na empresa.
+- C. Um saldo em dinheiro igual ao lucro da empresa.
+- D. Uma promessa de receber o mesmo valor todo mês.
+- E. Um preço garantido para revenda.
+
+## Questão 15
+
+Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+
+- A. Os dois são taxas de juros de uma mesma conta.
+- B. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+- C. Os dois são depósitos cobertos da mesma forma.
+- D. A B3 é um índice. O Ibovespa é um banco.
+- E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.

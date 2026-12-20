@@ -1,123 +1,153 @@
-# Simulado de educação financeira
-Perfil de apresentação: construtor. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Construtor
 
-## Questão1
-Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?
-- A. Garantir que todos os preços serão iguais.
-- B. Impedir qualquer comparação de preços.
-- C. Receber um valor e usá-lo para comprar o que precisa.
-- D. Fazer todos desejarem o mesmo objeto.
-- E. Criar qualquer produto desejado.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?
-- A. O saldo continua 18 porque foi pagamento digital.
-- B. O saldo passou a 11 reais.
-- C. O Pix criou mais 7 reais na conta de quem pagou.
-- D. A transferência foi um rendimento.
-- E. O saldo passou a 25 reais.
+## Questão 1
 
-## Questão3
-A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?
-- A. R$ 38,00
-- B. R$ 14,00
-- C. R$ 24,00
-- D. R$ 10,00
-- E. R$ 19,00
+No projeto da estante da turma. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
 
-## Questão4
-A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?
-- A. O dinheiro disponível passou a 25 automaticamente.
-- B. Todos os preços da economia aumentaram exatamente igual.
-- C. O preço da cesta diminuiu.
-- D. Seu poder de compra aumentou.
-- E. Ela já não consegue comprar a mesma cesta inteira.
+- A. Pegar o que precisa sem combinar o pagamento.
+- B. Obrigar a outra banca a aceitar o objeto.
+- C. Fazer todas as bancas cobrarem o mesmo valor.
+- D. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+- E. Criar dinheiro ao trocar de banca.
 
-## Questão5
-Uma caixa de 3 itens custa 24 reais. O mesmo item avulso custa 9. Se a pessoa precisa dos 3, quanto economiza com a caixa?
-- A. R$ 9,00
-- B. R$ 1,00
-- C. R$ 6,00
-- D. R$ 3,00
-- E. R$ 8,00
+## Questão 2
 
-## Questão6
-Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?
-- A. O segundo acréscimo foi calculado sobre 110.
-- B. Todo saldo acima de 100 precisa resultar de um presente.
-- C. O segundo acréscimo foi necessariamente um depósito de 11.
-- D. A base continuou 100 e o acréscimo foi sempre 10.
-- E. Não houve nenhum acréscimo.
+No projeto da estante da turma. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
 
-## Questão7
-Uma família fictícia tem 120 reais para três despesas de 35,40 e 50. Quanto precisa reduzir para que o total caiba sem empréstimo?
-- A. R$ 10,00
+- A. A imagem do comprovante, mesmo sem entrada registrada.
+- B. O limite de crédito disponível para você.
+- C. O nome do banco escrito no comprovante.
+- D. O valor digitado pelo comprador no aplicativo dele.
+- E. A entrada registrada no extrato da sua conta.
+
+## Questão 3
+
+Debinha tinha 56 reais. Pagou 18 reais por papel e 13 reais por tinta. Quanto sobrou?
+
+- A. R$ 31,00
+- B. R$ 56,00
+- C. R$ 43,00
+- D. R$ 25,00
+- E. R$ 38,00
+
+## Questão 4
+
+Debinha precisa de 4 cadernos iguais. O pacote com essa quantidade sai por 30 reais. Um caderno avulso custa 9 reais. Quanto o pacote economiza?
+
+- A. R$ 6,00
 - B. R$ 5,00
-- C. R$ 15,00
-- D. R$ 0,00
-- E. R$ 85,00
+- C. R$ 9,00
+- D. R$ 1,00
+- E. R$ 30,00
 
-## Questão8
-A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?
-- A. 6 rodadas
-- B. 4 rodadas
-- C. 5 rodadas
-- D. 3 rodadas
-- E. 7 rodadas
+## Questão 5
 
-## Questão9
-Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?
-- A. Sim; qualquer regra significa ganho sem risco.
-- B. Sim; não é necessário saber quem deve pagar.
-- C. Não; conhecer a regra não elimina todos os riscos.
-- D. Sim; renda fixa significa preço que nunca muda.
-- E. Sim; qualquer prazo atende a qualquer objetivo.
+Um jogo custa 36 reais. No caixa, o preço baixa 7 reais. Quanto se paga?
 
-## Questão10
-Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?
-- A. A personagem que já emprestou.
-- B. O índice de inflação.
-- C. O saldo do cartão.
-- D. O Tesouro Nacional.
-- E. O brinquedo que será comprado.
+- A. R$ 36,00
+- B. R$ 28,00
+- C. R$ 43,00
+- D. R$ 29,00
+- E. R$ 7,00
 
-## Questão11
-Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?
-- A. CDB: banco; debênture: empresa emissora.
-- B. Os dois são sempre ações.
-- C. CDB: índice; debênture: brinquedo.
-- D. CDB: governo; debênture: conta de energia.
-- E. CDB: ação; debênture: saldo.
+## Questão 6
 
-## Questão12
-O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?
-- A. As duas, independentemente do prazo.
-- B. Nenhuma decisão precisa considerar a data de uso.
-- C. B, porque 90 é um número maior.
-- D. B, porque uma taxa maior substitui o acesso.
-- E. A, porque o prazo de acesso é compatível.
+No projeto da estante da turma. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
-## Questão13
-Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?
-- A. Apenas a cor do aplicativo.
-- B. Somente a maior taxa anunciada.
-- C. Produto, emissor e regras de cobertura.
-- D. Nada; a proteção é sempre igual.
-- E. Apenas o nome mais curto.
+- A. Mandar só metade do código.
+- B. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+- C. Responder com o código, mas sem o nome.
+- D. Enviar o código e depois apagar a mensagem.
+- E. Abrir o link para ver se aparece um logotipo.
 
-## Questão14
-O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?
-- A. A trajetória passada garante a seguinte.
-- B. A primeira trajetória é impossível por ter diminuído.
-- C. Toda participação só aumenta.
-- D. O valor da participação pode variar para mais ou para menos.
-- E. Uma participação sempre paga juro fixo.
+## Questão 7
 
-## Questão15
-Qual par distingue instituição e indicador do mercado de ações brasileiro?
-- A. B 3: produto de limpeza; Ibovespa: moeda.
-- B. B 3: inflação; Ibovespa: banco.
-- C. B 3: instituição; Ibovespa: índice.
-- D. B 3: cartão; Ibovespa: limite.
-- E. Os dois são nomes da taxa básica de juros.
+Debinha quer juntar 63 reais e já tem 27. Vai guardar 9 reais por semana, sem rendimento. Quantas semanas faltam?
+
+- A. 3 semanas
+- B. 4 semanas
+- C. 5 semanas
+- D. 7 semanas
+- E. 27 semanas
+
+## Questão 8
+
+Debinha tem 56 reais. Quer separar 18 para um compromisso e gastar 31 em materiais. Quanto sobra ao fazer as duas coisas?
+
+- A. R$ 0,00
+- B. R$ 38,00
+- C. R$ 8,00
+- D. R$ 13,00
+- E. R$ 7,00
+
+## Questão 9
+
+No projeto da estante da turma. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+
+- A. O índice de preços.
+- B. Quem comprou o título.
+- C. As outras pessoas da turma.
+- D. A loja onde a pessoa faz compras.
+- E. O governo federal, por meio do Tesouro Nacional.
+
+## Questão 10
+
+No projeto da estante da turma. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+
+- A. O índice de inflação.
+- B. O Banco A.
+- C. Quem fez a aplicação.
+- D. A loja na qual se usará o dinheiro.
+- E. O Tesouro Nacional.
+
+## Questão 11
+
+No projeto da estante da turma. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+
+- A. A cor do cartão.
+- B. Qual é a banca mais visitada.
+- C. O nome de quem desenhou o tabuleiro.
+- D. Em que dia as fichas poderão ser retiradas.
+- E. Qual número aparece primeiro no cartão.
+
+## Questão 12
+
+No projeto da estante da turma. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+
+- A. Qual é o tamanho da letra do anúncio?
+- B. Quem se compromete a pagar e o que pode acontecer se não pagar?
+- C. O nome do produto garante o pagamento?
+- D. A taxa maior faz o dinheiro aparecer antes?
+- E. Será que toda aplicação paga a mesma coisa?
+
+## Questão 13
+
+No projeto da estante da turma. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+
+- A. Escolher pelo desenho da tela.
+- B. Contar quantos botões há na página.
+- C. Usar a taxa como se fosse a garantia.
+- D. Ler o tipo de produto e as condições de cobertura.
+- E. Olhar a ordem em que os produtos aparecem.
+
+## Questão 14
+
+No projeto da estante da turma. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+
+- A. Uma pequena participação na empresa.
+- B. Um empréstimo ao governo federal.
+- C. Uma promessa de receber o mesmo valor todo mês.
+- D. Um saldo em dinheiro igual ao lucro da empresa.
+- E. Um preço garantido para revenda.
+
+## Questão 15
+
+No projeto da estante da turma. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+
+- A. Os dois são taxas de juros de uma mesma conta.
+- B. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.
+- C. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+- D. A B3 é um índice. O Ibovespa é um banco.
+- E. Os dois são depósitos cobertos da mesma forma.

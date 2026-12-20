@@ -1,163 +1,203 @@
-# Simulado de educação financeira
-Perfil de apresentação: visionario. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Visionário
 
-## Questão1
-Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?
-- A. Garantia de que todo preço será fixo.
-- B. Garantia de que qualquer pessoa tem a mesma renda.
-- C. Criação automática de recursos por cartão.
-- D. Substituição de todo planejamento.
-- E. Unidade de conta, além de facilitar pagamentos.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?
-- A. As instituições têm todas exatamente a mesma função.
-- B. Seguradora e corretora de valores, respectivamente.
-- C. Índice de inflação e salário.
-- D. Somente uma loja de bens de consumo.
-- E. Cartão de crédito e moeda.
+## Questão 1
 
-## Questão3
-No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?
-- A. R$ 160,00
-- B. R$ 170,00
-- C. R$ 140,00
-- D. R$ 750,00
-- E. R$ 590,00
+Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
 
-## Questão4
-Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?
-- A. Somente o tamanho do brinde.
-- B. Comprar antes de conhecer o total.
-- C. Utilidade, custo completo e efeito sobre os outros compromissos.
-- D. Somar limite do cartão à renda.
-- E. Ignorar as demais despesas.
+- A. No orçamento da loja, sem registrar o do comprador.
+- B. Como se fosse renda nova.
+- C. Só depois de pagar juros.
+- D. Como compromisso com a data e o valor da fatura.
+- E. Só quando o limite do cartão acabar.
 
-## Questão5
-A meta da Selic é diferente do IPCA porque:
-- A. IPCA é o órgão que decide a Selic.
-- B. A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
-- C. As duas expressões são sinônimos de PIB.
-- D. As duas medem exclusivamente o lucro das empresas.
-- E. Selic é uma taxa máxima que toda loja cobra.
+## Questão 2
 
-## Questão6
-Um preço de 200 reais aumenta 20%e depois recebe 25%de desconto sobre o novo preço. Quanto fica?
-- A. R$ 200,00
-- B. R$ 180,00
-- C. R$ 190,00
-- D. R$ 240,00
-- E. R$ 150,00
+Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
 
-## Questão7
-Uma dívida chegou a 363 reais após 2 períodos de 10%compostos, sem pagamentos intermediários. Qual era o capital?
-- A. R$ 360,00
-- B. R$ 290,40
-- C. R$ 300,00
-- D. R$ 330,00
-- E. R$ 326,70
+- A. Usar apenas o rendimento anunciado antes dos custos.
+- B. Usar o rendimento líquido e a inflação do mesmo período.
+- C. Comparar qualquer taxa anual com a inflação de um dia.
+- D. Somar a inflação ao saldo final como se fosse depósito.
+- E. Comparar somente os nomes dos produtos.
 
-## Questão8
-O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?
-- A. Sim; PIB é o extrato individual de cada pessoa.
-- B. Sim; crescimento elimina qualquer desigualdade.
-- C. Sim; toda família recebe a mesma fração do PIB.
-- D. Não; o indicador não mostra sozinho a distribuição.
-- E. A produção de serviços nunca entra no PIB.
+## Questão 3
 
-## Questão9
-Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?
-- A. R$ 50,00
-- B. R$ 40,00
-- C. R$ 90,00
-- D. R$ 0,00
-- E. R$ 20,00
+Na preparação de um festival. A equipe recebeu 600 reais. Dos 180 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
 
-## Questão10
-Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10%por período e sem custos, qual é a soma dos valores presentes dessas obrigações?
+- A. R$ 690,00
+- B. R$ 510,00
+- C. R$ 420,00
+- D. R$ 90,00
+- E. R$ 600,00
+
+## Questão 4
+
+Na preparação de um festival. Um fornecedor pede 125 reais à vista. Outro cobra 5 parcelas de 27 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+
+- A. R$ 127,00
+- B. R$ 130,00
+- C. R$ 27,00
+- D. R$ 125,00
+- E. R$ 135,00
+
+## Questão 5
+
+Na preparação de um festival. Uma cesta que custava 125 reais passou a custar 150 reais. Qual foi o aumento percentual dessa cesta?
+
+- A. 10%
+- B. 40%
+- C. 19%
+- D. 20%
+- E. 25%
+
+## Questão 6
+
+Na preparação de um festival. Uma simulação aplica juros simples de 20% por período a 600 reais durante 5 períodos. Qual é só o total de juros?
+
+- A. R$ 0,00
+- B. R$ 600,00
+- C. R$ 480,00
+- D. R$ 1.200,00
+- E. R$ 120,00
+
+## Questão 7
+
+Na preparação de um festival. Num modelo sem taxas ou aportes, 600 reais rendem 20% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+
 - A. R$ 600,00
-- B. R$ 770,00
-- C. R$ 700,00
-- D. R$ 630,00
-- E. R$ 663,64
+- B. R$ 720,00
+- C. R$ 840,00
+- D. R$ 984,00
+- E. R$ 864,00
 
-## Questão11
-Um título paga 100%do CDI, cujo valor futuro não foi informado. O que já é conhecido?
-- A. O preço futuro de todas as ações.
-- B. A regra de remuneração, mas não necessariamente o valor nominal futuro.
-- C. A ausência de qualquer regra.
-- D. Um ganho certo de 100%sobre o capital.
-- E. Uma taxa de inflação obrigatoriamente igual ao CDI.
+## Questão 8
 
-## Questão12
-O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?
-- A. A cor do cartão da aplicação.
-- B. O tamanho do nome.
-- C. A existência de taxa anual.
-- D. A preferência pessoal pelo número 180.
-- E. A restrição de liquidez diante do prazo necessário.
+Na preparação de um festival. O preço de 125 reais sobe 25 reais e depois recebe 20% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
 
-## Questão13
-Qual desenho de compromisso corresponde ao Tesouro Educa+?
-- A. Retorno definido pela nota do aluno.
-- B. Dividendo fixo perpétuo de uma empresa.
-- C. Garantia de vaga universitária.
-- D. Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-- E. Um CDB de cooperativa, obrigatoriamente.
+- A. R$ 120,00
+- B. R$ 150,00
+- C. R$ 100,00
+- D. R$ 175,00
+- E. R$ 125,00
 
-## Questão14
-Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?
-- A. Sim; toda dívida de empresa é depósito bancário.
-- B. A garantia ordinária cobre qualquer perda de preço.
-- C. Sim; a taxa define o direito à cobertura.
-- D. Sim; qualquer ativo no aplicativo recebe a garantia.
-- E. Não; o produto não recebe essa cobertura por causa do canal de venda.
+## Questão 9
 
-## Questão15
-Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?
-- A. IPCA e TR.
-- B. Saldo e limite de cartão.
-- C. Ações e CDB emitido pela empresa não financeira.
-- D. Pix e orçamento.
-- E. Debêntures e ações, respectivamente.
+Na preparação de um festival. A equipe já separou 180 reais para uma meta de 600 reais. Vai guardar mais 125 reais por mês durante 5 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
 
-## Questão16
-Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?
-- A. Não é erro: sacar sempre garante o ciclo integral.
-- B. Confundir PIB com produção industrial apenas.
-- C. Confundir liquidez com o momento e a regra de crédito de rendimento.
-- D. Tratar o limite de crédito como prazo.
-- E. Não chamar toda aplicação de ação.
+- A. R$ 600,00
+- B. R$ 125,00
+- C. R$ 0,00
+- D. R$ 205,00
+- E. R$ 180,00
 
-## Questão17
-Num modelo anual sem custos, a inflação é 4%e a taxa real é 5%. Qual é o rendimento nominal exato?
-- A. 5 porcentagem
-- B. 20 porcentagem
-- C. 4 porcentagem
-- D. 9 porcentagem
-- E. 9.2 porcentagem
+## Questão 10
 
-## Questão18
-Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?
-- A. Não é preciso conhecer o devedor.
-- B. A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
-- C. Oscilação é sempre a mesma coisa que inadimplência.
-- D. Toda garantia fixa o preço de qualquer venda.
-- E. Cobertura significa resgate instantâneo de qualquer produto.
+Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?
 
-## Questão19
-Qual correspondência de produto e característica é adequada?
-- A. FII é uma taxa de inflação.
-- B. Fiagro é um limite de cartão.
-- C. Todo ETF investe somente em uma ação.
-- D. BDR é o nome de uma conta corrente nacional.
-- E. ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
+- A. R$ 480,00
+- B. R$ 720,00
+- C. R$ 840,00
+- D. R$ 600,00
+- E. R$ 120,00
 
-## Questão20
-Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?
-- A. R$ 7,00
-- B. R$ -4,00
-- C. R$ 3,00
-- D. R$ 11,00
-- E. R$ 4,00
+## Questão 11
+
+Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?
+
+- A. Só o maior percentual destacado.
+- B. O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+- C. O último valor do CDI como se fosse o valor garantido para o próximo ano.
+- D. Somente a duração em meses.
+- E. A taxa com o custo somado ao rendimento.
+
+## Questão 12
+
+Na preparação de um festival. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+
+- A. A existência de inflação elimina a diferença de prazo.
+- B. O dinheiro precisa estar disponível antes do vencimento da despesa.
+- C. O nome do emissor substitui a data de acesso.
+- D. A taxa mais alta antecipa a data de venda.
+- E. O vencimento da despesa muda quando se compra o título.
+
+## Questão 13
+
+Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+
+- A. A empresa emissora da debênture.
+- B. Quem comprou o papel.
+- C. A corretora em qualquer situação.
+- D. O administrador do índice de ações.
+- E. O Banco Central.
+
+## Questão 14
+
+Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?
+
+- A. Se há ações do grupo na bolsa.
+- B. A quantidade de aplicativos que oferecem os CDBs.
+- C. Os limites e critérios aplicáveis ao conjunto do conglomerado.
+- D. Só o percentual do CDI.
+- E. O limite de cada oferta como se os bancos fossem sempre independentes.
+
+## Questão 15
+
+Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?
+
+- A. Só o valor prometido para o vencimento.
+- B. Só o dinheiro originalmente aplicado.
+- C. O preço de venda naquele dia e os custos da operação.
+- D. A taxa da compra como se ainda fosse o preço de saída.
+- E. A nota de crédito como se fixasse qualquer preço de venda.
+
+## Questão 16
+
+Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?
+
+- A. As datas das despesas e das entradas previstas, mês a mês.
+- B. A palavra “educação” no nome do produto.
+- C. O total das mensalidades dividido pelo número de investimentos.
+- D. A idade dos participantes, mesmo se não mudar o fluxo.
+- E. A soma de todas as entradas, sem considerar as datas.
+
+## Questão 17
+
+Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?
+
+- A. O valor recebido após descontar as taxas e os impostos aplicáveis.
+- B. O rendimento antes de qualquer desconto.
+- C. A quantidade de cobranças, sem olhar os valores.
+- D. O valor do imposto somado ao retorno bruto.
+- E. O valor maior que aparece no anúncio.
+
+## Questão 18
+
+Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?
+
+- A. Toda oscilação de preço passa a ser coberta pelo FGC.
+- B. O risco desaparece porque os nomes são diferentes.
+- C. O risco depende apenas da tela usada para comprar.
+- D. A dificuldade dessa empresa para honrar seus compromissos.
+- E. O único risco é perder o acesso ao celular.
+
+## Questão 19
+
+Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?
+
+- A. As ações passaram a ter retorno fixo.
+- B. A carteira necessariamente subiu o mesmo percentual.
+- C. Toda ação brasileira subiu naquele período.
+- D. O índice pagará a diferença se alguma ação cair.
+- E. Precisa conferir as ações da carteira, pois o índice mede outra composição.
+
+## Questão 20
+
+Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?
+
+- A. Só a venda, pois a distribuição não faz parte do investimento.
+- B. Só o preço da ação no dia da compra.
+- C. O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+- D. Só a distribuição, pois ela compensa qualquer queda.
+- E. A alta de um índice que não contém a ação.
