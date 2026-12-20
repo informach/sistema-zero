@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '8d6215174c60f78ce2fe8a82a0704545b42903d5'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5955cb50045126d16652667e7d0ab7184c925c28'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 27a44563c67bcc07e2b562d57b60a8dbf0786cba
+          ref: 1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: audit583
+      - name: exams583
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -48,59 +48,112 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
-          async function inspect() {
+          import {readFileSync} from 'node:fs'
+          import {gzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
+          const math=dir+'matematica-olimpica/producao/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
+          async function verified(email){
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
            const sql=new Bun.SQL(e.DATABASE_URL)
            try{
-            return await sql.begin('read only',async tx=>{
-              const refs=await tx`select l.slug,l.state,m.source_key as key,m.content_version as v,r.title,d.content_sha256=m.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as same
-                from members.activity_libraries l join members.activities a on a.library_id=l.id
-                join members.activity_revisions r on r.id=a.current_revision_id
-                left join members.activity_revision_withdrawals w on w.revision_id=r.id
-                left join members.activity_manifest_activities m on m.activity_id=a.id
-                left join members.activity_drafts d on d.activity_id=a.id
-                where w.revision_id is null and l.slug ~ '^(matematica-|avaliacao-|educacao-financeira-|computacao-)' order by l.slug,m.source_key`
-              const sessions=await tx`select c.slug,c.status,count(l.id)::int as total,count(l.id) filter(where l.is_published)::int as published,
-                 count(l.id) filter(where l.is_published and b.videos>0)::int as ready,
-                 sum(b.videos)::int as videos,
-                 sum(b.soon)::int as soon,
-                 sum(b.games)::int as practices,
-                 sum(b.quizzes)::int as quizzes,
-                 count(l.id) filter(where d.document::text like '%"interactive"%')::int as with_interactive,
-                 sum(jsonb_array_length(d.document->'plannedVideos'))::int as planned,
-                 count(l.id) filter(where exists (select 1 from jsonb_array_elements(d.document->'plannedVideos') v where v->>'videoId' is not null))::int as with_media
-                 from members.courses c left join members.lessons l on l.course_id=c.id and l.archived_at is null
-                 left join members.lesson_drafts d on d.lesson_id=l.id
-                 left join lateral (select count(*) filter(where kind='video' and content->>'src' like 'https://player.vimeo.com/video/%') as videos,count(*) filter(where kind='coming_soon') as soon,count(*) filter(where kind='interactive') as games,count(*) filter(where kind='quiz') as quizzes from members.lesson_blocks where archived_at is null and lesson_id=l.id) b on true
-                 where c.slug in ('pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda') or c.slug ~ '^(matematica-olimpica-|educacao-financeira-|apoiar-a-preparacao-matematica$|ensinar-matematica-olimpica$)' group by c.id order by c.slug`
-              const linked=await tx`select distinct coalesce(l.slug,la.slug) as slug
-                 from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id
-                 left join members.activity_libraries l on l.id=i.library_id left join members.activities a on a.id=i.activity_id
-                 left join members.activity_libraries la on la.id=a.library_id
-                 where t.status='published' and t.archived_at is null and t.area_slug in ('matematica','educacao-financeira','computacao')`
-              return {refs,sessions,linked}
-            })
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
            }finally{await sql.close()}
           }
-          import {readFileSync} from 'node:fs'
-          import {gunzipSync} from 'node:zlib'
-          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
-          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
-          const read=f=>JSON.parse(readFileSync(f,'utf8'))
-          for(const row of data.sessions)console.log('CATALOGO aulas '+JSON.stringify(row))
-          const dir='docs/aulas-interativas/'
-          const comp=['basico','intermediario','avancado'].map(n=>({slug:'computacao-faisca-'+n,files:[dir+'faisca/computacao/bibliotecas/'+n+'.json']}))
-          comp.push({slug:'computacao-explorador-basico',files:[dir+'explorador/computacao/bibliotecas/basico.json']})
-          const libs=[...read(dir+'matematica-olimpica/producao/catalogo-staging.json').libraries,...read(dir+'educacao-financeira/_producao/catalogo-nativo.json').libraries,...comp]
-          for(const {slug,files} of libs){
-           const actual=data.refs.filter(x=>x.slug===slug)
-           const map=new Map(actual.map(x=>[x.key,x]))
-           const want=files.flatMap(f=>read(f).activities)
-           const present=want.filter(x=>map.has(x.key))
-           const title=present.filter(x=>x.content.title===map.get(x.key).title)
-           const byVersion=title.filter(x=>x.contentVersion===map.get(x.key).v)
-           const info={slug,published:actual.every(x=>x.state==="published"),equal:present.filter(x=>map.get(x.key).synced&&map.get(x.key).same).length,want:want.length,live:actual.length,key:present.length,title:title.length,v:byVersion.length,synced:actual.filter(x=>x.synced).length,same:actual.filter(x=>x.same).length,track:data.linked.some(x=>x.slug===slug)}
-           console.log('CATALOGO chaves '+JSON.stringify(info))
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
           }
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+          const source=original.replace('return perform(p, call)','return syncLibrary(p,call)')+'\n'+syncLibrary.toString()
+          async function syncLibrary(p,call){
+           const m=p.manifest,slug=m.library.slug
+           const finance=slug.startsWith('educacao-financeira-')
+           let phase='escopo',updated=0,kept=0
+           try{
+           if(!/^(educacao-financeira-|matematica-|avaliacao-)/.test(slug)||m.kind!=='library')throw Error('origem')
+           const spaces=finance?['informach.educacao-financeira']:['sistemazero.matematica.olimpica','informach.missao-saber.acervo','informach.missao-saber.laboratorios']
+           if(m.activities.some(x=>!spaces.includes(x.sourceNamespace)))throw Error('origem')
+           phase='previa'
+           const check=async()=>call('/activity-manifests/preview','POST',{manifest:m,targetLibraryId:null})
+           const view=await check()
+           const id=view.library.libraryId
+           if(!id||!['unchanged','update'].includes(view.library.status)||view.items.length!==m.activities.length||view.items.some(x=>!['update','unchanged','create'].includes(x.status)))throw Error('conflito')
+           const l=await call('/activity-libraries/'+id)
+           if(l.slug!==slug||l.state!=='published')throw Error('biblioteca')
+           const stamp=async()=>{
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           try{return await sql.begin('read only',tx=>tx`select b.source_key as key,b.source_namespace as ns,b.activity_id as aid,d.id,d.version,d.content_sha256=b.last_imported_sha256 as original,r.id as rid,r.content_sha256=d.content_sha256 as same,r.content_sha256 as previous
+           from members.activity_manifest_activities b join members.activities a on a.id=b.activity_id
+           join members.activity_drafts d on d.activity_id=a.id left join members.activity_revisions r on r.id=a.current_revision_id
+           where b.library_id=${id}::uuid`)}
+           finally{await sql.close()}
+           }
+           const prior=await stamp()
+           for(const item of view.items){
+           const prev=prior.find(x=>x.key===item.key&&x.ns===item.sourceNamespace)
+           if(item.status==='create'&&!(finance&&slug.startsWith('educacao-financeira-faisca-')))throw Error('chave inesperada')
+           if(item.status!=='create'&&(!prev||!prev.original||prev.id!==item.draftId||prev.version!==item.draftVersion||prev.aid!==item.activityId))throw Error('rascunho independente')
+           if(item.status==='update'&&prev.rid&&!prev.same)throw Error('rascunho pendente')
+           }
+           if(view.library.status==='unchanged'&&view.items.every(i=>i.status==='unchanged')&&prior.length===m.activities.length&&prior.every(i=>i.same&&i.original&&i.rid))return {slug,kept:prior.length,updated:0}
+           phase='importar'
+           const result=await call('/activity-manifests/apply','POST',{manifest:m,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:view.fingerprint,resolutions:[]})
+           if(result.libraryId!==id||result.items.length!==view.items.length)throw Error('recibo')
+           const after=await stamp()
+           const verify=await check()
+           if(verify.items.some(x=>x.status!=='unchanged')||verify.library.status!=='unchanged')throw Error('importacao divergente')
+           for(const item of result.items){
+           phase='rascunho'
+           const entry=m.activities.find(x=>x.key===item.key&&x.sourceNamespace===item.sourceNamespace)
+           const d=after.find(x=>x.aid===item.activityId&&x.id===item.draftId&&x.key===item.key)
+           const old=prior.find(x=>x.aid===item.activityId)
+           if(!entry||!d?.original||d.rid!==(old?.rid??null))throw Error('concorrencia')
+           if(d.same){kept++;continue}
+           const draft=await call('/activity-drafts/'+item.draftId)
+           if(draft.state!=='active'||draft.version!==d.version||draft.libraryId!==id||draft.activityId!==item.activityId)throw Error('versao')
+           phase='visualizar'
+           const preview=await call('/activity-drafts/'+d.id+'/previews','POST',{requestId:crypto.randomUUID(),draftId:d.id,expectedVersion:d.version})
+           if(!preview.ready||preview.draftVersion!==d.version)throw Error('previa incompleta')
+           const {content}=await call('/activity-previews/'+preview.id)
+           if(content.title!==entry.content.title||content.record.ageBand!==entry.content.record.ageBand)throw Error('conteudo')
+           if(preview.contentSha256===d.previous){kept++;continue}
+           phase='revisao'
+           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:crypto.randomUUID(),previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Homologação de atualização do catálogo em staging. Manifesto, faixa, versão e validações nativas conferidos. Sem revisão independente nem teste com estudantes.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'Conferência para homologação do manifesto. As respostas abertas continuam sujeitas à análise humana.'})))})
+           phase='publicacao'
+           const revision=await call('/activity-drafts/'+d.id+'/publish','POST',{requestId:crypto.randomUUID(),draftId:d.id,expectedVersion:d.version,expectedCurrentRevisionId:d.rid,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
+           if(revision.approvedBy!==p.actorId||revision.publishedBy!==p.actorId||revision.contentSha256!==preview.contentSha256)throw Error('recibo')
+           updated++
+           }
+           phase='conferencia'
+           const final=await stamp()
+           if(!result.items.every(i=>final.some(x=>x.aid===i.activityId&&x.rid&&x.same&&x.original)))throw Error('revisao divergente')
+           return {slug,updated,kept}
+           }catch(e){return {slug,phase,updated,kept,error:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,165)}}
+          }
+          const fin=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
+          const mt=read(math+'catalogo-staging.json')
+          function publish(file){
+           const m=read(file)
+           try{
+           const result=request(source,async(p,manifest)=>run({...p,manifest}),m)
+           console.log('CATALOGO revisoes '+JSON.stringify({file:file.split('/').pop(),...result}))
+           if(result.error)process.exitCode=1
+           }catch{console.log('CATALOGO falha '+JSON.stringify({file:file.split('/').pop()}));process.exitCode=1}
+          }
+          const selected=fin.libraries.filter(l=>/^educacao-financeira-(faisca-desafio|(explorador|construtor|inventor|arquiteto|visionario|realizador)-avaliacao)$/.test(l.slug))
+          if(selected.length!==7||selected.some(x=>x.files.length!==1))throw Error('escopo')
+          for(const l of selected)publish(l.files[0])
           NODE
