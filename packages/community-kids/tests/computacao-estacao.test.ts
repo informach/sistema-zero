@@ -188,7 +188,7 @@ test('festa e decoração voltam da tentativa ativa sem depender do navegador', 
 
 test('o painel do adulto distingue os níveis e confere a evidência de cada rodada com o manifesto', () => {
   const panel = readFileSync(
-    resolve(import.meta.dirname, '../public/computacao-explorador/intermediario/bncc.html'),
+    resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',
   )
   const { rows, lessons, bands, levels } = runInNewContext(

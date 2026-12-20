@@ -1,0 +1,350 @@
+{
+  "intro": "O parque abriu! Escolha uma missão para começar.",
+  "done": "Você completou o parque! Escolha uma missão para jogar de novo.",
+  "games": [
+    {
+      "title": "Pare no sino",
+      "bncc": "EF03CO02 · EF03CO03",
+      "adult": "Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.",
+      "rounds": [
+        [
+          "Qual é a parada?",
+          "O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+          "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher.",
+          "O robô andou até o sino e tocou uma vez!"
+        ],
+        [
+          "O sino mudou de lugar",
+          "O sino está mais longe. Repita um passo de cada vez. Quando parar?",
+          "Dois passos serviram antes. Qual regra ainda funciona quando a distância muda?",
+          "O lugar mudou e a regra funcionou. O robô só parou quando encontrou o sino."
+        ],
+        [
+          "E se já chegou?",
+          "O robô já está no sino. Qual deve ser a primeira ação?",
+          "O robô precisa sair do lugar? Experimente olhar onde ele está antes de andar.",
+          "Nenhum passo e um toque! Olhar primeiro fez toda a diferença."
+        ]
+      ]
+    },
+    {
+      "title": "Dupla em ação",
+      "bncc": "EF03CO03 · EF03CO02",
+      "adult": "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+      "rounds": [
+        [
+          "Duas partes, uma missão",
+          "O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+          "O que precisa acontecer antes de tocar o sino?",
+          "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
+        ],
+        [
+          "Junte os dois planos",
+          "Quem cuida do caminho escolhe uma seta. Teste o caminho e passe a vez.",
+          "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
+          "A seta levou o robô ao sino. O som veio só no final!"
+        ],
+        [
+          "Troquem de papel",
+          "O sino mudou de lado. Ajustem o caminho e combinem um único toque na chegada.",
+          "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
+          "Vocês adaptaram as partes e o plano inteiro funcionou!"
+        ]
+      ]
+    },
+    {
+      "title": "A história do tucano",
+      "bncc": "EF03CO05",
+      "adult": "Compare fala, imagem e texto da mesma cena. A criança escolhe a fruta e cria os três registros com recursos locais. Não há gravação do microfone.",
+      "rounds": [
+        [
+          "Qual arquivo guarda a fala?",
+          "Abra os arquivos do tucano. Em qual deles dá para ouvir a voz?",
+          "Experimente cada arquivo. Um toca a fala, outro mostra a cena e outro guarda palavras.",
+          "O arquivo de som guarda a voz. O desenho e o texto contam a história de outras formas."
+        ],
+        [
+          "Crie três versões",
+          "Escolha uma fruta para o tucano. Guarde a cena como som, imagem e texto.",
+          "Toque na fruta. Depois use os três botões para guardar a mesma história de jeitos diferentes.",
+          "Três arquivos para a mesma história! Cada um guarda um tipo de dado."
+        ],
+        [
+          "Abra sua história",
+          "Qual arquivo mostra a cor da fruta? Depois mude uma palavra da história.",
+          "Procure primeiro o desenho. Depois abra o arquivo com as letras.",
+          "Você mudou o texto! A voz ainda diz “encontrou”."
+        ]
+      ]
+    },
+    {
+      "title": "Busca acompanhada",
+      "bncc": "EF03CO07",
+      "adult": "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
+      "rounds": [
+        [
+          "O que o tucano come?",
+          "Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+          "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
+          "Você encontrou a informação na página do tucano!"
+        ],
+        [
+          "Outra ferramenta",
+          "Use agora o guia de aves. Encontre de novo o que o tucano come.",
+          "Abra a ficha do tucano. Dentro dela, procure a parte sobre alimentação.",
+          "A busca por palavras e o guia por assunto levaram à mesma informação."
+        ],
+        [
+          "Confirme em duas fontes",
+          "Onde a arara faz o ninho? Procure nas duas ferramentas e compare.",
+          "O nome da ave e o que você quer saber são as duas pistas para buscar.",
+          "Você localizou o ninho nas duas fontes e conferiu a informação."
+        ]
+      ]
+    },
+    {
+      "title": "Antes de compartilhar",
+      "bncc": "EF03CO09",
+      "adult": "Use apenas personagens fictícios. Peça uma previsão sobre o público e o efeito de repassar uma imagem. Explore consentimento e dados visíveis na foto.",
+      "rounds": [
+        [
+          "Quem vai ver a foto?",
+          "Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+          "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece.",
+          "Só a turma entrou na lista. O público muda quem pode ver a foto."
+        ],
+        [
+          "O Leo pediu para não aparecer",
+          "A foto é para a turma. Proteja o Leo antes de mostrar o desenho.",
+          "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa.",
+          "Você respeitou o Leo e manteve o desenho na foto da turma."
+        ],
+        [
+          "E se alguém repassar?",
+          "Outra pessoa pode repassar a foto. Proteja o endereço e mostre só à família.",
+          "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver.",
+          "Mesmo se alguém repassar a foto, o endereço não aparece."
+        ]
+      ]
+    },
+    {
+      "title": "O show das luzes",
+      "bncc": "EF03CO02 · EF03CO03",
+      "adult": "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
+      "rounds": [
+        [
+          "Até a estrela",
+          "Escolha a cor do show e uma regra para o robô parar na estrela.",
+          "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?",
+          "O robô encontrou a estrela e acendeu o palco com a sua cor."
+        ],
+        [
+          "O caminho ficou maior",
+          "Monte as duas partes do show. Vá até a estrela e acenda as luzes só na chegada.",
+          "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
+          "A estrela mudou de lugar e seu plano ainda funciona!"
+        ],
+        [
+          "Grande final",
+          "Agora a estrela está do outro lado. Monte a regra e acenda o palco só no final.",
+          "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
+          "Você combinou as três decisões. O show está pronto!"
+        ]
+      ]
+    }
+  ],
+  "missions": [
+    ["Parada perfeita!", "Se o sino estiver um passo mais perto, o que muda?"],
+    ["A dupla conseguiu!", "Como saber se o erro está no caminho ou no som?"],
+    ["Uma história, três arquivos!", "Como guardar o jeito de falar do tucano?"],
+    ["Você pesquisou!", "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"],
+    ["Foto protegida!", "O que pode acontecer se alguém repassar uma foto sem perguntar?"],
+    ["O parque se iluminou!", "Que outra coisa poderia marcar o fim do caminho?"]
+  ],
+  "words": {
+    "test": "Testar",
+    "check": "Conferir",
+    "next": "Continuar",
+    "end": "Ver conquista",
+    "again": "Jogar de novo",
+    "bell": "Sino",
+    "flag": "Bandeira",
+    "star": "Estrela",
+    "two": "Dois passos",
+    "look": "Olhar primeiro",
+    "walk": "Andar primeiro",
+    "go": "Chegar",
+    "ring": "Tocar",
+    "left": "Esquerda",
+    "right": "Direita",
+    "each": "A cada passo",
+    "last": "Na chegada",
+    "pass": "Testar caminho",
+    "back": "Trocar seta",
+    "sound": "Som",
+    "picture": "Imagem",
+    "text": "Texto",
+    "banana": "Banana",
+    "apple": "Maçã",
+    "grape": "Uva",
+    "toucan": "Tucano",
+    "macaw": "Arara",
+    "food": "Comida",
+    "nest": "Ninho",
+    "find": "Buscar",
+    "open": "Abrir página",
+    "fruit": "Frutas",
+    "fish": "Peixes",
+    "tree": "Na árvore",
+    "hollow": "No oco",
+    "branch": "Num galho",
+    "drawing": "O desenho",
+    "address": "O endereço",
+    "sand": "Na areia",
+    "me": "Só eu",
+    "classroom": "Turma",
+    "all": "Todo mundo",
+    "family": "Família",
+    "crop": "Tirar o Leo",
+    "restore": "Mostrar o Leo",
+    "cover": "Cobrir a placa",
+    "uncover": "Ver a placa",
+    "pinklight": "Rosa",
+    "bluelight": "Azul",
+    "sunlight": "Amarelo",
+    "reset": "Recomeçar",
+    "read": "Ler",
+    "more": "Outra busca",
+    "play": "Tocar o som",
+    "saw": "Viu",
+    "picked": "Pegou",
+    "original": "Ouvir original"
+  },
+  "msg": {
+    "forward": "E se alguém da família repassar a foto? O que uma pessoa de fora vai conseguir ver?",
+    "forwardHint": "Olhe o que ficou coberto na foto. O que ainda dá para ver?",
+    "forwardOops": "A placa ficou coberta. Procure o que ainda aparece na foto.",
+    "route": "Veja se o robô consegue chegar ao sino sem tocar.",
+    "readyPair": "Agora testem o caminho e o som juntos.",
+    "readyShow": "Teste o plano e veja onde as luzes acendem.",
+    "readyFiles": "Você guardou as três versões. Agora confira!",
+    "change": "Troque “encontrou” por outra palavra e veja como a frase fica.",
+    "changed": "Leia a nova frase. Ouça a voz original e compare.",
+    "colorHint": "Veja a cor da fruta no desenho. Depois toque em Conferir.",
+    "compare": "As duas pistas falam da árvore. Em que parte fica o ninho?",
+    "coverFirst": "Se alguém repassar, até quem está fora da família poderá ler o endereço.",
+    "hidden": "Agora a placa está coberta. Confira quem deve receber a foto.",
+    "exposed": "Cuidado! Ainda dá para ler o endereço na foto.",
+    "wordHint": "Escolha “viu” ou “pegou”. A mudança vai aparecer no papel.",
+    "sourceHint": "Procure no guia a mesma ave e o mesmo assunto da primeira pista.",
+    "verifyChoice": "Toque em Conferir para testar sua ideia.",
+    "nextMap": "Escolha outra missão ou siga a que está marcada.",
+    "resume": "Vamos continuar sua missão?",
+    "now": "Acompanhe cada passo do seu plano.",
+    "wrong": "O robô parou na bandeira. Qual é a figura que você quer alcançar?",
+    "short": "Depois de dois passos o robô ainda não chegou. Tente uma regra que use uma figura.",
+    "early": "O robô saiu da casa do sino. O que ele precisa conferir antes de andar?",
+    "order": "O som veio antes da chegada. Toque na tarefa que deve ficar por último.",
+    "other": "A trilha acabou desse lado. Troque a seta para andar pelo caminho.",
+    "too": "Ouviu os toques pelo caminho? O sino deve tocar só quando o robô chegar.",
+    "second": "Agora escolha a outra parte da missão.",
+    "turn": "Caminho certo! Passe a vez. Quando o sino deve tocar?",
+    "pair": "Teste o caminho. Quando o robô chegar, é a vez de escolher o som.",
+    "wrongFile": "Esse arquivo não guarda a voz do tucano. Experimente outro formato.",
+    "save": "Agora guarde os três formatos. Você pode abrir cada um para conferir.",
+    "one": "Falta guardar uma versão da história.",
+    "color": "Qual arquivo mostra a fruta do jeito que ela é?",
+    "edit": "Abra o arquivo que deixa você trocar uma palavra.",
+    "needText": "Esse arquivo não permite mudar uma palavra da frase. Tente outro.",
+    "read": "Abra a página para descobrir a resposta.",
+    "choose": "O que você descobriu? Marque a resposta da página.",
+    "badSearch": "Confira a ave e o assunto. Toque em Outra busca para tentar de novo.",
+    "wrongFact": "Olhe o trecho da página mais uma vez. O que ele diz?",
+    "againSearch": "Você achou uma pista! Procure o ninho da arara no guia.",
+    "same": "O galho fica do lado de fora. Procure na segunda pista um lugar dentro da árvore.",
+    "only": "Só a Bia consegue ver. Ela quer mostrar a foto para os colegas.",
+    "public": "Pessoas de fora também podem ver e repassar a foto. Reduza o público.",
+    "who": "Compare quem aparece na lista com quem deve ver a foto.",
+    "leo": "O Leo ainda aparece. Ele não autorizou mostrar a foto.",
+    "address": "O endereço continua visível. Se alguém repassar a foto, outras pessoas podem descobrir onde a Bia mora.",
+    "light": "As luzes acenderam pelo caminho. O show deve começar só na estrela.",
+    "palette": "Escolha agora onde o robô deve parar.",
+    "until": "Até encontrar",
+    "tool1": "Busca por palavras",
+    "tool2": "Guia de aves",
+    "listen": "O arquivo de som guarda a voz.",
+    "little": "O robô já está no sino. Será que precisa andar?",
+    "noResult": "Tente outra busca.",
+    "team": "Trabalhem em dupla ou faça as duas partes.",
+    "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
+    "changedGame": "O jogo mudou. Vamos refazer esta rodada?",
+    "saving": "Guardando sua estrela…"
+  },
+  "stories": {
+    "banana": "O tucano encontrou uma banana!",
+    "apple": "O tucano encontrou uma maçã!",
+    "grape": "O tucano encontrou um cacho de uvas!"
+  },
+  "edits": {
+    "saw": "viu",
+    "picked": "pegou"
+  },
+  "facts": [
+    [
+      "O tucano-toco come frutas e também pequenos animais.",
+      "O tucano-toco faz o ninho em cavidades de árvores."
+    ],
+    [
+      "A arara-canindé come frutos e sementes.",
+      "A arara-canindé procura uma árvore para fazer seu ninho."
+    ],
+    [
+      "Frutas fazem parte da alimentação do tucano-toco.",
+      "O tucano-toco pode usar um oco de árvore para o ninho."
+    ],
+    [
+      "A arara-canindé se alimenta de sementes e frutas.",
+      "No oco de uma árvore, a arara-canindé pode criar seus filhotes."
+    ]
+  ],
+  "evidence": [
+    [
+      "Escolhe a figura que interrompe a caminhada.",
+      "Substitui uma contagem fixa por uma condição que funciona em outra distância.",
+      "Verifica a condição na partida, dá zero passos e toca uma vez."
+    ],
+    [
+      "Separa deslocamento e toque e ordena as partes.",
+      "Testa a direção separadamente e combina com a dupla o momento do toque.",
+      "Revê a direção e usa as duas partes em outra posição."
+    ],
+    [
+      "Abre arquivos diferentes e identifica o que reproduz a fala.",
+      "Representa a cena escolhida em áudio, imagem e texto.",
+      "Abre a imagem para ver a cor, altera o verbo no texto e compara o resultado com a gravação original."
+    ],
+    [
+      "Combina palavras-chave, abre uma página e localiza o dado.",
+      "Usa a navegação por assunto para obter a mesma informação.",
+      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores."
+    ],
+    [
+      "Compara quem pode ver o álbum e limita o público.",
+      "Respeita a recusa de um colega e protege a foto do colega.",
+      "Protege o endereço e indica o que ainda pode ser visto se a foto sair da família."
+    ],
+    [
+      "Transfere a regra de parada do sino para a estrela.",
+      "Combina a condição de parada com a iluminação final.",
+      "Reorienta o percurso e coordena três decisões sem ajuda obrigatória."
+    ]
+  ],
+  "sentences": [
+    "O tucano viu uma banana!",
+    "O tucano pegou uma banana!",
+    "O tucano viu uma maçã!",
+    "O tucano pegou uma maçã!",
+    "O tucano viu um cacho de uvas!",
+    "O tucano pegou um cacho de uvas!"
+  ]
+}

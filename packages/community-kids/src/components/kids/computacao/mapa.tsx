@@ -103,10 +103,29 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
-        if (data.type === 'bncc' && nivel === 'explorador-intermediario') {
+        if (data.type === 'storyFile' && nivel === 'explorador-avancado') {
+          // A moldura não pode baixar arquivos nem fornecer uma URL.
+          const { fruit, format, text } = data
+          if (!['apple', 'banana', 'grape'].includes(fruit)) return
+          const link = document.createElement('a')
+          if (format === 'text' && falas.has(text)) {
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text)
+            link.download = 'Historia-do-tucano.txt'
+          } else if (format === 'picture' || format === 'sound') {
+            const ext = format === 'picture' ? 'png' : 'mp3'
+            link.href = '/computacao-explorador/avancado/' + fruit + '.' + ext
+            link.download = 'Historia-do-tucano.' + ext
+          } else return
+          link.click()
+          return
+        }
+        if (
+          data.type === 'bncc' &&
+          (nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
+        ) {
           // A matriz só é carregada ao abrir a área do adulto.
           try {
-            const response = await fetch('/computacao-explorador/intermediario/bncc.html', {
+            const response = await fetch('/computacao-explorador/bncc.html', {
               signal,
             })
             if (!response.ok || response.redirected) throw Error()
@@ -150,6 +169,7 @@ export function MapaComputacao({
             signs: session.signs,
             vila: session.vila,
             estacao: session.estacao,
+            parque: session.parque,
           })
         } catch {
           if (!signal.aborted) channel.port1.postMessage({ round, game, saved: false })
@@ -167,6 +187,7 @@ export function MapaComputacao({
             auto,
             vila: session.vila,
             estacao: session.estacao,
+            parque: session.parque,
             invite: session.invite,
             signs: session.signs,
             last,
@@ -196,11 +217,13 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'explorador-intermediario'
-            ? 'Não deu para abrir a estação agora.'
-            : nivel === 'explorador-basico'
-              ? 'Não deu para abrir a vila agora.'
-              : 'Não deu para abrir as ilhas agora.'
+          nivel === 'explorador-avancado'
+            ? 'Não deu para abrir o parque agora.'
+            : nivel === 'explorador-intermediario'
+              ? 'Não deu para abrir a estação agora.'
+              : nivel === 'explorador-basico'
+                ? 'Não deu para abrir a vila agora.'
+                : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -212,17 +235,19 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={
-        nivel === 'explorador-intermediario'
-          ? 'Computação · Explorador · Intermediário'
-          : nivel === 'explorador-basico'
-            ? 'Computação · Explorador · Básico'
-            : nivel === 'avancado'
-              ? 'Computação · Faísca · Avançado'
-              : nivel === 'intermediario'
-                ? 'Computação · Faísca · Intermediário'
-                : 'Computação · Faísca · Básico'
+        nivel === 'explorador-avancado'
+          ? 'Computação · Explorador · Avançado'
+          : nivel === 'explorador-intermediario'
+            ? 'Computação · Explorador · Intermediário'
+            : nivel === 'explorador-basico'
+              ? 'Computação · Explorador · Básico'
+              : nivel === 'avancado'
+                ? 'Computação · Faísca · Avançado'
+                : nivel === 'intermediario'
+                  ? 'Computação · Faísca · Intermediário'
+                  : 'Computação · Faísca · Básico'
       }
-      className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }
