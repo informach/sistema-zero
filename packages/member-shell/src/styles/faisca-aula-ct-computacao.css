@@ -1,0 +1,491 @@
+.mt-estacao {
+  container-type: inline-size;
+  display: grid;
+  width: 100%;
+  max-width: 806px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: auto;
+  color: #172f57;
+  font:
+    800 clamp(16px, 1.45vw, 19px) / 1.32 var(--font-nunito),
+    sans-serif;
+  text-align: center;
+}
+.mt-estacao
+  :is(
+    button,
+    .mt-fita span,
+    .mt-comandos,
+    .mt-topo,
+    .mt-resumo,
+    .mt-resumo span,
+    .mt-ajuda,
+    .mt-fita
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.mt-estacao .mt-topo {
+  justify-content: space-between;
+  text-align: left;
+}
+.mt-topo strong {
+  font:
+    800 clamp(20px, 4cqw, 27px) / 1.07 var(--font-baloo),
+    sans-serif;
+}
+.mt-estacao button {
+  min-height: 48px;
+  min-width: 46px;
+  background: white;
+  color: #214479;
+  border: 2px solid #9bb0de;
+  border-radius: 15px;
+  box-shadow: 0 3px #becdf0;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.16s,
+    background 0.18s;
+  overflow-wrap: anywhere;
+}
+.mt-estacao button svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.mt-estacao .mt-topo button {
+  flex: none;
+  background: #eef3ff;
+  font-size: 16px;
+}
+.mt-estacao button:disabled:not([aria-pressed="true"]) {
+  color: #485771;
+  background: #edf1fa;
+  border-color: #cbd5e1;
+  box-shadow: none;
+  cursor: default;
+}
+.mt-estacao button[aria-pressed="true"] {
+  background: #d4f8ec;
+  border-color: #13816a;
+  color: #0c5c4f;
+  box-shadow: 0 3px #82c8b4;
+}
+.mt-estacao :is(button, summary):focus-visible {
+  outline: 4px solid #6448c6;
+  outline-offset: 3px;
+}
+.mt-estacao button:not(:disabled):active {
+  box-shadow: none;
+  transform: translateY(3px);
+}
+@media (hover: hover) {
+  .mt-estacao button:not(:disabled):hover {
+    transform: translateY(-2px);
+    border-color: #1958bb;
+  }
+}
+.mt-estacao .mt-ajuda {
+  background: #fff4d3;
+  color: #66370e;
+  border-radius: 17px;
+  text-align: left;
+  padding: 12px 14px;
+}
+.mt-ajuda button {
+  flex: none;
+}
+.mt-visor {
+  padding: 14px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  border-radius: 23px;
+  background: linear-gradient(158deg, #e2f6ff, #ecf0ff);
+  border: 2px solid #c8dcfb;
+}
+.mt-visor > p {
+  max-width: 620px;
+}
+.mt-estacao .mt-fita,
+.mt-resumo {
+  flex-wrap: wrap;
+  width: 100%;
+}
+.mt-estacao .mt-fita span,
+.mt-resumo span {
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #ffffffeb;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mt-fita svg,
+.mt-resumo svg {
+  color: #237567;
+  flex: none;
+}
+.mt-estacao [data-falha="true"] {
+  outline: 3px dashed #b13e20;
+  outline-offset: 1px;
+}
+.mt-estacao [data-vez="true"] {
+  background: #ffecac;
+  box-shadow: inset 0 0 0 2px #c1800b;
+}
+.mt-grupos {
+  display: grid;
+  gap: 9px;
+}
+.mt-grupos > div {
+  display: grid;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  grid-template-columns: minmax(100px, 24%) 1fr;
+  background: #f2f5fc;
+  border-radius: 16px;
+  padding: 9px 10px 12px;
+}
+.mt-grupos > div > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt-grupos button {
+  flex: 1 1 85px;
+  font-size: 0.94em;
+  line-height: 1.14;
+}
+.mt-grupos button svg {
+  width: 19px;
+}
+.mt-estacao .mt-comandos {
+  gap: 16px;
+  padding-bottom: 4px;
+}
+.mt-comandos button {
+  flex: 1;
+  max-width: 195px;
+  min-height: 55px;
+}
+.mt-estacao .mt-testar:not(:disabled) {
+  background: #245ac8;
+  color: white;
+  border-color: #245ac8;
+  box-shadow: 0 4px #183d95;
+}
+.mt-retorno,
+.mt-anterior {
+  font-size: 0.92em;
+}
+.mt-anterior {
+  background: #f5f8ff;
+  border-radius: 16px;
+  padding: 8px;
+}
+.mt-anterior summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.mt-resumo span {
+  background: #d9f8e7;
+  color: #145746;
+  font-size: 0.93em;
+}
+.mt-grade {
+  display: grid;
+  grid-template-columns: 28px repeat(3, 1fr);
+  gap: 7px;
+  width: min(100%, 378px);
+  align-items: center;
+}
+.mt-linha {
+  display: contents;
+}
+.mt-grade button {
+  height: clamp(49px, 10cqw, 72px);
+  background: #f7ffea;
+  box-shadow: 0 3px #b5d5c1;
+  border-color: #96c9b2;
+}
+.mt-grade button svg {
+  width: 31px;
+  height: 31px;
+  color: #4c9870;
+  fill: #9ce4a4;
+}
+.mt-grade button[aria-pressed="true"] svg {
+  color: #2256a1;
+  fill: #a3d9ff;
+}
+.mt-lista {
+  width: min(100%, 480px);
+  display: grid;
+  gap: 7px;
+  padding: 0;
+}
+.mt-lista li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  border-radius: 16px;
+  padding: 7px 8px 10px;
+  animation: mt-aparece 0.28s both;
+}
+.mt-lista b {
+  flex: 1;
+  text-align: left;
+}
+.mt-lista button {
+  padding: 6px;
+}
+.mt-rede,
+.mt-cartaz {
+  display: block;
+  width: min(100%, 470px);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mt-rede svg {
+  width: 100%;
+  height: auto;
+}
+.mt-canteiro {
+  display: grid;
+  gap: 7px;
+}
+.mt-canteiro > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mt-canteiro span {
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  width: clamp(35px, 13cqw, 65px);
+  height: clamp(38px, 10cqw, 58px);
+  background: #fce0b2;
+  border: 2px solid #b08051;
+  color: #684324;
+}
+.mt-canteiro .mt-cerca {
+  background: #f3f7ff;
+  border-style: dashed;
+}
+.mt-canteiro svg,
+.mt-vaso svg {
+  width: 33px;
+  height: 33px;
+  fill: #9bea75;
+  color: #23694b;
+  animation: mt-aparece 0.3s both;
+}
+.mt-canteiro .mt-cerca svg {
+  color: #a02e1a;
+}
+.mt-vaso {
+  flex-direction: column;
+  min-width: 105px;
+}
+.mt-vaso svg + svg {
+  color: #1556a6;
+  fill: #a9ddfe;
+}
+.mt-paineis {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.mt-pixels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 5px;
+}
+.mt-pixels span,
+.mt-fita i {
+  display: inline-block;
+  height: clamp(22px, 5cqw, 36px);
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 6px;
+  border: 2px solid #6181ae;
+}
+.mt-pixels button {
+  min-width: 45px;
+  min-height: 45px;
+  border-radius: 8px;
+}
+.mt-pixels button[aria-pressed="true"],
+.mt-pixels [data-cor="Mata"],
+.mt-fita [data-cor="Mata"] {
+  color: white;
+  background: #16634e;
+}
+.mt-fita [data-cor="Areia"] {
+  background: repeating-linear-gradient(45deg, #ebc484 0 3px, #ffe1b6 3px 6px);
+}
+.mt-fita [data-cor="Água"] {
+  background: repeating-linear-gradient(#3e8dda 0 4px, #9ad5ff 4px 7px);
+}
+.mt-fita [data-cor="Sol"] {
+  background: #ffd048;
+  border-radius: 100%;
+}
+.mt-som {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+.mt-som button {
+  flex-direction: column;
+  padding: 10px 2px;
+}
+.mt-fita button {
+  min-width: 0;
+}
+.mt-nota,
+.mt-slide {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: min(100%, 440px);
+  background: #fffcf0;
+  border: 2px solid #e8c683;
+  border-radius: 14px;
+  box-shadow: 0 4px #d5c5a7;
+}
+.mt-nota strong,
+.mt-slide strong {
+  font:
+    800 24px / 1.15 var(--font-baloo),
+    sans-serif;
+}
+.mt-slide {
+  background: #215773;
+  color: #fff;
+  border-color: #1b4361;
+  box-shadow: 0 4px #93b8db;
+}
+.mt-slide > svg,
+.mt-nota > svg {
+  width: 52px;
+  height: 52px;
+  fill: #ffcf68;
+  color: #1d4065;
+  stroke-width: 1.65;
+}
+.mt-estacao .mt-download {
+  pointer-events: auto;
+}
+.mt-fontes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.92em;
+}
+.mt-fontes > span {
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  border-left: 5px solid #5d7cd4;
+}
+.mt-fontes > span:nth-child(even) {
+  border-color: #2a9174;
+}
+@keyframes mt-aparece {
+  from {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+@container (max-width: 540px) {
+  .mt-grupos > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 8px 7px 10px;
+  }
+  .mt-grupos button {
+    flex-basis: 76px;
+    padding: 7px 5px;
+    min-height: 46px;
+    gap: 3px;
+  }
+  .mt-grupos b {
+    font-size: 15px;
+  }
+  .mt-visor {
+    padding: 10px 7px;
+  }
+  .mt-topo strong {
+    font-size: 18px;
+  }
+  .mt-estacao .mt-topo button {
+    font-size: 14px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .mt-estacao .mt-ajuda {
+    flex-direction: column;
+  }
+  .mt-comandos button {
+    padding: 5px;
+    font-size: 15px;
+    gap: 4px;
+  }
+  .mt-lista li {
+    gap: 4px;
+    padding: 7px 4px;
+  }
+  .mt-lista button {
+    min-width: 42px;
+    padding: 4px;
+  }
+  .mt-lista b {
+    font-size: 14px;
+  }
+  .mt-som {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mt-paineis > div:nth-child(2) {
+    order: 3;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+  }
+  .mt-estacao .mt-fita span {
+    padding: 6px;
+    font-size: 15px;
+  }
+  .mt-fontes {
+    font-size: 14px;
+  }
+  .mt-fita button {
+    padding: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-estacao * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

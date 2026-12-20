@@ -235,6 +235,7 @@ function GameStage({
   const aulaPorEtapas =
     config.mechanic === 'aula_computacao' ||
     config.mechanic === 'aula_exp_computacao' ||
+    config.mechanic === 'aula_ct_computacao' ||
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_ct_financas'
@@ -253,7 +254,11 @@ function GameStage({
   const asked =
     toy && card
       ? card.toyPrompt
-      : falaDaRodada(prever ?? mudar ?? (segundoGesto ? (config.depois ?? prompt) : prompt))
+      : falaDaRodada(
+          prever ??
+            mudar ??
+            (segundoGesto && 'depois' in config ? (config.depois ?? prompt) : prompt),
+        )
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
@@ -315,7 +320,8 @@ function GameStage({
           aria-label={
             config.mechanic === 'aula_ct_financas' ||
             config.mechanic === 'aula_computacao' ||
-            config.mechanic === 'aula_exp_computacao'
+            config.mechanic === 'aula_exp_computacao' ||
+            config.mechanic === 'aula_ct_computacao'
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }
@@ -524,7 +530,7 @@ function GameStage({
               disabled={disabled}
               onClick={() => {
                 const index =
-                  aulaPorEtapas && config.depois
+                  aulaPorEtapas && 'depois' in config && config.depois
                     ? segundoGesto
                       ? result?.marks?.includes('revisada') && hints.length > 2
                         ? 2

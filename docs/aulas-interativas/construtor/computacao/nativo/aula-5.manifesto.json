@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-5",
+  "title": "O robô da rega",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Se o solo estiver seco\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A sugestão que falhou\n\nMontar e depurar um programa que percorre vasos, decide o que fazer e avança.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Observe, escolha a ação, avance e repita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Regue só os vasos secos e visite todos.",
+                "hints": [
+                  "O vaso seco precisa de uma gota.",
+                  "O último vaso também precisa de uma visita."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rega",
+                  "historia": "Um robô percorre os vasos em ordem. Antes de avançar, lê o solo. Se está seco, precisa de água. Se está úmido, deve ficar como está. O robô repete a decisão até visitar todos os vasos. Monte uma regra que cuide de cada um deles.",
+                  "titulo": "Se o solo estiver seco",
+                  "quadro": "Vasos 1 e 3 secos • Vaso 2 úmido",
+                  "grupos": [
+                    {
+                      "nome": "Se o solo está seco",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Se o solo está úmido",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Quando parar",
+                      "opcoes": ["Após 2 vasos", "Após o último"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rega",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "O primeiro vaso continuou seco. Confira a ação para solo seco.",
+                  "tente": "Confira se o robô poupou o vaso úmido e chegou ao fim.",
+                  "explanation": "O robô tomou uma decisão a cada visita e regou os vasos 1 e 3."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma sugestão precisa passar pelo teste do último vaso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste a sugestão da IA. Corrija a parada para cuidar dos três vasos.",
+                "hints": [
+                  "Os dois primeiros vasos receberam os cuidados certos.",
+                  "Mude a regra que encerra as visitas."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "reparo",
+                  "historia": "Uma ferramenta de inteligência artificial sugeriu parar depois do segundo vaso. Parece que tudo funcionou, até olharmos o terceiro. Vamos acompanhar o programa, procurar a primeira falha e corrigir uma parte só. Anote na apresentação que a sugestão foi testada pela equipe.",
+                  "titulo": "A sugestão que falhou",
+                  "quadro": "Vaso 1 úmido • Vasos 2 e 3 secos",
+                  "grupos": [
+                    {
+                      "nome": "Se o solo está seco",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Se o solo está úmido",
+                      "opcoes": ["Regar", "Seguir sem regar"]
+                    },
+                    {
+                      "nome": "Quando parar",
+                      "opcoes": ["Após 2 vasos", "Após o último"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "reparo",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "O vaso seco precisa ser regado. Reveja a primeira decisão.",
+                  "tente": "Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?",
+                  "explanation": "A equipe revisou a sugestão da IA. O terceiro vaso também recebeu água."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Se o solo estiver seco",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A sugestão que falhou",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar e depurar um programa que percorre vasos, decide o que fazer e avança.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

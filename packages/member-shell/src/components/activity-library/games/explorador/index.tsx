@@ -12,6 +12,7 @@ import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
 import { A2_FIGURAS, A2_JOGOS } from './a2-jogos'
 import { A3_FIGURAS, A3_JOGOS } from './a3-jogos'
 import { AulaComputacao } from './aula-computacao'
+import { AulaCtComputacao } from './aula-ct-computacao'
 import { AulaCtFinancas } from './aula-ct-financas'
 import { AulaExpComputacao } from './aula-exp-computacao'
 import { AulaExpFinancas } from './aula-exp-financas'
@@ -81,6 +82,7 @@ const JOGOS: ExploradorJogos = {
   ...A1_JOGOS,
   aula_computacao: AulaComputacao,
   aula_exp_computacao: AulaExpComputacao,
+  aula_ct_computacao: AulaCtComputacao,
   aula_financas: AulaFinancas,
   aula_exp_financas: AulaExpFinancas,
   aula_ct_financas: AulaCtFinancas,
