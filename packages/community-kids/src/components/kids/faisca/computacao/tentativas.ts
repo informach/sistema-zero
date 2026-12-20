@@ -5,7 +5,10 @@ import {
   LearnerLibraryAccessSchema,
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
-import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import {
+  ActivityRequestError,
+  createActivityPlayerApi,
+} from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { avancado, type Convite, convites, type Item, intermediario } from './catalogo'
 
@@ -40,6 +43,25 @@ function feitas(view: View) {
   }
   // Se a última conclusão falhou, a última rodada pode ser repetida para concluir a tentativa.
   return view.attempt.state === 'completed' ? 3 : Math.min(2, passed)
+}
+
+// Cada chamada pode ser repetida uma vez, com o mesmo corpo e operationId.
+// A nova tentativa passa de novo pela autorização do servidor.
+async function gravar<T>(signal: AbortSignal, envio: () => Promise<T>): Promise<T> {
+  try {
+    return await envio()
+  } catch (error) {
+    if (
+      !(error instanceof ActivityRequestError) ||
+      error.status !== 503 ||
+      error.code !== 'ACTIVITY_UNAVAILABLE'
+    )
+      throw error
+    signal.throwIfAborted()
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    signal.throwIfAborted()
+    return envio()
+  }
 }
 
 export async function conectar(
@@ -155,14 +177,22 @@ export async function conectar(
           origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
         })
       starts.set(game, body)
-      const result = await request(base + '/tentativas', {
-        signal,
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body,
+      const created = await gravar(signal, async () => {
+        const result = await request(base + '/tentativas', {
+          signal,
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body,
+        })
+        const data = await result.json()
+        if (!result.ok)
+          throw new ActivityRequestError(
+            result.status,
+            data?.error?.code,
+            'Não foi possível abrir a partida.',
+          )
+        return data
       })
-      if (!result.ok) throw Error()
-      const created = await result.json()
       id = created.attempt?.id
       if (!id) throw Error()
       opened.set(game, id)
@@ -214,7 +244,9 @@ export async function conectar(
       }
       const key = JSON.stringify([id, cmd])
       if (key !== last.key) last = { key, id: crypto.randomUUID() }
-      view = await api.interact(id, { ...cmd, operationId: last.id })
+      const command = { ...cmd, operationId: last.id }
+      const attemptId = id
+      view = await gravar(signal, () => api.interact(attemptId, command))
       if (!view.interactions?.some((i) => i.stepId === step.id && i.result === 'passed'))
         return false
     }
