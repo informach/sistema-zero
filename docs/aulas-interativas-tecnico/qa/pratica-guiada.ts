@@ -43,7 +43,7 @@ function painel(caso: Caso, escolhas: LearningChoice[]) {
     ?.map(
       ({ rotulo, resultado }, i) => `
     <button type="button" data-cenario="${i}" aria-pressed="false" aria-controls="resultado-${i}">${escapar(rotulo)}</button>
-    <p id="resultado-${i}" hidden>${escapar(resultado)}</p>`,
+    <div role="status"><p id="resultado-${i}" hidden>${escapar(resultado)}</p></div>`,
     )
     .join('')
   return `

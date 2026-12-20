@@ -94,6 +94,18 @@ for (const curso of catalogo.courses) {
     assert(isLearningManifest(aula), arquivo)
     assert.equal(aula.lessonSlug, `${curso.slug}-aula-${i + 1}`, arquivo)
     assert.equal(aula.courseSlug, curso.slug, arquivo)
+    const videos = aula.blocks.filter((bloco) => 'plannedVideo' in bloco)
+    assert.deepEqual(
+      videos.map((bloco) => bloco.key),
+      ['video-1', 'video-2'],
+      arquivo,
+    )
+    const partesDeVideo = curso.videoParts.filter((parte) => parte.lessonSlug === aula.lessonSlug)
+    assert.deepEqual(
+      partesDeVideo.map((parte) => parte.videoKey),
+      videos.map((video) => video.key),
+      arquivo,
+    )
     const comum = i < 14
     const fonte = comum
       ? fundamentos
