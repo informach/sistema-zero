@@ -60,7 +60,20 @@ export const feira = [
   'Quem publicou?',
   'Manual da feira',
 ] as const
+export const oficina = [
+  'A esteira da oficina',
+  'Portas da feira',
+  'Pontes do bairro',
+  'Desenho por sinais',
+  'Paleta em números',
+  'Pesquisa com respeito',
+  'Créditos do mural',
+  'Duas cópias do cartaz',
+  'A vez de imprimir',
+  'Quem organiza a cabine?',
+] as const
 const niveis = {
+  'construtor-intermediario': oficina,
   'construtor-basico': feira,
   'explorador-avancado': parque,
   basico: titulos,
@@ -83,11 +96,21 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
   return null
 }
 
+const variante: Record<Nivel, string> = {
+  basico: 'Brincar nas ilhas',
+  intermediario: 'Brincar nas ilhas',
+  avancado: 'Brincar nas ilhas',
+  'explorador-basico': 'Explorar a vila',
+  'explorador-intermediario': 'Explorar a estação',
+  'explorador-avancado': 'Explorar o parque',
+  'construtor-basico': 'Explorar a feira',
+  'construtor-intermediario': 'Explorar a oficina',
+}
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
   const explorador = nivel.startsWith('explorador-')
-  const construtor = nivel === 'construtor-basico'
+  const construtor = nivel.startsWith('construtor-')
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
@@ -96,17 +119,12 @@ export function ordemDosJogos(items: readonly Item[]) {
       item.learningArea !== 'computacao'
     )
       return null
-    const variants = construtor
-      ? ['Explorar a feira']
-      : title === intermediario[5]
+    const variants =
+      title === intermediario[5]
         ? Object.values(convites)
         : title === estacao[4]
           ? Object.values(festas)
-          : nivel === 'explorador-avancado'
-            ? ['Explorar o parque']
-            : nivel === 'explorador-intermediario'
-              ? ['Explorar a estação']
-              : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
+          : [variante[nivel]]
     if (
       item.variants.length !== variants.length ||
       !variants.every((name) => item.variants.some((v) => v.title === name)) ||

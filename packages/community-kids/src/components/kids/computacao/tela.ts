@@ -10,18 +10,17 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
-  const pasta =
-    nivel === 'construtor-basico'
-      ? '/computacao-construtor/'
-      : nivel === 'explorador-avancado'
-        ? '/computacao-explorador/avancado/'
-        : nivel === 'explorador-intermediario'
-          ? '/computacao-explorador/intermediario/'
-          : !ilhasDoFaisca
-            ? '/computacao-explorador/'
-            : nivel === 'basico'
-              ? path
-              : path + nivel + '/'
+  const pastas: Record<Nivel, string> = {
+    basico: path,
+    intermediario: path + 'intermediario/',
+    avancado: path + 'avancado/',
+    'explorador-basico': '/computacao-explorador/',
+    'explorador-intermediario': '/computacao-explorador/intermediario/',
+    'explorador-avancado': '/computacao-explorador/avancado/',
+    'construtor-basico': '/computacao-construtor/',
+    'construtor-intermediario': '/computacao-construtor/intermediario/',
+  }
+  const pasta = pastas[nivel]
   const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
@@ -33,7 +32,11 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     })
   }
   const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
-    !ilhasDoFaisca ? '' : resource(path + 'style.css').then((r) => r.text()),
+    nivel === 'construtor-intermediario'
+      ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
+      : !ilhasDoFaisca
+        ? ''
+        : resource(path + 'style.css').then((r) => r.text()),
     nivel !== 'basico' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
