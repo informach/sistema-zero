@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-4",
+  "title": "A porta dos sensores",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois sinais juntos\n\nUsar E, OU e NÃO para prever o estado de uma porta em casos diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Alerta para a equipe\n\nUsar E, OU e NÃO para prever o estado de uma porta em casos diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Com E, os dois sinais precisam valer ao mesmo tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra só quando há sol E o solo está seco.",
+                "hints": [
+                  "Compare os dois sinais da primeira linha.",
+                  "Nas outras linhas, qual sinal está faltando?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "e",
+                  "historia": "A porta de irrigação depende de dois sinais. Para abrir, precisa ter sol E solo seco. Se apenas um sinal chegar, ela continua fechada. Teste três horários. Em cada linha, preveja o resultado antes de ligar os sensores.",
+                  "titulo": "Dois sinais juntos",
+                  "quadro": "Cada linha é um novo teste.",
+                  "grupos": [
+                    {
+                      "nome": "Sol e solo seco",
+                      "opcoes": ["Fecha", "Abre"]
+                    },
+                    {
+                      "nome": "Sol e solo úmido",
+                      "opcoes": ["Fecha", "Abre"]
+                    },
+                    {
+                      "nome": "Sombra e solo seco",
+                      "opcoes": ["Fecha", "Abre"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "e",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Com sol e solo seco, as duas condições foram atendidas.",
+                  "tente": "Nesta linha falta uma condição. Basta uma faltar para a porta fechar.",
+                  "explanation": "Só a primeira linha reuniu sol e solo seco ao mesmo tempo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O NÃO inverte a pista sobre a luz. Com OU, uma pista já basta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ative o alerta se há vento OU se NÃO há luz.",
+                "hints": [
+                  "Com vento, o alerta já pode tocar.",
+                  "Escuro significa que não há luz. O que acontece se as duas pistas valerem?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ou",
+                  "historia": "A regra do alerta é diferente. Ele toca se há vento OU se NÃO há luz. Não ter luz significa estar no escuro. O ou aceita uma das condições e também as duas juntas. Verifique cada cenário antes de decidir.",
+                  "titulo": "Alerta para a equipe",
+                  "quadro": "Compare os quatro casos de vento e luz.",
+                  "grupos": [
+                    {
+                      "nome": "Vento e luz",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Sem vento e com luz",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Vento e escuro",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    },
+                    {
+                      "nome": "Sem vento e no escuro",
+                      "opcoes": ["Silêncio", "Alerta"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ou",
+                  "planos": [[1, 0, 1, 1]],
+                  "ajuste": "O vento basta para ativar o alerta, mesmo de dia.",
+                  "tente": "Reveja a linha marcada. Com vento ou no escuro, o alerta toca.",
+                  "explanation": "O alerta ficou quieto só quando havia luz e não havia vento."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois sinais juntos",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Alerta para a equipe",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar E, OU e NÃO para prever o estado de uma porta em casos diferentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

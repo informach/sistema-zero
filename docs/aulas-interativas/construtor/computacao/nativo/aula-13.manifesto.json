@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-13",
+  "title": "Escolhas para cada lugar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Sem sinal no vale\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Duas equipes, um mapa\n\nEscolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A melhor ferramenta depende das condições de uso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça anotações sem rede e combine a ferramenta com o motivo.",
+                "hints": [
+                  "Há duas maneiras que funcionam sem sinal.",
+                  "Combine cada ferramenta com o lugar onde ela guarda a anotação."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "campo",
+                  "historia": "No vale não há sinal de internet. A equipe levou um tablet carregado, com editor instalado, e um caderno. Ambos podem guardar anotações. Um formulário que depende de conexão fica fora de alcance. Escolha uma solução e mostre por que ela serve.",
+                  "titulo": "Sem sinal no vale",
+                  "quadro": "Sem rede • Com lápis e tablet carregado",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["Caderno", "Editor local", "Formulário só online"]
+                    },
+                    {
+                      "nome": "Motivo",
+                      "opcoes": ["Grava no aparelho", "Usa papel e lápis", "Envia na hora"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "campo",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Esse formulário exige sinal. Escolha o caderno ou o editor local.",
+                  "tente": "O caderno usa papel. O editor local grava no aparelho. Confira sua dupla.",
+                  "explanation": "Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma cópia para ver não permite editar o mesmo projeto em conjunto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Permita que só as duas equipes editem o mesmo mapa.",
+                "hints": [
+                  "Procure a ferramenta que permite mudar o mesmo documento à distância.",
+                  "Quem precisa editar? Quem não precisa ter acesso?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "equipe",
+                  "historia": "De volta à escola, há conexão e duas equipes em salas diferentes. Precisamos alterar ao mesmo tempo o mesmo mapa sem tornar o projeto público. Uma foto não conserva as partes de edição. Compare o que as ferramentas permitem e escolha a permissão adequada.",
+                  "titulo": "Duas equipes, um mapa",
+                  "quadro": "Na escola • Com rede • Edição simultânea",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["Foto do mapa", "Editor compartilhado", "Caderno na sala 1"]
+                    },
+                    {
+                      "nome": "Acesso",
+                      "opcoes": ["Público", "Só para ver", "Edição para as equipes"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "equipe",
+                  "planos": [[1, 2]],
+                  "ajuste": "Uma imagem ou um caderno separado não permite a edição simultânea.",
+                  "tente": "Restrinja a edição às duas equipes, sem abrir ao público.",
+                  "explanation": "A rede permite trabalhar em conjunto. A permissão limita quem pode mudar o mapa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Sem sinal no vale",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Duas equipes, um mapa",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conexão, uso e recursos disponíveis.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

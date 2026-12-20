@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-14",
+  "title": "Missão de encerramento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A contagem final\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O mural da estação\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Inclua observações reais que não estejam repetidas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o filtro. Conte só as observações reais sem repetição.",
+                "hints": [
+                  "O primeiro registro atende aos dois critérios.",
+                  "Ensaio e repetição ficam fora por motivos diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "historia": "Há quatro registros no caderno. Um deles é só um ensaio da câmera. Outro é uma repetição. Para contar os avistamentos, vamos percorrer a lista. Para cada ficha, pergunte se é uma observação real e se não está repetida. Se as duas respostas forem sim, inclua a ficha. Depois compare sua seleção.",
+                  "titulo": "A contagem final",
+                  "quadro": "Uma decisão para cada registro.",
+                  "grupos": [
+                    {
+                      "nome": "1 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "2 · Ensaio, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "3 · Ave real, repetida",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    },
+                    {
+                      "nome": "4 · Ave real, primeira vez",
+                      "opcoes": ["Deixar fora", "Incluir"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "filtro",
+                  "planos": [[1, 0, 0, 1]],
+                  "ajuste": "O registro 1 é real e ainda não apareceu.",
+                  "tente": "Olhe a ficha marcada. Confira o tipo e depois veja se é repetida.",
+                  "explanation": "O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Confira os dados, a permissão e o crédito antes de mostrar o trabalho.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o boletim final com a contagem revisada e uma imagem autorizada.",
+                "hints": [
+                  "Use o total que passou pelo filtro.",
+                  "Só uma das imagens tem autorização com autoria conhecida."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "boletim",
+                  "historia": "Chegou a hora de apresentar a expedição. O relatório tem duas observações válidas. A turma fez uma ilustração e autorizou o uso com crédito. Há também uma foto de visitantes sem permissão. Faça o boletim com o resultado conferido, a imagem autorizada e a autoria.",
+                  "titulo": "O mural da estação",
+                  "quadro": "O filtro confirmou 2 registros. Só o desenho tem permissão.",
+                  "grupos": [
+                    {
+                      "nome": "Manchete",
+                      "opcoes": ["4 observações", "2 observações"]
+                    },
+                    {
+                      "nome": "Imagem",
+                      "opcoes": ["Desenho da turma", "Foto sem permissão"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Sem nome", "Arte da turma"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "boletim",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O boletim precisa usar o total revisado. Ensaio e duplicação não contam.",
+                  "tente": "Revise a autorização da imagem e o crédito da turma.",
+                  "explanation": "Boletim pronto! Você organizou dados, testou uma regra e publicou no mural simulado com cuidado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A contagem final",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O mural da estação",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

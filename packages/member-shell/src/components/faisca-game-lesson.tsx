@@ -34,6 +34,7 @@ function estadoDo(
       if (
         config.mechanic === 'aula_computacao' ||
         config.mechanic === 'aula_exp_computacao' ||
+        config.mechanic === 'aula_ct_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
         config.mechanic === 'aula_ct_financas'
@@ -100,7 +101,9 @@ export function FaiscaGameMomentos({
   if (!momento) return null
   const narrativas = activity.momentos.flatMap((m) => {
     const c = m.interaction.config
-    return c.mechanic === 'aula_computacao' || c.mechanic === 'aula_exp_computacao'
+    return c.mechanic === 'aula_computacao' ||
+      c.mechanic === 'aula_exp_computacao' ||
+      c.mechanic === 'aula_ct_computacao'
       ? [{ key: m.key, titulo: c.titulo, texto: c.historia }]
       : []
   })
@@ -242,6 +245,7 @@ export function FaiscaGameMomentos({
           if (
             momento.interaction.config.mechanic === 'aula_computacao' ||
             momento.interaction.config.mechanic === 'aula_exp_computacao' ||
+            momento.interaction.config.mechanic === 'aula_ct_computacao' ||
             momento.interaction.config.mechanic === 'aula_financas' ||
             momento.interaction.config.mechanic === 'aula_exp_financas' ||
             momento.interaction.config.mechanic === 'aula_ct_financas'

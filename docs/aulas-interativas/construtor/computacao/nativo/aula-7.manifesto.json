@@ -1,0 +1,185 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-7",
+  "title": "Por dentro da estação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caminho do canto\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quem organiza os pedidos?\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cada parte do computador tem uma função no percurso do som.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho para captar, processar, guardar e ouvir.",
+                "hints": [
+                  "Qual peça recebe o canto da ave?",
+                  "O arquivo fica guardado antes de ser ouvido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "som",
+                  "historia": "A equipe quer captar o canto de uma ave, transformar o sinal, guardar o arquivo e ouvir depois. O microfone recebe o som. O processador executa os cálculos. O armazenamento conserva os dados. Para ouvir, é preciso uma saída de som. Ligue as peças conforme a tarefa.",
+                  "titulo": "O caminho do canto",
+                  "quadro": "Toque nas peças na ordem do percurso.",
+                  "grupos": [
+                    {
+                      "nome": "Captar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Processar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Guardar",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    },
+                    {
+                      "nome": "Ouvir",
+                      "opcoes": [
+                        "Tela",
+                        "Microfone",
+                        "Processador",
+                        "Armazenamento",
+                        "Alto-falante"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "som",
+                  "planos": [[1, 2, 3, 4]],
+                  "ajuste": "Comece na peça que recebe som do ambiente.",
+                  "tente": "Compare a função marcada com a peça escolhida. Para ouvir, precisamos de uma saída de som.",
+                  "explanation": "A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O sistema operacional faz a ligação entre o programa e o equipamento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue o gravador à caixa de som da turma.",
+                "hints": [
+                  "O arquivo guarda dados. Quem gerencia os dispositivos?",
+                  "Todos querem ouvir juntos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "sistema",
+                  "historia": "O programa de gravação pede para abrir o arquivo e tocar o som. O sistema operacional executa programas e organiza o acesso às peças. Se o som estiver saindo pelos fones, aumentar o brilho não ajuda. Teste a ligação e mude o destino do áudio.",
+                  "titulo": "Quem organiza os pedidos?",
+                  "quadro": "O arquivo já foi gravado. A saída atual é o fone.",
+                  "grupos": [
+                    {
+                      "nome": "Quem organiza o pedido?",
+                      "opcoes": ["Arquivo de som", "Sistema operacional", "Fotografia"]
+                    },
+                    {
+                      "nome": "Nova saída",
+                      "opcoes": ["Fones", "Monitor sem áudio", "Caixa de som"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "sistema",
+                  "planos": [[1, 2]],
+                  "ajuste": "O pedido precisa de uma camada que gerencia programas e dispositivos.",
+                  "tente": "A saída escolhida ainda não leva o som à turma.",
+                  "explanation": "O sistema operacional encaminhou o som do aplicativo à caixa escolhida."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caminho do canto",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quem organiza os pedidos?",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

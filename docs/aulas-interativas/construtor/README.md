@@ -1,5 +1,7 @@
 # Construtor(a)
 
+[Curso de Computação • Estação da Mata](computacao/roteiros/README.md) • 14 aulas para 9 e 10 anos, com [28 práticas em sequência](computacao/nativo/modulos.md) e [as 19 habilidades anuais do 4º e do 5º ano](computacao/roteiros/BNCC.md).
+
 [Computação • Básico](computacao/bibliotecas/README.md) • Feira das Invenções para 9 e 10 anos, com seis atividades em três rodadas e sete habilidades da BNCC Computação.
 
 [Computação • Intermediário](computacao/bibliotecas/README.md#intermediário--oficina-da-feira) • Oficina da Feira para 9 e 10 anos, com dez atividades, 30 rodadas e onze habilidades nos três eixos.

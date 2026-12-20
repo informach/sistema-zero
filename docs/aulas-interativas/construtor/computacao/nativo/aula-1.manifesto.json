@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-1",
+  "title": "O mapa da reserva",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois pontos na mata\n\nLocalizar células por coordenadas e editar os campos de um registro sem perder sua identidade.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que mudou no abrigo?\n\nLocalizar células por coordenadas e editar os campos de um registro sem perder sua identidade.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Em B três, procure a linha B e a coluna 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque a nascente em B3. Depois marque o abrigo em C1.",
+                "hints": [
+                  "Siga a segunda linha até o fim.",
+                  "O abrigo fica no começo da última linha."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "grade",
+                  "historia": "A equipe da Estação da Mata vai estudar os pássaros. No mapa, as letras marcam as linhas e os números marcam as colunas. Essa grade é uma matriz. Para encontrar A dois, sigo a linha A até a segunda coluna. Sua missão é marcar dois pontos novos, na ordem do roteiro.",
+                  "titulo": "Dois pontos na mata",
+                  "quadro": "A letra indica a linha. O número indica a coluna.",
+                  "grupos": [
+                    {
+                      "nome": "Nascente",
+                      "opcoes": ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+                    },
+                    {
+                      "nome": "Abrigo",
+                      "opcoes": ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "grade",
+                  "planos": [[5, 6]],
+                  "ajuste": "Confira a nascente. Cruze a linha B com a coluna 3.",
+                  "tente": "Confira o abrigo. C1 fica na linha de baixo, à esquerda.",
+                  "explanation": "As coordenadas indicam dois lugares diferentes na mesma matriz."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um registro reúne campos sobre o mesmo objeto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atualize o abrigo em C1 para “Em manutenção”. Preserve a nascente.",
+                "hints": [
+                  "Identifique o ponto pelo nome e pela posição.",
+                  "A situação mudou por um tempo. O código ficou igual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ficha",
+                  "historia": "Cada ponto tem um registro, como uma ficha com campos. O código identifica o lugar. Os campos contam onde fica e o que acontece lá. Chegou um aviso. A estação do abrigo continua no mesmo lugar, mas agora está em manutenção. Edite só o necessário.",
+                  "titulo": "O que mudou no abrigo?",
+                  "quadro": "N1 • Nascente em B3  /  A2 • Abrigo em C1",
+                  "grupos": [
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["N1 · Nascente", "A2 · Abrigo"]
+                    },
+                    {
+                      "nome": "Situação",
+                      "opcoes": ["Aberto", "Em manutenção", "Fechado para sempre"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "ficha",
+                  "planos": [[1, 1]],
+                  "ajuste": "Você mudou a ficha da nascente. Selecione o abrigo.",
+                  "tente": "A equipe vai consertar o abrigo. Confira a situação temporária.",
+                  "explanation": "O registro A2 mudou de situação e continuou em C1. A outra ficha ficou intacta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois pontos na mata",
+      "objective": "Localizar células por coordenadas e editar os campos de um registro sem perder sua identidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que mudou no abrigo?",
+      "objective": "Localizar células por coordenadas e editar os campos de um registro sem perder sua identidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar células por coordenadas e editar os campos de um registro sem perder sua identidade.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
