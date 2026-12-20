@@ -1,0 +1,126 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-6",
+  "title": "Escolher e esperar",
+  "blocks": [
+    {
+      "key": "video-a6-mesada",
+      "plannedVideo": "Título: A mesada da Bia\n\nConstruir um combinado com uma situação e uma ação possível."
+    },
+    {
+      "key": "video-a6-comparar",
+      "plannedVideo": "Título: Comparar e decidir\n\nCalcular o preço com frete e decidir o que cabe no orçamento fictício."
+    },
+    {
+      "key": "video-a6-meta",
+      "plannedVideo": "Título: Uma meta para juntar\n\nRecalcular o prazo da meta e criar uma alternativa sem dinheiro."
+    },
+    {
+      "key": "atividade-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Escolher com um limite**\n\nSimulem uma loja com seis fichas. O adesivo custa duas e a bola, cinco. Tentem comprar um item e contem o que sobra. As duas compras juntas exigiriam sete fichas.\n\nCom os maiores, comparem o fone de R$ 70 com frete de R$ 15 e o de R$ 80 com frete grátis. De R$ 100, reservem R$ 30 para o passeio. Qual cabe nos R$ 70 restantes? Nenhum. Que opção vocês procurariam agora?\n\nFaçam um combinado. “Se aparecer uma oferta, então vou anotar o preço total e conferir o que sobra.” Ensaiem com outra oferta. Para uma meta sem dinheiro, usem três tardes para criar uma história. Se uma tarde ficar ocupada, refaçam o calendário."
+      }
+    },
+    {
+      "key": "adaptar-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nUse fichas grandes de papel. Escolham entre uma coisa que custa duas e outra que custa três. Comecem com quatro fichas.\n\n**Com adolescentes mais velhos**\n\nCompare dois planos fictícios de internet. Um cobra R$ 40 por mês mais R$ 60 de instalação. O outro cobra R$ 50 por mês. Em seis meses, ambos custam R$ 300. Em doze, o primeiro custa R$ 540 e o segundo R$ 600. Antes de escolher, o que mais precisariam conferir?"
+      }
+    },
+    {
+      "key": "quiz-a6",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Com R$ 100 e R$ 30 reservados, cabe um fone de R$ 70 mais R$ 15 de entrega?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Não. Ficariam só R$ 15 para o passeio."
+              },
+              {
+                "id": "b",
+                "label": "Sim, porque o produto custa R$ 70."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "O custo final é R$ 85. Para preservar o passeio, o limite é R$ 70."
+          },
+          {
+            "id": "q2",
+            "prompt": "Qual combinado identifica o momento de agir?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Vou ter mais paciência."
+              },
+              {
+                "id": "b",
+                "label": "Se eu vir uma oferta, vou anotar o total antes de decidir."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "O segundo liga uma situação identificável a uma ação possível."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Antes de julgar a escolha, pergunte o que a criança sabia e queria.\n- Some o frete e confira o que precisa sobrar.\n- Combine uma ação para uma situação conhecida e reveja o prazo quando for preciso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "mesada",
+      "title": "A mesada da Bia",
+      "objective": "Construir um combinado com uma situação e uma ação possível.",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-mesada"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-mesada"]
+      }
+    },
+    {
+      "key": "comparar",
+      "title": "Comparar e decidir",
+      "objective": "Calcular o preço com frete e decidir o que cabe no orçamento fictício.",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-comparar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-comparar"]
+      }
+    },
+    {
+      "key": "meta",
+      "title": "Uma meta para juntar",
+      "objective": "Recalcular o prazo da meta e criar uma alternativa sem dinheiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-meta", "atividade-a6", "adaptar-a6", "quiz-a6", "resumo-a6"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-meta"]
+      }
+    }
+  ]
+}

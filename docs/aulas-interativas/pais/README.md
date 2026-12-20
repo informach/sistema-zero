@@ -2,7 +2,7 @@
 
 ## Em preparação
 
-[**Pensar também se treina**](../../propostas/curso-pais-treinar-o-pensamento-2026-12-19/modulos.md) prevê oito aulas para responsáveis de crianças e adolescentes de 5 a 17 anos. A [proposta e as fontes](../../propostas/curso-pais-treinar-o-pensamento-2026-12-19/fontes.md) registram as decisões em aberto. Em 19/12, a primeira entrega incluiu 20 clipes em roteiro e texto de voz para as aulas 1 a 7. O roteiro por si só não libera a aula.
+[**Pensar também se treina**](pensar-tambem-se-treina/README.md) reúne oito aulas para responsáveis por crianças e adolescentes de 5 a 17 anos, com 22 clipes roteirizados, seis desafios opcionais, [versão de leitura](pensar-tambem-se-treina/leitura.md) e [apostila preenchível](pensar-tambem-se-treina/apostila.pdf). A [revisão de evidências](pensar-tambem-se-treina/fontes.md) distingue prática, manutenção e uso em outra tarefa. A gravação e a publicação continuam pendentes.
 
 Para substituir o curso de entrada, confira os manifestos, os vídeos, a apostila, o convite da última aula e o acesso do responsável. Verifique em conjunto a página pública, a inscrição por código e o curso indicado pelo [Mapa de habilidades](../../../packages/core/src/skills/index.ts). Preserve os certificados e o presente de quem já fez o curso anterior.
 
