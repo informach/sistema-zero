@@ -1,0 +1,126 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-5",
+  "title": "Planejar e criar",
+  "blocks": [
+    {
+      "key": "video-a5-dividir",
+      "plannedVideo": "Título: Dividir o grande em partes\n\nDistinguir o essencial da primeira entrega e as ideias que podem esperar."
+    },
+    {
+      "key": "video-a5-criar",
+      "plannedVideo": "Título: Criar o próprio jogo\n\nModificar uma regra e observar o efeito no jogo da gata."
+    },
+    {
+      "key": "video-a5-mostrar",
+      "plannedVideo": "Título: Mostrar e explicar\n\nPedir permissão para sugerir uma mudança e mostrar o projeto com segurança."
+    },
+    {
+      "key": "atividade-a5",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Um jogo para testar hoje**\n\nDesenhem um caminho com seis casas. Escolham uma regra de movimento e uma condição para ganhar. Dá para jogar com uma moeda como marcador. Quem preferir pode planejar um desenho ou uma história.\n\nSeparem o essencial do que pode ficar para depois. Decidam quem faz cada parte. Testem uma rodada. Quem experimentou descreve onde se perdeu. Quem criou escolhe se quer mudar algo. Testem de novo e comparem.\n\nMostrar a alguém de confiança em casa é suficiente. Antes de qualquer publicação, respeitem a escolha da criança, as regras do perfil, a autorização da família e a privacidade de todos."
+      }
+    },
+    {
+      "key": "adaptar-a5",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nDesenhem um percurso com três casas. Quem criou pode apontar onde o jogador começa e onde termina.\n\n**Com adolescentes mais velhos**\n\nEscolha um projeto que tenha público, como um vídeo para a feira da escola. Antes de gravar, teste o roteiro com alguém e combine o que pode ser compartilhado."
+      }
+    },
+    {
+      "key": "quiz-a5",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "O cartaz é para amanhã e o ensaio para segunda. Por onde começar?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Pelos efeitos da apresentação."
+              },
+              {
+                "id": "b",
+                "label": "Pelo que o cartaz precisa conter."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "O prazo e os requisitos ajudam a escolher o primeiro passo."
+          },
+          {
+            "id": "q2",
+            "prompt": "Bia quer mostrar o jogo só em casa. Como treinar a apresentação?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Convidá-la a explicar uma escolha a alguém que ela escolher."
+              },
+              {
+                "id": "b",
+                "label": "Exigir uma publicação para fechar o projeto."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "É possível explicar, receber uma pergunta e rever o jogo sem expor a criação."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a5",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Defina uma primeira versão possível.\n- Reserve as ideias extras para depois.\n- Peça permissão para dar sugestões e escute a decisão de quem criou."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "dividir",
+      "title": "Dividir o grande em partes",
+      "objective": "Distinguir o essencial da primeira entrega e as ideias que podem esperar.",
+      "intent": "explanation",
+      "blockKeys": ["video-a5-dividir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a5-dividir"]
+      }
+    },
+    {
+      "key": "criar",
+      "title": "Criar o próprio jogo",
+      "objective": "Modificar uma regra e observar o efeito no jogo da gata.",
+      "intent": "explanation",
+      "blockKeys": ["video-a5-criar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a5-criar"]
+      }
+    },
+    {
+      "key": "mostrar",
+      "title": "Mostrar e explicar",
+      "objective": "Pedir permissão para sugerir uma mudança e mostrar o projeto com segurança.",
+      "intent": "explanation",
+      "blockKeys": ["video-a5-mostrar", "atividade-a5", "adaptar-a5", "quiz-a5", "resumo-a5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a5-mostrar"]
+      }
+    }
+  ]
+}

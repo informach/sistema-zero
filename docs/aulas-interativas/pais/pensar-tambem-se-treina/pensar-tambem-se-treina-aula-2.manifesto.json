@@ -1,0 +1,126 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-2",
+  "title": "O mapa do pensamento",
+  "blocks": [
+    {
+      "key": "video-a2-base",
+      "plannedVideo": "Título: A base\n\nReconhecer inibição, memória de trabalho e flexibilidade numa brincadeira."
+    },
+    {
+      "key": "video-a2-em-cima",
+      "plannedVideo": "Título: O que se constrói em cima\n\nRelacionar as seis ações do Mapa de habilidades a uma tarefa sem transformar os registros em notas."
+    },
+    {
+      "key": "video-a2-obra",
+      "plannedVideo": "Título: Um cérebro em obra\n\nAdaptar o apoio ao desenvolvimento, ao contexto e à preferência de quem aprende."
+    },
+    {
+      "key": "atividade-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Dois palpites e uma tentativa**\n\nEscolha uma cena da aula anterior. O que era preciso fazer? Parar antes de responder, segurar uma informação em mente, mudar de caminho ou combinar várias dessas ações?\n\nPense em duas explicações. Se o pedido tinha palavras novas, explique uma delas. Se havia muitos passos, desenhe a sequência. Escolha um apoio com a criança e observe o que acontece. Em outro dia, confira se ainda ajuda.\n\n**Mapa para copiar**\n\n- Pausar. Esperar a vez em uma conversa.\n- Manter uma informação em uso. Lembrar o que procurar enquanto compara duas opções.\n- Mudar de estratégia. Trocar de caminho quando a rua está fechada.\n- Combinar as três. Planejar um trabalho, testar uma saída e revisar.\n\nSe a dificuldade é frequente, causa sofrimento ou prejudica a rotina, converse com a escola e com a equipe de saúde. Não é preciso terminar o curso para buscar ajuda."
+      }
+    },
+    {
+      "key": "adaptar-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nBrinquem de imitar dois gestos. Depois troquem a ordem. Façam juntos se for difícil acompanhar.\n\n**Com adolescentes mais velhos**\n\nCompare dois dias de estudo. Que diferença fizeram o horário, o barulho, as instruções e o intervalo? Escolham uma mudança para experimentar."
+      }
+    },
+    {
+      "key": "quiz-a2",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Theo esqueceu a terceira instrução. O que testar primeiro?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Repetir tudo mais rápido."
+              },
+              {
+                "id": "b",
+                "label": "Deixar os passos à vista e perguntar qual precisa de explicação."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "A lista ajuda a acompanhar a tarefa e a conversa pode revelar uma dúvida."
+          },
+          {
+            "id": "q2",
+            "prompt": "O painel mostra seis registros de planejamento. O que sabemos?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Houve prática registrada."
+              },
+              {
+                "id": "b",
+                "label": "Ele já planeja sozinho."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "A quantidade não mostra a ajuda que ele recebeu."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Pausar, manter uma informação em uso e mudar de caminho podem atuar juntas.\n- O mapa da plataforma registra oportunidades de prática. As seis ações são planejar, dividir o problema, pensar em passos, testar e corrigir, persistir e criar e mostrar.\n- Instruções claras, descanso e apoios visuais podem mudar a experiência."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "base",
+      "title": "A base",
+      "objective": "Reconhecer inibição, memória de trabalho e flexibilidade numa brincadeira.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-base"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-base"]
+      }
+    },
+    {
+      "key": "em-cima",
+      "title": "O que se constrói em cima",
+      "objective": "Relacionar as seis ações do Mapa de habilidades a uma tarefa sem transformar os registros em notas.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-em-cima"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-em-cima"]
+      }
+    },
+    {
+      "key": "obra",
+      "title": "Um cérebro em obra",
+      "objective": "Adaptar o apoio ao desenvolvimento, ao contexto e à preferência de quem aprende.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-obra", "atividade-a2", "adaptar-a2", "quiz-a2", "resumo-a2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-obra"]
+      }
+    }
+  ]
+}

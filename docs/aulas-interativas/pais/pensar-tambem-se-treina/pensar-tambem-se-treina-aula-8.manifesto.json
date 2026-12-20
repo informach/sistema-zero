@@ -1,0 +1,77 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-8",
+  "title": "Um plano de treino",
+  "blocks": [
+    {
+      "key": "video-a8-plano",
+      "plannedVideo": "Título: Uma semana que cabe na rotina\n\nPreencher um plano com uma meta escolhida em conjunto e uma data de revisão."
+    },
+    {
+      "key": "atividade-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Nosso plano em branco**\n\n- Queremos facilitar ______.\n- Quando ______, vamos tentar ______.\n- A criança escolheu ______. O adulto vai ______.\n- Vamos deixar por perto ______.\n- Vamos conversar outra vez em ______.\n- Aconteceu ______. A ajuda que usamos foi ______.\n- Decidimos manter, mudar ou parar porque ______.\n\n**Para você se perguntar**\n\nEu ouvi o que meu filho queria? Ele pôde pedir ajuda ou recusar? O que observei que me fez mudar de ideia? Guarde as respostas em família. É possível começar com uma única tentativa."
+      }
+    },
+    {
+      "key": "adaptar-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nEscolham duas figuras para lembrar o que levar ao sair. Combinem onde vão colocá-las.\n\n**Com adolescentes mais velhos**\n\nQuem estuda escolhe a meta, o lembrete e se quer compartilhar o plano. O adulto combina em que momento estará disponível e pergunta antes de interferir."
+      }
+    },
+    {
+      "key": "video-a8-fechamento",
+      "plannedVideo": "Título: A família da Paula, um mês depois\n\nRevisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar."
+    },
+    {
+      "key": "resumo-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Escolham uma ação que dê para observar.\n- Uma ajuda útil pode continuar disponível.\n- Revejam o plano juntos. Também vale mudar de objetivo ou parar."
+      }
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Pensar também se treina",
+        "bodyText": "Conheceu estratégias para apoiar o planejamento, a resolução de problemas e a tomada de decisões na infância e na adolescência."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "plano",
+      "title": "Uma semana que cabe na rotina",
+      "objective": "Preencher um plano com uma meta escolhida em conjunto e uma data de revisão.",
+      "intent": "explanation",
+      "blockKeys": ["video-a8-plano", "atividade-a8", "adaptar-a8"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a8-plano"]
+      }
+    },
+    {
+      "key": "fechamento",
+      "title": "A família da Paula, um mês depois",
+      "objective": "Revisar a pista da garrafa e a primeira ação do Theo. Decidir como continuar.",
+      "intent": "delivery",
+      "blockKeys": ["video-a8-fechamento", "resumo-a8", "certificado"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a8-fechamento", "certificado"]
+      }
+    }
+  ]
+}

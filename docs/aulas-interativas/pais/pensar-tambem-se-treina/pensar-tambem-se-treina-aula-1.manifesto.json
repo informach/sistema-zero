@@ -1,0 +1,93 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-1",
+  "title": "Por que treinar o pensamento",
+  "blocks": [
+    {
+      "key": "video-a1-abertura",
+      "plannedVideo": "Título: Boas-vindas: uma semana na casa da Paula\n\nConhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa."
+    },
+    {
+      "key": "video-a1-por-que",
+      "plannedVideo": "Título: Por que vale a pena\n\nDistinguir o acompanhamento de uma população, a avaliação escolar e a decisão de uma família."
+    },
+    {
+      "key": "video-a1-treino",
+      "plannedVideo": "Título: Treino é treino\n\nComparar prática e transferência e escolher uma cena para observar."
+    },
+    {
+      "key": "apostila",
+      "content": {
+        "kind": "materials",
+        "title": "Apostila do curso",
+        "items": []
+      }
+    },
+    {
+      "key": "atividade-a1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Um momento que vale rever**\n\n1. Peça licença para observar uma rotina. Inclua uma ocasião que correu bem. Uma cena basta. Se quiser, registre até três.\n2. Anote o pedido, o que a criança fez ou disse e a ajuda disponível. Troque “vive distraída” por algo que outra pessoa também poderia observar.\n3. Pergunte como foi para ela. Guarde o registro em casa, sem fotografar ou publicar.\n\n**Um exemplo de registro**\n\nAo ouvir três pedidos, Bia trouxe o caderno e perguntou o que faltava. Com duas figuras à vista, buscou os outros objetos. Ainda não sabemos o que fez a diferença."
+      }
+    },
+    {
+      "key": "adaptar-a1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nPeça para mostrar, com dois objetos, o que já estava pronto na hora de sair.\n\n**Com adolescentes mais velhos**\n\nPergunte se pode ouvir como foi organizar uma entrega. Combine o que pode ser anotado e deixe a pessoa escolher o que manter privado."
+      }
+    },
+    {
+      "key": "resumo-a1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Descreva o que viu e pergunte o que foi difícil.\n- Acompanhar diferenças entre pessoas ao longo do tempo não revela o efeito de um curso.\n- Ao ouvir uma promessa de melhora, pergunte o que foi medido, com qual comparação e por quanto tempo."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "abertura",
+      "title": "Boas-vindas: uma semana na casa da Paula",
+      "objective": "Conhecer Paula, Bia e Theo e observar uma dificuldade sem presumir sua causa.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-abertura"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-abertura"]
+      }
+    },
+    {
+      "key": "por-que",
+      "title": "Por que vale a pena",
+      "objective": "Distinguir o acompanhamento de uma população, a avaliação escolar e a decisão de uma família.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-por-que"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-por-que"]
+      }
+    },
+    {
+      "key": "treino",
+      "title": "Treino é treino",
+      "objective": "Comparar prática e transferência e escolher uma cena para observar.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-treino", "apostila", "atividade-a1", "adaptar-a1", "resumo-a1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-treino"]
+      }
+    }
+  ]
+}
