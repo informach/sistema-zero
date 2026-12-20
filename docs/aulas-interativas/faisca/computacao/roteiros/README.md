@@ -4,7 +4,7 @@ Curso de Computação da Faísca, 5 e 6 anos. Os planos, as falas e as orientaç
 
 ## Referências e progressão
 
-O Guia de Perfis Pedagógicos, na seção Computação da Faísca, orienta o uso de gestos e objetos, alternância, pequenas rotas, escolhas entre dois estados, representação e participação de um adulto. A seção de apoios orienta a oferecer uma pista por vez. A criança pode apontar, repetir e corrigir o plano sem limite de tempo. A seção de observação orienta a registrar o que mudou na tentativa. As referências da BNCC Computação aparecem em cada roteiro. As aproximações ao primeiro ano usam objetos e mediação.
+O Guia de Perfis Pedagógicos, na seção Computação da Faísca, orienta o uso de gestos e objetos, alternância, pequenas rotas, escolhas entre dois estados, representação e participação de um adulto. A seção de apoios orienta a oferecer uma pista por vez. A criança pode apontar, repetir e corrigir o plano sem limite de tempo. A seção de observação orienta a registrar o que mudou na tentativa. A [matriz da BNCC Computação](BNCC.md) relaciona os 11 objetivos da Educação Infantil e as sete habilidades do 1º ano às evidências de cada aula. As aproximações ao primeiro ano usam objetos e mediação.
 
 O curso segue a organização das aulas da Faísca de Matemática e Educação Financeira. A biblioteca e o desafio final de Computação continuam independentes. A escola ou a família pode retomar cada ideia fora da tela com cartões, gestos e passos.
 
