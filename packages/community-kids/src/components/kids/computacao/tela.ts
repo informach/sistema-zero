@@ -9,7 +9,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     return response
   }
   const path = '/computacao-faisca/'
-  const pasta = nivel === 'basico' ? path : path + nivel + '/'
+  const vila = nivel === 'explorador-basico'
+  const pasta = vila ? '/computacao-explorador/' : nivel === 'basico' ? path : path + nivel + '/'
   const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
@@ -21,7 +22,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     })
   }
   const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
-    resource(path + 'style.css').then((r) => r.text()),
+    vila ? '' : resource(path + 'style.css').then((r) => r.text()),
     nivel !== 'basico' ? text('style.css') : '',
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
@@ -33,8 +34,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     ),
     text('roteiro.json'),
     text('icons.json'),
-    resource(path + 'ilhas.js').then((r) => r.text()),
-    text('jogos.js?v=ilhas'),
+    vila ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+    text(vila ? 'jogos.js' : 'jogos.js?v=ilhas'),
   ])
   // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
   const falas = new Set([

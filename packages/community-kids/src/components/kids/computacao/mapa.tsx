@@ -4,11 +4,11 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { type Item, nivelDasIlhas } from './catalogo'
+import { type Item, mapaDeComputacao } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
-export function ComputacaoFaisca({
+export function MapaComputacao({
   items,
   library,
   subject,
@@ -19,7 +19,7 @@ export function ComputacaoFaisca({
   subject: string
   voltar: string
 }) {
-  const nivel = nivelDasIlhas(items)
+  const nivel = mapaDeComputacao(items)
   const active = useRef<{ id: number; port: MessagePort } | null>(null)
   const onPart = useCallback((index: number) => {
     const request = active.current
@@ -47,7 +47,7 @@ export function ComputacaoFaisca({
     const { signal } = controller
     const channel = new MessageChannel()
     const key = [
-      'sz.computacao.faisca.v1',
+      nivel === 'explorador-basico' ? 'sz.computacao.explorador.v1' : 'sz.computacao.faisca.v1',
       subject,
       library,
       ...items.map((i) => i.revisionId),
@@ -58,11 +58,13 @@ export function ComputacaoFaisca({
         conectar(library, items, signal),
       ])
       if (signal.aborted) return
-      let storage = true,
+      let auto = true,
+        storage = true,
         last = 0,
         drafts = {}
       try {
         const progress = JSON.parse(localStorage.getItem(key) ?? 'null')
+        auto = progress?.auto !== false
         if (Number.isInteger(progress?.last) && items[progress.last]) last = progress.last
         if (
           progress?.drafts &&
@@ -105,7 +107,10 @@ export function ComputacaoFaisca({
         }
         if (data.type === 'draft') {
           try {
-            localStorage.setItem(key, JSON.stringify({ last: data.last, drafts: data.drafts }))
+            localStorage.setItem(
+              key,
+              JSON.stringify({ last: data.last, drafts: data.drafts, auto: data.auto }),
+            )
           } catch {
             channel.port1.postMessage({ type: 'storage' })
           }
@@ -116,7 +121,14 @@ export function ComputacaoFaisca({
         const { game, round } = data
         try {
           const saved = await session.submit(data)
-          channel.port1.postMessage({ round, game, saved, invalid: !saved, signs: session.signs })
+          channel.port1.postMessage({
+            round,
+            game,
+            saved,
+            invalid: !saved,
+            signs: session.signs,
+            vila: session.vila,
+          })
         } catch {
           if (!signal.aborted) channel.port1.postMessage({ round, game, saved: false })
         } finally {
@@ -129,6 +141,8 @@ export function ComputacaoFaisca({
         host.contentWindow?.postMessage(
           {
             stars: session.stars,
+            auto,
+            vila: session.vila,
             invite: session.invite,
             signs: session.signs,
             last,
@@ -157,7 +171,11 @@ export function ComputacaoFaisca({
   if (failure)
     return (
       <KidsAccessUnavailable
-        title="Não deu para abrir as ilhas agora."
+        title={
+          nivel === 'explorador-basico'
+            ? 'Não deu para abrir a vila agora.'
+            : 'Não deu para abrir as ilhas agora.'
+        }
         onRetry={() => {
           fail(false)
         }}
@@ -168,11 +186,13 @@ export function ComputacaoFaisca({
       ref={frame}
       sandbox="allow-scripts"
       title={
-        nivel === 'avancado'
-          ? 'Computação · Faísca · Avançado'
-          : nivel === 'intermediario'
-            ? 'Computação · Faísca · Intermediário'
-            : 'Computação · Faísca · Básico'
+        nivel === 'explorador-basico'
+          ? 'Computação · Explorador · Básico'
+          : nivel === 'avancado'
+            ? 'Computação · Faísca · Avançado'
+            : nivel === 'intermediario'
+              ? 'Computação · Faísca · Intermediário'
+              : 'Computação · Faísca · Básico'
       }
       className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
     />
