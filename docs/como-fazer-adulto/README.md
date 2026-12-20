@@ -1,5 +1,9 @@
 # Como fazer: a biblioteca de ajuda da comunidade adulta
 
+## Publicação de 20/12/2026
+
+O [operador de staging](https://github.com/informach/sistema-zero/actions/runs/50605813573) publicou os 13 tutoriais revisados deste aplicativo. Conferiu os endereços e as revisões do Admin antes da alteração e releu o conteúdo publicado. Os demais tutoriais já correspondiam à fonte. Veja a [conferência do catálogo](../qa/2026-12-20-catalogos-kids-familia.md).
+
 ## Revisão de 19/12/2026
 
 Os 67 endereços de tutoriais responderam em staging. A revisão na fonte atualiza 13 tutoriais, preserva os endereços e retira imagens desatualizadas dos passos alterados. Validar o lote antes de publicar no Admin e conferir depois o texto pelo perfil de destino. Uma página que abre pode servir uma revisão anterior. As seções datadas abaixo registram lotes anteriores.
