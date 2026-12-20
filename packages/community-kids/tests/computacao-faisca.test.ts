@@ -615,8 +615,10 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
   })
   await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
   expect(session.stars).toEqual([1])
-  expect(starts).toEqual([starts[0], starts[0]])
-  expect(interactions).toEqual([interactions[0], interactions[0]])
+  for (const requests of [starts, interactions]) {
+    expect(requests).toHaveLength(2)
+    expect(new Set(requests).size).toBe(1)
+  }
 })
 
 test('não repete recusas, erros desconhecidos ou uma abertura abandonada', async () => {
