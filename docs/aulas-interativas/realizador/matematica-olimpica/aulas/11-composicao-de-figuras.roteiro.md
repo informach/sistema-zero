@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Área total 42, menos 6: 36.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Motor nativo de peças 2D/3D, botões de giro e vistas fixas; aceitar qualquer montagem geometricamente válida.
+Um piso de 8 por 5 metros tem um recorte de 2 por 3. Qual área será revestida?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Veja o piso como retângulo inteiro menos um recorte sem sobreposição.
+
+**Resposta e devolutiva.** 34 m². Da área 40 m², retire 6 m².
+
+### Aplique em outro caso
+
+Duas chapas de 3 por 2 se unem pelo lado de 3, sem sobrepor. Que área foi formada?
+
+**Apoio.** Some a superfície das duas chapas independentes.
+
+**Resposta e devolutiva.** 12 unidades quadradas. Cada chapa tem área 6 e a borda compartilhada não cria sobreposição de área.

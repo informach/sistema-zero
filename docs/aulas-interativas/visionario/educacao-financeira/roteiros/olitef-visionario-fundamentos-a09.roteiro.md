@@ -1,6 +1,6 @@
 # Conhecer a renda fixa
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. O que fica combinado na renda fixa?
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a09-p01`
 
-**Na tela:** No "Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na remuneração prefixada, a taxa é definida de início", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o que cada regra informa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Na renda fixa, o que fica definido", distribua três contratos entre prefixado, pós-fixado e híbrido, marcando os dados ainda desconhecidos. No "Compare no mesmo prazo", decomponha os fatores e mostre o resultado de um vírgula cento e treze. No "O ganho nominal seria onze vírgula três por cento", mantenha a taxa real e a prefixada fixas e libere apenas o campo de inflação.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento. A regra de remuneração é conhecida na contratação. Isso não significa que o valor nunca oscila ou que não há risco de não pagamento.
+[curious] Na renda fixa, o que fica definido? Ao emprestar ao emissor, o credor combina uma regra de remuneração. A taxa pode ser prefixada, acompanhar uma referência futura ou combinar um índice com uma taxa contratada.
 
-[engaging, conversational voice] Na remuneração prefixada, a taxa é definida de início. Na pós-fixada, o resultado acompanha um indicador, conforme uma regra contratada. Sabemos a regra, mas o valor futuro pode depender de taxas que ainda mudarão. Na híbrida, combinam-se uma parcela ligada a um indicador e uma taxa previamente definida.
+[engaging, conversational voice] Compare no mesmo prazo. O contrato prefixado oferece onze por cento em um ano. No híbrido, a inflação do cenário é seis por cento e o ganho real contratado é cinco. Multiplique um vírgula zero seis por um vírgula zero cinco.
 
-[engaging, conversational voice] Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano. O primeiro é prefixado, o segundo pós-fixado, o terceiro híbrido. Os números são hipóteses para identificar regras, não ofertas atuais.
-
-[engaging, conversational voice] Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate. Mesmo uma taxa prefixada não garante receber o montante contratado se houver inadimplência. E vender um título antes do vencimento pode produzir preço diferente do esperado. O nome renda fixa descreve a regra contratada; a análise continua necessária.
-
-[engaging, conversational voice] Olhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.
+[engaging, conversational voice] O ganho nominal seria onze vírgula três por cento. E se a inflação for menor? Confira a nova ordem das propostas. A comparação supõe pagamento integral no vencimento e ignora custos. Vender antes pode mudar o resultado.
 ```
 
 ## Parte 2. CDI, IPCA e comparações de rendimento
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a09-p02`
 
-**Na tela:** No "Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "IPCA e IGP-M medem inflação por metodologias diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos organizar as referências", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Cento e vinte por cento do CDI significa quanto", ligue o título à referência e destaque a diferença entre uma taxa e um percentual dessa taxa. No "Simplifique para um período", iguale a taxa variável à prefixada e mantenha a referência como incógnita. No "Confira o índice do contrato", associe cada sigla ao que mede e apresente a regra proporcional como simplificação didática.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra. O nome CDI aparece nas provas como referência de juros ligada às operações entre instituições financeiras. A taxa DI é a referência normalmente chamada de CDI no cotidiano e costuma acompanhar de perto a Selic, sem ser a mesma coisa.
+[curious] Cento e vinte por cento do CDI significa quanto? O CDI é um certificado de depósito interbancário. A taxa DI apurada a partir dessas operações é uma referência comum de remuneração.
 
-[engaging, conversational voice] Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento. A conta é um vírgula dez vezes dez. Na operação real, a aplicação do percentual segue regras de acumulação diária; não devemos apresentar essa aproximação como fórmula universal para qualquer prazo.
+[engaging, conversational voice] Simplifique para um período. Com referência de nove por cento, multiplique nove por um vírgula vinte. O resultado é dez vírgula oito por cento. Uma proposta prefixada de doze por cento fica à frente. Qual referência produziria empate?
 
-[engaging, conversational voice] IPCA e IGP-M medem inflação por metodologias diferentes. Selic é referência de juros. TR significa Taxa Referencial. Saber a função evita trocar índices só porque todos aparecem como percentuais.
-
-[engaging, conversational voice] No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada. Em um modelo anual com inflação de quatro por cento e taxa real de cinco, o fator é um vírgula zero quatro vezes um vírgula zero cinco: resultado de nove vírgula dois por cento. Somar quatro e cinco dá uma aproximação, não o resultado exato.
-
-[engaging, conversational voice] Para uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento. Essa conta permite comparar o modelo de dez por cento prefixado, sem afirmar que uma classe sempre supera a outra.
-
-[engaging, conversational voice] Vamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.
+[engaging, conversational voice] Confira o índice do contrato. O IPCA mede preços ao consumidor. O IGP-M combina preços de diferentes etapas da economia. A taxa referencial, ou TR, segue cálculo próprio. Antes de comparar, verifique ainda a acumulação diária, os encargos e o prazo.
 ```

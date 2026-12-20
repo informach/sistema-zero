@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova. Confira sua proposta por este critério: O plano é viável e identifica pelo menos uma retomada posterior com caso novo. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** O plano é viável e identifica pelo menos uma retomada posterior com caso novo.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.
+Na terça-feira, a sessão de dez minutos acaba com um problema em aberto. Como facilitar a volta?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** A criança já fez um desenho e consegue dizer qual seria a próxima tentativa.
+
+**Resposta e devolutiva.** Guardar o desenho com uma nota sobre o próximo passo. Um registro curto permite retomar a estratégia e respeitar o tempo combinado.
+
+### Aplique em outro caso
+
+A rotina planejada não coube nesta semana. Que ajuste preserva a continuidade?
+
+**Apoio.** Há um exemplo iniciado e dois horários breves possíveis na próxima semana.
+
+**Resposta e devolutiva.** Escolher um horário breve para retomar e revisar o plano. Uma retomada pequena e definida reduz o custo de recomeçar.

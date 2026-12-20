@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Extrapolar uma sequência finita sem regra declarada ou confundir testar muitos casos com provar para todos. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Figuras que crescem e tabela posição/quantidade; prever antes da montagem e mostrar a parcela nova em cada etapa.
+Uma figura da etapa n tem n linhas de n pontos. Qual expressão conta os pontos?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare as primeiras malhas e observe que os dois lados crescem juntos.
+
+**Resposta e devolutiva.** n². Cada uma das n linhas tem n pontos. O produto é n².
+
+### Aplique em outro caso
+
+Uma fileira de n mesas usa duas cadeiras em cada mesa e mais uma em cada ponta. Qual é a regra?
+
+**Apoio.** Separe a parte que varia com n da parte fixa das pontas.
+
+**Resposta e devolutiva.** 2n + 2. São 2n cadeiras ao longo das mesas e mais duas nas pontas.

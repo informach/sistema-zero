@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Use a lista de revisão em um problema fechado, um aberto e uma montagem. Confira sua proposta por este critério: O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Use a lista de revisão em um problema fechado, um aberto e uma montagem.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Use a lista de revisão em um problema fechado, um aberto e uma montagem.
+Em uma cena de frações, a imagem muda de tamanho ao comparar parcelas do mesmo inteiro. Qual correção tem prioridade?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** O tamanho da unidade é parte da hipótese matemática do problema.
+
+**Resposta e devolutiva.** Fixar a unidade e verificar as comparações com casos simples. A comparação por área só representa frações do mesmo inteiro quando a unidade é mantida.
+
+### Aplique em outro caso
+
+Dois estados na cena dão a mesma resposta embora surjam de caminhos diferentes. Que teste ajuda a revisão?
+
+**Apoio.** A meta é conferir se as operações respeitam as escolhas feitas ao longo da interação.
+
+**Resposta e devolutiva.** Reproduzir ambos os caminhos e verificar cada estado intermediário. Examinar cada transição revela erros que podem ficar escondidos quando só se observa a resposta final.

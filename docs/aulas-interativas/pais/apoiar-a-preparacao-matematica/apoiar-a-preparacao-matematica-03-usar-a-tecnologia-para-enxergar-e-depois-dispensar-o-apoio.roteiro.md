@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda. Confira sua proposta por este critério: O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.
+Num aplicativo de retângulos, a criança arrasta os lados sem observar o que acontece. O que propor?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** O aplicativo mostra área e perímetro a cada mudança de um lado.
+
+**Resposta e devolutiva.** Prever o que muda e comparar com uma única alteração. Mudar uma variável depois de prever favorece a comparação entre explicação e evidência.
+
+### Aplique em outro caso
+
+Depois do aplicativo, a criança explica a área contando quadradinhos. Como verificar se consegue usar a ideia sem a ferramenta?
+
+**Apoio.** Ela viu retângulos na tela. Agora há papel quadriculado e um retângulo com outras medidas.
+
+**Resposta e devolutiva.** Pedir que use o papel e explique o que conservou da estratégia. A nova situação preserva a ideia e exige que a criança reconstrua a estratégia.

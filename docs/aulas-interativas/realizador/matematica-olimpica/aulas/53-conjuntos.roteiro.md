@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Pause para preparar sua ideia. Depois continue para conferir. Some e retire a interseção: 13 mais 11 menos 3 é igual a 21. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
+
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+
+### Explore o caso
 
 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?
 
-**Referência para quem acompanha:** Some e retire a interseção: 13+11−3=21.
+**Apoio.** Marque em ambas as listas as mesmas três pessoas.
 
-## Experiência ou aplicação breve
+**Resposta e devolutiva.** 21. 13 + 11 contou três pessoas duas vezes. Subtraia 3.
 
-Use dois aros com objetos marcados e depois uma tabela; pedir previsão antes de mover uma peça.
+### Aplique em outro caso
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+Doze pessoas fazem uma atividade. Sete fazem A e oito fazem B. Todas fazem ao menos uma. Quantas fazem ambas?
+
+**Apoio.** Use o total real para achar quanto foi contado em dobro.
+
+**Resposta e devolutiva.** 3. 7 + 8 = 15 contagens para 12 pessoas. A diferença é 3.

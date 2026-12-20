@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 4 m=400 cm; a diferença é 35 cm.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Régua com origem deslocada, recipientes comparáveis e relógio manipulável; a criança prevê antes de medir.
+Uma bancada mede 2 m e uma chapa mede 185 cm. Qual é a diferença?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use uma régua mental marcada em centímetros para comparar os comprimentos.
+
+**Resposta e devolutiva.** 15 cm. 2 m são 200 cm. A diferença é 200 − 185 = 15 cm.
+
+### Aplique em outro caso
+
+Uma fita de 1,2 m será cortada em 3 partes iguais. Quanto mede cada parte em centímetros?
+
+**Apoio.** Converta o comprimento inteiro antes de repartir.
+
+**Resposta e devolutiva.** 40 cm. 120 cm divididos em três partes dão 40 cm cada.

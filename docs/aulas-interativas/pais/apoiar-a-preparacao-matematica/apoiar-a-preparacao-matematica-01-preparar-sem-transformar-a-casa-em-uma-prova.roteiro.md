@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo. Confira sua proposta por este critério: Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.
+Uma criança entende a história do problema, mas demora a calcular 28 + 17. Qual apoio faz sentido agora?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Ela já disse que precisa juntar os dois grupos. O cálculo é uma etapa separada da leitura.
+
+**Resposta e devolutiva.** Pedir que mostre como junta as dezenas e unidades. Separar compreensão e cálculo permite apoiar a etapa em que apareceu a dificuldade.
+
+### Aplique em outro caso
+
+A criança somou 24 e 9 quando a pergunta era quanto faltava de 9 para chegar a 24. Como começar a conversa?
+
+**Apoio.** Compare duas ações: juntar quantidades e descobrir a distância entre elas.
+
+**Resposta e devolutiva.** Pedir que represente o que significa faltar. Uma reta ou um desenho ajuda a relacionar a pergunta à diferença antes de calcular.

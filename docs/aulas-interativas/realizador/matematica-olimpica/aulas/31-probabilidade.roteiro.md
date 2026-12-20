@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Dividir pelo número de categorias quando elas têm chances diferentes, ou manter a composição inicial após uma retirada sem reposição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Urna e roleta com modelo explícito; previsão, simulação em lotes e comparação entre frequência e valor teórico.
+Uma sacola tem 3 fichas azuis e 2 brancas. Retiram-se duas sem reposição. Qual chance de duas azuis?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Escreva o total e o número de azuis antes de cada retirada.
+
+**Resposta e devolutiva.** 3/10. Multiplique 3/5 por 2/4. A segunda retirada usa a sacola reduzida.
+
+### Aplique em outro caso
+
+Agora a primeira ficha volta à sacola antes da segunda retirada. Qual chance de duas azuis?
+
+**Apoio.** Compare o conteúdo da segunda retirada com o conteúdo inicial.
+
+**Resposta e devolutiva.** 9/25. Com reposição, as duas chances são 3/5. O produto é 9/25.

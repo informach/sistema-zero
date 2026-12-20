@@ -18,13 +18,26 @@ const painel = z.discriminatedUnion('tipo', [
   }),
   z.strictObject({ tipo: z.enum(['ligar', 'etapas']), itens, alvos: itens }),
 ])
+// O Arquiteto compara alternativas. No Visionário, o número é registrado em
+// centésimos da unidade exibida, sem comparar valores em ponto flutuante.
+const calculo = z
+  .strictObject({
+    pergunta: xshortText,
+    unidade: z.enum(['R$', '%', 'sessões', 'mil R$']),
+    modelo: xshortText,
+  })
+  .readonly()
+const valorRevisao = xint(0, 99_999_999)
+function valorValido(r: z.infer<typeof calculo> | z.infer<typeof kprevisao>, v: number) {
+  return 'opcoes' in r ? v < r.opcoes.length : r.unidade !== 'sessões' || v % 100 === 0
+}
 const config = z
   .strictObject({
     mechanic,
     cena,
     painel,
     previsao: kprevisao.optional(),
-    revisao: kprevisao.optional(),
+    revisao: z.union([kprevisao, calculo]).optional(),
     titulo: xshortText,
     consulta: xshortText,
     leituras: z.tuple([xexplanation, xexplanation]).readonly(),
@@ -40,7 +53,7 @@ const solution = z
     mechanic,
     cena,
     previsao: kprevisaoCerta.optional(),
-    revisao: kprevisaoCerta.optional(),
+    revisao: valorRevisao.optional(),
     inicio: z.array(resposta).min(1).max(4).refine(xunique).readonly(),
     fim,
     ajuste: xshortText,
@@ -55,7 +68,7 @@ const play = z
     mechanic,
     cena,
     previsao: kprevisaoEscolha.optional(),
-    revisao: kprevisaoEscolha.optional(),
+    revisao: valorRevisao.nullable().optional(),
     pecas: z.array(xint(-1, 4)).max(5).readonly(),
     confirmou: z.boolean(),
     fim: fim.nullable(),
@@ -98,7 +111,7 @@ const logica = defineExplorador(
           ? s.previsao === undefined || s.previsao >= c.previsao.opcoes.length
           : s.previsao !== undefined) ||
         (c.revisao
-          ? s.revisao === undefined || s.revisao >= c.revisao.opcoes.length
+          ? s.revisao === undefined || !valorValido(c.revisao, s.revisao)
           : s.revisao !== undefined) ||
         s.inicio.some(
           (v, i) =>
@@ -121,7 +134,7 @@ const logica = defineExplorador(
       if (revisao) {
         if (
           p.revisao === undefined ||
-          (p.revisao === null ? p.fim !== null : !p.confirmou || p.revisao >= revisao.opcoes.length)
+          (p.revisao === null ? p.fim !== null : !p.confirmou || !valorValido(revisao, p.revisao))
         )
           return 'Revisão incompatível.'
       } else if (p.revisao !== undefined) return 'Quadro sem mudança.'

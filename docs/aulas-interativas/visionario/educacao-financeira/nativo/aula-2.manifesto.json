@@ -9,23 +9,140 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare os custos para o mesmo uso.",
+                "hints": [
+                  "Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
+                  "Localize o empate e avance uma sessão para obter vantagem estrita.",
+                  "A urgência do anúncio não aumenta o número de usos confirmados."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "Qual critério sustenta a decisão com só seis sessões confirmadas?",
+                  "titulo": "Comprar ou alugar?",
+                  "consulta": "Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["8", "R$ 90", "R$ 270", "R$ 315"],
+                    "alvos": [
+                      "Aluguel em 6 sessões",
+                      "Diferença para a compra",
+                      "Sessões para empate"
+                    ]
+                  },
+                  "respostas": [
+                    "A contagem regressiva garante o menor custo.",
+                    "Alugar libera verba e evita pagar por uso incerto.",
+                    "A compra é sempre um desperdício."
+                  ],
+                  "leituras": [
+                    "Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo. Destinos. Aluguel em 6 sessões, Diferença para a compra, Sessões para empate. Peças. 8, R$ 90, R$ 270, R$ 315.",
+                    "Opção 1. A contagem regressiva garante o menor custo. Opção 2. Alugar libera verba e evita pagar por uso incerto. Opção 3. A compra é sempre um desperdício."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual alternativa custa menos para seis sessões?",
+                    "opcoes": ["Comprar", "Alugar", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a compra incluir R$ 45 de manutenção no período, a partir de quantas sessões inteiras comprar será mais barato?",
+                    "unidade": "sessões",
+                    "modelo": "Custo de compra = preço + manutenção. Custo de locação = sessões × aluguel por sessão."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 1000,
+                  "variacao": "Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.",
+                  "ajuste": "Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
+                  "tente": "A urgência do anúncio não aumenta o número de usos confirmados.",
+                  "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o caixa na ordem das datas.",
+                "hints": [
+                  "O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
+                  "Até o dia 10 só o saldo inicial estará disponível.",
+                  "Procure o primeiro compromisso que vence antes de haver recursos suficientes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "O que o fechamento do mês deixa de mostrar?",
+                  "titulo": "O mês fecha. E o dia 10?",
+                  "consulta": "Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 130", "R$ 300", "R$ 30", "R$ 290"],
+                    "alvos": ["Dia 5", "Dia 10", "Dia 20", "Dia 25"]
+                  },
+                  "respostas": [
+                    "O projeto perde a entrada atrasada.",
+                    "Pode faltar caixa antes de uma entrada posterior.",
+                    "O saldo de abertura deixa de existir."
+                  ],
+                  "leituras": [
+                    "Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160. Destinos. Dia 5, Dia 10, Dia 20, Dia 25. Peças. R$ 130, R$ 300, R$ 30, R$ 290.",
+                    "Opção 1. O projeto perde a entrada atrasada. Opção 2. Pode faltar caixa antes de uma entrada posterior. Opção 3. O saldo de abertura deixa de existir."
+                  ],
+                  "previsao": {
+                    "pergunta": "O menor saldo após um evento fica abaixo de R$ 50?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a entrada do dia 5 atrasar para o dia 15, quanto faltará no dia 10 para pagar integralmente?",
+                    "unidade": "R$",
+                    "modelo": "Falta = compromisso − recursos disponíveis até o vencimento."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[1, 2, 3, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 15000,
+                  "variacao": "Confira a conta. Até o dia 10 só o saldo inicial estará disponível.",
+                  "ajuste": "Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
+                  "tente": "Procure o primeiro compromisso que vence antes de haver recursos suficientes.",
+                  "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +152,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +166,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +174,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar um critério de uso a uma oferta e localizar um problema de caixa dentro do mês.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

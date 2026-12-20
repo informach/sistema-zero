@@ -1,6 +1,6 @@
 # Comparar e planejar
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Comparar o que realmente se compra
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a03-p01`
 
-**Na tela:** No "Uma embalagem custa menos, mas vem com menos produto", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Podemos calcular preço por unidade: dividir o custo pela quantidade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O custo completo pode incluir entrega, deslocamento e acessórios necessários", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Promoções com pares, pacotes ou brindes exigem ler a condição", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare as ofertas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Quanto custa uma impressão", alinhe duas propostas para o mesmo serviço, separando preço unitário e taxa fixa. No "Na gráfica A, as primeiras cem folhas custam oitenta centavos cada", pinte duas faixas e escreva a multiplicação correspondente sob cada uma. No "A gráfica B cobra sessenta e cinco centavos por folha e dez reais pelo pedido", desenhe os custos em função da tiragem e marque a mudança de inclinação da gráfica A.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma embalagem custa menos, mas vem com menos produto. Só olhar o número maior da etiqueta pode enganar. Para comparar ofertas, precisamos perguntar se o produto, a quantidade e as condições são equivalentes.
+[curious] Quanto custa uma impressão? A pergunta muda quando há uma taxa fixa ou quando o preço unitário depende da quantidade. Confira primeiro se papel, qualidade e prazo são equivalentes.
 
-[engaging, conversational voice] Podemos calcular preço por unidade: dividir o custo pela quantidade. Se dois cadernos custam doze reais, cada um custa seis. Três por quinze custam cinco por caderno. A segunda oferta tem preço unitário menor. Mas, se você só precisa de um e pode comprá-lo por seis, gastar quinze ainda exige mais dinheiro.
+[engaging, conversational voice] Na gráfica A, as primeiras cem folhas custam oitenta centavos cada. Só as cinquenta seguintes custam cinquenta centavos cada. O pedido soma oitenta reais mais vinte e cinco.
 
-[engaging, conversational voice] O custo completo pode incluir entrega, deslocamento e acessórios necessários. Uma loja virtual com etiqueta menor pode ficar mais cara após o frete. Qualidade, tamanho e prazo de entrega também precisam atender ao objetivo.
-
-[engaging, conversational voice] Promoções com pares, pacotes ou brindes exigem ler a condição. Se o desconto vale só para um par, não devemos aplicar a regra automaticamente ao terceiro item. Primeiro representamos as combinações permitidas, depois comparamos os totais. Nas questões, marque a unidade: reais por item, por quilo ou por litro. Uma divisão correta com unidade errada responde a outra pergunta.
-
-[engaging, conversational voice] Compare as ofertas. Um item equivalente custa 200 reais na loja A, com entrega de seis reais. Na loja B custa 204, com entrega incluída. A custa 206; B custa 204. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.
+[engaging, conversational voice] A gráfica B cobra sessenta e cinco centavos por folha e dez reais pelo pedido. Para cento e cinquenta folhas, chega a cento e sete reais e cinquenta centavos. Se a tiragem diminuir, qual regra pesa mais?
 ```
 
 ## Parte 2. Quanto falta e em quanto tempo?
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a03-p02`
 
-**Na tela:** No "Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Sem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se a divisão não der um número inteiro, precisamos considerar o próximo depósito completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando os aportes mudam a cada período, use uma soma acumulada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos conferir o plano", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O prazo inclui o último depósito", mostre a data de compra após o sexto depósito e desconte o valor já disponível. No "Divida a diferença pelos seis meses", preencha seis células iguais e exiba o saldo acumulado até a meta. No "O terceiro mês ficou sem depósito", retire a terceira parcela e destaque os três meses ainda disponíveis, sem apagar o histórico.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro. Esses dados ajudam a descobrir quanto falta e a comparar planos possíveis.
+[curious] O prazo inclui o último depósito? Para uma meta de novecentos e cinquenta reais, o grupo já tem duzentos e trinta. Faltam setecentos e vinte e há seis depósitos possíveis até a compra.
 
-[engaging, conversational voice] Sem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar. Se faltam cento e vinte reais e guardamos trinta por mês, precisamos de quatro aportes. É importante dizer quando o primeiro depósito acontece. Guardar hoje e guardar no fim do mês podem produzir calendários diferentes.
+[engaging, conversational voice] Divida a diferença pelos seis meses. Sem juros ou retiradas, cento e vinte reais no fim de cada mês completam a meta. Confira somando os depósitos ao saldo inicial.
 
-[engaging, conversational voice] Se a divisão não der um número inteiro, precisamos considerar o próximo depósito completo. Faltar cento e trinta e guardar trinta por mês exige cinco aportes, não quatro. Depois de quatro, ainda faltariam dez.
-
-[engaging, conversational voice] O plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto. Rever a meta é parte do planejamento. Podemos mudar prazo, valor ou alternativa. Guardar dinheiro não cria rendimento automaticamente; se houver investimento, sua regra precisa ser informada. E nenhuma criança precisa ganhar dinheiro ou resolver o orçamento da família para participar destas aulas.
-
-[engaging, conversational voice] Quando os aportes mudam a cada período, use uma soma acumulada. Aportes de vinte, trinta e quarenta formam noventa ao final de três períodos, sem rendimento. Não use uma média sem conferir se ela conserva o calendário pedido.
-
-[engaging, conversational voice] Vamos conferir o plano. A meta do exemplo é de 1100 reais. Já existem 200; faltam 900. Cada novo aporte é de 150. Sem rendimento ou mudança de preço, depois de 6 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.
+[engaging, conversational voice] O terceiro mês ficou sem depósito. Preserve os dois primeiros, recalcule quanto falta e conte só os meses restantes. Se o novo aporte for inviável, compare adiar a compra com rever o objetivo.
 ```

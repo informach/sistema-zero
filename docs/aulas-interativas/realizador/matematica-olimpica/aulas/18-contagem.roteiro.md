@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Multiplicar quantidades que dependem da escolha anterior sem separar os casos, ou contar AB e BA como escolhas diferentes sem que a ordem importe. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 16 pares totais menos um proibido: 15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Árvore e tabela de possibilidades, com casos repetidos identificáveis e restrições alteráveis.
+Há 5 cores e 3 formatos. Quantas combinações não usam a cor verde?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Conte o total e retire todos os formatos associados ao verde.
+
+**Resposta e devolutiva.** 12. Das 15 combinações, 3 usam verde. Restam 12.
+
+### Aplique em outro caso
+
+Entre 20 pessoas, 7 vieram a pé e as demais não vieram a pé. Quantas estão no caso complementar?
+
+**Apoio.** Divida o grupo em duas partes sem sobreposição.
+
+**Resposta e devolutiva.** 13. O evento complementar corresponde às 20 − 7 pessoas restantes.

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Afirmar impossibilidade porque algumas tentativas falharam, sem explicar uma propriedade que vale em toda jogada. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabuleiro com cores acompanhadas por símbolos; registrar a previsão de paridade antes de executar os passos.
+A soma de dois inteiros ímpares é par ou ímpar?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Veja cada ímpar como grupos de dois e uma unidade extra.
+
+**Resposta e devolutiva.** Par. As duas unidades extras formam mais um par.
+
+### Aplique em outro caso
+
+Quantos ímpares há numa sequência de cinco inteiros consecutivos que começa em número par?
+
+**Apoio.** Alterne os estados par e ímpar e conte apenas os ímpares.
+
+**Resposta e devolutiva.** 2. A ordem é par, ímpar, par, ímpar, par.

@@ -62,7 +62,7 @@ for (let i = 0; i < 14; i++) {
       const t = config.painel
       const pecas = inicio
       if (!config.previsao) throw Error(file)
-      if (!config.revisao) throw Error(file)
+      if (!config.revisao || !('opcoes' in config.revisao)) throw Error(file)
       expect(previsao).toBeGreaterThanOrEqual(0)
       const outra = Number(!previsao)
       const answer = (changes: Record<string, unknown>) =>

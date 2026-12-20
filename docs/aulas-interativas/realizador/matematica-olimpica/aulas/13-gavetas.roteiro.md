@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele.
+Quatro prateleiras recebem caixas. Quantas caixas garantem pelo menos três em uma prateleira?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Preencha cada prateleira até o maior limite que ainda evita três.
+
+**Resposta e devolutiva.** 9. O pior caso tem duas por prateleira, total 8. A nona garante três.
+
+### Aplique em outro caso
+
+Com cinco setores, quantos registros garantem pelo menos quatro no mesmo setor?
+
+**Apoio.** Monte a distribuição mais cheia que ainda deixa cada setor com até três.
+
+**Resposta e devolutiva.** 16. Cinco setores podem ter três cada, totalizando 15. O próximo ultrapassa esse limite.

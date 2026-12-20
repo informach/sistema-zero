@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** MMC(16,24)=48.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Árvores de fatores e grupos divisores; ligar a decomposição a tabelas, sem depender de memorização isolada.
+Duas luzes piscam a cada 8 e 12 segundos. Acendem juntas agora. Quando voltam a coincidir pela primeira vez?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Liste múltiplos dos dois períodos em duas linhas.
+
+**Resposta e devolutiva.** 24 s. 24 é o primeiro múltiplo comum positivo de 8 e 12.
+
+### Aplique em outro caso
+
+Qual o maior comprimento inteiro de pedaços iguais para dividir fitas de 24 e 36 cm sem sobra?
+
+**Apoio.** Procure o maior divisor que cabe exatamente nas duas medidas.
+
+**Resposta e devolutiva.** 12 cm. 12 divide 24 e 36 e é o maior divisor comum.

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Aceitar raízes após elevar ao quadrado sem conferir a equação original ou esquecer as restrições do denominador e do logaritmo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Somando as equações, duas vezes o maior é 8; maior=4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela e gráfico para localizar candidatos, seguidos de substituição algébrica; o gráfico apoia e não substitui a prova.
+A equação (x − 3)/(x − 3) = 1 aceita x = 3?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Cheque o domínio antes de cancelar fatores iguais.
+
+**Resposta e devolutiva.** Não, pois o denominador zera. O quociente original não existe em x = 3.
+
+### Aplique em outro caso
+
+Se x² = 9 e x deve ser negativo, qual é a solução?
+
+**Apoio.** Liste candidatos da equação e filtre pela condição original.
+
+**Resposta e devolutiva.** −3. Os dois candidatos satisfazem o quadrado, mas só −3 é negativo.

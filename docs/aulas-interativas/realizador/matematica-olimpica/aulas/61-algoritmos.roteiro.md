@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Registre o estado a cada ação e respeite a ordem e a parada. Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada? Pause para preparar sua ideia. Depois continue para conferir. Desfaça na ordem inversa: (17 menos 5)/2 é igual a 6. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Desfaça na ordem inversa: (17−5)/2=6.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de estados e execução passo a passo, com previsão do próximo estado antes de avançar.
+Uma máquina dobra a entrada e soma 5. A saída foi 17. Qual foi a entrada?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Desfaça primeiro o último passo da máquina.
+
+**Resposta e devolutiva.** 6. 17 − 5 = 12. A metade é 6.
+
+### Aplique em outro caso
+
+Outra máquina soma 5 e depois dobra. Sua saída foi 22. Qual foi a entrada?
+
+**Apoio.** Compare a ordem com a do caso anterior antes de inverter.
+
+**Resposta e devolutiva.** 6. O último passo foi dobrar. Primeiro 22 ÷ 2 = 11, depois 11 − 5 = 6.

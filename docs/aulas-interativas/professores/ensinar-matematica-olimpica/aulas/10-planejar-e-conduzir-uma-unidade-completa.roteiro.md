@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada. Confira sua proposta por este critério: O plano é executável, respeita o perfil e inclui revisão das intervenções. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** O plano é executável, respeita o perfil e inclui revisão das intervenções.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada.
+Uma unidade de proporcionalidade tem vídeo e exercícios de regra de três. Que experiência completa a sequência?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** A evidência desejada é reconhecer quando a razão permanece constante e justificar a decisão.
+
+**Resposta e devolutiva.** Comparar duas tabelas, prever um valor e testar se a razão se conserva. Comparar casos proporcionais e não proporcionais torna observável a decisão que a unidade quer ensinar.
+
+### Aplique em outro caso
+
+Ao revisar a unidade, você precisa de evidência de que o aluno transfere a ideia. O que incluir?
+
+**Apoio.** Durante a aula, a turma comparou preços por unidade em tabelas.
+
+**Resposta e devolutiva.** Propor outra situação, com uma taxa fixa adicional, e pedir justificativa. Uma taxa fixa muda a relação e revela se o aluno sabe quando a proporcionalidade deixa de valer.

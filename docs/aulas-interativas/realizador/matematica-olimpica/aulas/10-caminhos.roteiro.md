@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Malha com passos executáveis, histórico visível e possibilidade de desfazer. Previsão antes da execução.
+Num trajeto curto de malha, você precisa de duas ruas à direita e uma para cima. Quantos caminhos há sem obstáculos?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use uma tira de três posições. Decida onde fica a subida.
+
+**Resposta e devolutiva.** 3. A única subida pode ocorrer em qualquer uma das três posições.
+
+### Aplique em outro caso
+
+Em um trajeto como o anterior, fica proibido começar subindo. Quantos caminhos curtos restam?
+
+**Apoio.** Retire da lista somente o caminho que começa com a subida.
+
+**Resposta e devolutiva.** 2. Dos três caminhos, um começa para cima. Restam dois.

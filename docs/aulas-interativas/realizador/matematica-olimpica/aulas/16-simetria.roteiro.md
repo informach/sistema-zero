@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Confundir reflexão com deslocamento ou esquecer que um recorte pode atravessar várias camadas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Reduza 14 módulo quatro: resto 2.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Espelho, rotação e translação separados em controles diferentes; prévia da transformação só depois da previsão.
+Um painel recebe seis giros de 90 graus para o mesmo lado. Qual rotação equivalente menor que uma volta?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe um grupo de quatro giros que completa uma volta.
+
+**Resposta e devolutiva.** 180 graus. Quatro giros voltam à posição inicial. Sobram dois giros de 90 graus.
+
+### Aplique em outro caso
+
+Uma figura é refletida duas vezes no mesmo espelho. Qual posição ela tem ao final?
+
+**Apoio.** Acompanhe um ponto da figura em relação à linha do espelho.
+
+**Resposta e devolutiva.** A posição inicial. A segunda reflexão desfaz a primeira.

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Pause para preparar sua ideia. Depois continue para conferir. 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Bandejas e peças agrupáveis: alternar repartir e medir, registrando a unidade da resposta.
+Há 31 itens e cada caixa guarda até 5. Quantas caixas são necessárias?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Confira se as caixas completas deixam itens de fora.
+
+**Resposta e devolutiva.** 7. Seis caixas guardam 30. O item restante exige a sétima.
+
+### Aplique em outro caso
+
+Uma equipe tem 47 peças para dividir igualmente entre 6 postos. Quantas ficam sem distribuir?
+
+**Apoio.** Use o produto de 6 mais próximo sem ultrapassar o total.
+
+**Resposta e devolutiva.** 5. 6 × 7 = 42. Das 47 peças, sobram 5.

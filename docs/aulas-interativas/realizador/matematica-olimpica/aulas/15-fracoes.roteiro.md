@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar denominadores ou manter a base inicial quando o problema passa a falar do restante. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Barras fracionárias e reta numérica: prever equivalência, repartir, recompor e testar com outro inteiro.
+Utilize metade de um lote de 36 peças e depois um terço do restante. Quantas sobram?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Marque duas referências: o lote inicial e a metade que restou.
+
+**Resposta e devolutiva.** 12. Sobram 18 após a metade. Retirar um terço dessas 18, isto é, 6, deixa 12.
+
+### Aplique em outro caso
+
+Metade de 20 folhas e um terço de 30 foram usados. Qual foi a quantidade total usada?
+
+**Apoio.** Calcule cada fração em relação ao seu próprio inteiro.
+
+**Resposta e devolutiva.** 20. Metade de 20 é 10 e um terço de 30 também é 10.

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Dar só o resultado, esconder a passagem decisiva em claramente, ou mostrar um exemplo sem justificar que é máximo ou único. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Todas as quantidades alcançadas são ímpares; 12 é par.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Editor de justificativas com rubrica privada e comparação de soluções; revisão humana para argumentos abertos, sem nota por tamanho de texto.
+Qual justificativa prova que somar dois ímpares sempre dá um par?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare um exemplo isolado com uma representação que vale para qualquer ímpar.
+
+**Resposta e devolutiva.** Escrever como 2a + 1 e 2b + 1 e fatorar 2. A soma é 2(a + b + 1), múltiplo de 2 para quaisquer inteiros a e b.
+
+### Aplique em outro caso
+
+Qual informação é necessária para conferir uma solução que usa “divida ambos os lados por x”?
+
+**Apoio.** Identifique a hipótese que torna a operação permitida.
+
+**Resposta e devolutiva.** Que x é diferente de zero. Divisão por zero não é definida. Sinal e integralidade não são exigidos.

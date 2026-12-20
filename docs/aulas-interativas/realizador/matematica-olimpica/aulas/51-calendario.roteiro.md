@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Pause para preparar sua ideia. Depois continue para conferir. Faltam 15 minutos para as dez. Restam 90 menos 15 é igual a 75 minutos. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Calendário e linha do tempo: mover o marcador um dia por ação e comparar contagem de datas e duração.
+Uma atividade começa às 9h45 e dura 90 min. A que horas acaba?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use a próxima hora cheia como referência no relógio.
+
+**Resposta e devolutiva.** 11h15. Dos 90 minutos, 15 chegam às 10h. Os 75 restantes chegam às 11h15.
+
+### Aplique em outro caso
+
+Uma revisão ocorre a cada 7 dias. A primeira foi numa terça. Em qual dia cai a terceira?
+
+**Apoio.** Cada intervalo corresponde a uma semana completa.
+
+**Resposta e devolutiva.** Terça. Duas semanas após terça caem novamente na terça.

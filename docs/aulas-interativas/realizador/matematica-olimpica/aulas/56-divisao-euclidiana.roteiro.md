@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Qual é o resto de 1125 dividido por 7? Pause para preparar sua ideia. Depois continue para conferir. 1125 é igual a 7 vezes 160 mais 5. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Qual é o resto de 1125 dividido por 7?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 1125=7×160+5.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Grupos por centenas, dezenas e unidades, com dividendo reconstruído a cada etapa.
+Qual é o resto de 1.125 por 7?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Reconstrua o total com múltiplos de 7 e um resto menor que 7.
+
+**Resposta e devolutiva.** 5. 1.125 = 7 × 160 + 5.
+
+### Aplique em outro caso
+
+Numa divisão por 9, o quociente é 14 e o resto é 4. Qual era o dividendo?
+
+**Apoio.** Junte os grupos completos e a parte que sobrou.
+
+**Resposta e devolutiva.** 130. 9 × 14 = 126. Com a sobra de 4, o total é 130.

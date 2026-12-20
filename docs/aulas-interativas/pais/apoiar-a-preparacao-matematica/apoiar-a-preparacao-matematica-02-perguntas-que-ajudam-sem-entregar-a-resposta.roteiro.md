@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência. Confira sua proposta por este critério: As perguntas preservam a escolha do método e não contêm o cálculo final. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** As perguntas preservam a escolha do método e não contêm o cálculo final.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.
+Durante um problema de repartir 18 fichas, a criança para depois de ler. Qual pergunta abre uma tentativa?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** A criança ainda precisa escolher como começar. Ela tem fichas disponíveis.
+
+**Resposta e devolutiva.** Como você mostraria o que a história conta?. Uma pergunta sobre representação oferece um começo e deixa a decisão com a criança.
+
+### Aplique em outro caso
+
+Uma criança diz que 4 grupos de 6 dão 18. Qual pergunta ajuda a conferir?
+
+**Apoio.** Já existe um resultado para investigar. O objetivo é verificar se os quatro grupos entraram na conta.
+
+**Resposta e devolutiva.** Onde aparecem os quatro grupos no seu registro?. Pedir que localize cada grupo torna a verificação observável e preserva a autoria.

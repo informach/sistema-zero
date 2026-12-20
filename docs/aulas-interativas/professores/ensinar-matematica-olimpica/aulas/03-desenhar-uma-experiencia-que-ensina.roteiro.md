@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Especifique previsão, manipulação, observação, explicação e transferência de uma experiência. Confira sua proposta por este critério: Cada interação tem função no objetivo e há alternativa de acesso. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Especifique previsão, manipulação, observação, explicação e transferência de uma experiência.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** Cada interação tem função no objetivo e há alternativa de acesso.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Especifique previsão, manipulação, observação, explicação e transferência de uma experiência.
+Uma cena mostra retângulos de perímetro 20 com lados inteiros. O que pedir antes de manipular?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** É possível comparar, por exemplo, 1 × 9 e 5 × 5, mantendo a soma dos lados adjacentes em 10.
+
+**Resposta e devolutiva.** Prever qual dos dois tem maior área e justificar a previsão. Uma previsão registrada pode ser confrontada com a evidência produzida sob a condição fixa.
+
+### Aplique em outro caso
+
+Depois da cena anterior, como avaliar a transferência?
+
+**Apoio.** Uma nova tarefa pode manter a relação entre área e perímetro e variar o valor usado.
+
+**Resposta e devolutiva.** Pedir uma comparação com perímetro 24, com desenho e justificativa. Uma variação com os mesmos princípios exige reconstruir o argumento.

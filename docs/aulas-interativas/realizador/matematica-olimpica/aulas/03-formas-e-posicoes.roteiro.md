@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Somando as alturas: 4+5+6=15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Vistas fixas de cima, frente e lado; alternar depois de prever. Oferecer botões, sem exigir câmera livre ou arrasto preciso.
+Uma placa quadrada foi girada 45 graus. O que ocorre com seus quatro ângulos internos?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Imagine a placa inteira rodando sem se deformar.
+
+**Resposta e devolutiva.** Continuam retos. O giro altera a posição da placa, mas preserva medidas de ângulos.
+
+### Aplique em outro caso
+
+Três colunas completas de uma pilha têm alturas 2, 5 e 3 cubos. Quantos cubos há?
+
+**Apoio.** Veja a pilha como três grupos, cada qual contado uma vez.
+
+**Resposta e devolutiva.** 10. As quantidades das colunas se somam: 2 + 5 + 3 = 10.

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Pause para preparar sua ideia. Depois continue para conferir. Os pares de lados são 1 vezes 12, 2 vezes 6 e 3 vezes 4, com perímetros 26, 16 e 14. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Lista organizada de candidatos e contador de contorno; limite separado da construção que o atinge.
+Use 12 quadrados sem sobreposição para formar um retângulo com lados inteiros. Qual perímetro é mínimo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Liste os pares de fatores de 12 e compare as somas.
+
+**Resposta e devolutiva.** 14. Entre 1×12, 2×6 e 3×4, o menor contorno é 2(3 + 4) = 14.
+
+### Aplique em outro caso
+
+Repita com 18 quadrados. Que lados minimizam o perímetro?
+
+**Apoio.** Compare os pares que multiplicam 18 sem repetir os invertidos.
+
+**Resposta e devolutiva.** 3 e 6. As somas dos pares são 19, 11 e 9. Assim, 3 e 6 minimizam o contorno.

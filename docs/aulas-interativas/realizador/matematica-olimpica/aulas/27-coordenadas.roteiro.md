@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Trocar a ordem do par ou medir pelo desenho quando os eixos usam escalas diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-A=(0,0) e B=(24,32). Qual é a distância AB?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Pitágoras: raiz de 576+1024=40.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Malha com origem, eixos e unidades visíveis; mover um ponto de cada vez e conservar a posição anterior para comparar.
+Qual é o ponto médio entre (2, 4) e (8, 10)?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe as coordenadas horizontais das verticais.
+
+**Resposta e devolutiva.** (5, 7). As médias das coordenadas são 5 e 7.
+
+### Aplique em outro caso
+
+De (1, 2), ande 4 unidades para a direita e 3 para baixo. Onde chega?
+
+**Apoio.** A direção horizontal muda x. A vertical muda y.
+
+**Resposta e devolutiva.** (5, −1). Some 4 a x e subtraia 3 de y.
