@@ -44,9 +44,7 @@
                   "mechanic": "aula_financas",
                   "cena": "desenho",
                   "inicio": 1,
-                  "fim": [
-                    2
-                  ],
+                  "fim": [2],
                   "ajuste": "A bola rola. O que faz um risco no papel?",
                   "tente": "O desenho já ficou pronto. Procure o que rola.",
                   "explanation": "Cada coisa ajudou na sua hora. O plano mudou e a escolha também."
@@ -74,9 +72,7 @@
                   "mechanic": "aula_financas",
                   "cena": "sobrou",
                   "inicio": 2,
-                  "fim": [
-                    2
-                  ],
+                  "fim": [2],
                   "ajuste": "Falta usar mais uma ficha.",
                   "excesso": "Use só duas. Toque nas que passou a mais para trazer de volta.",
                   "tente": "Junte os pares. Qual carteira tem uma ficha a mais?",
@@ -95,17 +91,13 @@
       "title": "O que a personagem precisa?",
       "objective": "Escolher entre duas opções por uma necessidade visível na história.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -113,17 +105,13 @@
       "title": "O que saiu e o que ficou",
       "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -131,22 +119,15 @@
       "title": "Faça você",
       "objective": "Mudar a escolha quando o objetivo muda e comparar duas sobras.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "ponte-1",
-    "ponte-2"
-  ]
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

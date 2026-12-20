@@ -44,9 +44,7 @@
                   "mechanic": "aula_financas",
                   "cena": "guardar",
                   "inicio": 1,
-                  "fim": [
-                    1
-                  ],
+                  "fim": [1],
                   "ajuste": "A ficha nova ainda está com Debinha.",
                   "tente": "A caixa só guarda. Quem trouxe a terceira ficha?",
                   "explanation": "Foi Debinha! A caixa guardou a ficha que ela trouxe."
@@ -74,10 +72,7 @@
                   "mechanic": "aula_financas",
                   "cena": "prazo",
                   "inicio": 1,
-                  "fim": [
-                    1,
-                    2
-                  ],
+                  "fim": [1, 2],
                   "ajuste": "Esta só abre em três dias. Amanhã ainda vai estar fechada.",
                   "tente": "Olhe os dois cadeados agora.",
                   "explanation": "Agora as duas abrem! Esperar mudou as opções de Debinha."
@@ -95,17 +90,13 @@
       "title": "Guardar para depois",
       "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -113,17 +104,13 @@
       "title": "Quando vou precisar?",
       "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -131,22 +118,15 @@
       "title": "Faça você",
       "objective": "Distinguir uma ficha nova das guardadas e comparar quando é possível retirar.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "ponte-1",
-    "ponte-2"
-  ]
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

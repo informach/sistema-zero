@@ -44,9 +44,7 @@
                   "mechanic": "aula_financas",
                   "cena": "precos",
                   "inicio": 1,
-                  "fim": [
-                    2
-                  ],
+                  "fim": [2],
                   "ajuste": "Este pede três fichas. Compare com o outro lápis.",
                   "tente": "A barraca mudou o preço. Conte as fichas de novo.",
                   "explanation": "Desta vez, três é menos que quatro. Vale olhar de novo!"
@@ -74,9 +72,7 @@
                   "mechanic": "aula_financas",
                   "cena": "caminho",
                   "inicio": 2,
-                  "fim": [
-                    2
-                  ],
+                  "fim": [2],
                   "ajuste": "Ainda há uma ficha para guardar.",
                   "tente": "As fichas cheias já estão guardadas. Quantos espaços estão vazios?",
                   "explanation": "Faltavam duas. Com as duas da próxima rodada, chegamos a seis!"
@@ -94,17 +90,13 @@
       "title": "O mesmo item com dois preços",
       "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -112,17 +104,13 @@
       "title": "Um pouco de cada vez",
       "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -130,22 +118,15 @@
       "title": "Faça você",
       "objective": "Comparar preços de um mesmo item e mostrar quanto falta para uma meta.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "ponte-1",
-    "ponte-2"
-  ]
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
