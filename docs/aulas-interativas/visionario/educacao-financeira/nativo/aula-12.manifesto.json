@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua somente o dinheiro que entrou e saiu.",
                 "hints": [
-                  "A máxima não foi realizada. Inclua a distribuição e os custos.",
+                  "A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
                   "Some venda e dividendos. Retire a compra e os custos antes de dividir.",
                   "Diferencie uma distribuição realizada de uma promessa futura."
                 ],
@@ -75,7 +75,7 @@
                   "previsao": 2,
                   "revisao": 600,
                   "variacao": "Confira a conta. Some venda e dividendos. Retire a compra e os custos antes de dividir.",
-                  "ajuste": "Confira o quadro. A máxima não foi realizada. Inclua a distribuição e os custos.",
+                  "ajuste": "Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
                   "tente": "Diferencie uma distribuição realizada de uma promessa futura.",
                   "explanation": "No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos."
                 }

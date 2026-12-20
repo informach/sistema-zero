@@ -31,11 +31,16 @@ export function AulaCtFinancas({
   const t = config.painel
   const [item, selecionar] = useState<number | null>(null)
   const [demo, mostrar] = useState(0)
+  const treinoDuplo = !!config.revisao && 'unidade' in config.revisao && t.tipo !== 'extrato'
+  const ultimoPasso = treinoDuplo ? 5 : 3
   useEffect(() => {
     if (!demo) return
-    const timer = setTimeout(() => mostrar(demo === 3 ? 0 : demo + 1), demo === 2 ? 1600 : 950)
+    const timer = setTimeout(
+      () => mostrar(demo === ultimoPasso ? 0 : demo + 1),
+      demo === 2 || demo === 4 ? 1600 : 950,
+    )
     return () => clearTimeout(timer)
-  }, [demo])
+  }, [demo, ultimoPasso])
   const prev = config.previsao
   const antes = prev && play.previsao == null
   const hipotese = prev && play.previsao != null ? prev.opcoes[play.previsao] : undefined
@@ -71,22 +76,25 @@ export function AulaCtFinancas({
         : passo === 2
           ? '.ct-alternativas, .ct-resultado'
           : '.ct-escolhas'
-    painelRef.current
+    const proximo = painelRef.current
       ?.querySelector(alvo)
       ?.querySelector<HTMLElement>('input:enabled, button:enabled')
-      ?.focus({ preventScroll: true })
-  }, [mudanca, passo, disabled])
+    proximo?.focus({ preventScroll: true })
+    if (calculo) proximo?.scrollIntoView?.({ block: 'nearest' })
+  }, [calculo, mudanca, passo, disabled])
   const locked = etapa || disabled || demo > 0
   const decide = onDecide ?? onPlay
   const vazio = play.pecas.every((v) => v === -1)
   const pronto = play.pecas.length > 0 && !play.pecas.includes(-1)
-  const ativo = demo === 1 ? 0 : item
+  const ativo = demo === 1 ? 0 : treinoDuplo && demo === 3 ? 1 : item
   const pecas =
-    demo === 2
-      ? t.tipo === 'extrato'
-        ? [0]
-        : play.pecas.map((v, i) => (i === 0 ? 0 : v))
-      : play.pecas
+    treinoDuplo && (demo === 3 || demo === 4)
+      ? [0, demo === 4 ? 1 : -1]
+      : demo === 2
+        ? t.tipo === 'extrato'
+          ? [0]
+          : play.pecas.map((v, i) => (i === 0 ? 0 : v))
+        : play.pecas
   function salvar(pecas: readonly number[]) {
     if (locked) return
     selecionar(null)
@@ -104,7 +112,7 @@ export function AulaCtFinancas({
   const drag = useFaiscaDrag((i, d) => mover(Number(i), Number(d)))
   const orcamento = t.tipo === 'extrato' && t.base > 0 && t.valores.every((v) => v < 0)
   const saldo = t.tipo === 'extrato' ? pecas.reduce((v, i) => v + (t.valores[i] ?? 0), t.base) : 0
-  const exemplo = demo === 1 || demo === 2
+  const exemplo = demo > 0 && demo < ultimoPasso
   const praticarEtapas = mudanca && t.tipo === 'etapas'
   const itens =
     exemplo && t.tipo !== 'extrato'
@@ -157,9 +165,13 @@ export function AulaCtFinancas({
       </header>
       <p>
         {exemplo && praticarEtapas
-          ? 'Treino. Primeiro some os itens. O frete entra na próxima etapa.'
+          ? demo >= 3
+            ? 'Agora some o frete de R$ 12 aos R$ 60 dos itens.'
+            : 'Treino. Primeiro some os itens. O frete entra na próxima etapa.'
           : exemplo && t.tipo !== 'extrato'
-            ? 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
+            ? treinoDuplo
+              ? 'Treino. Ligue cada metade ao seu total. Depois o quadro volta ao início.'
+              : 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
             : config.consulta}
       </p>
       {prev && antes ? (
@@ -344,7 +356,12 @@ export function AulaCtFinancas({
                       ? mudanca.opcoes[play.revisao]
                       : mudanca.unidade === 'R$'
                         ? reais(play.revisao)
-                        : (play.revisao / 100).toLocaleString('pt-BR') + ' ' + mudanca.unidade}
+                        : (play.revisao / 100).toLocaleString('pt-BR') +
+                          (mudanca.unidade === '%'
+                            ? '%'
+                            : mudanca.unidade === 'mil R$'
+                              ? ' mil reais'
+                              : ' ' + mudanca.unidade)}
                   </b>
                 )
               )}
@@ -382,11 +399,13 @@ export function AulaCtFinancas({
             <>
               <small role="status">
                 {demo
-                  ? demo === 3
+                  ? demo === ultimoPasso
                     ? 'Agora experimente.'
                     : t.tipo === 'extrato'
                       ? 'Veja o total mudar e voltar.'
-                      : 'Exemplo com outras peças.'
+                      : treinoDuplo && demo === 4
+                        ? 'As duas peças estão no lugar. Agora o exemplo será desfeito.'
+                        : 'Exemplo com outras peças.'
                   : t.tipo === 'extrato'
                     ? 'Toque para incluir ou retirar um valor.'
                     : item !== null

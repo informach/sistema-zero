@@ -57,7 +57,7 @@
                     "Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB."
                   ],
                   "previsao": {
-                    "pergunta": "A empresa recebe mais capital que o banco?",
+                    "pergunta": "A posição na empresa supera a posição no banco?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "revisao": {
@@ -76,7 +76,7 @@
                   "variacao": "Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
                   "ajuste": "Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.",
                   "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
-                  "explanation": "A exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
+                  "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
                 }
               }
             },

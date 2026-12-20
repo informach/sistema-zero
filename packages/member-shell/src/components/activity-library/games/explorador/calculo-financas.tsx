@@ -32,13 +32,16 @@ export function CalculoFinancas({
   const id = useId()
   const inteiro = unidade === 'sessões'
   const valor = lerValor(texto, inteiro)
-  const erro = !!texto && valor === null
-  const copia = /^\d+([,.]\d+)?$/.test(visor)
-    ? Number(visor.replace(',', '.')).toLocaleString('pt-BR', {
-        useGrouping: false,
-        maximumFractionDigits: 2,
-      })
-    : ''
+  const numero = Number(visor.replace(',', '.'))
+  const copia =
+    (!inteiro || Number.isInteger(numero)) && /^\d+([,.]\d+)?$/.test(visor)
+      ? numero.toLocaleString('pt-BR', {
+          useGrouping: false,
+          maximumFractionDigits: 2,
+        })
+      : ''
+  const incompleto = !inteiro && /^\d{1,6}[.,]$/.test(texto.trim())
+  const erro = !!texto && valor === null && !incompleto
   const regra = inteiro
     ? 'Use um número inteiro.'
     : 'Até duas casas decimais, sem separar milhares.'
@@ -62,9 +65,16 @@ export function CalculoFinancas({
         >
           Usar {copia || 'resultado'}
         </button>
+        {visor && !copia && Number.isFinite(numero) && inteiro && (
+          <p role="status">O visor mostra uma fração. Escolha uma quantidade inteira de sessões.</p>
+        )}
+        {copia && numero !== Number(copia.replace(',', '.')) && (
+          <p role="status">O valor será arredondado para duas casas decimais.</p>
+        )}
       </details>
       <div className="ct-resultado">
         <label>
+          {unidade === 'R$' && unidade}
           <input
             ref={campo}
             aria-label={`Resultado em ${unidade}`}
@@ -83,7 +93,7 @@ export function CalculoFinancas({
             }}
             placeholder={inteiro ? '0' : '0,00'}
           />
-          {unidade}
+          {unidade !== 'R$' && (unidade === 'mil R$' ? 'mil reais' : unidade)}
         </label>
         <button
           className="ct-confirmar"
@@ -97,7 +107,7 @@ export function CalculoFinancas({
         </button>
       </div>
       <span id={id} role="status" data-erro={erro}>
-        {erro ? 'Revise o formato. ' : ''}
+        {incompleto ? 'Complete os decimais. ' : erro ? 'Revise o formato. ' : ''}
         {regra}
       </span>
     </div>

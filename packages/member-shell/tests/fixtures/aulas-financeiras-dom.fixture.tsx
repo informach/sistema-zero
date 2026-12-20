@@ -128,6 +128,13 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto', 'visio
                 expect(el.querySelector<HTMLInputElement>('.ct-resultado input')?.value).toBe(valor)
                 await toque('.ct-resultado button')
               }
+              if (config.revisao.unidade === 'sessões') {
+                for (const tecla of '9,999=')
+                  await toque('[data-calculadora] button', teclas.indexOf(tecla))
+                expect(
+                  el.querySelector<HTMLButtonElement>('.ct-calculo details > button')?.disabled,
+                ).toBe(true)
+              }
               await digitar('0')
               expect([...marks]).toContain('ajustar')
               await digitar(String(solution.revisao! / 100).replace('.', ','))

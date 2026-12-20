@@ -14,7 +14,7 @@ Opção 1. Ambos, pois o caixa não mudou. Opção 2. Nenhum, pois houve aumento
 
 Registre uma proposta sem o letreiro.
 
-Some o som a uma só cobertura e confira se restam R$ 150.
+Some o som a uma só cobertura e confira se restam pelo menos R$ 150.
 
 Aplique o fator 1,08 só ao som.
 
@@ -22,11 +22,11 @@ Compare o teto calculado com cada preço, sem somar as duas coberturas.
 
 Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.
 
-Confira o quadro. Some o som a uma só cobertura e confira se restam R$ 150.
+Confira o quadro. Some o som a uma só cobertura e confira se restam pelo menos R$ 150.
 
 Qual plano respeita o novo teto?
 
-O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80.
+Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80.
 
 Confira a conta. Parta dos R$ 487 conferidos e retire as duas saídas.
 
@@ -62,7 +62,7 @@ Confira a conta. Localize o empate e avance uma sessão para obter vantagem estr
 
 Se a compra incluir R$ 45 de manutenção no período, a partir de quantas sessões inteiras comprar será mais barato?
 
-Custo de compra = preço + manutenção. Custo de locação = sessões × diária.
+Custo de compra = preço + manutenção. Custo de locação = sessões × aluguel por sessão.
 
 Qual alternativa custa menos para seis sessões?
 
@@ -74,7 +74,7 @@ Opção 1. A contagem regressiva garante o menor custo. Opção 2. Alugar libera
 
 Compare os custos para o mesmo uso.
 
-Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.
+Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.
 
 Localize o empate e avance uma sessão para obter vantagem estrita.
 
@@ -82,11 +82,11 @@ A urgência do anúncio não aumenta o número de usos confirmados.
 
 Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.
 
-Confira o quadro. Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.
+Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.
 
 Qual critério sustenta a decisão com só seis sessões confirmadas?
 
-Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas.
+Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas.
 
 Confira a conta. Até o dia 10 só o saldo inicial estará disponível.
 
@@ -114,7 +114,7 @@ Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e ret
 
 O que o fechamento do mês deixa de mostrar?
 
-O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10.
+O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10.
 
 Confira a conta. Calcule primeiro o número de folhas excedentes.
 
@@ -174,13 +174,13 @@ Confira o quadro. Divida o que falta por seis e teste o acumulado no quarto mês
 
 Qual hipótese sustenta o novo plano?
 
-Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas.
+R$ 115 por mês só levariam a R$ 920. Após dois depósitos de R$ 120, o grupo tem R$ 470. Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas.
 
 Confira a conta. Multiplique 0,80 por 0,30 e converta para porcentagem.
 
 Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?
 
-Fração do total = fração disponível × fração aplicada ao disponível.
+Participação em % = fração disponível × fração destinada à criação × 100.
 
 A criação recebe 30% do total inicial?
 
@@ -288,7 +288,7 @@ Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1
 
 Que fórmula pode ser copiada em todas as linhas de B?
 
-R$ 661,50 vezes 1,05 dão R$ 694,575, arredondados para R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados.
+R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados.
 
 Confira a conta. Calcule 2% de R$ 640 antes de retirar os juros da prestação.
 
@@ -430,7 +430,7 @@ Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rend
 
 Por que não dividir o aumento do saldo pelo capital inicial para medir o retorno?
 
-O primeiro saldo fecha em R$ 800. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base.
+O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base.
 
 Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.
 
@@ -460,7 +460,7 @@ Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data 
 
 Qual limite dessa conclusão exige cuidado?
 
-Uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese.
+A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese.
 
 Confira a conta. Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.
 
@@ -520,7 +520,7 @@ Confira o quadro. Multiplique a taxa de referência por 1,20.
 
 Que limite impede usar o empate como promessa?
 
-No modelo, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação.
+Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação.
 
 Confira a conta. Some 0,5% de R$ 600 e 0,5% de R$ 400.
 
@@ -586,7 +586,7 @@ Se R$ 150 do CDB forem transferidos para debêntures, qual será a participaçã
 
 Participação = valor da posição ÷ total mantido × 100.
 
-A empresa recebe mais capital que o banco?
+A posição na empresa supera a posição no banco?
 
 Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.
 
@@ -606,7 +606,7 @@ Confira o quadro. A corretora distribui. Verifique a obrigação que cada instru
 
 O que essa mudança faz com o risco de crédito da empresa na carteira?
 
-A exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos.
+O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos.
 
 Confira a conta. Use 180 + 110 + 210 e subtraia um único limite de 250.
 
@@ -652,7 +652,7 @@ Opção 1. O dividendo entrou nesta conta, sem garantia de repetição. Opção 
 
 Reconstrua somente o dinheiro que entrou e saiu.
 
-A máxima não foi realizada. Inclua a distribuição e os custos.
+A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.
 
 Some venda e dividendos. Retire a compra e os custos antes de dividir.
 
@@ -660,7 +660,7 @@ Diferencie uma distribuição realizada de uma promessa futura.
 
 Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.
 
-Confira o quadro. A máxima não foi realizada. Inclua a distribuição e os custos.
+Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.
 
 Qual interpretação protege contra uma conclusão exagerada?
 
@@ -730,7 +730,7 @@ Se a segunda parcela subisse para R$ 399,30, qual seria a soma das parcelas em v
 
 Valor presente = fluxo 1 ÷ 1,10 + fluxo 2 ÷ 1,21.
 
-Qual alternativa tem maior valor presente?
+Qual proposta vale mais hoje?
 
 Hoje ou Depois ou Empate.
 

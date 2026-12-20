@@ -41,7 +41,7 @@
                 "kind": "faisca_game",
                 "prompt": "Registre uma proposta sem o letreiro.",
                 "hints": [
-                  "Some o som a uma só cobertura e confira se restam R$ 150.",
+                  "Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
                   "Aplique o fator 1,08 só ao som.",
                   "Compare o teto calculado com cada preço, sem somar as duas coberturas."
                 ],
@@ -84,9 +84,9 @@
                   "previsao": 1,
                   "revisao": 25320,
                   "variacao": "Confira a conta. Aplique o fator 1,08 só ao som.",
-                  "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam R$ 150.",
+                  "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
                   "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
-                  "explanation": "O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
+                  "explanation": "Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
                 }
               }
             },

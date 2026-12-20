@@ -32,7 +32,7 @@
                 "kind": "faisca_game",
                 "prompt": "Compare os custos para o mesmo uso.",
                 "hints": [
-                  "Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.",
+                  "Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
                   "Localize o empate e avance uma sessão para obter vantagem estrita.",
                   "A urgência do anúncio não aumenta o número de usos confirmados."
                 ],
@@ -67,7 +67,7 @@
                   "revisao": {
                     "pergunta": "Se a compra incluir R$ 45 de manutenção no período, a partir de quantas sessões inteiras comprar será mais barato?",
                     "unidade": "sessões",
-                    "modelo": "Custo de compra = preço + manutenção. Custo de locação = sessões × diária."
+                    "modelo": "Custo de compra = preço + manutenção. Custo de locação = sessões × aluguel por sessão."
                   }
                 },
                 "solution": {
@@ -78,9 +78,9 @@
                   "previsao": 1,
                   "revisao": 1000,
                   "variacao": "Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.",
-                  "ajuste": "Confira o quadro. Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.",
+                  "ajuste": "Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
                   "tente": "A urgência do anúncio não aumenta o número de usos confirmados.",
-                  "explanation": "Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
+                  "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
                 }
               }
             },
@@ -137,7 +137,7 @@
                   "variacao": "Confira a conta. Até o dia 10 só o saldo inicial estará disponível.",
                   "ajuste": "Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.",
                   "tente": "Procure o primeiro compromisso que vence antes de haver recursos suficientes.",
-                  "explanation": "O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
+                  "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
                 }
               }
             }

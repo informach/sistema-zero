@@ -63,7 +63,7 @@
                   "revisao": {
                     "pergunta": "Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?",
                     "unidade": "%",
-                    "modelo": "Fração do total = fração disponível × fração aplicada ao disponível."
+                    "modelo": "Participação em % = fração disponível × fração destinada à criação × 100."
                   }
                 },
                 "solution": {

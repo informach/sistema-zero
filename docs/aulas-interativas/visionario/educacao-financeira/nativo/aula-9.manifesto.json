@@ -133,7 +133,7 @@
                   "variacao": "Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
                   "ajuste": "Confira o quadro. Multiplique a taxa de referência por 1,20.",
                   "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
-                  "explanation": "No modelo, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
+                  "explanation": "Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
                 }
               }
             }

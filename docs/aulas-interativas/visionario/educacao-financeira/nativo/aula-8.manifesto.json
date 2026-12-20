@@ -77,7 +77,7 @@
                   "variacao": "Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
                   "ajuste": "Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
                   "tente": "Separe a movimentação externa do resultado da aplicação.",
-                  "explanation": "O primeiro saldo fecha em R$ 800. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
+                  "explanation": "O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
                 }
               }
             },
@@ -134,7 +134,7 @@
                   "variacao": "Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.",
                   "ajuste": "Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
                   "tente": "Uma margem admissível não é uma previsão do mercado.",
-                  "explanation": "Uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
+                  "explanation": "A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
                 }
               }
             }

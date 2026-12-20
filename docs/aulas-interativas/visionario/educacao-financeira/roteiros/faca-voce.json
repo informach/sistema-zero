@@ -35,20 +35,20 @@
         },
         "prompt": "Registre uma proposta sem o letreiro.",
         "hints": [
-          "Some o som a uma só cobertura e confira se restam R$ 150.",
+          "Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
           "Aplique o fator 1,08 só ao som.",
           "Compare o teto calculado com cada preço, sem somar as duas coberturas."
         ],
         "rever": "Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.",
         "inicio": [[0, 1], [0, 2]],
-        "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam R$ 150.",
+        "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam pelo menos R$ 150.",
         "depois": "Qual plano respeita o novo teto?",
         "fim": 2,
         "previsao": 1,
         "revisao": 25320,
         "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
         "variacao": "Confira a conta. Aplique o fator 1,08 só ao som.",
-        "explanation": "O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
+        "explanation": "Com o som original, sobram R$ 160 com a tenda ou R$ 225 com a lona. O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
       },
       {
         "cena": 2,
@@ -129,25 +129,25 @@
           "revisao": {
             "pergunta": "Se a compra incluir R$ 45 de manutenção no período, a partir de quantas sessões inteiras comprar será mais barato?",
             "unidade": "sessões",
-            "modelo": "Custo de compra = preço + manutenção. Custo de locação = sessões × diária."
+            "modelo": "Custo de compra = preço + manutenção. Custo de locação = sessões × aluguel por sessão."
           }
         },
         "prompt": "Compare os custos para o mesmo uso.",
         "hints": [
-          "Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.",
+          "Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
           "Localize o empate e avance uma sessão para obter vantagem estrita.",
           "A urgência do anúncio não aumenta o número de usos confirmados."
         ],
         "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.",
         "inicio": [[2, 1, 0]],
-        "ajuste": "Confira o quadro. Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.",
+        "ajuste": "Confira o quadro. Multiplique o aluguel por sessão pelo número de usos. Divida o preço de compra pelo valor por sessão para obter o empate.",
         "depois": "Qual critério sustenta a decisão com só seis sessões confirmadas?",
         "fim": 1,
         "previsao": 1,
         "revisao": 1000,
         "tente": "A urgência do anúncio não aumenta o número de usos confirmados.",
         "variacao": "Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.",
-        "explanation": "Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
+        "explanation": "Seis aluguéis custam R$ 270. Sem manutenção, oito empatam com a compra. Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas."
       },
       {
         "cena": 4,
@@ -193,7 +193,7 @@
         "revisao": 15000,
         "tente": "Procure o primeiro compromisso que vence antes de haver recursos suficientes.",
         "variacao": "Confira a conta. Até o dia 10 só o saldo inicial estará disponível.",
-        "explanation": "O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
+        "explanation": "O menor saldo original é R$ 30 no dia 10. Com o atraso, só há R$ 120 para pagar R$ 270. O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10."
       }
     ]
   },
@@ -291,7 +291,7 @@
         "revisao": 16000,
         "tente": "Separe a conta matemática da capacidade real de guardar mais.",
         "variacao": "Confira a conta. Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
-        "explanation": "Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
+        "explanation": "R$ 115 por mês só levariam a R$ 920. Após dois depósitos de R$ 120, o grupo tem R$ 470. Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
       }
     ]
   },
@@ -325,7 +325,7 @@
           "revisao": {
             "pergunta": "Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?",
             "unidade": "%",
-            "modelo": "Fração do total = fração disponível × fração aplicada ao disponível."
+            "modelo": "Participação em % = fração disponível × fração destinada à criação × 100."
           }
         },
         "prompt": "Identifique a base de cada parcela.",
@@ -487,7 +487,7 @@
         "revisao": 69458,
         "tente": "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.",
         "variacao": "Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
-        "explanation": "R$ 661,50 vezes 1,05 dão R$ 694,575, arredondados para R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
+        "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
       }
     ]
   },
@@ -740,7 +740,7 @@
         "revisao": 400,
         "tente": "Separe a movimentação externa do resultado da aplicação.",
         "variacao": "Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
-        "explanation": "O primeiro saldo fecha em R$ 800. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
+        "explanation": "O saldo passa de R$ 700 a R$ 800. A alta de R$ 100 inclui R$ 65 de aporte líquido e R$ 35 de rendimento líquido. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
       },
       {
         "cena": 16,
@@ -786,7 +786,7 @@
         "revisao": 400,
         "tente": "Uma margem admissível não é uma previsão do mercado.",
         "variacao": "Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.",
-        "explanation": "Uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
+        "explanation": "A libera a tempo e B só depois do vencimento. Em C, uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
       }
     ]
   },
@@ -884,7 +884,7 @@
         "revisao": 1000,
         "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
         "variacao": "Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
-        "explanation": "No modelo, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
+        "explanation": "Com CDI a 9%, X rende 10,8% e Y rende 12%. No empate, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
       }
     ]
   },
@@ -1014,7 +1014,7 @@
             "Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB."
           ],
           "previsao": {
-            "pergunta": "A empresa recebe mais capital que o banco?",
+            "pergunta": "A posição na empresa supera a posição no banco?",
             "opcoes": ["Sim", "Não"]
           },
           "revisao": {
@@ -1038,7 +1038,7 @@
         "revisao": 4500,
         "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
         "variacao": "Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
-        "explanation": "A exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
+        "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
       },
       {
         "cena": 22,
@@ -1124,13 +1124,13 @@
         },
         "prompt": "Reconstrua somente o dinheiro que entrou e saiu.",
         "hints": [
-          "A máxima não foi realizada. Inclua a distribuição e os custos.",
+          "A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
           "Some venda e dividendos. Retire a compra e os custos antes de dividir.",
           "Diferencie uma distribuição realizada de uma promessa futura."
         ],
         "rever": "Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.",
         "inicio": [[0, 2, 3, 4]],
-        "ajuste": "Confira o quadro. A máxima não foi realizada. Inclua a distribuição e os custos.",
+        "ajuste": "Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
         "depois": "Qual interpretação protege contra uma conclusão exagerada?",
         "fim": 0,
         "previsao": 2,
@@ -1262,7 +1262,7 @@
             "Opção 1. Os pagamentos estão em datas diferentes e a taxa remunera o tempo. Opção 2. O segundo pagamento ocorre hoje. Opção 3. A taxa deve ser somada aos dois pagamentos futuros."
           ],
           "previsao": {
-            "pergunta": "Qual alternativa tem maior valor presente?",
+            "pergunta": "Qual proposta vale mais hoje?",
             "opcoes": ["Hoje", "Depois", "Empate"]
           },
           "revisao": {

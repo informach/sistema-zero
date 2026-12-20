@@ -114,7 +114,7 @@
                     "Opção 1. Os pagamentos estão em datas diferentes e a taxa remunera o tempo. Opção 2. O segundo pagamento ocorre hoje. Opção 3. A taxa deve ser somada aos dois pagamentos futuros."
                   ],
                   "previsao": {
-                    "pergunta": "Qual alternativa tem maior valor presente?",
+                    "pergunta": "Qual proposta vale mais hoje?",
                     "opcoes": ["Hoje", "Depois", "Empate"]
                   },
                   "revisao": {

@@ -137,7 +137,7 @@
                   "variacao": "Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
                   "ajuste": "Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
                   "tente": "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.",
-                  "explanation": "R$ 661,50 vezes 1,05 dão R$ 694,575, arredondados para R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
+                  "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
                 }
               }
             }
