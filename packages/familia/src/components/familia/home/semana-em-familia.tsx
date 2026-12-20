@@ -5,15 +5,19 @@ import { Compass, Gift } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { diaDaSemana, roteiroDaSemana } from '@/lib/semana-em-familia'
 
-async function requestTrial(action?: 'show' | 'activate'): Promise<Trial> {
+async function requestTrial(
+  viewerId: string | undefined,
+  action?: 'show' | 'activate',
+): Promise<Trial> {
   const response = await fetch('/api/familia/experimentar', {
     cache: 'no-store',
     ...(action
       ? {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-sz-viewer': viewerId ?? '' },
           body: JSON.stringify({ action }),
         }
       : {}),
@@ -23,8 +27,10 @@ async function requestTrial(action?: 'show' | 'activate'): Promise<Trial> {
 }
 export function SemanaEmFamilia({
   perfis,
+  viewerId,
   convidar,
 }: {
+  viewerId?: string
   perfis: { id: string; name: string; band: AgeBand | null }[]
   convidar: boolean
 }) {
@@ -36,7 +42,7 @@ export function SemanaEmFamilia({
   const [dia, setDia] = useState(0)
   useEffect(() => {
     let mounted = true
-    requestTrial()
+    requestTrial(viewerId)
       .then((value) => {
         if (!mounted) return
         if (value.state === 'active') setDia(diaDaSemana(value.startedAt, Date.now()))
@@ -46,7 +52,7 @@ export function SemanaEmFamilia({
     return () => {
       mounted = false
     }
-  }, [])
+  }, [viewerId])
   useEffect(() => {
     if (trial.state !== 'active') return
     const timer = setTimeout(
@@ -60,7 +66,7 @@ export function SemanaEmFamilia({
     let alive = true
     const timer = setTimeout(async () => {
       if (document.hidden || document.querySelector('[role="dialog"]')) return
-      const invitation = await requestTrial('show').catch(() => null)
+      const invitation = await requestTrial(viewerId, 'show').catch(() => null)
       if (!alive || !invitation) return
       if (invitation.state === 'available' && invitation.invite) setOpen(true)
       setTrial(invitation.state === 'available' ? { ...invitation, invite: false } : invitation)
@@ -69,8 +75,9 @@ export function SemanaEmFamilia({
       alive = false
       clearTimeout(timer)
     }
-  }, [trial, convidar, open])
+  }, [trial, convidar, open, viewerId])
   if (trial.state === 'hidden' || trial.state === 'expired') return null
+  const criar = perfis.length === 0
   const ativo = trial.state === 'active'
   const roteiro = roteiroDaSemana(perfis[perfil]?.band ?? null)
   const [titulo, atividade, href] = roteiro[dia] ?? roteiro[0]
@@ -80,7 +87,7 @@ export function SemanaEmFamilia({
     setBusy(true)
     setErro(false)
     try {
-      const result = await requestTrial('activate')
+      const result = await requestTrial(viewerId, 'activate')
       if (result.state === 'active') {
         setDia(diaDaSemana(result.startedAt, Date.now()))
         setTrial(result)
@@ -114,7 +121,7 @@ export function SemanaEmFamilia({
           setOpen(true)
           if (trial.state === 'available' && trial.invite) {
             setTrial({ ...trial, invite: false })
-            void requestTrial('show').catch(() => {})
+            void requestTrial(viewerId, 'show').catch(() => {})
           }
         }}
       >
@@ -131,8 +138,16 @@ export function SemanaEmFamilia({
               <button className="sz-btn-quiet" type="button" onClick={() => setOpen(false)}>
                 Fechar
               </button>
-              <Link className="sz-btn" href={href} prefetch={false}>
-                {href === '/minha-familia' ? 'Minha família' : 'Ver bibliotecas'}
+              <Link
+                className="sz-btn"
+                href={criar ? FAMILIA_ROUTES.novaCrianca : href}
+                prefetch={false}
+              >
+                {criar
+                  ? 'Adicionar uma criança'
+                  : href === '/minha-familia'
+                    ? 'Minha família'
+                    : 'Ver bibliotecas'}
               </Link>
             </>
           ) : (
@@ -150,6 +165,12 @@ export function SemanaEmFamilia({
         <div className="flex flex-col gap-4">
           {ativo ? (
             <>
+              {criar ? (
+                <p>
+                  O primeiro passo é cadastrar a criança. Escolha a vaga de sete dias e confirme sua
+                  responsabilidade e a idade dela.
+                </p>
+              ) : null}
               {perfis.length > 1 ? (
                 <label>
                   Roteiro para{' '}
@@ -196,9 +217,10 @@ export function SemanaEmFamilia({
           ) : (
             <>
               <p>
-                Os perfis já cadastrados poderão explorar os cursos, as bibliotecas e as ferramentas
-                de criação do Kids. Você acompanha as descobertas pelo Família e recebe uma sugestão
-                por dia.
+                {criar
+                  ? 'Ao ativar, você recebe uma vaga para cadastrar uma criança e explorar os cursos, as bibliotecas e as ferramentas de criação do Kids.'
+                  : 'Os perfis já cadastrados poderão explorar os cursos, as bibliotecas e as ferramentas de criação do Kids.'}{' '}
+                Você acompanha as descobertas pelo Família e recebe uma sugestão por dia.
               </p>
               <p>
                 As regras de idade e as autorizações continuam valendo. Na Escola de Pais, o

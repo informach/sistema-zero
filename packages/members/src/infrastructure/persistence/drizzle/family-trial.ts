@@ -39,7 +39,7 @@ export function createFamilyTrial(
       scope.accountId !== actor.userId
     )
       throw new AccessDeniedError()
-    if (!scope.family?.profileIds.length) return hidden
+    if (!scope.family) return hidden
     const { familyId, profileIds, legacyAccountIds } = scope.family
     const selection = await authority.selectionScope(actor.userId, familyId, profileIds)
     if (
@@ -93,7 +93,8 @@ export function createFamilyTrial(
       if (action === 'read') return { state: 'available' as const, invite: !prior }
       if (!prior) await tx.insert(familyTrials).values({ familyId, shownAt: now })
       if (action === 'show') return { state: 'available' as const, invite: !prior }
-      const license = trialLicense(familyId, profileIds.length, now)
+      // A família nova precisa da primeira vaga antes de admitir a criança.
+      const license = trialLicense(familyId, Math.max(1, profileIds.length), now)
       const allocations = [...profileIds].sort().map((profileId) => ({
         operationId: stableAccessId('trial-seat-op', familyId, profileId),
         allocationId: stableAccessId('trial-seat', familyId, profileId),

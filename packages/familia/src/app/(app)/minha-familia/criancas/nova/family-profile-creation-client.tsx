@@ -16,6 +16,7 @@ import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admi
 import { ArrowRight, Check, Loader2, TabletSmartphone } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import { SucessoCalmo } from '@/components/familia/estados'
@@ -287,11 +288,13 @@ function DepoisDisso({ apelido }: { apelido: string }) {
 }
 
 export function FamilyProfileWorkspace({
+  parentId,
   recovered,
   onCommand,
   onOpen,
   onFinish,
 }: {
+  parentId: string
   recovered: RecoveredProfile | null
   onCommand: (command: ProfileCommand) => void
   onOpen: (profile: RecoveredProfile) => void
@@ -648,19 +651,21 @@ export function FamilyProfileWorkspace({
         </div>
       ) : families.length === 0 ? (
         <div className="max-w-3xl">
-          <CartaoDaNovaCrianca titulo="Nenhuma família disponível para este cadastro">
-            <p className="text-muted-foreground">
-              Sua conta precisa ter permissão de administrar a família. Um vínculo apenas financeiro
-              não permite criar perfis. Peça ajuda para conferir seus vínculos.
-            </p>
-            <Link
-              href={PARENT_SUPPORT_HREF}
-              prefetch={false}
-              className={`${SECONDARY_ACTION} self-start`}
-            >
-              Pedir ajuda à equipe
-            </Link>
-          </CartaoDaNovaCrianca>
+          <FamilySubscribeSetup viewerId={parentId} trial>
+            <CartaoDaNovaCrianca titulo="Confira o acesso da sua família">
+              <p>
+                Volte ao Início para conferir os sete dias de presente ou os acessos da sua família.
+                Para cadastrar uma criança, você precisa de uma vaga e da permissão de administrar a
+                família.
+              </p>
+              <Link className="sz-btn self-start" href="/" prefetch={false}>
+                Voltar ao Início
+              </Link>
+              <Link href={PARENT_SUPPORT_HREF} prefetch={false}>
+                Pedir ajuda à equipe
+              </Link>
+            </CartaoDaNovaCrianca>
+          </FamilySubscribeSetup>
         </div>
       ) : !terms?.guardianship || !terms.ageDeclaration ? (
         <div className="max-w-3xl">

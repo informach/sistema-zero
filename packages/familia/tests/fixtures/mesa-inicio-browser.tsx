@@ -348,6 +348,13 @@ const VARIACOES: Record<string, () => HomeData> = {
       workshops: oficinas,
       children: [theo(), sofia({ stats: FALHOU, usage: FALHOU })],
     }),
+  'primeira-vaga': () =>
+    base({
+      children: [],
+      temCrianca: false,
+      decisions: SEM_DECISAO,
+      boasVindas: 'me_and_child_now',
+    }),
   'sem-crianca': () =>
     base({
       children: [],
@@ -448,7 +455,13 @@ function Fixture() {
       temCrianca={home.temCrianca}
       criancas={home.children.map(({ id, name, band }) => ({ id, name, band }))}
     >
-      <Inicio home={home} now={NOW} apelido="Mariana" playUrl="https://kids.test/jogar/play-1" />
+      <Inicio
+        viewerId="66666666-aaaa-4666-8666-666666666666"
+        home={home}
+        now={NOW}
+        apelido="Mariana"
+        playUrl="https://kids.test/jogar/play-1"
+      />
     </Frame>
   )
 }
