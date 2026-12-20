@@ -10,6 +10,7 @@ import type {
   ActivityAssessmentReport,
   AssessmentShareLinkCreated,
 } from '@sistemazero/core/activity-learning'
+import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
@@ -331,7 +332,9 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
     ),
   )
   if (manifesto.kind !== 'library' || !manifesto.activities[0]) throw new Error('Sem o simulado')
-  const publicacao = materializeActivityManifestContent(manifesto.activities[0].content, randomUUID)
+  const publicacao = ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(manifesto.activities[0].content, () => randomUUID()),
+  )
   const passo = publicacao.variants[0]?.steps[0]?.workspace
   if (passo?.kind !== 'interactive' || passo.interaction.kind !== 'choice') {
     throw new Error('Primeira questão sem alternativas')
