@@ -1,0 +1,130 @@
+name: Educação Financeira do Faísca • catálogo de staging
+on:
+  push:
+    branches: ['ops/financeira-faisca-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'ce44d50c8c807e6d84484298831894283252785d'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ce44d50c8c807e6d84484298831894283252785d
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/faisca/educacao-financeira/nativo
+            docs/aulas-interativas/matematica-olimpica/producao
+      - uses: actions/checkout@v5
+        with:
+          ref: 8efe9f3d48f24510b7d0396d267a0fdf5a2e9425
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: docs/aulas-interativas/faisca/educacao-financeira/nativo
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir seis aulas do Faísca
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){output=String(e.stdout??'')}
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+          import {readFileSync} from 'node:fs'
+          import {gzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const math=dir+'matematica-olimpica/producao/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
+          async function lessons(p,call){
+           const aplicar=false
+           const slug='educacao-financeira-faisca'
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           const matching=list.items.filter(c=>c.slug===slug)
+           if(matching.length!==1)throw Error('curso')
+           const course=await call('/courses/'+matching[0].id)
+           if(course.audience!=='kids'||course.status!=='published'||course.slug!==slug)throw Error('escopo')
+           const aulas=course.modules.flatMap(m=>m.lessons)
+           if(aulas.length!==6||p.payload.length!==6)throw Error('quantidade')
+           const summary=[]
+           for(const [i,{old,doc}] of p.payload.entries()){
+           const l=aulas.find(x=>x.slug===doc.lessonSlug)
+           if(!l||!l.isPublished||doc.courseSlug!==slug||doc.lessonSlug!==old.lessonSlug||old.courseSlug!==slug)throw Error('aula')
+           const path='/lessons/'+l.id
+           const before=await call(path+'/draft'),draft=before.document
+           const live=(await call(path+'/draft/published')).document
+           const preview=document=>call(path+'/import-preview','POST',{document,mode:'preserve'})
+           const prior=await preview(old),diff=await preview(doc)
+           const videos=live.blocks.filter(b=>b.content.kind==='video')
+           const orig=draft.blocks.filter(b=>b.content.kind==='video')
+           const from=old.blocks.filter(b=>b.content?.kind==='dialogue')
+           const validOld=prior.fingerprint===before.revision&&prior.blocks.every(x=>x.action==='preserve')&&!prior.removedExamples.length&&!prior.removedSections.length&&same(prior.sections,draft.sections)
+           const intact=draft.title===doc.title&&draft.slug===doc.lessonSlug&&!before.canUndoRestore&&same(draft.plannedVideos.map(x=>x.instructions),doc.blocks.filter(b=>b.plannedVideo).map(x=>x.plannedVideo))&&orig.length===2&&orig.every(b=>!b.content.src)&&draft.plannedVideos.every(x=>x.videoId===null)
+           const media=videos.length===2&&videos.every(b=>b.content.durationSeconds===2&&new URL(b.content.src).hostname==='player.vimeo.com')
+           const retire=diff.blocks.filter(x=>x.action==='retire')
+           const allowed=diff.fingerprint===before.revision&&!diff.removedExamples.length&&!diff.removedSections.length&&diff.blocks.every(x=>['retire','preserve','create'].includes(x.action))&&diff.blocks.filter(x=>x.action==='create').length===1&&retire.length===2&&retire.every(x=>from.some(a=>a.key===x.label&&same(a.content,draft.blocks.find(b=>b.id===x.id)?.content)))
+           const agree=live.blocks.length===draft.blocks.length&&draft.blocks.filter(b=>b.content.kind!=='video').every(b=>live.blocks.some(x=>x.id===b.id&&same(x.content,b.content)))
+           const row={aula:i+1,validOld,intact,media,allowed,agree,actions:diff.blocks.map(x=>x.action),idsIguais:videos.every(v=>orig.some(b=>b.id===v.id)),material:live.blocks.filter(b=>b.content.kind==='materials').length}
+           summary.push(row)
+           }
+           return summary
+          }
+          const docs=Array.from({length:6},(_,i)=>{
+           const file=dir+'faisca/educacao-financeira/nativo/aula-'+(i+1)+'.manifesto.json'
+           return {doc:read(file),old:read('anterior/'+file)}
+          })
+          const result=request(source,async(p,payload)=>run({...p,payload}),docs)
+          console.log('FAISCA '+JSON.stringify(result))
+          const {appendFileSync}=await import('node:fs')
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,JSON.stringify(result))
+          for(const row of result)console.log('::notice title=Faísca::'+JSON.stringify(row))
+          NODE
