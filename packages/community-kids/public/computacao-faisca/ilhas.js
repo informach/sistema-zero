@@ -243,7 +243,9 @@ function highlight(m) {
   })
   if (!m) return
   const focus = Array.from(
-    document.querySelectorAll('.pickable,.cards .piece,.basket,.node,.actions .big'),
+    document.querySelectorAll(
+      '.pickable,.cards .piece,.basket,.node,.actions .big,.doit,.intro .big',
+    ),
   ).find(
     (b) => b.getAttribute('aria-label') === m || b.querySelector('.spotName')?.textContent === m,
   )
@@ -388,6 +390,7 @@ port.onmessage = ({ data: msg }) => {
   saving = false
   busy = false
   if (msg.saved) {
+    if (msg.signs) Object.assign(data, msg.signs)
     pending = null
     award()
   } else if (msg.invalid) {

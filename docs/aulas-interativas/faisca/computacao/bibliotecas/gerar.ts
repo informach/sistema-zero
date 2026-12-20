@@ -3,6 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { games as avancado } from '../../../../../packages/community-kids/public/computacao-faisca/avancado/roteiro.json'
 import { games as ritmo } from '../../../../../packages/community-kids/public/computacao-faisca/intermediario/roteiro.json'
 import {
   games as basico,
@@ -13,6 +14,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { atividadeAvancada } from './avancado'
 import { atividadeIntermediaria } from './intermediario'
 
 const names: Record<string, string> = label
@@ -113,24 +115,54 @@ function interaction([kind, prompt, hint, explanation, items, goal, fixed, error
   if (kind !== 'choice') throw Error(kind)
   return choice(items.map(option), String(goal), String(fixed) + ' ' + prompt)
 }
-for (const nivel of ['basico', 'intermediario'] as const) {
-  const ehIntermediario = nivel === 'intermediario'
+const niveis = [
+  {
+    nivel: 'basico',
+    games: basico,
+    slugs: slugsBasico,
+    areas: areasBasico,
+    difficulty: 'basic',
+    titulo: 'Básico',
+    description:
+      'Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.',
+  },
+  {
+    nivel: 'intermediario',
+    games: ritmo,
+    slugs: ['batida', 'luzes', 'campainha', 'som', 'pausa', 'recado'],
+    areas: [
+      'pc-padroes-classificacao',
+      'pc-padroes-classificacao',
+      'pc-codigos-maquinas',
+      'pc-codigos-maquinas',
+      'pc-logica-decisoes',
+      'pc-codigos-maquinas',
+    ],
+    difficulty: 'intermediate',
+    titulo: 'Intermediário',
+    description:
+      'Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.',
+  },
+  {
+    nivel: 'avancado',
+    games: avancado,
+    slugs: ['ponte', 'jardim', 'sino', 'sinal', 'aviso', 'nome'],
+    areas: [
+      'pc-logica-decisoes',
+      'pc-logica-decisoes',
+      'pc-algoritmos-sequencia',
+      'pc-codigos-maquinas',
+      'pc-codigos-maquinas',
+      'pc-logica-decisoes',
+    ],
+    difficulty: 'advanced',
+    titulo: 'Avançado',
+    description:
+      'Seis jogos em três ilhas para crianças de 5 e 6 anos. Comparar caminhos, ajustar planos, combinar sinais e proteger dados pessoais.',
+  },
+] as const
+for (const { nivel, games, slugs, areas, difficulty, titulo, description } of niveis) {
   const key = 'computacao-faisca-' + nivel
-  const games = ehIntermediario ? ritmo : basico
-  const slugs = ehIntermediario
-    ? ['batida', 'luzes', 'campainha', 'som', 'pausa', 'recado']
-    : slugsBasico
-  const areas = ehIntermediario
-    ? [
-        'pc-padroes-classificacao',
-        'pc-padroes-classificacao',
-        'pc-codigos-maquinas',
-        'pc-codigos-maquinas',
-        'pc-logica-decisoes',
-        'pc-codigos-maquinas',
-      ]
-    : areasBasico
-  const difficulty = ehIntermediario ? 'intermediate' : 'basic'
   const referencias = (code: string) =>
     code.split(' · ').map((ref) => ref.replace(' (retomada)', ''))
   const manifest = ActivityManifestSchema.parse({
@@ -141,12 +173,8 @@ for (const nivel of ['basico', 'intermediario'] as const) {
     contentVersion: 1,
     library: {
       slug: key,
-      title: ehIntermediario
-        ? 'Computação • Faísca • Intermediário'
-        : 'Computação • Faísca • Básico',
-      description: ehIntermediario
-        ? 'Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.'
-        : 'Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.',
+      title: 'Computação • Faísca • ' + titulo,
+      description,
       curriculumFramework: 'BNCC',
     },
     activities: games.map((game, i) => {
@@ -204,7 +232,7 @@ for (const nivel of ['basico', 'intermediario'] as const) {
               },
             ],
           },
-          variants: (ehIntermediario && i === 5
+          variants: (nivel === 'intermediario' && i === 5
             ? [
                 ['ball', 'Convite para jogar bola'],
                 ['cake', 'Convite para o lanche'],
@@ -232,9 +260,12 @@ for (const nivel of ['basico', 'intermediario'] as const) {
               learnerDocument: null,
               workspace: {
                 kind: 'interactive',
-                interaction: ehIntermediario
-                  ? atividadeIntermediaria(row as string[], variant!)
-                  : interaction(row as Round),
+                interaction:
+                  nivel === 'avancado'
+                    ? atividadeAvancada(row as string[])
+                    : nivel === 'intermediario'
+                      ? atividadeIntermediaria(row as string[], variant!)
+                      : interaction(row as Round),
               },
               criterionKeys: [criteria[j]],
               assets: [],

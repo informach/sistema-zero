@@ -19,11 +19,19 @@ export const intermediario = [
 ] as const
 export const convites = { ball: 'Convite para jogar bola', cake: 'Convite para o lanche' } as const
 export type Convite = keyof typeof convites
-const niveis = { basico: titulos, intermediario }
+export const avancado = [
+  'A ponte muda',
+  'Saídas do jardim',
+  'O sino da porta',
+  'Sinal de saída',
+  'Aviso à turma',
+  'Meu nome fica comigo',
+] as const
+const niveis = { basico: titulos, intermediario, avancado }
 export type Nivel = keyof typeof niveis
 
 export function nivelDasIlhas(items: readonly { title: string }[]): Nivel | null {
-  for (const nivel of ['basico', 'intermediario'] as const) {
+  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
     const titles = niveis[nivel]
     if (
       items.length === titles.length &&

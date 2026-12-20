@@ -13,9 +13,11 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import caminhos from '../public/computacao-faisca/avancado/roteiro.json'
 import ritmo from '../public/computacao-faisca/intermediario/roteiro.json'
 import roteiro from '../public/computacao-faisca/roteiro.json'
 import {
+  avancado,
   convites,
   intermediario,
   nivelDasIlhas,
@@ -299,8 +301,8 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
 })
 
 // O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
-function scriptsDasIlhas(nivel: 'basico' | 'intermediario') {
-  const jogo = nivel === 'basico' ? 'jogos.js' : 'intermediario/jogos.js'
+function scriptsDasIlhas(nivel: 'basico' | 'intermediario' | 'avancado') {
+  const jogo = nivel === 'basico' ? 'jogos.js' : nivel + '/jogos.js'
   return ['ilhas.js', jogo]
     .map((file) =>
       readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
@@ -308,11 +310,11 @@ function scriptsDasIlhas(nivel: 'basico' | 'intermediario') {
     .join('\n')
 }
 
-test('as doze paradas abrem e voltam ao mapa com o código comum e a voz desativada', () => {
-  for (const nivel of ['basico', 'intermediario'] as const) {
+test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desativada', () => {
+  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
     const page = document.implementation.createHTMLDocument()
     page.body.innerHTML = '<main></main><dialog></dialog>'
-    const guide = nivel === 'basico' ? roteiro : ritmo
+    const guide = nivel === 'basico' ? roteiro : nivel === 'avancado' ? caminhos : ritmo
     const messages: string[] = []
     const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
       document: page,
@@ -439,4 +441,125 @@ test('se a abertura perdeu a resposta, repete o mesmo pedido antes de trocar o c
   expect(await session.submit({ ...play, answer: 'cake' })).toBe(true)
   expect(session.invite).toBe('cake')
   expect(session.stars[5]).toBe(1)
+})
+
+const third = parseActivityManifestJson(read('avancado.json'))
+if (third.kind !== 'library') throw Error()
+const advanced = third.activities.map((a) => {
+  const draft = materializeActivityManifestContent(a.content, () => crypto.randomUUID())
+  const { content, issues } = diagnoseActivityDraft(draft, third.library)
+  if (!content || issues.length) throw Error(JSON.stringify(issues))
+  return content
+})
+const islands = advanced.map((a, i) => ({
+  ...items[i]!,
+  title: a.title,
+  variants: a.variants.map(({ id, title }) => ({ id, title })),
+}))
+test('as seis paradas do avançado seguem o mapa e o recorte BNCC', () => {
+  const map = JSON.parse(read('mapa-avancado.json'))
+  expect(nivelDasIlhas(islands)).toBe('avancado')
+  expect(ordemDosJogos([...islands].reverse())).toEqual(islands)
+  expect(ordemDosJogos([...islands.slice(0, 5), catalogue[5]!])).toBeNull()
+  expect(map.biblioteca).toBe('computacao-faisca-avancado')
+  expect(advanced).toHaveLength(6)
+  expect(
+    [...new Set(advanced.flatMap((g) => g.curricularReferences.map((r) => r.code)))].sort(),
+  ).toEqual(['EF01CO03', 'EF01CO05', 'EF01CO06', 'EF01CO07', 'EI03CO05', 'EI03CO06'])
+  for (const [i, game] of advanced.entries()) {
+    expect(game.title).toBe(avancado[i]!)
+    expect(game.title).toBe(caminhos.games[i]!.t)
+    expect(game.record?.pedagogicalClassifications?.[0]?.difficulty.from).toBe('advanced')
+    expect(map.paradas[i].rodadas).toEqual(caminhos.games[i]!.steps)
+    expect(map.paradas[i].bncc).toEqual(game.curricularReferences.map((r) => r.code))
+    expect(game.variants[0]?.steps).toHaveLength(3)
+  }
+})
+test('o avaliador admite as ordens livres, mas exige os passos do sino e as decisões seguras', () => {
+  const door = ['bell', 'wait', 'enter']
+  const answers = [
+    ['wait-cross', ['sand', 'bridge', 'flag'], 'safe'],
+    ['hat', 'umbrella-flower', ['sun', 'flower', 'bia']],
+    [door, door, door],
+    [['hand', 'clap', 'show'], ['leaf', 'star', 'print'], 'match-exit'],
+    ['kite', 'ball', 'stamp-kite'],
+    ['picture', ['name', 'address', 'lock'], 'adult'],
+  ]
+  for (const [i, game] of advanced.entries()) {
+    const variant = game.variants[0]!
+    const home = toLearnerActivityContent(game, variant.id)!
+    for (const [j, step] of home.steps.entries()) {
+      const ws = variant.steps[j]!.workspace
+      if (ws.kind !== 'interactive') throw Error()
+      const def = ws.interaction
+      const verify = (answer: string | string[]) =>
+        evaluateActivityInteraction(def, resposta(step, answer)).result
+      const expected = answers[i]![j]!
+      expect(verify(expected)).toBe('passed')
+      if (typeof expected === 'string') {
+        if (def.kind !== 'choice') throw Error()
+        for (const option of def.config.choices)
+          if (option.id !== expected) expect(verify(option.id)).toBe('not_yet')
+      } else {
+        const [a, b, c] = expected as [string, string, string]
+        expect(verify([b, a, c])).toBe(i === 2 ? 'not_yet' : 'passed')
+        expect(verify([a, c, b])).toBe('not_yet')
+        expect(() => resposta(step, [a, b, b])).toThrow()
+      }
+    }
+  }
+})
+test('os dois sinais são recuperados da tentativa por etapa mesmo sem rascunho local', async () => {
+  const item = islands[3]!
+  const game = advanced[3]!
+  const content = toLearnerActivityContent(game, game.variants[0]!.id)!
+  const template = playerView({ content })
+  for (const gesture of ['hand', 'clap'] as const)
+    for (const drawing of ['leaf', 'star'] as const) {
+      const view: ActivityPlayerView = {
+        ...template,
+        attempt: { ...template.attempt, activityId: item.activityId, variantId: content.variantId },
+        interactions: [
+          [gesture, gesture === 'hand' ? 'clap' : 'hand', 'show'],
+          [drawing, drawing === 'leaf' ? 'star' : 'leaf', 'print'],
+        ]
+          .map((order, i) => ({
+            stepId: content.steps[i]!.id,
+            state: { kind: 'ordering' as const, order },
+            result: 'passed' as const,
+            feedback: 'Ok',
+            summary: 'Ok',
+            withSupport: false,
+            recordedAt: new Date().toISOString(),
+          }))
+          .reverse(),
+      }
+      const session = await conectar(
+        ids.library,
+        islands,
+        new AbortController().signal,
+        { ...createActivityPlayerApi('/api/bibliotecas'), get: async () => view },
+        async (url) =>
+          String(url).includes('/acesso/')
+            ? Response.json({
+                title: 'Computação',
+                description: '',
+                libraryId: ids.library,
+                libraryLicenseId: ids.license,
+              })
+            : Response.json([
+                {
+                  attemptId: ids.attempt,
+                  activityId: item.activityId,
+                  activityTitle: item.title,
+                  libraryId: ids.library,
+                  sharedSessionId: null,
+                  state: 'in_progress',
+                  updatedAt: new Date().toISOString(),
+                },
+              ]),
+      )
+      expect(session.stars[3]).toBe(2)
+      expect(session.signs).toEqual({ gesture, drawing })
+    }
 })

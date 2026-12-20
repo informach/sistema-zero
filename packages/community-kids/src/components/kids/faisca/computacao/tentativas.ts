@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { type Convite, convites, type Item, intermediario } from './catalogo'
+import { avancado, type Convite, convites, type Item, intermediario } from './catalogo'
 
 type View = ActivityPlayerView
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -66,6 +66,22 @@ export async function conectar(
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
   const opened = new Map<number, string>(),
     starts = new Map<number, string>()
+  // O primeiro cartão de cada etapa confirmada identifica o sinal escolhido.
+  const signs: { gesture?: 'clap' | 'hand'; drawing?: 'leaf' | 'star' } = {}
+  function recuperarSinais(view: View, item: Item) {
+    if (item.title !== avancado[3]) return
+    function selecionado(index: number) {
+      const stepId = view.content.steps[index]?.id
+      const state = view.interactions?.find(
+        (i) => i.stepId === stepId && i.result === 'passed',
+      )?.state
+      return state?.kind === 'ordering' ? state.order[0] : undefined
+    }
+    const gesture = selecionado(0),
+      drawing = selecionado(1)
+    if (gesture === 'clap' || gesture === 'hand') signs.gesture = gesture
+    if (drawing === 'leaf' || drawing === 'star') signs.drawing = drawing
+  }
   // O convite fica na variante da tentativa. Outra sessão recupera a mesma mensagem.
   let invite: Convite = 'ball'
   const stars = await Promise.all(
@@ -81,6 +97,7 @@ export async function conectar(
           const chosen = item.variants.find((v) => v.id === view.attempt.variantId)
           invite = chosen?.title === convites.cake ? 'cake' : 'ball'
         }
+        recuperarSinais(view, item)
         opened.set(game, card.attemptId)
         return feitas(view)
       }
@@ -209,11 +226,13 @@ export async function conectar(
     )
       view = await api.complete(id, view.attempt.version)
     if (feitas(view) <= round) throw Error()
+    recuperarSinais(view, item)
     stars[game] = feitas(view)
     return true
   }
   return {
     stars,
+    signs,
     submit,
     get invite() {
       return invite

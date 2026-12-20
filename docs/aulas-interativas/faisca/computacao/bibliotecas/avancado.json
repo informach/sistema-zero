@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-faisca-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-avancado",
+    "title": "Computação • Faísca • Avançado",
+    "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Comparar caminhos, ajustar planos, combinar sinais e proteger dados pessoais.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-ponte",
+      "contentVersion": 1,
+      "content": {
+        "title": "A ponte muda",
+        "description": "Comparar caminhos e rever uma decisão quando a ponte muda de posição.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar caminhos e rever uma decisão quando a ponte muda de posição.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Olhe a ponte.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Teste dois caminhos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Troque um passo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A ponte subiu. Como vamos passar?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pergunte se dá para atravessar agora. Acompanhem a figura até a bandeira. Esperar funciona quando a ponte volta a baixar. O caminho de areia também vale.",
+          "A criança muda de plano ao ver a ponte subir? Consegue mostrar o destino comum sem precisar contar passos?"
+        ],
+        "professionalGuidance": [
+          "Comparar caminhos e rever uma decisão quando a ponte muda de posição.",
+          "A criança muda de plano ao ver a ponte subir? Consegue mostrar o destino comum sem precisar contar passos?",
+          "Pergunte se dá para atravessar agora. Acompanhem a figura até a bandeira. Esperar funciona quando a ponte volta a baixar. O caminho de areia também vale."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Olhe a ponte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A ponte está no alto. O que fazer?",
+                    "hints": ["Espere até as duas pontas se juntarem."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cross",
+                          "label": "Atravessar"
+                        },
+                        {
+                          "id": "wait-cross",
+                          "label": "Esperar a ponte baixar e atravessar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "wait-cross",
+                      "feedbackByChoiceId": {
+                        "cross": "Ainda tem um vão. Vamos esperar?"
+                      },
+                      "explanation": "Você esperou a ponte baixar e atravessou!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Teste dois caminhos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste dois caminhos até a bandeira.",
+                    "hints": ["Teste a ponte e a curva de areia."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "flag",
+                          "label": "Chegar"
+                        },
+                        {
+                          "id": "sand",
+                          "label": "Areia"
+                        },
+                        {
+                          "id": "bridge",
+                          "label": "Ponte"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["bridge", "flag"], ["sand", "flag"]],
+                      "explanation": "Dois caminhos, a mesma bandeira!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Troque um passo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A ponte subiu. Como mudar só a travessia?",
+                    "hints": ["Toque em Ir e olhe a ponte de perto."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cross",
+                          "label": "Atravessar"
+                        },
+                        {
+                          "id": "safe",
+                          "label": "Ir pela areia ou esperar a ponte baixar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "safe",
+                      "feedbackByChoiceId": {
+                        "cross": "A ponte está no alto. Como passar agora?"
+                      },
+                      "explanation": "Você trocou um passo e chegou à bandeira!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança muda de plano ao ver a ponte subir? Consegue mostrar o destino comum sem precisar contar passos?",
+              "objective": "Comparar caminhos e rever uma decisão quando a ponte muda de posição.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-jardim",
+      "contentVersion": 1,
+      "content": {
+        "title": "Saídas do jardim",
+        "description": "Usar pistas do ambiente para escolher o que levar e por onde sair.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Usar pistas do ambiente para escolher o que levar e por onde sair.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Olhe o céu.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Desvie da poça.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Teste os portões.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Será que o tempo mudou no jardim?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Brinquem de sol e chuva. Ela pode apontar para a proteção que usaria em cada caso. Experimentem as duas saídas quando a poça secar.",
+          "Ela troca a proteção quando o céu muda? Percebe que dois portões levam ao mesmo encontro?"
+        ],
+        "professionalGuidance": [
+          "Usar pistas do ambiente para escolher o que levar e por onde sair.",
+          "Ela troca a proteção quando o céu muda? Percebe que dois portões levam ao mesmo encontro?",
+          "Brinquem de sol e chuva. Ela pode apontar para a proteção que usaria em cada caso. Experimentem as duas saídas quando a poça secar."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Olhe o céu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Que sol forte! O que protege a cabeça?",
+                    "hints": ["Procure o que tem uma aba."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "boots",
+                          "label": "Botas"
+                        },
+                        {
+                          "id": "hat",
+                          "label": "Boné"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "hat",
+                      "feedbackByChoiceId": {
+                        "boots": "As botas protegem os pés. E a cabeça?"
+                      },
+                      "explanation": "Com o boné, o rosto fica na sombra!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Desvie da poça",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chove e há uma poça no portão do sol. Como chegar sem se molhar?",
+                    "hints": ["Procure o guarda-chuva."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "umbrella-sun",
+                          "label": "Guarda-chuva e portão do sol"
+                        },
+                        {
+                          "id": "umbrella-flower",
+                          "label": "Guarda-chuva e portão da flor"
+                        },
+                        {
+                          "id": "hat-flower",
+                          "label": "Boné e portão da flor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "umbrella-flower",
+                      "feedbackByChoiceId": {
+                        "umbrella-sun": "O boné deixa os ombros na chuva.",
+                        "hat-flower": "O boné deixa os ombros na chuva."
+                      },
+                      "explanation": "Você se protegeu e passou longe da poça!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Teste os portões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A poça secou. Teste os dois portões.",
+                    "hints": ["Passe pelo sol e também pela flor."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bia",
+                          "label": "Chegar à Bia"
+                        },
+                        {
+                          "id": "sun",
+                          "label": "Sol"
+                        },
+                        {
+                          "id": "flower",
+                          "label": "Flor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["flower", "bia"], ["sun", "bia"]],
+                      "explanation": "Os dois portões levam até a Bia!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Ela troca a proteção quando o céu muda? Percebe que dois portões levam ao mesmo encontro?",
+              "objective": "Usar pistas do ambiente para escolher o que levar e por onde sair.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-sino",
+      "contentVersion": 1,
+      "content": {
+        "title": "O sino da porta",
+        "description": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Chame a Bia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monte um plano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Arrume a ordem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A Bia está lá dentro. Como vamos entrar?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma pessoa faz o papel de Bia e outra segue as figuras. Toquem o sino, esperem a porta abrir e entrem. Na última rodada, troquem duas peças.",
+          "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?"
+        ],
+        "professionalGuidance": [
+          "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
+          "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?",
+          "Uma pessoa faz o papel de Bia e outra segue as figuras. Toquem o sino, esperem a porta abrir e entrem. Na última rodada, troquem duas peças."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Chame a Bia",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
+                    "hints": ["Toque o sino. Depois, espere a Bia abrir."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "enter",
+                          "label": "Entrar"
+                        },
+                        {
+                          "id": "wait",
+                          "label": "Esperar"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Tocar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bell", "wait", "enter"],
+                      "explanation": "Você esperou a Bia abrir e entrou!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Monte um plano",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
+                    "hints": ["O sino chama a Bia. O que ela faz antes de você entrar?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "enter",
+                          "label": "Entrar"
+                        },
+                        {
+                          "id": "wait",
+                          "label": "Esperar"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Tocar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bell", "wait", "enter"],
+                      "explanation": "O plano funcionou do começo ao fim!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Arrume a ordem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
+                    "hints": ["A porta precisa abrir antes de você entrar."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "enter",
+                          "label": "Entrar"
+                        },
+                        {
+                          "id": "wait",
+                          "label": "Esperar"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Tocar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bell", "wait", "enter"],
+                      "explanation": "Esse plano de passos se chama algoritmo!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?",
+              "objective": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-sinal",
+      "contentVersion": 1,
+      "content": {
+        "title": "Sinal de saída",
+        "description": "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Combine um gesto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monte uma placa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Leia os sinais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Como avisar que é hora de sair, sem falar?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Combinem um gesto e uma figura para sair. Imite o gesto e peça à criança que aponte o desenho correspondente. Troquem de papel.",
+          "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?"
+        ],
+        "professionalGuidance": [
+          "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
+          "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?",
+          "Combinem um gesto e uma figura para sair. Imite o gesto e peça à criança que aponte o desenho correspondente. Troquem de papel."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Combine um gesto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Bia.",
+                    "hints": ["Pode ser um aceno ou uma palma."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "show",
+                          "label": "Mostrar à Bia"
+                        },
+                        {
+                          "id": "clap",
+                          "label": "Palmas"
+                        },
+                        {
+                          "id": "hand",
+                          "label": "Aceno"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["hand", "show"], ["clap", "show"]],
+                      "explanation": "Bia entendeu o gesto e foi até a saída!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Monte uma placa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ponha primeiro o desenho de sair, depois o outro e carimbe o primeiro.",
+                    "hints": ["A estrela ou a folha pode ser o seu sinal."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "print",
+                          "label": "Carimbar a placa"
+                        },
+                        {
+                          "id": "leaf",
+                          "label": "Folha"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Estrela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["star", "print"], ["leaf", "print"]],
+                      "explanation": "Seu desenho também quer dizer “vamos sair”!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Leia os sinais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que fazer ao ver o sinal combinado?",
+                    "hints": ["Olhe a placa. Qual desenho fica junto do gesto?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "stay",
+                          "label": "Ficar"
+                        },
+                        {
+                          "id": "match-exit",
+                          "label": "Usar o sinal combinado e sair"
+                        },
+                        {
+                          "id": "match-stay",
+                          "label": "Usar o sinal combinado e ficar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "match-exit",
+                      "feedbackByChoiceId": {
+                        "stay": "Olhe o desenho da placa outra vez.",
+                        "match-stay": "Olhe o desenho da placa outra vez."
+                      },
+                      "explanation": "Dois sinais diferentes, um só recado!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?",
+              "objective": "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-aviso",
+      "contentVersion": 1,
+      "content": {
+        "title": "Aviso à turma",
+        "description": "Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Faça um desenho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ouça um recado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolha como avisar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A turma vai brincar. Como mandar o aviso?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Comparem o desenho e o áudio. A fala tem apoio visual. Não há gravação nem envio real. Pergunte como avisar alguém que deixou o som desligado.",
+          "A criança identifica qual ferramenta faz o aviso chegar naquela situação e mostra como usá-la?"
+        ],
+        "professionalGuidance": [
+          "Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.",
+          "A criança identifica qual ferramenta faz o aviso chegar naquela situação e mostra como usá-la?",
+          "Comparem o desenho e o áudio. A fala tem apoio visual. Não há gravação nem envio real. Pergunte como avisar alguém que deixou o som desligado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Faça um desenho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dia de pipa! Escolha o carimbo da pipa.",
+                    "hints": ["A pipa tem uma cauda comprida."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        },
+                        {
+                          "id": "kite",
+                          "label": "Pipa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "kite",
+                      "feedbackByChoiceId": {
+                        "ball": "Essa é a bola. Procure a pipa."
+                      },
+                      "explanation": "A turma viu a pipa no desenho!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Ouça um recado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "É dia de bola. Toque para ouvir os convites.",
+                    "hints": ["Toque na bola para ouvir o convite."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "kite",
+                          "label": "Pipa"
+                        },
+                        {
+                          "id": "ball",
+                          "label": "Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ball",
+                      "feedbackByChoiceId": {
+                        "kite": "Esse recado fala da pipa. E a bola?"
+                      },
+                      "explanation": "A turma ouviu o convite para jogar bola!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Escolha como avisar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O som está desligado. Como avisar que é dia de pipa?",
+                    "hints": ["A turma consegue ver a tela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "voice-kite",
+                          "label": "Áudio da pipa"
+                        },
+                        {
+                          "id": "stamp-kite",
+                          "label": "Desenho da pipa"
+                        },
+                        {
+                          "id": "stamp-ball",
+                          "label": "Desenho da bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "stamp-kite",
+                      "feedbackByChoiceId": {
+                        "voice-kite": "Sem som, a turma não ouve o recado.",
+                        "stamp-ball": "Sem som, a turma não ouve o recado."
+                      },
+                      "explanation": "Com o desenho, todos viram o convite!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança identifica qual ferramenta faz o aviso chegar naquela situação e mostra como usá-la?",
+              "objective": "Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-avancado-nome",
+      "contentVersion": 1,
+      "content": {
+        "title": "Meu nome fica comigo",
+        "description": "Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Mostre só a arte.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Guarde o que é seu.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Chame um adulto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Chegou uma pergunta no jogo. E agora?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Todas as figuras são fictícias. Não peça nomes, fotos ou endereços reais. Combinem quem pode ajudar quando chegar uma mensagem inesperada.",
+          "Ela distingue o desenho sem identificação do nome e do endereço? Interrompe o contato e chama um adulto de confiança?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.",
+          "Ela distingue o desenho sem identificação do nome e do endereço? Interrompe o contato e chama um adulto de confiança?",
+          "Todas as figuras são fictícias. Não peça nomes, fotos ou endereços reais. Combinem quem pode ajudar quando chegar uma mensagem inesperada."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Mostre só a arte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual figura pode ir no mural sem mostrar seu nome?",
+                    "hints": ["A pipa não mostra o nome nem a casa."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "name",
+                          "label": "Nome"
+                        },
+                        {
+                          "id": "picture",
+                          "label": "Desenho"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "picture",
+                      "feedbackByChoiceId": {
+                        "name": "Seu nome fica com você. Escolha o desenho."
+                      },
+                      "explanation": "Só o desenho foi para o mural!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Guarde o que é seu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Guarde o nome e o endereço no cofre.",
+                    "hints": ["Toque no crachá e na casa."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "lock",
+                          "label": "Fechar o cofre"
+                        },
+                        {
+                          "id": "name",
+                          "label": "Nome"
+                        },
+                        {
+                          "id": "address",
+                          "label": "Endereço"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["address", "lock"], ["name", "lock"]],
+                      "explanation": "Seu nome e seu endereço ficaram no cofre!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Chame um adulto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um desconhecido pediu seu endereço. O que fazer?",
+                    "hints": ["Pare e chame um adulto de confiança."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "send",
+                          "label": "Enviar"
+                        },
+                        {
+                          "id": "adult",
+                          "label": "Pedir ajuda"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "adult",
+                      "feedbackByChoiceId": {
+                        "send": "Não envie seu endereço. Peça ajuda."
+                      },
+                      "explanation": "Você pediu ajuda sem enviar seus dados!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Ela distingue o desenho sem identificação do nome e do endereço? Interrompe o contato e chama um adulto de confiança?",
+              "objective": "Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}
