@@ -173,7 +173,7 @@ test('as estrelas das seis missões voltam pela tentativa mesmo sem rascunho loc
       expect(session.stars[game]).toBe(count)
     }
 })
-test('o painel reúne as sete habilidades do Construtor básico, sem contar os outros níveis como implementados', () => {
+test('o painel reúne básico e intermediário do Construtor e mantém o avançado no plano', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',
@@ -188,7 +188,7 @@ test('o painel reúne as sete habilidades do Construtor básico, sem contar os o
   expect(track).toHaveLength(28)
   for (const row of track)
     expect(lessons[row[0]!]!.some((l) => l[0] === row[7] && l[4] === 'Manifesto')).toBe(
-      row[7] === 'Básico',
+      row[7] === 'Básico' || row[7] === 'Intermediário',
     )
   for (const [i, g] of games.entries())
     for (const ref of g.curricularReferences) {

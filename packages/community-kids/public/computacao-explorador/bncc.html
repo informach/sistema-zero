@@ -454,6 +454,46 @@
     margin-top: 12px;
     color: #0f6b58;
   }
+    #observacoes {
+      margin: 1rem 0;
+      background: white;
+      border: 2px solid #a8bfff;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+    }
+    #observacoes > summary {
+      font-weight: 850;
+      cursor: pointer;
+      color: #103385;
+    }
+    #observacoes label {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0.45rem 0;
+      padding: 0.7rem;
+      background: #f3f7ff;
+      border-radius: 10px;
+    }
+    #observacoes input {
+      flex: 0 0 1.25rem;
+      accent-color: #1b5cf3;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    #observacoes b {
+      display: block;
+      color: #163986;
+    }
+    #observacoes output {
+      display: block;
+      margin: 1rem auto 0.7rem;
+      font-weight: 850;
+      color: #075c41;
+    }
+    #observacoes label:has(:checked) {
+      background: #e0faed;
+    }
   </style>
   <header>
     <div>
@@ -470,6 +510,13 @@
     </div>
     <div class="stats" id="stats"></div>
     <p id="scope"></p>
+    <details id="observacoes">
+      <summary>Oficina da Feira · O que observar nas 10 atividades</summary>
+      <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. As marcações duram até a página ser recarregada e não alteram o progresso do jogo.</p>
+      <div id="observaveis"></div>
+      <output aria-live="polite" id="avanco">0 de 11 habilidades observadas</output>
+      <button type="button" id="foco">Ver as 11 habilidades deste nível</button>
+    </details>
     <details class="guide" id="busca">
       <summary>EF03CO07 · Praticar em dois navegadores com a criança</summary>
       <p>
@@ -553,7 +600,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 42 atividades.
+        manifestos de 52 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3304,29 +3351,172 @@
       EF04CO01: [["Básico", "A planta da feira", ["Encontre a banca", "A banca mudou", "Parecidas, mas diferentes"], "Observe a passagem entre a ficha e a grade. Troque a banca de lugar e peça que a criança mostre qual dado mudou e qual permite reconhecê-la.", "Manifesto", ["Localiza a célula na interseção indicada pela ficha.", "Atualiza os dois campos da ficha após uma mudança na planta.", "Distingue códigos, move a banca e preserva os demais registros."]]],
       EF04CO02: [["Básico", "A planta da feira", ["Encontre a banca", "A banca mudou", "Parecidas, mas diferentes"], "Observe a passagem entre a ficha e a grade. Troque a banca de lugar e peça que a criança mostre qual dado mudou e qual permite reconhecê-la.", "Manifesto", ["Localiza a célula na interseção indicada pela ficha.", "Atualiza os dois campos da ficha após uma mudança na planta.", "Distingue códigos, move a banca e preserva os demais registros."]]],
       EF04CO03: [],
-      EF04CO04: [],
-      EF04CO05: [],
+      EF04CO04: [
+        [
+          'Intermediário',
+          'Desenho por sinais',
+          ['Guarde um desenho', 'Mude antes de enviar', 'Do outro lado'],
+          'Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.',
+          'Manifesto',
+          [
+            'Codifica e guarda o desenho.',
+            'Edita um bit e envia uma cópia.',
+            'Decodifica a versão recebida. No desafio em dupla, cria um desenho e testa a transmissão com outra pessoa.',
+          ],
+        ],
+      ],
+      EF04CO05: [
+        [
+          'Intermediário',
+          'Paleta em números',
+          ['Leia os bits', 'Acenda um pixel', 'Misture uma nova cor'],
+          'A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.',
+          'Manifesto',
+          [
+            'Decodifica uma imagem binária.',
+            'Seleciona um pixel por coordenadas e mistura luzes.',
+            'Produz uma cor pelo código RGB.',
+          ],
+        ],
+      ],
       EF04CO06: [["Básico", "Manual da feira", ["Escreva com blocos", "Ilustre os passos", "Revise antes de publicar"], "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. Convide outra pessoa a usar a cabine seguindo apenas o guia.", "Manifesto", ["Compõe três instruções ordenadas no editor de texto.", "Usa o editor gráfico para associar ilustrações aos passos.", "Acrescenta uma instrução ilustrada e pode personalizar e baixar o guia."]]],
-      EF04CO07: [],
+      EF04CO07: [
+        [
+          'Intermediário',
+          'Pesquisa com respeito',
+          ['Pergunte só o necessário', 'Com quem compartilhar?', 'Depois da contagem'],
+          'Pesquisa fictícia sobre a oficina preferida. Nenhum dado pessoal é coletado. Discuta a participação voluntária e o destino das respostas depois da feira.',
+          'Manifesto',
+          [
+            'Limita a coleta e oferece escolha.',
+            'Transfere as respostas para uma pasta protegida e restringe o acesso à equipe.',
+            'Divulga totais e descarta registros.',
+          ],
+        ],
+      ],
       EF04CO08: [["Básico", "Quem publicou?", ["Procure as pistas", "Da amostra para a regra?", "Antes de divulgar"], "As páginas e os autores são fictícios. Compare autoria, data, evidências e o alcance da conclusão. Uma página identificada também precisa apresentar dados verificáveis.", "Manifesto", ["Localiza autoria e data na página.", "Diferencia um registro de uma generalização.", "Seleciona um teste independente e justifica a comparação."]]],
       EF05CO01: [["Básico", "A lista muda", ["Uma entrega a mais", "Uma caixa repetida", "Mudou a prioridade"], "Peça uma previsão antes de cada edição. Confira se os itens seguintes trocam de posição sem perdas ou cópias extras.", "Manifesto", ["Insere um item no meio e observa a renumeração.", "Retira uma ocorrência do código repetido.", "Move itens até reproduzir a ordem pedida."]]],
-      EF05CO02: [],
-      EF05CO03: [],
-      EF05CO04: [],
+      EF05CO02: [
+        [
+          'Intermediário',
+          'Pontes do bairro',
+          ['Construa a rede', 'Um caminho alternativo', 'Quem ficou isolado?'],
+          'Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.',
+          'Manifesto',
+          [
+            'Liga pares de pontos.',
+            'Remove uma ligação e traça outra rota.',
+            'Identifica os destinos alcançáveis.',
+          ],
+        ],
+      ],
+      EF05CO03: [
+        [
+          'Intermediário',
+          'A esteira da oficina',
+          ['Quem pode seguir?', 'Programe a esteira', 'Uma fila surpresa'],
+          'A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.',
+          'Manifesto',
+          [
+            'Distingue peso e fechamento.',
+            'Combina as condições e repete a seleção.',
+            'Prevê qual caixa deve passar e usa a negação para testar as quatro combinações.',
+          ],
+        ],
+      ],
+      EF05CO04: [
+        [
+          'Intermediário',
+          'A esteira da oficina',
+          ['Quem pode seguir?', 'Programe a esteira', 'Uma fila surpresa'],
+          'A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.',
+          'Manifesto',
+          [
+            'Distingue peso e fechamento.',
+            'Combina as condições e repete a seleção.',
+            'Prevê qual caixa deve passar e usa a negação para testar as quatro combinações.',
+          ],
+        ],
+      ],
       EF05CO05: [["Básico", "Por dentro da cabine", ["O que entra e o que sai?", "Transformar e guardar", "Monte a cabine"], "Ligue o dispositivo ao que ele faz com os dados. Peça que a criança aponte entrada, processamento, armazenamento e saída em um segundo aparelho.", "Manifesto", ["Identifica a entrada e a saída.", "Distingue processar de armazenar.", "Associa as quatro funções no mesmo dispositivo."]], ["Básico", "Cabine em teste", ["O caminho da foto", "Teste sem disco", "Teste sem processador"], "Após o terceiro teste, use Explorar para testar a cabine inteira ou desligar outra peça. A simulação mostra um programa específico. Processar a foto permite exibi-la e também salvá-la. A visualização aqui não depende de gravar no disco. Peça uma previsão para uma nova falha.", "Manifesto", ["Encadeia captura, processamento e exibição.", "Prevê a exibição sem gravação e verifica o resultado.", "Prevê a falha das duas saídas do programa e testa o modelo."]]],
-      EF05CO06: [],
-      EF05CO07: [],
+      EF05CO06: [
+        [
+          'Intermediário',
+          'Duas cópias do cartaz',
+          ['Duas casas para o arquivo', 'Sem internet', 'Confira as versões'],
+          'O computador e o servidor guardam arquivos separados. A sincronização aqui é manual. A simulação não envia arquivos para fora do navegador.',
+          'Manifesto',
+          [
+            'Distingue dois locais de gravação.',
+            'Edita sem rede e preserva o arquivo remoto.',
+            'Compara versões e atualiza o destino.',
+          ],
+        ],
+      ],
+      EF05CO07: [
+        [
+          'Intermediário',
+          'A vez de imprimir',
+          ['Por onde vai o pedido?', 'Dois pedidos, uma máquina', 'O papel acabou'],
+          'Os programas enviam pedidos ao sistema operacional, que organiza o uso da impressora. A fila segue a ordem dos pedidos nesta simulação.',
+          'Manifesto',
+          [
+            'Identifica a mediação do sistema.',
+            'Monta a fila e observa a impressão em sequência.',
+            'Resolve a pausa sem duplicar o pedido.',
+          ],
+        ],
+      ],
       EF05CO08: [],
-      EF05CO09: [],
+      EF05CO09: [
+        [
+          'Intermediário',
+          'Créditos do mural',
+          ['Uma imagem para recortar', 'Trilha sonora', 'Assine o mural'],
+          'As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.',
+          'Manifesto',
+          [
+            'Confere a permissão de adaptação.',
+            'Verifica o direito de execução pública.',
+            'Atribui autoria em duas mídias.',
+          ],
+        ],
+      ],
       EF05CO10: [],
       EF05CO011: [],
       EF15CO01: [],
       EF15CO02: [],
-      EF15CO03: [],
+      EF15CO03: [
+        [
+          'Intermediário',
+          'Portas da feira',
+          ['Entrada da oficina', 'Uma porta mais aberta', 'Confira a validade'],
+          'Síntese de lógica. Peça exemplos com uma credencial, as duas e nenhuma. Repita com um ingresso vencido.',
+          'Manifesto',
+          [
+            'Aplica a conjunção às fichas.',
+            'Localiza os casos que passam com OU.',
+            'Exclui fichas vencidas usando NÃO.',
+          ],
+        ],
+      ],
       EF15CO04: [],
       EF15CO05: [],
       EF15CO06: [["Básico", "Cabine em teste", ["O caminho da foto", "Teste sem disco", "Teste sem processador"], "Após o terceiro teste, use Explorar para testar a cabine inteira ou desligar outra peça. A simulação mostra um programa específico. Processar a foto permite exibi-la e também salvá-la. A visualização aqui não depende de gravar no disco. Peça uma previsão para uma nova falha.", "Manifesto", ["Encadeia captura, processamento e exibição.", "Prevê a exibição sem gravação e verifica o resultado.", "Prevê a falha das duas saídas do programa e testa o modelo."]]],
-      EF15CO07: [],
+      EF15CO07: [
+        [
+          'Intermediário',
+          'Quem organiza a cabine?',
+          ['Pedidos da cabine', 'A câmera está ocupada', 'Cada um com sua tarefa'],
+          'Síntese sobre o sistema operacional. Compare a cabine com o celular. Mostre onde consultar permissões sem conceder acesso real a aplicativos.',
+          'Manifesto',
+          [
+            'Relaciona aplicativo e dispositivo.',
+            'Organiza a transferência de uso.',
+            'Diferencia criação e gestão do equipamento.',
+          ],
+        ],
+      ],
       EF15CO08: [],
       EF15CO09: [],
       EF06CO01: [],
@@ -3411,6 +3601,28 @@
       EM13CO26: [],
     },
     review = {
+      EF15CO07:
+        "Síntese sobre o sistema operacional. Retome EF02CO04 e EF05CO07. Transfira da impressora à câmera. Peça que explique quem solicita, quem coordena e que equipamento executa a tarefa.",
+      EF05CO07:
+        "Peça que represente com cartões dois programas e uma impressora. A fila em ordem de chegada é uma escolha desta simulação. Quem mantém a fila quando falta papel?",
+      EF05CO06:
+        "Compare a versão guardada no aparelho com a que está no servidor. Pergunte o que ficaria acessível com internet em outro aparelho e o que aconteceria se a cópia local fosse apagada.",
+      EF05CO09:
+        "As licenças didáticas não substituem os termos de uma obra real. Consulte com a criança uma fonte de mídia, verifique uso, adaptação, público e crédito, e escolha uma alternativa se necessário.",
+      EF04CO07:
+        "Peça outro plano de coleta para escolher uma brincadeira. Observe se a criança explica a finalidade, oferece escolha, limita a coleta e o acesso e prevê o descarte. Não use dados reais.",
+      EF04CO05:
+        "Compare o desenho de um bit por pixel com a mistura de três canais de cor. Abra um seletor RGB e teste um valor entre 128 e 255. Cada canal completo admite valores de 0 a 255.",
+      EF04CO04:
+        "Troquem as funções de emissor e receptor. Dite os nove sinais e peça a um colega que reconstrua o desenho em papel sem ver o original. Comparem o que se perde quando usam legendas diferentes.",
+      EF05CO02:
+        "Vértices representam os lugares e arestas representam as pontes. Troque o desenho de lugar preservando as ligações. Peça uma rota que continue existindo nos dois desenhos.",
+      EF15CO03:
+        "Síntese de lógica. Retome EI03CO06, EF03CO01 e EF05CO03. Peça um caso que satisfaça OU e não E, depois altere apenas a validade da ficha.",
+      EF05CO04:
+        "Em dupla, uma pessoa monta o programa e a outra muda a fila e prevê as saídas. Invertam os papéis. O simulador testa as regras, e a colaboração deve ser observada em pessoa.",
+      EF05CO03:
+        "Teste uma caixa leve aberta e uma pesada fechada. Compare os resultados de E e OU e inverta a condição de aberta usando NÃO.",
 EF04CO06: "A criança pode escrever o título e escolher uma ilustração para a capa. Os passos são montados com frases e figuras prontas. Para observar autoria livre, peça à criança que escreva uma instrução própria em um editor de texto e desenhe a ilustração em outra ferramenta. Convide um colega a testar a nova versão.",
 EF04CO08: "As publicações da feira são fictícias. Leia com a criança uma notícia adequada à idade. Peça que identifique a origem de uma afirmação, procure uma segunda fonte independente e explique se há dados suficientes para repassá-la.",
 EF15CO06: "Síntese do 1º ao 5º ano. Retome os dispositivos, as partes físicas e a interação com programas estudados em EI03CO09, EF02CO04 e EF03CO06. Relacione com EF05CO05 e peça uma previsão para a câmera desligada. No fim da terceira rodada, use Explorar para testar a previsão e depois compare com o monitor desligado.",
@@ -3522,8 +3734,57 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
   const states = ['Manifesto', 'Plano']
+    const observations = {
+    EF05CO03:
+      'Prevê qual caixa passa e aponta um caso que separa E de OU. Explica o efeito de NÃO no sensor.',
+    EF05CO04:
+      'Programa o teste para cada caixa. Em dupla, troca a ordem da fila, prevê as saídas e confere se a regra continua funcionando.',
+    EF15CO03: 'Mostra uma ficha aceita só no pátio e explica por que a ficha vencida não entra.',
+    EF05CO02: 'Liga os lugares, retira uma ponte e mostra a rota que ainda conecta a escola à feira.',
+    EF04CO04:
+      'Troca com alguém os papéis de criar e decifrar uma imagem em Desenho em dupla. Explica como a legenda ajudou.',
+    EF04CO05:
+      'Escolhe um pixel pela linha e pela coluna. Explica qual canal mudou do amarelo para o laranja.',
+    EF04CO07: 'Justifica o que pedir, com quem compartilhar, o que mostrar e quando apagar os votos.',
+    EF05CO09:
+      'Explica por que dar crédito não basta quando o autor proíbe recorte ou apresentação em público.',
+    EF05CO06:
+      'Abre a cópia local sem rede, reconhece a versão mais recente e explica para onde deve copiá-la.',
+    EF05CO07: 'Mostra onde fica o segundo trabalho e retoma a impressão sem enviar uma cópia extra.',
+    EF15CO07:
+      'Explica o que o aplicativo solicita e o que o sistema operacional coordena quando a câmera está ocupada.',
+  }
+  by('observaveis').innerHTML = Object.entries(observations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Intermediário' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label>',
+    )
+    .join('')
+  by('observaveis').onchange = () =>
+    (by('avanco').textContent =
+      document.querySelectorAll('#observaveis input:checked').length +
+      ' de 11 habilidades observadas')
+  by('foco').onclick = () => {
+    clearFilters()
+    level.value = 'Intermediário'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => (d.open = true))
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
   function render() {
- by('busca').hidden = band.value !== 'Explorador'
+    by('observacoes').hidden =
+      band.value !== 'Construtor' || (!!level.value && level.value !== 'Intermediário')
+    by('busca').hidden = band.value !== 'Explorador'
     const f = band.value,
       adult = f === 'Realizador',
       q = norm(term.value.trim()),
@@ -3561,7 +3822,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('scope').textContent = [
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
-      'As seis atividades da Feira das Invenções trabalham as sete habilidades do básico nos três eixos. As outras 21 estão no plano, 11 no intermediário e 10 no avançado.',
+      'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. As 10 do avançado ainda estão no plano.',
       'Planejamento para o 6º e o 7º ano. Verifique a execução da tarefa e como a pessoa explica suas escolhas.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
