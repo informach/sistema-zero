@@ -15,7 +15,7 @@ import type { PintaScene, PintaSceneCellsLayer } from '@sistemazero/core/studio/
 import type { PintaProjectedCollisionView } from '@sistemazero/core/studio/pinta-scene-geometry'
 import type { PintaRegionSceneQuery } from '@sistemazero/core/studio/pinta-scene-query'
 import { sceneArtFrame, sceneLayerState } from '@sistemazero/core/studio/pinta-scene-runtime'
-import { cellMatrix, cellTile } from '../tiles/cell'
+import { cellFlags, cellMatrix, cellTile } from '../tiles/cell'
 import { createTileCellReader, mapCellBounds } from '../tiles/mapCellReader'
 import {
   MAP_IMAGE_LIMITS,
@@ -57,7 +57,15 @@ export async function loadSceneImages(
   return result
 }
 
-export function drawScene(
+// O player e o canvas visível precisam do quadro inteiro antes de retornar.
+export function drawScene(...args: Parameters<typeof sceneBatches>): void {
+  const batches = sceneBatches(...args)
+  while (!batches.next().done) {
+    // Consome o mesmo desenho de forma síncrona.
+  }
+}
+
+function* sceneBatches(
   ctx: CanvasRenderingContext2D,
   scene: DrawableScene,
   images: ReadonlyMap<string, CanvasImageSource>,
@@ -65,7 +73,8 @@ export function drawScene(
   time = 0,
   camera = { x: 0, y: 0 },
   viewport?: SceneViewport,
-): void {
+): Generator<void> {
+  let remaining = 1024
   const size = scene.tileSize
   let projections:
     | Map<PintaMapProjection, ReturnType<typeof createPintaProjectionGeometry>>
@@ -147,12 +156,12 @@ export function drawScene(
     }
     return tile
   }
-  function paint(
+  function* paint(
     layers: DrawableLayer[],
     bounds: DrawableBounds,
     view = camera,
     visible: ViewBox | undefined = viewport,
-  ): void {
+  ): Generator<void> {
     for (const l of layers) {
       const e = sceneLayerState(layers, l)
       if (!e.visible || !e.opacity) continue
@@ -169,29 +178,31 @@ export function drawScene(
           const cell = (value: number, col: number, row: number) => {
             if (value < 0) return
             const tile = animatedTile(cellTile(value), ts.animations)
+            const sx = (tile % ts.columns) * size
+            const sy = Math.floor(tile / ts.columns) * size
+            // Uma miniatura pode conter milhões de peças. A transformação da camada já
+            // posiciona a grade. Só uma peça virada precisa mudar a matriz do contexto.
+            if (!cellFlags(value)) {
+              ctx.drawImage(image, sx, sy, size, size, col * size, row * size, size, size)
+              return
+            }
             ctx.save()
             ctx.translate((col + 0.5) * size, (row + 0.5) * size)
             ctx.transform(...cellMatrix(value), 0, 0)
-            ctx.drawImage(
-              image,
-              (tile % ts.columns) * size,
-              Math.floor(tile / ts.columns) * size,
-              size,
-              size,
-              -size / 2,
-              -size / 2,
-              size,
-              size,
-            )
+            ctx.drawImage(image, sx, sy, size, size, -size / 2, -size / 2, size, size)
             ctx.restore()
           }
           if (!Array.isArray(l.cells) && bounds.projection)
             paintProjected({ ...bounds, projection: bounds.projection }, l.cells, ts, image, local)
-          else if (Array.isArray(l.cells))
-            l.cells.forEach((value, i) => {
-              cell(value, i % bounds.cols, Math.floor(i / bounds.cols))
-            })
-          else if (l.cells.kind === 'regions' && local && viewport?.regionCells) {
+          else if (Array.isArray(l.cells)) {
+            for (let i = 0; i < l.cells.length; i++) {
+              cell(l.cells[i]!, i % bounds.cols, Math.floor(i / bounds.cols))
+              if (--remaining === 0) {
+                remaining = 1024
+                yield
+              }
+            }
+          } else if (l.cells.kind === 'regions' && local && viewport?.regionCells) {
             const col = Math.floor(local.x / size),
               row = Math.floor(local.y / size)
             viewport.regionCells(l.cells).visitOccupied(
@@ -246,7 +257,7 @@ export function drawScene(
                 width: objectView.width / sx,
                 height: objectView.height / sy,
               }
-              paint(set.layers, set, { x: 0, y: 0 }, setView)
+              yield* paint(set.layers, set, { x: 0, y: 0 }, setView)
             }
           } else if (o.art && pass === 'back') {
             const image = images.get(o.art.assetId),
@@ -289,7 +300,7 @@ export function drawScene(
       ctx.restore()
     }
   }
-  paint(scene.layers, scene)
+  yield* paint(scene.layers, scene)
 }
 
 function inverseObjectView(
@@ -363,7 +374,16 @@ export async function scenePng(
   if (projected) ctx.translate(-projected.x, -projected.y)
   else if ('origin' in scene)
     ctx.translate(-scene.origin.col * scene.tileSize, -scene.origin.row * scene.tileSize)
-  drawScene(ctx, scene, images, 'back')
-  drawScene(ctx, scene, images, 'front')
+  // A miniatura de sincronização tem canvas privado. Em mapas densos, devolve
+  // tempo ao editor sem perder a ordem, as transformações ou o estado da camada.
+  let start = performance.now()
+  for (const pass of ['back', 'front'] as const) {
+    const batches = sceneBatches(ctx, scene, images, pass)
+    while (!batches.next().done) {
+      if (performance.now() - start < 12 || document.hidden) continue
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      start = performance.now()
+    }
+  }
   return { dataUrl: canvas.toDataURL('image/png'), width: canvas.width, height: canvas.height }
 }
