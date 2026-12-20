@@ -51,7 +51,6 @@ A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/506
 ### Biblioteca e acesso
 
 - A [retirada das versões anteriores](https://github.com/informach/sistema-zero/actions/runs/50612109598) atingiu as 229 revisões de Matemática e as 16 de Educação financeira registradas no diagnóstico inicial. A conferência manteve os 54 jogos do Explorador e os nove da Faísca nos grupos revisados.
-- A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/50610119562) acrescentou seis jogos com 18 rodadas no Básico de Computação do Explorador. A soma de itens esperados nas três áreas passou de 3.628 para 3.634.
 - A presença de Educação financeira na trilha da Faísca também foi confirmada com um perfil sem cobertura do curso. Nesse caso, a página de conteúdo permaneceu bloqueada. Para testar a aula completa é preciso repetir com uma licença válida para aquele perfil.
 
 ### Educação financeira
@@ -76,3 +75,11 @@ A conferência autenticada em duas larguras incluiu 82 leituras do Família e 50
 | Kids | Estúdio | 1.034 ms | 1.346 ms |
 | Família | Quarto | 793 ms | 2.543 ms |
 | Família | Estúdio | 610 ms | 1.232 ms |
+
+## Computação e Educação financeira após o PR 592
+
+A [publicação de oito bibliotecas](https://github.com/informach/sistema-zero/actions/runs/50636296738) acrescentou seis jogos da Estação do Explorador e sete [encerramentos de Computação](../aulas-interativas/computacao/avaliacoes/README.md). O catálogo esperado passa a ter 105 bibliotecas e 3.647 itens. Conferir separadamente se cada encerramento está ao fim da trilha da faixa. As práticas disponíveis são os três níveis da Faísca e os dois primeiros do Explorador. A orientação editorial é aguardar as práticas das outras faixas antes de montar suas trilhas.
+
+No teste local da Estação, foram concluídas 18 rodadas em cada largura de 320, 360, 768 e 1.366 pixels, incluindo nova tentativa após falha simulada de gravação. O armazenamento foi simulado. A retomada ainda requer uma conta do Explorador em staging.
+
+As [13 aulas do Inventor](https://github.com/informach/sistema-zero/actions/runs/50636347744) completam um conjunto de 39 aulas de Educação financeira com 78 práticas entre Explorador, Construtor e Inventor. No Kids, o desafio mediado da Faísca foi concluído com seis respostas e continuou concluído após recarregar. Essa atividade independe da licença do curso. Confira os títulos das sete avaliações pela grafia da faixa mostrada no perfil, inclusive Faísca e Visionário. A [ajuda revisada](https://github.com/informach/sistema-zero/actions/runs/50633353929) diferencia práticas, simulados e acesso aos cursos.

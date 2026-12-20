@@ -66,6 +66,8 @@ dict(slug='realizador',name='Realizador',ages='18 a 24 anos; recorte adotado nes
  mode='adulto',pairs=CORE_PAIRS[:-1]+[('Resultados e datas',['retorno-real','valor-tempo']),CORE_PAIRS[-1]],embedded=set(),units=1500,initial=300,deposit=200,goal=1500,price=240)
 ]
 
+PROFILE_NAMES = {profile['slug']: profile['name'] for profile in PROFILES}
+
 # Texto complementar que liga a representação inicial à linguagem técnica sem
 # exigir formalização igual em todas as faixas.
 BRIDGES = {

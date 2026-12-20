@@ -78,6 +78,7 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
   const path = files[0]!
   const manifest = ActivityManifestSchema.parse(json(path))
   assert(manifest.kind === 'library')
+  assert.equal(manifest.library.title.split(' • ')[1], AGE_BAND_DEFINITIONS[band].defaultName, path)
   assert.equal(manifest.contentVersion, young ? 3 : 4)
   assert.equal(manifest.activities.length, 1)
   const entry = manifest.activities[0]!
