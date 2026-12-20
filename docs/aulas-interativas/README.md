@@ -13,7 +13,7 @@ Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas
 | Posto | Cursos e propostas nesta pasta |
 | --- | --- |
 | [Faísca](faisca/README.md) | [Computação em três níveis](faisca/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira, A Chave do Farol (trilha 2D), A Ilha do Farol (trilha 3D), Cadê Todo Mundo? (extra) e missão O Jardim Secreto (2D e 3D) |
-| [Construtor(a)](construtor/README.md) | [Computação básica e intermediária](construtor/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira, Nave Contra Asteroides (trilha 2D), Patrulha Espacial (trilha 3D), O Jogo do Meu Jeito (extra) e missão A Estação de Reciclagem (2D e 3D) |
+| [Construtor(a)](construtor/README.md) | [Computação em três níveis](construtor/computacao/bibliotecas/README.md), Matemática olímpica, Educação financeira, Nave Contra Asteroides (trilha 2D), Patrulha Espacial (trilha 3D), O Jogo do Meu Jeito (extra) e missão A Estação de Reciclagem (2D e 3D) |
 | [Inventor(a)](inventor/README.md) | Matemática olímpica, Educação financeira e Corre, Dino! (trilha 2D) |
 | [Explorador(a) de Mundos](explorador/README.md) | [Computação em três níveis](explorador/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
 | [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |

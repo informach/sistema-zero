@@ -16,6 +16,7 @@ const nomes: Record<Nivel, string> = {
   'explorador-intermediario': 'Explorador · Intermediário',
   'explorador-avancado': 'Explorador · Avançado',
   'construtor-basico': 'Construtor · Básico',
+  'construtor-avancado': 'Construtor · Avançado',
   'construtor-intermediario': 'Construtor · Intermediário',
 }
 export function MapaComputacao({
@@ -118,6 +119,22 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
+        if (
+          nivel === 'construtor-avancado' &&
+          data.type === 'observacoes' &&
+          typeof data.text === 'string' &&
+          data.text.length <= 12000
+        ) {
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(
+            new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
+          )
+          link.href = url
+          link.download = 'Observacoes-Feira-em-Cena.txt'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
         if (feira && data.type === 'manual') {
           // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
           if (
@@ -130,7 +147,15 @@ export function MapaComputacao({
           const url = URL.createObjectURL(data.png)
           link.href = url
           link.download =
-            nivel === 'construtor-intermediario' ? 'Creditos-do-mural.png' : 'Manual-da-feira.png'
+            nivel === 'construtor-avancado'
+              ? data.game === 0
+                ? 'Meu-piso.png'
+                : data.game === 6
+                  ? 'Tirinha-de-Joana.png'
+                  : 'Guia-do-visitante.png'
+              : nivel === 'construtor-intermediario'
+                ? 'Creditos-do-mural.png'
+                : 'Manual-da-feira.png'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return

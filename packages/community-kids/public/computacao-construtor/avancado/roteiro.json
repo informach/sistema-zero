@@ -1,0 +1,523 @@
+{
+  "title": "A Feira em Cena",
+  "label": "Computação · Construtor · Avançado",
+  "games": [
+    {
+      "title": "Um piso inteiro",
+      "bncc": "EF04CO03",
+      "adult": "Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.",
+      "rounds": [
+        [
+          "Uma fileira de azulejos",
+          "Programe o robô para cobrir as três casas. Cada passo coloca uma peça.",
+          "Conte os espaços da esquerda para a direita. Ajuste o número de passos.",
+          "Três passos cobriram uma fileira. O número controla quando parar."
+        ],
+        [
+          "Uma repetição dentro da outra",
+          "Cubra duas fileiras de três. Escolha como iniciar a segunda fileira.",
+          "Repita a fileira inteira. Antes da próxima, volte para a primeira coluna.",
+          "O laço de dentro fez três peças. O de fora repetiu essa fileira duas vezes."
+        ],
+        [
+          "Até a borda",
+          "São três fileiras de quatro. Qual regra preenche cada fileira mesmo se a largura mudar?",
+          "O robô deve olhar se ainda há espaço à direita. Repita a fileira três vezes.",
+          "Doze peças! A borda encerrou cada fileira. A contagem encerrou o piso."
+        ]
+      ],
+      "ask": "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?"
+    },
+    {
+      "title": "A feira em quatro vistas",
+      "bncc": "EF15CO01",
+      "adult": "Compare os valores isolados com o registro, a lista, a matriz e o grafo. Peça à criança que explique qual vista responde a cada pergunta.",
+      "rounds": [
+        [
+          "Uma ficha para a banca",
+          "Junte os três dados da banca. Toque em um valor e depois no campo da ficha.",
+          "Qual campo pede uma palavra? E qual pode ser respondido com sim ou não?",
+          "Os valores ganharam significado nos campos de um registro."
+        ],
+        [
+          "Quem vem primeiro?",
+          "Monte a lista das bancas da primeira a abrir até a última. Toque nos cartões em ordem.",
+          "Compare os horários. A banca das oito abre antes da banca das nove.",
+          "Uma lista guarda a ordem. Assim dá para consultar quem abre antes ou depois."
+        ],
+        [
+          "Posição e caminho",
+          "Ache Arte na grade e marque sua posição. Na rede, escolha a parada entre a entrada e Arte.",
+          "Leia a coluna e a linha. Depois siga as ligações na rede, começando em Entrada.",
+          "A matriz mostra a posição B2. O grafo mostra que o caminho passa pelo jardim."
+        ]
+      ],
+      "ask": "Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?"
+    },
+    {
+      "title": "Atendimento da feira",
+      "bncc": "EF15CO02",
+      "adult": "Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.",
+      "rounds": [
+        [
+          "Organize a recepção",
+          "Monte os passos para receber uma pessoa. Só indique o caminho depois de ler o ingresso e verificar a validade.",
+          "Primeiro leia o ingresso. Depois confira a data e indique o caminho.",
+          "Uma sequência dá a cada instrução a sua vez."
+        ],
+        [
+          "Uma regra para a fila",
+          "Com um colega, programe a recepção. Quem tem ingresso entra. Os demais vão ao balcão.",
+          "A regra precisa rodar para cada pessoa. Escolha o destino de quem tem ingresso.",
+          "Cada pessoa passou pelo mesmo teste. A resposta decidiu o caminho."
+        ],
+        [
+          "Um ingresso vencido",
+          "Adapte a regra para a nova fila. Só quem tiver ingresso dentro do prazo pode entrar. Preveja quem entra.",
+          "Ter o ingresso já não basta. Verifique também se ele vale hoje.",
+          "Só Bia entrou. Léo tinha ingresso, mas a data já tinha passado."
+        ]
+      ],
+      "ask": "Como testar a regra se chegar alguém sem ingresso no meio da fila?"
+    },
+    {
+      "title": "Montagem em equipe",
+      "bncc": "EF15CO04",
+      "adult": "Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.",
+      "rounds": [
+        [
+          "Separe as tarefas",
+          "Toque em cada tarefa e depois na equipe que deve cuidar dela.",
+          "Pense em quem constrói, quem confere e quem informa o público.",
+          "A montagem da feira virou três problemas menores."
+        ],
+        [
+          "O aviso pode sair?",
+          "O palco está pronto. Prepare o cabo, teste o som e decida quando avisar a turma.",
+          "Verifique o cabo antes do teste. Um palco montado sozinho não garante o som.",
+          "Agora há um resultado do teste. Com o som confirmado, a equipe pode enviar o aviso."
+        ],
+        [
+          "Mudança de palco",
+          "O palco mudou de sala. Refaça o plano na ordem em que as equipes podem trabalhar.",
+          "A equipe monta o palco novo, a revisão testa o som ali e a comunicação avisa a turma.",
+          "Você juntou as partes na ordem certa e atualizou o aviso depois do teste."
+        ]
+      ],
+      "ask": "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?"
+    },
+    {
+      "title": "O mapa em trânsito",
+      "bncc": "EF15CO05",
+      "adult": "Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.",
+      "rounds": [
+        [
+          "Guarde o caminho",
+          "Toque nos números para marcar o caminho azul com 1. Deixe 0 nas outras casas.",
+          "Comece no alto à esquerda. Inclua a partida e o destino.",
+          "A grade de zeros e uns guardou as casas do caminho."
+        ],
+        [
+          "Desvio no caminho",
+          "A passagem no alto fechou. Use as setas para enviar a nova rota azul, saindo da bandeira.",
+          "Comece descendo. Depois acompanhe as curvas azuis até a estrela.",
+          "A rota mudou. Você enviou quatro movimentos em vez de nove números."
+        ],
+        [
+          "Reconstrua a rota",
+          "A bandeira já está marcada. Leia as setas recebidas e toque em cada próxima casa do mapa.",
+          "Cada seta move uma casa. A partida fica no alto à esquerda.",
+          "A nova grade recuperou o caminho. Para ler as setas, você precisou da partida."
+        ]
+      ],
+      "ask": "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
+    },
+    {
+      "title": "O boato da feira",
+      "bncc": "EF05CO08",
+      "adult": "A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.",
+      "rounds": [
+        [
+          "Quem fez a postagem?",
+          "Dizem que a feira mudou de dia. Abra a postagem e a agenda. Escolha a fonte que permite conferir a data.",
+          "Procure autoria, data e ligação com a organização do evento.",
+          "A agenda é assinada e atual. Curtidas não confirmam a mudança."
+        ],
+        [
+          "Uma segunda fonte",
+          "Abra os dois resultados. Qual deles conferiu o dia da feira por conta própria?",
+          "Uma cópia repete a postagem. Uma visita ao local pode trazer outra evidência.",
+          "A rádio foi ao local e viu a programação. O blog apenas repetiu o boato."
+        ],
+        [
+          "O que já sabemos?",
+          "Consulte a agenda e a reportagem. Separe o dia confirmado da informação que ainda falta verificar.",
+          "As duas fontes falam do sábado. Alguma delas garante brindes para todos?",
+          "O sábado está confirmado. A promessa de brindes continua sem confirmação."
+        ]
+      ],
+      "ask": "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?"
+    },
+    {
+      "title": "Um trabalho que mudou",
+      "bncc": "EF05CO10",
+      "adult": "Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.",
+      "rounds": [
+        [
+          "Entreviste Joana",
+          "Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
+          "Joana usava um rolo e esperava a revelação para ver a foto.",
+          "O filme precisava ser revelado. Isso mudava o tempo de espera das famílias."
+        ],
+        [
+          "O que mudou?",
+          "Ouça os dois lados da mudança. Escolha um ganho da câmera digital e um cuidado novo.",
+          "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder.",
+          "Joana vê a foto na hora, mas agora precisa proteger os arquivos."
+        ],
+        [
+          "Sua história em três cenas",
+          "Escolha um final e um título ou escreva o seu. Mostre como a mudança afeta outras pessoas.",
+          "Pense em quem ganhou tempo e em quem precisou aprender a proteger as fotos.",
+          "Sua história mostra o que ficou mais rápido e o que pode se perder. Conte o final para alguém."
+        ]
+      ],
+      "ask": "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
+    },
+    {
+      "title": "Ferramenta certa",
+      "bncc": "EF05CO011",
+      "adult": "Compare mapa em rede e mapa salvo. A perda de conexão é simulada. O código EF05CO011 segue a grafia do anexo da BNCC.",
+      "rounds": [
+        [
+          "Dois mapas na entrada",
+          "Teste os dois mapas com rede. Qual deles mostra a mudança de portão no momento em que ela acontece?",
+          "A versão salva é de ontem. Compare as datas antes de escolher.",
+          "Com conexão, o mapa em rede trouxe o novo aviso do portão."
+        ],
+        [
+          "A rede caiu",
+          "Desligue a rede, teste os dois mapas e escolha o que ainda abre no pátio.",
+          "Teste os dois depois de desligar. O mapa salvo fica no aparelho.",
+          "O mapa salvo abriu sem rede. Mas ainda mostrava o portão antigo."
+        ],
+        [
+          "Prepare a visita",
+          "Atualize a cópia enquanto há rede. Depois desligue a rede e teste o mapa salvo. Explique a escolha.",
+          "Primeiro atualize. Desligue a rede, abra a cópia e escolha a vantagem que você testou.",
+          "A cópia atualizada trouxe o portão B mesmo sem rede. Ela precisa ser atualizada de novo se algo mudar."
+        ]
+      ],
+      "ask": "Quando seria melhor usar o mapa em rede do que a cópia salva?"
+    },
+    {
+      "title": "Guia do visitante",
+      "bncc": "EF15CO08",
+      "adult": "Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.",
+      "rounds": [
+        [
+          "Busque uma rota sem escadas",
+          "Uma visitante usa cadeira de rodas. Pesquise um caminho sem escadas até Arte e escolha uma orientação.",
+          "Procure a entrada com rampa no mapa de acesso. O programa de shows trata de outro assunto.",
+          "A rampa fica no portão B. Agora falta conferir o horário da oficina."
+        ],
+        [
+          "Confira o horário",
+          "Veja o convite antigo e a agenda atualizada. Corrija o horário do guia e indique a fonte mais recente.",
+          "Compare as datas de publicação. A atualização mais recente substitui o horário anterior.",
+          "A nova agenda mudou o início das nove para as dez horas. Você corrigiu o guia."
+        ],
+        [
+          "Crie seu guia",
+          "Monte o guia com o caminho sem escadas e o horário atualizado. Escolha como apresentar a orientação.",
+          "Confira qual entrada tem rampa e qual horário aparece na agenda mais recente.",
+          "Seu guia está pronto para a revisão. Ele mostra caminho, horário e fontes."
+        ]
+      ],
+      "ask": "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?"
+    },
+    {
+      "title": "Revisão antes da mostra",
+      "bncc": "EF15CO09",
+      "adult": "Obras, pessoas e permissões são fictícias. Para uma publicação real, verifique com um responsável a licença, o direito de imagem, a lei e as regras da escola.",
+      "rounds": [
+        [
+          "Confira os direitos",
+          "Abra as duas licenças. Escolha uma figura que possa aparecer no guia público com o devido crédito.",
+          "Dar crédito não substitui a permissão. Confira se a figura pode circular fora da sala.",
+          "O desenho de Lia permite uso público com crédito. A outra obra é restrita à sala."
+        ],
+        [
+          "Uma foto da turma",
+          "A foto tem autorização apenas para a turma. Ajuste a versão pública e escolha o motivo.",
+          "O público mudou. Use uma imagem que não identifique pessoas.",
+          "A versão pública usa uma ilustração. A autorização da foto não cobre a internet."
+        ],
+        [
+          "Libere a versão correta",
+          "Prepare a versão pública. Confira imagem, autoria e público antes de liberar o guia na simulação.",
+          "A feira recebe visitantes de fora da turma. Quem autorizou esse uso? Que crédito pediu?",
+          "Revisão completa! O guia respeita as permissões e pode ser baixado. Nada foi publicado na internet."
+        ]
+      ],
+      "ask": "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?"
+    }
+  ],
+  "groups": ["Prepare a feira", "Investigue e crie", "Receba a turma"],
+  "lanes": [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9]],
+  "marks": [
+    "grid-3x3",
+    "layout-grid",
+    "ticket",
+    "puzzle",
+    "route",
+    "search",
+    "panels-top-left",
+    "wifi",
+    "book-open",
+    "shield-check"
+  ],
+  "evidence": [
+    [
+      "Ajusta a repetição simples.",
+      "Encaixa a repetição de peças na de fileiras.",
+      "Testa a parada pela borda e a contagem externa."
+    ],
+    [
+      "Agrupa número, palavra e valor lógico num registro.",
+      "Ordena uma lista usando o horário.",
+      "Relaciona uma coordenada na matriz a um percurso no grafo."
+    ],
+    [
+      "Ordena as instruções.",
+      "Testa a decisão dentro da repetição.",
+      "Adapta a regra e prevê uma exceção."
+    ],
+    [
+      "Atribui cada parte a uma equipe.",
+      "Testa o som depois de ligar o cabo e decide quando avisar.",
+      "Recombina o plano após uma mudança."
+    ],
+    [
+      "Codifica as posições.",
+      "Edita o trajeto e envia movimentos.",
+      "Reconstrói os pontos a partir das setas."
+    ],
+    [
+      "Compara autoria e data.",
+      "Distingue confirmação independente de repetição.",
+      "Separa fato de promessa incerta."
+    ],
+    [
+      "Recupera informação de uma entrevista.",
+      "Compara ganho e risco.",
+      "Conta a consequência da mudança em uma tirinha."
+    ],
+    [
+      "Testa a atualização em rede.",
+      "Contrasta disponibilidade e atualidade.",
+      "Prepara e defende a escolha com base no teste."
+    ],
+    [
+      "Busca uma rota acessível.",
+      "Confronta as datas e corrige uma informação.",
+      "Combina dados e expressão visual para orientar uma visitante."
+    ],
+    [
+      "Confere a licença de uso.",
+      "Repara um conflito entre imagem e público.",
+      "Monta a versão autorizada com atribuição."
+    ]
+  ],
+  "asks": [
+    "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?",
+    "Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?",
+    "Como testar a regra se chegar alguém sem ingresso no meio da fila?",
+    "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?",
+    "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?",
+    "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
+    "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?",
+    "Quando seria melhor usar o mapa em rede do que a cópia salva?",
+    "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?",
+    "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?"
+  ],
+  "msg": {
+    "soundOff": "Sem o cabo ligado, não há sinal. Corrija a ligação e teste de novo.",
+    "soundOk": "O som chegou às caixas. Agora decida em que momento a equipe pode avisar a turma.",
+    "testSound": "Você ligou o cabo. Teste o som para saber se o aviso pode sair.",
+    "tryGate": "A regra inverteu os destinos. Para onde foi a pessoa sem ingresso?",
+    "guideEntry": "O portão escolhido tem escadas. Qual entrada leva à sala pela rampa?",
+    "guideTime": "A rampa está certa. Revise a hora na agenda do dia quinze.",
+    "guideCredit": "A autorização do desenho pede o nome de quem o fez. Veja a assinatura.",
+    "guidePublic": "A versão precisa chegar aos visitantes da feira. Confira o público escolhido.",
+    "guidePicture": "A foto foi autorizada apenas para a turma. Escolha uma imagem liberada para a feira.",
+    "predict": "Compare cada fileira com a previsão. Quantas peças ainda faltam?",
+    "guessOK": "Sua previsão bateu com a quantidade de peças!",
+    "guessAgain": "A quantidade ficou diferente. Reveja as fileiras e compare com sua previsão.",
+    "testSaved": "Teste o mapa salvo agora que a rede está desligada.",
+    "testBoth": "Toque nos dois mapas para comparar os resultados.",
+    "intro": "Escolha uma missão para preparar a feira.",
+    "resume": "Continue a feira de onde parou.",
+    "end": "Você completou as trinta rodadas!",
+    "short": "Olhe as casas vazias. A repetição parou cedo demais.",
+    "wide": "O robô tentou colocar uma peça depois da borda. Diminua a quantidade.",
+    "back": "O robô ficou na última coluna. Volte ao início antes da nova fileira.",
+    "rows": "Confira quantas fileiras o programa precisa fazer.",
+    "edge": "Uma quantidade fixa pode deixar uma parte sem piso. Use a borda como condição de parada.",
+    "run": "Acompanhe a execução do programa.",
+    "record": "Revise o campo marcado. Ele pede um número, uma palavra ou uma resposta de sim ou não?",
+    "order": "Toque no primeiro passo errado para retirá-lo. Reorganize o que vem depois.",
+    "matrix": "A banca está na coluna B. Veja em qual linha ela aparece.",
+    "graph": "Comece na entrada e siga a linha até a próxima parada.",
+    "loop": "A regra parou na primeira pessoa. Quem ainda está esperando?",
+    "gate": "Veja quem foi encaminhado ao lugar errado. Qual condição falta na regra?",
+    "guess": "O teste terminou. Compare quem entrou com a sua previsão.",
+    "team": "Qual equipe tem as ferramentas para resolver a tarefa marcada?",
+    "before": "O cabo precisa estar ligado antes de testar o som.",
+    "after": "Ao terminar a montagem, ainda não sabemos se o som funciona. Em que momento temos certeza?",
+    "bits": "Compare a casa marcada com o mesmo lugar do caminho azul.",
+    "route": "Confira a seta marcada. Ela precisa seguir a faixa azul.",
+    "lost": "Essa casa não é a próxima da rota. Leia a próxima seta e parta do último ponto marcado.",
+    "date": "Procure quem publicou a agenda e a data do evento.",
+    "independent": "Esse resultado só copiou o post. Quem foi ao local?",
+    "unclear": "Um detalhe ainda não foi confirmado. Confira o que as duas fontes realmente dizem.",
+    "past": "O que Joana precisava fazer antes de ver uma foto no filme?",
+    "shift": "Confira o que a fotógrafa ganhou e o que ainda exige cuidado.",
+    "story": "O último quadro precisa mostrar um efeito para alguém. A câmera não fez todo o trabalho sozinha.",
+    "net": "A rede ainda está ligada. Teste a queda de conexão.",
+    "live": "O mapa em rede recebe avisos recentes. Confira quando a cópia foi salva.",
+    "old": "A cópia antiga abre, mas ainda leva ao portão errado. Reconecte e atualize.",
+    "offline": "Sem rede, só os dados que já estavam no aparelho podem abrir.",
+    "why": "Qual vantagem você observou quando desligou a rede?",
+    "ramp": "Uma escada impede a passagem da cadeira. Procure uma entrada com rampa.",
+    "time": "O aviso do dia quinze substituiu o do dia dez.",
+    "guide": "Compare com as fontes. A visitante precisa da rampa e do horário corrigido.",
+    "law": "A licença do cartaz só vale para a sala. Procure permissão para o público da feira.",
+    "image": "A turma e o público da feira são grupos diferentes. Revise a autorização.",
+    "public": "Confira o público, o desenho autorizado e o crédito da autora.",
+    "read": "Abra os dois cartões para comparar as informações.",
+    "source": "Consulte o mapa de acesso antes de escolher a rota."
+  },
+  "sources": {
+    "5": [
+      [
+        [
+          "Postagem",
+          "megaphone",
+          "Perfil sem nome · 400 curtidas",
+          "A feira mudou para domingo! Vai ter brinde para todo mundo."
+        ],
+        [
+          "Agenda",
+          "calendar-days",
+          "Escola · 15 de maio",
+          "Feira no sábado, dia 18, das 9h às 16h. Coordenação da escola."
+        ]
+      ],
+      [
+        [
+          "Rádio",
+          "radio",
+          "Rádio do bairro · 16 de maio",
+          "Visitamos a escola. A placa na entrada confirma a feira no sábado, dia 18."
+        ],
+        [
+          "Blog",
+          "newspaper",
+          "Blog da rua · 16 de maio",
+          "Recebi esta postagem e copiei aqui. A feira mudou para domingo!"
+        ]
+      ],
+      [
+        [
+          "Agenda",
+          "calendar-days",
+          "Escola · 15 de maio",
+          "Feira no sábado, dia 18. Haverá oficinas de Arte e Música."
+        ],
+        [
+          "Rádio",
+          "radio",
+          "Rádio do bairro · 16 de maio",
+          "A placa confirma sábado. Sobre os brindes, ainda não recebemos confirmação."
+        ]
+      ]
+    ],
+    "6": [
+      [
+        [
+          "E antes?",
+          "film",
+          "Joana · Fotógrafa",
+          "Eu usava filme. Só via as fotos depois da revelação. As famílias esperavam dias."
+        ],
+        [
+          "E hoje?",
+          "camera",
+          "Joana · Fotógrafa",
+          "Agora vejo a foto na tela e posso repetir na hora."
+        ]
+      ],
+      [
+        [
+          "O ganho?",
+          "clock",
+          "Joana · Fotógrafa",
+          "Se alguém piscar, eu vejo na tela e faço outra foto na mesma hora."
+        ],
+        [
+          "O risco?",
+          "save",
+          "Joana · Fotógrafa",
+          "Uma vez perdi o cartão da câmera. Agora guardo uma cópia de cada arquivo."
+        ]
+      ]
+    ],
+    "8": [
+      [
+        [
+          "Shows",
+          "music",
+          "Programação de shows",
+          "A apresentação da banda será no palco, perto do portão A."
+        ],
+        [
+          "Acesso",
+          "accessibility",
+          "Mapa de acesso · Escola",
+          "Portão A tem escadas. Portão B tem rampa até a sala de Arte."
+        ]
+      ],
+      [
+        [
+          "Convite",
+          "mail",
+          "Convite · 10 de maio",
+          "Oficina de Arte às 9h. Consulte a agenda antes de sair."
+        ],
+        [
+          "Agenda",
+          "calendar-days",
+          "Agenda · 15 de maio",
+          "Novo horário! A oficina de Arte começará às 10h."
+        ]
+      ]
+    ],
+    "9": [
+      [
+        [
+          "Rampa",
+          "pencil",
+          "Desenho de Lia",
+          "Pode usar em guia público se o nome da autora aparecer junto ao desenho."
+        ],
+        [
+          "Cartaz",
+          "image",
+          "Cartaz de Davi",
+          "Autorizado apenas para a sala de aula. Não publicar na internet."
+        ]
+      ]
+    ]
+  }
+}

@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    #observacoes {
+    :is(#observacoes,#observacoesCena) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    #observacoes > summary {
+    :is(#observacoes,#observacoesCena) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    #observacoes label {
+    :is(#observacoes,#observacoesCena) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,25 +475,28 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    #observacoes input {
+    :is(#observacoes,#observacoesCena) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    #observacoes b {
+    :is(#observacoes,#observacoesCena) b {
       display: block;
       color: #163986;
     }
-    #observacoes output {
+    :is(#observacoes,#observacoesCena) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    #observacoes label:has(:checked) {
+    :is(#observacoes,#observacoesCena) label:has(:checked) {
       background: #e0faed;
     }
+  .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
+    .practical p {margin-top:.5rem}
+    #salvarCena {margin-bottom:.5rem}
   </style>
   <header>
     <div>
@@ -510,6 +513,14 @@
     </div>
     <div class="stats" id="stats"></div>
     <p id="scope"></p>
+    <details id="observacoesCena"><summary>Feira em Cena · O que observar nas 10 atividades</summary>
+    <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. As marcações duram até a página ser recarregada e não alteram o progresso do jogo.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Uma visita real · EF05CO08 e EF15CO08</b> Escolham uma atividade gratuita de um museu ou biblioteca. Com um adulto, procurem o horário e o acesso no site oficial e em uma segunda fonte independente. Confiram quem publicou, quando e o que ainda falta confirmar. Evitem cadastros e informações pessoais.</p>
+    <p><b>Em dupla · EF15CO02 e EF15CO04</b> Uma pessoa organiza a entrada e a outra simula a fila com cartões. Troquem os papéis, mudem a validade de um ingresso e peçam uma explicação para o novo destino.</p>
+    <p><b>Autoria · EF05CO10 e EF15CO09</b> Conversem com um adulto sobre uma mudança no trabalho. Criem três cenas com um ganho, um risco e uma consequência. Confiram a autorização e os créditos antes de mostrar a produção a outras pessoas.</p></div>
+    <div id="observaveisCena"></div><output aria-live="polite" id="avancoCena">0 de 10 habilidades observadas</output>
+    <button type="button" id="salvarCena">Baixar registro em texto</button> <button type="button" id="focoCena">Ver as 10 habilidades deste nível</button></details>
     <details id="observacoes">
       <summary>Oficina da Feira · O que observar nas 10 atividades</summary>
       <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. As marcações duram até a página ser recarregada e não alteram o progresso do jogo.</p>
@@ -600,7 +611,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 52 atividades.
+        manifestos de 62 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3350,7 +3361,20 @@
       ],
       EF04CO01: [["Básico", "A planta da feira", ["Encontre a banca", "A banca mudou", "Parecidas, mas diferentes"], "Observe a passagem entre a ficha e a grade. Troque a banca de lugar e peça que a criança mostre qual dado mudou e qual permite reconhecê-la.", "Manifesto", ["Localiza a célula na interseção indicada pela ficha.", "Atualiza os dois campos da ficha após uma mudança na planta.", "Distingue códigos, move a banca e preserva os demais registros."]]],
       EF04CO02: [["Básico", "A planta da feira", ["Encontre a banca", "A banca mudou", "Parecidas, mas diferentes"], "Observe a passagem entre a ficha e a grade. Troque a banca de lugar e peça que a criança mostre qual dado mudou e qual permite reconhecê-la.", "Manifesto", ["Localiza a célula na interseção indicada pela ficha.", "Atualiza os dois campos da ficha após uma mudança na planta.", "Distingue códigos, move a banca e preserva os demais registros."]]],
-      EF04CO03: [],
+      EF04CO03: [
+        [
+          'Avançado',
+          'Um piso inteiro',
+          ['Uma fileira de azulejos', 'Uma repetição dentro da outra', 'Até a borda'],
+          'Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.',
+          'Manifesto',
+          [
+            'Ajusta a repetição simples.',
+            'Encaixa a repetição de peças na de fileiras.',
+            'Testa a parada pela borda e a contagem externa.',
+          ],
+        ],
+      ],
       EF04CO04: [
         [
           'Intermediário',
@@ -3467,7 +3491,20 @@
           ],
         ],
       ],
-      EF05CO08: [],
+      EF05CO08: [
+        [
+          'Avançado',
+          'O boato da feira',
+          ['Quem fez a postagem?', 'Uma segunda fonte', 'O que já sabemos?'],
+          'A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.',
+          'Manifesto',
+          [
+            'Compara autoria e data.',
+            'Distingue confirmação independente de repetição.',
+            'Separa fato de promessa incerta.',
+          ],
+        ],
+      ],
       EF05CO09: [
         [
           'Intermediário',
@@ -3482,10 +3519,62 @@
           ],
         ],
       ],
-      EF05CO10: [],
-      EF05CO011: [],
-      EF15CO01: [],
-      EF15CO02: [],
+      EF05CO10: [
+        [
+          'Avançado',
+          'Um trabalho que mudou',
+          ['Entreviste Joana', 'O que mudou?', 'Sua história em três cenas'],
+          'Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.',
+          'Manifesto',
+          [
+            'Recupera informação de uma entrevista.',
+            'Compara ganho e risco.',
+            'Conta a consequência da mudança em uma tirinha.',
+          ],
+        ],
+      ],
+      EF05CO011: [
+        [
+          'Avançado',
+          'Ferramenta certa',
+          ['Dois mapas na entrada', 'A rede caiu', 'Prepare a visita'],
+          'Compare mapa em rede e mapa salvo. A perda de conexão é simulada. O código EF05CO011 segue a grafia do anexo da BNCC.',
+          'Manifesto',
+          [
+            'Testa a atualização em rede.',
+            'Contrasta disponibilidade e atualidade.',
+            'Prepara e defende a escolha com base no teste.',
+          ],
+        ],
+      ],
+      EF15CO01: [
+        [
+          'Avançado',
+          'A feira em quatro vistas',
+          ['Uma ficha para a banca', 'Quem vem primeiro?', 'Posição e caminho'],
+          'Compare os valores isolados com o registro, a lista, a matriz e o grafo. Peça à criança que explique qual vista responde a cada pergunta.',
+          'Manifesto',
+          [
+            'Agrupa número, palavra e valor lógico num registro.',
+            'Ordena uma lista usando o horário.',
+            'Relaciona uma coordenada na matriz a um percurso no grafo.',
+          ],
+        ],
+      ],
+      EF15CO02: [
+        [
+          'Avançado',
+          'Atendimento da feira',
+          ['Organize a recepção', 'Uma regra para a fila', 'Um ingresso vencido'],
+          'Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.',
+          'Manifesto',
+          [
+            'Ordena as instruções.',
+            'Testa a decisão dentro da repetição.',
+            'Adapta a regra e prevê uma exceção.',
+          ],
+        ],
+      ],
       EF15CO03: [
         [
           'Intermediário',
@@ -3500,8 +3589,34 @@
           ],
         ],
       ],
-      EF15CO04: [],
-      EF15CO05: [],
+      EF15CO04: [
+        [
+          'Avançado',
+          'Montagem em equipe',
+          ['Separe as tarefas', 'O aviso pode sair?', 'Mudança de palco'],
+          'Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.',
+          'Manifesto',
+          [
+            'Atribui cada parte a uma equipe.',
+            'Testa o som depois de ligar o cabo e decide quando avisar.',
+            'Recombina o plano após uma mudança.',
+          ],
+        ],
+      ],
+      EF15CO05: [
+        [
+          'Avançado',
+          'O mapa em trânsito',
+          ['Guarde o caminho', 'Desvio no caminho', 'Reconstrua a rota'],
+          'Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.',
+          'Manifesto',
+          [
+            'Codifica as posições.',
+            'Edita o trajeto e envia movimentos.',
+            'Reconstrói os pontos a partir das setas.',
+          ],
+        ],
+      ],
       EF15CO06: [["Básico", "Cabine em teste", ["O caminho da foto", "Teste sem disco", "Teste sem processador"], "Após o terceiro teste, use Explorar para testar a cabine inteira ou desligar outra peça. A simulação mostra um programa específico. Processar a foto permite exibi-la e também salvá-la. A visualização aqui não depende de gravar no disco. Peça uma previsão para uma nova falha.", "Manifesto", ["Encadeia captura, processamento e exibição.", "Prevê a exibição sem gravação e verifica o resultado.", "Prevê a falha das duas saídas do programa e testa o modelo."]]],
       EF15CO07: [
         [
@@ -3517,8 +3632,34 @@
           ],
         ],
       ],
-      EF15CO08: [],
-      EF15CO09: [],
+      EF15CO08: [
+        [
+          'Avançado',
+          'Guia do visitante',
+          ['Busque uma rota sem escadas', 'Confira o horário', 'Crie seu guia'],
+          'Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.',
+          'Manifesto',
+          [
+            'Busca uma rota acessível.',
+            'Confronta as datas e corrige uma informação.',
+            'Combina dados e expressão visual para orientar uma visitante.',
+          ],
+        ],
+      ],
+      EF15CO09: [
+        [
+          'Avançado',
+          'Revisão antes da mostra',
+          ['Confira os direitos', 'Uma foto da turma', 'Libere a versão correta'],
+          'Obras, pessoas e permissões são fictícias. Para uma publicação real, verifique com um responsável a licença, o direito de imagem, a lei e as regras da escola.',
+          'Manifesto',
+          [
+            'Confere a licença de uso.',
+            'Repara um conflito entre imagem e público.',
+            'Monta a versão autorizada com atribuição.',
+          ],
+        ],
+      ],
       EF06CO01: [],
       EF06CO02: [],
       EF06CO03: [],
@@ -3601,6 +3742,16 @@
       EM13CO26: [],
     },
     review = {
+      EF15CO09: "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?",
+      EF15CO08: "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?",
+      EF05CO011: "Quando seria melhor usar o mapa em rede do que a cópia salva?",
+      EF05CO10: "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?",
+      EF05CO08: "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
+      EF15CO05: "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?",
+      EF15CO04: "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?",
+      EF15CO02: "Como testar a regra se chegar alguém sem ingresso no meio da fila?",
+      EF15CO01: "Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?",
+      EF04CO03: "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?",
       EF15CO07:
         "Síntese sobre o sistema operacional. Retome EF02CO04 e EF05CO07. Transfira da impressora à câmera. Peça que explique quem solicita, quem coordena e que equipamento executa a tarefa.",
       EF05CO07:
@@ -3781,9 +3932,80 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('expand').focus()
     by('total').scrollIntoView({ block: 'center' })
   }
+  const advancedObservations = {
+    EF04CO03:
+      'Testa a parada pela borda e a contagem externa. Se a largura mudar, qual parte do programa continua funcionando sem ajustes?',
+    EF15CO01:
+      'Relaciona uma coordenada na matriz a um percurso no grafo. Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?',
+    EF15CO02:
+      'Adapta a regra e prevê uma exceção. Como testar a regra se chegar alguém sem ingresso no meio da fila?',
+    EF15CO04:
+      'Recombina o plano após uma mudança. Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?',
+    EF15CO05:
+      'Reconstrói os pontos a partir das setas. Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?',
+    EF05CO08:
+      'Separa fato de promessa incerta. Que outra fonte você consultaria com um adulto antes de repassar a mensagem?',
+    EF05CO10:
+      'Conta a consequência da mudança em uma tirinha. Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?',
+    EF05CO011:
+      'Prepara e defende a escolha com base no teste. Quando seria melhor usar o mapa em rede do que a cópia salva?',
+    EF15CO08:
+      'Combina dados e expressão visual para orientar uma visitante. Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?',
+    EF15CO09:
+      'Monta a versão autorizada com atribuição. Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?',
+  }
+  by('observaveisCena').innerHTML = Object.entries(advancedObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Avançado' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label>',
+    )
+    .join('')
+  by('observaveisCena').onchange = () =>
+    (by('avancoCena').textContent =
+      document.querySelectorAll('#observaveisCena input:checked').length +
+      ' de 10 habilidades observadas')
+  by('salvarCena').hidden = document.documentElement.dataset.nivel !== 'avancado'
+  by('salvarCena').onclick = () => {
+    const notes = [
+      'Computação · Construtor · Avançado',
+      'Feira em Cena',
+      by('avancoCena').textContent,
+      '',
+    ]
+    for (const item of by('observaveisCena').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        '',
+      )
+    }
+    notes.push(by('observacoesCena').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoCena').onclick = () => {
+    clearFilters()
+    level.value = 'Avançado'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => { d.open = true })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
   function render() {
+    const advanced = level.value ? level.value === 'Avançado' : document.documentElement.dataset.nivel === 'avancado'
+    by('observacoesCena').hidden = band.value !== 'Construtor' || !advanced
+
     by('observacoes').hidden =
-      band.value !== 'Construtor' || (!!level.value && level.value !== 'Intermediário')
+      band.value !== 'Construtor' || advanced || (!!level.value && level.value !== 'Intermediário')
     by('busca').hidden = band.value !== 'Explorador'
     const f = band.value,
       adult = f === 'Realizador',
@@ -3822,7 +4044,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('scope').textContent = [
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
-      'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. As 10 do avançado ainda estão no plano.',
+      'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
       'Planejamento para o 6º e o 7º ano. Verifique a execução da tarefa e como a pessoa explica suas escolhas.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',

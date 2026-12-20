@@ -1,6 +1,6 @@
 # Computação • Construtor
 
-A faixa reúne 28 habilidades da BNCC Computação. Os manifestos cobrem as sete do básico e as onze do intermediário. As dez do avançado permanecem no plano.
+A faixa reúne 28 habilidades da BNCC Computação. Os três manifestos cobrem as sete habilidades do básico, as onze do intermediário e as dez do avançado.
 
 ## Básico • Feira das Invenções
 
@@ -38,6 +38,25 @@ A pergunta que orienta as dez atividades é “Como uma regra pode cuidar de tod
 
 Em **Desenho em dupla**, uma pessoa cria uma imagem e a outra recebe apenas o código no mesmo aparelho. O desafio é opcional, não registra estrelas extras e fica disponível após a atividade 4 e em **Para o adulto**. O painel da BNCC contém uma lista de observação para o adulto. As marcações duram enquanto o painel estiver aberto. A rede, as permissões dos equipamentos e a pesquisa são simuladas.
 
+## Avançado • Feira em Cena
+
+A turma prepara uma feira, programa um piso, organiza o atendimento e orienta visitantes. Cada atividade tem três rodadas em sequência, dicas, narração quando disponível e uma pergunta final. O laboratório de pisos permite prever quantidades e testar uma fileira por vez. A tirinha e o guia aceitam escolhas autorais.
+
+| Atividade | BNCC | O que observar |
+| --- | --- | --- |
+| Um piso inteiro | EF04CO03 | Testa a parada pela borda e a contagem externa. |
+| A feira em quatro vistas | EF15CO01 | Relaciona uma coordenada na matriz a um percurso no grafo. |
+| Atendimento da feira | EF15CO02 | Adapta a regra e prevê uma exceção. |
+| Montagem em equipe | EF15CO04 | Recombina o plano após uma mudança. |
+| O mapa em trânsito | EF15CO05 | Reconstrói os pontos a partir das setas. |
+| O boato da feira | EF05CO08 | Separa fato de promessa incerta. |
+| Um trabalho que mudou | EF05CO10 | Conta a consequência da mudança em uma tirinha. |
+| Ferramenta certa | EF05CO011 | Prepara e defende a escolha com base no teste. |
+| Guia do visitante | EF15CO08 | Combina dados e expressão visual para orientar uma visitante. |
+| Revisão antes da mostra | EF15CO09 | Monta a versão autorizada com atribuição. |
+
+A grafia EF05CO011 segue o anexo da BNCC. As pesquisas, a entrevista, as permissões e a rede são simuladas. Em **Para o adulto**, abra a conferência da BNCC para acompanhar a comparação de fontes reais e a atividade em dupla. O registro das dez observações pode ser baixado em texto antes de fechar o painel. As estrelas indicam rodadas concluídas. A aprendizagem exige observação da criança.
+
 ## Publicação e verificação
 
 ### Básico
@@ -54,7 +73,16 @@ Em **Desenho em dupla**, uma pessoa cria uma imagem e a outra recebe apenas o c�
 3. Com um aluno autorizado, confirmar a retomada no meio de uma atividade e depois de concluir uma rodada. As estrelas dependem da API de tentativas. Os rascunhos e as preferências de voz ficam no navegador por aluno, biblioteca e revisões.
 4. Conferir o total de 30 estrelas, a repetição sem pontuação extra e o retorno à trilha. A ficha de créditos pode ser baixada em PNG na atividade 7 e, depois de concluída, na área do adulto.
 
+### Avançado
+
+1. Importar [avancado.json](./avancado.json) no Admin com a chave `computacao-construtor-avancado`. Conferir a variante **Explorar a mostra** das dez atividades e o [mapa de evidências](./mapa-avancado.json).
+2. Revisar e publicar as atividades e a biblioteca. Vincular a biblioteca inteira à trilha de Computação do Construtor e publicar a trilha.
+3. Confirmar as 30 estrelas com um perfil autorizado. Interromper uma gravação, repetir o envio e conferir a retomada com a API de tentativas. Rejogar uma rodada concluída deve manter a pontuação. Voltar à trilha pelo mapa.
+4. Testar o mosaico, a tirinha com título próprio e o guia revisado em PNG. Preferências, títulos, escolhas visuais e rascunhos ficam no navegador por aluno, biblioteca e revisões. Em outro aparelho, a conclusão habilita os arquivos com opções padrão.
+
 ## Manutenção
+
+O [roteiro da mostra](../../../../../packages/community-kids/public/computacao-construtor/avancado/roteiro.json) alimenta o gerador `avancado.ts`. Conferir as respostas do jogo com `computacao-cena.test.ts` e atualizar as evidências no painel compartilhado ao revisar o conteúdo.
 
 O [roteiro da oficina](../../../../../packages/community-kids/public/computacao-construtor/intermediario/roteiro.json) fornece textos e evidências. O gerador `intermediario.ts` valida as dez atividades com o Core. O teste `computacao-oficina.test.ts` compara o resultado das jogadas com as soluções do manifesto.
 
@@ -65,6 +93,7 @@ Na raiz do repositório, executar
 ```sh
 bun docs/aulas-interativas/construtor/computacao/bibliotecas/gerar.ts
 bun docs/aulas-interativas/construtor/computacao/bibliotecas/intermediario.ts
+bun docs/aulas-interativas/construtor/computacao/bibliotecas/avancado.ts
 bunx biome format --write docs/aulas-interativas/construtor/computacao/bibliotecas/*.json
 (cd packages/community-kids && bun test tests/computacao-*.test.ts)
 ```
