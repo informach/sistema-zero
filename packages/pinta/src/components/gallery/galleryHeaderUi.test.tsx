@@ -225,6 +225,25 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(screen.queryByRole('button', { name: COPY.gallery.startFromTemplate })).toBeNull()
   })
 
+  it('Explorador pode começar sem digitar e editar a sugestão sem substituir outro desenho', async () => {
+    await galeriaNaFaixa('explorador', 'heroi-2', 'heroi')
+    const click = (name: RegExp | string) => fireEvent.click(screen.getByRole('button', { name }))
+    click('Novo desenho')
+    click(/Vetor/)
+    click(/^Personagem/)
+    click(COPY.newAsset.next)
+    const input = screen.getByRole('textbox', { name: COPY.newAsset.nameTitle }) as HTMLInputElement
+    expect(input.value).toBe('heroi-3')
+    const start = screen.getByRole('button', {
+      name: COPY.newAsset.createButton,
+    }) as HTMLButtonElement
+    expect(start.disabled).toBe(false)
+    fireEvent.change(input, { target: { value: 'heroi' } })
+    expect(start.disabled).toBe(true)
+    fireEvent.change(input, { target: { value: 'foguete' } })
+    expect(start.disabled).toBe(false)
+  })
+
   it('Explorador: a frase do que fazer e o "Novo desenho" grande, com os cartões de sempre', async () => {
     await galeriaNaFaixa('explorador', 'nave')
     expect(screen.getByText('Desenhe, copie e mude partes.')).toBeTruthy()
@@ -239,6 +258,8 @@ describe('galeria: a tela inicial por faixa', () => {
 
   it('Construtor: o nível na faixa, a tabela de projetos e o "Ordenar"', async () => {
     await galeriaNaFaixa('construtor', 'nave', 'arvore')
+    expect(screen.queryByText(COPY.gallery.savedHint)).toBeNull()
+    expect(screen.getByText(COPY.gallery.savedHintFaisca)).toBeTruthy()
     expect(screen.getByText('Na sua faixa: Completo')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeTruthy()
     const tabela = screen.getByRole('list', { name: COPY.gallery.title })
@@ -258,6 +279,7 @@ describe('galeria: a tela inicial por faixa', () => {
 
   it('Inventor: a galeria do Construtor, com a tabela de projetos', async () => {
     await galeriaNaFaixa('inventor', 'nave')
+    expect(screen.getByText(COPY.gallery.savedHint)).toBeTruthy()
     expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
   })
 

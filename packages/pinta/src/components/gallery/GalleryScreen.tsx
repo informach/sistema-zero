@@ -102,7 +102,7 @@ const LazyFaiscaDrawingsGallery = lazy(() =>
 
 import type { FaiscaChegada } from './faisca/FaiscaDrawingsGallery'
 import type { FaiscaModelo } from './faisca/faiscaModelos'
-import { NewAssetDialog, type NewAssetRole } from './NewAssetDialog'
+import { NewAssetDialog } from './NewAssetDialog'
 
 /**
  * Grade da galeria: a `.sz-tool-grid` COMPARTILHADA (11/09/2026), a mesma da galeria "Meus
@@ -167,23 +167,6 @@ const ROLE_FILTER_OPTIONS: ReadonlyArray<FilterOption<GalleryRoleFilter>> = [
     aria: COPY.gallery.filterAria.tilemap,
   },
 ]
-
-/** Nome sugerido pela missão de arte (com sufixo se a criança já usou o base). */
-const ROLE_NAME_BASE: Record<NewAssetRole, string> = {
-  sprite: 'heroi',
-  background: 'cenario',
-  tileset: 'pecas',
-  tilemap: 'mapa',
-}
-
-function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
-  const base = ROLE_NAME_BASE[role]
-  if (!taken.has(base)) return base
-  for (let n = 2; n <= 999; n += 1) {
-    if (!taken.has(`${base}-${n}`)) return `${base}-${n}`
-  }
-  return ''
-}
 
 /** O quadro do personagem do "Desenhar" da Faísca: o maior quadro vetorial (`VECTOR_SPRITE_SIZES`). */
 export const FAISCA_CHARACTER_SIZE = 128
@@ -903,7 +886,7 @@ export function GalleryScreen(): JSX.Element {
         creating={creating}
         initialStyle={intent?.style && intent.style !== 'either' ? intent.style : lastStyle}
         initialRole={intent?.artKind ?? null}
-        initialName={intent?.artKind ? suggestName(intent.artKind, takenNames) : ''}
+        suggestName={bandVisual === 'explorador' || Boolean(intent?.artKind)}
         projectName={intent?.projectRef.name ?? null}
         onClose={() => {
           // Fechar descarta o intent: o próximo "Criar novo" volta ao normal.
@@ -1440,7 +1423,7 @@ export function GalleryScreen(): JSX.Element {
                       {savedText}
                     </h2>
                     <p className="sz-tool-cta-card__text">
-                      {semArquivos ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
+                      {semTrazer ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
                     </p>
                   </div>
                   {/* Na Faísca (16/12/2026) o cartão só diz onde os desenhos estão: escolher,

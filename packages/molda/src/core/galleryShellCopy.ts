@@ -26,6 +26,12 @@ export const GALLERY_SHELL_COPY = {
       : count === 1
         ? '1 criação guardada neste aparelho'
         : `${count} criações guardadas neste aparelho`,
-  savedHint:
-    'Tudo é guardado sozinho enquanto você cria. Use “Baixar tudo” para levar uma cópia e “Importar projeto” para abrir seus projetos do Molda salvos no aparelho.',
+  savedHint: (canDownload: boolean, canImport: boolean) =>
+    [
+      'Tudo é guardado sozinho enquanto você cria.',
+      canDownload && 'Use “Baixar tudo” para levar uma cópia.',
+      canImport && 'Use “Importar projeto” para abrir um arquivo do Molda.',
+    ]
+      .filter(Boolean)
+      .join(' '),
 } as const

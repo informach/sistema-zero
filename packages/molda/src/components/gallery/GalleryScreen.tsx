@@ -404,6 +404,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const savedText = hostChrome?.account
     ? GALLERY_SHELL_COPY.savedAccount(assets.length)
     : GALLERY_SHELL_COPY.savedDevice(assets.length)
+  const canDownloadAll = !adultFiles && (assets.length > 0 || packing)
   const ready = loaded && !error
   const empty = ready && assets.length === 0 && readIssues.length === 0
 
@@ -629,7 +630,11 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
                       onClick={adapter.onOpenStudio}
-                      title={COPY.gallery.studioHint}
+                      title={
+                        bandVisual === 'explorador'
+                          ? COPY.gallery.studioHintMesa
+                          : COPY.gallery.studioHint
+                      }
                     >
                       <ExternalLink aria-hidden="true" />
                       {COPY.gallery.openStudio}
@@ -859,13 +864,11 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       {savedText}
                     </h2>
                     <p className="sz-tool-cta-card__text">
-                      {faisca
-                        ? 'Tudo é guardado sozinho enquanto você monta.'
-                        : GALLERY_SHELL_COPY.savedHint}
+                      {GALLERY_SHELL_COPY.savedHint(canDownloadAll, !adultImport)}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {!adultFiles && (assets.length > 0 || packing) ? (
+                    {canDownloadAll ? (
                       <button
                         type="button"
                         className="sz-tool-pill sz-tool-pill--creme"
