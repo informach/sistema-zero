@@ -35,3 +35,13 @@ Ao validar com o perfil de destino, confira a cobertura da licença do curso sep
 O [Admin de staging](https://github.com/informach/sistema-zero/actions/runs/50605813573) confirmou 83 tutoriais do Kids e 67 do Família. Dos 150, 124 já estavam alinhados e 26 foram atualizados. As sessões autenticadas abriram os 13 endereços revisados de cada aplicativo com HTTP 200. A conferência comparou o título, o texto dos passos e os destinos dos links internos com a fonte.
 
 Foram executados 76 testes locais de orientação inicial, ajuda, acesso e lembretes. Não houve disparo de mensagens. A entrega na caixa de entrada e o uso dos modelos pelo provedor continuam fora dessa evidência.
+
+## Segunda conferência de 20/12 • publicação com mídia provisória
+
+A tabela acima registra o diagnóstico inicial. A [aula piloto](https://github.com/informach/sistema-zero/actions/runs/50608839015) e o [lote de 388 aulas](https://github.com/informach/sistema-zero/actions/runs/50609181040) usaram o [clipe oficial de dois segundos](../aulas-interativas-tecnico/recursos/video-provisorio/README.md). O operador verificou a publicação e a restauração de cada rascunho. Os avisos antigos conservaram os identificadores históricos. A edição de teste usa blocos distintos nesses casos. Os anexos, jogos e critérios obrigatórios foram mantidos.
+
+As [oito aulas de Tecnologia](https://github.com/informach/sistema-zero/actions/runs/50609631281) usaram 22 cópias privadas do clipe, cada uma com sua capa. A [releitura dos dois cursos de responsáveis](https://github.com/informach/sistema-zero/actions/runs/50610387910) confirmou ambos publicados, cada um com oito aulas, seis quizzes e uma apostila. Assim, as 396 aulas têm 1.512 partes de vídeo em homologação. Antes de publicar em produção, substituir a mídia de teste pelas gravações definitivas, conferir a capa de cada parte e repetir a validação editorial.
+
+Ao testar o avanço, assistir até o fim e repetir com uma lacuna superior a 10%. O [ajuste do player](https://github.com/informach/sistema-zero/pull/570) trata a diferença entre a duração de 2 segundos e o último intervalo de 2,005333 segundos informado pelo Vimeo. A cobertura mínima continua em 90%.
+
+A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/50610119562) acrescentou uma biblioteca com seis missões e uma trilha publicada do Explorador. O total esperado passou a 3.634 itens em 97 bibliotecas. Os testes locais percorreram as 18 rodadas em 320, 360, 768 e 1.366 pixels, com salvamento simulado. A conferência de respostas e retomada usa o avaliador do produto. Falta validar no navegador com uma conta dessa faixa.

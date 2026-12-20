@@ -2,7 +2,7 @@
 
 ## Em preparação
 
-[**Pensar também se treina**](pensar-tambem-se-treina/README.md) reúne oito aulas para responsáveis por crianças e adolescentes de 5 a 17 anos, com 22 clipes roteirizados, seis desafios opcionais, [versão de leitura](pensar-tambem-se-treina/leitura.md) e [apostila preenchível](pensar-tambem-se-treina/apostila.pdf). A [revisão de evidências](pensar-tambem-se-treina/fontes.md) distingue prática, manutenção e uso em outra tarefa. A gravação e a publicação continuam pendentes.
+[**Pensar também se treina**](pensar-tambem-se-treina/README.md) reúne oito aulas para responsáveis por crianças e adolescentes de 5 a 17 anos, com 22 clipes roteirizados, seis desafios opcionais, [versão de leitura](pensar-tambem-se-treina/leitura.md) e [apostila preenchível](pensar-tambem-se-treina/apostila.pdf). A [revisão de evidências](pensar-tambem-se-treina/fontes.md) distingue prática, manutenção e uso em outra tarefa. A edição de [homologação](../../qa/2026-12-20-catalogos-kids-familia.md) foi publicada em staging com o clipe de teste. A gravação final continua pendente.
 
 Os dois cursos são independentes. Transformando o vilão em aliado continua no Mapa de habilidades. Pensar também se treina aprofunda o acompanhamento familiar. Ambos integram a Escola de Pais no Família, com compra avulsa, assinatura ou cortesia de campanha.
 

@@ -85,7 +85,8 @@
           "próxima aula",
           "parei",
           "começar",
-          "começar agora"
+          "começar agora",
+          "Escola de Pais"
         ],
         "steps": [
           {
@@ -96,7 +97,7 @@
           {
             "id": "curso",
             "title": "Encontre outro curso",
-            "body": "Em **Aprender**, escolha **Cursos e trilhas**. Digite parte do nome em **Buscar curso**."
+            "body": "Em **Aprender**, escolha **Cursos e trilhas**. Para ver só os cursos de responsáveis, selecione **Ver Escola de Pais**. Digite parte do nome em **Buscar curso**. Para sair do filtro, escolha **Ver todos os cursos**."
           },
           {
             "id": "aula",
@@ -138,7 +139,7 @@
           {
             "id": "destinos",
             "title": "Escolha por onde começar",
-            "body": "Em **Início**, veja o que pode retomar. No celular, procure também **Mais** para encontrar as outras opções."
+            "body": "Em **Início**, veja o que pode retomar. Se aparecer o convite de sete dias, use **Conhecer o presente** para ler as condições. O prazo só começa ao escolher **Ativar meus 7 dias**. Não há cobrança automática. No celular, procure também **Mais** para encontrar as outras opções."
           },
           {
             "id": "o-que-tem",

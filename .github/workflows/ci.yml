@@ -1274,6 +1274,8 @@ jobs:
           for prova in bilhete minha-familia-escola escola-do-filho familia-so-escola conta-escola; do
             node "packages/familia/tests/${prova}-browser.mjs"
           done
+      - name: Convite de sete dias e cadastro do primeiro perfil (Família)
+        run: node packages/familia/tests/semana-em-familia-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Mesa da família, as telas comparadas às pranchas (Família)
