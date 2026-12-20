@@ -35,7 +35,22 @@ export const vila = [
   'A escola e a praça',
   'O número sem legenda',
 ] as const
-const niveis = { basico: titulos, intermediario, avancado, 'explorador-basico': vila }
+export const estacao = [
+  'O trem dos carimbos',
+  'O passo da dança',
+  'A caixa e a bola',
+  'A mesa dos sons',
+  'Um convite para todos',
+  'O tablet da turma',
+] as const
+export const festas = { ride: 'Passeio de trem', dance: 'Dança do robô' } as const
+const niveis = {
+  basico: titulos,
+  intermediario,
+  avancado,
+  'explorador-basico': vila,
+  'explorador-intermediario': estacao,
+}
 export type Nivel = keyof typeof niveis
 
 export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | null {
@@ -53,7 +68,7 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
-  const explorador = nivel === 'explorador-basico'
+  const explorador = nivel.startsWith('explorador-')
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
@@ -65,7 +80,11 @@ export function ordemDosJogos(items: readonly Item[]) {
     const variants =
       title === intermediario[5]
         ? Object.values(convites)
-        : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
+        : title === estacao[4]
+          ? Object.values(festas)
+          : nivel === 'explorador-intermediario'
+            ? ['Explorar a estação']
+            : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
     if (
       item.variants.length !== variants.length ||
       !variants.every((name) => item.variants.some((v) => v.title === name)) ||

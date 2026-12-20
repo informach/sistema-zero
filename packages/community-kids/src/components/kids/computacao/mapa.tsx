@@ -47,7 +47,7 @@ export function MapaComputacao({
     const { signal } = controller
     const channel = new MessageChannel()
     const key = [
-      nivel === 'explorador-basico' ? 'sz.computacao.explorador.v1' : 'sz.computacao.faisca.v1',
+      nivel.startsWith('explorador-') ? 'sz.computacao.explorador.v1' : 'sz.computacao.faisca.v1',
       subject,
       library,
       ...items.map((i) => i.revisionId),
@@ -59,12 +59,14 @@ export function MapaComputacao({
       ])
       if (signal.aborted) return
       let auto = true,
+        slow = false,
         storage = true,
         last = 0,
         drafts = {}
       try {
         const progress = JSON.parse(localStorage.getItem(key) ?? 'null')
         auto = progress?.auto !== false
+        slow = progress?.slow === true
         if (Number.isInteger(progress?.last) && items[progress.last]) last = progress.last
         if (
           progress?.drafts &&
@@ -101,6 +103,20 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
+        if (data.type === 'bncc' && nivel === 'explorador-intermediario') {
+          // A matriz só é carregada ao abrir a área do adulto.
+          try {
+            const response = await fetch('/computacao-explorador/intermediario/bncc.html', {
+              signal,
+            })
+            if (!response.ok || response.redirected) throw Error()
+            const panel = await response.text()
+            if (!signal.aborted) channel.port1.postMessage({ type: 'bncc', html: panel })
+          } catch {
+            if (!signal.aborted) channel.port1.postMessage({ type: 'bncc' })
+          }
+          return
+        }
         if (data.type === 'exit') {
           router.push(voltar)
           return
@@ -109,7 +125,12 @@ export function MapaComputacao({
           try {
             localStorage.setItem(
               key,
-              JSON.stringify({ last: data.last, drafts: data.drafts, auto: data.auto }),
+              JSON.stringify({
+                last: data.last,
+                drafts: data.drafts,
+                auto: data.auto,
+                slow: data.slow === true,
+              }),
             )
           } catch {
             channel.port1.postMessage({ type: 'storage' })
@@ -128,6 +149,7 @@ export function MapaComputacao({
             invalid: !saved,
             signs: session.signs,
             vila: session.vila,
+            estacao: session.estacao,
           })
         } catch {
           if (!signal.aborted) channel.port1.postMessage({ round, game, saved: false })
@@ -141,8 +163,10 @@ export function MapaComputacao({
         host.contentWindow?.postMessage(
           {
             stars: session.stars,
+            slow,
             auto,
             vila: session.vila,
+            estacao: session.estacao,
             invite: session.invite,
             signs: session.signs,
             last,
@@ -172,9 +196,11 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'explorador-basico'
-            ? 'Não deu para abrir a vila agora.'
-            : 'Não deu para abrir as ilhas agora.'
+          nivel === 'explorador-intermediario'
+            ? 'Não deu para abrir a estação agora.'
+            : nivel === 'explorador-basico'
+              ? 'Não deu para abrir a vila agora.'
+              : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -186,13 +212,15 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={
-        nivel === 'explorador-basico'
-          ? 'Computação · Explorador · Básico'
-          : nivel === 'avancado'
-            ? 'Computação · Faísca · Avançado'
-            : nivel === 'intermediario'
-              ? 'Computação · Faísca · Intermediário'
-              : 'Computação · Faísca · Básico'
+        nivel === 'explorador-intermediario'
+          ? 'Computação · Explorador · Intermediário'
+          : nivel === 'explorador-basico'
+            ? 'Computação · Explorador · Básico'
+            : nivel === 'avancado'
+              ? 'Computação · Faísca · Avançado'
+              : nivel === 'intermediario'
+                ? 'Computação · Faísca · Intermediário'
+                : 'Computação · Faísca · Básico'
       }
       className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
     />
