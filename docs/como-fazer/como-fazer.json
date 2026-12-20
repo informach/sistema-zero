@@ -543,6 +543,11 @@
             "body": "Se tiver acesso ao Avançado de Educação financeira, abra **Meu projeto**. Guarde dois planos diferentes e escolha **Comparar**. Teste o que acontece se menos pessoas vierem."
           },
           {
+            "id": "financas",
+            "title": "Pratique com o dinheiro de faz de conta",
+            "body": "Na trilha de Educação financeira, escolha uma situação e compare as opções. Se aparecer um simulado, você pode pular uma questão e voltar antes de entregar. Depois da entrega, leia a explicação de cada resposta. Na Faísca, o desafio é sem nota e você pode pedir ajuda a um adulto."
+          },
+          {
             "id": "simulado",
             "title": "Se você está na faixa Realizador",
             "body": "Na trilha de Matemática, a sondagem do simulado ajuda você a escolher o percurso. O resumo é privado. Se você gerar um link, qualquer pessoa com esse link poderá ver as informações que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use **Desfazer o link**."
