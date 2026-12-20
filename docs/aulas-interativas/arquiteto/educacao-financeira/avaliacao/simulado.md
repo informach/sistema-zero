@@ -4,23 +4,23 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Na organização de um torneio. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?
 
-- A. No orçamento da loja, sem registrar o do comprador.
-- B. Só depois de pagar juros.
-- C. Como compromisso com a data e o valor da fatura.
-- D. Só quando o limite do cartão acabar.
-- E. Como se fosse renda nova.
+- A. Uma parcela apenas quando sobra dinheiro.
+- B. O preço total como renda disponível.
+- C. O valor de cada parcela no mês de sua fatura.
+- D. Somente o limite restante do cartão.
+- E. Apenas o valor da primeira parcela.
 
 ## Questão 2
 
-Na organização de um torneio. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?
 
-- A. Somar a inflação ao saldo final como se fosse depósito.
-- B. Comparar qualquer taxa anual com a inflação de um dia.
-- C. Comparar somente os nomes dos produtos.
-- D. Usar apenas o rendimento anunciado antes dos custos.
-- E. Usar o rendimento líquido e a inflação do mesmo período.
+- A. O poder de compra permaneceu igual.
+- B. O poder de compra subiu 5%.
+- C. O saldo em reais diminuiu.
+- D. A cesta ficou mais barata em reais.
+- E. O dinheiro compra uma fração menor da cesta.
 
 ## Questão 3
 
@@ -104,47 +104,47 @@ Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje co
 
 ## Questão 11
 
-Na organização de um torneio. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?
 
-- A. Que não existe risco de crédito.
-- B. Que o rendimento será de 90% do dinheiro aplicado.
-- C. A regra de cálculo, que será aplicada à taxa do período.
-- D. Que a taxa nunca cairá.
-- E. O valor final exato em reais.
+- A. O prazo do título diminui.
+- B. O saldo acumulado volta ao valor inicial.
+- C. A taxa de rendimento acompanha a queda do CDI.
+- D. A taxa fica presa ao CDI do dia da compra.
+- E. O título passa a pagar 100% de lucro.
 
 ## Questão 12
 
-Na organização de um torneio. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?
 
-- A. O vencimento da despesa muda quando se compra o título.
-- B. O dinheiro precisa estar disponível antes do vencimento da despesa.
-- C. A taxa mais alta antecipa a data de venda.
-- D. A existência de inflação elimina a diferença de prazo.
-- E. O nome do emissor substitui a data de acesso.
+- A. Sexta-feira.
+- B. Quarta-feira.
+- C. Quinta-feira.
+- D. Segunda-feira depois do prazo.
+- E. Sábado.
 
 ## Questão 13
 
-Na organização de um torneio. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?
 
-- A. A empresa emissora da debênture.
-- B. A corretora em qualquer situação.
-- C. O administrador do índice de ações.
-- D. Quem comprou o papel.
-- E. O Banco Central.
+- A. Na debênture.
+- B. Na ação.
+- C. No papel que for vendido primeiro.
+- D. Em ambos, porque foram emitidos pela empresa.
+- E. Em nenhum, porque só um banco pode ter credores.
 
 ## Questão 14
 
-Na organização de um torneio. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?
 
-- A. Toda dívida de empresa é um depósito bancário.
-- B. A garantia cobre qualquer perda na revenda.
-- C. Tudo que aparece no aplicativo recebe cobertura.
-- D. A maior taxa garante cobertura maior.
-- E. A venda pelo banco não torna a debênture elegível à garantia ordinária.
+- A. Separar os limites pela cor dos cartões.
+- B. Comparar só as taxas dos depósitos.
+- C. Aplicar um limite separado para cada depósito.
+- D. Contar apenas o depósito mais antigo.
+- E. Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
 
 ## Questão 15
 
-Na organização de um torneio. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
 
 - A. Uma venda antecipada garante o valor previsto para o vencimento.
 - B. A venda muda quem emitiu o título.
@@ -154,17 +154,17 @@ Na organização de um torneio. Um título pode ser vendido antes do vencimento 
 
 ## Questão 16
 
-Na organização de um torneio. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?
 
-- A. A data da próxima fatura do cartão.
-- B. A marca do cartão da conta.
-- C. A regra de aniversário e o menor saldo do período.
-- D. O rendimento passado do Ibovespa.
-- E. O preço atual de uma ação.
+- A. Recebe uma taxa maior por sair antes.
+- B. Recebe o mês inteiro.
+- C. O depósito retirado antes do aniversário não recebe esse rendimento.
+- D. Recebe sempre metade do mês.
+- E. Recebe juros proporcionais a cada hora.
 
 ## Questão 17
 
-Na organização de um torneio. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
 
 - A. Se haverá um pagamento ligado à nota do estudante.
 - B. Se o início e o calendário do fluxo atendem à despesa na data necessária.
@@ -174,30 +174,30 @@ Na organização de um torneio. Uma pessoa precisa pagar matrícula em data pró
 
 ## Questão 18
 
-Na organização de um torneio. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?
 
-- A. Qual é o tamanho da letra do anúncio?
-- B. A taxa maior faz o dinheiro aparecer antes?
-- C. O nome do produto garante o pagamento?
-- D. Quem se compromete a pagar e o que pode acontecer se não pagar?
-- E. Será que toda aplicação paga a mesma coisa?
+- A. O emissor certamente deixará de pagar.
+- B. O título paga a matrícula automaticamente.
+- C. O valor de março vale como pagamento em janeiro.
+- D. O vencimento ocorre depois da data em que o dinheiro é necessário.
+- E. Um prazo maior sempre reduz o valor investido.
 
 ## Questão 19
 
-Na organização de um torneio. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?
 
-- A. Todos os ETFs contêm uma única ação.
-- B. O fundo garante que sempre haverá ganho.
-- C. A compra vira um depósito bancário com a mesma proteção.
-- D. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
-- E. O índice se torna devedor de quem investe.
+- A. A troca de cartão de quem comprou cotas.
+- B. A mudança de senha de um cotista.
+- C. A data de aniversário de uma conta de poupança.
+- D. Uma mudança de regra que eleve os custos de todo o setor.
+- E. Uma venda feita por uma única loja do bairro.
 
 ## Questão 20
 
-Na organização de um torneio. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?
 
-- A. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
-- B. O preço da cota só muda quando um prédio é vendido.
-- C. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
-- D. A cota dá direito a morar em qualquer imóvel do fundo.
-- E. Todo FII garante o capital pelo FGC.
+- A. A receita de aluguéis cair e o valor distribuído diminuir.
+- B. Os cotistas virarem donos diretos de salas específicas.
+- C. O fundo passar a pagar juros fixos.
+- D. O preço da cota dobrar por contrato.
+- E. Os aluguéis das salas vazias ficarem garantidos pela bolsa.

@@ -2,29 +2,29 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Na organização de um torneio. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+Questão 1. Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?
 
-Alternativa A. No orçamento da loja, sem registrar o do comprador.
+Alternativa A. Uma parcela apenas quando sobra dinheiro.
 
-Alternativa B. Só depois de pagar juros.
+Alternativa B. O preço total como renda disponível.
 
-Alternativa C. Como compromisso com a data e o valor da fatura.
+Alternativa C. O valor de cada parcela no mês de sua fatura.
 
-Alternativa D. Só quando o limite do cartão acabar.
+Alternativa D. Somente o limite restante do cartão.
 
-Alternativa E. Como se fosse renda nova.
+Alternativa E. Apenas o valor da primeira parcela.
 
-Questão 2. Na organização de um torneio. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+Questão 2. O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?
 
-Alternativa A. Somar a inflação ao saldo final como se fosse depósito.
+Alternativa A. O poder de compra permaneceu igual.
 
-Alternativa B. Comparar qualquer taxa anual com a inflação de um dia.
+Alternativa B. O poder de compra subiu 5%.
 
-Alternativa C. Comparar somente os nomes dos produtos.
+Alternativa C. O saldo em reais diminuiu.
 
-Alternativa D. Usar apenas o rendimento anunciado antes dos custos.
+Alternativa D. A cesta ficou mais barata em reais.
 
-Alternativa E. Usar o rendimento líquido e a inflação do mesmo período.
+Alternativa E. O dinheiro compra uma fração menor da cesta.
 
 Questão 3. Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
 
@@ -122,55 +122,55 @@ Alternativa D. R$ 340,00
 
 Alternativa E. R$ 400,00
 
-Questão 11. Na organização de um torneio. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+Questão 11. Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?
 
-Alternativa A. Que não existe risco de crédito.
+Alternativa A. O prazo do título diminui.
 
-Alternativa B. Que o rendimento será de 90% do dinheiro aplicado.
+Alternativa B. O saldo acumulado volta ao valor inicial.
 
-Alternativa C. A regra de cálculo, que será aplicada à taxa do período.
+Alternativa C. A taxa de rendimento acompanha a queda do CDI.
 
-Alternativa D. Que a taxa nunca cairá.
+Alternativa D. A taxa fica presa ao CDI do dia da compra.
 
-Alternativa E. O valor final exato em reais.
+Alternativa E. O título passa a pagar 100% de lucro.
 
-Questão 12. Na organização de um torneio. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+Questão 12. Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?
 
-Alternativa A. O vencimento da despesa muda quando se compra o título.
+Alternativa A. Sexta-feira.
 
-Alternativa B. O dinheiro precisa estar disponível antes do vencimento da despesa.
+Alternativa B. Quarta-feira.
 
-Alternativa C. A taxa mais alta antecipa a data de venda.
+Alternativa C. Quinta-feira.
 
-Alternativa D. A existência de inflação elimina a diferença de prazo.
+Alternativa D. Segunda-feira depois do prazo.
 
-Alternativa E. O nome do emissor substitui a data de acesso.
+Alternativa E. Sábado.
 
-Questão 13. Na organização de um torneio. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+Questão 13. Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?
 
-Alternativa A. A empresa emissora da debênture.
+Alternativa A. Na debênture.
 
-Alternativa B. A corretora em qualquer situação.
+Alternativa B. Na ação.
 
-Alternativa C. O administrador do índice de ações.
+Alternativa C. No papel que for vendido primeiro.
 
-Alternativa D. Quem comprou o papel.
+Alternativa D. Em ambos, porque foram emitidos pela empresa.
 
-Alternativa E. O Banco Central.
+Alternativa E. Em nenhum, porque só um banco pode ter credores.
 
-Questão 14. Na organização de um torneio. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+Questão 14. Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?
 
-Alternativa A. Toda dívida de empresa é um depósito bancário.
+Alternativa A. Separar os limites pela cor dos cartões.
 
-Alternativa B. A garantia cobre qualquer perda na revenda.
+Alternativa B. Comparar só as taxas dos depósitos.
 
-Alternativa C. Tudo que aparece no aplicativo recebe cobertura.
+Alternativa C. Aplicar um limite separado para cada depósito.
 
-Alternativa D. A maior taxa garante cobertura maior.
+Alternativa D. Contar apenas o depósito mais antigo.
 
-Alternativa E. A venda pelo banco não torna a debênture elegível à garantia ordinária.
+Alternativa E. Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
 
-Questão 15. Na organização de um torneio. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+Questão 15. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
 
 Alternativa A. Uma venda antecipada garante o valor previsto para o vencimento.
 
@@ -182,19 +182,19 @@ Alternativa D. O prazo contratado deixa de existir para todos.
 
 Alternativa E. Toda queda de preço prova que o emissor deixou de pagar.
 
-Questão 16. Na organização de um torneio. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+Questão 16. Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?
 
-Alternativa A. A data da próxima fatura do cartão.
+Alternativa A. Recebe uma taxa maior por sair antes.
 
-Alternativa B. A marca do cartão da conta.
+Alternativa B. Recebe o mês inteiro.
 
-Alternativa C. A regra de aniversário e o menor saldo do período.
+Alternativa C. O depósito retirado antes do aniversário não recebe esse rendimento.
 
-Alternativa D. O rendimento passado do Ibovespa.
+Alternativa D. Recebe sempre metade do mês.
 
-Alternativa E. O preço atual de uma ação.
+Alternativa E. Recebe juros proporcionais a cada hora.
 
-Questão 17. Na organização de um torneio. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+Questão 17. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
 
 Alternativa A. Se haverá um pagamento ligado à nota do estudante.
 
@@ -206,38 +206,38 @@ Alternativa D. Se todo título paga integralmente no primeiro dia.
 
 Alternativa E. Se o nome do título reserva uma vaga.
 
-Questão 18. Na organização de um torneio. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Questão 18. Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?
 
-Alternativa A. Qual é o tamanho da letra do anúncio?
+Alternativa A. O emissor certamente deixará de pagar.
 
-Alternativa B. A taxa maior faz o dinheiro aparecer antes?
+Alternativa B. O título paga a matrícula automaticamente.
 
-Alternativa C. O nome do produto garante o pagamento?
+Alternativa C. O valor de março vale como pagamento em janeiro.
 
-Alternativa D. Quem se compromete a pagar e o que pode acontecer se não pagar?
+Alternativa D. O vencimento ocorre depois da data em que o dinheiro é necessário.
 
-Alternativa E. Será que toda aplicação paga a mesma coisa?
+Alternativa E. Um prazo maior sempre reduz o valor investido.
 
-Questão 19. Na organização de um torneio. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+Questão 19. Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?
 
-Alternativa A. Todos os ETFs contêm uma única ação.
+Alternativa A. A troca de cartão de quem comprou cotas.
 
-Alternativa B. O fundo garante que sempre haverá ganho.
+Alternativa B. A mudança de senha de um cotista.
 
-Alternativa C. A compra vira um depósito bancário com a mesma proteção.
+Alternativa C. A data de aniversário de uma conta de poupança.
 
-Alternativa D. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
+Alternativa D. Uma mudança de regra que eleve os custos de todo o setor.
 
-Alternativa E. O índice se torna devedor de quem investe.
+Alternativa E. Uma venda feita por uma única loja do bairro.
 
-Questão 20. Na organização de um torneio. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+Questão 20. Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?
 
-Alternativa A. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
+Alternativa A. A receita de aluguéis cair e o valor distribuído diminuir.
 
-Alternativa B. O preço da cota só muda quando um prédio é vendido.
+Alternativa B. Os cotistas virarem donos diretos de salas específicas.
 
-Alternativa C. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
+Alternativa C. O fundo passar a pagar juros fixos.
 
-Alternativa D. A cota dá direito a morar em qualquer imóvel do fundo.
+Alternativa D. O preço da cota dobrar por contrato.
 
-Alternativa E. Todo FII garante o capital pelo FGC.
+Alternativa E. Os aluguéis das salas vazias ficarem garantidos pela bolsa.

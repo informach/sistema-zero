@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-construtor-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-construtor-avaliacao",
     "title": "Educação financeira • construtor • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-construtor-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -254,30 +254,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?",
+                    "prompt": "Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pegar o que precisa sem combinar o pagamento."
+                          "label": "Contar o mesmo dinheiro em duas carteiras."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Criar dinheiro ao trocar de banca."
+                          "label": "Tirar as etiquetas para resolver a falta."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
+                          "label": "Pagar a compra necessária e adiar a outra."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Obrigar a outra banca a aceitar o objeto."
+                          "label": "Pagar a compra menos importante e esquecer a necessária."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
+                          "label": "Somar ao dinheiro um crédito que ninguém combinou."
                         },
                         {
                           "id": "blank",
@@ -287,13 +287,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
+                      "explanation": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-2": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-3": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-4": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-5": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
+                        "opcao-1": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-2": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-3": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-4": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-5": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -303,10 +303,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -317,7 +317,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+                    "prompt": "O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -366,10 +366,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -380,30 +380,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tinha 56 reais. Pagou 18 reais por papel e 13 reais por tinta. Quanto sobrou?",
+                    "prompt": "O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 31,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 25,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 43,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 38,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 51,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 31,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 25,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 56,00"
+                          "label": "R$ 69,00"
                         },
                         {
                           "id": "blank",
@@ -413,13 +413,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Os dois pagamentos somam 31. Sobram 25 reais.",
+                      "explanation": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-2": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-3": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-4": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-5": "Os dois pagamentos somam 31. Sobram 25 reais.",
+                        "opcao-1": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-2": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-3": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-4": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-5": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -429,10 +429,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -443,7 +443,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha precisa de 4 cadernos iguais. O pacote com essa quantidade sai por 30 reais. Um caderno avulso custa 9 reais. Quanto o pacote economiza?",
+                    "prompt": "Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -454,19 +454,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 30,00"
+                          "label": "R$ 32,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 5,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 6,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 4,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 1,00"
+                          "label": "R$ 2,00"
                         },
                         {
                           "id": "blank",
@@ -476,13 +476,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
+                      "explanation": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-2": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-3": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-4": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-5": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
+                        "opcao-1": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-2": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-3": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-4": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-5": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -492,10 +492,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -506,30 +506,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um jogo custa 36 reais. No caixa, o preço baixa 7 reais. Quanto se paga?",
+                    "prompt": "Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 7,00"
+                          "label": "R$ 14,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 29,00"
+                          "label": "R$ 21,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 43,00"
+                          "label": "R$ 29,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 28,00"
+                          "label": "R$ 43,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 36,00"
+                          "label": "R$ 7,00"
                         },
                         {
                           "id": "blank",
@@ -539,13 +539,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O desconto sai do preço: 36 menos 7.",
+                      "explanation": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-2": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-3": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-4": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-5": "O desconto sai do preço: 36 menos 7.",
+                        "opcao-1": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-2": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-3": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-4": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-5": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -555,10 +555,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-5:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -569,30 +569,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "prompt": "Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Mandar só metade do código."
+                          "label": "Dizer a senha e pedir que ele esqueça."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Abrir o link para ver se aparece um logotipo."
+                          "label": "Mostrar uma foto do cartão e da senha."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Responder com o código, mas sem o nome."
+                          "label": "Escrever a senha no chat da turma."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Enviar o código e depois apagar a mensagem."
+                          "label": "Deixar a conta aberta para ele usar depois."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                          "label": "Chamar um adulto de confiança e manter a senha em segredo."
                         },
                         {
                           "id": "blank",
@@ -602,13 +602,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                      "explanation": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-2": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-3": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-4": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-5": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                        "opcao-1": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-2": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-3": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-4": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-5": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -618,10 +618,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -632,30 +632,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha quer juntar 63 reais e já tem 27. Vai guardar 9 reais por semana, sem rendimento. Quantas semanas faltam?",
+                    "prompt": "A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "4 semanas"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "3 semanas"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "7 semanas"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "5 semanas"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "2 semanas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4 semanas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "3 semanas"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "27 semanas"
+                          "label": "7 semanas"
                         },
                         {
                           "id": "blank",
@@ -665,13 +665,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Faltam 36 reais. Divida esse valor por 9.",
+                      "explanation": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-2": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-3": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-4": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-5": "Faltam 36 reais. Divida esse valor por 9.",
+                        "opcao-1": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-2": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-3": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-4": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-5": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -681,10 +681,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-7:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -695,7 +695,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tem 56 reais. Quer separar 18 para um compromisso e gastar 31 em materiais. Quanto sobra ao fazer as duas coisas?",
+                    "prompt": "Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -706,11 +706,11 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 0,00"
+                          "label": "R$ 18,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 8,00"
+                          "label": "R$ 25,00"
                         },
                         {
                           "id": "opcao-4",
@@ -718,7 +718,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 13,00"
+                          "label": "R$ 31,00"
                         },
                         {
                           "id": "blank",
@@ -728,13 +728,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
+                      "explanation": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-2": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-3": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-4": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-5": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
+                        "opcao-1": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-2": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-3": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-4": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-5": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -744,10 +744,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-8:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -758,30 +758,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem comprou o título."
+                          "label": "Nos dois, porque valem em reais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "No título público federal."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As outras pessoas da turma."
+                          "label": "Só no papel com o prazo mais longo."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de preços."
+                          "label": "Em nenhum, porque os dois podem aparecer no banco."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "No CDB."
                         },
                         {
                           "id": "blank",
@@ -791,13 +791,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                      "explanation": "O governo federal emite o título público federal. O banco emite o CDB.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-2": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-3": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-4": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-5": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                        "opcao-1": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-2": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-3": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-4": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-5": "O governo federal emite o título público federal. O banco emite o CDB.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -807,10 +807,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-9:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -821,30 +821,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "Basta pedir na quinta para receber antes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O Tesouro Nacional."
+                          "label": "O valor dobra para cobrir a espera."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice de inflação."
+                          "label": "O prazo começa a valer só depois de quinta."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O Banco A."
+                          "label": "Esse dinheiro fica disponível tarde demais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Quem fez a aplicação."
+                          "label": "O dinheiro fica disponível assim que a turma faz planos."
                         },
                         {
                           "id": "blank",
@@ -854,13 +854,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "A turma precisa pagar antes do dia permitido para a retirada.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-2": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-3": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-4": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-5": "A turma precisa pagar antes do dia permitido para a retirada.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -870,10 +870,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-10:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -884,30 +884,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Em que dia as fichas poderão ser retiradas."
+                          "label": "A primeira, com duas moedas a mais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cor do cartão."
+                          "label": "A segunda, com duas moedas a mais."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Qual é a banca mais visitada."
+                          "label": "A primeira, com oito a mais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "A segunda, com quatro a mais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "As duas entregam dez."
                         },
                         {
                           "id": "blank",
@@ -917,13 +917,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Saber quanto pode entrar não diz quando será possível retirar.",
+                      "explanation": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-2": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-3": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-4": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-5": "Saber quanto pode entrar não diz quando será possível retirar.",
+                        "opcao-1": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-2": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-3": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-4": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-5": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -933,10 +933,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -947,30 +947,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Decidir pelo número de curtidas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "Mandar o anúncio a todos os colegas."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Aceitar se o nome parecer conhecido."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Pagar pouco para testar a promessa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento."
                         },
                         {
                           "id": "blank",
@@ -980,13 +980,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-2": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-3": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-4": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-5": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -996,10 +996,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-12:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1010,30 +1010,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "Oito moedas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Nenhuma moeda."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "Cinco moedas."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Três moedas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Uma moeda."
                         },
                         {
                           "id": "blank",
@@ -1043,13 +1043,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-2": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-3": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-4": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-5": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1059,10 +1059,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-13:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1073,30 +1073,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "Fica igual ao preço de um produto da loja."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                          "label": "Passa a valer sempre o dobro."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Aumenta toda vez que se perde um cliente."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma promessa de receber o mesmo valor todo mês."
+                          "label": "A loja tem de devolver o preço inicial."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Uma pequena participação na empresa."
+                          "label": "Pode cair se as pessoas esperarem vendas menores."
                         },
                         {
                           "id": "blank",
@@ -1106,13 +1106,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                      "explanation": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-2": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-3": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-4": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-5": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                        "opcao-1": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-2": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-3": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-4": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-5": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1122,10 +1122,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-14:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1136,30 +1136,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
+                          "label": "Uma ação que cai sai da cesta na hora."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "O índice mostra quanto cada loja vendeu."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
+                          "label": "Outras ações da cesta podem ter subido o bastante."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "O índice mede só a ação que caiu."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária."
+                          "label": "Todas as ações precisam mudar do mesmo jeito."
                         },
                         {
                           "id": "blank",
@@ -1169,13 +1169,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                      "explanation": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-2": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-3": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-4": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-5": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                        "opcao-1": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-2": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-3": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-4": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-5": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1185,10 +1185,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-15:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q15"
                 }
               }
             ]
@@ -1223,30 +1223,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?",
+                    "prompt": "Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pegar o que precisa sem combinar o pagamento."
+                          "label": "Contar o mesmo dinheiro em duas carteiras."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Criar dinheiro ao trocar de banca."
+                          "label": "Tirar as etiquetas para resolver a falta."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
+                          "label": "Pagar a compra necessária e adiar a outra."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Obrigar a outra banca a aceitar o objeto."
+                          "label": "Pagar a compra menos importante e esquecer a necessária."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
+                          "label": "Somar ao dinheiro um crédito que ninguém combinou."
                         },
                         {
                           "id": "blank",
@@ -1256,13 +1256,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
+                      "explanation": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-2": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-3": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-4": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
-                        "opcao-5": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
+                        "opcao-1": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-2": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-3": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-4": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+                        "opcao-5": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1272,10 +1272,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1286,7 +1286,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+                    "prompt": "O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1335,10 +1335,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1349,30 +1349,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tinha 56 reais. Pagou 18 reais por papel e 13 reais por tinta. Quanto sobrou?",
+                    "prompt": "O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 31,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 25,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 43,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 38,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 51,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 31,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 25,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 56,00"
+                          "label": "R$ 69,00"
                         },
                         {
                           "id": "blank",
@@ -1382,13 +1382,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Os dois pagamentos somam 31. Sobram 25 reais.",
+                      "explanation": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-2": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-3": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-4": "Os dois pagamentos somam 31. Sobram 25 reais.",
-                        "opcao-5": "Os dois pagamentos somam 31. Sobram 25 reais.",
+                        "opcao-1": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-2": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-3": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-4": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+                        "opcao-5": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1398,10 +1398,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1412,7 +1412,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha precisa de 4 cadernos iguais. O pacote com essa quantidade sai por 30 reais. Um caderno avulso custa 9 reais. Quanto o pacote economiza?",
+                    "prompt": "Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1423,19 +1423,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 30,00"
+                          "label": "R$ 32,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 5,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 6,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 4,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 1,00"
+                          "label": "R$ 2,00"
                         },
                         {
                           "id": "blank",
@@ -1445,13 +1445,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
+                      "explanation": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-2": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-3": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-4": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
-                        "opcao-5": "Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.",
+                        "opcao-1": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-2": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-3": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-4": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+                        "opcao-5": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1461,10 +1461,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1475,30 +1475,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um jogo custa 36 reais. No caixa, o preço baixa 7 reais. Quanto se paga?",
+                    "prompt": "Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 7,00"
+                          "label": "R$ 14,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 29,00"
+                          "label": "R$ 21,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 43,00"
+                          "label": "R$ 29,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 28,00"
+                          "label": "R$ 43,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 36,00"
+                          "label": "R$ 7,00"
                         },
                         {
                           "id": "blank",
@@ -1508,13 +1508,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O desconto sai do preço: 36 menos 7.",
+                      "explanation": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-2": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-3": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-4": "O desconto sai do preço: 36 menos 7.",
-                        "opcao-5": "O desconto sai do preço: 36 menos 7.",
+                        "opcao-1": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-2": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-3": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-4": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+                        "opcao-5": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1524,10 +1524,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-5:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -1538,30 +1538,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "prompt": "Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Mandar só metade do código."
+                          "label": "Dizer a senha e pedir que ele esqueça."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Abrir o link para ver se aparece um logotipo."
+                          "label": "Mostrar uma foto do cartão e da senha."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Responder com o código, mas sem o nome."
+                          "label": "Escrever a senha no chat da turma."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Enviar o código e depois apagar a mensagem."
+                          "label": "Deixar a conta aberta para ele usar depois."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                          "label": "Chamar um adulto de confiança e manter a senha em segredo."
                         },
                         {
                           "id": "blank",
@@ -1571,13 +1571,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                      "explanation": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-2": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-3": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-4": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-5": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                        "opcao-1": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-2": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-3": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-4": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+                        "opcao-5": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1587,10 +1587,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -1601,30 +1601,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha quer juntar 63 reais e já tem 27. Vai guardar 9 reais por semana, sem rendimento. Quantas semanas faltam?",
+                    "prompt": "A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "4 semanas"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "3 semanas"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "7 semanas"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "5 semanas"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "2 semanas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4 semanas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "3 semanas"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "27 semanas"
+                          "label": "7 semanas"
                         },
                         {
                           "id": "blank",
@@ -1634,13 +1634,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Faltam 36 reais. Divida esse valor por 9.",
+                      "explanation": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-2": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-3": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-4": "Faltam 36 reais. Divida esse valor por 9.",
-                        "opcao-5": "Faltam 36 reais. Divida esse valor por 9.",
+                        "opcao-1": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-2": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-3": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-4": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+                        "opcao-5": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1650,10 +1650,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-7:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -1664,7 +1664,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tem 56 reais. Quer separar 18 para um compromisso e gastar 31 em materiais. Quanto sobra ao fazer as duas coisas?",
+                    "prompt": "Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1675,11 +1675,11 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 0,00"
+                          "label": "R$ 18,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 8,00"
+                          "label": "R$ 25,00"
                         },
                         {
                           "id": "opcao-4",
@@ -1687,7 +1687,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 13,00"
+                          "label": "R$ 31,00"
                         },
                         {
                           "id": "blank",
@@ -1697,13 +1697,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
+                      "explanation": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-2": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-3": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-4": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
-                        "opcao-5": "As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.",
+                        "opcao-1": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-2": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-3": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-4": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+                        "opcao-5": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1713,10 +1713,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-8:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -1727,30 +1727,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem comprou o título."
+                          "label": "Nos dois, porque valem em reais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "No título público federal."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As outras pessoas da turma."
+                          "label": "Só no papel com o prazo mais longo."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de preços."
+                          "label": "Em nenhum, porque os dois podem aparecer no banco."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "No CDB."
                         },
                         {
                           "id": "blank",
@@ -1760,13 +1760,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                      "explanation": "O governo federal emite o título público federal. O banco emite o CDB.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-2": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-3": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-4": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
-                        "opcao-5": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
+                        "opcao-1": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-2": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-3": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-4": "O governo federal emite o título público federal. O banco emite o CDB.",
+                        "opcao-5": "O governo federal emite o título público federal. O banco emite o CDB.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1776,10 +1776,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-9:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -1790,30 +1790,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "Basta pedir na quinta para receber antes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O Tesouro Nacional."
+                          "label": "O valor dobra para cobrir a espera."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice de inflação."
+                          "label": "O prazo começa a valer só depois de quinta."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O Banco A."
+                          "label": "Esse dinheiro fica disponível tarde demais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Quem fez a aplicação."
+                          "label": "O dinheiro fica disponível assim que a turma faz planos."
                         },
                         {
                           "id": "blank",
@@ -1823,13 +1823,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "A turma precisa pagar antes do dia permitido para a retirada.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-2": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-3": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-4": "A turma precisa pagar antes do dia permitido para a retirada.",
+                        "opcao-5": "A turma precisa pagar antes do dia permitido para a retirada.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1839,10 +1839,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-10:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -1853,30 +1853,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Em que dia as fichas poderão ser retiradas."
+                          "label": "A primeira, com duas moedas a mais."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cor do cartão."
+                          "label": "A segunda, com duas moedas a mais."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Qual é a banca mais visitada."
+                          "label": "A primeira, com oito a mais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "A segunda, com quatro a mais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "As duas entregam dez."
                         },
                         {
                           "id": "blank",
@@ -1886,13 +1886,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Saber quanto pode entrar não diz quando será possível retirar.",
+                      "explanation": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-2": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-3": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-4": "Saber quanto pode entrar não diz quando será possível retirar.",
-                        "opcao-5": "Saber quanto pode entrar não diz quando será possível retirar.",
+                        "opcao-1": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-2": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-3": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-4": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+                        "opcao-5": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1902,10 +1902,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -1916,30 +1916,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Decidir pelo número de curtidas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "Mandar o anúncio a todos os colegas."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Aceitar se o nome parecer conhecido."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Pagar pouco para testar a promessa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento."
                         },
                         {
                           "id": "blank",
@@ -1949,13 +1949,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-2": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-3": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-4": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+                        "opcao-5": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1965,10 +1965,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-12:peso-4",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1979,30 +1979,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "Oito moedas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Nenhuma moeda."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "Cinco moedas."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Três moedas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Uma moeda."
                         },
                         {
                           "id": "blank",
@@ -2012,13 +2012,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-2": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-3": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-4": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+                        "opcao-5": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2028,10 +2028,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-13:peso-5",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2042,30 +2042,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "Fica igual ao preço de um produto da loja."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                          "label": "Passa a valer sempre o dobro."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Aumenta toda vez que se perde um cliente."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma promessa de receber o mesmo valor todo mês."
+                          "label": "A loja tem de devolver o preço inicial."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Uma pequena participação na empresa."
+                          "label": "Pode cair se as pessoas esperarem vendas menores."
                         },
                         {
                           "id": "blank",
@@ -2075,13 +2075,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                      "explanation": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-2": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-3": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-4": "A ação é uma participação. Seu valor e seus resultados podem variar.",
-                        "opcao-5": "A ação é uma participação. Seu valor e seus resultados podem variar.",
+                        "opcao-1": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-2": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-3": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-4": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+                        "opcao-5": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2091,10 +2091,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-14:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2105,30 +2105,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No projeto da estante da turma. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
+                          "label": "Uma ação que cai sai da cesta na hora."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "O índice mostra quanto cada loja vendeu."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
+                          "label": "Outras ações da cesta podem ter subido o bastante."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "O índice mede só a ação que caiu."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária."
+                          "label": "Todas as ações precisam mudar do mesmo jeito."
                         },
                         {
                           "id": "blank",
@@ -2138,13 +2138,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                      "explanation": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-2": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-3": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-4": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
-                        "opcao-5": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
+                        "opcao-1": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-2": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-3": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-4": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+                        "opcao-5": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2154,10 +2154,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v2-15:peso-3",
+                  "problemFamilyKey": "simulado-construtor:educacao-financeira:avaliacao-reservada-construtor-v3-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-construtor-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-construtor-simulado-autoral-v3-q15"
                 }
               }
             ]

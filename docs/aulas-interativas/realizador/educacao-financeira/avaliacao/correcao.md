@@ -10,39 +10,39 @@ Separar dinheiro recebido de valores esperados ajuda a ajustar compromissos quan
 
 ## Questão 2 • D
 
-A entrada registrada no extrato da sua conta.
+Como valor a receber, separado do saldo disponível.
 
-Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.
+A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.
 
 ## Questão 3 • B
 
-R$ 685,00
+R$ 570,00
 
-O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.
+Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.
 
 ## Questão 4 • E
 
-R$ 168,00
+5%
 
-Multiplique cada parcela de R$ 28,00 por 6.
+O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.
 
 ## Questão 5 • C
 
-25%
+20%
 
-A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.
+A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.
 
 ## Questão 6 • E
 
-R$ 1.200,00
+R$ 896,00
 
-Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.
+Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.
 
 ## Questão 7 • A
 
-R$ 1.250,00
+R$ 124,00
 
-Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.
+Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.
 
 ## Questão 8 • C
 
@@ -64,9 +64,9 @@ Divida R$ 1.000,00 pelo fator correspondente a 100% + 25%.
 
 ## Questão 11 • C
 
-O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+No menor saldo aplicado.
 
-O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.
+Dividir a mesma tarifa por uma base menor resulta em um percentual maior.
 
 ## Questão 12 • C
 
@@ -76,48 +76,48 @@ O recurso precisa estar disponível quando a despesa vence. A data de resgate é
 
 ## Questão 13 • B
 
-A dificuldade dessa empresa para honrar seus compromissos.
+Uma crise na empresa que reduza empregos e o valor das ações.
 
-Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.
+Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.
 
 ## Questão 14 • A
 
-Os limites e critérios aplicáveis ao conjunto do conglomerado.
+Os créditos do mesmo emissor continuam somados para esse limite.
 
-A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.
+O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.
 
 ## Questão 15 • A
 
-O preço de venda naquele dia e os custos da operação.
+Cai para oferecer ao novo comprador uma taxa maior.
 
-O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.
+Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.
 
 ## Questão 16 • D
 
-As datas das despesas e das entradas previstas, mês a mês.
+Uma falta de caixa antes da entrada do dia 20.
 
-Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.
+O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.
 
 ## Questão 17 • E
 
-O valor recebido após descontar as taxas e os impostos aplicáveis.
+R$ 240,00
 
-O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.
+Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.
 
 ## Questão 18 • E
 
-Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+Uma perda de R$ 60.
 
-O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.
+O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.
 
 ## Questão 19 • D
 
-Precisa conferir as ações da carteira, pois o índice mede outra composição.
+5%
 
-A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.
+A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.
 
 ## Questão 20 • B
 
-O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+Ganho de R$ 1.
 
-O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.
+A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.

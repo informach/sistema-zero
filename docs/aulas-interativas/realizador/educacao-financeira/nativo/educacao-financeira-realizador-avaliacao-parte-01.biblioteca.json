@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-realizador-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-realizador-avaliacao",
     "title": "Educação financeira • realizador • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-realizador-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -296,7 +296,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
+                    "prompt": "Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -327,9 +327,7 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês."
-                        ],
+                        "know": ["Recebimentos de um trabalho autônomo variam a cada mês."],
                         "asks": "Que prática ajuda a evitar comprometer uma renda que talvez não entre?"
                       }
                     },
@@ -351,10 +349,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -365,30 +363,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+                    "prompt": "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias. Como registrar o valor no controle de caixa de hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor digitado pelo comprador no aplicativo dele."
+                          "label": "Como limite de crédito sem juros."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do banco escrito no comprovante."
+                          "label": "Como desconto sobre os impostos já pagos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O limite de crédito disponível para você."
+                          "label": "Como despesa fixa do mês."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A entrada registrada no extrato da sua conta."
+                          "label": "Como valor a receber, separado do saldo disponível."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A imagem do comprovante, mesmo sem entrada registrada."
+                          "label": "Como dinheiro já recebido e pronto para gastar."
                         },
                         {
                           "id": "blank",
@@ -397,20 +395,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente."
+                          "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias."
                         ],
-                        "asks": "O que confirma que o dinheiro está disponível?"
+                        "asks": "Como registrar o valor no controle de caixa de hoje?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+                      "explanation": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-2": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-3": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-4": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-5": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+                        "opcao-1": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-2": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-3": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-4": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-5": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -420,10 +418,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -434,30 +432,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
+                    "prompt": "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 115,00"
+                          "label": "R$ 230,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 685,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 915,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 570,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "R$ 800,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 685,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 115,00"
                         },
                         {
                           "id": "blank",
@@ -466,20 +464,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora."
+                          "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa."
                         ],
-                        "asks": "Quanto ainda está em caixa antes dos próximos pagamentos?"
+                        "asks": "Quanto está livre para novas despesas?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
+                      "explanation": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-2": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-3": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-4": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-5": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
+                        "opcao-1": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-2": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-3": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-4": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-5": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -489,10 +487,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -503,30 +501,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
+                    "prompt": "Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 28,00"
+                          "label": "6%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 162,00"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 166,00"
+                          "label": "28%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 160,00"
+                          "label": "8%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 168,00"
+                          "label": "5%"
                         },
                         {
                           "id": "blank",
@@ -534,21 +532,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas."
-                        ],
-                        "asks": "Quanto custa a oferta parcelada no total?"
+                        "know": ["Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28."],
+                        "asks": "Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Multiplique cada parcela de R$ 28,00 por 6.",
+                      "explanation": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-2": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-3": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-4": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-5": "Multiplique cada parcela de R$ 28,00 por 6.",
+                        "opcao-1": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-2": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-3": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-4": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-5": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -558,10 +554,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -572,30 +568,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais. Qual foi o aumento percentual dessa cesta?",
+                    "prompt": "Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "24%"
+                          "label": "16%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "12,5%"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "25%"
                         },
                         {
+                          "id": "opcao-3",
+                          "label": "20%"
+                        },
+                        {
                           "id": "opcao-4",
-                          "label": "30%"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "50%"
+                          "label": "40%"
                         },
                         {
                           "id": "blank",
@@ -603,21 +599,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais."
-                        ],
-                        "asks": "Qual foi o aumento percentual dessa cesta?"
+                        "know": ["Uma mensalidade subiu de R$ 160 para R$ 200."],
+                        "asks": "Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
+                      "explanation": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-2": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-3": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-4": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-5": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
+                        "opcao-1": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-2": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-3": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-4": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-5": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -627,10 +621,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -641,30 +635,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos. Qual é só o total de juros?",
+                    "prompt": "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 200,00"
+                          "label": "R$ 96,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 2.000,00"
+                          "label": "R$ 880,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 1.000,00"
+                          "label": "R$ 960,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 0,00"
+                          "label": "R$ 816,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 896,00"
                         },
                         {
                           "id": "blank",
@@ -673,20 +667,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos."
+                          "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses."
                         ],
-                        "asks": "Qual é só o total de juros?"
+                        "asks": "Quanto se paga ao final, somando principal e juros, sem outras cobranças?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
+                      "explanation": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-2": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-3": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-4": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-5": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
+                        "opcao-1": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-2": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-3": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-4": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-5": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -696,10 +690,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -710,30 +704,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
+                    "prompt": "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 1.250,00"
+                          "label": "R$ 124,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 800,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 1.000,00"
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 40,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 1.450,00"
+                          "label": "R$ 924,00"
                         },
                         {
                           "id": "blank",
@@ -742,20 +736,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada."
+                          "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos."
                         ],
-                        "asks": "Qual é o saldo após duas rodadas?"
+                        "asks": "Qual foi o ganho total em reais?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
+                      "explanation": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
+                        "opcao-1": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-2": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-3": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-4": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-5": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -765,10 +759,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -834,10 +828,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -903,10 +897,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -917,7 +911,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período. Qual é seu valor presente?",
+                    "prompt": "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -949,9 +943,9 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período."
+                          "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos."
                         ],
-                        "asks": "Qual é seu valor presente?"
+                        "asks": "Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?"
                       }
                     },
                     "solution": {
@@ -972,10 +966,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -986,30 +980,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
+                    "prompt": "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal. Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o maior percentual destacado."
+                          "label": "No maior saldo aplicado."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
+                          "label": "Só no saldo de prazo maior que um ano."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
+                          "label": "No menor saldo aplicado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa com o custo somado ao rendimento."
+                          "label": "Só no saldo que superar o CDI."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Somente a duração em meses."
+                          "label": "Nos dois na mesma proporção."
                         },
                         {
                           "id": "blank",
@@ -1018,20 +1012,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa."
+                          "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal."
                         ],
-                        "asks": "O que comparar?"
+                        "asks": "Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                      "explanation": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-2": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-3": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-4": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-5": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-1": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-2": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-3": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-4": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-5": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1041,10 +1035,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -1055,7 +1049,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
+                    "prompt": "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1087,7 +1081,7 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses."
+                          "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses."
                         ],
                         "asks": "Qual informação é decisiva antes de considerar retorno?"
                       }
@@ -1110,10 +1104,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1124,30 +1118,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
+                    "prompt": "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa. Qual cenário afeta as duas fontes ao mesmo tempo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O risco desaparece porque os nomes são diferentes."
+                          "label": "Uma troca de banco para receber o salário."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A dificuldade dessa empresa para honrar seus compromissos."
+                          "label": "Uma crise na empresa que reduza empregos e o valor das ações."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O único risco é perder o acesso ao celular."
+                          "label": "A atualização do aplicativo da corretora."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
+                          "label": "Uma mudança na data de emissão do extrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O risco depende apenas da tela usada para comprar."
+                          "label": "O desdobramento das ações sem mudança de valor total."
                         },
                         {
                           "id": "blank",
@@ -1156,20 +1150,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes."
+                          "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa."
                         ],
-                        "asks": "Qual risco pode continuar concentrado?"
+                        "asks": "Qual cenário afeta as duas fontes ao mesmo tempo?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                      "explanation": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-2": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-3": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-4": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-5": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-1": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-2": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-3": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-4": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-5": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1179,10 +1173,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1193,30 +1187,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
+                    "prompt": "Um CDB do mesmo emissor foi comprado por duas corretoras. Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                          "label": "Os créditos do mesmo emissor continuam somados para esse limite."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
+                          "label": "A segunda corretora cria um segundo limite para o emissor."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Se há ações do grupo na bolsa."
+                          "label": "Toda a cobertura é perdida por haver duas compras."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A quantidade de aplicativos que oferecem os CDBs."
+                          "label": "O limite passa a ser definido pelo prazo dos títulos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só o percentual do CDI."
+                          "label": "Apenas a compra de maior valor é considerada."
                         },
                         {
                           "id": "blank",
@@ -1224,21 +1218,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles."
-                        ],
-                        "asks": "Que regra precisa conferir antes de contar com a garantia ordinária do FGC?"
+                        "know": ["Um CDB do mesmo emissor foi comprado por duas corretoras."],
+                        "asks": "Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                      "explanation": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-2": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-3": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-4": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-5": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-1": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-2": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-3": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-4": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-5": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1248,10 +1240,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1262,30 +1254,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
+                    "prompt": "Um título prefixado paga um único valor fixo daqui a três anos. Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O preço de venda naquele dia e os custos da operação."
+                          "label": "Cai para oferecer ao novo comprador uma taxa maior."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa da compra como se ainda fosse o preço de saída."
+                          "label": "Fica igual ao valor a receber no vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Só o valor prometido para o vencimento."
+                          "label": "Sobe na mesma proporção da taxa."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A nota de crédito como se fixasse qualquer preço de venda."
+                          "label": "Passa a acompanhar diariamente a inflação."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só o dinheiro originalmente aplicado."
+                          "label": "Dobra porque o prazo é superior a um ano."
                         },
                         {
                           "id": "blank",
@@ -1293,21 +1285,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego."
-                        ],
-                        "asks": "O que deve verificar?"
+                        "know": ["Um título prefixado paga um único valor fixo daqui a três anos."],
+                        "asks": "Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                      "explanation": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-2": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-3": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-4": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-5": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-1": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-2": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-3": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-4": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-5": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1317,10 +1307,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -1331,30 +1321,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
+                    "prompt": "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero. O que o fluxo por data revela?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A palavra “educação” no nome do produto."
+                          "label": "Um crédito já disponível no dia 5."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A soma de todas as entradas, sem considerar as datas."
+                          "label": "Um saldo positivo em todos os dias do mês."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O total das mensalidades dividido pelo número de investimentos."
+                          "label": "Uma perda anual inevitável."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                          "label": "Uma falta de caixa antes da entrada do dia 20."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
+                          "label": "Uma redução automática do aluguel."
                         },
                         {
                           "id": "blank",
@@ -1363,20 +1353,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos."
+                          "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero."
                         ],
-                        "asks": "O que deve ser comparado antes de contratar?"
+                        "asks": "O que o fluxo por data revela?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                      "explanation": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-2": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-3": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-4": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-5": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-1": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-2": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-3": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-4": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-5": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1386,10 +1376,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -1400,30 +1390,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
+                    "prompt": "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento. Quanto desse ganho ficou com a pessoa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor maior que aparece no anúncio."
+                          "label": "R$ 360,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor do imposto somado ao retorno bruto."
+                          "label": "R$ 300,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O rendimento antes de qualquer desconto."
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A quantidade de cobranças, sem olhar os valores."
+                          "label": "R$ 280,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                          "label": "R$ 240,00"
                         },
                         {
                           "id": "blank",
@@ -1432,20 +1422,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto."
+                          "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento."
                         ],
-                        "asks": "Qual comparação informa quanto se poderá gastar?"
+                        "asks": "Quanto desse ganho ficou com a pessoa?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                      "explanation": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-1": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-2": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-3": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-4": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-5": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1455,10 +1445,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -1469,30 +1459,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+                    "prompt": "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000. Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A venda muda quem emitiu o título."
+                          "label": "Um ganho de R$ 940."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma venda antecipada garante o valor previsto para o vencimento."
+                          "label": "Uma perda de R$ 940."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
+                          "label": "Resultado zero por ser renda fixa."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O prazo contratado deixa de existir para todos."
+                          "label": "Um ganho de R$ 60."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
+                          "label": "Uma perda de R$ 60."
                         },
                         {
                           "id": "blank",
@@ -1501,20 +1491,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável."
+                          "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000."
                         ],
-                        "asks": "Qual é um risco dessa venda?"
+                        "asks": "Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+                      "explanation": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-2": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-3": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-4": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-5": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+                        "opcao-1": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-2": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-3": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-4": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-5": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1524,10 +1514,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -1538,30 +1528,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
+                    "prompt": "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual. Sem outros movimentos, quanto a carteira perde em percentual?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A carteira necessariamente subiu o mesmo percentual."
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Toda ação brasileira subiu naquele período."
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice pagará a diferença se alguma ação cair."
+                          "label": "50%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
+                          "label": "5%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "As ações passaram a ter retorno fixo."
+                          "label": "0%"
                         },
                         {
                           "id": "blank",
@@ -1570,20 +1560,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice."
+                          "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual."
                         ],
-                        "asks": "O que pode concluir sobre a própria carteira?"
+                        "asks": "Sem outros movimentos, quanto a carteira perde em percentual?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                      "explanation": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-2": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-3": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-4": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-5": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-1": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-2": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-3": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-4": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-5": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1593,10 +1583,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -1607,30 +1597,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
+                    "prompt": "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado total por ação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o preço da ação no dia da compra."
+                          "label": "Perda de R$ 5."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
+                          "label": "Ganho de R$ 1."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Só a distribuição, pois ela compensa qualquer queda."
+                          "label": "Perda de R$ 2."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
+                          "label": "Ganho de R$ 3."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A alta de um índice que não contém a ação."
+                          "label": "Resultado zero."
                         },
                         {
                           "id": "blank",
@@ -1639,20 +1629,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu."
+                          "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos."
                         ],
-                        "asks": "O que deve entrar no cálculo do resultado de quem a vendeu?"
+                        "asks": "Sem custos ou impostos, qual foi o resultado total por ação?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                      "explanation": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-2": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-3": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-4": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-5": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-1": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-2": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-3": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-4": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-5": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1662,10 +1652,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q20"
                 }
               }
             ]
@@ -1700,7 +1690,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
+                    "prompt": "Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1731,9 +1721,7 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês."
-                        ],
+                        "know": ["Recebimentos de um trabalho autônomo variam a cada mês."],
                         "asks": "Que prática ajuda a evitar comprometer uma renda que talvez não entre?"
                       }
                     },
@@ -1755,10 +1743,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1769,30 +1757,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+                    "prompt": "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias. Como registrar o valor no controle de caixa de hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor digitado pelo comprador no aplicativo dele."
+                          "label": "Como limite de crédito sem juros."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do banco escrito no comprovante."
+                          "label": "Como desconto sobre os impostos já pagos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O limite de crédito disponível para você."
+                          "label": "Como despesa fixa do mês."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A entrada registrada no extrato da sua conta."
+                          "label": "Como valor a receber, separado do saldo disponível."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A imagem do comprovante, mesmo sem entrada registrada."
+                          "label": "Como dinheiro já recebido e pronto para gastar."
                         },
                         {
                           "id": "blank",
@@ -1801,20 +1789,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente."
+                          "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias."
                         ],
-                        "asks": "O que confirma que o dinheiro está disponível?"
+                        "asks": "Como registrar o valor no controle de caixa de hoje?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+                      "explanation": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-2": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-3": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-4": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
-                        "opcao-5": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+                        "opcao-1": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-2": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-3": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-4": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+                        "opcao-5": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1824,10 +1812,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1838,30 +1826,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
+                    "prompt": "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 115,00"
+                          "label": "R$ 230,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 685,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 915,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 570,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "R$ 800,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 685,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 115,00"
                         },
                         {
                           "id": "blank",
@@ -1870,20 +1858,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora."
+                          "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa."
                         ],
-                        "asks": "Quanto ainda está em caixa antes dos próximos pagamentos?"
+                        "asks": "Quanto está livre para novas despesas?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
+                      "explanation": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-2": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-3": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-4": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
-                        "opcao-5": "O caixa só registra o que já saiu: R$ 800,00 menos R$ 115,00.",
+                        "opcao-1": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-2": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-3": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-4": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+                        "opcao-5": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1893,10 +1881,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1907,30 +1895,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
+                    "prompt": "Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 28,00"
+                          "label": "6%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 162,00"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 166,00"
+                          "label": "28%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 160,00"
+                          "label": "8%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 168,00"
+                          "label": "5%"
                         },
                         {
                           "id": "blank",
@@ -1938,21 +1926,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas."
-                        ],
-                        "asks": "Quanto custa a oferta parcelada no total?"
+                        "know": ["Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28."],
+                        "asks": "Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Multiplique cada parcela de R$ 28,00 por 6.",
+                      "explanation": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-2": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-3": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-4": "Multiplique cada parcela de R$ 28,00 por 6.",
-                        "opcao-5": "Multiplique cada parcela de R$ 28,00 por 6.",
+                        "opcao-1": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-2": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-3": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-4": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+                        "opcao-5": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1962,10 +1948,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1976,30 +1962,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais. Qual foi o aumento percentual dessa cesta?",
+                    "prompt": "Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "24%"
+                          "label": "16%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "12,5%"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "25%"
                         },
                         {
+                          "id": "opcao-3",
+                          "label": "20%"
+                        },
+                        {
                           "id": "opcao-4",
-                          "label": "30%"
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "50%"
+                          "label": "40%"
                         },
                         {
                           "id": "blank",
@@ -2007,21 +1993,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais."
-                        ],
-                        "asks": "Qual foi o aumento percentual dessa cesta?"
+                        "know": ["Uma mensalidade subiu de R$ 160 para R$ 200."],
+                        "asks": "Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
+                      "explanation": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-2": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-3": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-4": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
-                        "opcao-5": "A diferença é 40 reais. Compare a diferença com o preço inicial, de 160 reais.",
+                        "opcao-1": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-2": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-3": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-4": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+                        "opcao-5": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2031,10 +2015,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -2045,30 +2029,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos. Qual é só o total de juros?",
+                    "prompt": "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 200,00"
+                          "label": "R$ 96,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 2.000,00"
+                          "label": "R$ 880,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 1.000,00"
+                          "label": "R$ 960,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 0,00"
+                          "label": "R$ 816,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 896,00"
                         },
                         {
                           "id": "blank",
@@ -2077,20 +2061,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos."
+                          "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses."
                         ],
-                        "asks": "Qual é só o total de juros?"
+                        "asks": "Quanto se paga ao final, somando principal e juros, sem outras cobranças?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
+                      "explanation": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-2": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-3": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-4": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
-                        "opcao-5": "Cada período rende R$ 200,00 sobre o capital inicial. Multiplique por 6.",
+                        "opcao-1": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-2": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-3": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-4": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+                        "opcao-5": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2100,10 +2084,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -2114,30 +2098,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
+                    "prompt": "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 1.250,00"
+                          "label": "R$ 124,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 800,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 1.000,00"
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 40,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 1.450,00"
+                          "label": "R$ 924,00"
                         },
                         {
                           "id": "blank",
@@ -2146,20 +2130,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada."
+                          "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos."
                         ],
-                        "asks": "Qual é o saldo após duas rodadas?"
+                        "asks": "Qual foi o ganho total em reais?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
+                      "explanation": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
-                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 1.000,00. Na segunda, aplique 25% sobre esse novo saldo.",
+                        "opcao-1": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-2": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-3": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-4": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+                        "opcao-5": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2169,10 +2153,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -2238,10 +2222,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -2307,10 +2291,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -2321,7 +2305,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período. Qual é seu valor presente?",
+                    "prompt": "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2353,9 +2337,9 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período."
+                          "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos."
                         ],
-                        "asks": "Qual é seu valor presente?"
+                        "asks": "Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?"
                       }
                     },
                     "solution": {
@@ -2376,10 +2360,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -2390,30 +2374,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
+                    "prompt": "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal. Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o maior percentual destacado."
+                          "label": "No maior saldo aplicado."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
+                          "label": "Só no saldo de prazo maior que um ano."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
+                          "label": "No menor saldo aplicado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa com o custo somado ao rendimento."
+                          "label": "Só no saldo que superar o CDI."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Somente a duração em meses."
+                          "label": "Nos dois na mesma proporção."
                         },
                         {
                           "id": "blank",
@@ -2422,20 +2406,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa."
+                          "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal."
                         ],
-                        "asks": "O que comparar?"
+                        "asks": "Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                      "explanation": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-2": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-3": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-4": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
-                        "opcao-5": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-1": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-2": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-3": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-4": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+                        "opcao-5": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2445,10 +2429,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -2459,7 +2443,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
+                    "prompt": "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2491,7 +2475,7 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses."
+                          "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses."
                         ],
                         "asks": "Qual informação é decisiva antes de considerar retorno?"
                       }
@@ -2514,10 +2498,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -2528,30 +2512,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
+                    "prompt": "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa. Qual cenário afeta as duas fontes ao mesmo tempo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O risco desaparece porque os nomes são diferentes."
+                          "label": "Uma troca de banco para receber o salário."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A dificuldade dessa empresa para honrar seus compromissos."
+                          "label": "Uma crise na empresa que reduza empregos e o valor das ações."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O único risco é perder o acesso ao celular."
+                          "label": "A atualização do aplicativo da corretora."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
+                          "label": "Uma mudança na data de emissão do extrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O risco depende apenas da tela usada para comprar."
+                          "label": "O desdobramento das ações sem mudança de valor total."
                         },
                         {
                           "id": "blank",
@@ -2560,20 +2544,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes."
+                          "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa."
                         ],
-                        "asks": "Qual risco pode continuar concentrado?"
+                        "asks": "Qual cenário afeta as duas fontes ao mesmo tempo?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                      "explanation": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-2": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-3": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-4": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
-                        "opcao-5": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-1": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-2": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-3": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-4": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+                        "opcao-5": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2583,10 +2567,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2597,30 +2581,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
+                    "prompt": "Um CDB do mesmo emissor foi comprado por duas corretoras. Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                          "label": "Os créditos do mesmo emissor continuam somados para esse limite."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
+                          "label": "A segunda corretora cria um segundo limite para o emissor."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Se há ações do grupo na bolsa."
+                          "label": "Toda a cobertura é perdida por haver duas compras."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A quantidade de aplicativos que oferecem os CDBs."
+                          "label": "O limite passa a ser definido pelo prazo dos títulos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só o percentual do CDI."
+                          "label": "Apenas a compra de maior valor é considerada."
                         },
                         {
                           "id": "blank",
@@ -2628,21 +2612,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles."
-                        ],
-                        "asks": "Que regra precisa conferir antes de contar com a garantia ordinária do FGC?"
+                        "know": ["Um CDB do mesmo emissor foi comprado por duas corretoras."],
+                        "asks": "Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                      "explanation": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-2": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-3": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-4": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
-                        "opcao-5": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-1": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-2": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-3": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-4": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+                        "opcao-5": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2652,10 +2634,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2666,30 +2648,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
+                    "prompt": "Um título prefixado paga um único valor fixo daqui a três anos. Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O preço de venda naquele dia e os custos da operação."
+                          "label": "Cai para oferecer ao novo comprador uma taxa maior."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa da compra como se ainda fosse o preço de saída."
+                          "label": "Fica igual ao valor a receber no vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Só o valor prometido para o vencimento."
+                          "label": "Sobe na mesma proporção da taxa."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A nota de crédito como se fixasse qualquer preço de venda."
+                          "label": "Passa a acompanhar diariamente a inflação."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só o dinheiro originalmente aplicado."
+                          "label": "Dobra porque o prazo é superior a um ano."
                         },
                         {
                           "id": "blank",
@@ -2697,21 +2679,19 @@
                         }
                       ],
                       "readingParts": {
-                        "know": [
-                          "No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego."
-                        ],
-                        "asks": "O que deve verificar?"
+                        "know": ["Um título prefixado paga um único valor fixo daqui a três anos."],
+                        "asks": "Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                      "explanation": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-2": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-3": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-4": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
-                        "opcao-5": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-1": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-2": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-3": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-4": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+                        "opcao-5": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2721,10 +2701,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -2735,30 +2715,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
+                    "prompt": "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero. O que o fluxo por data revela?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A palavra “educação” no nome do produto."
+                          "label": "Um crédito já disponível no dia 5."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A soma de todas as entradas, sem considerar as datas."
+                          "label": "Um saldo positivo em todos os dias do mês."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O total das mensalidades dividido pelo número de investimentos."
+                          "label": "Uma perda anual inevitável."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                          "label": "Uma falta de caixa antes da entrada do dia 20."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
+                          "label": "Uma redução automática do aluguel."
                         },
                         {
                           "id": "blank",
@@ -2767,20 +2747,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos."
+                          "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero."
                         ],
-                        "asks": "O que deve ser comparado antes de contratar?"
+                        "asks": "O que o fluxo por data revela?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                      "explanation": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-2": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-3": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-4": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
-                        "opcao-5": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-1": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-2": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-3": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-4": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+                        "opcao-5": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2790,10 +2770,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -2804,30 +2784,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
+                    "prompt": "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento. Quanto desse ganho ficou com a pessoa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor maior que aparece no anúncio."
+                          "label": "R$ 360,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor do imposto somado ao retorno bruto."
+                          "label": "R$ 300,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O rendimento antes de qualquer desconto."
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A quantidade de cobranças, sem olhar os valores."
+                          "label": "R$ 280,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                          "label": "R$ 240,00"
                         },
                         {
                           "id": "blank",
@@ -2836,20 +2816,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto."
+                          "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento."
                         ],
-                        "asks": "Qual comparação informa quanto se poderá gastar?"
+                        "asks": "Quanto desse ganho ficou com a pessoa?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                      "explanation": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-1": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-2": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-3": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-4": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+                        "opcao-5": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2859,10 +2839,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -2873,30 +2853,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+                    "prompt": "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000. Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A venda muda quem emitiu o título."
+                          "label": "Um ganho de R$ 940."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma venda antecipada garante o valor previsto para o vencimento."
+                          "label": "Uma perda de R$ 940."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
+                          "label": "Resultado zero por ser renda fixa."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O prazo contratado deixa de existir para todos."
+                          "label": "Um ganho de R$ 60."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
+                          "label": "Uma perda de R$ 60."
                         },
                         {
                           "id": "blank",
@@ -2905,20 +2885,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável."
+                          "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000."
                         ],
-                        "asks": "Qual é um risco dessa venda?"
+                        "asks": "Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+                      "explanation": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-2": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-3": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-4": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
-                        "opcao-5": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
+                        "opcao-1": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-2": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-3": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-4": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+                        "opcao-5": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2928,10 +2908,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -2942,30 +2922,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
+                    "prompt": "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual. Sem outros movimentos, quanto a carteira perde em percentual?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A carteira necessariamente subiu o mesmo percentual."
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Toda ação brasileira subiu naquele período."
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice pagará a diferença se alguma ação cair."
+                          "label": "50%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
+                          "label": "5%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "As ações passaram a ter retorno fixo."
+                          "label": "0%"
                         },
                         {
                           "id": "blank",
@@ -2974,20 +2954,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice."
+                          "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual."
                         ],
-                        "asks": "O que pode concluir sobre a própria carteira?"
+                        "asks": "Sem outros movimentos, quanto a carteira perde em percentual?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                      "explanation": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-2": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-3": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-4": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
-                        "opcao-5": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-1": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-2": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-3": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-4": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+                        "opcao-5": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2997,10 +2977,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -3011,30 +2991,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
+                    "prompt": "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado total por ação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o preço da ação no dia da compra."
+                          "label": "Perda de R$ 5."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
+                          "label": "Ganho de R$ 1."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Só a distribuição, pois ela compensa qualquer queda."
+                          "label": "Perda de R$ 2."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
+                          "label": "Ganho de R$ 3."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A alta de um índice que não contém a ação."
+                          "label": "Resultado zero."
                         },
                         {
                           "id": "blank",
@@ -3043,20 +3023,20 @@
                       ],
                       "readingParts": {
                         "know": [
-                          "No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu."
+                          "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos."
                         ],
-                        "asks": "O que deve entrar no cálculo do resultado de quem a vendeu?"
+                        "asks": "Sem custos ou impostos, qual foi o resultado total por ação?"
                       }
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                      "explanation": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-2": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-3": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-4": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
-                        "opcao-5": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-1": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-2": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-3": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-4": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+                        "opcao-5": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -3066,10 +3046,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-realizador:educacao-financeira:avaliacao-reservada-realizador-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-realizador-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-realizador-simulado-autoral-v3-q20"
                 }
               }
             ]

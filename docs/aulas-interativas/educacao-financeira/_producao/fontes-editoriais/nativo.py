@@ -227,7 +227,7 @@ def final_activity(data):
                                         elements=elements)
         steps.append((question['key'], definition))
     activity = entry(slug, data['publicName'], objective, band, 'avancado', steps, assessment=not young)
-    activity['contentVersion'] = 3
+    activity['contentVersion'] = data['version'] + 1
     content = activity['content']
     if not young:
         content['startingInstructions'] = (
@@ -245,7 +245,7 @@ def final_activity(data):
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
     title = 'Educação financeira • ' + band + (' • pequenas escolhas' if young else ' • revisão final')
-    return library_manifest(slug, title, [activity], version=3)
+    return library_manifest(slug, title, [activity], version=activity['contentVersion'])
 
 
 def library(folder,slug,title,entries):

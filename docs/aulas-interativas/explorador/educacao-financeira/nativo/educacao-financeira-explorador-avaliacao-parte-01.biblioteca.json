@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-explorador-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-explorador-avaliacao",
     "title": "Educação financeira • explorador • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-explorador-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -254,7 +254,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?",
+                    "prompt": "Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -269,7 +269,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
+                          "label": "Vender o brinquedo à colega e usar o dinheiro na banca de livros."
                         },
                         {
                           "id": "opcao-4",
@@ -303,10 +303,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -317,7 +317,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?",
+                    "prompt": "A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -366,10 +366,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -429,10 +429,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -492,10 +492,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -555,10 +555,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -569,7 +569,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -618,10 +618,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -681,10 +681,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -744,10 +744,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -758,7 +758,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -807,10 +807,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -821,7 +821,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -870,10 +870,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -884,7 +884,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -933,10 +933,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -947,7 +947,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -996,10 +996,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1010,7 +1010,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1059,10 +1059,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1073,7 +1073,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1122,10 +1122,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1136,7 +1136,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1185,10 +1185,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"
                 }
               }
             ]
@@ -1223,7 +1223,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?",
+                    "prompt": "Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1238,7 +1238,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
+                          "label": "Vender o brinquedo à colega e usar o dinheiro na banca de livros."
                         },
                         {
                           "id": "opcao-4",
@@ -1272,10 +1272,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1286,7 +1286,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?",
+                    "prompt": "A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1335,10 +1335,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1398,10 +1398,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1461,10 +1461,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1524,10 +1524,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -1538,7 +1538,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
+                    "prompt": "Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1587,10 +1587,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -1650,10 +1650,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -1713,10 +1713,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -1727,7 +1727,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
+                    "prompt": "Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1776,10 +1776,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -1790,7 +1790,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1839,10 +1839,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -1853,7 +1853,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
+                    "prompt": "Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1902,10 +1902,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -1916,7 +1916,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1965,10 +1965,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1979,7 +1979,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2028,10 +2028,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2042,7 +2042,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
+                    "prompt": "Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2091,10 +2091,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2105,7 +2105,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
+                    "prompt": "Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2154,10 +2154,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-explorador-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"
                 }
               }
             ]

@@ -29,11 +29,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/explorador/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "bac5fe6880be52c3239196b79ad76e362009c575893c4462acef9eafbb6f24e1"
+          "sha256": "5f32a63b879d25ba4a9ec3c34cdd188896836a9fdbc56287a9df31684d7e6628"
         },
         {
           "file": "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json",
-          "sha256": "6b5932cc238844dc0c1d83a57c4d165b5bd45877c10a887eeaee14d2ba15d18f"
+          "sha256": "10246db992e5bfbf31fc4bd09529dd470465a681aaaa3879ce33fde382f97b0d"
         }
       ]
     },
@@ -44,11 +44,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/construtor/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "ec0b40fbd280192f582d860701a9b6926ad1e57f90a931aed8486ca22dd5c8db"
+          "sha256": "f3adaf806199d05fcc94599f83c5042c6cbf5e5afb7b20140aee4851ed9cdab0"
         },
         {
           "file": "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avaliacao-parte-01.biblioteca.json",
-          "sha256": "800dbf4f8d4e95a4369b35e6ab54d7ae8a7e38dbe941eb89e2107f382685a039"
+          "sha256": "5b6b4fe799ad8fb130524a1b5d0331d1c5035f71e078083498a5b9efb91868ee"
         }
       ]
     },
@@ -59,11 +59,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/inventor/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "54c8e5632f6b20affb6dcfca0bc6dbfd9bb590f22ea1b74e4ba9e7de97897761"
+          "sha256": "fd2ae3aea5502170087fb0b090c2e9280ba9b517fccdd81af19685645f155e67"
         },
         {
           "file": "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avaliacao-parte-01.biblioteca.json",
-          "sha256": "978ef6c43674b95a323a29bea270f4c978888d666b2c4250b17117b00eb8bdad"
+          "sha256": "e95b2383efbb340a2db56e43351de3202589208de9785178149492d8ca80dab2"
         }
       ]
     },
@@ -74,11 +74,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/arquiteto/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "a3ad3c4a2f9cb557a05feabe6dc59d00a019aecb97b000b7fbb4b2537242eacb"
+          "sha256": "9ea16bb1514581bdc453862469edc157d6a9b9431a517c502b9e3552aa185351"
         },
         {
           "file": "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avaliacao-parte-01.biblioteca.json",
-          "sha256": "6d2aec64714c46ec203e37ac8d8ce365a1974bcb176cebef434fb25ece1303e7"
+          "sha256": "9068e9e68f4987fc35e716607e29a3a12b22419cbdf0875a2ee449eebad3e560"
         }
       ]
     },
@@ -89,11 +89,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/visionario/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "fd5aae4381b7de252bf046823a10348cefe0ecbd3b713facd99bc7323cfa350f"
+          "sha256": "d07ddeb63cb633264f6bbf472065ddc0c253ed397439df4b8eacc1e555317c28"
         },
         {
           "file": "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avaliacao-parte-01.biblioteca.json",
-          "sha256": "dd03011088a0d6bc742477266543c152fbd0436d208aa55ef95eea5a38d97da9"
+          "sha256": "fc5f6320fb9f6ab4f8d820c1ab74b1e49a2aa79caa6f3a508413e059770f88ea"
         }
       ]
     },
@@ -104,11 +104,11 @@
       "files": [
         {
           "file": "docs/aulas-interativas/realizador/educacao-financeira/avaliacao/simulado.json",
-          "sha256": "5f95dbf9764e5d1239609d2aa3988a1c507d15f2705be0a9d2747d66e66b5312"
+          "sha256": "70faf5353f9e8522b56b6c5b5cb29133d949ad1f6fab34acbf71dd1c77ecae47"
         },
         {
           "file": "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avaliacao-parte-01.biblioteca.json",
-          "sha256": "f7693a89763e2d615a52469d67695dcf9c3f1c610f6e2b96da04120b0723f810"
+          "sha256": "93a0deec6144ff209fa0fd6f017b65b42cc3386ab3340b734f6a3af7e1b734ad"
         }
       ]
     }

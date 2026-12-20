@@ -4,15 +4,15 @@ Faixa Arquiteto. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Como compromisso com a data e o valor da fatura.
+O valor de cada parcela no mês de sua fatura.
 
-Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.
+A aprovação compromete também as próximas faturas, mesmo sem juros.
 
 ## Questão 2 • E
 
-Usar o rendimento líquido e a inflação do mesmo período.
+O dinheiro compra uma fração menor da cesta.
 
-A comparação de poder de compra usa grandezas do mesmo período e considera os custos.
+O saldo cresceu, mas os preços da cesta avançaram mais.
 
 ## Questão 3 • B
 
@@ -64,27 +64,27 @@ A redução é de R$ 60,00. Subtraia do preço original.
 
 ## Questão 11 • C
 
-A regra de cálculo, que será aplicada à taxa do período.
+A taxa de rendimento acompanha a queda do CDI.
 
-O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.
+O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.
 
 ## Questão 12 • B
 
-O dinheiro precisa estar disponível antes do vencimento da despesa.
+Quarta-feira.
 
-O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
+Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.
 
 ## Questão 13 • A
 
-A empresa emissora da debênture.
+Na debênture.
 
-Distribuir o investimento e emitir a dívida são papéis diferentes.
+A debênture representa dívida. A ação representa participação no capital.
 
 ## Questão 14 • E
 
-A venda pelo banco não torna a debênture elegível à garantia ordinária.
+Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
 
-O local de contratação não muda o tipo do produto nem suas regras de cobertura.
+O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.
 
 ## Questão 15 • C
 
@@ -94,9 +94,9 @@ O preço de mercado pode oscilar antes do vencimento, independentemente de inadi
 
 ## Questão 16 • C
 
-A regra de aniversário e o menor saldo do período.
+O depósito retirado antes do aniversário não recebe esse rendimento.
 
-Ter acesso ao dinheiro e receber o rendimento são condições diferentes.
+O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.
 
 ## Questão 17 • B
 
@@ -106,18 +106,18 @@ O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com
 
 ## Questão 18 • D
 
-Quem se compromete a pagar e o que pode acontecer se não pagar?
+O vencimento ocorre depois da data em que o dinheiro é necessário.
 
-Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+Mesmo que o valor final seja suficiente, ele chega depois da matrícula.
 
 ## Questão 19 • D
 
-O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
+Uma mudança de regra que eleve os custos de todo o setor.
 
-O índice orienta a estratégia. O valor da cota e o resultado podem variar.
+Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.
 
 ## Questão 20 • A
 
-Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
+A receita de aluguéis cair e o valor distribuído diminuir.
 
-Distribuições variáveis e oscilação das cotas fazem parte do risco.
+Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.
