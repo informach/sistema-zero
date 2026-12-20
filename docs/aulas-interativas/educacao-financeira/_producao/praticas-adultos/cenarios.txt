@@ -1,0 +1,14 @@
+Troca direta|A banca pede uma bola em troca da mochila. Sem a bola, não há acordo.|Venda e compra|Outra banca compra a bola por R$ 32. A mochila custa R$ 25, e a compra deixa R$ 7.
+Com passeio|Primeiro reserve R$ 28 para transporte e R$ 24 para alimentação. Com mais R$ 30 de passeio, o gasto fica R$ 82.|Sem passeio|Ficam somente transporte e alimentação. Com R$ 76 disponíveis, o saldo após os dois é R$ 24.
+Embalagem de 200 g|Cinco embalagens de R$ 4 chegam a 1 kg por R$ 20.|Embalagem de 500 g|Duas embalagens de R$ 9 chegam a 1 kg por R$ 18.
+Base de R$ 120|10% valem R$ 12.|Base de R$ 240|10% valem R$ 24. O percentual é o mesmo, mas o desconto em reais dobra.
+Juros simples|Com R$ 200 e 10% por período, cada período acrescenta R$ 20. Dois períodos resultam em R$ 240.|Juros compostos|O primeiro período leva o saldo a R$ 220. O segundo acrescenta R$ 22 e o saldo chega a R$ 242.
+Só as parcelas|Quatro parcelas de R$ 70 aparecem em destaque. Somar só essas parcelas produz R$ 280.|Com entrada|A entrada de R$ 60 também sai do orçamento. O total do contrato chega a R$ 340.
+Taxa de referência varia|A meta da Selic sobe. Isso muda a referência da política monetária.|Contrato em curso|Um contrato prefixado não troca de taxa só porque a referência mudou. Consulte o contrato para verificar sua regra.
+Retirada em 10 dias|Uma despesa no dia 20 pode usar o recurso se o dinheiro estiver disponível a tempo e sem outras restrições.|Retirada em 30 dias|A mesma despesa no dia 20 vence antes de o dinheiro ficar disponível.
+Taxa prefixada|R$ 1.000 a 8%, no cenário de um ano sem impostos ou taxas, chegam a R$ 1.080 no vencimento.|Taxa ligada a índice|No exemplo sem adicional, com índice de 6%, R$ 1.000 chegam a R$ 1.060. Com índice de 9%, chegam a R$ 1.090.
+Dinheiro no envelope|Separar R$ 40 para uma meta é praticar o hábito de poupar.|Depósito na caderneta|Separar os mesmos R$ 40 e depositar na caderneta combina o hábito com o uso de um produto financeiro.
+Muda a plataforma|O mesmo CDB é distribuído por outra plataforma. O emissor continua sendo quem tem a dívida.|Muda o emissor|Outra instituição emite um novo CDB. É outra obrigação, mesmo que a plataforma e a taxa pareçam iguais.
+Papel de credor|Um título de dívida dá direito ao pagamento previsto no contrato, sujeito aos riscos do título.|Papel de sócio|Uma ação representa uma participação na empresa e pode ter ganhos ou perdas.
+Cesta a R$ 208|Se o saldo de R$ 200 sobe para R$ 210, o dinheiro acumulado cobre a cesta.|Cesta a R$ 214|Com o mesmo saldo acumulado de R$ 210, agora faltam R$ 4 para a cesta.
+Contato na mensagem|O contato indicado pelo remetente pode fazer parte do próprio golpe e não confirma a origem.|Canal conhecido|Um canal oficial que você já usa permite conferir a alegação sem seguir o contato da mensagem.

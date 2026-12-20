@@ -1,6 +1,6 @@
 # Construir problemas por dificuldade / Mediar sem entregar a resposta
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Construir problemas por dificuldade
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Uma pergunta de mediação tem o mesmo papel durante estudo e simulado? Não. Ela pode ensinar no estudo e alterar a evidência de uma tentativa reservada.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+O problema básico pede calcular o saldo após uma saída. Qual variação exige uma decisão nova?
+
+**Apoio.** Uma tarefa de nível mais alto pode introduzir restrições simultâneas e mais de um plano possível.
+
+**Resposta e devolutiva.** Pedir um plano que atenda dois gastos prioritários e justificar o que pode ser adiado. Justificar entre planos com restrições exige mais do que repetir a operação.
+
+### Aplique em outro caso
+
+O estudante compara os preços de embalagens sem olhar o peso. Qual primeira pista mantém a decisão com ele?
+
+**Apoio.** As embalagens têm massas diferentes. Uma mesma unidade permitiria compará-las.
+
+**Resposta e devolutiva.** Pedir que indique qual quantidade seria justa para comparar. Uma pergunta sobre unidade focaliza a relação que faltou e deixa a escolha com o estudante.

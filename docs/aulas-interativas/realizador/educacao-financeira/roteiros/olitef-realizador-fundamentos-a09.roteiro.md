@@ -1,6 +1,6 @@
 # Conhecer a renda fixa
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. O que fica combinado na renda fixa?
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Vamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Um título oferece taxa prefixada. Outro paga uma parcela ligada a um índice que pode mudar. O que se consegue comparar de antemão?
+
+**Apoio.** Separe a fórmula contratada do valor futuro do índice.
+
+**Taxa prefixada.** R$ 1.000 a 8%, no cenário de um ano sem impostos ou taxas, chegam a R$ 1.080 no vencimento.
+
+**Taxa ligada a índice.** No exemplo sem adicional, com índice de 6%, R$ 1.000 chegam a R$ 1.060. Com índice de 9%, chegam a R$ 1.090.
+
+**Resposta e devolutiva.** As regras de remuneração, usando cenários para o índice. É possível comparar as regras desde já. O valor do indexado depende da trajetória do índice.
+
+### Aplique em outro caso
+
+Duas ofertas no mesmo prazo exibem «100% do CDI» e «IPCA + 4%». Como compará-las?
+
+**Apoio.** Primeiro identifique o que varia em cada uma. Em seguida, leve os resultados à mesma data.
+
+**Resposta e devolutiva.** Projetar cenários para CDI e IPCA e comparar valores líquidos na mesma data. Os números se referem a bases diferentes. Cenários e impostos permitem uma comparação coerente.

@@ -1,6 +1,6 @@
 # Ensinar as contas financeiras / Ensinar economia e instrumentos
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Ensinar as contas financeiras
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Qual pergunta evita confundir dívida e participação? Que relação o comprador assume com o emissor: credor de um compromisso ou participante societário?
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Uma turma calcula juros compostos usando sempre o principal inicial. Qual contraste evidencia o problema?
+
+**Apoio.** Em dois exemplos, a taxa e o principal podem ser iguais. A base é o elemento que muda.
+
+**Resposta e devolutiva.** Comparar as bases de cada período em duas tabelas, uma simples e outra composta. Colocar as bases lado a lado localiza a diferença no primeiro período em que os resultados divergem.
+
+### Aplique em outro caso
+
+A turma acha que toda alta de taxa causa exatamente a mesma alta no preço dos empréstimos. Qual tarefa ajuda?
+
+**Apoio.** A taxa de referência e o custo de um contrato representam níveis diferentes de análise.
+
+**Resposta e devolutiva.** Dar dois contratos fictícios e pedir que identifiquem taxa, tarifa e risco antes de comparar. A comparação dos contratos mostra que uma referência comum convive com condições diferentes.

@@ -1,6 +1,6 @@
 # Emissores e proteções
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Quem recebe o empréstimo?
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Olhe as condições da proteção. Uma pessoa tem dois depósitos cobertos no mesmo conglomerado. Para verificar o limite ordinário do FGC, os saldos precisam ser considerados juntos. Trocar o nome do produto não cria uma cobertura independente. Uma debênture no mesmo aplicativo exige outra análise, porque não recebe essa garantia ordinária.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Um CDB do Banco A foi comprado por uma plataforma B. Quem tem a obrigação contratual de pagar o CDB?
+
+**Apoio.** Localize no comprovante os papéis de emissor e distribuidor.
+
+**Muda a plataforma.** O mesmo CDB é distribuído por outra plataforma. O emissor continua sendo quem tem a dívida.
+
+**Muda o emissor.** Outra instituição emite um novo CDB. É outra obrigação, mesmo que a plataforma e a taxa pareçam iguais.
+
+**Resposta e devolutiva.** O Banco A, emissor. O emissor assume a obrigação. A plataforma pode distribuir o produto sem ser a devedora.
+
+### Aplique em outro caso
+
+Dois produtos do mesmo banco aparecem lado a lado, um CDB e uma cota de fundo. Como conferir se há cobertura do FGC?
+
+**Apoio.** Consulte separadamente as regras do produto, do emissor e os limites aplicáveis.
+
+**Resposta e devolutiva.** Checar a elegibilidade de cada produto, sem presumir cobertura para o fundo. A cobertura segue regras próprias. Cotas de fundos não são cobertas pelo FGC.

@@ -178,3 +178,17 @@ Execute `bun docs/aulas-interativas/realizador/educacao-financeira/bibliotecas/g
 Em staging, confira no Admin a prévia do manifesto único antes de aplicar as 48 atualizações na biblioteca existente. Verifique conflitos, preserve tentativas e confirme a publicação pelo Kids. Na terceira estrela, a referência e a mudança correspondem aos bits 1 e 2 da investigação. Só os dois juntos permitem defender uma conclusão. Registros pessoais, revisão, novos casos e parecer ficam na aba.
 
 Teste a troca de duas notas de R$ 10 por uma de R$ 20 na demonstração da atividade 1. Na mostra de cinema, compare as salas de 60 e 100 lugares a R$ 10, com procura de 90. Uma queda de 21 para 22 espectadores a menos reduz o saldo da maior de R$ 152 para R$ 144. Atrase o repasse e confira a falta de R$ 100 no vencimento do aluguel.
+
+### Faça você no Realizador, em Pais e Responsáveis e em Educadores
+
+As 54 aulas usam duas práticas no player. Após os vídeos, o participante registra uma hipótese, consulta a representação e confirma a resposta. Em seguida, aplica a ideia a outro caso. Nas 14 aulas de fundamentos, a primeira prática também permite alternar entre duas condições de um exemplo. A abertura do apoio e a resposta correta nos dois blocos são critérios de conclusão. A hipótese é formativa.
+
+Os fundamentos usam as mesmas videoaulas e os mesmos casos centrais nos três cursos. O roteiro e a mediação distinguem a justificativa no Realizador, a conversa em família e a evidência de aprendizagem que o educador procura. Os módulos específicos têm casos próprios com decisões de acompanhamento e de ensino. Para editar, altere os bancos em `praticas-adultos/` e execute na raiz depois de regenerar a base nativa.
+
+```sh
+bun docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts
+bun docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+```
+
+Na prévia do Admin, conferir as duas práticas, a transição depois do segundo vídeo e a preservação das referências de mídia e dos materiais. Nos fundamentos, alternar entre as condições e retomar a mesma aula para verificar a restauração. Conferir a devolutiva de uma tentativa incorreta e a conclusão com as duas práticas corretas.

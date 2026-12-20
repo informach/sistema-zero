@@ -1,6 +1,6 @@
 # Poupança e títulos públicos
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Poupar é uma ação; poupança é um produto
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma estudante separa dinheiro em um envelope para uma meta. O que isso demonstra?
+
+**Apoio.** Distinga o hábito de separar recursos do produto em que eles ficam guardados.
+
+**Dinheiro no envelope.** Separar R$ 40 para uma meta é praticar o hábito de poupar.
+
+**Depósito na caderneta.** Separar os mesmos R$ 40 e depositar na caderneta combina o hábito com o uso de um produto financeiro.
+
+**Resposta e devolutiva.** Ela está poupando para uma meta. Poupar é separar parte do que se tem. O envelope não é uma aplicação financeira.
+
+### Aplique em outro caso
+
+Uma pessoa quer vender antes do vencimento um título público prefixado. Qual valor precisa verificar?
+
+**Apoio.** Compare o valor prometido para o vencimento com o preço de venda na data de saída.
+
+**Resposta e devolutiva.** O preço de mercado na data de venda e as condições aplicáveis. Uma venda antecipada segue o preço disponível naquela data, que pode diferir do valor no vencimento.

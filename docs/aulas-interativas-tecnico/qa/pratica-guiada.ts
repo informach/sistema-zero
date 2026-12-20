@@ -7,6 +7,7 @@ export interface Caso {
   resposta: string
   alternativas: string[]
   explicacao: string
+  cenarios?: { rotulo: string; resultado: string }[]
 }
 
 export function lerCasos(caminho: string): Caso[] {
@@ -38,6 +39,13 @@ function painel(caso: Caso, escolhas: LearningChoice[]) {
         `<label><input type="radio" name="hipotese" value="${id}"> <span>${escapar(label)}</span></label>`,
     )
     .join('')
+  const cenarios = caso.cenarios
+    ?.map(
+      ({ rotulo, resultado }, i) => `
+    <button type="button" data-cenario="${i}" aria-pressed="false" aria-controls="resultado-${i}">${escapar(rotulo)}</button>
+    <div role="status"><p id="resultado-${i}" hidden>${escapar(resultado)}</p></div>`,
+    )
+    .join('')
   return `
 <style>
 body{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}
@@ -48,19 +56,43 @@ label{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}
 input[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}
 button{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}
-#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}
+${
+  cenarios
+    ? `[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}
+[data-cenario]{margin:.3rem .3rem .3rem 0}
+`
+    : ''
+}#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}
 </style><main>
 <p>${escapar(caso.pergunta)}</p>
 <fieldset><legend>Qual é sua hipótese?</legend>${opcoes}</fieldset>
 <button type="button" id="alternar" aria-expanded="false" aria-controls="apoio">Consultar apoio</button>
-<p id="apoio" hidden>${escapar(caso.representacao)}</p>
+${cenarios ? `<div id="apoio" hidden><p>${escapar(caso.representacao)}</p><fieldset><legend>Compare as duas condições</legend>${cenarios}</fieldset></div>` : `<p id="apoio" hidden>${escapar(caso.representacao)}</p>`}
 </main><script>
 const botao = document.getElementById('alternar')
 const apoio = document.getElementById('apoio')
-const opcoes = Array.from(document.querySelectorAll('input[name="hipotese"]'))
+${
+  cenarios
+    ? `const cenarios = Array.from(document.querySelectorAll('[data-cenario]'))
+let cenario = ''
+function selecionarCenario(id) {
+  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''
+  for (const botao of cenarios) {
+    const selecionado = botao.dataset.cenario === cenario
+    botao.setAttribute('aria-pressed', String(selecionado))
+    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado
+  }
+}
+for (const botao of cenarios) botao.addEventListener('click', () => {
+  selecionarCenario(botao.dataset.cenario)
+  gravar()
+})
+`
+    : ''
+}const opcoes = Array.from(document.querySelectorAll('input[name="hipotese"]'))
 function gravar() {
   const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''
-  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })
+  window.learning.save({ hipotese, apoioAberto: !apoio.hidden${cenarios ? ', cenario' : ''} })
 }
 function mostrar(aberto) {
   apoio.hidden = !aberto
@@ -76,7 +108,7 @@ botao.addEventListener('click', () => {
 for (const opcao of opcoes) opcao.addEventListener('change', gravar)
 addEventListener('learning:restore', (evento) => {
   for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese
-  mostrar(evento.detail?.apoioAberto === true)
+${cenarios ? '  selecionarCenario(evento.detail?.cenario)\n' : ''}  mostrar(evento.detail?.apoioAberto === true)
 })
 const painel = document.querySelector('main')
 new ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)

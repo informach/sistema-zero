@@ -1,6 +1,6 @@
 # Planejar pela matriz e pela evidência / Diagnosticar sem confundir barreiras
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Planejar pela matriz e pela evidência
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Como verificar se o problema foi a leitura e não o conceito? Ofereça acesso equivalente, preserve a decisão e observe a relação numa situação nova.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+A habilidade é comparar custo total em pagamentos à vista e parcelados. Qual evidência mostra essa comparação?
+
+**Apoio.** O problema precisa incluir valor à vista, entrada e parcelas com quantidade definida.
+
+**Resposta e devolutiva.** Pedir que registrem os dois totais e justifiquem a comparação. Comparar exige reconstruir os dois custos e explicar como os dados sustentam a escolha.
+
+### Aplique em outro caso
+
+Uma estudante explica o que é desconto oralmente, mas omite um valor quando o anúncio tem layout carregado. Qual diagnóstico testar?
+
+**Apoio.** Há uma hipótese de barreira de leitura que pode ser testada antes de mudar a meta matemática.
+
+**Resposta e devolutiva.** Oferecer os mesmos dados em tabela rotulada e pedir a mesma justificativa. Com a mesma pergunta e menos ruído de leitura, é possível observar a relação matemática.

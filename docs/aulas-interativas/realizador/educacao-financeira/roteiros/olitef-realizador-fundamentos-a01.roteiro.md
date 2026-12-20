@@ -1,6 +1,6 @@
 # O dinheiro e as instituições
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Para que existe dinheiro?
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Acompanhe este movimento. Numa conta fictícia, entram 1500 reais e saem 240 por Pix. O saldo final é 1260. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 1310. O limite é possibilidade de dívida, não receita.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma feira tem três bancas. A primeira compra seu livro por R$ 20, e a terceira vende a bola por R$ 18. A terceira não quer o livro. Como conseguir a bola sem trocar diretamente?
+
+**Apoio.** Siga dois fluxos separados: objeto entregue e dinheiro recebido ou pago.
+
+**Troca direta.** A banca pede uma bola em troca da mochila. Sem a bola, não há acordo.
+
+**Venda e compra.** Outra banca compra a bola por R$ 32. A mochila custa R$ 25, e a compra deixa R$ 7.
+
+**Resposta e devolutiva.** Vender o livro à primeira banca e pagar a bola na terceira. O dinheiro permite que venda e compra aconteçam com pessoas diferentes e ainda sobrem R$ 2.
+
+### Aplique em outro caso
+
+Um saldo de R$ 72 aparece no aplicativo. Foram feitos um Pix de R$ 18 e uma compra a débito de R$ 24, ambos confirmados. Qual saldo resta sem outros movimentos?
+
+**Apoio.** Registre cada confirmação como uma saída da mesma conta.
+
+**Resposta e devolutiva.** R$ 30. Pix e débito movimentaram o mesmo saldo: 72 − 18 − 24 = 30.
