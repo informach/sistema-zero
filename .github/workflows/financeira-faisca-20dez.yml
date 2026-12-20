@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '468fb3b5fdc94eb3177f6dd2fa7f31915e7a048d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '9562fb4efca5f5ef8f95a3c468a3b10209589c4d'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -78,7 +78,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=true
+           const aplicar=false
            const slug='computacao-inventor'
            const title='Computação • Inventor: Missão Aurora'
            const subtitle='Programe um veículo lunar, teste uma rede e crie um jogo para sua turma.'
