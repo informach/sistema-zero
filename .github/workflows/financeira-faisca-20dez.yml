@@ -1,4 +1,4 @@
-name: Computação da Faísca • catálogo de staging
+name: Computação do Construtor • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,23 +10,23 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '56ff9c28dcc15e783456a5a1bfbf67c0ea183be1'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '71fcf26c50a03611635f10888bf9e4f4c3b54cba'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 0882452f4f0cbe82c345fc64c77c4a1f97454cc6
+          ref: 3855ae575fb42f9c0b3af4705a1ee4d036a703bb
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
             .railway
             scripts/ci
             scripts/release
-            docs/aulas-interativas/faisca/computacao/nativo
+            docs/aulas-interativas/construtor/computacao/nativo
             docs/aulas-interativas/matematica-olimpica/producao
       - uses: ./.github/actions/setup-railway
-      - name: BNCC da Computação da Faísca
+      - name: Curso de Computação do Construtor
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -77,40 +77,20 @@ jobs:
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
-          async function lessons(p,call){
-           const aplicar=false
-           const slug='computacao-faisca'
-           const codes=[...Array.from({length:7},(_,i)=>'EF01CO0'+(i+1)),...Array.from({length:11},(_,i)=>'EI03CO'+String(i+1).padStart(2,'0'))]
-           const report={sha:process.env.RAILWAY_GIT_COMMIT_SHA,aplicar}
-           const assert=(x,s)=>{if(!x)throw Error('pc-'+s)}
-           try{
-           assert(report.sha==='0882452f4f0cbe82c345fc64c77c4a1f97454cc6','versao')
-           const existing=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
-           assert(existing.length===1,'unicidade')
-           const curso='/courses/'+existing[0].id
-           const tree=await call(curso)
-           assert(tree.title==='Computação • Faísca: O jardim das ideias'&&tree.slug===slug&&tree.status==='published'&&tree.audience==='kids'&&tree.learner==='child','curso')
-           const aulas=tree.modules.flatMap(x=>x.lessons)
-           assert(aulas.length===9&&aulas.every((l,i)=>l.slug===slug+'-aula-'+(i+1)&&l.isPublished),'aulas')
-           const path=curso+'/band-markings'
-           const get=async()=>{
-            const f=await call(path)
-            assert(f.ageBand==='faisca'&&!f.allAges&&f.primaryArea==='computacao'&&f.supportCourse===null&&!f.socioSkills.length,'faixa')
-            const c=f.bncc.map(x=>x.code).sort()
-            assert(c.every(x=>codes.includes(x)),'alinhamento')
-            return c
+          async function lessons(p,call) {
+           const a=(await call('/age-bands')).areas.find(x=>x.slug==='computacao')
+           const courses=(await call('/courses?q=computacao&limit=100&offset=0')).items.map(({slug,status})=>({slug,status}))
+           const tracks=(await call('/band-tracks')).tracks.filter(t=>!t.archived&&t.areaSlug==='computacao'&&['construtor','inventor'].includes(t.ageBand))
+           const info=[]
+           for(const t of tracks){
+           const d=await call('/band-tracks/'+t.id)
+           info.push([d.name,d.status,d.audience,d.ageBand,d.items.map(i=>[i.kind,i.challenge,i.slug??i.name??i.title]),Object.keys(d.items[0]??{})])
            }
-           const antes=await get()
-           report.antes=[aulas.length,antes.length]
-           if(aplicar&&antes.length===0) await call(path,'PUT',{ageBand:'faisca',allAges:false,primaryArea:'computacao',supportCourseId:null,bnccCodes:codes,socioSkills:[]})
-           report.bncc=await get()
-           assert((!aplicar&&!antes.length)||codes.join()===report.bncc.join(),'marcacoes')
-           }catch(e){
-           report.falha=/^pc-[a-z -]+$/.test(e.message)?e.message:e.message.match(/: (\d{3}) /)?.[1]??'API'
-           }
-           return report
+           const c=(await call('/courses?q=educacao-financeira-faisca&limit=100&offset=0')).items.find(x=>x.slug==='educacao-financeira-faisca')
+           const f=await call('/courses/'+c.id)
+           const pub=(await call('/lessons/'+f.modules[0].lessons[0].id+'/draft/published')).document
+           const vv=pub.blocks.filter(b=>b.content.kind==='video')
+           return {sha:process.env.RAILWAY_GIT_COMMIT_SHA,area:a?.slug,ativa:a&&!a.archived,courses,info,modelo:[f.modality,f.sequentialLock,f.videoBeforeActivity,f.learner,f.audience],teste:vv.map(b=>[b.content.durationSeconds,Object.keys(b.content)]),iguais:vv[0]?.content.src===vv[1]?.content.src}
           }
-          const recibo=request(source,async(p,payload)=>run({...p,payload}),[])
-          console.log('CONFERENCIA '+JSON.stringify(recibo))
-          if(recibo.falha)throw Error('Conferir a correspondência da Faísca')
+          console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,payload)=>run({...p,payload}),[])))
           NODE
