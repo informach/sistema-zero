@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-10",
+  "title": "Portas de acesso",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Convite urgente\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Permissão sob medida\n\nReconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Perfil desconhecido • “Mande seu código agora para ganhar pontos.”",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Interrompa o pedido e confira a origem com segurança.",
+                "hints": [
+                  "Quem está pedindo o código?",
+                  "Confira por um caminho independente da mensagem."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "sinal",
+                  "historia": "Um perfil desconhecido promete pontos extras se você enviar um código agora. O código de confirmação pode liberar o acesso à conta. Pare e confira quem fez o pedido usando um canal conhecido. Não precisamos responder à mensagem nem mostrar códigos reais para investigar.",
+                  "titulo": "Convite urgente",
+                  "quadro": "Perfil desconhecido • “Mande seu código agora para ganhar pontos.”",
+                  "grupos": [
+                    {
+                      "nome": "Primeira ação",
+                      "opcoes": ["Enviar o código", "Não responder", "Repassar ao grupo"]
+                    },
+                    {
+                      "nome": "Conferir com",
+                      "opcoes": [
+                        "O link recebido",
+                        "A própria mensagem",
+                        "Adulto pelo canal da escola"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "sinal",
+                  "planos": [[1, 2]],
+                  "ajuste": "O código é particular. Interrompa a conversa sem repassar o pedido.",
+                  "tente": "Escolha um contato da escola que você já conhece e procure apoio.",
+                  "explanation": "O código continuou privado. A escola pode verificar e denunciar o perfil sem espalhar a mensagem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Simulação • gravar um aviso sem identificar pessoas ou lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Permita só o necessário para gravar e feche o acesso ao terminar.",
+                "hints": ["O aviso é de voz.", "A lista de amigos e o local não entram no áudio."],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "acesso",
+                  "historia": "O gravador da equipe só precisa do microfone durante a gravação. Ele pede acesso também aos contatos e à localização. Podemos recusar permissões sem relação com a tarefa e revogar o acesso ao terminar. Nesta simulação nada será ativado no seu aparelho.",
+                  "titulo": "Permissão sob medida",
+                  "quadro": "Simulação • gravar um aviso sem identificar pessoas ou lugar.",
+                  "grupos": [
+                    {
+                      "nome": "Microfone",
+                      "opcoes": ["Só durante o uso", "Sempre", "Nunca"]
+                    },
+                    {
+                      "nome": "Contatos e localização",
+                      "opcoes": ["Permitir", "Recusar"]
+                    },
+                    {
+                      "nome": "Ao terminar",
+                      "opcoes": ["Deixar aberto", "Revogar acesso"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "acesso",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Use o microfone apenas durante a gravação.",
+                  "tente": "Confira os acessos extras e o que ficará aberto ao terminar.",
+                  "explanation": "Só o microfone foi autorizado durante a tarefa. Nenhum acesso ficou ativo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Convite urgente",
+      "objective": "Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Permissão sob medida",
+      "objective": "Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer uma solicitação suspeita, pedir ajuda e limitar permissões em uma simulação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

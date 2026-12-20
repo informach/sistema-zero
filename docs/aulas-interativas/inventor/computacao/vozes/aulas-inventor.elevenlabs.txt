@@ -1,0 +1,539 @@
+computacao-inventor-a01-p01
+
+Na base Aurora, vamos programar um veículo lunar. Ele se chama Lua 7, carrega quatro células e informa se está conectado. O sete faz parte do nome. Já as quatro células podem entrar numa soma. A conexão só admite sim ou não. Essa diferença orienta o tipo de cada dado.
+
+Separe os dados da nave por tipo.
+
+O nome inteiro é uma etiqueta.
+
+O que pode entrar em uma soma? Qual campo só admite dois estados?
+
+Leia cada campo pelo uso que ele tem na missão.
+
+O sete identifica a nave junto com Lua.
+
+Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.
+
+Texto identifica, número permite calcular e um valor lógico registra sim ou não.
+
+computacao-inventor-a01-p02
+
+O programa recebe a carga e responde se há energia para sair. A regra exige pelo menos três unidades. Com duas, a resposta é não. O dado que entra é uma quantidade. O resultado da pergunta tem outro tipo. Escolha o que medir e o que a tela deve devolver.
+
+Monte a entrada e a saída do teste de partida.
+
+O que muda quando a nave recarrega?
+
+Que tipo de resposta cabe numa pergunta como “pode sair”?
+
+A nave parte com carga de 3 ou mais.
+
+A regra compara uma medida com três. O nome ou a cor não dão essa medida.
+
+A tela precisa responder à pergunta de partida, não identificar a nave.
+
+O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite.
+
+computacao-inventor-a02-p01
+
+O veículo começa no canto de baixo, à esquerda. A antena está no canto oposto e existe uma cratera no centro. Cada seta atravessa uma casa. Planeje quatro passos e observe a execução. Há mais de um caminho. Troque a ordem de dois passos para testar sua hipótese.
+
+Chegue à antena em quatro passos sem pisar na cratera.
+
+Contorne o centro por uma das bordas.
+
+Veja onde o veículo para. Em que passo ele mudou de direção?
+
+O robô segue a ordem dos blocos. O centro está bloqueado.
+
+Observe a borda escolhida.
+
+Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.
+
+Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda.
+
+computacao-inventor-a02-p02
+
+Na segunda pista, há minério em algumas casas. O veículo avança antes de verificar o chão. Dentro de cada volta, a garra deve fechar só onde houver minério. Esse teste é uma condição. Um bloco de repetição permite percorrer a faixa inteira sem escrever quatro vezes o mesmo comando.
+
+Visite as quatro casas. Recolha só as pedras.
+
+Compare voltas e casas.
+
+Uma volta não obriga a fechar a garra.
+
+Em cada volta, avance e então decida se usa a garra.
+
+A faixa não terminou. Conte uma volta por casa.
+
+A garra não deve tentar pegar o chão vazio. Verifique a condição.
+
+A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra.
+
+computacao-inventor-a03-p01
+
+A antena registra dois, seis e quatro. Queremos contar quantas leituras atingem quatro ou mais. O contador começa em zero. Para cada valor que atende à regra, some uma ocorrência. Somar os valores mediria outra coisa. Compare as duas formas de atualizar o contador.
+
+Conte as leituras de 4 ou mais.
+
+Quatro também conta.
+
+Uma leitura forte acrescenta uma ocorrência, seja qual for seu valor.
+
+A sequência é 2, 6, 4. O contador parte de zero.
+
+Veja se a regra inclui o próprio quatro e todos os maiores.
+
+O objetivo é contar ocorrências. Que bloco acrescenta uma unidade por vez?
+
+Seis e quatro entraram na contagem. O total foi dois.
+
+computacao-inventor-a03-p02
+
+Uma ferramenta de inteligência artificial sugeriu uma regra. Ela passa no teste com dois e seis. Quando o sensor marca quatro, uma leitura se perde. Execute a sugestão, formule uma hipótese e mude só o bloco necessário. Teste outra vez com a mesma entrada.
+
+Teste a regra com 4. Ajuste o contador para incluir o limite.
+
+Repare na leitura do meio.
+
+Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
+
+Entradas 3, 4, 5. Esperamos duas leituras de 4 ou mais.
+
+A comparação descartou um valor que precisávamos incluir ou aceitou o menor.
+
+O contador deve subir de um em um para cada leitura aceita.
+
+Com o limite incluído, os valores quatro e cinco contam. Um teste de fronteira revelou o erro.
+
+computacao-inventor-a04-p01
+
+Cada painel fornece duas unidades no nosso modelo. A primeira estação tem dois painéis e a outra tem quatro. Um programa que sempre devolve quatro parece funcionar na primeira. Precisamos de uma regra que receba a quantidade de painéis como parâmetro e sirva às duas.
+
+Produza duas unidades por painel em qualquer estação.
+
+O que varia entre as estações?
+
+Compare somar dois e duplicar quando há quatro painéis.
+
+Teste a regra com 2 e 4 painéis.
+
+Usar sempre dois esconde a diferença entre as estações.
+
+Cada painel rende duas unidades. Confira se ambas as estações recebem o dobro.
+
+O parâmetro mudou. A operação continuou a mesma e produziu quatro e oito unidades.
+
+computacao-inventor-a04-p02
+
+Ao sair, o veículo tem doze unidades. Cada trecho custa três. O número de trechos varia. Para prever quanto sobra, desconte o gasto de toda a viagem. Uma regra que usa apenas o custo de um trecho falha assim que o caminho aumenta.
+
+Calcule o saldo para viagens de 1 e 3 trechos.
+
+Quantas vezes se gasta três?
+
+Gastar faz a reserva diminuir.
+
+Comece com 12. Cada trecho consome 3.
+
+Compare o gasto de um trecho com o gasto de três.
+
+Você já achou o gasto. Confira o sinal da operação final.
+
+Com um trecho sobram nove unidades. Com três, sobram três.
+
+computacao-inventor-a05-p01
+
+A coleção tem três veículos. Cada ficha guarda nome e carga. O segundo chegou à oficina. Vamos atualizar só a carga dessa ficha. Localizar a posição e escolher o campo são decisões diferentes. Confira também as fichas que deveriam ficar como estavam.
+
+Atualize a carga de Lua para 5. Preserve as outras fichas.
+
+Observe o nome na posição escolhida.
+
+Compare o antes e o depois na coluna da bateria.
+
+Posições de 1 a 3. Lua está na segunda.
+
+Esse índice aponta para outro veículo.
+
+A ficha está certa. Confira o novo valor da carga.
+
+Atribuir cinco à segunda posição mudou só a carga de Lua.
+
+computacao-inventor-a05-p02
+
+Em outra lista, a estação atende quem chega com até duas unidades. Percorra cada ficha e compare o campo carga. Quando a regra valer, acrescente duas unidades. Os demais seguem sem alteração. A repetição usa a mesma decisão em posições diferentes.
+
+Some 2 só às cargas de até 2 unidades.
+
+A última ficha está exatamente no limite.
+
+Acrescentar energia preserva o que já havia.
+
+Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.
+
+Confira se a comparação inclui um e dois, mas preserva quatro.
+
+Observe a primeira ficha. O valor anterior precisa entrar na conta.
+
+A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia.
+
+computacao-inventor-a06-p01
+
+Uma equipe cuida do sensor, outra do depósito. O sensor encontra a pedra. A garra pega o objeto encontrado. O depósito recebe o que está na garra. Essas partes menores são módulos. Vamos experimentar o que ocorre quando um módulo começa sem receber o que precisa.
+
+Ordene os módulos para entregar uma amostra.
+
+Qual parte encontra a amostra?
+
+O depósito só funciona com a garra cheia.
+
+Cada módulo depende do resultado do anterior.
+
+Ainda não sabemos onde a pedra está.
+
+O módulo não recebeu o que precisava. Confira a saída do anterior.
+
+O sensor passou a posição para a garra. A garra entregou a pedra ao depósito.
+
+computacao-inventor-a06-p02
+
+A rotina entregar recebe um número e faz uma viagem por amostra. Há duas na Base Sul e três na Norte. As equipes podem começar por qualquer base. Uma chamada por base é suficiente se cada uma passar o tamanho correto de seu lote.
+
+Atenda Sul e Norte uma vez cada, em qualquer ordem.
+
+Confira o tamanho do lote da base escolhida.
+
+A segunda chamada precisa atender a outra base.
+
+Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.
+
+A Base Norte tem três amostras. Ajuste o parâmetro.
+
+Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.
+
+Dois mais três. A rotina entregou cinco amostras com duas chamadas.
+
+computacao-inventor-a07-p01
+
+Cada círculo representa uma estação. As linhas mostram conexões que funcionam nos dois sentidos. A base A já fala com B e C. D está isolada. Instale uma conexão e escolha por onde passar. Esse mapa de pontos e ligações é um grafo.
+
+Ligue A a D passando por uma única estação.
+
+Uma das pontas da nova ligação deve alcançar D.
+
+Siga as linhas da estação escolhida.
+
+A fala com B e C. Acrescente uma ligação.
+
+D ainda está isolada.
+
+A primeira etapa existe, mas o caminho parou. Mude a parada ou a ligação.
+
+A mensagem chegou em dois saltos. Você pode testar uma rota pela outra estação.
+
+computacao-inventor-a07-p02
+
+O grau de um ponto é o número de ligações que chegam a ele. Falhou a ligação de B com D. Mesmo assim, outra estação mantém contato com todas as outras. Encontre essa estação e conte os vizinhos diretos dela.
+
+Encontre a estação mais conectada e conte seus vizinhos.
+
+Conte as linhas contínuas de cada círculo.
+
+Não some uma conexão que precisa de intermediário.
+
+A linha tracejada está fora de serviço.
+
+Outra estação tem mais vizinhos diretos. Veja as linhas que chegam até C.
+
+Confira as três pontas que saem de C. A falha não passa por ela.
+
+C está ligada a A, B e D. O grau de C é três.
+
+computacao-inventor-a08-p01
+
+A estação de origem divide uma mensagem em pedaços numerados. Os equipamentos da rede podem encaminhar cada pedaço por caminhos diferentes. Por isso nem sempre eles chegam em ordem. Observe o número de cada pacote e reconstrua a mensagem no destino.
+
+Reconstrua o recado na ordem dos números.
+
+Use o número e não a ordem de chegada.
+
+O pacote do meio tem número dois.
+
+Chegaram 3 • RA, 1 • AU e 2 • RO.
+
+O destino começa pelo pacote de número um.
+
+Observe a primeira posição que saiu da ordem. Não repita um pacote.
+
+O destino recompôs AURORA, apesar de os pacotes terem chegado fora de ordem.
+
+computacao-inventor-a08-p02
+
+O receptor esperava três pacotes, mas recebeu um, três e outra cópia de três. Um protocolo é um acordo sobre como comunicar. Aqui, o receptor ignora duplicatas, pede só a parte ausente e confirma somente depois de reunir os três números.
+
+Recupere o recado sem repetir a última parte.
+
+Uma cópia não ocupa o lugar de outro número.
+
+Que parte ainda não está na lista?
+
+Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.
+
+O pacote três já está guardado.
+
+Confira qual número falta e em que momento a confirmação é segura.
+
+O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo.
+
+computacao-inventor-a09-p01
+
+O arquivo editável conserva as camadas. A imagem pronta é útil para exibir, mas perdeu as partes separadas. Compare data, versão e formato. Essas informações sobre o arquivo são metadados. Recupere a versão aprovada de ontem e mantenha intacto o original.
+
+Recupere a versão editável do dia 8 e trabalhe em uma cópia.
+
+Compare dia e tipo, não só a data.
+
+Qual opção deixa a versão aprovada disponível?
+
+Dia 8 • v1 em camadas e imagem PNG. Dia 9 • v2 em camadas.
+
+Só uma versão reúne o dia pedido e as camadas.
+
+Editar por cima da única versão elimina a cópia de referência.
+
+A v1 ficou intacta. A nova cópia está pronta para editar.
+
+computacao-inventor-a09-p02
+
+Um sensor enviou uma faixa de oito pixels. Em vez de repetir a mesma letra muitas vezes, podemos guardar a cor e a quantidade de repetições seguidas. Ao descompactar, cada par volta a ser uma sequência. Confira se o desenho inteiro reaparece sem perda.
+
+Compacte a faixa e reconstrua os oito pixels.
+
+Procure o primeiro ponto onde a cor muda.
+
+Há dois grupos azuis separados.
+
+A é azul. B é branco. Conte grupos contínuos, da esquerda para a direita.
+
+O primeiro grupo termina quando aparece o branco.
+
+Confira a troca de cor e conte o último grupo sem juntar os dois azuis.
+
+A3 B2 A3 usa seis símbolos sem espaços e recupera os oito pixels originais.
+
+computacao-inventor-a10-p01
+
+Um perfil desconhecido promete pontos extras se você enviar um código agora. O código de confirmação pode liberar o acesso à conta. Pare e confira quem fez o pedido usando um canal conhecido. Não precisamos responder à mensagem nem mostrar códigos reais para investigar.
+
+Interrompa o pedido e confira a origem com segurança.
+
+Quem está pedindo o código?
+
+Confira por um caminho independente da mensagem.
+
+Perfil desconhecido • “Mande seu código agora para ganhar pontos.”
+
+O código é particular. Interrompa a conversa sem repassar o pedido.
+
+Escolha um contato da escola que você já conhece e procure apoio.
+
+O código continuou privado. A escola pode verificar e denunciar o perfil sem espalhar a mensagem.
+
+computacao-inventor-a10-p02
+
+O gravador da equipe só precisa do microfone durante a gravação. Ele pede acesso também aos contatos e à localização. Podemos recusar permissões sem relação com a tarefa e revogar o acesso ao terminar. Nesta simulação nada será ativado no seu aparelho.
+
+Permita só o necessário para gravar e feche o acesso ao terminar.
+
+O aviso é de voz.
+
+A lista de amigos e o local não entram no áudio.
+
+Simulação • gravar um aviso sem identificar pessoas ou lugar.
+
+Use o microfone apenas durante a gravação.
+
+Confira os acessos extras e o que ficará aberto ao terminar.
+
+Só o microfone foi autorizado durante a tarefa. Nenhum acesso ficou ativo.
+
+computacao-inventor-a11-p01
+
+Uma colega quer a rota curta porque gasta menos energia. Você prefere contornar a cratera. Antes de discordar, reconheça o motivo da proposta. Depois, sugira um teste que compare segurança e consumo. Assim a equipe pode discutir uma ideia sem desqualificar quem participou.
+
+Monte uma resposta que acolha a ideia e proponha um teste.
+
+Que razão Nina apresentou?
+
+Um teste pode comparar propostas sem escolher um lado antes.
+
+Nina • “Prefiro o caminho curto para poupar energia.”
+
+Retome a preocupação de Nina sem atacar a pessoa.
+
+Falta propor uma ação que permita comparar as rotas.
+
+A resposta reconhece o argumento e convida a equipe a testar as duas opções.
+
+computacao-inventor-a11-p02
+
+No grupo fictício, uma pessoa é excluída e ridicularizada repetidas vezes. Ela já pediu que parem. Isso é diferente de discordar sobre uma rota. Pode ser cyberbullying. Quem presencia pode acolher em particular, buscar ajuda de um adulto e usar o canal de denúncia sem divulgar as mensagens.
+
+Identifique a situação e monte uma resposta de proteção.
+
+Considere a repetição e o impacto sobre a pessoa.
+
+Como apoiar sem ampliar a exposição?
+
+Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.
+
+Discordar sobre uma regra não explica os ataques repetidos à pessoa.
+
+Interrompa a circulação. Apoie quem sofreu e procure mediação, sem exigir confronto.
+
+Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho.
+
+computacao-inventor-a12-p01
+
+Antes de funcionar, um tablet exigiu extração de minerais, fabricação e transporte. O modelo mais novo apareceu, mas o nosso ainda atende à missão. A falha está no cabo removível. Compare o impacto de trocar tudo com o de substituir só a parte defeituosa.
+
+Ordene a produção e resolva a falha com menos descarte.
+
+De onde vieram os materiais da fábrica?
+
+O que precisa realmente ser trocado?
+
+O aparelho ainda funciona. Só o cabo removível falhou.
+
+A fábrica precisa de materiais antes da montagem.
+
+Use a fabricação como segunda etapa e conserve o que ainda funciona.
+
+A troca de um cabo prolonga o uso do aparelho. O lançamento de outro modelo não torna o anterior inútil.
+
+computacao-inventor-a12-p02
+
+Um tablet foi avaliado e não tem conserto. As peças podem conter materiais aproveitáveis e substâncias que exigem manejo especializado. Com um adulto, proteja os dados antes da entrega e procure um ponto autorizado. Não desmonte peças nem leve baterias para o lixo comum.
+
+Prepare o aparelho sem conserto para descarte responsável.
+
+Lembre o que ficou guardado nele.
+
+Quem pode lidar com componentes com segurança?
+
+O aparelho contém arquivos da turma. Um adulto acompanha a entrega.
+
+A entrega também precisa proteger as informações da turma.
+
+Um ponto autorizado encaminha os componentes para tratamento adequado.
+
+O encaminhamento protege dados e reduz o risco de contaminar o ambiente. Materiais podem ser recuperados.
+
+computacao-inventor-a13-p01
+
+Este modelo escolar usa quatro períodos iguais. A cada período com luz, o painel produz duas unidades de energia. Na sombra, produz zero. Programe a soma percorrendo a lista. Depois compare o total com a previsão da equipe. Os números foram inventados para o teste.
+
+Calcule a energia dos quatro períodos do modelo.
+
+Conte os períodos com luz.
+
+O último período também entra no cálculo.
+
+Luz, sombra, luz, luz. Cada período iluminado rende 2.
+
+Compare os símbolos. A sombra deve contribuir com zero.
+
+Cada período iluminado rende duas unidades. Multiplique antes de somar.
+
+Três períodos iluminados renderam seis unidades no modelo simulado.
+
+computacao-inventor-a13-p02
+
+Na segunda série há apenas dois períodos com luz. A produção muda sem que a regra precise mudar. Para compartilhar, indique que usamos uma simulação, compare as duas séries e evite transformar um resultado do modelo em uma afirmação sobre qualquer painel real.
+
+Compare a nova série e assine a fonte dos dados.
+
+Use o mesmo valor por período.
+
+Como os números foram obtidos nesta aula?
+
+Série A • 3 períodos de luz. Série B • 2. Cada período rende 2.
+
+Dois períodos com duas unidades cada. Confira o produto.
+
+Compare com as seis unidades de A e identifique a origem da lista.
+
+A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar.
+
+computacao-inventor-a14-p01
+
+Vamos construir um jogo por turnos. Em cada coluna escolha a pista de cima ou a de baixo. Uma estrela vale um ponto e uma rocha não dá pontos. O objetivo é atingir dois pontos e parar imediatamente. Monte a regra. Depois, experimente os dois caminhos e confira o placar.
+
+Programe a corrida. Uma estrela vale 1 e a meta é 2.
+
+Compare a mudança no placar ao pegar uma estrela.
+
+Um caminho de rochas deve terminar com zero.
+
+Rochas não pontuam. Teste a pista e confira as regras.
+
+Uma estrela precisa acrescentar exatamente um ponto.
+
+Observe o placar ao passar pela rocha e o instante em que a corrida deve parar.
+
+O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota.
+
+computacao-inventor-a14-p02
+
+A equipe quer uma fase de três pontos. Reutilize a regra do placar e mude apenas a meta. A primeira versão ainda para na segunda estrela. Reproduza a falha e confira se a nova versão também funciona quando a nave encontra uma rocha.
+
+Ajuste a meta para 3 sem mudar o valor dos objetos.
+
+Compare a meta nova com a da primeira fase.
+
+Troque apenas a condição de encerramento.
+
+Estrela vale 1. Rocha vale zero. A nova meta é 3.
+
+O valor da estrela já funcionava. Preserve a mesma pontuação.
+
+Faça a rocha valer zero e confira o limite que encerra esta fase.
+
+A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina.
+
+computacao-inventor-a15-p01
+
+Uma boa página diz o que fazer, para quem foi criada e quem contribuiu. Escolha um título, defina a meta de uma fase e escolha um tema visual. A página monta o jogo e o manual com essas decisões. Você pode baixar a criação e testar localmente antes de compartilhar.
+
+Crie uma página de jogo com título, meta e tema.
+
+O título dá uma identidade à página.
+
+Defina a meta e escolha as cores.
+
+Escolha sua versão. O manual deve acompanhar a regra do jogo.
+
+Escolha um título para seu jogo.
+
+Complete as decisões para montar o manual.
+
+Página pronta para teste. Confira as instruções com alguém antes de publicar.
+
+computacao-inventor-a15-p02
+
+A equipe definiu a meta e revisou o manual. O sistema forneceu a base do jogo. Na capa há um desenho autorizado da turma e uma foto de alguém que não deu permissão. Prepare uma publicação restrita com os créditos das contribuições. Esta prévia apenas simula a publicação.
+
+Prepare o mural da turma com autorização e créditos.
+
+Confira a permissão para a imagem escolhida.
+
+Registre tanto o trabalho da equipe quanto o apoio usado.
+
+O desenho está liberado. A foto não tem autorização.
+
+A foto ainda não tem autorização. Escolha a capa que podemos usar.
+
+Confira quem contribuiu e limite a visualização ao público combinado.
+
+Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los.

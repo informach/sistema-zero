@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-8",
+  "title": "Pacotes em trânsito",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um sinal em partes\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O pacote que faltou\n\nRecompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Chegaram 3 • RA, 1 • AU e 2 • RO.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o recado na ordem dos números.",
+                "hints": [
+                  "Use o número e não a ordem de chegada.",
+                  "O pacote do meio tem número dois."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pacotes",
+                  "historia": "A estação de origem divide uma mensagem em pedaços numerados. Os equipamentos da rede podem encaminhar cada pedaço por caminhos diferentes. Por isso nem sempre eles chegam em ordem. Observe o número de cada pacote e reconstrua a mensagem no destino.",
+                  "titulo": "Um sinal em partes",
+                  "quadro": "Chegaram 3 • RA, 1 • AU e 2 • RO.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro",
+                      "opcoes": ["3 • RA", "1 • AU", "2 • RO"]
+                    },
+                    {
+                      "nome": "Segundo",
+                      "opcoes": ["3 • RA", "1 • AU", "2 • RO"]
+                    },
+                    {
+                      "nome": "Terceiro",
+                      "opcoes": ["3 • RA", "1 • AU", "2 • RO"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pacotes",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "O destino começa pelo pacote de número um.",
+                  "tente": "Observe a primeira posição que saiu da ordem. Não repita um pacote.",
+                  "explanation": "O destino recompôs AURORA, apesar de os pacotes terem chegado fora de ordem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere o recado sem repetir a última parte.",
+                "hints": [
+                  "Uma cópia não ocupa o lugar de outro número.",
+                  "Que parte ainda não está na lista?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "protocolo",
+                  "historia": "O receptor esperava três pacotes, mas recebeu um, três e outra cópia de três. Um protocolo é um acordo sobre como comunicar. Aqui, o receptor ignora duplicatas, pede só a parte ausente e confirma somente depois de reunir os três números.",
+                  "titulo": "O pacote que faltou",
+                  "quadro": "Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.",
+                  "grupos": [
+                    {
+                      "nome": "Cópia de 3",
+                      "opcoes": ["Guardar duas vezes", "Ignorar a cópia"]
+                    },
+                    {
+                      "nome": "Pedir de novo",
+                      "opcoes": ["Pacote 1", "Pacote 2", "Pacote 3"]
+                    },
+                    {
+                      "nome": "Confirmar",
+                      "opcoes": ["Antes de verificar", "Após conferir todos"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantos números diferentes chegaram no início?",
+                    "opcoes": ["2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "protocolo",
+                  "planos": [[1, 1, 1]],
+                  "ajuste": "O pacote três já está guardado.",
+                  "tente": "Confira qual número falta e em que momento a confirmação é segura.",
+                  "explanation": "O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um sinal em partes",
+      "objective": "Recompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O pacote que faltou",
+      "objective": "Recompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Recompor uma mensagem a partir de pacotes e aplicar regras de confirmação e reenvio.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
