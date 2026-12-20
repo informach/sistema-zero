@@ -3970,6 +3970,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     (by('avancoCena').textContent =
       document.querySelectorAll('#observaveisCena input:checked').length +
       ' de 10 habilidades observadas')
+  by('salvarCena').hidden = document.documentElement.dataset.nivel !== 'avancado'
   by('salvarCena').onclick = () => {
     const notes = [
       'Computação · Construtor · Avançado',
