@@ -2,19 +2,19 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. No projeto da estante da turma. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
+Questão 1. Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?
 
-Alternativa A. Pegar o que precisa sem combinar o pagamento.
+Alternativa A. Contar o mesmo dinheiro em duas carteiras.
 
-Alternativa B. Criar dinheiro ao trocar de banca.
+Alternativa B. Tirar as etiquetas para resolver a falta.
 
-Alternativa C. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+Alternativa C. Pagar a compra necessária e adiar a outra.
 
-Alternativa D. Obrigar a outra banca a aceitar o objeto.
+Alternativa D. Pagar a compra menos importante e esquecer a necessária.
 
-Alternativa E. Fazer todas as bancas cobrarem o mesmo valor.
+Alternativa E. Somar ao dinheiro um crédito que ninguém combinou.
 
-Questão 2. No projeto da estante da turma. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
+Questão 2. O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
 
 Alternativa A. O valor digitado pelo comprador no aplicativo dele.
 
@@ -26,158 +26,158 @@ Alternativa D. O nome do banco escrito no comprovante.
 
 Alternativa E. O limite de crédito disponível para você.
 
-Questão 3. Debinha tinha 56 reais. Pagou 18 reais por papel e 13 reais por tinta. Quanto sobrou?
+Questão 3. O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?
 
-Alternativa A. R$ 31,00
+Alternativa A. R$ 38,00
 
-Alternativa B. R$ 25,00
+Alternativa B. R$ 51,00
 
-Alternativa C. R$ 43,00
+Alternativa C. R$ 31,00
 
-Alternativa D. R$ 38,00
+Alternativa D. R$ 25,00
 
-Alternativa E. R$ 56,00
+Alternativa E. R$ 69,00
 
-Questão 4. Debinha precisa de 4 cadernos iguais. O pacote com essa quantidade sai por 30 reais. Um caderno avulso custa 9 reais. Quanto o pacote economiza?
+Questão 4. Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?
 
 Alternativa A. R$ 9,00
 
-Alternativa B. R$ 30,00
+Alternativa B. R$ 32,00
 
-Alternativa C. R$ 5,00
+Alternativa C. R$ 6,00
 
-Alternativa D. R$ 6,00
+Alternativa D. R$ 4,00
 
-Alternativa E. R$ 1,00
+Alternativa E. R$ 2,00
 
-Questão 5. Um jogo custa 36 reais. No caixa, o preço baixa 7 reais. Quanto se paga?
+Questão 5. Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?
+
+Alternativa A. R$ 14,00
+
+Alternativa B. R$ 21,00
+
+Alternativa C. R$ 29,00
+
+Alternativa D. R$ 43,00
+
+Alternativa E. R$ 7,00
+
+Questão 6. Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?
+
+Alternativa A. Dizer a senha e pedir que ele esqueça.
+
+Alternativa B. Mostrar uma foto do cartão e da senha.
+
+Alternativa C. Escrever a senha no chat da turma.
+
+Alternativa D. Deixar a conta aberta para ele usar depois.
+
+Alternativa E. Chamar um adulto de confiança e manter a senha em segredo.
+
+Questão 7. A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?
+
+Alternativa A. 5 semanas
+
+Alternativa B. 2 semanas
+
+Alternativa C. 4 semanas
+
+Alternativa D. 3 semanas
+
+Alternativa E. 7 semanas
+
+Questão 8. Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?
 
 Alternativa A. R$ 7,00
 
-Alternativa B. R$ 29,00
+Alternativa B. R$ 18,00
 
-Alternativa C. R$ 43,00
-
-Alternativa D. R$ 28,00
-
-Alternativa E. R$ 36,00
-
-Questão 6. No projeto da estante da turma. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
-
-Alternativa A. Mandar só metade do código.
-
-Alternativa B. Abrir o link para ver se aparece um logotipo.
-
-Alternativa C. Responder com o código, mas sem o nome.
-
-Alternativa D. Enviar o código e depois apagar a mensagem.
-
-Alternativa E. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
-
-Questão 7. Debinha quer juntar 63 reais e já tem 27. Vai guardar 9 reais por semana, sem rendimento. Quantas semanas faltam?
-
-Alternativa A. 4 semanas
-
-Alternativa B. 3 semanas
-
-Alternativa C. 7 semanas
-
-Alternativa D. 5 semanas
-
-Alternativa E. 27 semanas
-
-Questão 8. Debinha tem 56 reais. Quer separar 18 para um compromisso e gastar 31 em materiais. Quanto sobra ao fazer as duas coisas?
-
-Alternativa A. R$ 7,00
-
-Alternativa B. R$ 0,00
-
-Alternativa C. R$ 8,00
+Alternativa C. R$ 25,00
 
 Alternativa D. R$ 38,00
 
-Alternativa E. R$ 13,00
+Alternativa E. R$ 31,00
 
-Questão 9. No projeto da estante da turma. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+Questão 9. A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?
 
-Alternativa A. Quem comprou o título.
+Alternativa A. Nos dois, porque valem em reais.
 
-Alternativa B. O governo federal, por meio do Tesouro Nacional.
+Alternativa B. No título público federal.
 
-Alternativa C. As outras pessoas da turma.
+Alternativa C. Só no papel com o prazo mais longo.
 
-Alternativa D. O índice de preços.
+Alternativa D. Em nenhum, porque os dois podem aparecer no banco.
 
-Alternativa E. A loja onde a pessoa faz compras.
+Alternativa E. No CDB.
 
-Questão 10. No projeto da estante da turma. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Questão 10. Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?
 
-Alternativa A. A loja na qual se usará o dinheiro.
+Alternativa A. Basta pedir na quinta para receber antes.
 
-Alternativa B. O Tesouro Nacional.
+Alternativa B. O valor dobra para cobrir a espera.
 
-Alternativa C. O índice de inflação.
+Alternativa C. O prazo começa a valer só depois de quinta.
 
-Alternativa D. O Banco A.
+Alternativa D. Esse dinheiro fica disponível tarde demais.
 
-Alternativa E. Quem fez a aplicação.
+Alternativa E. O dinheiro fica disponível assim que a turma faz planos.
 
-Questão 11. No projeto da estante da turma. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Questão 11. Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?
 
-Alternativa A. Em que dia as fichas poderão ser retiradas.
+Alternativa A. A primeira, com duas moedas a mais.
 
-Alternativa B. A cor do cartão.
+Alternativa B. A segunda, com duas moedas a mais.
 
-Alternativa C. Qual é a banca mais visitada.
+Alternativa C. A primeira, com oito a mais.
 
-Alternativa D. Qual número aparece primeiro no cartão.
+Alternativa D. A segunda, com quatro a mais.
 
-Alternativa E. O nome de quem desenhou o tabuleiro.
+Alternativa E. As duas entregam dez.
 
-Questão 12. No projeto da estante da turma. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Questão 12. Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?
 
-Alternativa A. Será que toda aplicação paga a mesma coisa?
+Alternativa A. Decidir pelo número de curtidas.
 
-Alternativa B. A taxa maior faz o dinheiro aparecer antes?
+Alternativa B. Mandar o anúncio a todos os colegas.
 
-Alternativa C. O nome do produto garante o pagamento?
+Alternativa C. Aceitar se o nome parecer conhecido.
 
-Alternativa D. Qual é o tamanho da letra do anúncio?
+Alternativa D. Pagar pouco para testar a promessa.
 
-Alternativa E. Quem se compromete a pagar e o que pode acontecer se não pagar?
+Alternativa E. Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
 
-Questão 13. No projeto da estante da turma. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Questão 13. Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?
 
-Alternativa A. Escolher pelo desenho da tela.
+Alternativa A. Oito moedas.
 
-Alternativa B. Contar quantos botões há na página.
+Alternativa B. Nenhuma moeda.
 
-Alternativa C. Olhar a ordem em que os produtos aparecem.
+Alternativa C. Cinco moedas.
 
-Alternativa D. Ler o tipo de produto e as condições de cobertura.
+Alternativa D. Três moedas.
 
-Alternativa E. Usar a taxa como se fosse a garantia.
+Alternativa E. Uma moeda.
 
-Questão 14. No projeto da estante da turma. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+Questão 14. Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?
 
-Alternativa A. Um empréstimo ao governo federal.
+Alternativa A. Fica igual ao preço de um produto da loja.
 
-Alternativa B. Um saldo em dinheiro igual ao lucro da empresa.
+Alternativa B. Passa a valer sempre o dobro.
 
-Alternativa C. Um preço garantido para revenda.
+Alternativa C. Aumenta toda vez que se perde um cliente.
 
-Alternativa D. Uma promessa de receber o mesmo valor todo mês.
+Alternativa D. A loja tem de devolver o preço inicial.
 
-Alternativa E. Uma pequena participação na empresa.
+Alternativa E. Pode cair se as pessoas esperarem vendas menores.
 
-Questão 15. No projeto da estante da turma. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+Questão 15. O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?
 
-Alternativa A. Os dois são taxas de juros de uma mesma conta.
+Alternativa A. Uma ação que cai sai da cesta na hora.
 
-Alternativa B. Os dois são depósitos cobertos da mesma forma.
+Alternativa B. O índice mostra quanto cada loja vendeu.
 
-Alternativa C. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Alternativa C. Outras ações da cesta podem ter subido o bastante.
 
-Alternativa D. A B3 é um índice. O Ibovespa é um banco.
+Alternativa D. O índice mede só a ação que caiu.
 
-Alternativa E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.
+Alternativa E. Todas as ações precisam mudar do mesmo jeito.

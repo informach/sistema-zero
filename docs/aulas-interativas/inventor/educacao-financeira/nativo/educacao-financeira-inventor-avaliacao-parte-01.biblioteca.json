@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-inventor-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-inventor-avaliacao",
     "title": "Educação financeira • inventor • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-inventor-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -299,7 +299,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -348,10 +348,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -362,7 +362,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -411,10 +411,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -474,10 +474,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -537,10 +537,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -600,10 +600,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -663,10 +663,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -726,10 +726,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -789,10 +789,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -852,10 +852,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -915,10 +915,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -929,7 +929,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -978,10 +978,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -992,7 +992,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1015,7 +1015,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "O dinheiro precisa estar disponível até a data de pagar a despesa."
                         },
                         {
                           "id": "blank",
@@ -1041,10 +1041,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1055,30 +1055,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O Banco A."
+                          "label": "O Banco Lua."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem fez a aplicação."
+                          "label": "O governo federal."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Tesouro Nacional."
+                          "label": "Os dois em partes iguais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de inflação."
+                          "label": "A bolsa de valores."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "O Banco Sol."
                         },
                         {
                           "id": "blank",
@@ -1088,13 +1088,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-2": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-3": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-4": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-5": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1104,10 +1104,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1118,7 +1118,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1167,10 +1167,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1181,7 +1181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1230,10 +1230,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -1244,7 +1244,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1293,10 +1293,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -1307,30 +1307,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "O de receber tudo antes do prazo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "O de o índice de preços deixar de existir."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "O de crédito, ligado à capacidade de pagar."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "O de perder a senha do aplicativo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "O de o dinheiro mudar de moeda."
                         },
                         {
                           "id": "blank",
@@ -1340,13 +1340,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-2": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-3": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-4": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-5": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1356,10 +1356,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -1370,30 +1370,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Somente após um ano."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "A partir do segundo dia."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "No dia do depósito."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Depois de completar os 90 dias."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Apenas depois de receber juros duas vezes."
                         },
                         {
                           "id": "blank",
@@ -1403,13 +1403,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-2": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-3": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-4": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-5": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1419,10 +1419,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -1433,7 +1433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1482,10 +1482,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -1496,7 +1496,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1545,10 +1545,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q20"
                 }
               }
             ]
@@ -1583,7 +1583,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1632,10 +1632,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1646,7 +1646,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1695,10 +1695,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1758,10 +1758,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1821,10 +1821,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1884,10 +1884,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -1947,10 +1947,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -2010,10 +2010,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -2073,10 +2073,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -2136,10 +2136,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -2199,10 +2199,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -2213,7 +2213,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2262,10 +2262,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -2276,7 +2276,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2299,7 +2299,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "O dinheiro precisa estar disponível até a data de pagar a despesa."
                         },
                         {
                           "id": "blank",
@@ -2325,10 +2325,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -2339,30 +2339,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
+                    "prompt": "O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O Banco A."
+                          "label": "O Banco Lua."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem fez a aplicação."
+                          "label": "O governo federal."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Tesouro Nacional."
+                          "label": "Os dois em partes iguais."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O índice de inflação."
+                          "label": "A bolsa de valores."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A loja na qual se usará o dinheiro."
+                          "label": "O Banco Sol."
                         },
                         {
                           "id": "blank",
@@ -2372,13 +2372,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                      "explanation": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-2": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-3": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-4": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
-                        "opcao-5": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
+                        "opcao-1": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-2": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-3": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-4": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+                        "opcao-5": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2388,10 +2388,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2402,7 +2402,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2451,10 +2451,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2465,7 +2465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2514,10 +2514,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -2528,7 +2528,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2577,10 +2577,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -2591,30 +2591,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "O de receber tudo antes do prazo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "O de o índice de preços deixar de existir."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "O de crédito, ligado à capacidade de pagar."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "O de perder a senha do aplicativo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "O de o dinheiro mudar de moeda."
                         },
                         {
                           "id": "blank",
@@ -2624,13 +2624,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-2": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-3": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-4": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+                        "opcao-5": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2640,10 +2640,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -2654,30 +2654,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
+                    "prompt": "Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar a taxa como se fosse a garantia."
+                          "label": "Somente após um ano."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher pelo desenho da tela."
+                          "label": "A partir do segundo dia."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Olhar a ordem em que os produtos aparecem."
+                          "label": "No dia do depósito."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ler o tipo de produto e as condições de cobertura."
+                          "label": "Depois de completar os 90 dias."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Contar quantos botões há na página."
+                          "label": "Apenas depois de receber juros duas vezes."
                         },
                         {
                           "id": "blank",
@@ -2687,13 +2687,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                      "explanation": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-2": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-3": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-4": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
-                        "opcao-5": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
+                        "opcao-1": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-2": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-3": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-4": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+                        "opcao-5": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2703,10 +2703,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -2717,7 +2717,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2766,10 +2766,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -2780,7 +2780,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira da escola. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2829,10 +2829,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-inventor:educacao-financeira:avaliacao-reservada-inventor-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-inventor-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-inventor-simulado-autoral-v3-q20"
                 }
               }
             ]

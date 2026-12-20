@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-visionario-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-simulado-final",
+    "title": "Computação · Visionário · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-visionario-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EM13CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EM13CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EM13CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EM13CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EM13CO08",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EM13CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EM13CO14",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EM13CO20",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EM13CO26",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO20",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três telas usam a mesma regra para conferir datas. Qual forma de reorganizar o programa reduz divergências quando a regra mudar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Copiar a regra uma quarta vez"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Criar três fórmulas diferentes"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Usar uma função comum chamada pelas três telas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a regra dentro de uma imagem"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-2": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-4": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A regra fica em um único lugar e é chamada por todas as telas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO01",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para buscar um item, A examina até n elementos. B, numa lista já ordenada, reduz a metade do intervalo por rodada. Se o volume dobra, o que muda no pior caso de B?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As rodadas dobram sempre"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As rodadas aumentam em n"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A busca fica mais lenta que ler a lista toda em qualquer caso"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A busca precisa de no máximo uma rodada a mais"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-2": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-3": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO03",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas dificulta a navegação por teclado. Qual avaliação permite comparar os dois para uso na escola?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Medir tempo e observar se estudantes conseguem concluir a tarefa com e sem mouse"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escolher aquele com ícone mais conhecido"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Contar quantas linhas há no código sem testar"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-3": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-4": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO06",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas salas usam a mesma rede. Aulas de vídeo ficam instáveis quando todos enviam arquivos grandes no mesmo horário. Qual teste verifica a hipótese de saturação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Medir a perda e o atraso com e sem os envios, mantendo a mesma chamada"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar o tema visual da chamada"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Medir apenas o tamanho das telas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-3": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-4": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO07",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um projeto de pesquisa precisa saber quantas pessoas acessam uma página por semana. Qual coleta reduz a exposição?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Guardar nomes e endereços de cada pessoa"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pedir acesso aos contatos de todos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar os registros individuais completos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Registrar somente contagens semanais agregadas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-2": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-3": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A contagem agregada atende ao objetivo sem manter um histórico individual."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO08",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um classificador foi treinado só com fotos de folhas saudáveis em luz forte. Por que ele pode falhar ao receber folhas doentes à sombra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O sistema aprende automaticamente todos os casos ausentes"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As novas imagens têm condições diferentes das amostras de treino"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Mais fotos saudáveis garantem desempenho na sombra"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Qualquer imagem nova prova que a ferramenta funciona"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-3": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-4": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO10",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico viral mostra crescimento extraordinário, mas o eixo começa em 97 e a fonte não é identificada. Qual é a melhor checagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Buscar os dados originais, conferir a escala e investigar a autoria"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confiar porque o gráfico tem várias cores"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Assumir que todo eixo deve começar no mesmo número em qualquer contexto"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Compartilhar para medir a reação do público"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-3": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-4": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Escala, fonte e propósito são necessários para interpretar a mensagem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO14",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma postagem sobre saúde será compartilhada pela escola. Um número vem de um estudo antigo já corrigido. Como publicar com responsabilidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Manter a versão antiga porque tem mais compartilhamentos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Apagar a fonte e manter o número"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar em imagem para impedir correções"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar a versão atualizada, registrar a fonte e retirar a afirmação incorreta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-2": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-3": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO20",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um grupo quer usar áudio com licença que permite remixar desde que a autoria seja creditada. Qual escolha respeita essa condição?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Trocar o nome do autor pelo nome do grupo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Omitir o crédito por o trecho ser curto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Dar o crédito exigido na publicação do remix"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Marcar a publicação como privada e ignorar a licença"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-2": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-4": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A permissão para remixar pode depender do cumprimento de condições explícitas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO26",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três telas usam a mesma regra para conferir datas. Qual forma de reorganizar o programa reduz divergências quando a regra mudar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Copiar a regra uma quarta vez"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Criar três fórmulas diferentes"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Usar uma função comum chamada pelas três telas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a regra dentro de uma imagem"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-2": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-4": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A regra fica em um único lugar e é chamada por todas as telas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO01",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para buscar um item, A examina até n elementos. B, numa lista já ordenada, reduz a metade do intervalo por rodada. Se o volume dobra, o que muda no pior caso de B?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As rodadas dobram sempre"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As rodadas aumentam em n"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A busca fica mais lenta que ler a lista toda em qualquer caso"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A busca precisa de no máximo uma rodada a mais"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-2": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "opcao-3": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma redução pela metade elimina o efeito de dobrar a quantidade inicial."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO03",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas dificulta a navegação por teclado. Qual avaliação permite comparar os dois para uso na escola?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Medir tempo e observar se estudantes conseguem concluir a tarefa com e sem mouse"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escolher aquele com ícone mais conhecido"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Contar quantas linhas há no código sem testar"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-3": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-4": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO06",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas salas usam a mesma rede. Aulas de vídeo ficam instáveis quando todos enviam arquivos grandes no mesmo horário. Qual teste verifica a hipótese de saturação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Medir a perda e o atraso com e sem os envios, mantendo a mesma chamada"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar o tema visual da chamada"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Medir apenas o tamanho das telas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-3": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-4": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO07",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um projeto de pesquisa precisa saber quantas pessoas acessam uma página por semana. Qual coleta reduz a exposição?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Guardar nomes e endereços de cada pessoa"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pedir acesso aos contatos de todos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar os registros individuais completos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Registrar somente contagens semanais agregadas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-2": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-3": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A contagem agregada atende ao objetivo sem manter um histórico individual."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO08",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um classificador foi treinado só com fotos de folhas saudáveis em luz forte. Por que ele pode falhar ao receber folhas doentes à sombra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O sistema aprende automaticamente todos os casos ausentes"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As novas imagens têm condições diferentes das amostras de treino"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Mais fotos saudáveis garantem desempenho na sombra"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Qualquer imagem nova prova que a ferramenta funciona"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-3": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-4": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO10",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico viral mostra crescimento extraordinário, mas o eixo começa em 97 e a fonte não é identificada. Qual é a melhor checagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Buscar os dados originais, conferir a escala e investigar a autoria"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confiar porque o gráfico tem várias cores"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Assumir que todo eixo deve começar no mesmo número em qualquer contexto"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Compartilhar para medir a reação do público"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-3": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-4": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Escala, fonte e propósito são necessários para interpretar a mensagem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO14",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma postagem sobre saúde será compartilhada pela escola. Um número vem de um estudo antigo já corrigido. Como publicar com responsabilidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Manter a versão antiga porque tem mais compartilhamentos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Apagar a fonte e manter o número"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar em imagem para impedir correções"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar a versão atualizada, registrar a fonte e retirar a afirmação incorreta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-2": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-3": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO20",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um grupo quer usar áudio com licença que permite remixar desde que a autoria seja creditada. Qual escolha respeita essa condição?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Trocar o nome do autor pelo nome do grupo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Omitir o crédito por o trecho ser curto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Dar o crédito exigido na publicação do remix"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Marcar a publicação como privada e ignorar a licença"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-2": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-4": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A permissão para remixar pode depender do cumprimento de condições explícitas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO26",
+                  "problemFamilyKey": "simulado-visionario:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-visionario-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "visionario",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-visionario-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EM13CO01",
+            "EM13CO03",
+            "EM13CO06",
+            "EM13CO07",
+            "EM13CO08",
+            "EM13CO10",
+            "EM13CO14",
+            "EM13CO20",
+            "EM13CO26"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}

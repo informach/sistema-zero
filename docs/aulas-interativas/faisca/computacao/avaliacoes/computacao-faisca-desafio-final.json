@@ -1,0 +1,1407 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-faisca-desafio-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-desafio-final",
+    "title": "Computação · Faísca · Desafio final",
+    "description": "Resolver situações de passos, aparelhos e cuidado no uso de telas.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-faisca-desafio-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Desafio final de Computação",
+        "description": "Resolver situações de passos, aparelhos e cuidado no uso de telas.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Resolver situações de passos, aparelhos e cuidado no uso de telas.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EI03CO02",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EI03CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Mundo Digital · EI03CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EI03CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Cultura Digital · EI03CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Cultura Digital · EI03CO11",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Ouça uma história de cada vez, veja os cartões e mostre sua escolha. Você pode tentar de novo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ouvir e apontar a escolha. Um adulto pode tocar na opção indicada pela criança."
+        ],
+        "professionalGuidance": [
+          "Prática sem nota e sem cronômetro. Convide a criança a mostrar como pensou."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Desafio final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir e apontar a escolha. Um adulto pode tocar na opção indicada pela criança."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para plantar uma semente, primeiro faça um buraco. Depois coloque a semente e cubra com terra. O que vem logo depois de fazer o buraco?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Fazer um buraco. Colocar a semente. Cobrir com terra.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Fazer um buraco",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Colocar a semente",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Cobrir com terra",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cobrir com terra"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Colocar a semente"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fazer outro buraco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Faça o buraco, coloque a semente e só então cubra.",
+                        "opcao-3": "Faça o buraco, coloque a semente e só então cubra."
+                      },
+                      "explanation": "Faça o buraco, coloque a semente e só então cubra."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO02",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-1",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na brincadeira, a ordem é palma, pé, palma, pé, palma. Qual movimento vem agora?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Palma. Pé. Palma. Pé. Palma. ?.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Pé",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 122],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 145],
+                          "text": "Pé",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 160],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 183],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 198],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 221],
+                          "text": "?",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Bater palma"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Girar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Bater o pé"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Depois de cada palma vem uma batida do pé.",
+                        "opcao-2": "Depois de cada palma vem uma batida do pé."
+                      },
+                      "explanation": "Depois de cada palma vem uma batida do pé."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO01",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-2",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O visor do brinquedo apagou quando Lia apertou o botão de desligar. O que mudou?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Visor aceso. Botão de desligar. Visor apagado.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Visor aceso",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Botão de desligar",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Visor apagado",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O brinquedo ficou desligado"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O brinquedo virou outro"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O botão desapareceu"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "É o mesmo brinquedo. O que mudou foi o estado dele.",
+                        "opcao-3": "É o mesmo brinquedo. O que mudou foi o estado dele."
+                      },
+                      "explanation": "É o mesmo brinquedo. O que mudou foi o estado dele."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-3",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho do sino pode ser ativado tocando nele ou apertando a tecla marcada. Qual outra ação funciona quando a tela não responde ao toque?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Sino na tela. Toque ou tecla marcada.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Sino na tela",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Toque ou tecla marcada",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Balançar a mesa"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Esperar o sino sozinho"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Apertar a tecla marcada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas ações foram combinadas para tocar o mesmo sino.",
+                        "opcao-2": "As duas ações foram combinadas para tocar o mesmo sino."
+                      },
+                      "explanation": "As duas ações foram combinadas para tocar o mesmo sino."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO09",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-4",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer mostrar no mural uma foto em que aparece um colega. O colega pediu para guardar a foto só com vocês. O que fazer?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Foto em grupo. Pedido: guardar a foto.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Foto em grupo",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Pedido: guardar a foto",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Mostrar a foto mesmo assim"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Respeitar o pedido e guardar a foto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pedir a outra pessoa que mostre"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A escolha do colega sobre a própria imagem precisa ser respeitada.",
+                        "opcao-3": "A escolha do colega sobre a própria imagem precisa ser respeitada."
+                      },
+                      "explanation": "A escolha do colega sobre a própria imagem precisa ser respeitada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO10",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-5",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois de brincar na tela, seus olhos estão cansados. O que você pode combinar com um adulto?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Olhos cansados. Hora de escolher.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Olhos cansados",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Hora de escolher",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Fazer uma pausa e olhar para longe"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Chegar ainda mais perto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Aumentar a luz da tela e continuar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Uma pausa deixa você descansar os olhos e mudar de posição.",
+                        "opcao-3": "Uma pausa deixa você descansar os olhos e mudar de posição."
+                      },
+                      "explanation": "Uma pausa deixa você descansar os olhos e mudar de posição."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO11",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-6",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Desafio final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir e apontar a escolha. Um adulto pode tocar na opção indicada pela criança."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para plantar uma semente, primeiro faça um buraco. Depois coloque a semente e cubra com terra. O que vem logo depois de fazer o buraco?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Fazer um buraco. Colocar a semente. Cobrir com terra.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Fazer um buraco",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Colocar a semente",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Cobrir com terra",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cobrir com terra"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Colocar a semente"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fazer outro buraco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Faça o buraco, coloque a semente e só então cubra.",
+                        "opcao-3": "Faça o buraco, coloque a semente e só então cubra."
+                      },
+                      "explanation": "Faça o buraco, coloque a semente e só então cubra."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO02",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-1",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na brincadeira, a ordem é palma, pé, palma, pé, palma. Qual movimento vem agora?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Palma. Pé. Palma. Pé. Palma. ?.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Pé",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 122],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 145],
+                          "text": "Pé",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 160],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 183],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 198],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 221],
+                          "text": "?",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Bater palma"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Girar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Bater o pé"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Depois de cada palma vem uma batida do pé.",
+                        "opcao-2": "Depois de cada palma vem uma batida do pé."
+                      },
+                      "explanation": "Depois de cada palma vem uma batida do pé."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO01",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-2",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O visor do brinquedo apagou quando Lia apertou o botão de desligar. O que mudou?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Visor aceso. Botão de desligar. Visor apagado.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Visor aceso",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Botão de desligar",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 107],
+                          "text": "Visor apagado",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O brinquedo ficou desligado"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O brinquedo virou outro"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O botão desapareceu"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "É o mesmo brinquedo. O que mudou foi o estado dele.",
+                        "opcao-3": "É o mesmo brinquedo. O que mudou foi o estado dele."
+                      },
+                      "explanation": "É o mesmo brinquedo. O que mudou foi o estado dele."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO07",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-3",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho do sino pode ser ativado tocando nele ou apertando a tecla marcada. Qual outra ação funciona quando a tela não responde ao toque?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Sino na tela. Toque ou tecla marcada.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Sino na tela",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Toque ou tecla marcada",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Balançar a mesa"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Esperar o sino sozinho"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Apertar a tecla marcada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As duas ações foram combinadas para tocar o mesmo sino.",
+                        "opcao-2": "As duas ações foram combinadas para tocar o mesmo sino."
+                      },
+                      "explanation": "As duas ações foram combinadas para tocar o mesmo sino."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO09",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-4",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer mostrar no mural uma foto em que aparece um colega. O colega pediu para guardar a foto só com vocês. O que fazer?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Foto em grupo. Pedido: guardar a foto.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Foto em grupo",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Pedido: guardar a foto",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Mostrar a foto mesmo assim"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Respeitar o pedido e guardar a foto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pedir a outra pessoa que mostre"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A escolha do colega sobre a própria imagem precisa ser respeitada.",
+                        "opcao-3": "A escolha do colega sobre a própria imagem precisa ser respeitada."
+                      },
+                      "explanation": "A escolha do colega sobre a própria imagem precisa ser respeitada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO10",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-5",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois de brincar na tela, seus olhos estão cansados. O que você pode combinar com um adulto?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Cartões da situação",
+                      "description": "Olhos cansados. Hora de escolher.",
+                      "kind": "illustration",
+                      "width": 400,
+                      "height": 240,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 31],
+                          "text": "Olhos cansados",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
+                          "text": "Hora de escolher",
+                          "size": 23,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Fazer uma pausa e olhar para longe"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Chegar ainda mais perto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Aumentar a luz da tela e continuar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Uma pausa deixa você descansar os olhos e mudar de posição.",
+                        "opcao-3": "Uma pausa deixa você descansar os olhos e mudar de posição."
+                      },
+                      "explanation": "Uma pausa deixa você descansar os olhos e mudar de posição."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EI03CO11",
+                  "problemFamilyKey": "computacao-faisca-desafio-final:q-6",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "computacao-faisca-desafio-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "faisca",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-faisca-desafio-final",
+          "sourceKind": "mission",
+          "skillKeys": ["EI03CO02", "EI03CO01", "EI03CO07", "EI03CO09", "EI03CO10", "EI03CO11"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice"
+        }
+      }
+    }
+  ]
+}

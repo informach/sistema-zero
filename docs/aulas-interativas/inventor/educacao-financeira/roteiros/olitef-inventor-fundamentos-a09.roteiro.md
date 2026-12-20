@@ -1,6 +1,6 @@
 # Conhecer a renda fixa
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O que fica combinado na renda fixa?
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-inventor-fundamentos-a09-p01`
 
-**Na tela:** No "Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na remuneração prefixada, a taxa é definida de início", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o que cada regra informa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Três contratos de renda fixa chegaram à mesa", abrir três cartões de contrato com as regras em destaque e o resultado ainda oculto. No "No primeiro, a taxa é de oito por cento ao ano", separar taxa definida e índice variável com rótulos, sem depender só da cor. No "Mantenha o capital e o prazo iguais", alterar apenas o CDI e destacar a cláusula ligada a ele.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento. A regra de remuneração é conhecida na contratação. Isso não significa que o valor nunca oscila ou que não há risco de não pagamento.
+[curious] Três contratos de renda fixa chegaram à mesa. Em geral, quem investe empresta dinheiro ao emissor e se torna credor. A palavra fixa se refere à regra de remuneração combinada. Que parte do resultado já conhecemos?
 
-[engaging, conversational voice] Na remuneração prefixada, a taxa é definida de início. Na pós-fixada, o resultado acompanha um indicador, conforme uma regra contratada. Sabemos a regra, mas o valor futuro pode depender de taxas que ainda mudarão. Na híbrida, combinam-se uma parcela ligada a um indicador e uma taxa previamente definida.
+[engaging, conversational voice] No primeiro, a taxa é de oito por cento ao ano. É prefixada. No segundo, o cálculo acompanha cem por cento do CDI. É pós-fixado. No terceiro, o IPCA é combinado com quatro por cento ao ano. É uma regra híbrida.
 
-[engaging, conversational voice] Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano. O primeiro é prefixado, o segundo pós-fixado, o terceiro híbrido. Os números são hipóteses para identificar regras, não ofertas atuais.
-
-[engaging, conversational voice] Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate. Mesmo uma taxa prefixada não garante receber o montante contratado se houver inadimplência. E vender um título antes do vencimento pode produzir preço diferente do esperado. O nome renda fixa descreve a regra contratada; a análise continua necessária.
-
-[engaging, conversational voice] Olhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.
+[engaging, conversational voice] Mantenha o capital e o prazo iguais. Se o CDI mudar, qual contrato acompanha a mudança diretamente? A regra conhecida ainda deixa perguntas sobre o índice futuro, os custos, a venda antecipada e a capacidade do emissor de pagar.
 ```
 
 ## Parte 2. CDI, IPCA e comparações de rendimento
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-inventor-fundamentos-a09-p02`
 
-**Na tela:** No "Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "IPCA e IGP-M medem inflação por metodologias diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos organizar as referências", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Cento e dez por cento de quê? Em uma simulação, o CDI do período foi dez por cento", enquadrar a expressão do CDI dentro da porcentagem maior e manter o capital separado. No "Para estimar, multiplique dez por um vírgula um", preencher a primeira linha da tabela e deixar a segunda para a tentativa. No "O IPCA e o IGP-M acompanham preços com metodologias diferentes", agrupar as referências por função e exemplificar dois fatores sucessivos na mesma barra.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra. O nome CDI aparece nas provas como referência de juros ligada às operações entre instituições financeiras. A taxa DI é a referência normalmente chamada de CDI no cotidiano e costuma acompanhar de perto a Selic, sem ser a mesma coisa.
+[curious] Cento e dez por cento de quê? Em uma simulação, o CDI do período foi dez por cento. Se uma aplicação acompanha cento e dez por cento do CDI, a porcentagem incide sobre a referência. O capital não dobra por causa desse anúncio.
 
-[engaging, conversational voice] Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento. A conta é um vírgula dez vezes dez. Na operação real, a aplicação do percentual segue regras de acumulação diária; não devemos apresentar essa aproximação como fórmula universal para qualquer prazo.
+[engaging, conversational voice] Para estimar, multiplique dez por um vírgula um. Encontramos onze por cento. Agora faça o caminho de noventa por cento do CDI. A conta simplifica um período. Contratos reais podem aplicar percentuais a fatores diários e incluir custos.
 
-[engaging, conversational voice] IPCA e IGP-M medem inflação por metodologias diferentes. Selic é referência de juros. TR significa Taxa Referencial. Saber a função evita trocar índices só porque todos aparecem como percentuais.
-
-[engaging, conversational voice] No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada. Em um modelo anual com inflação de quatro por cento e taxa real de cinco, o fator é um vírgula zero quatro vezes um vírgula zero cinco: resultado de nove vírgula dois por cento. Somar quatro e cinco dá uma aproximação, não o resultado exato.
-
-[engaging, conversational voice] Vamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.
+[engaging, conversational voice] O IPCA e o IGP-M acompanham preços com metodologias diferentes. A TR é a Taxa Referencial. Em uma regra híbrida, a inflação e a taxa real se combinam por fatores. Somar as duas taxas diretamente pode dar apenas uma aproximação.
 ```

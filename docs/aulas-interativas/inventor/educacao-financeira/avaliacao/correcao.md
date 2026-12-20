@@ -70,15 +70,15 @@ O percentual da referência é conhecido. O valor futuro da referência ainda po
 
 ## Questão 12 • E
 
-O dinheiro precisa estar disponível antes do vencimento da despesa.
+O dinheiro precisa estar disponível até a data de pagar a despesa.
 
 O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
 
 ## Questão 13 • A
 
-O Banco A.
+O Banco Lua.
 
-O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
+O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.
 
 ## Questão 14 • B
 
@@ -100,15 +100,15 @@ Ter acesso ao dinheiro e receber o rendimento são condições diferentes.
 
 ## Questão 17 • C
 
-Quem se compromete a pagar e o que pode acontecer se não pagar?
+O de crédito, ligado à capacidade de pagar.
 
-Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.
 
 ## Questão 18 • D
 
-Ler o tipo de produto e as condições de cobertura.
+Depois de completar os 90 dias.
 
-A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.
+Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.
 
 ## Questão 19 • B
 

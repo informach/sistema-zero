@@ -16,6 +16,8 @@ Os manifestos nativos são produzidos por `preparar-laboratorios.ts` e `fontes-e
 
 A edição atual usa os três macrotemas da OLITEF e gera seis provas com 110 questões, além das seis situações mediadas da Faísca. O player e a correção em papel usam pesos de 3, 4 e 5 pontos por questão. O player também mostra os acertos. Os roteiros de voz trazem apenas os enunciados e as alternativas.
 
+Os simulados usam a edição editorial 3 e os manifestos de versão 4. O desafio mediado da Faísca mantém a edição 2 e o manifesto de versão 3. O gerador recusa enunciados idênticos ou conjuntos de alternativas iguais mesmo quando a ordem muda. As provas retomam habilidades de cálculo com novos valores. Confira também a progressão de dificuldade e o sentido de cada situação antes de publicar.
+
 Execute na raiz com as dependências do repositório e do workflow de materiais instaladas.
 
 ```sh

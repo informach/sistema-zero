@@ -9,23 +9,121 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. A gravação é hoje. O único cabo quebrou. O clube já tem microfone. Um anúncio de luzes diz “últimos minutos”.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada pista ao plano original.",
+                "hints": [
+                  "O que impede o som de chegar ao gravador?",
+                  "Veja se a condição para gravar foi atendida."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "Por que o empréstimo muda a prioridade?",
+                  "titulo": "Estúdio de som",
+                  "consulta": "A gravação é hoje. O único cabo quebrou. O clube já tem microfone. Um anúncio de luzes diz “últimos minutos”.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Impede a gravação", "Recurso disponível", "Pressão do anúncio"],
+                    "itens": ["Contagem regressiva", "Cabo quebrado", "Microfone"]
+                  },
+                  "respostas": [
+                    "A promoção sempre compensa.",
+                    "A necessidade foi atendida sem compra.",
+                    "A luz substitui o cabo."
+                  ],
+                  "leituras": [
+                    "A gravação é hoje. O único cabo quebrou. O clube já tem microfone. Um anúncio de luzes diz “últimos minutos”. Destinos. Impede a gravação, Recurso disponível, Pressão do anúncio. Peças. Contagem regressiva, Cabo quebrado, Microfone.",
+                    "Opção 1. A promoção sempre compensa. Opção 2. A necessidade foi atendida sem compra. Opção 3. A luz substitui o cabo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Se emprestarem um cabo, a compra ainda será urgente?",
+                    "opcoes": ["Continua urgente", "Pode esperar"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. O que impede o som de chegar ao gravador?",
+                  "tente": "Teste a explicação. Veja se a condição para gravar foi atendida.",
+                  "explanation": "O empréstimo resolve a falta do cabo. É possível querer luzes e ainda decidir comparar preços com calma."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. O caixa começou abril com R$ 30. Recebeu R$ 140 e pagou R$ 85 de materiais e R$ 25 de transporte. O próximo patrocínio chega em maio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre abril uma única vez.",
+                "hints": [
+                  "O valor inicial já está no painel. Deixe o mês seguinte fora.",
+                  "Compare o que já existia no primeiro dia com o que entrou menos o que saiu."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "Qual é a diferença entre saldo final e resultado do mês?",
+                  "titulo": "Fechamento de abril",
+                  "consulta": "O caixa começou abril com R$ 30. Recebeu R$ 140 e pagou R$ 85 de materiais e R$ 25 de transporte. O próximo patrocínio chega em maio.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 3000,
+                    "itens": ["Transporte", "Patrocínio de maio", "Receita de abril", "Materiais"],
+                    "valores": [-2500, 10000, 14000, -8500]
+                  },
+                  "respostas": [
+                    "Todo o saldo foi ganho em abril.",
+                    "O resultado foi R$ 60 e o saldo R$ 30.",
+                    "O mês acrescentou R$ 30 ao saldo anterior de R$ 30."
+                  ],
+                  "leituras": [
+                    "O caixa começou abril com R$ 30. Recebeu R$ 140 e pagou R$ 85 de materiais e R$ 25 de transporte. O próximo patrocínio chega em maio. Valor inicial, 30 reais. Transporte, menos 25 reais. Patrocínio de maio, mais 100 reais. Receita de abril, mais 140 reais. Materiais, menos 85 reais.",
+                    "Opção 1. Todo o saldo foi ganho em abril. Opção 2. O resultado foi R$ 60 e o saldo R$ 30. Opção 3. O mês acrescentou R$ 30 ao saldo anterior de R$ 30."
+                  ],
+                  "previsao": {
+                    "pergunta": "Abril termina com o dobro do saldo inicial?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. O valor inicial já está no painel. Deixe o mês seguinte fora.",
+                  "tente": "Teste a explicação. Compare o que já existia no primeiro dia com o que entrou menos o que saiu.",
+                  "explanation": "Receitas menos despesas dão R$ 30. Somar o caixa inicial leva a R$ 60. O patrocínio de maio não paga uma conta de abril."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +133,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +147,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +155,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir urgência real de pressão comercial e conciliar o caixa mensal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

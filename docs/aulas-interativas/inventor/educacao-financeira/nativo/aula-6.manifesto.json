@@ -9,23 +9,120 @@
       "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os juros da parte que reduz a dívida.",
+                "hints": [
+                  "Calcule 5% de R$ 300. Retire os juros da prestação para achar a amortização.",
+                  "A prestação tem duas funções. Some suas duas partes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que só parte da prestação reduz o principal?",
+                  "titulo": "Quanto abate a dívida?",
+                  "consulta": "Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juros do mês", "Amortização", "Dívida restante"],
+                    "itens": ["R$ 205", "R$ 80", "R$ 220", "R$ 15"]
+                  },
+                  "respostas": [
+                    "Os juros são dinheiro emprestado de novo.",
+                    "R$ 15 pagam juros e R$ 80 abatem a dívida.",
+                    "A taxa vale sobre R$ 95."
+                  ],
+                  "leituras": [
+                    "Um empréstimo de R$ 300 cobra 5% de juros sobre o saldo no primeiro mês. A primeira prestação é R$ 95. Não há outros custos. Destinos. Juros do mês, Amortização, Dívida restante. Peças. R$ 205, R$ 80, R$ 220, R$ 15.",
+                    "Opção 1. Os juros são dinheiro emprestado de novo. Opção 2. R$ 15 pagam juros e R$ 80 abatem a dívida. Opção 3. A taxa vale sobre R$ 95."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto da primeira prestação deve reduzir a dívida?",
+                    "opcoes": ["R$ 95", "R$ 80", "R$ 15"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[3, 1, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Calcule 5% de R$ 300. Retire os juros da prestação para achar a amortização.",
+                  "tente": "Teste a explicação. A prestação tem duas funções. Some suas duas partes.",
+                  "explanation": "A prestação cobre R$ 15 de juros e amortiza R$ 80. O saldo devedor passa a R$ 220. Não se descontam os R$ 95 inteiros do principal."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare os dois aumentos em reais.",
+                "hints": [
+                  "As duas bases eram R$ 200. Um aumento é de 5% e o outro de 10%.",
+                  "Compare o que a verba consegue comprar antes e depois."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "O que se pode concluir com esses dados?",
+                  "titulo": "O mesmo carrinho",
+                  "consulta": "Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Novo orçamento", "Novo preço", "Quanto falta"],
+                    "itens": ["R$ 220", "R$ 20", "R$ 10", "R$ 210"]
+                  },
+                  "respostas": [
+                    "A verba cresceu, mas perdeu poder de compra nessa cesta.",
+                    "Todo produto subiu 10%.",
+                    "A renda diminuiu em reais."
+                  ],
+                  "leituras": [
+                    "Antes, R$ 200 pagavam uma cesta. A cesta subiu 10% e o orçamento de R$ 200 cresceu 5%. Destinos. Novo orçamento, Novo preço, Quanto falta. Peças. R$ 220, R$ 20, R$ 10, R$ 210.",
+                    "Opção 1. A verba cresceu, mas perdeu poder de compra nessa cesta. Opção 2. Todo produto subiu 10%. Opção 3. A renda diminuiu em reais."
+                  ],
+                  "previsao": {
+                    "pergunta": "O orçamento novo cobre a mesma cesta?",
+                    "opcoes": ["Cobre", "Não cobre"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. As duas bases eram R$ 200. Um aumento é de 5% e o outro de 10%.",
+                  "tente": "Teste a explicação. Compare o que a verba consegue comprar antes e depois.",
+                  "explanation": "O orçamento foi a R$ 210, a cesta a R$ 220. Faltam R$ 10. Essa comparação não mede sozinha a inflação de todo o país."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "Uma parcela faz parte de um compromisso",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar dívida e custo do crédito e investigar perda de poder de compra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

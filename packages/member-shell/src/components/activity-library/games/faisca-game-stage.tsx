@@ -237,7 +237,15 @@ function GameStage({
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_ct_financas'
   const segundoGesto = aulaFinanceira && result?.marks?.includes('etapa-2')
-  const asked = toy && card ? card.toyPrompt : falaDaRodada(segundoGesto ? config.depois : prompt)
+  const prever =
+    config.mechanic === 'aula_ct_financas' &&
+    config.previsao &&
+    state.play.mechanic === 'aula_ct_financas' &&
+    state.play.previsao == null
+      ? config.previsao.pergunta
+      : null
+  const asked =
+    toy && card ? card.toyPrompt : falaDaRodada(prever ?? (segundoGesto ? config.depois : prompt))
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
@@ -260,7 +268,12 @@ function GameStage({
   const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
   const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
-  if (aulaFinanceira && passed) marks.add('concluida')
+  if (aulaFinanceira && passed) {
+    marks.add('concluida')
+    if (config.mechanic === 'aula_ct_financas' && config.previsao) {
+      for (const mark of result?.marks ?? []) marks.add(mark)
+    }
+  }
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {

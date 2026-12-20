@@ -34,6 +34,7 @@ import {
   ActivityRequestError,
   type SavedProject,
 } from './activity-player-api'
+import { ComputingAssessmentReview } from './computing-assessment-review'
 import { falaDaRodada } from './games/faisca-fala'
 import {
   FaiscaAdultDrawer,
@@ -560,6 +561,8 @@ export function ActivityPlayer({
           </div>
         </header>
       )}
+
+      <ComputingAssessmentReview view={view} />
 
       {view.revisionWithdrawn ? (
         <p role="status" className="rounded-2xl border border-border p-3 text-sm">

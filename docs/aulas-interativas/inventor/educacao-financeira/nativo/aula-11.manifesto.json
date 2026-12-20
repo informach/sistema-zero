@@ -9,23 +9,120 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione os três instrumentos de crédito.",
+                "hints": [
+                  "A empresa oferece duas relações diferentes. Separe a participação.",
+                  "Ser credor e ser dono de uma parte são relações diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Por que a ação ficou de fora?",
+                  "titulo": "De quem é a dívida?",
+                  "consulta": "Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Dívida do banco", "Depósito na cooperativa", "Dívida da empresa"],
+                    "itens": ["Ação", "Debênture", "RDC", "CDB"]
+                  },
+                  "respostas": [
+                    "Ela representa uma parcela da empresa.",
+                    "Toda ação tem juros prefixados.",
+                    "O banco deve recomprá-la por um valor fixo."
+                  ],
+                  "leituras": [
+                    "Um banco emite CDB. Uma cooperativa recebe depósito por RDC. Uma empresa emite debêntures e ações. Uma dessas opções dá participação na empresa. Destinos. Dívida do banco, Depósito na cooperativa, Dívida da empresa. Peças. Ação, Debênture, RDC, CDB.",
+                    "Opção 1. Ela representa uma parcela da empresa. Opção 2. Toda ação tem juros prefixados. Opção 3. O banco deve recomprá-la por um valor fixo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual instrumento torna a pessoa sócia da empresa?",
+                    "opcoes": ["Debênture", "Ação", "CDB"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[3, 2, 1]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. A empresa oferece duas relações diferentes. Separe a participação.",
+                  "tente": "Teste a explicação. Ser credor e ser dono de uma parte são relações diferentes.",
+                  "explanation": "Na debênture, existe uma dívida da empresa. A ação representa participação, com possibilidade de valorização e de perda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule a parcela que supera o limite do exemplo.",
+                "hints": [
+                  "Some os dois valores antes de aplicar o limite uma única vez.",
+                  "Compare o grupo financeiro, além das marcas comerciais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Por que dois bancos não duplicaram o limite do exemplo?",
+                  "titulo": "Dois bancos, um grupo",
+                  "consulta": "Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Soma dos depósitos", "Dentro do limite", "Acima do limite"],
+                    "itens": ["R$ 15 mil", "R$ 250 mil", "R$ 265 mil", "R$ 95 mil"]
+                  },
+                  "respostas": [
+                    "Porque RDB nunca tem cobertura.",
+                    "Porque os juros ficaram fora da conta.",
+                    "Porque são do mesmo conglomerado e o titular é o mesmo."
+                  ],
+                  "leituras": [
+                    "Dois bancos do mesmo conglomerado, um titular. CDB de R$ 170 mil e RDB de R$ 95 mil, com juros. Limite ordinário do FGC de R$ 250 mil nesse grupo. Ignore outras restrições. Destinos. Soma dos depósitos, Dentro do limite, Acima do limite. Peças. R$ 15 mil, R$ 250 mil, R$ 265 mil, R$ 95 mil.",
+                    "Opção 1. Porque RDB nunca tem cobertura. Opção 2. Porque os juros ficaram fora da conta. Opção 3. Porque são do mesmo conglomerado e o titular é o mesmo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Depois de juntar os depósitos, quanto fica acima do limite?",
+                    "opcoes": ["Nada", "R$ 95 mil", "R$ 15 mil"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Some os dois valores antes de aplicar o limite uma única vez.",
+                  "tente": "Teste a explicação. Compare o grupo financeiro, além das marcas comerciais.",
+                  "explanation": "R$ 265 mil ultrapassam o limite em R$ 15 mil. Existem outros critérios e um teto global. O FGCoop segue regulamento próprio."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar o emissor e somar valores elegíveis por conglomerado financeiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

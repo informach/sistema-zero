@@ -54,6 +54,7 @@ export const LearnerActivityContentSchema = z
     variantTitle: variant.title,
     modality: ActivityModalitySchema.optional(),
     interactionPolicy: variant.interactionPolicy,
+    assessmentSubject: z.literal('computacao').optional(),
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
@@ -127,6 +128,10 @@ export function toLearnerActivityContent(
     variantTitle: selected.title,
     ...(selected.modality ? { modality: selected.modality } : {}),
     ...(selected.interactionPolicy ? { interactionPolicy: selected.interactionPolicy } : {}),
+    ...(selected.interactionPolicy?.mode === 'assessment' &&
+    content.record?.learningArea === 'computacao'
+      ? { assessmentSubject: 'computacao' as const }
+      : {}),
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,

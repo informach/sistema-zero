@@ -9,23 +9,125 @@
       "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a08-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Uma conta abriu com R$ 150. Entraram R$ 40 de aporte e R$ 6 de rendimento. Houve saque de R$ 15. Um bônus de R$ 20 ainda não foi pago.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o fechamento da conta.",
+                "hints": [
+                  "Marque apenas operações concluídas. O saque tem sinal de saída.",
+                  "Retire o saque do aporte. Compare essa parte com a mudança total."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "O saldo aumentou R$ 31. Qual explicação fecha a conta?",
+                  "titulo": "Depósito ou rendimento?",
+                  "consulta": "Uma conta abriu com R$ 150. Entraram R$ 40 de aporte e R$ 6 de rendimento. Houve saque de R$ 15. Um bônus de R$ 20 ainda não foi pago.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 15000,
+                    "itens": ["Aporte", "Bônus anunciado", "Saque", "Rendimento"],
+                    "valores": [4000, 2000, -1500, 600]
+                  },
+                  "respostas": [
+                    "O rendimento foi de R$ 31.",
+                    "O aporte líquido foi R$ 25 e o rendimento foi R$ 6.",
+                    "O bônus já entrou."
+                  ],
+                  "leituras": [
+                    "Uma conta abriu com R$ 150. Entraram R$ 40 de aporte e R$ 6 de rendimento. Houve saque de R$ 15. Um bônus de R$ 20 ainda não foi pago. Valor inicial, 150 reais. Aporte, mais 40 reais. Bônus anunciado, mais 20 reais. Saque, menos 15 reais. Rendimento, mais 6 reais.",
+                    "Opção 1. O rendimento foi de R$ 31. Opção 2. O aporte líquido foi R$ 25 e o rendimento foi R$ 6. Opção 3. O bônus já entrou."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo cresceu mais ou menos que o rendimento?",
+                    "opcoes": ["Menos", "O mesmo", "Mais"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Marque apenas operações concluídas. O saque tem sinal de saída.",
+                  "tente": "Teste a explicação. Retire o saque do aporte. Compare essa parte com a mudança total.",
+                  "explanation": "O saldo chegou a R$ 181. Dos R$ 31 de aumento, R$ 25 vieram da movimentação da própria pessoa. Só R$ 6 são rendimento."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. O clube paga o ônibus no dia 12. A libera o dinheiro no dia 11. B promete mais, mas libera no dia 15. C pode ser vendida antes, com preço incerto.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione os riscos aos acontecimentos.",
+                "hints": [
+                  "Liquidez é acesso a tempo. Mercado envolve preço. Crédito depende do pagamento pelo emissor.",
+                  "Compare a data de acesso com a do compromisso sem depender do preço de uma venda."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Se a prioridade for contar com o valor antes do dia 12, que dado pesa mais?",
+                  "titulo": "Uma data inadiável",
+                  "consulta": "O clube paga o ônibus no dia 12. A libera o dinheiro no dia 11. B promete mais, mas libera no dia 15. C pode ser vendida antes, com preço incerto.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Risco de liquidez", "Risco de mercado", "Risco de crédito"],
+                    "itens": [
+                      "Emissor deixa de pagar",
+                      "Dinheiro preso até dia 15",
+                      "Preço de venda cai"
+                    ]
+                  },
+                  "respostas": [
+                    "O maior retorno anunciado por B.",
+                    "A possibilidade de vender C a qualquer preço.",
+                    "A liberação prevista de A no dia 11."
+                  ],
+                  "leituras": [
+                    "O clube paga o ônibus no dia 12. A libera o dinheiro no dia 11. B promete mais, mas libera no dia 15. C pode ser vendida antes, com preço incerto. Destinos. Risco de liquidez, Risco de mercado, Risco de crédito. Peças. Emissor deixa de pagar, Dinheiro preso até dia 15, Preço de venda cai.",
+                    "Opção 1. O maior retorno anunciado por B. Opção 2. A possibilidade de vender C a qualquer preço. Opção 3. A liberação prevista de A no dia 11."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual opção tem liberação prevista antes do pagamento, sem depender de venda?",
+                    "opcoes": ["A", "B", "C"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Liquidez é acesso a tempo. Mercado envolve preço. Crédito depende do pagamento pelo emissor.",
+                  "tente": "Teste a explicação. Compare a data de acesso com a do compromisso sem depender do preço de uma venda.",
+                  "explanation": "O prazo de A é compatível, nas condições descritas. Promessa de ganho não resolve atraso. Ainda é preciso avaliar o risco de quem paga."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +137,7 @@
       "title": "Guardar, investir e ter um objetivo",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +151,7 @@
       "title": "Risco, retorno, prazo e liquidez",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +159,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Isolar o rendimento de uma carteira e escolher liquidez de acordo com um prazo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

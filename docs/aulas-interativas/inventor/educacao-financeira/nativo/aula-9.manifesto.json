@@ -9,23 +9,120 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. A tem taxa fixa de 8% ao ano. B acompanha 100% do CDI. C paga a variação do IPCA combinada com 4% ao ano. Compare até o vencimento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Classifique as regras dos três contratos.",
+                "hints": [
+                  "Procure o que é definido hoje e o que acompanha um índice ao longo do tempo.",
+                  "Distingua a regra do contrato dos dados necessários para aplicá-la."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Por que se usa o termo renda fixa mesmo quando o resultado muda?",
+                  "titulo": "O que foi combinado?",
+                  "consulta": "A tem taxa fixa de 8% ao ano. B acompanha 100% do CDI. C paga a variação do IPCA combinada com 4% ao ano. Compare até o vencimento.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
+                    "itens": ["C · inflação e taxa", "A · taxa fixa", "B · referência variável"]
+                  },
+                  "respostas": [
+                    "A regra é conhecida, mas o índice futuro pode variar.",
+                    "O valor em reais é sempre o mesmo.",
+                    "A taxa nunca muda e não existe risco."
+                  ],
+                  "leituras": [
+                    "A tem taxa fixa de 8% ao ano. B acompanha 100% do CDI. C paga a variação do IPCA combinada com 4% ao ano. Compare até o vencimento. Destinos. Prefixada, Pós-fixada, Híbrida. Peças. C · inflação e taxa, A · taxa fixa, B · referência variável.",
+                    "Opção 1. A regra é conhecida, mas o índice futuro pode variar. Opção 2. O valor em reais é sempre o mesmo. Opção 3. A taxa nunca muda e não existe risco."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual regra fixa desde o início a taxa nominal anual até o vencimento?",
+                    "opcoes": ["Contrato B", "Contrato A", "Contrato C"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Procure o que é definido hoje e o que acompanha um índice ao longo do tempo.",
+                  "tente": "Teste a explicação. Distingua a regra do contrato dos dados necessários para aplicá-la.",
+                  "explanation": "O contrato estabelece como calcular. O CDI e o IPCA futuros ainda podem mudar. Mesmo uma taxa prefixada não elimina o risco de crédito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Para uma estimativa simples de um período, use CDI de 10% e IPCA de 6%. Compare 90% e 110% do CDI. Ignore taxas e tributos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada contrato à estimativa do período.",
+                "hints": [
+                  "Use 0,9 e 1,1 vezes a taxa de referência. Deixe o IPCA separado.",
+                  "Pergunte de qual grandeza se tomaram 110%."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Por que o segundo valor é uma estimativa de 11%?",
+                  "titulo": "Uma fração do CDI",
+                  "consulta": "Para uma estimativa simples de um período, use CDI de 10% e IPCA de 6%. Compare 90% e 110% do CDI. Ignore taxas e tributos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["90% do CDI", "110% do CDI", "Índice de preços"],
+                    "itens": ["6%", "110%", "11%", "9%"]
+                  },
+                  "respostas": [
+                    "Somamos 110 pontos percentuais.",
+                    "Aplicamos 1,1 à taxa de 10%, não ao capital.",
+                    "Subtraímos o IPCA do CDI."
+                  ],
+                  "leituras": [
+                    "Para uma estimativa simples de um período, use CDI de 10% e IPCA de 6%. Compare 90% e 110% do CDI. Ignore taxas e tributos. Destinos. 90% do CDI, 110% do CDI, Índice de preços. Peças. 6%, 110%, 11%, 9%.",
+                    "Opção 1. Somamos 110 pontos percentuais. Opção 2. Aplicamos 1,1 à taxa de 10%, não ao capital. Opção 3. Subtraímos o IPCA do CDI."
+                  ],
+                  "previsao": {
+                    "pergunta": "Com CDI de 10%, a estimativa para 110% do CDI fica acima de 10%?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[3, 2, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Use 0,9 e 1,1 vezes a taxa de referência. Deixe o IPCA separado.",
+                  "tente": "Teste a explicação. Pergunte de qual grandeza se tomaram 110%.",
+                  "explanation": "A base é a taxa de 10%. Nesta estimativa, 1,1 vezes 10% dá 11%. Um contrato real pode acumular fatores diários e ter custos."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar regras de renda fixa e interpretar uma porcentagem de uma referência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

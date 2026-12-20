@@ -4,7 +4,7 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Na feira da escola. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
 
 - A. Como se fosse renda nova.
 - B. Só quando o limite do cartão acabar.
@@ -14,7 +14,7 @@ Na feira da escola. Uma compra no crédito aparece para pagar na próxima fatura
 
 ## Questão 2
 
-Na feira da escola. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
 
 - A. Comparar somente os nomes dos produtos.
 - B. Usar apenas o rendimento anunciado antes dos custos.
@@ -104,7 +104,7 @@ Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução 
 
 ## Questão 11
 
-Na feira da escola. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
 
 - A. Que a taxa nunca cairá.
 - B. Que o rendimento será de 90% do dinheiro aplicado.
@@ -114,27 +114,27 @@ Na feira da escola. Uma aplicação promete pagar 90% de uma taxa que mudará no
 
 ## Questão 12
 
-Na feira da escola. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
 
 - A. O vencimento da despesa muda quando se compra o título.
 - B. O nome do emissor substitui a data de acesso.
 - C. A existência de inflação elimina a diferença de prazo.
 - D. A taxa mais alta antecipa a data de venda.
-- E. O dinheiro precisa estar disponível antes do vencimento da despesa.
+- E. O dinheiro precisa estar disponível até a data de pagar a despesa.
 
 ## Questão 13
 
-Na feira da escola. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?
 
-- A. O Banco A.
-- B. Quem fez a aplicação.
-- C. O Tesouro Nacional.
-- D. O índice de inflação.
-- E. A loja na qual se usará o dinheiro.
+- A. O Banco Lua.
+- B. O governo federal.
+- C. Os dois em partes iguais.
+- D. A bolsa de valores.
+- E. O Banco Sol.
 
 ## Questão 14
 
-Na feira da escola. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
 
 - A. O administrador do índice de ações.
 - B. A empresa emissora da debênture.
@@ -144,7 +144,7 @@ Na feira da escola. Uma corretora oferece uma debênture de uma empresa. Quem é
 
 ## Questão 15
 
-Na feira da escola. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
 
 - A. A maior taxa garante cobertura maior.
 - B. A venda pelo banco não torna a debênture elegível à garantia ordinária.
@@ -154,7 +154,7 @@ Na feira da escola. Uma debênture é oferecida no aplicativo de um banco. Que c
 
 ## Questão 16
 
-Na feira da escola. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
 
 - A. A regra de aniversário e o menor saldo do período.
 - B. A marca do cartão da conta.
@@ -164,27 +164,27 @@ Na feira da escola. Houve retirada da poupança antes do aniversário do depósi
 
 ## Questão 17
 
-Na feira da escola. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?
 
-- A. Será que toda aplicação paga a mesma coisa?
-- B. O nome do produto garante o pagamento?
-- C. Quem se compromete a pagar e o que pode acontecer se não pagar?
-- D. Qual é o tamanho da letra do anúncio?
-- E. A taxa maior faz o dinheiro aparecer antes?
+- A. O de receber tudo antes do prazo.
+- B. O de o índice de preços deixar de existir.
+- C. O de crédito, ligado à capacidade de pagar.
+- D. O de perder a senha do aplicativo.
+- E. O de o dinheiro mudar de moeda.
 
 ## Questão 18
 
-Na feira da escola. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?
 
-- A. Usar a taxa como se fosse a garantia.
-- B. Escolher pelo desenho da tela.
-- C. Olhar a ordem em que os produtos aparecem.
-- D. Ler o tipo de produto e as condições de cobertura.
-- E. Contar quantos botões há na página.
+- A. Somente após um ano.
+- B. A partir do segundo dia.
+- C. No dia do depósito.
+- D. Depois de completar os 90 dias.
+- E. Apenas depois de receber juros duas vezes.
 
 ## Questão 19
 
-Na feira da escola. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
 
 - A. O fundo garante que sempre haverá ganho.
 - B. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
@@ -194,7 +194,7 @@ Na feira da escola. Um ETF tem como objetivo acompanhar um índice de ações. O
 
 ## Questão 20
 
-Na feira da escola. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
 
 - A. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
 - B. A cota dá direito a morar em qualquer imóvel do fundo.

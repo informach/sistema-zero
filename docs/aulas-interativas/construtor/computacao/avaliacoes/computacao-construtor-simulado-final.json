@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-construtor-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-construtor-simulado-final",
+    "title": "Computação · Construtor · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-construtor-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EF04CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EF04CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EF05CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EF04CO05",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EF05CO05",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EF05CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EF04CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EF04CO08",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EF05CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma grade, B indica a segunda linha e 3 indica a terceira coluna. Onde fica B3?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Na segunda linha e na terceira coluna"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Na terceira linha e na segunda coluna"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Na primeira linha e na terceira coluna"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Em qualquer coluna da segunda linha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-3": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-4": "A letra informa a linha e o número informa a coluna.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A letra informa a linha e o número informa a coluna."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô faz 2 voltas. Em cada volta, repete 3 vezes o comando PULAR. Quantos pulos faz?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "2"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-2": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-3": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Os três pulos do bloco interno acontecem em cada uma das duas voltas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO03",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um boneco recolhe maçãs enquanto tem espaço na cesta. A cesta cabe 4 maçãs e começa com 3. O que acontece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Recolhe quatro maçãs novas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Recolhe uma maçã e para"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para antes de recolher"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Recolhe até acabarem todas as maçãs"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-3": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-4": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma malha de 4 pixels, 1 significa pintado e 0 significa branco. Como guardar branco, pintado, pintado, branco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "0110"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "1001"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "1100"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "0011"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-3": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-4": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ao digitar o nome de um arquivo, qual parte recebe os toques como entrada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O monitor"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A caixa de som"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O teclado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A pastinha desenhada na tela"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O teclado envia o texto digitado ao computador.",
+                        "opcao-2": "O teclado envia o texto digitado ao computador.",
+                        "opcao-4": "O teclado envia o texto digitado ao computador.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O teclado envia o texto digitado ao computador."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia salvou um desenho só no disco do computador da escola. Por que ele não aparece em outro computador?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Todo desenho vira automaticamente um site"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A cópia foi guardada apenas no primeiro computador"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O segundo computador apaga desenhos do primeiro"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O disco guarda somente nomes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-3": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-4": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O armazenamento local fica no dispositivo em que a cópia foi salva."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO06",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pesquisa da turma precisa só do meio de transporte usado para chegar à escola. O que deve ser registrado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nome completo e endereço de todos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Foto de cada estudante em casa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Senha do responsável"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O meio de transporte, sem nome nem endereço"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-2": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-3": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Colete apenas os dados necessários à pergunta da pesquisa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO07",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas páginas dão horários diferentes da biblioteca. O que vale conferir primeiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O horário e a data de atualização na página oficial da biblioteca"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O horário publicado em uma notícia antiga sobre a biblioteca"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Qual apareceu primeiro na busca"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Qual página tem a letra maior"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-3": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-4": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A fonte responsável e atualizada pode confirmar o horário vigente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO08",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer publicar um cartaz com uma ilustração encontrada na internet. O que deve conferir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Se a imagem tem boa resolução apenas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Se muitas pessoas copiaram"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Se a licença permite usar e publicar e se exige crédito"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Se dá para cortar a assinatura"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-2": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-4": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Encontrar uma imagem na internet não dá automaticamente licença para publicar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO09",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma grade, B indica a segunda linha e 3 indica a terceira coluna. Onde fica B3?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Na segunda linha e na terceira coluna"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Na terceira linha e na segunda coluna"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Na primeira linha e na terceira coluna"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Em qualquer coluna da segunda linha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-3": "A letra informa a linha e o número informa a coluna.",
+                        "opcao-4": "A letra informa a linha e o número informa a coluna.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A letra informa a linha e o número informa a coluna."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô faz 2 voltas. Em cada volta, repete 3 vezes o comando PULAR. Quantos pulos faz?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "2"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-2": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-3": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Os três pulos do bloco interno acontecem em cada uma das duas voltas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO03",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um boneco recolhe maçãs enquanto tem espaço na cesta. A cesta cabe 4 maçãs e começa com 3. O que acontece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Recolhe quatro maçãs novas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Recolhe uma maçã e para"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para antes de recolher"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Recolhe até acabarem todas as maçãs"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-3": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-4": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma malha de 4 pixels, 1 significa pintado e 0 significa branco. Como guardar branco, pintado, pintado, branco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "0110"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "1001"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "1100"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "0011"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-3": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-4": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ao digitar o nome de um arquivo, qual parte recebe os toques como entrada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O monitor"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A caixa de som"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O teclado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A pastinha desenhada na tela"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O teclado envia o texto digitado ao computador.",
+                        "opcao-2": "O teclado envia o texto digitado ao computador.",
+                        "opcao-4": "O teclado envia o texto digitado ao computador.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O teclado envia o texto digitado ao computador."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia salvou um desenho só no disco do computador da escola. Por que ele não aparece em outro computador?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Todo desenho vira automaticamente um site"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A cópia foi guardada apenas no primeiro computador"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O segundo computador apaga desenhos do primeiro"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O disco guarda somente nomes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-3": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-4": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O armazenamento local fica no dispositivo em que a cópia foi salva."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO06",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pesquisa da turma precisa só do meio de transporte usado para chegar à escola. O que deve ser registrado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nome completo e endereço de todos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Foto de cada estudante em casa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Senha do responsável"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O meio de transporte, sem nome nem endereço"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-2": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-3": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Colete apenas os dados necessários à pergunta da pesquisa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO07",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas páginas dão horários diferentes da biblioteca. O que vale conferir primeiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O horário e a data de atualização na página oficial da biblioteca"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O horário publicado em uma notícia antiga sobre a biblioteca"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Qual apareceu primeiro na busca"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Qual página tem a letra maior"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-3": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-4": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A fonte responsável e atualizada pode confirmar o horário vigente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO08",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer publicar um cartaz com uma ilustração encontrada na internet. O que deve conferir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Se a imagem tem boa resolução apenas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Se muitas pessoas copiaram"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Se a licença permite usar e publicar e se exige crédito"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Se dá para cortar a assinatura"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-2": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-4": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Encontrar uma imagem na internet não dá automaticamente licença para publicar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO09",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "construtor",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-construtor-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EF04CO01",
+            "EF04CO03",
+            "EF05CO04",
+            "EF04CO05",
+            "EF05CO05",
+            "EF05CO06",
+            "EF04CO07",
+            "EF04CO08",
+            "EF05CO09"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}
