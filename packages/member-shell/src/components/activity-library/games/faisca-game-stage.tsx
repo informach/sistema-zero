@@ -233,7 +233,9 @@ function GameStage({
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
   const toy = Boolean(card) && view === 'brinquedo'
   const aulaFinanceira =
-    config.mechanic === 'aula_financas' || config.mechanic === 'aula_exp_financas'
+    config.mechanic === 'aula_financas' ||
+    config.mechanic === 'aula_exp_financas' ||
+    config.mechanic === 'aula_ct_financas'
   const segundoGesto = aulaFinanceira && result?.marks?.includes('etapa-2')
   const asked = toy && card ? card.toyPrompt : falaDaRodada(segundoGesto ? config.depois : prompt)
   const passed = !delayed && result?.result === 'passed'
@@ -275,7 +277,11 @@ function GameStage({
       <div className="flex items-start gap-3">
         <button
           type="button"
-          aria-label="Ouvir a pergunta de novo"
+          aria-label={
+            config.mechanic === 'aula_ct_financas'
+              ? 'Mostrar a pergunta de novo'
+              : 'Ouvir a pergunta de novo'
+          }
           onClick={() => setSaid(asked)}
           className="shrink-0 rounded-full"
         >
@@ -296,7 +302,12 @@ function GameStage({
             passed ? 'border-emerald-300' : checked ? 'border-amber-300' : 'border-sky-200',
           )}
         >
-          <p className="min-w-0 flex-1">{balloon}</p>
+          <p className="min-w-0 flex-1">
+            {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
+              <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
+            )}
+            {balloon}
+          </p>
           <ZappyOuvirButton
             key={balloon}
             textos={[balloon]}

@@ -88,6 +88,7 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
   assert.equal(source.questions.length, assessmentSizes[band])
   assert.equal(new Set(source.questions.map(({ key }) => key)).size, source.questions.length)
   const { record } = entry.content
+  assert(record, `Avaliação sem ficha de faixa etária em ${path}`)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   assert.equal(record.ageBand, band)
   assert.deepEqual(record.suggestedAges, maxAge === null ? null : { from: minAge, to: maxAge })
@@ -442,7 +443,8 @@ for (const course of catalog.courses) {
     assert(isLearningManifest(aula), `Manifesto de aula inválido: ${path}`)
     if (
       aula.courseSlug === 'educacao-financeira-faisca' ||
-      aula.courseSlug === 'educacao-financeira-explorador'
+      aula.courseSlug === 'educacao-financeira-explorador' ||
+      aula.courseSlug === 'educacao-financeira-construtor'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(

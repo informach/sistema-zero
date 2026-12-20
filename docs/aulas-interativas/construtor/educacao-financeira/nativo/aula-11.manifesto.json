@@ -9,23 +9,106 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre os três papéis de dívida. Deixe a participação de fora.",
+                "hints": [
+                  "Qual cartão representa ser dono de uma parte?",
+                  "Quem empresta é credor. Quem tem uma parte é sócio."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Qual mudança ocorre ao trocar uma debênture por uma ação da empresa?",
+                  "titulo": "Mapa dos emissores",
+                  "consulta": "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Banco", "Cooperativa", "Empresa que toma emprestado"],
+                    "itens": ["Ação", "RDC", "CDB", "Debênture"]
+                  },
+                  "respostas": ["De credor para sócio", "De sócio para credor"],
+                  "leituras": [
+                    "CDB é dívida bancária. RDC é depósito em cooperativa de crédito. Debênture é dívida de uma empresa. Espaços. Banco, Cooperativa, Empresa que toma emprestado. Peças. Ação, RDC, CDB, Debênture.",
+                    "De credor para sócio ou De sócio para credor."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 1, 3]],
+                  "fim": 0,
+                  "ajuste": "Uma ação fica de fora. Verifique os três emissores no quadro.",
+                  "tente": "A debênture começa com um empréstimo. A ação representa participação.",
+                  "explanation": "Quem tinha a dívida a receber era credor. Ao adquirir uma ação passa a participar da empresa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some apenas os depósitos elegíveis do primeiro grupo.",
+                "hints": [
+                  "Confira ao mesmo tempo o tipo e o grupo.",
+                  "Observe o conglomerado financeiro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Trocar o nome do produto dentro do mesmo grupo cria outro limite ordinário do FGC?",
+                  "titulo": "Conferência de cobertura",
+                  "consulta": "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["CDB do grupo", "Ação", "RDB do grupo", "CDB de outro grupo"],
+                    "valores": [12000, 5000, 8000, 6000]
+                  },
+                  "respostas": [
+                    "Sim, cada nome tem um limite",
+                    "Não, é preciso somar os valores elegíveis"
+                  ],
+                  "leituras": [
+                    "Exemplo simplificado. CDB e RDB elegíveis do mesmo conglomerado são somados. A ação fica fora da garantia. Valores em reais. Começo com 0 reais. CDB do grupo, mais 120 reais. Ação, mais 50 reais. RDB do grupo, mais 80 reais. CDB de outro grupo, mais 60 reais.",
+                    "Sim, cada nome tem um limite ou Não, é preciso somar os valores elegíveis."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[0, 2]],
+                  "fim": 1,
+                  "ajuste": "O CDB de outro grupo fica em outra conta. A ação não entra na soma.",
+                  "tente": "A regra considera o conjunto elegível da mesma pessoa naquele grupo.",
+                  "explanation": "Os duzentos reais são examinados juntos. Limites e condições precisam ser conferidos. O FGCoop tem regras próprias."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +118,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +132,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +140,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacione títulos a emissores e examine os limites de uma proteção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

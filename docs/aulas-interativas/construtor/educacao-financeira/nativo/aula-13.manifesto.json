@@ -9,23 +9,107 @@
       "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a13-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o custo de A com o desconto confirmado.",
+                "hints": [
+                  "Comece com o preço de A e inclua o frete.",
+                  "Nenhum desconto exige compartilhar senha."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "As duas ofertas empataram. Uma mensagem exige sua senha para dar outro desconto. E agora?",
+                  "titulo": "Compra protegida",
+                  "consulta": "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Produto A", "Preço de B", "Frete A", "Desconto A"],
+                    "valores": [4000, 5000, 1500, -500]
+                  },
+                  "respostas": ["Informar só parte da senha", "Fechar a mensagem e pedir ajuda"],
+                  "leituras": [
+                    "A anuncia R$ 40 mais frete de R$ 15. B cobra R$ 50 no total. A oferece R$ 5 de desconto confirmado. Há uma mensagem suspeita à parte. Começo com 0 reais. Produto A, mais 40 reais. Preço de B, mais 50 reais. Frete A, mais 15 reais. Desconto A, menos 5 reais.",
+                    "Informar só parte da senha ou Fechar a mensagem e pedir ajuda."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "ajuste": "Use apenas dados de A. O desconto reduz o total com entrega.",
+                  "tente": "Evite interagir com a mensagem. Procure uma pessoa adulta de confiança.",
+                  "explanation": "O total de A caiu de cinquenta e cinco para cinquenta. Uma promessa extra não justifica enviar dados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize os dados e descubra o acréscimo.",
+                "hints": [
+                  "O capital é o início. O montante é o total devolvido.",
+                  "Volte à palavra juros."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Uma colega marcou R$ 100 quando pediram apenas os juros. Qual é a revisão correta?",
+                  "titulo": "Revise o enunciado",
+                  "consulta": "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Capital", "Juros", "Montante"],
+                    "itens": ["R$ 20", "R$ 100", "R$ 80", "R$ 180"]
+                  },
+                  "respostas": [
+                    "Manter o total",
+                    "Marcar os R$ 80 recebidos",
+                    "Marcar só a diferença de R$ 20"
+                  ],
+                  "leituras": [
+                    "O empréstimo foi de R$ 80. Ao final foram devolvidos R$ 100. Não houve outras cobranças. Espaços. Capital, Juros, Montante. Peças. R$ 20, R$ 100, R$ 80, R$ 180.",
+                    "Manter o total ou Marcar os R$ 80 recebidos ou Marcar só a diferença de R$ 20."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "ajuste": "Para achar só os juros, compare cem com oitenta. Não some o início ao total.",
+                  "tente": "A pergunta pede o acréscimo acima do valor emprestado.",
+                  "explanation": "Oitenta de capital mais vinte de juros formam cem de montante. A pergunta determina qual parte usar."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +119,7 @@
       "title": "Ofertas, pressão e proteção dos dados",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +133,7 @@
       "title": "Como pensar e conferir suas respostas",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +141,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verifique a segurança de uma oferta e revise os dados pedidos em uma questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

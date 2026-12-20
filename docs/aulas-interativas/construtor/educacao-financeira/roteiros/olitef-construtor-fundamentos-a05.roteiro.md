@@ -1,6 +1,6 @@
 # O tempo e os juros
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O valor inicial como referência
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a05-p01`
 
-**Na tela:** No "Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Capital é o valor inicial", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar os períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Na simulação, o capital inicial é de oitenta reais", decompor oitenta em dez segmentos de oito. Destacar um segmento sem retirar nada do capital. No "Cada período acrescenta oito reais", usar duas setas que saem da mesma base inicial. Inserir duas barras de oito em cores diferentes. No "O nome do total é montante", mostrar a conta de diferença e a soma de oito mais oito ao lado das barras. Identificar o caso como hipotético.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada. Essa ficha a mais é chamada de juro. No final ela devolve onze, não apenas uma.
+[curious] Na simulação, o capital inicial é de oitenta reais. A regra prevê juros simples de dez por cento por período. Vamos representar o capital com dez partes iguais. Quanto vale uma dessas partes?
 
-[engaging, conversational voice] Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais. Duas rodadas acrescentam duas. Três acrescentam três. Podemos colocar as fichas numa linha para enxergar o que foi emprestado e o que foi acrescentado. Esse é um combinado de brincadeira para conhecer a ideia; ninguém precisa emprestar dinheiro de verdade.
+[engaging, conversational voice] Cada período acrescenta oito reais. No primeiro, o total chega a oitenta e oito. Para o segundo cálculo, voltamos aos oitenta iniciais. Somamos mais oito e chegamos a noventa e seis reais.
 
-[engaging, conversational voice] Capital é o valor inicial. Juros são o acréscimo pelo uso do dinheiro no tempo. Montante é o total. No regime simples, o acréscimo de cada período é calculado sobre o mesmo capital.
-
-[engaging, conversational voice] Vamos acompanhar os períodos. Uma aplicação hipotética de 80 reais rende dez por cento por período em regime simples. Cada período acrescenta 8. Em dois períodos, o total é 96. O segundo acréscimo não usa um capital novo: a referência continua sendo 80.
+[engaging, conversational voice] O nome do total é montante. Quanto desse montante corresponde só aos juros? Uma forma de conferir é retirar mentalmente a parte inicial e apontar os dois acréscimos. Outra é comparar noventa e seis com oitenta.
 ```
 
 ## Parte 2. Quando os juros entram na base
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a05-p02`
 
-**Na tela:** No "Vamos comparar dois combinados de brincadeira", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Observe o exemplo desenhado: dez viram onze", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Nos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o que muda em cada período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Dois planos imaginários começam com cem reais", alinhar as linhas de uma tabela com cem e cento e dez em cada uma. No "Na segunda rodada, os juros simples usam os cem iniciais", ligar cada base ao respectivo acréscimo. Revelar cento e vinte e cento e vinte e um depois da previsão. No "A diferença é um real", abrir o segundo exemplo com dez, onze e doze reais e dez centavos. Marcar os dez centavos sem exigir cálculo mental.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos comparar dois combinados de brincadeira. No primeiro, acrescentamos sempre uma ficha por rodada. No segundo, o acréscimo depende do grupo que já existe: quando o grupo cresce, a base para o próximo acréscimo também cresce.
+[curious] Dois planos imaginários começam com cem reais. A taxa é de dez por cento por período. O primeiro usa juros simples e o segundo usa juros compostos. Na primeira rodada, os dois acrescentam dez reais.
 
-[engaging, conversational voice] Observe o exemplo desenhado: dez viram onze. Depois, com uma taxa de dez por cento, onze viram doze reais e dez centavos. O segundo acréscimo foi maior porque usamos o novo valor. Para quem ainda não trabalha com centavos, vamos apenas comparar as barras prontas e mostrar que o segundo acréscimo não ficou igual ao primeiro.
+[engaging, conversational voice] Na segunda rodada, os juros simples usam os cem iniciais. Nos compostos, usamos os cento e dez já acumulados. Dez por cento de cento e dez são onze. Qual total fica maior e por quanto?
 
-[engaging, conversational voice] Nos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze. Ele foi calculado sobre cento e dez, não sobre cem. Uma tabela permite enxergar isso antes de usar potências.
-
-[engaging, conversational voice] Confira o que muda em cada período. Veja duas tabelas já preenchidas. Uma mostra cem, cento e dez e cento e vinte. A outra mostra cem, cento e dez e cento e vinte e um. O primeiro acréscimo é igual; o segundo é diferente. Na segunda tabela, a regra usou o saldo novo. Podemos reconhecer essa mudança sem calcular a porcentagem sozinhos.
+[engaging, conversational voice] A diferença é um real. Ele veio dos juros calculados sobre os dez de juros anteriores. Com dez reais no começo, a mesma regra composta leva a onze e depois a doze reais e dez centavos.
 ```

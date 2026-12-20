@@ -9,23 +9,106 @@
       "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a10-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Posicione as datas de dois caminhos possíveis.",
+                "hints": [
+                  "O dia vinte fica entre os dois dias cinco.",
+                  "Separe poder retirar de já ter recebido rendimento."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "depois": "Quem retirou tudo em 20 de março recebeu o quê?",
+                  "titulo": "Calendário da poupança",
+                  "consulta": "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": [
+                      "Depósito",
+                      "Retirada antecipada possível",
+                      "Aniversário se mantiver"
+                    ],
+                    "itens": ["5 de abril", "5 de março", "20 de março"]
+                  },
+                  "respostas": ["Depósito e juros do mês", "Só o valor depositado"],
+                  "leituras": [
+                    "Depósito único em 5 de março. O aniversário é 5 de abril. Uma retirada total antecipada encerra esse ciclo sem rendimento. Espaços. Depósito, Retirada antecipada possível, Aniversário se mantiver. Peças. 5 de abril, 5 de março, 20 de março.",
+                    "Depósito e juros do mês ou Só o valor depositado."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "ajuste": "O crédito de rendimento do ciclo só pode ocorrer depois de completar o mês.",
+                  "tente": "O dia vinte é anterior ao aniversário.",
+                  "explanation": "O dinheiro estava acessível. A retirada total antes do aniversário impediu o rendimento daquele ciclo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada cartão à característica indicada.",
+                "hints": [
+                  "O prazo indica por quanto tempo os pagamentos serão feitos.",
+                  "Procure quem emite os títulos públicos federais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "depois": "Em todos os casos, quem recebe o empréstimo inicial?",
+                  "titulo": "Tesouro Nacional",
+                  "consulta": "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Estudos por 5 anos", "Renda por 20 anos", "Taxa já definida"],
+                    "itens": ["Tesouro Prefixado", "Tesouro RendA+", "Tesouro Educa+"]
+                  },
+                  "respostas": ["A universidade", "A corretora", "O governo federal"],
+                  "leituras": [
+                    "Educa+ prevê renda por 5 anos. RendA+ prevê renda por 20 anos. Prefixado define a taxa no início. Espaços. Estudos por 5 anos, Renda por 20 anos, Taxa já definida. Peças. Tesouro Prefixado, Tesouro RendA+, Tesouro Educa+.",
+                    "A universidade ou A corretora ou O governo federal."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "ajuste": "O nome ligado aos estudos corresponde a cinco anos de pagamentos.",
+                  "tente": "A finalidade da renda não determina quem deve o dinheiro.",
+                  "explanation": "O governo federal emite os títulos. Os planos de pagamento e os objetivos podem ser diferentes."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +118,7 @@
       "title": "Poupar é uma ação; poupança é um produto",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +132,7 @@
       "title": "Os títulos do Tesouro e seus objetivos",
       "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +140,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare a data de rendimento com a data de acesso e diferencie objetivos de longo prazo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

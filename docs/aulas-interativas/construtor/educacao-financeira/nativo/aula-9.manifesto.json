@@ -9,23 +9,106 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Classifique as três regras usando o quadro.",
+                "hints": [
+                  "Procure primeiro a regra que soma duas partes.",
+                  "Procure o índice de preços e o sinal de mais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Se a inflação mudar, qual regra ainda soma uma taxa fixa ao índice de preços?",
+                  "titulo": "Contratos fictícios",
+                  "consulta": "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Prefixada", "Pós-fixada", "Híbrida"],
+                    "itens": ["IPCA + 4% ao ano", "9% ao ano", "100% do CDI"]
+                  },
+                  "respostas": ["9% ao ano", "100% do CDI", "IPCA + 4% ao ano"],
+                  "leituras": [
+                    "Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos. Espaços. Prefixada, Pós-fixada, Híbrida. Peças. IPCA + 4% ao ano, 9% ao ano, 100% do CDI.",
+                    "9% ao ano ou 100% do CDI ou IPCA + 4% ao ano."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "ajuste": "O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.",
+                  "tente": "O CDI é referência de juros. A pergunta procura inflação.",
+                  "explanation": "O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use as descrições para montar a legenda.",
+                "hints": [
+                  "A taxa básica é a Selic. O índice amplo é o IPCA.",
+                  "Qual referência foi combinada?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Uma aplicação acompanha o CDI. A inflação aumentou. Dá para calcular o ganho só com essa notícia?",
+                  "titulo": "Guia de indicadores",
+                  "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Taxa básica de juros",
+                      "Preços ao consumidor · índice amplo",
+                      "Referência de depósitos entre bancos"
+                    ],
+                    "itens": ["CDI", "IPCA", "Selic", "IGP-M"]
+                  },
+                  "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
+                  "leituras": [
+                    "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+                    "Não, falta saber o CDI ou Sim, basta usar a inflação."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
+                  "tente": "A notícia trata de preços. O contrato segue uma referência de juros.",
+                  "explanation": "Cada regra pede seu próprio dado. Saber a inflação não informa o valor do CDI."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +118,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +132,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +140,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identifique a regra de remuneração e consulte as referências de juros e preços.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
