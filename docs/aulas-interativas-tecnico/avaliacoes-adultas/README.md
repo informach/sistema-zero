@@ -1,0 +1,20 @@
+# Simulados finais das formações de responsáveis e educadores
+
+As quatro avaliações são aulas finais dos cursos correspondentes. O quiz nativo do player permite executar e concluir a prova no aplicativo adulto. Cada prova tem dez situações inéditas, quatro alternativas e a opção de deixar a questão em branco. O servidor devolve a nota e os comentários após a entrega. Sete acertos permitem concluir a aula. A nota é um critério da formação no Sistema Zero.
+
+| Formação | O que a prova avalia |
+| --- | --- |
+| Matemática para responsáveis | Diagnóstico do raciocínio, mediação, escolha de representação, retomada e preparação de prova. |
+| Matemática para educadores | Evidência de aprendizagem, representações, experimentação, pistas, argumentação, acessibilidade e transferência. |
+| Educação financeira para responsáveis | Escolhas no orçamento, preços, crédito, risco, privacidade, segurança e acompanhamento da aprendizagem. |
+| Educação financeira para educadores | Diagnóstico didático, progressão dos problemas, justificativa de decisões e interpretação de resultados. |
+
+As fontes estão nos quatro arquivos de texto desta pasta. Cada linha registra tema, enunciado, resposta correta, três distratores e devolutiva, com campos separados por `|`. Edite a fonte e gere os manifestos na raiz do repositório.
+
+```sh
+bun docs/aulas-interativas-tecnico/avaliacoes-adultas/gerar.ts
+bun docs/aulas-interativas-tecnico/avaliacoes-adultas/gerar.ts --check
+bun test docs/aulas-interativas-tecnico/avaliacoes-adultas/simulados.test.ts
+```
+
+Os catálogos de Matemática e Educação Financeira incluem o manifesto como última aula do último módulo. Em cursos já cadastrados, importe o manifesto na última posição do módulo correspondente. Na prévia, confira o bloco de orientação, as dez questões e o critério de conclusão. O simulado é uma aula sem vídeo e deve ser publicado a partir de seu próprio rascunho, fora da rotina de avisos para vídeos em preparação.

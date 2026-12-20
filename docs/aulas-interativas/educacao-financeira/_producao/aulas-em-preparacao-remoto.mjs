@@ -48,7 +48,9 @@ export async function run(p) {
     )
   )
     throw Error('Curso fora da preparação autorizada')
-  const lessons = course.modules.flatMap((m) => m.lessons)
+  const aulasComVideo = (aulas) =>
+    aulas.filter((lesson) => lesson.slug !== `${course.slug}-simulado-final`)
+  const lessons = aulasComVideo(course.modules.flatMap((m) => m.lessons))
   if (p.action === 'read') {
     const drafts = []
     for (const lesson of lessons) drafts.push(await call(`/lessons/${lesson.id}/draft`))
@@ -210,7 +212,7 @@ export async function run(p) {
     })
   const final = await call(`/courses/${course.id}`)
   if (
-    final.modules.flatMap((m) => m.lessons).some((l) => !l.isPublished) ||
+    aulasComVideo(final.modules.flatMap((m) => m.lessons)).some((l) => !l.isPublished) ||
     final.sequentialLock !== false
   )
     throw Error('A lista de aulas ainda não está aberta para revisão')

@@ -1,7 +1,8 @@
 {
   "courses": 9,
-  "lessonPlacements": 127,
+  "lessonPlacements": 129,
   "adultLessonPractices": 108,
+  "adultCourseAssessments": 2,
   "libraries": 34,
   "manifests": 34,
   "activities": 956,

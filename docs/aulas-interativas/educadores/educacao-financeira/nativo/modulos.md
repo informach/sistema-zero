@@ -54,3 +54,5 @@
 ### Aula 19. Corrigir por relações e não só por letras / Aplicar simulados e analisar o conjunto
 
 ### Aula 20. Trabalhar com famílias e com EJA / Revisar o curso e produzir um plano de ensino
+
+### Aula 21. Simulado final de Educação financeira
