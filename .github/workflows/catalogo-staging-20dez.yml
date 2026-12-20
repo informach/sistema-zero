@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '39049b6b859113248ee94c306d3768b135772f5a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '21e0460aeb03cfbcceb9e7921fc6ffa4bfa2a59b'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -18,15 +18,24 @@ jobs:
         with:
           ref: f254e816aa10a3d6ae1f869310fef3b0e1e213f3
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github/actions/setup-railway
-            .railway
-            scripts/ci
-            scripts/release
-            docs/aulas-interativas
-            docs/aulas-interativas-tecnico/recursos/video-provisorio
-            packages
-            patches
+            /*
+            !/*/
+            /.github/actions/setup-railway/
+            /.railway/
+            /scripts/ci/
+            /scripts/release/
+            /packages/*/package.json
+            /packages/core/
+            /packages/admin/
+            /patches/
+            /docs/aulas-interativas-tecnico/recursos/video-provisorio/
+            /docs/aulas-interativas/faisca/computacao/bibliotecas/
+            /docs/aulas-interativas/matematica-olimpica/producao/
+            /docs/aulas-interativas/educacao-financeira/_producao/
+            /docs/aulas-interativas/**/*.manifesto.json
+            /docs/aulas-interativas/pais/tecnologia-para-aprender-a-vida-toda/capas-das-aulas/
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -148,8 +157,20 @@ jobs:
            phase='verificacao'
            const detail=await v.vimeoFetch('/videos/'+id+'?fields=name,privacy,uri')
            if(detail.name!==name||detail.privacy.view!=='disable'||detail.privacy.embed!=='whitelist'||detail.privacy.download!==false)throw Error('privacidade')
-           const privacy=(await v.vimeoFetch('/videos/'+id+'/privacy/domains?per_page=100')).data.map(x=>x.domain)
-           if(!privacy.includes('community-kids-staging.up.railway.app')||privacy.some(d=>!domains.includes(d)))throw Error('origem')
+           const readOrigins=async()=>{
+           const res=await v.vimeoFetch('/videos/'+id+'/privacy/domains?per_page=100')
+           if(res.total>100||!res.data.every(x=>typeof x.domain==='string'&&/^[a-z0-9.-]+$/i.test(x.domain)))throw Error('origem')
+           return res.data.map(x=>x.domain.toLowerCase().replace(/^www\./,'').replace(/\.$/,''))
+           }
+           let privacy=await readOrigins()
+           if(privacy.some(d=>!domains.includes(d))||domains.some(d=>!privacy.includes(d))){
+           phase='ajustar privacidade da midia de teste'
+           if(detail.uri!=='/videos/'+id||!recent.some(x=>x.name===name&&x.uri===detail.uri)&&matches.length)throw Error('origem')
+           await v.applyPrivacy(id,domains)
+           for(const d of privacy)if(!domains.includes(d))await v.vimeoFetch('/videos/'+id+'/privacy/domains/'+encodeURIComponent(d),{method:'DELETE'},{skipJsonParse:true})
+           privacy=await readOrigins()
+           }
+           if(!privacy.includes('community-kids-staging.up.railway.app')||privacy.some(d=>!domains.includes(d)))return {error:'origem',allowed:privacy.length,extra:privacy.filter(d=>!domains.includes(d)).length,expected:domains.length,kids:privacy.includes('community-kids-staging.up.railway.app')}
            if(cover&&allowCreate){
            phase='capa'
            const image=Buffer.from(cover,'base64')
@@ -270,5 +291,7 @@ jobs:
            console.log('CATALOGO aulas '+JSON.stringify({...r,start}))
            if(r.published+r.kept!==r.total||r.failures.length)throw Error('publicação incompleta')
           }
-          const common=video('comum',false);editions(courses[0],0,1)
+
+          const common=video('comum',false)
+          editions(courses[0],0,1)
           NODE
