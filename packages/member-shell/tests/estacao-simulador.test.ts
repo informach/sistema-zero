@@ -89,3 +89,18 @@ test('O simulador e a ficha exportada concordam nas nove configurações de ener
       }
     }
 })
+test('O trajeto pode voltar pela mesma aresta e não atravessa trechos inexistentes', () => {
+  const c = cena(4, 1)
+  for (const i of [0, 2]) {
+    expect(simularEstacao(c, [i, 2]).at(-1)?.texto).toBe('Volta à Entrada')
+    expect(simularEstacao(c, [i, 1]).at(-1)?.texto).toBe('Chegada ao Palco')
+  }
+  expect(simularEstacao(c, [1, 1])).toHaveLength(1)
+  expect(simularEstacao(c, [2, 0]).at(-1)?.foco).toBe(1)
+})
+test('O painel distingue salto do caso base, repetição e término da recursão', () => {
+  const c = cena(3, 0)
+  expect(simularEstacao(c, [1, 2]).at(-1)?.nota).toContain('salto')
+  expect(simularEstacao(c, [1, 0]).at(-1)?.nota).toContain('não diminuiu')
+  expect(simularEstacao(c, [0, 2]).at(-1)?.texto).toBe('Parada no nível 1')
+})

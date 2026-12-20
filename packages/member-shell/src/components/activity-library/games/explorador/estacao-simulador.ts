@@ -156,7 +156,7 @@ export function simularEstacao(c: Cenario, p: Plano): Quadro[] {
               'Interrompido por segurança',
               [],
               prof,
-              'A condição de parada não foi atingida.',
+              n < 0 ? 'O salto passou do nível de parada.' : 'O nível não diminuiu.',
             ),
           )
           return
@@ -212,12 +212,21 @@ export function simularEstacao(c: Cenario, p: Plano): Quadro[] {
       )
     case 'grafo': {
       const trecho = ['Entrada', rotulos[0]!]
-      if (a === 1) return [quadro('Não existe esse trecho', trecho, 0)]
+      if (a === 1)
+        return [
+          quadro('Não existe esse trecho', trecho, 0, 'Não há ligação direta da Entrada ao Café.'),
+        ]
       const ligado = b !== 0 || a === 0
       return [
         quadro('Primeiro trecho', trecho, 1),
         quadro(
-          ligado ? (b === 1 ? 'Chegada ao Palco' : 'Destino diferente') : 'Trecho indisponível',
+          ligado
+            ? b === 1
+              ? 'Chegada ao Palco'
+              : b === 2
+                ? 'Volta à Entrada'
+                : 'Chegada ao Café'
+            : 'Trecho indisponível',
           [...trecho, rotulos[1]!],
           ligado ? 2 : 1,
         ),
@@ -465,12 +474,28 @@ export const catracaInicial = { aberta: false, total: 0, resultado: 'Aguardando 
 export function acionar(c: Cenario, p: Plano, estado: typeof catracaInicial, ev: Evento) {
   const { aberta, total } = estado
   if (ev === 'Ingresso válido')
-    return { aberta: aberta || p[0] === 1, total, resultado: aberta ? 'Já estava aberta' : ev }
+    return {
+      aberta: aberta || p[0] === 1,
+      total,
+      resultado: aberta
+        ? 'Já estava aberta'
+        : p[0] === 1
+          ? 'Ingresso válido • abriu'
+          : 'Ingresso válido • continuou fechada',
+    }
   if (ev === 'Passagem')
     return {
       aberta: aberta && c.cena === 'porta' && p[1] === 1,
       total: total + Number(aberta),
       resultado: aberta ? 'Passagem permitida' : 'Passagem bloqueada',
     }
-  return { aberta: aberta && p[1] === 1, total, resultado: aberta ? ev : 'Prazo sem abertura' }
+  return {
+    aberta: aberta && p[1] === 1,
+    total,
+    resultado: aberta
+      ? p[1] === 1
+        ? 'Prazo esgotado • continua aberta'
+        : 'Prazo esgotado • fechou'
+      : 'Prazo sem abertura',
+  }
 }

@@ -104,7 +104,7 @@ function Rotas({ q }: { q: Quadro }) {
       viewBox="0 0 360 178"
       role="img"
       aria-label={
-        'Mapa com Entrada, Jardim, Praça, Palco e Café. Caminho • ' +
+        'Entrada liga a Jardim e Praça. Ambos levam ao Palco. Só Jardim liga ao Café. Caminho • ' +
         q.itens.slice(0, q.foco + 1).join(', ')
       }
     >
@@ -119,7 +119,12 @@ function Rotas({ q }: { q: Quadro }) {
           dest = pontos[b!]!
         const aceso = q.itens
           .slice(0, q.foco + 1)
-          .some((x, i) => x === nomes[a!] && q.itens[i + 1] === nomes[b!] && i < q.foco)
+          .some(
+            (x, i) =>
+              i < q.foco &&
+              ((x === nomes[a!] && q.itens[i + 1] === nomes[b!]) ||
+                (x === nomes[b!] && q.itens[i + 1] === nomes[a!])),
+          )
         return (
           <line
             key={a + '-' + b}
@@ -160,7 +165,7 @@ function Visual({ c, p, q, passo }: { c: Cenario; p: Plano; q: Quadro; passo: nu
             ? 'Solar'
             : q.texto === 'Oficina' || q.texto === 'Energia insuficiente'
               ? 'Oficina'
-              : passo > 2
+              : passo >= 3
                 ? 'Palco'
                 : 'Estação'
         }
@@ -301,6 +306,7 @@ export function PainelEstacao({
   p,
   q,
   passo,
+  contador,
   total,
   demo,
   fim,
@@ -310,6 +316,7 @@ export function PainelEstacao({
   p: Plano
   q: Quadro
   passo: number
+  contador: number
   total: number
   demo: boolean
   fim: boolean
@@ -331,9 +338,9 @@ export function PainelEstacao({
                 : passo
                   ? 'Executando'
                   : 'Estação Aberta'}
-        {passo > 0 && !jogo && (
+        {contador > 0 && !jogo && (
           <span>
-            {passo} / {total}
+            {contador} / {total}
           </span>
         )}
       </div>

@@ -63,17 +63,39 @@ export function AulaAqComputacao({
   const demo = modo === 'exemplo'
   const ocupado = modo !== null
   const bloqueado = ocupado || disabled || fim
-  const visual = demo
+  const exemplo = demo
     ? p.map((_, i) => (fila ? (i + (p[0] === 0 ? 1 : 0)) % p.length : p[i] === 0 ? 1 : 0))
     : p
-  const quadros = simularEstacao(c, visual)
+  const montagem = demo ? exemplo.length : 0
+  const visual = demo ? exemplo.map((v, i) => (i < passo ? v : -1)) : p
+  const quadros = simularEstacao(c, exemplo)
   if (demo)
-    quadros.unshift({ ...partida(c, visual), texto: 'Montagem de exemplo • acompanhe o teste' })
+    quadros.unshift(
+      ...exemplo.map((_, i) => ({
+        ...partida(
+          c,
+          exemplo.map((v, k) => (k <= i ? v : -1)),
+        ),
+        texto: c.grupos[i]!.nome + ' • ' + nomeBloco(c, exemplo, i),
+        nota: 'Montando o exemplo • ' + (i + 1) + ' de ' + montagem,
+      })),
+    )
   const total = quadros.length
   const n = ocupado ? passo : fim || erro >= 0 ? total : 0
   const atual = n > 0 ? quadros[n - 1]! : partida(c, visual)
-  const antes = ultima && ultima.join() !== p.join() ? ultima : anterior
+  const antes = [ultima, anterior].find((item) => item && item.join() !== p.join())
   const finalAnterior = antes ? simularEstacao(c, antes).at(-1) : null
+  const foco = useRef(false)
+  useEffect(() => {
+    if (!ocupado && foco.current) {
+      foco.current = false
+      ref.current
+        ?.querySelector<HTMLButtonElement>(
+          '.ea-ajuda button:enabled,.ea-testar:enabled,.ea-concluido button:enabled',
+        )
+        ?.focus({ preventScroll: true })
+    }
+  }, [ocupado])
   const controle = useRef(() => {})
   controle.current = () => {
     if (!modo) return
@@ -81,6 +103,7 @@ export function AulaAqComputacao({
       avancar(passo + 1)
       return
     }
+    foco.current = modo !== 'teste'
     iniciar(null)
     pausar(false)
     avancar(0)
@@ -92,9 +115,12 @@ export function AulaAqComputacao({
   }
   useEffect(() => {
     if (!modo || pausa) return
-    const t = setTimeout(() => controle.current(), passo === total ? (demo ? 1500 : 640) : 570)
+    const t = setTimeout(
+      () => controle.current(),
+      passo === total ? (demo ? 2400 : 800) : demo ? 1250 : 820,
+    )
     return () => clearTimeout(t)
-  }, [modo, pausa, passo, total])
+  }, [modo, pausa, passo, total, demo])
   useEffect(() => {
     if (ocupado) ref.current?.querySelector('.ea-painel')?.scrollIntoView?.({ block: 'nearest' })
     else if (fim || erro >= 0)
@@ -104,7 +130,7 @@ export function AulaAqComputacao({
         ?.scrollIntoView?.({ block: 'nearest' })
   }, [ocupado, fim, erro])
   function mudar(i: number, v: number) {
-    if (bloqueado || p[i] === v) return
+    if (bloqueado || i < 0 || p[i] === v) return
     const passos = [...p]
     passos[i] = v
     salvar((h) => [...h.slice(-19), p])
@@ -112,6 +138,7 @@ export function AulaAqComputacao({
   }
   function rodar(tipo: typeof modo) {
     pausar(false)
+    foco.current = tipo === null
     avancar(tipo ? 1 : 0)
     iniciar(tipo)
     if (tipo !== 'exemplo') abrir(false)
@@ -147,7 +174,8 @@ export function AulaAqComputacao({
             {fila
               ? 'Selecione as peças na ordem desejada. Toque em uma posição ocupada para liberar a vaga.'
               : 'Combine opções. Troque uma escolha por vez e observe o efeito no painel.'}{' '}
-            O exemplo mostra um teste possível, que pode falhar. Sua montagem volta ao final.
+            Acompanhe cada escolha e o resultado. O exemplo pode falhar. Ao final, sua montagem
+            volta.
           </p>
           <button type="button" disabled={ocupado || disabled} onClick={() => rodar('exemplo')}>
             <Play />
@@ -187,7 +215,8 @@ export function AulaAqComputacao({
         c={c}
         p={visual}
         q={atual}
-        passo={n}
+        passo={Math.max(0, n - montagem)}
+        contador={n}
         total={total}
         demo={demo}
         fim={fim && !ocupado}
@@ -231,7 +260,7 @@ export function AulaAqComputacao({
                       (v < 0 ? ' vazia' : ' • remover ' + nomeBloco(c, visual, i))
                     }
                     data-erro={!ocupado && erro === i}
-                    data-atual={ocupado && passo === i + 1}
+                    data-atual={ocupado && (passo <= montagem ? passo : passo - montagem) === i + 1}
                     onClick={() => mudar(i, -1)}
                   >
                     <small>{i + 1}º</small>
@@ -246,7 +275,7 @@ export function AulaAqComputacao({
                     type="button"
                     data-peca={i}
                     key={x}
-                    disabled={bloqueado || visual.includes(i)}
+                    disabled={bloqueado || completo || visual.includes(i)}
                     onClick={() => mudar(p.indexOf(-1), i)}
                   >
                     {x}

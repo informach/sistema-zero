@@ -72,13 +72,18 @@ export function roteiroResgate(inicio: number, bonus: number) {
   }
   return visitar({ local: 'Estação', saldo: inicio, bateria: false, aviso: 'Escolha sua rota.' })
 }
-function baixar(inicio: number, bonus: number) {
+function baixar(inicio: number, bonus: number, registros: string[]) {
   const arvore = roteiroResgate(inicio, bonus)
   const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resgate na Estação</title>
 <style>*{box-sizing:border-box}body{margin:0;padding:4vw;background:#eef4fb;color:#122748;font:17px/1.5 system-ui}main{max-width:700px;margin:auto;background:white;border-radius:26px;padding:clamp(15px,4vw,34px);box-shadow:0 5px #c0cee3}h1{font-size:clamp(26px,6vw,36px);line-height:1.1}small{font-weight:bold;color:#1951b9}article{padding:18px;background:#11294e;color:white;border-radius:20px}button{min-height:46px;font:inherit;font-weight:bold;background:#ffe076;color:#102346;cursor:pointer;border:0;border-radius:14px;margin:5px 5px 5px 0;padding:10px 15px}button:focus-visible{outline:3px solid #55ecd5}#novo{color:white;background:#325379}li{margin:6px}nav{display:flex;flex-wrap:wrap;gap:7px}nav b{padding:5px 9px;border:1px solid #91a4c5;border-radius:10px}nav .atual{color:#142a51;background:#72f2ce}p{white-space:pre-wrap}</style>
 <main><small>ESTAÇÃO ABERTA　 /　 PROJETO DA TURMA</small><h1>Resgate na Estação</h1><p>Leve uma bateria da Oficina ao Palco. O portão recusa entregas vazias.</p><article><nav></nav><p role="status" id="saldo"></p><div id="opcoes"></div><button id="novo">Recomeçar</button></article>
-<h2>Manual da fase</h2><ul><li>Saída com ${inicio} de energia. A rota direta à Oficina custa 3.</li><li>Via Solar, gaste 1, receba ${bonus} de recarga e gaste 2 até a Oficina.</li><li>Retire a bateria antes de gastar 2 para chegar ao Palco.</li></ul><h2>Testes da dupla</h2><ol id="testes"></ol><small>Regras escolhidas pela turma • Base do Sistema Zero. Histórico só nesta página.</small></main>
+<h2>Manual da fase</h2><ul><li>Saída com ${inicio} de energia. A rota direta à Oficina custa 3.</li><li>Via Solar, gaste 1, receba ${bonus} de recarga e gaste 2 até a Oficina.</li><li>Retire a bateria antes de gastar 2 para chegar ao Palco.</li></ul><h2>Testes da dupla</h2><ol id="testes"></ol><small>Regras escolhidas pela turma • Base do Sistema Zero. Inclui os testes da aula. Novos testes ficam apenas nesta página.</small></main>
 <script>const raiz=${JSON.stringify(arvore)},pegar=id=>document.getElementById(id)
+for(const teste of ${JSON.stringify(registros)}){
+ const linha=document.createElement('li')
+ linha.textContent=teste
+ pegar('testes').append(linha)
+}
 let rastro=[]
 function mostrar(no){
  const nav=document.querySelector('nav')
@@ -163,7 +168,15 @@ export function Resgate({
   exportar: boolean
 }) {
   const [no, ir] = useState(() => roteiroResgate(inicio, bonus))
-  const [anterior, guardar] = useState('')
+  const [registros, guardar] = useState<string[]>([])
+  const [rota, passar] = useState<string[]>([])
+  function escolher(o: (typeof no.opcoes)[number]) {
+    const trilha = [...rota, o.nome]
+    passar(trilha)
+    if (!o.proximo.opcoes.length)
+      guardar((h) => [trilha.join(' → ') + ' • ' + o.proximo.texto, ...h].slice(0, 12))
+    ir(o.proximo)
+  }
   return (
     <div className="ea-jogo">
       <MapaResgate atual={no.etapa} bonus={bonus} />
@@ -172,14 +185,14 @@ export function Resgate({
       </p>
       <div className="ea-jogar">
         {no.opcoes.map((o) => (
-          <button type="button" key={o.nome} onClick={() => ir(o.proximo)}>
+          <button type="button" key={o.nome} onClick={() => escolher(o)}>
             {o.nome}
           </button>
         ))}
         <button
           type="button"
           onClick={() => {
-            if (!no.opcoes.length) guardar(no.texto)
+            passar([])
             ir(roteiroResgate(inicio, bonus))
           }}
         >
@@ -187,9 +200,19 @@ export function Resgate({
           Recomeçar fase
         </button>
       </div>
-      {anterior && <small>Última partida • {anterior}</small>}
+      {!!registros.length && (
+        <details className="ea-manual">
+          <summary>Comparar partidas • {registros.length}</summary>
+          <p>Até 12 testes desta sessão, do mais recente ao mais antigo.</p>
+          <ol>
+            {registros.map((r, i) => (
+              <li key={String(registros.length - i) + r}>{r}</li>
+            ))}
+          </ol>
+        </details>
+      )}
       {exportar && (
-        <button type="button" onClick={() => baixar(inicio, bonus)}>
+        <button type="button" onClick={() => baixar(inicio, bonus, registros)}>
           <Download />
           Baixar jogo e ficha de testes
         </button>
