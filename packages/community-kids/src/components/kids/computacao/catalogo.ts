@@ -44,7 +44,16 @@ export const estacao = [
   'O tablet da turma',
 ] as const
 export const festas = { ride: 'Passeio de trem', dance: 'Dança do robô' } as const
+export const parque = [
+  'Pare no sino',
+  'Dupla em ação',
+  'A história do tucano',
+  'Busca acompanhada',
+  'Antes de compartilhar',
+  'O show das luzes',
+] as const
 const niveis = {
+  'explorador-avancado': parque,
   basico: titulos,
   intermediario,
   avancado,
@@ -82,9 +91,11 @@ export function ordemDosJogos(items: readonly Item[]) {
         ? Object.values(convites)
         : title === estacao[4]
           ? Object.values(festas)
-          : nivel === 'explorador-intermediario'
-            ? ['Explorar a estação']
-            : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
+          : nivel === 'explorador-avancado'
+            ? ['Explorar o parque']
+            : nivel === 'explorador-intermediario'
+              ? ['Explorar a estação']
+              : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
     if (
       item.variants.length !== variants.length ||
       !variants.every((name) => item.variants.some((v) => v.title === name)) ||
