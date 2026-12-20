@@ -9,23 +9,102 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nRelacionar, com consulta, um título à instituição que recebeu o empréstimo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que a proteção depende de produto e condições, sem memorizar limites.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os cartões pelo tipo de combinado.",
+                "hints": [
+                  "Quem empresta espera a devolução combinada.",
+                  "Procure a palavra banco no quadro."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 21,
+                  "depois": "No CDB, quem combinou devolver o dinheiro?",
+                  "leituras": [
+                    "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação. Cartões. Ação, CDB, Debênture. Grupos. Empréstimo, Participação.",
+                    "O banco ou O cliente ou A bolsa."
+                  ],
+                  "figura": "bank",
+                  "consulta": "CDB é dívida do banco. Debênture é dívida de uma empresa. Ação é uma participação.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Ação", "CDB", "Debênture"],
+                    "destinos": ["Empréstimo", "Participação"]
+                  },
+                  "respostas": ["O banco", "O cliente", "A bolsa"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 21,
+                  "inicio": [1, 0, 0],
+                  "fim": 0,
+                  "ajuste": "Ser dono de uma pequena parte é diferente de emprestar. Releia a legenda.",
+                  "tente": "O cliente emprestou. Quem recebeu o empréstimo?",
+                  "explanation": "No CDB, o banco deve ao cliente. Quem compra uma ação passa a ter uma parte da empresa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os cartões usando as condições do exemplo.",
+                "hints": [
+                  "Veja o que a legenda diz da ação.",
+                  "Pense em dois produtos diferentes na mesma vitrine."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 22,
+                  "depois": "Basta ver o nome de um banco para saber se há proteção?",
+                  "leituras": [
+                    "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora. Cartões. CDB coberto, Ação, Depósito cooperativo coberto. Grupos. Com proteção, Fora da regra.",
+                    "Sim, cobre tudo ou É preciso conferir as regras."
+                  ],
+                  "figura": "shield",
+                  "consulta": "Nesta história, o CDB e o depósito cooperativo seguem as regras de proteção. A ação fica de fora.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["CDB coberto", "Ação", "Depósito cooperativo coberto"],
+                    "destinos": ["Com proteção", "Fora da regra"]
+                  },
+                  "respostas": ["Sim, cobre tudo", "É preciso conferir as regras"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 22,
+                  "inicio": [0, 1, 0],
+                  "fim": 1,
+                  "ajuste": "A proteção depende do produto. A ação representa uma parte da empresa.",
+                  "tente": "Nem tudo vendido por um banco tem a mesma proteção.",
+                  "explanation": "É preciso conferir a instituição, o produto, os limites e as condições. A proteção não cobre a queda do preço de uma ação."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +114,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +128,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +136,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identifique quem deve devolver e consulte as condições de proteção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

@@ -1,6 +1,6 @@
 # Conhecer a renda fixa
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O que fica combinado na renda fixa?
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p01`
 
-**Na tela:** No "Imagine um combinado que diz quanto será acrescentado depois de uma rodada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em investimentos chamados de renda fixa, a regra é combinada no início", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Três cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o que cada regra informa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Vamos abrir três envelopes de brincadeira", abrir apenas o primeiro cartão. Sublinhar a taxa e colocar um cadeado junto à regra. No "No segundo envelope aparece uma referência que pode mudar", mostrar um ponteiro para a referência e juntar ponteiro e cadeado no terceiro cartão. Manter os nomes disponíveis. No "Esses são exemplos de renda fixa", deixar a legenda ao lado dos três cartões. Pausar antes de apontar os dois símbolos juntos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine um combinado que diz quanto será acrescentado depois de uma rodada. Outro combinado diz que o acréscimo seguirá um número que ainda pode mudar. No primeiro conhecemos a taxa. No segundo conhecemos a regra, mas precisamos esperar a referência.
+[curious] Vamos abrir três envelopes de brincadeira. No primeiro está escrito que a taxa será de nove por cento ao ano. Essa taxa já está definida. A regra se chama prefixada.
 
-[engaging, conversational voice] Em investimentos chamados de renda fixa, a regra é combinada no início. Não quer dizer que tudo é igual ou que nada pode dar errado. Vamos comparar os cartões pelo que dizem, sem escolher uma aplicação de verdade: taxa já definida, taxa que acompanha uma referência ou combinação das duas.
+[engaging, conversational voice] No segundo envelope aparece uma referência que pode mudar. O papel diz que vai acompanhar cem por cento do CDI. É uma regra pós-fixada. No terceiro, aparecem a inflação e mais quatro por cento ao ano. Essa mistura é híbrida.
 
-[engaging, conversational voice] Três cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa. Chamamos de prefixada, pós-fixada e híbrida. A regra conhecida não elimina risco.
-
-[engaging, conversational voice] Olhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.
+[engaging, conversational voice] Esses são exemplos de renda fixa. O que ficou combinado no início foi a regra. Ainda precisamos saber quando o dinheiro volta e se quem deve conseguirá pagar. Qual envelope junta as duas ideias?
 ```
 
 ## Parte 2. CDI, IPCA e comparações de rendimento
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a09-p02`
 
-**Na tela:** No "Um cartão pode dizer: o acréscimo vai acompanhar uma referência", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "CDI e Selic aparecem como referências de juros", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos organizar as referências", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O jornal da Vila trouxe cartões com letras", abrir uma legenda com cesta e ponteiro. Apresentar um cartão por vez, sem pedir leitura em voz alta. No "IPCA e IGP-M acompanham mudanças nos preços", ligar os dois primeiros à cesta e os outros ao ponteiro. Deixar a legenda fixa ao lado dos grupos. No "E quando aparecer TR? É a Taxa Referencial", abrir uma aba separada para a Taxa Referencial, sem misturá-la aos índices de preços. Voltar aos quatro cartões e pausar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um cartão pode dizer: o acréscimo vai acompanhar uma referência. Essa referência funciona como uma medida que precisa ser consultada. CDI é um nome que aparece quando falamos de juros. IPCA aparece quando falamos de inflação.
+[curious] O jornal da Vila trouxe cartões com letras. Você pode consultar a legenda o tempo todo. Primeiro procure os nomes que ajudam a acompanhar os preços de produtos e serviços.
 
-[engaging, conversational voice] Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo. Quando a regra acompanha uma referência, sabemos como será calculada, mas a referência ainda pode mudar. Essa é a ideia principal desta comparação.
+[engaging, conversational voice] IPCA e IGP-M acompanham mudanças nos preços. Eles olham conjuntos diferentes. CDI e Selic aparecem como referências de juros. Vamos guardar cada cartão perto do desenho que explica sua função.
 
-[engaging, conversational voice] CDI e Selic aparecem como referências de juros. IPCA e IGP-M aparecem como índices de inflação. TR significa Taxa Referencial. Vamos ligar cada nome à sua função. O quadro fica disponível para consultar; primeiro queremos compreender a diferença.
-
-[engaging, conversational voice] Vamos organizar as referências. Use quatro cartões com nome e desenho de função: CDI e Selic ficam junto de juros; IPCA e IGP-M, junto de preços. A gente ouve cada nome. Primeiro vamos compreender que existem referências diferentes, sem decorar todas as siglas nem calcular taxas combinadas.
+[engaging, conversational voice] E quando aparecer TR? É a Taxa Referencial. Vamos encontrá-la na regra da poupança. Por enquanto, imagine que você quer acompanhar o preço de uma cesta. Em qual grupo vale procurar?
 ```

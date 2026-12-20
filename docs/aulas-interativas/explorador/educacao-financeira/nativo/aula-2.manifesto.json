@@ -9,23 +9,96 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os dois objetos pensando na chuva.",
+                "hints": ["O que impede a roupa de molhar?", "A tarefa agora é jogar."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 3,
+                  "depois": "Saiu o sol. No treino falta uma bola. O que ajuda agora?",
+                  "leituras": [
+                    "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
+                    "Uma bola ou Uma capa."
+                  ],
+                  "figura": "liaRain",
+                  "consulta": "Lia vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Bola nova", "Capa de chuva"],
+                    "destinos": ["Protege da chuva", "Pode esperar"]
+                  },
+                  "respostas": ["Uma bola", "Uma capa"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 3,
+                  "inicio": [1, 0],
+                  "fim": 0,
+                  "ajuste": "A promoção muda o preço. Veja se muda o que protege Lia.",
+                  "tente": "A capa resolveu a chuva. O que mudou no treino?",
+                  "explanation": "A bola podia esperar na chuva. No treino faz falta. A prioridade muda com a situação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe os dois gastos para o mesmo lado.",
+                "hints": ["Mova três fichas. Depois, mais duas.", "Compare o saldo com quatro."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 4,
+                  "depois": "Com a sobra, dá para pagar um caderno de 4 fichas?",
+                  "leituras": [
+                    "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do outro, Gastos.",
+                    "Sim, sobra 1 ou Não, falta 1."
+                  ],
+                  "figura": "wallet",
+                  "consulta": "Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Saldo", "Gastos"]
+                  },
+                  "respostas": ["Sim, sobra 1", "Não, falta 1"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 4,
+                  "inicio": [5],
+                  "fim": 1,
+                  "ajuste": "As duas compras contam. Junte o lanche e o suco nos gastos.",
+                  "tente": "O dinheiro que saiu já pagou a comida. Conte o outro lado.",
+                  "explanation": "Saíram cinco das oito fichas. Restaram três e o caderno custa quatro. Falta uma."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +108,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +122,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +130,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolha segundo a necessidade e confira as entradas e saídas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

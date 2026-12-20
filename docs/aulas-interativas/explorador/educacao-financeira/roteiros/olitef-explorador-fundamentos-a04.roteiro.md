@@ -1,6 +1,6 @@
 # Partes e mudanças de preço
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Uma parte de qual total?
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p01`
 
-**Na tela:** No "Vamos dividir uma coleção em duas partes iguais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em uma etiqueta, cinquenta por cento também quer dizer metade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe a parte e o todo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Temos oito fichas para duas equipes", alternar fichas entre dois grupos e alinhar os pares até chegar a quatro de cada lado. No "Cada grupo ficou com quatro", contornar uma metade e só então exibir 50% junto ao grupo. Conservar as oito fichas. No "Chegaram mais duas fichas", acrescentar uma por lado. Pausar. Repetir para obter dois grupos de seis, mantendo a correspondência entre os pares.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos dividir uma coleção em duas partes iguais. Uma parte é a metade. Se o total tem dez fichas, a metade tem cinco. Se o total tem vinte, a metade tem dez. O tamanho da metade depende do total que escolhemos.
+[curious] Temos oito fichas para duas equipes. Cada equipe precisa receber a mesma quantidade. Que tal dar uma para cada lado até acabar? Conte o grupo azul e depois o verde.
 
-[engaging, conversational voice] Em uma etiqueta, cinquenta por cento também quer dizer metade. Para descobrir metade de oito reais, podemos formar dois grupos iguais: quatro em cada grupo. Antes de usar o símbolo de porcentagem, vamos conferir o que ele representa. As partes precisam ser iguais; só separar em dois montes diferentes não forma duas metades.
+[engaging, conversational voice] Cada grupo ficou com quatro. Os dois grupos juntos formam o todo. Quando dividimos em duas partes iguais, cada uma é metade. Numa etiqueta, cinquenta por cento também quer dizer metade.
 
-[engaging, conversational voice] Olhe a parte e o todo. Vamos usar oito fichas e dois espaços iguais. Quatro em cada espaço formam duas metades. Agora usamos doze fichas: seis em cada espaço. Em ambos os casos pegamos metade. O número mudou porque o total mudou. O símbolo cinquenta por cento pode aparecer depois dessa relação, sem exigir uma nova conta.
+[engaging, conversational voice] Chegaram mais duas fichas. Passe uma para cada equipe. Agora temos dez no total e cinco em cada metade. E se fossem doze? Aponte onde colocar as próximas duas.
 ```
 
 ## Parte 2. Desconto, aumento e nova base
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a04-p02`
 
-**Na tela:** No "Um brinquedo de dez fichas aparece pela metade do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em outro cartaz, o preço caiu de dez para oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare as duas etiquetas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O brinquedo custava dez fichas", alinhar dez fichas e mostrar as duas etiquetas com os nomes antes e agora. No "Vamos separar duas fichas", mover duas para a área de desconto e esperar a indicação antes de realçar o grupo de duas. No "Imagine outra promoção sobre o preço antigo", reunir as dez antes de dividir. Destacar alternadamente as legendas de desconto e pagamento.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um brinquedo de dez fichas aparece pela metade do preço. Metade de dez é cinco. Então a gente paga cinco e deixa de pagar cinco. Um número mostra o desconto; o outro mostra o que será pago. Neste exemplo eles são iguais porque dividimos o preço ao meio.
+[curious] O brinquedo custava dez fichas. Na vitrine de hoje ele custa oito. O cartaz anuncia um desconto. Você consegue mostrar quantas fichas saíram do preço?
 
-[engaging, conversational voice] Em outro cartaz, o preço caiu de dez para oito. O desconto foi de duas fichas, mas a compra custa oito. Olhar o antes e o depois ajuda a perceber qual número responde à pergunta. Vamos deixar as duas etiquetas visíveis para comparar.
+[engaging, conversational voice] Vamos separar duas fichas. Essas duas mostram o desconto. As oito que ficaram mostram o preço a pagar. Se eu perguntar quanto a loja tirou, para onde você aponta?
 
-[engaging, conversational voice] Compare as duas etiquetas. Um preço desenhado tem dez fichas e passa a oito. Duas saíram do preço; oito é o que será pago. A gente marca desconto no grupo de duas e preço final no grupo de oito. O objetivo desta comparação é distinguir as duas quantidades antes de calcular percentuais gerais.
+[engaging, conversational voice] Imagine outra promoção sobre o preço antigo. Desta vez a loja tira metade de dez. Cinco saem e cinco ficam. Mesmo quando os números são iguais, um conta o que saiu e o outro conta o que pagamos.
 ```

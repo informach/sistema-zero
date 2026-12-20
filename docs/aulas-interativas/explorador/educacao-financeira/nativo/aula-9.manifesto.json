@@ -9,23 +9,99 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nRelacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use a legenda para ligar cada cartão à sua regra.",
+                "hints": [
+                  "Ache primeiro o cartão que combina duas partes.",
+                  "Considere o que acontece se alguém não pagar."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 17,
+                  "depois": "Conhecer a regra garante que tudo vai dar certo?",
+                  "leituras": [
+                    "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois. Cartões. Segue o CDI, Índice mais taxa, Taxa de 9% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
+                    "Sim, sempre ou Não, há riscos."
+                  ],
+                  "figura": "paper",
+                  "consulta": "Prefixada fixa a taxa. Pós-fixada segue um índice. Híbrida junta os dois.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Segue o CDI", "Índice mais taxa", "Taxa de 9% ao ano"],
+                    "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
+                  },
+                  "respostas": ["Sim, sempre", "Não, há riscos"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 17,
+                  "inicio": [1, 2, 0],
+                  "fim": 1,
+                  "ajuste": "Procure a taxa já definida, a que acompanha uma referência e a que junta as duas.",
+                  "tente": "A regra explica o cálculo. Ainda precisamos olhar quem vai pagar e quando.",
+                  "explanation": "Mesmo com a regra combinada, há riscos. Quem deve pode não pagar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte dois grupos com a ajuda do quadro.",
+                "hints": ["Comece pelos dois nomes ligados aos preços.", "Veja onde ficou o IPCA."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 18,
+                  "depois": "Para acompanhar o preço de uma cesta, qual ajuda?",
+                  "leituras": [
+                    "Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros. Cartões. CDI, IPCA, IGP-M, Selic. Grupos. Preços, Juros.",
+                    "IPCA ou CDI."
+                  ],
+                  "figura": "graph",
+                  "consulta": "Consulte aqui. IPCA e IGP-M acompanham preços. Selic e CDI são referências de juros.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["CDI", "IPCA", "IGP-M", "Selic"],
+                    "destinos": ["Preços", "Juros"]
+                  },
+                  "respostas": ["IPCA", "CDI"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 18,
+                  "inicio": [1, 0, 0, 1],
+                  "fim": 0,
+                  "ajuste": "Use a legenda acima. Cada grupo fica com dois cartões.",
+                  "tente": "O CDI ficou no grupo dos juros. Veja o outro grupo.",
+                  "explanation": "O IPCA acompanha uma cesta de produtos e serviços. Ele ajuda a medir a inflação."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +111,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +125,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +133,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Use uma legenda para comparar regras e referências.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

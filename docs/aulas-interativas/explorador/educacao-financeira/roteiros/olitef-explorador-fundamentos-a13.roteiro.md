@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p01`
 
-**Na tela:** No "Aparece uma mensagem: compre agora, sem contar para ninguém", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Apareceu uma mensagem pedindo uma senha em segredo para dar desconto", exibir uma mensagem desenhada sem link, botão ou campo de dados. Afastar o aviso e aproximar uma pessoa de confiança. No "Agora compare duas lojas de brincadeira", mostrar as etiquetas de quarenta e cinquenta antes de revelar a linha de entrega. No "Com a entrega, a loja A chega a cinquenta e cinco", somar a entrega, retirar cinco do total de A e alinhar os cinquenta de cada loja. Não concluir compra.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Aparece uma mensagem: compre agora, sem contar para ninguém. Podemos parar. Não precisamos apertar o anúncio nem usar fichas para descobrir o que acontece. Uma pessoa responsável pode ajudar a conferir.
+[curious] Apareceu uma mensagem pedindo uma senha em segredo para dar desconto. O que fazer? Pare, deixe o link fechado e procure um adulto de confiança. Não precisamos enviar nenhuma informação para fazer nossa comparação.
 
-[engaging, conversational voice] Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo. Para aprender não vamos usar senha, cartão, nome completo ou uma compra verdadeira. A escolha pode ser pedir ajuda. Isso também mostra que entendemos a situação.
+[engaging, conversational voice] Agora compare duas lojas de brincadeira. A mesma mochila custa quarenta reais na loja A, mais quinze de entrega. Na loja B custa cinquenta, com entrega incluída. Que preço parecia menor antes de olhar o frete?
 
-[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.
+[engaging, conversational voice] Com a entrega, a loja A chega a cinquenta e cinco. A loja B fica em cinquenta. E se a primeira tirar cinco reais do total? As duas ficam iguais. Mesmo com uma oferta boa, ninguém precisa agir com pressa.
 ```
 
 ## Parte 2. Como pensar e conferir suas respostas
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a13-p02`
 
-**Na tela:** No "Vamos olhar uma pergunta de cada vez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando terminamos, vale conferir se respondemos ao que foi perguntado", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Volte ao que a pergunta pede", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Na mesa chegaram oito fichas", destacar saiu e mover três das oito para o outro lado. Conservar todas à vista. No "Agora a pergunta é quanto ficou", mudar apenas a pergunta. Destacar ficaram e só depois unir os dois grupos para a conferência. No "Quando estiver treinando, você pode pedir outra leitura ou mostrar sua ideia com objetos", apresentar os símbolos de ouvir, apontar e conferir. Mostrar a escolha revisada sem relógio ou nota.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos olhar uma pergunta de cada vez. Primeiro: o que ela quer descobrir? Depois: quais números ou imagens ajudam? Podemos apontar a resposta, explicar com objetos ou pedir que a frase seja lida novamente durante o estudo.
+[curious] Na mesa chegaram oito fichas. Três saíram. A primeira pergunta é quanto saiu. Antes de responder, aponte a palavra que ajuda a escolher o grupo. Isso, saíram três.
 
-[engaging, conversational voice] Quando terminamos, vale conferir se respondemos ao que foi perguntado. Uma pergunta pode querer o que sobra; outra, o que foi gasto. No treino, a explicação ajuda a revisar. A gente pode voltar ao exemplo, pedir uma leitura ou mostrar a ideia com objetos. Em uma avaliação, os recursos de acesso são combinados antes.
+[engaging, conversational voice] Agora a pergunta é quanto ficou. As fichas continuam exatamente nos mesmos lugares. O que mudou foi a pergunta. Conte as cinco que ficaram. Para conferir, junte as três com as cinco. Voltamos às oito.
 
-[engaging, conversational voice] Volte ao que a pergunta pede. Na imagem chegaram oito fichas e saíram três. Uma pergunta quer saber quanto saiu: três. Outra quer saber o que ficou: cinco. Os mesmos dados geram respostas diferentes porque a pergunta mudou. Durante o estudo, podemos ouvir de novo e apontar os grupos.
+[engaging, conversational voice] Quando estiver treinando, você pode pedir outra leitura ou mostrar sua ideia com objetos. Ao revisar uma questão, volte à pergunta, procure os dados e confira a alternativa que escolheu. Se houver uma prova, combine antes quais apoios poderá usar.
 ```

@@ -1,6 +1,6 @@
 # O tempo e os juros
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O valor inicial como referência
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p01`
 
-**Na tela:** No "Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar os períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Léo pegou dez fichas emprestadas numa história", dispor dez fichas do empréstimo em azul e reservar espaço para as novas. No "Dez mais uma dá onze", inserir uma dourada por rodada, sem mover as dez. Pausar antes de contornar as duas novas. No "Aqui o cálculo usa sempre as dez iniciais", fixar a faixa inicial como referência. Revelar treze após a previsão e separar os três juros do total.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada. Essa ficha a mais é chamada de juro. No final ela devolve onze, não apenas uma.
+[curious] Léo pegou dez fichas emprestadas numa história. O combinado é devolver as dez e acrescentar uma ficha de juro por rodada. Quantas ele devolveria depois da primeira rodada?
 
-[engaging, conversational voice] Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais. Duas rodadas acrescentam duas. Três acrescentam três. Podemos colocar as fichas numa linha para enxergar o que foi emprestado e o que foi acrescentado. Esse é um combinado de brincadeira para conhecer a ideia; ninguém precisa emprestar dinheiro de verdade.
+[engaging, conversational voice] Dez mais uma dá onze. Depois de duas rodadas são doze. Das doze, quais são os juros? Olhe as duas fichas que chegaram depois.
 
-[engaging, conversational voice] Vamos acompanhar os períodos. A imagem mostra dez fichas iniciais e um combinado de acrescentar uma por rodada. Depois de duas rodadas, doze. Deixamos as dez iniciais com um contorno e os dois acréscimos fora dele. Assim vemos o que era o capital e o que veio do combinado de juros.
+[engaging, conversational voice] Aqui o cálculo usa sempre as dez iniciais. Com a mesma taxa, o acréscimo fica igual em cada rodada. Chamamos isso de juros simples. Se passar mais uma rodada, que número vai aparecer?
 ```
 
 ## Parte 2. Quando os juros entram na base
@@ -26,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p02`
 
-**Na tela:** No "Vamos usar um modelo novo de brincadeira para comparar dois combinados", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Acompanhe o azul", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora acompanhe o verde", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare um movimento por vez: dois, quatro, seis; depois dois, quatro, oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Duas trilhas começam com duas fichas cada uma", partir de dois pares. Duplicar o de baixo e acrescentar duas em cima ao mesmo tempo. No "Deu empate na primeira rodada", alinhar as colunas dois, quatro, seis e dois, quatro, oito. Realçar somente os acréscimos da última rodada. No "O grupo de baixo usou o novo total", tomar oito como nova base e desenhar outro grupo igual com contorno pontilhado. Marcar a simulação.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos usar um modelo novo de brincadeira para comparar dois combinados. Começamos com duas fichas em cada caminho. No caminho azul, entram sempre mais duas por rodada. No verde, o grupo dobra a cada rodada. Estas regras servem para observar as mudanças; não são uma promessa de dinheiro real.
+[curious] Duas trilhas começam com duas fichas cada uma. Em cima, entram mais duas por rodada. Embaixo, vamos dobrar o grupo que estiver ali. Qual trilha chega a quatro primeiro?
 
-[engaging, conversational voice] Acompanhe o azul. Duas fichas, mais duas: agora temos quatro. Entram outras duas: chegamos a seis. A quantidade que entrou ficou igual nas duas rodadas. Podemos colocar lado a lado os grupos acrescentados e conferir.
+[engaging, conversational voice] Deu empate na primeira rodada. Agora, em cima, quatro mais duas dão seis. Embaixo, dobrar quatro é juntar mais quatro. Chegamos a oito! Onde o grupo cresceu mais?
 
-[engaging, conversational voice] Agora acompanhe o verde. Duas dobram para quatro. Depois, quatro dobram para oito. Na primeira mudança, entraram duas; na segunda, entraram quatro. O grupo usado como referência cresceu, e o acréscimo também. Na ideia dos juros compostos, o saldo atualizado pode virar a base da próxima conta. Antes de aprender uma fórmula, vamos mostrar essa mudança com as peças.
-
-[engaging, conversational voice] Compare um movimento por vez: dois, quatro, seis; depois dois, quatro, oito. Qual regra acrescentou sempre a mesma quantidade? Qual usou o novo grupo? Se alguém trouxesse fichas de fora e as colocasse na caixa, isso seria um novo depósito, também chamado aporte. Não é o que aconteceu nestas tabelas. Primeiro conhecemos a regra; depois explicamos de onde veio a mudança.
+[engaging, conversational voice] O grupo de baixo usou o novo total. Nos juros compostos, o saldo atualizado também serve de base para a próxima conta. Dobrar foi uma regra inventada para enxergar a mudança. Não é promessa de ganho.
 ```

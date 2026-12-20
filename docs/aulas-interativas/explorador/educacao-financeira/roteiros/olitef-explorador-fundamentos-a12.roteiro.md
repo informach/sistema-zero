@@ -1,6 +1,6 @@
 # Participação e mercado
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Emprestar e ser sócio são papéis diferentes
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a12-p01`
 
-**Na tela:** No "Imagine uma empresa desenhada em partes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na história, o cartão que valia dez passa a valer oito e depois onze", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos contar os movimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma ação representa uma pequena parte de uma empresa", partir de dez e abrir dois caminhos separados com oito e doze. Manter a origem comum. No "O preço pode mudar de novo", apresentar o dividendo num espaço separado da etiqueta. Usar um ponto de interrogação antes de mostrar o exemplo. No "Vamos supor que a ação agora vale oito e a pessoa recebeu uma ficha de dividendo", usar apenas o caminho de oito, acrescentar uma ficha fora da etiqueta e comparar nove com dez. Identificar o exemplo sem custos ou impostos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine uma empresa desenhada em partes. Uma ação representa uma participação nessa empresa. Isso é diferente de emprestar fichas com um pagamento combinado. O valor dessa participação pode aumentar ou diminuir.
+[curious] Uma ação representa uma pequena parte de uma empresa. Imagine que ela hoje vale dez fichas. Numa história o preço cai para oito. Em outra, sobe para doze. São duas possibilidades. Qual delas mostra uma queda?
 
-[engaging, conversational voice] Na história, o cartão que valia dez passa a valer oito e depois onze. A mudança é chamada oscilação. Não podemos afirmar que a próxima rodada vai subir só porque a última subiu. Vamos observar dois caminhos possíveis e conservar a ideia de que o resultado não é um número certo combinado de antemão.
+[engaging, conversational voice] O preço pode mudar de novo. Às vezes a empresa distribui parte do lucro a quem tem ações. Esse pagamento é chamado de dividendo. Não há promessa de que ele sempre virá.
 
-[engaging, conversational voice] Vamos contar os movimentos. Um cartão de participação vale dez fichas. Depois aparece com oito numa trajetória e com doze em outra. Ele pode variar. Não escolhemos qual valor virá na rodada seguinte. Identificamos a diferença entre uma participação e um empréstimo com regra combinada.
+[engaging, conversational voice] Vamos supor que a ação agora vale oito e a pessoa recebeu uma ficha de dividendo. Oito mais uma dá nove. Mesmo com o pagamento, ainda falta uma para chegar às dez iniciais. Para entender o resultado, olhamos as duas partes.
 ```
 
 ## Parte 2. Bolsa, índices e diferentes fundos
@@ -26,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a12-p02`
 
-**Na tela:** No "A bolsa é um lugar organizado para negociar investimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Também existem fundos que reúnem investimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "B3 é uma instituição; Ibovespa é um índice", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Organize os cartões", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A bolsa é um ambiente organizado de negociação", mostrar a feira como comparação e depois um ambiente digital fictício, sem controles de negociação. No "O Ibovespa é um indicador", desenhar dois movimentos opostos e um resumo do conjunto. Identificar B3 como ambiente e Ibovespa como índice. No "Há outros nomes no quadro de consulta", abrir uma legenda separada para os quatro exemplos com ícones. Fechá-la e voltar aos dois cartões principais.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A bolsa é um lugar organizado para negociar investimentos. Hoje essas negociações acontecem por sistemas eletrônicos. B3 é o nome da bolsa brasileira. Ibovespa é o nome de uma medida que acompanha uma carteira de ações. O lugar e a medida não são a mesma coisa.
+[curious] A bolsa é um ambiente organizado de negociação. No Brasil, a B3 faz esse papel. Imagine uma feira em que as pessoas combinam compras e vendas por sistemas eletrônicos. Onde acontecem os negócios?
 
-[engaging, conversational voice] Também existem fundos que reúnem investimentos. Um pode estar ligado a imóveis; outro ao agronegócio; outro pode seguir um índice. Vamos ligar cada cartão ao assunto que ele representa. Não precisamos comprar um imóvel nem uma ação para comparar esses desenhos e compreender as diferenças.
+[engaging, conversational voice] O Ibovespa é um indicador. Ele acompanha um conjunto de ações. Uma pode cair enquanto outra sobe. Mesmo se o conjunto subir, precisamos olhar cada ação para saber o que aconteceu com ela.
 
-[engaging, conversational voice] B3 é uma instituição; Ibovespa é um índice. FII se liga a ativos imobiliários; Fiagro, ao agronegócio; ETF busca seguir um índice; BDR representa um ativo do exterior. Use o quadro para consultar as diferenças.
-
-[engaging, conversational voice] Organize os cartões. No desenho, B3 é o nome do ambiente organizado de negociação e Ibovespa é o nome de um indicador. Um cartão é o lugar; o outro é uma medida. Para reconhecer os fundos, usamos imagens de imóveis, agronegócio, cesta de ativos e ativos do exterior como apoio à explicação.
+[engaging, conversational voice] Há outros nomes no quadro de consulta. O FII se liga ao mercado imobiliário e o Fiagro ao agronegócio. Um ETF busca acompanhar um índice. Um BDR representa um ativo do exterior. Vamos voltar à feira. Qual nome mostra o lugar e qual mostra o indicador?
 ```

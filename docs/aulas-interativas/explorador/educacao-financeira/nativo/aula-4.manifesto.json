@@ -9,23 +9,102 @@
       "plannedVideo": "Título: Uma parte de qual total?\n\nReconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Desconto, aumento e nova base\n\nDistinguir desconto e preço final por duas quantidades visíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. 50% é metade. Duas partes iguais formam o todo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Divida as oito fichas em duas partes iguais.",
+                "hints": [
+                  "Deixe o mesmo número em cada lado.",
+                  "Cada grupo precisa crescer igual."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 7,
+                  "depois": "Chegam mais duas fichas. Como manter as metades iguais?",
+                  "leituras": [
+                    "50% é metade. Duas partes iguais formam o todo. De um lado, Grupo azul. Do outro, Grupo verde.",
+                    "Duas no azul ou Duas no verde ou Uma de cada lado."
+                  ],
+                  "figura": "basket",
+                  "consulta": "50% é metade. Duas partes iguais formam o todo.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 8,
+                    "lados": ["Grupo azul", "Grupo verde"]
+                  },
+                  "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 7,
+                  "inicio": [4],
+                  "fim": 2,
+                  "ajuste": "Compare as quantidades. Mova uma do grupo maior para o menor.",
+                  "tente": "Os dois lados tinham quatro. Aumente os dois do mesmo jeito.",
+                  "explanation": "Agora são cinco em cada lado. Metade de oito é quatro e metade de dez é cinco."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque numa ficha para mudar de lado. Toque de novo para devolver. Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Tire do preço só o que a loja descontou.",
+                "hints": [
+                  "Pare quando o preço a pagar mostrar oito.",
+                  "Divida o preço antigo em dois grupos iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 8,
+                  "depois": "Se o desconto fosse metade das dez, quanto você pagaria?",
+                  "leituras": [
+                    "Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.",
+                    "5 fichas ou 2 fichas ou 8 fichas."
+                  ],
+                  "figura": "tag",
+                  "consulta": "Antes eram 10 fichas. Na oferta, o brinquedo custa 8.",
+                  "painel": {
+                    "tipo": "moedas",
+                    "total": 10,
+                    "lados": ["Preço a pagar", "Desconto"]
+                  },
+                  "respostas": ["5 fichas", "2 fichas", "8 fichas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 8,
+                  "inicio": [2],
+                  "fim": 0,
+                  "ajuste": "Oito é o preço novo. Mova só a diferença para o desconto.",
+                  "tente": "Duas saíram na primeira oferta. Agora sai metade de dez.",
+                  "explanation": "Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e você paga cinco."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +114,7 @@
       "title": "Uma parte de qual total?",
       "objective": "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +128,7 @@
       "title": "Desconto, aumento e nova base",
       "objective": "Distinguir desconto e preço final por duas quantidades visíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +136,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostre a metade de um grupo e diferencie o desconto do preço pago.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

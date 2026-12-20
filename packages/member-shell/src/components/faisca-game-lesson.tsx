@@ -31,7 +31,8 @@ function estadoDo(
   if (typeof raw === 'string')
     try {
       const state = JSON.parse(raw) as ActivityFaiscaGameState
-      if (config.mechanic === 'aula_financas') return parseFaiscaGameState(config, state)
+      if (config.mechanic === 'aula_financas' || config.mechanic === 'aula_exp_financas')
+        return parseFaiscaGameState(config, state)
       if (state?.kind === 'faisca_game' && state.play?.mechanic === config.mechanic) return state
     } catch {
       /* Começa de novo. */
@@ -201,7 +202,10 @@ export function FaiscaGameMomentos({
         onChange={(next) => guardar(next)}
         onReset={() => {
           // Desmontar também cancela o temporizador da demonstração de transferência.
-          if (momento.interaction.config.mechanic === 'aula_financas') {
+          if (
+            momento.interaction.config.mechanic === 'aula_financas' ||
+            momento.interaction.config.mechanic === 'aula_exp_financas'
+          ) {
             reiniciar((n) => n + 1)
             setDicas(0)
           }

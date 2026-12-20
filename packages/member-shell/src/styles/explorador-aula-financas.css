@@ -1,0 +1,218 @@
+@layer components {
+  .ex-fin {
+    width: min(100%, 690px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: clamp(9px, 2vw, 20px);
+    border-radius: 26px;
+    background: #eef8ff;
+    color: #173563;
+    font: 800 clamp(16px, 2vw, 20px) / 1.24 var(--font-nunito, sans-serif);
+    text-align: center;
+    container-type: inline-size;
+  }
+  .ex-fin :is(header, .ex-acoes, .ex-opcoes, .ex-cartoes, .ex-saldo, button, .ex-fichas) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .ex-fin header {
+    text-align: left;
+    line-height: 1.33;
+  }
+  .ex-fin header > img {
+    width: clamp(58px, 17cqw, 100px);
+    flex: none;
+  }
+  .ex-fin header p {
+    flex: 1;
+  }
+  .ex-fin small {
+    font-size: 16px;
+    color: #35577f;
+  }
+  .ex-fin :is(.ex-acoes, .ex-opcoes, .ex-cartoes, .ex-fichas) {
+    flex-wrap: wrap;
+  }
+  .ex-fin button:not(.sz-zappy-ouvir) {
+    border: 2px solid #a0bbdb;
+    border-radius: 18px;
+    min-height: 55px;
+    padding: 9px 16px;
+    box-shadow: 0 4px #96afd0;
+    background: white;
+    color: #133c73;
+    font: inherit;
+    overflow-wrap: anywhere;
+    transition: background 0.18s;
+  }
+  .ex-fin button svg {
+    flex: none;
+  }
+  .ex-fin button:focus-visible {
+    outline: 4px solid #7032c3;
+    outline-offset: 3px;
+  }
+  .ex-fin button:enabled:hover {
+    border-color: #2053ca;
+  }
+  .ex-fin button.ex-acao,
+  .ex-fin button[aria-pressed="true"] {
+    color: white;
+    background: #135dcc;
+    border-color: #135dcc;
+    box-shadow: 0 4px #113e91;
+  }
+  .ex-fin button.ex-acao:disabled {
+    color: #3a5572;
+    background: #dee8f5;
+    border-color: #bdcde2;
+    box-shadow: 0 4px #bdcde2;
+  }
+  .ex-fin button[data-erro="true"] {
+    background: #ffe6d8;
+    color: #7f2a05;
+    border-color: #bf5112;
+    box-shadow: 0 4px #bf5112;
+  }
+  .ex-fin .ex-lados {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .ex-fin .ex-lados [data-fg-drop] {
+    min-height: 118px;
+    border: 2px solid #88b9f7;
+    background: #d9ecff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 7px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .ex-fin .ex-lados [data-fg-drop="1"] {
+    background: #dbf7ee;
+    border-color: #6ac8ac;
+    color: #095445;
+  }
+  .ex-fin .ex-lados [data-fg-drop="2"] {
+    background: #fff2c7;
+    border-color: #edc962;
+  }
+  .ex-fin .ex-lados [data-fg-drop] span span {
+    display: block;
+    border-radius: 12px;
+    background: white;
+    padding: 5px 8px;
+    margin: 4px 0;
+    font-size: 0.9em;
+  }
+  .ex-fin .ex-saldo strong {
+    border-radius: 16px;
+    background: white;
+    font-size: 1.24em;
+    min-width: 38px;
+    padding: 5px;
+  }
+  .ex-fin .ex-fichas {
+    gap: 2px;
+    margin-block: auto;
+  }
+  .ex-fin .ex-fichas button {
+    width: clamp(44px, 8.1cqw, 56px);
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+  .ex-fin .ex-fichas button,
+  .ex-fin .ex-cartoes button {
+    touch-action: none;
+    cursor: grab;
+  }
+  .ex-fin .ex-fichas img {
+    pointer-events: none;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .ex-fin [data-demo="true"] {
+    outline: 4px solid #134eb1;
+  }
+  .ex-fin table {
+    border-collapse: separate;
+    border-spacing: 4px;
+    table-layout: fixed;
+    width: 100%;
+    font-size: clamp(15px, 4cqw, 20px);
+  }
+  .ex-fin :is(td, th) {
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+    padding: 10px 3px;
+    font-weight: 900;
+  }
+  .ex-fin th {
+    color: #244e8a;
+    background: #daebfc;
+  }
+  .ex-fin tbody td {
+    background: white;
+  }
+  .ex-fin tbody td[data-atual="true"] {
+    background: #bdf5df;
+    color: #0a513b;
+  }
+  .ex-fin thead th[data-atual="true"] {
+    background: #09715b;
+    color: white;
+  }
+  .ex-fin .ex-opcoes:empty,
+  .ex-fin .ex-acoes:empty {
+    display: none;
+  }
+  @container (max-width: 410px) {
+    .ex-fin header {
+      font-size: 16px;
+      gap: 6px;
+    }
+    .ex-fin .ex-lados [data-fg-drop] {
+      padding: 6px;
+    }
+    .ex-fin .ex-saldo {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .ex-fin .ex-lados:has(> :nth-child(3)) {
+      grid-auto-flow: row;
+    }
+    .ex-fin .ex-lados:has(> :nth-child(3)) button {
+      min-height: 58px;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    .ex-fin .ex-opcoes button {
+      flex: auto;
+    }
+    .ex-fin .ex-cartoes button {
+      padding: 7px 10px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ex-fin :is(td span, .ex-fichas img, [data-fg-drop] span span) {
+      animation: ex-entrada 0.32s ease-out;
+      display: block;
+    }
+  }
+  @keyframes ex-entrada {
+    from {
+      transform: translateY(-9px) scale(0.87);
+      opacity: 0.4;
+    }
+  }
+}

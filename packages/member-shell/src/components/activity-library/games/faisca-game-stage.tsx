@@ -232,7 +232,8 @@ function GameStage({
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
   const toy = Boolean(card) && view === 'brinquedo'
-  const aulaFinanceira = config.mechanic === 'aula_financas'
+  const aulaFinanceira =
+    config.mechanic === 'aula_financas' || config.mechanic === 'aula_exp_financas'
   const segundoGesto = aulaFinanceira && result?.marks?.includes('etapa-2')
   const asked = toy && card ? card.toyPrompt : falaDaRodada(segundoGesto ? config.depois : prompt)
   const passed = !delayed && result?.result === 'passed'

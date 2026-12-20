@@ -1,6 +1,6 @@
 # Poupar com uma finalidade
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Guardar, investir e ter um objetivo
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p01`
 
-**Na tela:** No "Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira de onde veio o aumento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Lia abre o cofrinho e encontra três fichas", mostrar as três fichas e aproximar duas na mão. Pausar com as cinco ainda visíveis. No "Agora há cinco fichas", repetir a entrada sem duplicar fichas. Ligar o par novo à linha de depósito. No "Veja outro extrato", mostrar o extrato com saldo anterior, depósito, rendimento zero e saldo final. Não desenhar moedas crescendo sozinhas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte. Agora tem cinco porque colocou mais duas. A caixa não criou fichas. Isso é guardar para usar depois.
+[curious] Lia abre o cofrinho e encontra três fichas. Ela traz mais duas na mão. Feche os olhos por um instante. Quantas você espera encontrar quando ela abrir o cofrinho de novo?
 
-[engaging, conversational voice] Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos. Vamos conhecer essas ideias em histórias. Para começar, basta distinguir o que a pessoa colocou do que seria um ganho. Não é preciso receber mesada, ter uma conta ou fazer uma compra para acompanhar.
+[engaging, conversational voice] Agora há cinco fichas. De onde veio o aumento? Foram as duas fichas que Lia colocou. Guardar uma parte para depois é poupar. O valor que ela colocou é um depósito.
 
-[engaging, conversational voice] Confira de onde veio o aumento. Começamos com 6 reais e acrescentamos 4, sem rendimento. O saldo é 10. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 12. A origem da mudança fica identificada.
+[engaging, conversational voice] Veja outro extrato. Havia seis reais, a pessoa depositou quatro e o saldo passou a dez. Nenhuma parte desse aumento foi rendimento. Quando uma aplicação rende, o ganho aparece separado do dinheiro que a pessoa colocou.
 ```
 
 ## Parte 2. Risco, retorno, prazo e liquidez
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a08-p02`
 
-**Na tela:** No "Um personagem precisa das fichas amanhã", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Poder recuperar o dinheiro quando precisamos tem um nome: liquidez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare a necessidade e os prazos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Léo vai precisar das fichas amanhã", mostrar dois cadeados e destacar amanhã. Representar o prazo com uma pequena linha de dias. No "Hoje a azul já está aberta", revelar cada coluna e conservar os dias anteriores. Destacar a diferença entre amanhã e o quinto dia. No "Há outros riscos também", trocar o calendário por um combinado de pagamento e depois por uma etiqueta que cai. Reunir os três símbolos no quadro de consulta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um personagem precisa das fichas amanhã. Uma caixa permite retirar hoje. A outra só abre depois de muitas rodadas. Mesmo que a segunda prometa mais fichas, ela não atende ao prazo de amanhã.
+[curious] Léo vai precisar das fichas amanhã. A caixa azul já abre hoje. A verde só vai abrir no quinto dia. Antes de espiar o calendário, em qual caixa você procuraria as fichas?
 
-[engaging, conversational voice] Poder recuperar o dinheiro quando precisamos tem um nome: liquidez. Também precisamos saber se quem deve pagar vai conseguir e se o valor pode mudar. Vamos comparar uma coisa de cada vez: quando posso pegar, quem precisa devolver e quanto pode valer. Os desenhos ajudam a manter essas perguntas visíveis.
+[engaging, conversational voice] Hoje a azul já está aberta. Amanhã ela continua aberta. No quinto dia as duas abrem. Poder conseguir o dinheiro a tempo, sem perder muito valor, tem a ver com liquidez.
 
-[engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.
+[engaging, conversational voice] Há outros riscos também. E se quem deve não pagar? É o risco de crédito. E se o preço cair? É o risco de mercado. Para cada pergunta, procure uma pista diferente no desenho.
 ```
