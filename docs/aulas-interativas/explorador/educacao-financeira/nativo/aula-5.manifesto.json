@@ -9,23 +9,116 @@
       "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir o valor inicial e os acréscimos constantes numa sequência preparada.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando os juros entram na base\n\nComparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance duas rodadas e encontre só o acréscimo.",
+                "hints": [
+                  "Compare o valor a devolver com as dez iniciais.",
+                  "Continue a sequência dez, onze, doze."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 9,
+                  "depois": "Se passar mais uma rodada com a mesma regra, qual será o total?",
+                  "leituras": [
+                    "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
+                    "12 ou 14 ou 13."
+                  ],
+                  "figura": "calendar",
+                  "consulta": "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+                    "pergunta": "Quanto foi acrescentado em duas rodadas?",
+                    "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
+                    "narracao": [
+                      "Empréstimo de 10 fichas. O juro é de 1 ficha por rodada. Início. Empréstimo, 10. A devolver, 10.",
+                      "1ª. Empréstimo, 10. A devolver, 11.",
+                      "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
+                    ]
+                  },
+                  "respostas": ["12", "14", "13"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 9,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Doze inclui o que foi emprestado. Conte apenas as fichas novas.",
+                  "tente": "A próxima rodada acrescenta apenas uma ficha ao último total.",
+                  "explanation": "Dez mais três dá treze. Neste exemplo de juros simples, o acréscimo foi sempre de uma ficha."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance e descubra quando os caminhos se separam.",
+                "hints": [
+                  "Na primeira rodada os dois chegaram a quatro.",
+                  "Dobrar é juntar outro grupo igual ao de agora."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 10,
+                  "depois": "Para dobrar de novo, qual grupo você juntaria às 8 fichas da segunda linha?",
+                  "leituras": [
+                    "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+                    "Mais 2 ou Mais 4 ou Mais 8."
+                  ],
+                  "figura": "plant",
+                  "consulta": "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Início", "1ª", "2ª"],
+                    "linhas": [["Soma 2", "2", "4", "6"], ["Dobra", "2", "4", "8"]],
+                    "pergunta": "Em qual rodada os totais ficaram diferentes?",
+                    "opcoes": ["Na 1ª", "Na 2ª"],
+                    "narracao": [
+                      "Um grupo soma 2 por rodada. O outro dobra o que já tem. É uma brincadeira. Início. Soma 2, 2. Dobra, 2.",
+                      "1ª. Soma 2, 4. Dobra, 4.",
+                      "2ª. Soma 2, 6. Dobra, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
+                    ]
+                  },
+                  "respostas": ["Mais 2", "Mais 4", "Mais 8"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 10,
+                  "inicio": [1],
+                  "fim": 2,
+                  "ajuste": "Compare quatro com quatro e depois seis com oito.",
+                  "tente": "Na linha que dobra, use o último total como ponto de partida.",
+                  "explanation": "Oito mais oito dá dezesseis. Nos juros compostos a base muda com o saldo. Dobrar foi só a regra deste jogo."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +128,7 @@
       "title": "O valor inicial como referência",
       "objective": "Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +142,7 @@
       "title": "Quando os juros entram na base",
       "objective": "Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +150,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare uma soma que se repete com outra que usa o saldo atualizado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

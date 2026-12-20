@@ -9,10 +9,11 @@ import {
   Sun,
   X,
 } from 'lucide-react'
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { FaiscaFinArt } from '../faisca-fin-art'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import type { ExploradorGameProps } from './tipos'
+import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_financas'>
 type Cena = Props['config']['cena']
@@ -147,27 +148,7 @@ function Transferir({
   const { play, disabled, onPlay, onDecide } = props
   const [total, base, alvo, fonte, destino, verbo] = grupos[cena]
   const [demo, setDemo] = useState(0)
-  const quadro = useRef<HTMLDivElement>(null)
-  const origem = useRef<{ id: number; box: DOMRect } | null>(null)
-  const lembrar = useCallback((id: number) => {
-    const e = quadro.current?.querySelector(`[data-ficha="${id}"]`)
-    if (e) origem.current = { id, box: e.getBoundingClientRect() }
-  }, [])
-  useLayoutEffect(() => {
-    const anterior = origem.current
-    if (!anterior) return
-    origem.current = null
-    const atual = quadro.current?.querySelector(`[data-ficha="${anterior.id}"]`)
-    if (!atual || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const box = atual.getBoundingClientRect()
-    atual.animate?.(
-      [
-        { transform: `translate(${anterior.box.x - box.x}px,${anterior.box.y - box.y}px)` },
-        { transform: 'none' },
-      ],
-      { duration: 390, easing: 'ease-out' },
-    )
-  })
+  const { quadro, lembrar } = useMoverFicha()
   // A demonstração usa as duas bandejas reais, sem enviar uma tentativa.
   useEffect(() => {
     if (!demo) return

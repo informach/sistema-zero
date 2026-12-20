@@ -1,6 +1,6 @@
 # O dinheiro e as instituições
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Para que existe dinheiro?
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a01-p01`
 
-**Na tela:** No "Veja duas pessoas querendo trocar objetos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Nesta história, as fichas representam reais de brincadeira", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja essa troca", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Lia tem uma bola e quer um livro", mostrar o que cada criança tem na mão e o que deseja num balão. Pausar antes de desfazer as setas. No "Na livraria, o livro custa três fichas", aproximar a etiqueta do livro e alinhar cinco fichas na carteira. No "Lia trouxe cinco fichas", mover três fichas da carteira para o balcão. Deixar a etiqueta do jogo ao lado das duas restantes.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Veja duas pessoas querendo trocar objetos. Uma tem uma bola e quer um livro. A outra tem um livro e quer um jogo. Elas ainda não combinaram uma troca. O dinheiro ajuda porque pode ser usado para pagar coisas diferentes.
+[curious] Lia tem uma bola e quer um livro. Léo tem o livro, mas queria um jogo. Será que eles conseguem fazer a troca agora?
 
-[engaging, conversational voice] Nesta história, as fichas representam reais de brincadeira. Se eu tenho cinco fichas, posso gastar até cinco. Depois de entregar três, fico com duas. As fichas não aparecem de novo só porque eu quero outra coisa. Posso escolher agora ou guardar para depois. Nenhuma compra de verdade será necessária para aprender.
+[engaging, conversational voice] Na livraria, o livro custa três fichas. Com dinheiro, a gente pode comparar preços e pagar mesmo quando a outra pessoa não quer uma bola. Vamos usar fichas de brincadeira.
 
-[engaging, conversational voice] Veja essa troca. Pense em um passeio fictício. O valor disponível é de 20 reais. Um pagamento de 10 reais deixa 10. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.
+[engaging, conversational voice] Lia trouxe cinco fichas. Acompanhe as três que ela entrega. Quantas ainda estão na carteira? Ficaram duas! Será que dá para levar também um jogo de três fichas?
 ```
 
 ## Parte 2. Dinheiro, conta, Pix e instituições
@@ -26,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a01-p02`
 
-**Na tela:** No "Imagine uma conta de brincadeira com dez reais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma conta pode receber, guardar e enviar valores", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Banco, corretora, seguradora e bolsa oferecem funções diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Acompanhe este movimento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Vamos espiar uma conta de brincadeira", desenhar a conta do banco, o celular e a conta da loja. Evitar qualquer tela de operação real. No "Veja as duas contas", mover quatro marcas entre contas e deixar o limite em um cartão separado. Manter o saldo de seis. No "Cada lugar tem sua função", mostrar os serviços um por vez. Abrir legenda consultável com Banco Central e bancos, CVM e valores mobiliários, Susep e seguros, Previc e previdência complementar fechada. Sinalizar pausa segura.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine uma conta de brincadeira com dez reais. Ao pagar quatro por Pix, o número mostrado passa para seis. O celular ajudou a transferir o pagamento. Ele não fabricou mais dinheiro.
+[curious] Vamos espiar uma conta de brincadeira. O banco mostra dez reais. Lia usa o celular para pagar quatro por Pix. Antes de olhar o saldo, onde você acha que foram os quatro reais?
 
-[engaging, conversational voice] Uma conta pode receber, guardar e enviar valores. O banco oferece esses serviços. O cartão de débito usa o dinheiro da conta. O cartão de crédito deixa uma conta para pagar depois; não é dinheiro de presente. Quando aparece uma operação desconhecida ou alguém pede senha, a criança pode parar e pedir ajuda a uma pessoa responsável. Não precisamos abrir uma conta real para entender a história.
+[engaging, conversational voice] Veja as duas contas. Quatro reais saem de uma e chegam à outra. Sobram seis. No débito o dinheiro sai da conta. No crédito há uma conta para pagar depois. O limite do cartão não aumenta o saldo.
 
-[engaging, conversational voice] Banco, corretora, seguradora e bolsa oferecem funções diferentes. No quadro de consulta, o Banco Central supervisiona seu campo financeiro, a CVM acompanha valores mobiliários, a Susep atua com seguros e a Previc com previdência complementar fechada. Primeiro relacione cada instituição ao serviço; depois retome as siglas.
-
-[engaging, conversational voice] Acompanhe este movimento. Numa conta fictícia, entram 20 reais e saem 10 por Pix. O saldo final é 10. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 60. O limite é possibilidade de dívida, não receita.
+[engaging, conversational voice] Cada lugar tem sua função. O banco cuida da conta, a corretora ajuda a negociar investimentos e a seguradora oferece seguros. Veja no quadro quem acompanha esses serviços. Se pedirem uma senha, pare e chame um adulto de confiança.
 ```

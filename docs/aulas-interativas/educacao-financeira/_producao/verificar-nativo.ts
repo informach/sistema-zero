@@ -274,7 +274,10 @@ for (const course of catalog.courses) {
   for (const path of course.lessons) {
     const aula = json(path)
     assert(isLearningManifest(aula), `Manifesto de aula inválido: ${path}`)
-    if (aula.courseSlug === 'educacao-financeira-faisca') {
+    if (
+      aula.courseSlug === 'educacao-financeira-faisca' ||
+      aula.courseSlug === 'educacao-financeira-explorador'
+    ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(
         pratica &&

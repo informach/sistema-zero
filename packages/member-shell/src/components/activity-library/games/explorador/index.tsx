@@ -11,6 +11,7 @@ import type { FaiscaGameMode } from '../faisca-game-kit'
 import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
 import { A2_FIGURAS, A2_JOGOS } from './a2-jogos'
 import { A3_FIGURAS, A3_JOGOS } from './a3-jogos'
+import { AulaExpFinancas } from './aula-exp-financas'
 import { AulaFinancas } from './aula-financas'
 import { I1_FIGURAS, I1_JOGOS } from './i1-jogos'
 import { I2_FIGURAS, I2_JOGOS } from './i2-jogos'
@@ -76,6 +77,7 @@ const JOGOS: ExploradorJogos = {
   ...V5_JOGOS,
   ...A1_JOGOS,
   aula_financas: AulaFinancas,
+  aula_exp_financas: AulaExpFinancas,
   ...A2_JOGOS,
   ...A3_JOGOS,
   ...X1_JOGOS,

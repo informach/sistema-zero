@@ -1,0 +1,298 @@
+'use client'
+import { ArrowRight, Check, Play, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { useFaiscaDrag } from '../faisca-game-kit'
+import art from '../vila/art.json'
+import type { ExploradorGameProps } from './tipos'
+import { useMoverFicha } from './use-mover-ficha'
+
+type Props = ExploradorGameProps<'aula_exp_financas'>
+function imagem(nome: string) {
+  const svg = Object.hasOwn(art, nome) ? art[nome as keyof typeof art] : art.wallet
+  if (svg.startsWith('data:image/webp;base64,')) return svg
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+}
+const moeda = imagem('coin')
+
+export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecide }: Props) {
+  const { painel: t } = config
+  const { quadro, lembrar } = useMoverFicha()
+  const [escolha, selecionar] = useState<number | null>(null)
+  const [demo, mostrar] = useState(0)
+  const feito = marks.has('concluida')
+  const segunda = feito || marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
+  // Demonstre o gesto com outros cartões. Não classifique um cartão real no grupo errado.
+  const exemplo = demo > 0 && demo < 3 && t.tipo === 'pares'
+  const travado = segunda || disabled || demo > 0
+  const coluna = demo === 2 ? 1 : play.coluna
+  const pecas =
+    demo === 2
+      ? t.tipo === 'pares'
+        ? play.pecas.map((x, i) => (i === 0 ? 0 : x))
+        : [0]
+      : play.pecas
+  const selecionado = demo === 1 ? 0 : escolha
+  const pronto = t.tipo === 'pares' ? !pecas.includes(-1) : pecas.length > 0
+  const vazio =
+    !play.coluna && (t.tipo === 'pares' ? play.pecas.every((i) => i < 0) : !play.pecas.length)
+  useEffect(() => {
+    if (!demo) return
+    const timer = setTimeout(
+      () => {
+        if (demo !== 3) lembrar(0)
+        mostrar(demo === 3 ? 0 : demo + 1)
+      },
+      demo === 2 ? 1550 : 850,
+    )
+    return () => clearTimeout(timer)
+  }, [demo, lembrar])
+  function alterar(pecas: readonly number[], coluna = 0) {
+    if (!travado) onPlay({ ...play, pecas, coluna, inicio: null, fim: null })
+  }
+  function mover(i: number, lado: number) {
+    if (travado) return
+    if (t.tipo === 'moedas') lembrar(i)
+    if (t.tipo === 'moedas') alterar(lado ? [...play.pecas, i] : play.pecas.filter((v) => v !== i))
+    if (t.tipo === 'pares') {
+      alterar(play.pecas.map((v, j) => (j === i ? lado : v)))
+      selecionar(null)
+    }
+  }
+  const drag = useFaiscaDrag((id, destino) => {
+    const i = Number(id),
+      lado = Number(destino)
+    if (t.tipo === 'moedas' && lado === Number(play.pecas.includes(i))) return
+    mover(i, lado)
+  })
+  function decidir(inicio: readonly number[]) {
+    if (!travado) (onDecide ?? onPlay)({ ...play, inicio, fim: null })
+  }
+  function alternativas(opcoes: readonly string[], final: boolean) {
+    return (
+      <div className="ex-opcoes">
+        {opcoes.map((op, i) => {
+          const marcado = (final ? play.fim : play.inicio?.[0]) === i
+          const erro = marcado && marks.has('ajustar')
+          return (
+            <button
+              key={op}
+              type="button"
+              aria-pressed={marcado}
+              data-erro={erro}
+              disabled={disabled}
+              onClick={() => (final ? (onDecide ?? onPlay)({ ...play, fim: i }) : decidir([i]))}
+            >
+              {marcado && (erro ? <X aria-hidden /> : feito ? <Check aria-hidden /> : null)}
+              {op}
+            </button>
+          )
+        })}
+      </div>
+    )
+  }
+  return (
+    <div ref={quadro} className="ex-fin" data-painel={t.tipo}>
+      <header>
+        <img src={imagem(config.figura)} alt="" draggable={false} />
+        <p>{config.consulta}</p>
+        <ZappyOuvirButton
+          rotulo={segunda ? 'Ouvir as escolhas' : 'Ouvir o quadro'}
+          textos={[
+            segunda
+              ? config.leituras[1]
+              : t.tipo === 'quadro'
+                ? (t.narracao[coluna] ?? config.leituras[0])
+                : config.leituras[0],
+          ]}
+          compacto
+        />
+      </header>
+      {t.tipo === 'moedas' && (
+        <div className="ex-lados">
+          {t.lados.map((nome, lado) => {
+            const grupo = Array.from({ length: t.total }, (_, i) => i).filter(
+              (i) => Number(pecas.includes(i)) === lado,
+            )
+            return (
+              <div key={nome} data-fg-drop={lado}>
+                <div className="ex-saldo" aria-live="polite">
+                  {nome} <strong>{grupo.length}</strong>
+                </div>
+                <div className="ex-fichas">
+                  {grupo.map((i) => (
+                    <button
+                      type="button"
+                      disabled={travado}
+                      key={i}
+                      data-ficha={i}
+                      data-demo={demo === 1 && i === 0}
+                      aria-label={(lado ? 'Devolver' : 'Mover') + ' ficha ' + (i + 1)}
+                      {...drag.bind(String(i), travado)}
+                      onClick={drag.tap(() => mover(i, 1 - lado))}
+                    >
+                      <img src={moeda} alt="" draggable={false} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+      {t.tipo === 'pares' && (
+        <>
+          {!segunda && (
+            <div className="ex-cartoes">
+              {(exemplo ? ['Maçã', 'Lápis'] : t.itens).map((nome, i) => (
+                <button
+                  key={nome}
+                  type="button"
+                  disabled={travado}
+                  aria-pressed={selecionado === i}
+                  {...drag.bind(String(i), travado)}
+                  onClick={drag.tap(() => selecionar(i === escolha ? null : i))}
+                >
+                  {pecas[i] !== -1 && <ArrowRight aria-hidden />}
+                  {nome}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="ex-lados">
+            {(exemplo ? ['Fruta', 'Material escolar'] : t.destinos).map((nome, destino) => (
+              <button
+                type="button"
+                key={nome}
+                data-fg-drop={destino}
+                disabled={travado}
+                aria-label={nome}
+                aria-description={
+                  t.itens.filter((_, i) => pecas[i] === destino).join(', ') || 'Grupo vazio'
+                }
+                onClick={() => {
+                  if (escolha !== null) mover(escolha, destino)
+                  else if (pecas.includes(destino)) selecionar(pecas.indexOf(destino))
+                }}
+              >
+                <b>{nome}</b>
+                <span aria-live="polite">
+                  {pecas.includes(destino) ? (
+                    (exemplo ? ['Maçã', 'Lápis'] : t.itens).map((item, i) =>
+                      pecas[i] === destino ? <span key={item}>{item}</span> : null,
+                    )
+                  ) : (
+                    <span className="ex-vazio">+</span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {t.tipo === 'quadro' && (
+        <>
+          <table>
+            <thead>
+              <tr>
+                <td />
+                {t.colunas.map((nome, i) => (
+                  <th key={nome} scope="col" data-atual={i === coluna}>
+                    {nome}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {t.linhas.map((l) => (
+                <tr key={l[0]}>
+                  <th scope="row">{l[0]}</th>
+                  {t.colunas.map((nome, i) => (
+                    <td key={nome} data-atual={i === coluna}>
+                      {i <= coluna ? <span>{l[i + 1]}</span> : '?'}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!segunda && coluna === t.colunas.length - 1 && (
+            <>
+              <p>{t.pergunta}</p>
+              {alternativas(t.opcoes, false)}
+            </>
+          )}
+        </>
+      )}
+      {segunda ? (
+        <>
+          {marks.has('ajustar') && <p>{config.depois}</p>}
+          {alternativas(config.respostas, true)}
+        </>
+      ) : (
+        <div className="ex-acoes">
+          {vazio && (
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => {
+                selecionar(null)
+                mostrar(demo ? 0 : 1)
+              }}
+            >
+              {demo ? <X aria-hidden /> : <Play aria-hidden />}
+              {demo ? 'Parar' : 'Ver como'}
+            </button>
+          )}
+          {t.tipo === 'quadro' ? (
+            coluna < t.colunas.length - 1 && (
+              <button
+                type="button"
+                className="ex-acao"
+                disabled={travado}
+                onClick={() => alterar([], coluna + 1)}
+              >
+                {t.colunas[coluna + 1]}
+                <ArrowRight aria-hidden />
+              </button>
+            )
+          ) : (
+            <button
+              type="button"
+              className="ex-acao"
+              disabled={travado || !pronto}
+              onClick={() => {
+                selecionar(null)
+                decidir(t.tipo === 'moedas' ? [pecas.length] : pecas)
+              }}
+            >
+              Conferir
+              <Check aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
+      {!segunda && (
+        <small role="status">
+          {demo
+            ? demo === 3
+              ? 'Agora é a sua vez.'
+              : t.tipo === 'pares'
+                ? 'Exemplo de como mover um cartão.'
+                : t.tipo === 'moedas'
+                  ? 'Veja uma ficha ir e voltar.'
+                  : 'Veja a próxima coluna aparecer.'
+            : t.tipo === 'pares'
+              ? escolha !== null
+                ? 'Toque no grupo para colocar o cartão.'
+                : 'Toque num cartão e depois no grupo dele.'
+              : t.tipo === 'moedas'
+                ? 'Toque ou arraste. Para devolver, toque de novo.'
+                : coluna < t.colunas.length - 1
+                  ? 'O que será que vai aparecer?'
+                  : 'Compare as duas linhas.'}
+        </small>
+      )}
+    </div>
+  )
+}

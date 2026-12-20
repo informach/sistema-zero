@@ -9,23 +9,112 @@
       "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nReconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a10-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance até o aniversário. Depois confira o dia 20.",
+                "hints": [
+                  "No dia vinte, observe a linha do crédito.",
+                  "Poupar é um hábito. Poupança é o nome de uma aplicação."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 19,
+                  "depois": "Guardar fichas em casa também é poupar?",
+                  "leituras": [
+                    "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento.",
+                    "Não, só no banco ou Sim, é guardar para depois."
+                  ],
+                  "figura": "calendar",
+                  "consulta": "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Dia 5", "Dia 20", "Próximo dia 5"],
+                    "linhas": [
+                      ["Pode retirar", "Sim", "Sim", "Sim"],
+                      ["Crédito do ciclo", "Ainda não", "Ainda não", "Sim"]
+                    ],
+                    "pergunta": "Se retirar tudo no dia 20, o que recebe desse ciclo?",
+                    "opcoes": ["Só o depósito", "Depósito e rendimento"],
+                    "narracao": [
+                      "Exemplo de poupança. Depósito no dia 5. Aniversário no dia 5 do mês seguinte. Dia 5. Pode retirar, Sim. Crédito do ciclo, Ainda não.",
+                      "Dia 20. Pode retirar, Sim. Crédito do ciclo, Ainda não.",
+                      "Próximo dia 5. Pode retirar, Sim. Crédito do ciclo, Sim. Se retirar tudo no dia 20, o que recebe desse ciclo? Só o depósito ou Depósito e rendimento."
+                    ]
+                  },
+                  "respostas": ["Não, só no banco", "Sim, é guardar para depois"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 19,
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "É possível retirar antes do aniversário. Veja se o rendimento já apareceu.",
+                  "tente": "Dá para reservar uma parte para o futuro sem usar uma aplicação.",
+                  "explanation": "Poupar é guardar para depois. Na poupança, retirar tudo antes do aniversário deixa aquele depósito sem rendimento do ciclo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize os planos de acordo com o tempo de renda.",
+                "hints": [
+                  "Compare os anos que aparecem no quadro.",
+                  "Lembre quem emite os títulos do Tesouro Nacional."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 20,
+                  "depois": "Quem recebe o empréstimo nesses dois títulos públicos?",
+                  "leituras": [
+                    "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos. Cartões. Estudos por 5 anos, Renda por 20 anos. Grupos. RendA+, Educa+.",
+                    "A escola ou A família ou O governo federal."
+                  ],
+                  "figura": "treasury",
+                  "consulta": "No Tesouro, Educa+ prevê renda para estudos por 5 anos. RendA+ prevê renda por 20 anos.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Estudos por 5 anos", "Renda por 20 anos"],
+                    "destinos": ["RendA+", "Educa+"]
+                  },
+                  "respostas": ["A escola", "A família", "O governo federal"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 20,
+                  "inicio": [1, 0],
+                  "fim": 2,
+                  "ajuste": "Procure o nome ligado aos estudos. O outro plano dura vinte anos.",
+                  "tente": "O objetivo é estudar ou receber renda. Quem emitiu o título foi o Tesouro.",
+                  "explanation": "O governo federal recebe o empréstimo. O prazo e a forma de pagar mudam de um título para outro."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +124,7 @@
       "title": "Poupar é uma ação; poupança é um produto",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +138,7 @@
       "title": "Os títulos do Tesouro e seus objetivos",
       "objective": "Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +146,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare a data de retirada com a de rendimento e relacione títulos a objetivos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
