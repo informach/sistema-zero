@@ -70,27 +70,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": ["video-49-aplicar"],
+      "blockKeys": ["video-49-aplicar", "verificacao"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
         "blockIds": ["video-49-aplicar"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
       }
     }
   ]

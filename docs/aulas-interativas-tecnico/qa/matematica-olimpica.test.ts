@@ -8,7 +8,12 @@ import { toLearnerActivityContent } from '../../../packages/core/src/activity-li
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
 import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../packages/core/src/age-bands'
-import { isLearningManifest } from '../../../packages/core/src/learning'
+import {
+  isLearningManifest,
+  type LearningManifest,
+  sectionCompletionIssues,
+} from '../../../packages/core/src/learning'
+import { withMaterials } from '../../aulas-interativas/matematica-olimpica/producao/apoios'
 import { comFacaVoceArquiteto } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto'
 import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-construtor'
 import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
@@ -130,6 +135,41 @@ test('matemática: os nove cursos têm todas as aulas em manifestos nativos', ()
     expect(manifests, course.band).toHaveLength(course.aulas)
     for (const file of manifests)
       expect(isLearningManifest(read(resolve(dir, file))), `${course.band}/${file}`).toBe(true)
+  }
+})
+
+test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formativo nem o download', () => {
+  const { courses } = read(resolve(common, 'producao/catalogo-staging.json')) as {
+    courses: { modules: { lessons: string[] }[] }[]
+  }
+  for (const course of courses) {
+    const files = course.modules.flatMap((module) => module.lessons)
+    for (const [i, file] of files.entries()) {
+      const m = withMaterials(read(resolve(root, file)) as LearningManifest, i === 0)
+      expect(isLearningManifest(m), file).toBe(true)
+      const sections = m.sections.map((s) => ({
+        ...s,
+        id: s.key,
+        blockIds: s.blockKeys,
+        workspaceBlockId: s.workspaceKey,
+      }))
+      const blocks = m.blocks.map((b) => ({
+        id: b.key,
+        content: 'content' in b ? b.content : { kind: 'video' },
+      }))
+      expect(sectionCompletionIssues(sections, blocks), file).toEqual([])
+      const required = sections.flatMap((s) => s.completion?.blockIds ?? [])
+      expect(required.sort(), file).toEqual(
+        blocks
+          .filter((b) => ['video', 'interactive'].includes(b.content.kind))
+          .map((b) => b.id)
+          .sort(),
+      )
+      expect(
+        blocks.filter((b) => b.content.kind === 'materials'),
+        file,
+      ).toHaveLength(i === 0 ? 1 : 0)
+    }
   }
 })
 

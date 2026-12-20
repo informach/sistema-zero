@@ -160,27 +160,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-14-conferir"],
+      "blockKeys": ["video-14-conferir", "verificacao"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
         "blockIds": ["video-14-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
       }
     }
   ]
