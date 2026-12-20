@@ -1,5 +1,7 @@
 # Construtor(a)
 
+[Computação • Básico](computacao/bibliotecas/README.md) • Feira das Invenções para 9 e 10 anos, com seis atividades em três rodadas e sete habilidades da BNCC Computação.
+
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 9 a 10 anos, com relações entre imagens, tabelas e contas, três bibliotecas de prática e simulado.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).

@@ -46,8 +46,13 @@ export function MapaComputacao({
     const controller = new AbortController()
     const { signal } = controller
     const channel = new MessageChannel()
+    const feira = nivel === 'construtor-basico'
     const key = [
-      nivel.startsWith('explorador-') ? 'sz.computacao.explorador.v1' : 'sz.computacao.faisca.v1',
+      feira
+        ? 'sz.computacao.construtor.v1'
+        : nivel.startsWith('explorador-')
+          ? 'sz.computacao.explorador.v1'
+          : 'sz.computacao.faisca.v1',
       subject,
       library,
       ...items.map((i) => i.revisionId),
@@ -103,6 +108,22 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
+        if (feira && data.type === 'manual') {
+          // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
+          if (
+            !(data.png instanceof Blob) ||
+            data.png.type !== 'image/png' ||
+            data.png.size > 4 * 1024 * 1024
+          )
+            return
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(data.png)
+          link.href = url
+          link.download = 'Manual-da-feira.png'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
         if (data.type === 'storyFile' && nivel === 'explorador-avancado') {
           // A moldura não pode baixar arquivos nem fornecer uma URL.
           const { fruit, format, text } = data
@@ -121,7 +142,7 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
+          (feira || nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
         ) {
           // A matriz só é carregada ao abrir a área do adulto.
           try {
@@ -217,13 +238,15 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'explorador-avancado'
-            ? 'Não deu para abrir o parque agora.'
-            : nivel === 'explorador-intermediario'
-              ? 'Não deu para abrir a estação agora.'
-              : nivel === 'explorador-basico'
-                ? 'Não deu para abrir a vila agora.'
-                : 'Não deu para abrir as ilhas agora.'
+          nivel === 'construtor-basico'
+            ? 'Não deu para abrir a feira agora.'
+            : nivel === 'explorador-avancado'
+              ? 'Não deu para abrir o parque agora.'
+              : nivel === 'explorador-intermediario'
+                ? 'Não deu para abrir a estação agora.'
+                : nivel === 'explorador-basico'
+                  ? 'Não deu para abrir a vila agora.'
+                  : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -235,19 +258,21 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={
-        nivel === 'explorador-avancado'
-          ? 'Computação · Explorador · Avançado'
-          : nivel === 'explorador-intermediario'
-            ? 'Computação · Explorador · Intermediário'
-            : nivel === 'explorador-basico'
-              ? 'Computação · Explorador · Básico'
-              : nivel === 'avancado'
-                ? 'Computação · Faísca · Avançado'
-                : nivel === 'intermediario'
-                  ? 'Computação · Faísca · Intermediário'
-                  : 'Computação · Faísca · Básico'
+        nivel === 'construtor-basico'
+          ? 'Computação · Construtor · Básico'
+          : nivel === 'explorador-avancado'
+            ? 'Computação · Explorador · Avançado'
+            : nivel === 'explorador-intermediario'
+              ? 'Computação · Explorador · Intermediário'
+              : nivel === 'explorador-basico'
+                ? 'Computação · Explorador · Básico'
+                : nivel === 'avancado'
+                  ? 'Computação · Faísca · Avançado'
+                  : nivel === 'intermediario'
+                    ? 'Computação · Faísca · Intermediário'
+                    : 'Computação · Faísca · Básico'
       }
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'construtor-basico' || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }

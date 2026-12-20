@@ -52,7 +52,16 @@ export const parque = [
   'Antes de compartilhar',
   'O show das luzes',
 ] as const
+export const feira = [
+  'A planta da feira',
+  'A lista muda',
+  'Por dentro da cabine',
+  'Cabine em teste',
+  'Quem publicou?',
+  'Manual da feira',
+] as const
 const niveis = {
+  'construtor-basico': feira,
   'explorador-avancado': parque,
   basico: titulos,
   intermediario,
@@ -78,16 +87,18 @@ export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
   const explorador = nivel.startsWith('explorador-')
+  const construtor = nivel === 'construtor-basico'
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
     if (
-      item?.ageBand !== (explorador ? 'explorador' : 'faisca') ||
+      item?.ageBand !== (construtor ? 'construtor' : explorador ? 'explorador' : 'faisca') ||
       item.learningArea !== 'computacao'
     )
       return null
-    const variants =
-      title === intermediario[5]
+    const variants = construtor
+      ? ['Explorar a feira']
+      : title === intermediario[5]
         ? Object.values(convites)
         : title === estacao[4]
           ? Object.values(festas)
