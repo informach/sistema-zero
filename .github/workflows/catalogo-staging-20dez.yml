@@ -1,0 +1,118 @@
+name: Staging • Feira do Construtor no Kids • aplicativos
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '15db4655e81a09d99e7b235e3bb1eaec6ac112eb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      SOURCE: dd2555c11a3f27113d3437e23e377751243ec2bf
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: staging
+          fetch-depth: 30
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .github/workflows
+            .railway
+            scripts
+            docs/aulas-interativas
+            packages
+            patches
+      - name: Conferir origem e escopo, sem alterações de infraestrutura
+        run: |
+          test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git merge-base --is-ancestor 1cb7a91c4b0bb3fa73c6119ec9221a06b6be9dbd HEAD
+          git diff --exit-code 1cb7a91c4b0bb3fa73c6119ec9221a06b6be9dbd HEAD -- packages/auth packages/members packages/core .railway .github scripts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Verificar o PR e as experiências
+        run: |
+          bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
+          (cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts ./tests/aulas-financeiras.test.ts)
+          (cd packages/community-kids && bun test ./tests/computacao-*.test.ts ./tests/faisca-jogo-tela.test.tsx ./tests/activity-player.test.tsx ./tests/computacao-faisca.test.ts)
+          (cd packages/familia && bun test ./tests/package-lock-parent-course.test.tsx)
+      - name: Provar CORS do R2 público
+        working-directory: packages/admin
+        env:
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: bun run r2:cors:public:check
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar staging e validar a origem do Members e atualizar somente Kids
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          conferir_staging() {
+            test "$(git branch --show-current)" = staging
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
+            node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
+          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
+          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
+          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
+          console.log('Autodeploy conferido',check.checked)
+          NODE
+          }
+          conferir_staging
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
+          conferir_staging
+          declare -A SVC_ID=(
+            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
+          )
+          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
+
+          declare -A DEP=()
+          disparar() {
+            local s="$1"
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
+              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
+            RESP=$(gql "$BODY")
+            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
+            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
+            DEP[$s]="$ID"
+            echo "  $s → deployment $ID"
+          }
+
+          # Uma consulta readonly por round para toda a onda, com backoff da API.
+          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
+          esperar() {
+            local entries='[]' s
+            for s in "$@"; do
+              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
+                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
+            done
+            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
+          }
+
+          disparar community-kids
+          esperar community-kids
