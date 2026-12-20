@@ -12,7 +12,7 @@ As atividades são autorais e usam o Complemento à BNCC de Computação como re
 | Visionário | Ensino Médio | [Simulado com 9 questões](../../visionario/computacao/avaliacoes/computacao-visionario-simulado-final.json) |
 | Realizador | Habilidades do Ensino Médio aplicadas à vida adulta | [Simulado com 9 questões](../../realizador/computacao/avaliacoes/computacao-realizador-simulado-final.json) |
 
-Cada simulado tem três questões por eixo, quatro alternativas em cada questão e a opção de deixar em branco. A correção comentada fica disponível após a entrega. Na Faísca, o adulto pode ler, representar os passos com objetos e tocar na opção escolhida pela criança. A devolutiva aparece durante a prática.
+Cada simulado tem três questões por eixo, quatro alternativas em cada questão e a opção de deixar em branco. O total de acertos e a correção comentada de cada questão ficam disponíveis após a entrega. Na Faísca, o adulto pode ler, representar os passos com objetos e tocar na opção escolhida pela criança. A devolutiva aparece durante a prática.
 
 ## Cadastro
 

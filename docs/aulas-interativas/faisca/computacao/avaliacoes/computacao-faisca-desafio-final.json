@@ -155,27 +155,51 @@
                       "description": "Fazer um buraco. Colocar a semente. Cobrir com terra.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 25],
+                          "origin": [28, 31],
                           "text": "Fazer um buraco",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 69],
                           "text": "Colocar a semente",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Cobrir com terra",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -232,48 +256,96 @@
                       "description": "Palma. Pé. Palma. Pé. Palma. ?.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Palma",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Pé",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Palma",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 122],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 97],
+                          "origin": [28, 145],
                           "text": "Pé",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 160],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 121],
+                          "origin": [28, 183],
                           "text": "Palma",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 198],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 145],
+                          "origin": [28, 221],
                           "text": "?",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -330,27 +402,51 @@
                       "description": "Visor aceso. Botão de desligar. Visor apagado.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 25],
+                          "origin": [28, 31],
                           "text": "Visor aceso",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 69],
                           "text": "Botão de desligar",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Visor apagado",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -407,20 +503,36 @@
                       "description": "Sino na tela. Toque ou tecla marcada.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Sino na tela",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Sino na tela",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Toque ou tecla marcada",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -477,20 +589,36 @@
                       "description": "Foto em grupo. Pedido: guardar a foto.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Foto em grupo",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Foto em grupo",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Pedido: guardar a foto",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -547,20 +675,36 @@
                       "description": "Olhos cansados. Hora de escolher.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Olhos cansados",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Olhos cansados",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Hora de escolher",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -640,27 +784,51 @@
                       "description": "Fazer um buraco. Colocar a semente. Cobrir com terra.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 25],
+                          "origin": [28, 31],
                           "text": "Fazer um buraco",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 69],
                           "text": "Colocar a semente",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Cobrir com terra",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -717,48 +885,96 @@
                       "description": "Palma. Pé. Palma. Pé. Palma. ?.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Palma",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Palma",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Pé",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Palma",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 122],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 97],
+                          "origin": [28, 145],
                           "text": "Pé",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 160],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 121],
+                          "origin": [28, 183],
                           "text": "Palma",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 198],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 145],
+                          "origin": [28, 221],
                           "text": "?",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -815,27 +1031,51 @@
                       "description": "Visor aceso. Botão de desligar. Visor apagado.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 25],
+                          "origin": [28, 31],
                           "text": "Visor aceso",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 69],
                           "text": "Botão de desligar",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [12, 84],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [24, 73],
+                          "origin": [28, 107],
                           "text": "Visor apagado",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -892,20 +1132,36 @@
                       "description": "Sino na tela. Toque ou tecla marcada.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Sino na tela",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Sino na tela",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Toque ou tecla marcada",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -962,20 +1218,36 @@
                       "description": "Foto em grupo. Pedido: guardar a foto.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Foto em grupo",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Foto em grupo",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Pedido: guardar a foto",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]
@@ -1032,20 +1304,36 @@
                       "description": "Olhos cansados. Hora de escolher.",
                       "kind": "illustration",
                       "width": 400,
-                      "height": 170,
+                      "height": 240,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [24, 25],
-                          "text": "Olhos cansados",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "rect",
+                          "origin": [12, 8],
+                          "width": 376,
+                          "height": 33,
+                          "color": "teal",
+                          "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [24, 49],
+                          "origin": [28, 31],
+                          "text": "Olhos cansados",
+                          "size": 23,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [12, 46],
+                          "width": 376,
+                          "height": 33,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [28, 69],
                           "text": "Hora de escolher",
-                          "size": 22,
+                          "size": 23,
                           "color": "ink"
                         }
                       ]

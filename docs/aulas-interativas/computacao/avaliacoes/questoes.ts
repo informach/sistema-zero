@@ -52,7 +52,7 @@ export const questoes = {
       'EF02CO01',
       'Ana desenha um mapa para encontrar a sala de leitura. Qual detalhe ela precisa manter?',
       'O corredor que liga a entrada à sala',
-      ['A cor das meias de Ana', 'O desenho de cada livro', 'O dia em que Ana fez o mapa'],
+      ['A cor das meias de Ana', 'O desenho de cada livro', 'O nome da pessoa que desenhou o mapa'],
       'O caminho entre entrada e destino é essencial ao objetivo do mapa.',
     ],
     [
@@ -68,7 +68,7 @@ export const questoes = {
       'Escrever as falas, gravar os trechos e reunir as gravações',
       [
         'Gravar todos falando juntos sem roteiro',
-        'Trocar o título em cada etapa',
+        'Fazer uma gravação longa antes de dividir as falas',
         'Escolher só a cor da capa',
       ],
       'Dividir em partes menores ajuda a combinar o resultado de cada tarefa.',
@@ -109,7 +109,7 @@ export const questoes = {
       'EF03CO07',
       'Você quer pesquisar em que época as tartarugas põem ovos. O que escrever na busca?',
       'Época de postura de ovos das tartarugas',
-      ['Animais legais', 'Eu queria saber uma coisa', 'O título do meu jogo'],
+      ['Animais legais', 'Eu queria saber uma coisa', 'Fotos de tartarugas no mar'],
       'Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.',
     ],
     [
@@ -195,7 +195,7 @@ export const questoes = {
       'Duas páginas dão horários diferentes da biblioteca. O que vale conferir primeiro?',
       'O horário e a data de atualização na página oficial da biblioteca',
       [
-        'Qual página tem mais cores',
+        'O horário publicado em uma notícia antiga sobre a biblioteca',
         'Qual apareceu primeiro na busca',
         'Qual página tem a letra maior',
       ],
@@ -356,7 +356,7 @@ export const questoes = {
       [
         'O tema perde validade por estar em texto',
         'Toda pesquisa deve ter respostas idênticas',
-        'O número de curtidas resolve o viés',
+        'O clube representa a cidade se houver muitas respostas dentro dele',
       ],
       'A seleção de um único grupo impede generalizar para toda a população.',
     ],
@@ -411,7 +411,7 @@ export const questoes = {
       'Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas dificulta a navegação por teclado. Qual avaliação permite comparar os dois para uso na escola?',
       'Medir tempo e observar se estudantes conseguem concluir a tarefa com e sem mouse',
       [
-        'Comparar apenas o tempo de abertura',
+        'Medir apenas o tempo de conclusão de quem usa mouse',
         'Escolher aquele com ícone mais conhecido',
         'Contar quantas linhas há no código sem testar',
       ],
@@ -424,7 +424,7 @@ export const questoes = {
       [
         'Trocar o tema visual da chamada',
         'Medir apenas o tamanho das telas',
-        'Testar uma sala diferente em um mês diferente',
+        'Comparar chamadas de salas diferentes sem medir os envios',
       ],
       'Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.',
     ],
@@ -524,7 +524,7 @@ export const questoes = {
       'Preparar uma segunda instância e testar a continuidade com a primeira fora do ar',
       [
         'Duplicar o ícone do aplicativo',
-        'Aumentar a quantidade de terminais sem mudar o serviço',
+        'Trocar por um servidor mais rápido e manter uma única instância',
         'Guardar a senha em todos os monitores',
       ],
       'Redundância só é útil quando a troca de serviço funciona na prática.',

@@ -103,16 +103,20 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
                 figure: {
                   kind: 'illustration',
                   width: 400,
-                  height: 170,
+                  height: 240,
                   title: 'Cartões da situação',
                   description: scene.join('. ') + '.',
-                  elements: scene.map((text, index) => ({
-                    shape: 'text',
-                    origin: [24, 25 + index * 24],
-                    text,
-                    size: 22,
-                    color: 'ink',
-                  })),
+                  elements: scene.flatMap((text, index) => [
+                    {
+                      shape: 'rect',
+                      origin: [12, 8 + index * 38],
+                      width: 376,
+                      height: 33,
+                      color: index % 2 === 0 ? 'teal' : 'blue',
+                      outline: true,
+                    },
+                    { shape: 'text', origin: [28, 31 + index * 38], text, size: 23, color: 'ink' },
+                  ]),
                 },
               }
             : {}),

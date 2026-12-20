@@ -544,7 +544,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O número de curtidas resolve o viés"
+                          "label": "O clube representa a cidade se houver muitas respostas dentro dele"
                         },
                         {
                           "id": "blank",
@@ -1078,7 +1078,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O número de curtidas resolve o viés"
+                          "label": "O clube representa a cidade se houver muitas respostas dentro dele"
                         },
                         {
                           "id": "blank",

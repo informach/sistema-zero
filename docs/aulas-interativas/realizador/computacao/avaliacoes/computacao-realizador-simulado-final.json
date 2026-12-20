@@ -369,7 +369,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Aumentar a quantidade de terminais sem mudar o serviço"
+                          "label": "Trocar por um servidor mais rápido e manter uma única instância"
                         },
                         {
                           "id": "opcao-4",
@@ -903,7 +903,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Aumentar a quantidade de terminais sem mudar o serviço"
+                          "label": "Trocar por um servidor mais rápido e manter uma única instância"
                         },
                         {
                           "id": "opcao-4",

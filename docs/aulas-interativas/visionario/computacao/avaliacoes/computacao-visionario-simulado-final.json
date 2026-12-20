@@ -304,7 +304,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Comparar apenas o tempo de abertura"
+                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
                         },
                         {
                           "id": "opcao-2",
@@ -373,7 +373,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Testar uma sala diferente em um mês diferente"
+                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
                         },
                         {
                           "id": "blank",
@@ -838,7 +838,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Comparar apenas o tempo de abertura"
+                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
                         },
                         {
                           "id": "opcao-2",
@@ -907,7 +907,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Testar uma sala diferente em um mês diferente"
+                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
                         },
                         {
                           "id": "blank",

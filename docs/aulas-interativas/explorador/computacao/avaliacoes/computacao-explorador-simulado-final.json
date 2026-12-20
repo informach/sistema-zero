@@ -202,7 +202,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O dia em que Ana fez o mapa"
+                          "label": "O nome da pessoa que desenhou o mapa"
                         },
                         {
                           "id": "blank",
@@ -308,7 +308,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Trocar o título em cada etapa"
+                          "label": "Fazer uma gravação longa antes de dividir as falas"
                         },
                         {
                           "id": "opcao-3",
@@ -601,7 +601,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O título do meu jogo"
+                          "label": "Fotos de tartarugas no mar"
                         },
                         {
                           "id": "blank",
@@ -736,7 +736,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O dia em que Ana fez o mapa"
+                          "label": "O nome da pessoa que desenhou o mapa"
                         },
                         {
                           "id": "blank",
@@ -842,7 +842,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Trocar o título em cada etapa"
+                          "label": "Fazer uma gravação longa antes de dividir as falas"
                         },
                         {
                           "id": "opcao-3",
@@ -1135,7 +1135,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O título do meu jogo"
+                          "label": "Fotos de tartarugas no mar"
                         },
                         {
                           "id": "blank",
