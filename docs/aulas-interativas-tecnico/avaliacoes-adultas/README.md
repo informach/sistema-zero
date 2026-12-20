@@ -18,3 +18,12 @@ bun test docs/aulas-interativas-tecnico/avaliacoes-adultas/simulados.test.ts
 ```
 
 Os catálogos de Matemática e Educação Financeira incluem o manifesto como última aula do último módulo. Em cursos já cadastrados, importe o manifesto na última posição do módulo correspondente. Na prévia, confira o bloco de orientação, as dez questões e o critério de conclusão. O simulado é uma aula sem vídeo e deve ser publicado a partir de seu próprio rascunho, fora da rotina de avisos para vídeos em preparação.
+
+
+Para os dois cursos de Matemática já registrados em staging, a ação `final-lessons` importa os simulados com recibos próprios e conserva os lotes existentes.
+
+```sh
+bun docs/aulas-interativas/matematica-olimpica/producao/cadastrar-staging.ts final-lessons
+```
+
+Em Educação Financeira, use a importação do manifesto na aula de encerramento pelo Admin em cursos já registrados. A ação `courses` do cadastro original pula cursos com recibo local.

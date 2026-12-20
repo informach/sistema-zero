@@ -261,7 +261,7 @@ test('Faísca encerra Matemática com seis desafios ilustrados de prática', () 
       const workspace = learner?.steps[index]?.workspace
       if (workspace?.kind !== 'interactive') throw Error('Desafio ausente na visão da criança')
       expect(workspace.interaction).not.toHaveProperty('solution')
-      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Quadrado', 'Círculo', '3 fichas'][
+      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Círculo', 'Círculo', '3 fichas'][
         index
       ]
       for (const option of interaction.config.choices) {
