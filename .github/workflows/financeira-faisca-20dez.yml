@@ -10,11 +10,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'eb0a88d7c3be2ac9a7808035ddc81a454faab9cc'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '565041894ddb967d47a033b2d632f2843ec0e810'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      SOURCE: ea5a2c7f688b4e251230f36abeba56d7059c9909
+      SOURCE: e2efca0ef3498b1746c0909676126f6003594177
+      HEAD_STAGING: 6f80979e8f9bb08fad9cb6f469d8e4a685ed5130
       RAILWAY_API: https://backboard.railway.com/graphql/v2
       RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
       STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
@@ -44,19 +45,22 @@ jobs:
       - name: Conferir origem e escopo, sem alterações de infraestrutura
         run: |
           test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$HEAD_STAGING"
+          test "$(git rev-parse HEAD^1^1)" = "$SOURCE"
+          git merge-base --is-ancestor "$SOURCE" "$HEAD_STAGING"
+          git diff --exit-code "$SOURCE" "$HEAD_STAGING" -- .github .railway scripts packages/auth packages/members docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-*.manifesto.json
+          git checkout --detach "$SOURCE"
           test "$(git rev-parse HEAD)" = "$SOURCE"
-          test "$(git rev-parse HEAD^1)" = e2efca0ef3498b1746c0909676126f6003594177
-          test "$(git diff --name-only HEAD^1 HEAD)" = packages/studio/e2e/pedagogical-presentation.spec.ts
-          test "$(git rev-parse HEAD^1^1)" = e151e68b4b20624471ae0b79ace22ef4790c4f9e
-          test "$(git rev-parse HEAD^1^2)" = 1e0de012ffa2edfc5e416b013445375fca48a4dc
-          git diff --exit-code HEAD^1^1 HEAD -- packages/auth packages/members .railway .github scripts
+          test "$(git rev-parse HEAD^1)" = e151e68b4b20624471ae0b79ace22ef4790c4f9e
+          test "$(git rev-parse HEAD^2)" = 1e0de012ffa2edfc5e416b013445375fca48a4dc
+          git diff --exit-code HEAD^1 HEAD -- packages/auth packages/members .railway .github scripts
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
       - name: Verificar o PR e as experiências
         run: |
-          git diff -z --name-only HEAD^1^1 HEAD^1 | xargs -0 node_modules/.bin/biome ci --diagnostic-level=error --no-errors-on-unmatched
+          git diff -z --name-only HEAD^1 HEAD | xargs -0 node_modules/.bin/biome ci --diagnostic-level=error --no-errors-on-unmatched
           bun test ./packages/core/tests/aulas-explorador-financas.test.ts ./packages/core/tests/aulas-faisca-financas.test.ts ./packages/member-shell/tests/aulas-financeiras.test.ts
           bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
       - name: Provar CORS do R2 público
@@ -65,7 +69,7 @@ jobs:
           R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
         run: bun run r2:cors:public:check
       - uses: ./.github/actions/setup-railway
-      - name: Verificar staging e confirmar o backend ativo e atualizar Kids e Admin
+      - name: Verificar staging e confirmar o backend ativo e concluir o PR 578 nos dois leitores
         env:
           GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
@@ -74,8 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           conferir_staging() {
-            test "$(git branch --show-current)" = staging
-            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
+            test "$(git rev-parse HEAD)" = "$SOURCE"
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$HEAD_STAGING"
             node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs'
           import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
@@ -118,6 +122,16 @@ jobs:
             RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
           }
 
+          for s in community-kids admin; do
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" '{query:"query($s:String!,$e:String!){serviceInstance(serviceId:$s,environmentId:$e){activeDeployments{id status meta}}}",variables:{s:$sid,e:$eid}}')
+            RESP=$(gql "$BODY")
+            test "$(jq -r '.data.serviceInstance.activeDeployments|length' <<< "$RESP")" = 1
+            test "$(jq -r '.data.serviceInstance.activeDeployments[0].status' <<< "$RESP")" = SUCCESS
+            LIVE=$(jq -r '.data.serviceInstance.activeDeployments[0].meta.commitHash' <<< "$RESP")
+            [[ "$LIVE" =~ ^[a-f0-9]{40}$ ]]
+            git merge-base --is-ancestor "$LIVE" "$SOURCE"
+            test "$LIVE" != "$SOURCE"
+          done
           disparar community-kids
           disparar admin
           esperar community-kids admin
