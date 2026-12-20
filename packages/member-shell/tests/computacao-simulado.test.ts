@@ -20,7 +20,9 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   )
   const manifest = parseActivityManifestJson(readFileSync(file, 'utf8'))
   if (manifest.kind !== 'library') throw Error('Simulado sem biblioteca')
-  const content = materializeActivityManifestContent(manifest.activities[0]!.content, randomUUID)
+  const content = materializeActivityManifestContent(manifest.activities[0]!.content, () =>
+    randomUUID(),
+  )
   const workspace = content.variants[0]?.steps[0]?.workspace
   if (workspace?.kind !== 'interactive' || workspace.interaction.kind !== 'choice')
     throw Error('Primeira questão sem alternativas')

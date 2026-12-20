@@ -24,7 +24,9 @@ for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
     if (manifest.kind !== 'library') throw Error('Manifesto precisa conter uma biblioteca')
     expect(manifest.library.slug).toBe(slug)
     expect(manifest.activities).toHaveLength(1)
-    const content = materializeActivityManifestContent(manifest.activities[0]!.content, randomUUID)
+    const content = materializeActivityManifestContent(manifest.activities[0]!.content, () =>
+      randomUUID(),
+    )
     expect(content.record).toMatchObject({ ageBand: band, learningArea: 'computacao' })
     expect(content.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])
     expect(content.curricularReferences.map((ref) => ref.code)).toEqual([
