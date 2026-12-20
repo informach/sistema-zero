@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7239a0003ed4b37baeaf3c85b6979869fd978a2d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a946bf43c283d7d3be1259b52fe8be42603bfc2f'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: familias
+      - name: confirmacao
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -48,84 +48,52 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
-          import {readFileSync} from 'node:fs'
-          import {gzipSync} from 'node:zlib'
-          const read=f=>JSON.parse(readFileSync(f,'utf8'))
-          const dir='docs/aulas-interativas/'
-          const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
-          const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
-          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
-          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
-          async function verified(email){
+          async function inspect() {
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
            const sql=new Bun.SQL(e.DATABASE_URL)
            try{
-           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
-           if(!row)throw Error('Sem administrador ativo correspondente')
-           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+            return await sql.begin('read only',async tx=>{
+              const refs=await tx`select l.slug,l.state,m.source_key as key,m.content_version as v,r.title,d.content_sha256=m.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as same
+                from members.activity_libraries l join members.activities a on a.library_id=l.id
+                join members.activity_revisions r on r.id=a.current_revision_id
+                left join members.activity_revision_withdrawals w on w.revision_id=r.id
+                left join members.activity_manifest_activities m on m.activity_id=a.id
+                left join members.activity_drafts d on d.activity_id=a.id
+                where w.revision_id is null and l.slug ~ '^(matematica-|avaliacao-|educacao-financeira-|computacao-faisca-)' order by l.slug,m.source_key`
+              const sessions=await tx`select c.slug,c.status,count(l.id)::int as total,count(l.id) filter(where l.is_published)::int as published,
+                 count(l.id) filter(where d.document::text like '%"interactive"%')::int as with_interactive,
+                 sum(jsonb_array_length(d.document->'plannedVideos'))::int as planned,
+                 count(l.id) filter(where exists (select 1 from jsonb_array_elements(d.document->'plannedVideos') v where v->>'videoId' is not null))::int as with_media
+                 from members.courses c left join members.lessons l on l.course_id=c.id and l.archived_at is null
+                 left join members.lesson_drafts d on d.lesson_id=l.id
+                 where c.slug in ('pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda') or c.slug ~ '^(matematica-olimpica-|educacao-financeira-|apoiar-a-preparacao-matematica$|ensinar-matematica-olimpica$)' group by c.id order by c.slug`
+              const linked=await tx`select distinct coalesce(l.slug,la.slug) as slug
+                 from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id
+                 left join members.activity_libraries l on l.id=i.library_id left join members.activities a on a.id=i.activity_id
+                 left join members.activity_libraries la on la.id=a.library_id
+                 where t.status='published' and t.archived_at is null and t.area_slug in ('matematica','educacao-financeira','computacao')`
+              return {refs,sessions,linked}
+            })
            }finally{await sql.close()}
           }
-          function request(source,fn,payload){
-           const body=JSON.stringify({payload,mail})
-           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
-             const b64=gzipSync(body).toString('base64')
-             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
-           }
-           return remote(cmd)
-          }
-          const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return register(p,call)')+'\n'+register.toString()
-          async function register(p,call){
-           const {course,groups}=p.payload,slug=course.slug
-           if(!['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].includes(slug)||course.learner!=='parents'||course.audience!=='kids')throw Error('alvo')
-           let phase='consulta'
-           try{
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           if(list.items.some(x=>x.slug===slug))return {slug,skip:'existente'}
-           const ownedCourseSlugs=[slug]
-           phase='curso'
-           const c=await perform({...p,action:'course',ownedCourseSlugs,course},call)
-           if(c.modules.length!==groups.length)throw Error('modulos')
-           for(const [index,documents] of groups.entries()){
-           phase='modulo '+(index+1)
-           const tree=await call('/courses/'+c.id)
-           if(tree.status!=='draft'||tree.modules[index].id!==c.modules[index].id||tree.modules[index].lessons.length)throw Error('edicao')
-           await perform({...p,action:'lessons',ownedCourseSlugs,courseId:c.id,moduleId:c.modules[index].id,documents},call)
-           }
-           phase='conferencia'
-           const final=await call('/courses/'+c.id)
-           const lessons=final.modules.flatMap(m=>m.lessons)
-           if(lessons.length!==8||final.status!=='draft'||final.learner!=='parents')throw Error('divergencia')
-           let parts=0,quizzes=0,ready=0
-           for(const [i,l] of lessons.entries()){
-           const doc=groups.flat()[i]
-           if(l.slug!==doc.lessonSlug||l.isPublished)throw Error('ordem')
-           const path='/lessons/'+l.id
-           const draft=await call(path+'/draft')
-           const preview=await call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
-           if(preview.blocks.some(b=>b.action!=='preserve')||preview.removedSections.length)throw Error('conteudo')
-           const issues=await call(path+'/draft/validate','POST',{expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds:[]})
-           if(!issues.length)ready++
-           parts+=draft.document.plannedVideos.length
-           quizzes+=draft.document.blocks.filter(b=>b.content.kind==='quiz').length
-           }
-           return {slug,modules:c.modules.length,lessons:lessons.length,parts,quizzes,ready}
-           }catch(e){return {slug,phase,error:e.message.replace(/[0-9a-f-]{20,}/g,'*').slice(0,140)}}
-          }
-          for(const slug of ['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda']){
-           const folder=dir+'pais/'+slug+'/'
-           const file=readFileSync(folder+'modulos.md','utf8')
-           const [metadata,...parts]=file.split(/^## Módulo \d+ · /m)
-           const field=label=>metadata.split('**'+label+':** ')[1].split('\n')[0].trim()
-           const modules=parts.map(s=>({title:s.split('\n')[0].trim(),summary:s.split('**Resumo:** ')[1].split('\n')[0].trim()}))
-           const groups=parts.map(s=>Array.from(s.matchAll(/\(([^()\s]+-aula-\d+)\.md\)/g),m=>read(folder+m[1]+'.manifesto.json')))
-           if(groups.flat().length!==8||groups.flat().some((d,i)=>d.courseSlug!==slug||d.lessonSlug!==slug+'-aula-'+(i+1)))throw Error('catalogo')
-           const course={slug,modules,audience:'kids',learner:'parents',title:field('Título do curso'),subtitle:field('Descrição curta'),description:field('Descrição longa')}
-           const result=request(source,async(p,payload)=>run({...p,payload}),{course,groups})
-           console.log('CATALOGO pais '+JSON.stringify(result))
-           if(result.error)process.exitCode=1
+          import {readFileSync} from 'node:fs'
+          import {gunzipSync} from 'node:zlib'
+          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
+          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          for(const row of data.sessions)console.log('CATALOGO aulas '+JSON.stringify(row))
+          const dir='docs/aulas-interativas/'
+          const comp=['basico','intermediario','avancado'].map(n=>({slug:'computacao-faisca-'+n,files:[dir+'faisca/computacao/bibliotecas/'+n+'.json']}))
+          const libs=[...read(dir+'matematica-olimpica/producao/catalogo-staging.json').libraries,...read(dir+'educacao-financeira/_producao/catalogo-nativo.json').libraries,...comp]
+          for(const {slug,files} of libs){
+           const actual=data.refs.filter(x=>x.slug===slug)
+           const map=new Map(actual.map(x=>[x.key,x]))
+           const want=files.flatMap(f=>read(f).activities)
+           const present=want.filter(x=>map.has(x.key))
+           const title=present.filter(x=>x.content.title===map.get(x.key).title)
+           const byVersion=title.filter(x=>x.contentVersion===map.get(x.key).v)
+           const info={slug,published:actual.every(x=>x.state==="published"),equal:present.filter(x=>map.get(x.key).synced&&map.get(x.key).same).length,want:want.length,live:actual.length,key:present.length,title:title.length,v:byVersion.length,synced:actual.filter(x=>x.synced).length,same:actual.filter(x=>x.same).length,track:data.linked.some(x=>x.slug===slug)}
+           console.log('CATALOGO chaves '+JSON.stringify(info))
           }
           NODE
