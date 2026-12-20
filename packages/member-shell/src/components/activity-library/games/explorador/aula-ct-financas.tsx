@@ -10,7 +10,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import type { ExploradorGameProps } from './tipos'
@@ -40,7 +40,36 @@ export function AulaCtFinancas({
   const hipotese = prev && play.previsao != null ? prev.opcoes[play.previsao] : undefined
   const observado = prev?.opcoes.find((_, i) => marks.has(`observado-${i}`))
   const feito = marks.has('concluida')
-  const etapa = feito || marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
+  // A resposta do servidor é transitória. O registro confirmado mantém o quadro
+  // estável durante o envio da variação e ao retomar uma tentativa salva.
+  const etapa =
+    feito ||
+    marks.has('etapa-2') ||
+    (play.confirmou && (play.fim !== null || play.revisao != null) && !marks.has('ajustar'))
+  const mudanca = config.revisao
+  const revisar =
+    mudanca &&
+    etapa &&
+    !feito &&
+    !marks.has('revisada') &&
+    (play.fim === null || marks.has('revisar'))
+  const roteiro = mudanca
+    ? ['Prever', 'Testar', 'Variar', 'Explicar']
+    : ['Prever', 'Testar', 'Explicar']
+  const passo = antes ? 0 : !etapa ? 1 : revisar || !mudanca ? 2 : 3
+  // O botão usado deixa de existir ao avançar. Mantenha o teclado perto do próximo passo.
+  const painelRef = useRef<HTMLDivElement>(null)
+  const passoAnterior = useRef(passo)
+  useEffect(() => {
+    if (!mudanca || disabled || passoAnterior.current === passo) return
+    passoAnterior.current = passo
+    const alvo =
+      passo === 1 ? '.ct-recibos, .ct-itens' : passo === 2 ? '.ct-alternativas' : '.ct-escolhas'
+    painelRef.current
+      ?.querySelector(alvo)
+      ?.querySelector<HTMLButtonElement>('button:enabled')
+      ?.focus({ preventScroll: true })
+  }, [mudanca, passo, disabled])
   const locked = etapa || disabled || demo > 0
   const decide = onDecide ?? onPlay
   const vazio = play.pecas.every((v) => v === -1)
@@ -55,7 +84,7 @@ export function AulaCtFinancas({
   function salvar(pecas: readonly number[]) {
     if (locked) return
     selecionar(null)
-    onPlay({ ...play, pecas, confirmou: false, fim: null })
+    onPlay({ ...play, pecas, ...(mudanca ? { revisao: null } : {}), confirmou: false, fim: null })
   }
   function mover(i: number, d: number) {
     if (t.tipo === 'extrato' || locked || !Number.isInteger(d) || d < 0 || d >= t.alvos.length)
@@ -70,14 +99,26 @@ export function AulaCtFinancas({
   const orcamento = t.tipo === 'extrato' && t.base > 0 && t.valores.every((v) => v < 0)
   const saldo = t.tipo === 'extrato' ? pecas.reduce((v, i) => v + (t.valores[i] ?? 0), t.base) : 0
   const exemplo = demo === 1 || demo === 2
-  const itens = exemplo && t.tipo !== 'extrato' ? ['R$ 6', 'R$ 10'] : t.itens
+  const praticarEtapas = mudanca && t.tipo === 'etapas'
+  const itens =
+    exemplo && t.tipo !== 'extrato'
+      ? praticarEtapas
+        ? ['R$ 60', 'R$ 72']
+        : ['R$ 6', 'R$ 10']
+      : t.itens
   const Icon = t.tipo === 'extrato' ? Wallet : t.tipo === 'etapas' ? Layers : ClipboardList
   return (
-    <div className="ct-painel" data-painel={t.tipo} data-investigar={!!prev}>
+    <div
+      ref={painelRef}
+      className="ct-painel"
+      data-painel={t.tipo}
+      data-investigar={!!prev}
+      data-revisao={!!mudanca}
+    >
       {prev && (
         <ol className="ct-plano" aria-label="Investigação">
-          {['Prever', 'Testar', 'Explicar'].map((nome, i) => (
-            <li key={nome} aria-current={i === (antes ? 0 : etapa ? 2 : 1) ? 'step' : undefined}>
+          {roteiro.map((nome, i) => (
+            <li key={nome} aria-current={i === passo ? 'step' : undefined}>
               <span>{i + 1} · </span>
               {nome}
             </li>
@@ -88,15 +129,21 @@ export function AulaCtFinancas({
         <Icon aria-hidden />
         <strong>{config.titulo}</strong>
         <ZappyOuvirButton
-          textos={[config.leituras[etapa ? 1 : 0]]}
-          rotulo={etapa ? 'Ouvir as opções' : 'Ouvir os dados'}
+          textos={[
+            revisar && mudanca ? mudanca.opcoes.join(' ou ') + '.' : config.leituras[etapa ? 1 : 0],
+          ]}
+          rotulo={
+            revisar ? 'Ouvir alternativas da mudança' : etapa ? 'Ouvir as opções' : 'Ouvir os dados'
+          }
           compacto
         />
       </header>
       <p>
-        {exemplo && t.tipo !== 'extrato'
-          ? 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
-          : config.consulta}
+        {exemplo && praticarEtapas
+          ? 'Treino. Primeiro some os itens. O frete entra na próxima etapa.'
+          : exemplo && t.tipo !== 'extrato'
+            ? 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
+            : config.consulta}
       </p>
       {prev && antes ? (
         <div className="ct-hipotese">
@@ -177,8 +224,14 @@ export function AulaCtFinancas({
                   </span>
                 )}
                 <span>
-                  {saldo < 0 ? 'Faltam' : orcamento ? 'Sobra' : 'Resultado'}{' '}
-                  <b key={saldo}>{reais(Math.abs(saldo))}</b>
+                  {saldo < 0
+                    ? mudanca && !orcamento
+                      ? 'Resultado'
+                      : 'Faltam'
+                    : orcamento
+                      ? 'Sobra'
+                      : 'Resultado'}{' '}
+                  <b key={saldo}>{reais(mudanca && !orcamento ? saldo : Math.abs(saldo))}</b>
                 </span>
               </div>
             </>
@@ -202,7 +255,12 @@ export function AulaCtFinancas({
                 </div>
               )}
               <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
-                {(exemplo ? ['Metade de R$ 12', 'Metade de R$ 20'] : t.alvos).map((nome, d) => {
+                {(exemplo
+                  ? praticarEtapas
+                    ? ['Preço de 3 itens a R$ 20', 'Com frete de R$ 12']
+                    : ['Metade de R$ 12', 'Metade de R$ 20']
+                  : t.alvos
+                ).map((nome, d) => {
                   const i = pecas[d] ?? -1
                   const valor = itens[i]
                   return (
@@ -231,9 +289,42 @@ export function AulaCtFinancas({
               </div>
             </>
           )}
-          {etapa ? (
+          {etapa && mudanca && (
+            <section className="ct-revisao" aria-label="Mudança de condição">
+              <strong>Nova condição</strong>
+              <p className={revisar ? 'ct-lembrete' : undefined}>{mudanca.pergunta}</p>
+              {revisar ? (
+                <div className="ct-alternativas">
+                  {mudanca.opcoes.map((op, i) => (
+                    <button
+                      type="button"
+                      key={op}
+                      disabled={disabled}
+                      aria-pressed={play.revisao === i}
+                      data-erro={marks.has('ajustar') && play.revisao === i}
+                      onClick={() => decide({ ...play, revisao: i, fim: null })}
+                    >
+                      {play.revisao === i && marks.has('ajustar') && <X aria-hidden />}
+                      {op}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                play.revisao != null && (
+                  <b>
+                    <Check aria-hidden /> {mudanca.opcoes[play.revisao]}
+                  </b>
+                )
+              )}
+            </section>
+          )}
+          {revisar ? null : etapa ? (
             <>
-              {play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>}
+              {mudanca ? (
+                <p className={feito ? undefined : 'ct-lembrete'}>{config.depois}</p>
+              ) : (
+                play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>
+              )}
               <div className="ct-escolhas">
                 {config.respostas.map((op, i) => (
                   <button

@@ -9,23 +9,134 @@
       "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a10-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule o saldo mantendo todo o depósito até o crédito.",
+                "hints": [
+                  "Meio por cento corresponde a cinco milésimos.",
+                  "Compare o dia de retirada com o aniversário do depósito.",
+                  "Localize a data em que é possível sacar e a data em que os juros são creditados."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "depois": "Que diferença explica o resultado?",
+                  "titulo": "Aniversário do depósito",
+                  "consulta": "Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 4", "0,05", "R$ 804", "0,005"],
+                    "alvos": ["Taxa em decimal", "Rendimento", "Saldo após o crédito"]
+                  },
+                  "respostas": [
+                    "O saque cobrou multa de R$ 4.",
+                    "Acesso ao dinheiro e crédito dos juros têm datas distintas.",
+                    "Sacar antes muda a TR."
+                  ],
+                  "leituras": [
+                    "Pessoa física, depósito único de R$ 800 na poupança em 10 de abril. Neste ciclo, use adicional de 0,5% ao mês e TR igual a zero. Aniversário em 10 de maio. Destinos. Taxa em decimal, Rendimento, Saldo após o crédito. Peças. R$ 4, 0,05, R$ 804, 0,005.",
+                    "Opção 1. O saque cobrou multa de R$ 4. Opção 2. Acesso ao dinheiro e crédito dos juros têm datas distintas. Opção 3. Sacar antes muda a TR."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto rende o ciclo completo?",
+                    "opcoes": ["R$ 40", "R$ 4", "R$ 8"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se todo o valor for sacado em 9 de maio? Quanto rende esse depósito no ciclo?",
+                    "opcoes": ["R$ 0", "R$ 4", "R$ 3,90"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Compare o dia de retirada com o aniversário do depósito.",
+                  "ajuste": "Confira o quadro. Meio por cento corresponde a cinco milésimos.",
+                  "tente": "Localize a data em que é possível sacar e a data em que os juros são creditados.",
+                  "explanation": "Os R$ 4 seriam creditados no aniversário. Sacar tudo antes interrompe esse ciclo. A simulação usa TR zero e uma regra específica, sem prever taxas futuras."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare durações e some as parcelas do Educa+.",
+                "hints": [
+                  "Use doze parcelas por ano.",
+                  "Compare 240 vezes R$ 50 com 60 vezes R$ 200.",
+                  "Compare o número de meses e o tamanho das parcelas, mesmo quando as somas coincidem."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "depois": "Por que as somas iguais não tornam os planos idênticos?",
+                  "titulo": "Fluxos do Tesouro",
+                  "consulta": "Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["240", "R$ 12 mil", "60", "R$ 48 mil"],
+                    "alvos": ["Meses de Educa+", "Meses de RendA+", "Soma de Educa+"]
+                  },
+                  "respostas": [
+                    "As datas e os valores mensais diferem.",
+                    "Os emissores são diferentes.",
+                    "O prazo passa a ser o mesmo."
+                  ],
+                  "leituras": [
+                    "Educa+ paga renda mensal por 5 anos e RendA+ por 20 anos. Neste modelo, ambas começam no mesmo mês e cada parcela vale R$ 200 em poder de compra constante. Destinos. Meses de Educa+, Meses de RendA+, Soma de Educa+. Peças. 240, R$ 12 mil, 60, R$ 48 mil.",
+                    "Opção 1. As datas e os valores mensais diferem. Opção 2. Os emissores são diferentes. Opção 3. O prazo passa a ser o mesmo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quantas parcelas a mais tem o RendA+?",
+                    "opcoes": ["240", "60", "180"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se só a parcela de RendA+ cair para R$ 50? Como ficam as somas em reais de hoje, sem desconto pelo tempo?",
+                    "opcoes": ["RendA+ maior", "Iguais", "Educa+ maior"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Compare 240 vezes R$ 50 com 60 vezes R$ 200.",
+                  "ajuste": "Confira o quadro. Use doze parcelas por ano.",
+                  "tente": "Compare o número de meses e o tamanho das parcelas, mesmo quando as somas coincidem.",
+                  "explanation": "Ambos são títulos públicos federais. As somas do segundo cenário chegam a R$ 12 mil, mas a distribuição no tempo é diferente. A comparação não calcula o valor presente."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +146,7 @@
       "title": "Poupar é uma ação; poupança é um produto",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +160,7 @@
       "title": "Os títulos do Tesouro e seus objetivos",
       "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +168,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar datas, regras de remuneração e fluxos de pagamentos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

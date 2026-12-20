@@ -13,8 +13,8 @@ const { createRoot } = await import('react-dom/client')
 
 // Verifica o contrato entre o quadro desenhado e o motor. Os resultados pedagógicos
 // independentes da autoria ficam nos testes de aulas financeiras do core.
-for (const faixa of ['explorador', 'construtor', 'inventor']) {
-  for (let aula = 1; aula <= 13; aula++) {
+for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto']) {
+  for (let aula = 1; aula <= (faixa === 'arquiteto' ? 14 : 13); aula++) {
     test(`${faixa} · dois quadros financeiros por toque na aula ${aula}`, async () => {
       const file =
         import.meta.dir +
@@ -70,7 +70,7 @@ for (const faixa of ['explorador', 'construtor', 'inventor']) {
         await act(async () => render())
         try {
           if (config.mechanic === 'aula_ct_financas' && solution.mechanic === 'aula_ct_financas') {
-            if (faixa === 'inventor') {
+            if (config.previsao) {
               expect(el.querySelector('.ct-confirmar')).toBeNull()
               await toque('.ct-hipotese button', Number(!solution.previsao))
               expect(el.querySelector('.ct-registro strong')?.textContent).toBe(
@@ -95,12 +95,22 @@ for (const faixa of ['explorador', 'construtor', 'inventor']) {
             }
             expect(results).toEqual([])
             await toque('.ct-confirmar')
-            if (faixa === 'inventor') {
+            if (config.previsao) {
               expect([...marks]).toContain('previsao-diferente')
               expect(el.querySelector('.ct-registro b')?.textContent).toContain(
                 config.previsao!.opcoes[solution.previsao!]!,
               )
             } else expect([...marks]).toEqual(['etapa-2'])
+            if (config.revisao) {
+              expect(el.querySelector('.ct-escolhas')).toBeNull()
+              await toque('.ct-alternativas button', Number(!solution.revisao))
+              expect([...marks]).toContain('ajustar')
+              await toque('.ct-alternativas button', solution.revisao!)
+              expect([...marks]).toContain('revisada')
+              expect(el.querySelector('.ct-revisao b')?.textContent).toContain(
+                config.revisao.opcoes[solution.revisao!]!,
+              )
+            }
             await toque('.ct-escolhas button', Number(!solution.fim))
             expect([...marks]).toContain('ajustar')
             await toque('.ct-escolhas button', solution.fim)
@@ -132,7 +142,10 @@ for (const faixa of ['explorador', 'construtor', 'inventor']) {
             expect([...marks]).toContain('ajustar')
             await toque('.ex-opcoes button', solution.fim)
           } else throw Error(file)
-          expect(results).toEqual(['not_yet', 'not_yet', 'passed'])
+          expect(results).toEqual([
+            ...Array(faixa === 'arquiteto' ? 4 : 2).fill('not_yet'),
+            'passed',
+          ])
         } finally {
           await act(async () => root.unmount())
           el.remove()

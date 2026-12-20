@@ -9,23 +9,134 @@
       "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Converta a fração e distribua o orçamento.",
+                "hints": [
+                  "Divida o total por oito, tome três partes e reserve as outras cinco.",
+                  "A mesma fração passa a incidir sobre R$ 512.",
+                  "Se o total perde um quinto, observe o que acontece com cada uma das oito partes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Qual relação continua válida?",
+                  "titulo": "Fundo de som",
+                  "consulta": "A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 400", "R$ 240", "37,5%", "62,5%"],
+                    "alvos": ["Som em porcentagem", "Som em reais", "Iluminação"]
+                  },
+                  "respostas": [
+                    "O som recebe R$ 240 sempre.",
+                    "O valor do som também cai 20%.",
+                    "A parcela passa a 17,5%."
+                  ],
+                  "leituras": [
+                    "A feira destinou três oitavos de R$ 640 ao som. A parcela restante financia a iluminação. Destinos. Som em porcentagem, Som em reais, Iluminação. Peças. R$ 400, R$ 240, 37,5%, 62,5%.",
+                    "Opção 1. O som recebe R$ 240 sempre. Opção 2. O valor do som também cai 20%. Opção 3. A parcela passa a 17,5%."
+                  ],
+                  "previsao": {
+                    "pergunta": "O som recebe mais de 35% do total?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o orçamento diminuir 20% e a fração for mantida? Quanto vai para o som?",
+                    "opcoes": ["R$ 240", "R$ 192", "R$ 128"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. A mesma fração passa a incidir sobre R$ 512.",
+                  "ajuste": "Confira o quadro. Divida o total por oito, tome três partes e reserve as outras cinco.",
+                  "tente": "Se o total perde um quinto, observe o que acontece com cada uma das oito partes.",
+                  "explanation": "Três oitavos equivalem a 37,5%. A quantia cai de R$ 240 para R$ 192, pois o total e a parte variam na mesma proporção."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua a mudança de base.",
+                "hints": [
+                  "Calcule o desconto sobre o preço aumentado.",
+                  "Compare R$ 120 com o valor depois do aumento.",
+                  "Pergunte de qual preço os R$ 120 precisam ser retirados."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "Por que 20% desfaz o aumento de 25%?",
+                  "titulo": "Etiquetas sucessivas",
+                  "consulta": "Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 450", "R$ 120", "R$ 600", "R$ 150"],
+                    "alvos": ["Após aumento", "Desconto em reais", "Preço final"]
+                  },
+                  "respostas": [
+                    "Os percentuais se somam.",
+                    "Os R$ 120 são 20% de R$ 600.",
+                    "O preço inicial era R$ 600."
+                  ],
+                  "leituras": [
+                    "Uma câmera de R$ 480 aumenta 25%. Depois recebe desconto de 25% sobre a nova etiqueta. Destinos. Após aumento, Desconto em reais, Preço final. Peças. R$ 450, R$ 120, R$ 600, R$ 150.",
+                    "Opção 1. Os percentuais se somam. Opção 2. Os R$ 120 são 20% de R$ 600. Opção 3. O preço inicial era R$ 600."
+                  ],
+                  "previsao": {
+                    "pergunta": "O preço final fica onde em relação ao inicial?",
+                    "opcoes": ["Acima", "Igual", "Abaixo"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o desconto sobre a nova etiqueta fosse de 20%?",
+                    "opcoes": ["R$ 450", "R$ 500", "R$ 480"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Compare R$ 120 com o valor depois do aumento.",
+                  "ajuste": "Confira o quadro. Calcule o desconto sobre o preço aumentado.",
+                  "tente": "Pergunte de qual preço os R$ 120 precisam ser retirados.",
+                  "explanation": "O aumento levou a R$ 600. O desconto de 25% tirou R$ 150. Para voltar a R$ 480, basta retirar R$ 120, ou 20% da nova base."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +146,7 @@
       "title": "Uma parte de qual total?",
       "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +160,7 @@
       "title": "Desconto, aumento e nova base",
       "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +168,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar frações, percentuais e bases que mudam em sequência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

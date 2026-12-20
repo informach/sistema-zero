@@ -9,23 +9,134 @@
       "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça taxa e prazo usarem a mesma unidade.",
+                "hints": [
+                  "Meio ano tem seis meses. O capital de referência continua o mesmo.",
+                  "Conte quantos trimestres completos cabem no prazo.",
+                  "Compare quantos meses e quantos trimestres cabem no mesmo intervalo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Por que o resultado muda?",
+                  "titulo": "Taxa e prazo",
+                  "consulta": "Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 60", "R$ 10", "R$ 560", "R$ 120"],
+                    "alvos": ["Juro mensal", "Juros de meio ano", "Montante final"]
+                  },
+                  "respostas": [
+                    "O capital passou a R$ 520.",
+                    "O regime virou composto.",
+                    "Os R$ 10 entram duas vezes em vez de seis."
+                  ],
+                  "leituras": [
+                    "Uma simulação aplica juros simples de 2% ao mês sobre R$ 500 por meio ano, sem custos. Destinos. Juro mensal, Juros de meio ano, Montante final. Peças. R$ 60, R$ 10, R$ 560, R$ 120.",
+                    "Opção 1. O capital passou a R$ 520. Opção 2. O regime virou composto. Opção 3. Os R$ 10 entram duas vezes em vez de seis."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto se acumula em juros?",
+                    "opcoes": ["R$ 10", "R$ 60", "R$ 560"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a mesma taxa de 2% fosse por trimestre, ainda por meio ano? Qual seria o montante?",
+                    "opcoes": ["R$ 520", "R$ 560", "R$ 510"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Conte quantos trimestres completos cabem no prazo.",
+                  "ajuste": "Confira o quadro. Meio ano tem seis meses. O capital de referência continua o mesmo.",
+                  "tente": "Compare quantos meses e quantos trimestres cabem no mesmo intervalo.",
+                  "explanation": "A taxa incide sobre os mesmos R$ 500. São seis meses ou dois trimestres. Uma taxa sem unidade de tempo não permite comparar os resultados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare as duas bases no segundo período.",
+                "hints": [
+                  "O plano composto usa o primeiro saldo como nova base.",
+                  "Calcule um décimo do saldo composto ao fim do segundo período.",
+                  "Separe o juro sobre o capital inicial do juro sobre o que já foi acumulado."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "O que explica os R$ 8,40 além dos R$ 40 iniciais?",
+                  "titulo": "Duas trajetórias",
+                  "consulta": "Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 480", "R$ 484", "R$ 440", "R$ 488"],
+                    "alvos": ["Primeiro saldo de ambos", "Final simples", "Final composto"]
+                  },
+                  "respostas": [
+                    "Juros sobre os R$ 84 já acumulados.",
+                    "A taxa passou a 12,1%.",
+                    "Houve aporte de R$ 84."
+                  ],
+                  "leituras": [
+                    "Compare R$ 400 a 10% por período durante dois períodos. Um plano usa juros simples e o outro, compostos. Sem custos ou aportes. Destinos. Primeiro saldo de ambos, Final simples, Final composto. Peças. R$ 480, R$ 484, R$ 440, R$ 488.",
+                    "Opção 1. Juros sobre os R$ 84 já acumulados. Opção 2. A taxa passou a 12,1%. Opção 3. Houve aporte de R$ 84."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual a diferença final?",
+                    "opcoes": ["R$ 4", "R$ 40", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se houver um terceiro período composto? Quanto rende só esse período?",
+                    "opcoes": ["R$ 40", "R$ 48,40", "R$ 44"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Calcule um décimo do saldo composto ao fim do segundo período.",
+                  "ajuste": "Confira o quadro. O plano composto usa o primeiro saldo como nova base.",
+                  "tente": "Separe o juro sobre o capital inicial do juro sobre o que já foi acumulado.",
+                  "explanation": "Os dois primeiros juros foram R$ 40 e R$ 44 no regime composto. O terceiro usa R$ 484 como base. A taxa continua a mesma."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +146,7 @@
       "title": "O valor inicial como referência",
       "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +160,7 @@
       "title": "Quando os juros entram na base",
       "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +168,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regimes de juros e conferir a unidade da taxa antes de calcular.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

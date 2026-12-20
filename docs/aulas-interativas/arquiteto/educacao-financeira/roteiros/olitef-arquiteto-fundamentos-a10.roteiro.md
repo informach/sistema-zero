@@ -1,6 +1,6 @@
 # Poupança e títulos públicos
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Poupar é uma ação; poupança é um produto
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a10-p01`
 
-**Na tela:** No "A palavra poupança pode aparecer em dois sentidos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não vamos comparar produtos apenas pela fama ou por uma taxa solta", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja o que muda com a data", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Poupar é um hábito", separar o ato de guardar da regra do produto. No "Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é de meio por cento ao mês", abrir dois ramos no limite de oito vírgula cinco e destacar o ramo da simulação. No "O depósito de oitocentos reais foi feito em dez de abril", mover o marcador do dia nove para o dia dez e revelar o crédito apenas no segundo caminho.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A palavra poupança pode aparecer em dois sentidos. Poupar é guardar parte dos recursos para depois. Caderneta de poupança é um produto financeiro com regras específicas. É possível poupar usando outros produtos e é possível ter uma conta sem manter um plano de poupança.
+[curious] Poupar é um hábito. A poupança é um produto. Para depósitos sujeitos à regra nova, a remuneração combina a Taxa Referencial, chamada TR, e uma parcela adicional.
 
-[engaging, conversational voice] Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional. Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é meio por cento ao mês. Se a meta é igual ou inferior ao limite, a parcela adicional corresponde a setenta por cento da meta anual, mensalizada.
+[engaging, conversational voice] Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é de meio por cento ao mês. Se for igual ou menor, vale setenta por cento da meta anual, mensalizada. Na nossa simulação de um depósito de pessoa física, use meio por cento ao mês e TR igual a zero.
 
-[engaging, conversational voice] Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período. Retirar antes pode impedir o rendimento daquele ciclo sobre o valor retirado. Liquidez e momento do rendimento são coisas diferentes. Depósitos antigos podem seguir regra anterior.
-
-[engaging, conversational voice] Não vamos comparar produtos apenas pela fama ou por uma taxa solta. Precisamos do mesmo prazo, das condições de acesso e dos custos. Uma alternativa render diariamente não basta para demonstrar que sempre terá o maior resultado líquido em qualquer situação. Nas questões, identifique qual regra e qual cenário foram informados.
-
-[engaging, conversational voice] Veja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.
+[engaging, conversational voice] O depósito de oitocentos reais foi feito em dez de abril. Compare retirar tudo na véspera do aniversário com manter o depósito até o crédito em dez de maio. Poder sacar e receber o rendimento são a mesma coisa?
 ```
 
 ## Parte 2. Os títulos do Tesouro e seus objetivos
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a10-p02`
 
-**Na tela:** No "No título público federal, o credor empresta ao Tesouro Nacional", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Tesouro Selic acompanha uma referência ligada à Selic", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O caderno de dois mil e vinte e seis também inclui Tesouro Reserva", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare os objetivos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O Tesouro Nacional emite títulos públicos federais", ligar três regras de remuneração ao mesmo emissor. No "Educa mais e Renda mais combinam acumulação e pagamentos mensais", alinhar os calendários e realçar os primeiros sessenta meses. No "Imagine parcelas de duzentos reais em poder de compra constante", reduzir a altura das parcelas longas e conservar a quantidade de meses.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] No título público federal, o credor empresta ao Tesouro Nacional. Tesouro Direto é o programa de acesso de pessoas físicas a esses títulos. Não é uma empresa que vende participação societária ao investidor.
+[curious] O Tesouro Nacional emite títulos públicos federais. O Tesouro Direto é um programa de acesso a esses títulos. O Tesouro Selic acompanha a taxa básica. O Prefixado estabelece uma taxa e o IPCA mais combina inflação e taxa real. O preço pode variar antes do vencimento.
 
-[engaging, conversational voice] Tesouro Selic acompanha uma referência ligada à Selic. Tesouro Prefixado tem taxa definida na contratação. Tesouro IPCA mais combina inflação e taxa real. Em títulos vendidos antes do vencimento, o preço pode variar, inclusive em renda fixa. A maior previsibilidade da regra não elimina essa possibilidade.
+[engaging, conversational voice] Educa mais e Renda mais combinam acumulação e pagamentos mensais. O primeiro paga por cinco anos e o segundo por vinte. Os pagamentos incluem devolução de capital e rendimento. Não se trata de renda perpétua.
 
-[engaging, conversational voice] Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais. No desenho desses produtos, Educa mais paga durante cinco anos; Renda mais, durante vinte. Esses pagamentos envolvem devolução do investimento e rendimentos; não são juros perpétuos. O nome educação não garante vaga numa faculdade nem obriga o uso do dinheiro numa instituição específica.
-
-[engaging, conversational voice] O caderno de dois mil e vinte e seis também inclui Tesouro Reserva. A fonte oficial consultada o apresenta com remuneração de cem por cento da Selic e operações praticamente contínuas, sujeitas a condições e janelas de manutenção. Não devemos atribuir suas condições automaticamente ao Tesouro Selic ou aos demais títulos. Para cada objetivo, leia regra, prazo, fluxo e disponibilidade.
-
-[engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.
+[engaging, conversational voice] Imagine parcelas de duzentos reais em poder de compra constante. O plano mais longo tem quatro vezes mais pagamentos. Se só a parcela dele cair para um quarto do valor, o que acontece com a soma? Compare duração e quantia separadamente.
 ```

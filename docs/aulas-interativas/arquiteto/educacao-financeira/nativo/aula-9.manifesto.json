@@ -9,23 +9,134 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. No mesmo período, A paga 9% prefixados, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe taxa conhecida e regra conhecida.",
+                "hints": [
+                  "Uma regra híbrida combina um índice variável e uma taxa fixa.",
+                  "Compare 100% da referência com 9% sobre o mesmo capital.",
+                  "Procure a informação que ainda falta para calcular o contrato híbrido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "O que ainda não sabemos?",
+                  "titulo": "Três contratos",
+                  "consulta": "No mesmo período, A paga 9% prefixados, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["C · índice e taxa", "A · 9%", "B · CDI"],
+                    "alvos": ["Prefixado", "Pós-fixado", "Híbrido"]
+                  },
+                  "respostas": [
+                    "O valor da taxa de A.",
+                    "O valor do CDI neste cenário.",
+                    "O resultado de C, pois falta o IPCA."
+                  ],
+                  "leituras": [
+                    "No mesmo período, A paga 9% prefixados, B acompanha 100% do CDI e C combina IPCA com 4%. Considere o vencimento e ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · índice e taxa, A · 9%, B · CDI.",
+                    "Opção 1. O valor da taxa de A. Opção 2. O valor do CDI neste cenário. Opção 3. O resultado de C, pois falta o IPCA."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em qual contrato a taxa nominal já é conhecida desde o início?",
+                    "opcoes": ["C", "B", "A"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o CDI acumulado for 8%? Entre A e B, qual paga mais no período?",
+                    "opcoes": ["B", "A", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Compare 100% da referência com 9% sobre o mesmo capital.",
+                  "ajuste": "Confira o quadro. Uma regra híbrida combina um índice variável e uma taxa fixa.",
+                  "tente": "Procure a informação que ainda falta para calcular o contrato híbrido.",
+                  "explanation": "B rende 8% nesse cenário e A, 9%. Para calcular C precisamos do índice de preços. Renda fixa descreve uma regra e não elimina riscos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare as taxas para o mesmo prazo.",
+                "hints": [
+                  "Calcule nove décimos de 12%. Depois subtraia a taxa de B.",
+                  "Use 0,9 vezes a nova referência. A taxa de B é fixa.",
+                  "Compare as duas classificações. Qual regra depende da referência variável?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Qual conclusão resiste aos dois cenários?",
+                  "titulo": "Referência variável",
+                  "consulta": "Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["10%", "0,8", "10,8%", "1,2"],
+                    "alvos": ["Taxa de A", "Taxa de B", "Diferença em pontos percentuais"]
+                  },
+                  "respostas": [
+                    "A ordem de rendimento depende do CDI do período.",
+                    "A sempre rende 90% sobre o capital.",
+                    "B acompanha o IPCA."
+                  ],
+                  "leituras": [
+                    "Para um período, compare A a 90% do CDI com B a 10% prefixados. Use CDI de 12% e uma aproximação proporcional, sem tributos nem custos. Destinos. Taxa de A, Taxa de B, Diferença em pontos percentuais. Peças. 10%, 0,8, 10,8%, 1,2.",
+                    "Opção 1. A ordem de rendimento depende do CDI do período. Opção 2. A sempre rende 90% sobre o capital. Opção 3. B acompanha o IPCA."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem rende mais na estimativa?",
+                    "opcoes": ["A", "B", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o CDI acumulado ficar em 10%?",
+                    "opcoes": ["A vence", "Empate", "B vence"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Use 0,9 vezes a nova referência. A taxa de B é fixa.",
+                  "ajuste": "Confira o quadro. Calcule nove décimos de 12%. Depois subtraia a taxa de B.",
+                  "tente": "Compare as duas classificações. Qual regra depende da referência variável?",
+                  "explanation": "A passa de 10,8% para 9% e B mantém 10%. A estimativa proporcional ajuda a comparar. Um contrato real pode usar fatores diários e incluir custos."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +146,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +160,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +168,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regras de remuneração e determinar quando um índice altera a classificação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

@@ -9,23 +9,138 @@
       "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a13-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Divida o fator do saldo líquido pelo fator dos preços e retire 1.",
+                "hints": [
+                  "Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.",
+                  "Compare quantas cestas inteiras se compram no início e no fim.",
+                  "Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços novos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "Por que a primeira conta não dá exatamente 5% reais?",
+                  "titulo": "Mais dinheiro, mais compras?",
+                  "consulta": "R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["10%", "R$ 550", "5%", "4,76%"],
+                    "alvos": ["Saldo líquido", "Retorno líquido nominal", "Retorno real aproximado"]
+                  },
+                  "respostas": [
+                    "O custo é pago duas vezes.",
+                    "A razão é 1,10 dividido por 1,05, menos 1.",
+                    "Basta subtrair as taxas em qualquer situação."
+                  ],
+                  "leituras": [
+                    "R$ 500 viraram R$ 560 antes de custos de R$ 10. No mesmo período, uma cesta de R$ 500 passou a R$ 525. Use a cesta como referência de preços. Destinos. Saldo líquido, Retorno líquido nominal, Retorno real aproximado. Peças. 10%, R$ 550, 5%, 4,76%.",
+                    "Opção 1. O custo é pago duas vezes. Opção 2. A razão é 1,10 dividido por 1,05, menos 1. Opção 3. Basta subtrair as taxas em qualquer situação."
+                  ],
+                  "previsao": {
+                    "pergunta": "O ganho líquido supera a alta da cesta?",
+                    "opcoes": ["Não", "Sim", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a mesma cesta passasse a R$ 550? Qual seria o retorno real líquido?",
+                    "opcoes": ["0%", "5%", "10%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[1, 0, 3]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Compare quantas cestas inteiras se compram no início e no fim.",
+                  "ajuste": "Confira o quadro. Compare R$ 550 com R$ 525. A base do ganho real é o preço novo da cesta.",
+                  "tente": "Para obter um ganho real, pergunte quanto o saldo líquido compra aos preços novos.",
+                  "explanation": "O saldo líquido subiu 10%. A alta da cesta foi 5%. A razão entre os fatores dá cerca de 4,76% de ganho real. Com a cesta a R$ 550, o poder de compra fica igual."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare na mesma data. Arredonde para centavos.",
+                "hints": [
+                  "Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.",
+                  "Leve R$ 400 ao fim do ano com fator 1,15.",
+                  "Compare o que R$ 400 geram em cada taxa com o mesmo pagamento futuro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Por que a preferência se inverte?",
+                  "titulo": "Duas datas, uma escolha",
+                  "consulta": "Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 440", "R$ 409,09", "R$ 40", "R$ 405"],
+                    "alvos": [
+                      "Juros sobre R$ 400",
+                      "Valor futuro dos R$ 400",
+                      "Valor atual dos R$ 450"
+                    ]
+                  },
+                  "respostas": [
+                    "O pagamento futuro mudou.",
+                    "R$ 400 já são mais que R$ 450.",
+                    "O valor futuro da primeira opção sobe de R$ 440 para R$ 460."
+                  ],
+                  "leituras": [
+                    "Compare receber R$ 400 agora ou R$ 450 daqui a um ano. Pode-se aplicar o dinheiro por um ano a 10%, sem risco, custos ou tributos neste modelo. Destinos. Juros sobre R$ 400, Valor futuro dos R$ 400, Valor atual dos R$ 450. Peças. R$ 440, R$ 409,09, R$ 40, R$ 405.",
+                    "Opção 1. O pagamento futuro mudou. Opção 2. R$ 400 já são mais que R$ 450. Opção 3. O valor futuro da primeira opção sobe de R$ 440 para R$ 460."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual recebimento vale mais no fim do ano?",
+                    "opcoes": ["Agora", "Empate", "Depois"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a taxa disponível fosse de 15% ao ano?",
+                    "opcoes": ["Agora vale mais", "Depois vale mais", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Leve R$ 400 ao fim do ano com fator 1,15.",
+                  "ajuste": "Confira o quadro. Para avançar um ano multiplique por 1,10. Para voltar divida pelo mesmo fator.",
+                  "tente": "Compare o que R$ 400 geram em cada taxa com o mesmo pagamento futuro.",
+                  "explanation": "Com 10%, os R$ 450 futuros equivalem a R$ 409,09 hoje. Com 15%, R$ 400 chegam a R$ 460. A conclusão depende da taxa e das condições assumidas."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +150,7 @@
       "title": "Ganhar reais e ganhar poder de compra",
       "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +164,7 @@
       "title": "Comparar valores em datas diferentes",
       "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +172,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar ganhos nominais e reais e levar pagamentos à mesma data.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

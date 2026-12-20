@@ -9,23 +9,135 @@
       "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a14-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o custo confirmado de A.",
+                "hints": [
+                  "Use preço, entrega e cupom verificável da mesma loja.",
+                  "Some produto e entrega sem o cupom. Ignore a promessa da mensagem.",
+                  "Considere o que alguém poderia fazer ao receber o código de acesso."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "depois": "Como verificar a oferta com segurança?",
+                  "titulo": "Oferta com condição",
+                  "consulta": "A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Frete", "Mensagem", "Cupom oficial", "Total B", "Preço A"],
+                    "valores": [2400, -4000, -3000, 24900, 25000]
+                  },
+                  "respostas": [
+                    "Enviar o código só uma vez.",
+                    "Consultar o canal oficial sem compartilhar códigos.",
+                    "Abrir o link urgente da mensagem."
+                  ],
+                  "leituras": [
+                    "A cobra R$ 250 mais frete de R$ 24 e dá cupom oficial de R$ 30. B cobra R$ 249 com entrega. Uma mensagem promete mais R$ 40 em troca de código de acesso. Valor inicial, 0 reais. Frete, mais 24 reais. Mensagem, menos 40 reais. Cupom oficial, menos 30 reais. Total B, mais 249 reais. Preço A, mais 250 reais.",
+                    "Opção 1. Enviar o código só uma vez. Opção 2. Consultar o canal oficial sem compartilhar códigos. Opção 3. Abrir o link urgente da mensagem."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual total confirmado é menor?",
+                    "opcoes": ["Loja B", "Loja A", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o cupom oficial expirar e os preços não mudarem?",
+                    "opcoes": ["A economiza R$ 15", "B economiza R$ 5", "B economiza R$ 25"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "inicio": [[0, 2, 4]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Some produto e entrega sem o cupom. Ignore a promessa da mensagem.",
+                  "ajuste": "Confira o quadro. Use preço, entrega e cupom verificável da mesma loja.",
+                  "tente": "Considere o que alguém poderia fazer ao receber o código de acesso.",
+                  "explanation": "Com o cupom, A custa R$ 244. Sem ele, sobe para R$ 274. B permanece em R$ 249. Um código de acesso não deve ser compartilhado para obter desconto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o cálculo na unidade pedida.",
+                "hints": [
+                  "Divida o acréscimo pelo valor recebido no início.",
+                  "Distribua a taxa total igualmente pelos quatro meses no regime indicado.",
+                  "Parta da taxa mensal e reconstrua o pagamento ao fim dos quatro meses."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "depois": "Como verificar o resultado sem repetir a divisão?",
+                  "titulo": "Qual taxa foi pedida?",
+                  "consulta": "Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 750", "3%", "12%", "R$ 90"],
+                    "alvos": ["Juros em reais", "Base", "Taxa total"]
+                  },
+                  "respostas": [
+                    "Dividir R$ 90 por R$ 840.",
+                    "Somar quatro vezes 3% de R$ 750 ao principal.",
+                    "Aplicar 12% em cada mês."
+                  ],
+                  "leituras": [
+                    "Empréstimo de R$ 750 por quatro meses. Pagamento único de R$ 840 ao final. Juros simples, sem outras cobranças. A questão pede a taxa total. Destinos. Juros em reais, Base, Taxa total. Peças. R$ 750, 3%, 12%, R$ 90.",
+                    "Opção 1. Dividir R$ 90 por R$ 840. Opção 2. Somar quatro vezes 3% de R$ 750 ao principal. Opção 3. Aplicar 12% em cada mês."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual taxa corresponde aos quatro meses?",
+                    "opcoes": ["3%", "12%", "10,71%"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a questão pedir a taxa mensal simples?",
+                    "opcoes": ["3%", "12%", "4%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Distribua a taxa total igualmente pelos quatro meses no regime indicado.",
+                  "ajuste": "Confira o quadro. Divida o acréscimo pelo valor recebido no início.",
+                  "tente": "Parta da taxa mensal e reconstrua o pagamento ao fim dos quatro meses.",
+                  "explanation": "R$ 90 equivalem a 12% do capital. A 3% simples por mês, cada mês acrescenta R$ 22,50 e os quatro levam a R$ 840. Em juros compostos a relação seria outra."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +147,7 @@
       "title": "Ofertas, pressão e proteção dos dados",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +161,7 @@
       "title": "Como pensar e conferir suas respostas",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +169,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Testar uma oferta com dados verificáveis e conferir a unidade pedida na questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
