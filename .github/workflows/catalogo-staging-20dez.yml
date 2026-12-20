@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'adbfc5c049b5263a41b6edf560c93e6d1217f8a0'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '84e306b023f62c0bcb3d2fcbd6f1bd22fbb20352'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: retirar245
+      - name: previaEncerramento
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -70,68 +70,58 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
            return remote(cmd)
           }
-          const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return retire(p,call)')+'\n'+retire.toString()
-          async function retire(p,call){
-           const {sets,apply}=p.payload
-           const sql=new Bun.SQL(process.env.DATABASE_URL)
-           const checks=[],targets=[]
-           const actual=slug=>sql.begin('read only',tx=>tx`select a.id as activity,r.id as rid,l.id as library,l.state,m.source_namespace as ns,m.source_key as key,m.content_version as v,r.title,d.content_sha256=m.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as same
-                from members.activity_libraries l join members.activities a on a.library_id=l.id
-                join members.activity_revisions r on r.id=a.current_revision_id and r.activity_id=a.id
-                left join members.activity_revision_withdrawals w on w.revision_id=r.id
-                left join members.activity_manifest_activities m on m.activity_id=a.id and m.library_id=l.id
-                left join members.activity_drafts d on d.activity_id=a.id
-                where w.revision_id is null and l.slug=${slug} order by m.source_key`)
+          function storage(cmd,input){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
            try{
-           for(const {slug,old,keep} of sets){
-           const rows=await actual(slug)
-           const matches=(entry,row)=>entry.key===row.key&&entry.ns===row.ns&&entry.v===row.v&&entry.title===row.title&&row.state==='published'&&row.same&&row.synced
-           const list=rows.filter(r=>old.some(o=>matches(o,r)))
-           const protectedRows=rows.filter(r=>keep.some(o=>matches(o,r)))
-           const link=await sql.begin('read only',tx=>tx`select count(*)::int n from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id where i.library_id=${rows[0].library} and t.status='published' and t.archived_at is null`)
-           const ok=link[0].n>0&&list.length===old.length&&protectedRows.length===keep.length&&rows.length===list.length+protectedRows.length&&new Set(rows.map(r=>r.key)).size===rows.length&&new Set(rows.map(r=>r.rid)).size===rows.length
-           checks.push({slug,ok,total:rows.length,protect:protectedRows.length,eligible:list.length,expected:old.length,versions:rows.filter(r=>old.some(x=>x.key===r.key&&x.v!==r.v)).length,different:rows.filter(r=>old.some(x=>x.key===r.key&&x.title!==r.title)).length,linked:link[0].n})
-           targets.push({slug,list,protectedRows})
-           }
-           if(!apply||checks.some(x=>!x.ok))return checks
-           if(targets.flatMap(x=>x.list).length!==245||targets.flatMap(x=>x.protectedRows).length!==63)throw Error('quantidades')
-           for(const [i,{slug,list,protectedRows}] of targets.entries()){
-           const report=checks[i]
-           report.retired=0
-           for(const row of list){
-           const result=await call('/activity-revisions/'+row.rid+'/withdraw','POST',{requestId:crypto.randomUUID(),revisionId:row.rid,expectedCurrentRevisionId:row.rid,reason:'retired',impact:'Acervo antigo substituído por jogos já conferidos e publicados em staging. Preservar as tentativas em andamento e o histórico.',replacementRevisionId:null})
-           if(result.current||result.id!==row.rid||result.libraryId!==row.library||result.activityId!==row.activity||result.withdrawal?.reason!=='retired'||result.withdrawal.blocksExecution!==false||result.withdrawal.withdrawnBy!==p.actorId)throw Error('recibo')
-           report.retired++
-           }
-           const after=await actual(slug)
-           const live=await call('/activity-libraries/'+protectedRows[0].library)
-           report.remaining=after.length
-           if(after.length!==protectedRows.length||!after.every(x=>protectedRows.some(y=>y.rid===x.rid&&y.key===x.key)&&x.synced&&x.same)||live.slug!==slug||live.state!=='published'||live.publishedActivityCount!==after.length)throw Error('conferencia')
-           }
-           return checks
-           }finally{await sql.close()}
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','e00eca0b-5323-4424-9b58-fdb073cfce82','-i',ssh.identity,'--','node','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){output=String(e.stdout??'')}
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
           }
-          const sets=[]
-          function library(slug,files,counts){
-           const groups=files.map((file,i)=>{
-           const doc=read(file)
-           if(doc.library.slug!==slug||doc.activities.length!==counts[i])throw Error('manifesto')
-           return doc.activities.map(x=>({key:x.key,ns:x.sourceNamespace,v:x.contentVersion,title:x.content.title}))
-           })
-           const keep=groups.pop(),old=groups.flat()
-           if(new Set([...keep,...old].map(x=>x.key)).size!==keep.length+old.length)throw Error('sobreposicao')
-           sets.push({slug,old,keep})
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+          const slug='transformando-o-vilao-em-aliado'
+          const folder=dir+'pais/'+slug+'/'
+          const docs=[1,6,7].map(i=>read(folder+slug+'-aula-'+i+'.manifesto.json'))
+          const source=original.replace('return perform(p, call)','return closing(p,call)')+'\n'+closing.toString()
+          async function closing(p,call){
+           const {slug,docs,mode,key,bytes,media,versions}=p.payload
+           const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+           const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+           if(slug!=='transformando-o-vilao-em-aliado'||found.length!==1)throw Error('escopo')
+           const c=await call('/courses/'+found[0].id)
+           if(c.status!=='published'||c.learner!=='parents'||c.audience!=='kids')throw Error('curso')
+           const lessons=c.modules.flatMap(m=>m.lessons)
+           const results=[]
+           for(const doc of docs){
+           let phase='leitura'
+           const l=lessons.find(l=>l.slug===doc.lessonSlug)
+           const num=Number(l.slug.split('-').at(-1))
+           try{
+           if(!l.isPublished||![1,6,7].includes(num)||doc.courseSlug!==slug)throw Error('aula')
+           const path='/lessons/'+l.id
+           let draft=await call(path+'/draft')
+           const d=draft.document,live=(await call(path+'/draft/published')).document
+           const diff=await call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
+           const current=d.blocks.every(b=>live.blocks.some(x=>x.id===b.id&&x.content.kind===b.content.kind))
+           const preview={num,current,undo:draft.canUndoRestore,attachments:d.attachments.map(a=>[a.sizeBytes,a.url.startsWith('r2priv:')]),plans:d.plannedVideos.map(v=>{const b=d.blocks.find(x=>x.id===v.blockId);return [!!v.videoId,b.content.durationSeconds??0]}),blocks:diff.blocks.map(x=>[x.action,d.blocks.find(b=>b.id===x.id)?.content.kind]),changes:diff.removedSections.length,examples:diff.removedExamples.length,sections:d.sections.map(s=>s.blockIds.length),agree:d.blocks.map(b=>live.blocks.some(x=>x.id===b.id&&same(x.content,b.content))),match:d.attachments.every(a=>live.attachments.some(x=>x.url===a.url&&x.id===a.id))}
+           if(mode==='check'){results.push({...preview,version:draft.revision,videoIds:d.plannedVideos.map(v=>v.videoId)});continue}
+           }catch(e){results.push({num,phase,error:e.message.replace(/[a-f0-9-]{20,}/g,'*').slice(0,135)});break}
+           }
+           return results
           }
-          for(const [level,counts] of Object.entries({basico:[35,35,12,18],intermediario:[35,35,28,18],avancado:[35,14,18]})){
-           const slug='matematica-explorador-'+level
-           library(slug,counts.map((_,i)=>dir+'explorador/matematica-olimpica/bibliotecas/importacao/'+slug+'-0'+(i+1)+'.json'),counts)
-          }
-          const slug='educacao-financeira-faisca-basico'
-          library(slug,['parte-01','jogos-03'].map(s=>dir+'faisca/educacao-financeira/nativo/'+slug+'-'+s+'.biblioteca.json'),[16,9])
-          const result=request(source,async(p,payload)=>run({...p,payload}),{sets,apply:true})
-          for(const row of result)console.log('CATALOGO revisoes '+JSON.stringify(row))
-          if(result.some(x=>!x.ok))process.exitCode=1
+          const runEdition=payload=>request(source,async (p,payload)=>run({...p,payload}),{slug,docs,...payload})
+          const views=runEdition({mode:'check'})
+          for(const {version,videoIds,...preview} of views)console.log('CATALOGO fechamento '+JSON.stringify(preview))
+          if(views.some(x=>x.error)||views.length!==3)throw Error('revisao')
           NODE
