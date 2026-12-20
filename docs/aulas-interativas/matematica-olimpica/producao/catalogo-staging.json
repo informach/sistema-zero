@@ -721,7 +721,8 @@
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.manifesto.json",
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.manifesto.json",
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.manifesto.json",
-            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.manifesto.json"
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao.manifesto.json"
           ]
         }
       ],
@@ -762,7 +763,8 @@
           "summary": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
           "lessons": [
             "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/09-revisar-matematica-tecnologia-e-aparencia.manifesto.json",
-            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/10-planejar-e-conduzir-uma-unidade-completa.manifesto.json"
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/10-planejar-e-conduzir-uma-unidade-completa.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/avaliacao/simulado-final-formacao.manifesto.json"
           ]
         }
       ],

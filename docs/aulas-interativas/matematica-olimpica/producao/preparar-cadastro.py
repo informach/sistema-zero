@@ -22,7 +22,8 @@ def prepare():
     proprias = set()
     for course in read(COMMON / 'catalogo-cursos.json'):
         folder = ROOT / course['pasta']
-        documents = {p.name.replace('.manifesto.json', ''): p for p in folder.rglob('*.manifesto.json')}
+        final = folder / 'avaliacao/simulado-final-formacao.manifesto.json'
+        documents = {p.name.replace('.manifesto.json', ''): p for p in folder.rglob('*.manifesto.json') if p != final}
         modules = []
         current = None
         for line in (folder / 'modulos.md').read_text(encoding='utf-8').splitlines():
@@ -38,6 +39,10 @@ def prepare():
         if sum(len(m['lessons']) for m in modules) != expected or expected != course['aulas']:
             raise ValueError(f"Cobertura de módulos diverge: {course['slug']}")
         mediation = course['band'] in ('pais', 'professores')
+        if mediation:
+            if read(final)['courseSlug'] != course['slug']:
+                raise ValueError(f"Simulado de outra formação: {final}")
+            modules[-1]['lessons'].append(relative(final))
         courses.append({
             'profile': course['band'], 'slug': course['slug'], 'title': course['curso'],
             'folder': course['pasta'], 'audience': 'adult' if course['band'] == 'professores' else 'kids',

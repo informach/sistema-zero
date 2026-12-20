@@ -279,6 +279,13 @@ def courses(catalog):
         for li,l in enumerate(lessons,1):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']
+        if c.get('foundationModule'):
+            final = folder/'nativo/simulado-final-formacao.manifesto.json'
+            avaliacao = read(final)
+            if avaliacao['courseSlug'] != slug:
+                raise ValueError(f'Simulado de outra formação: {final}')
+            native.append(final.relative_to(REPO).as_posix())
+            md += [f"### Aula {len(lessons) + 1}. {avaliacao['title']}", '']
         (folder/'nativo/modulos.md').write_text('\n'.join(md),encoding='utf-8');save(folder/'nativo/blocos.json',[])
         save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
         source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()

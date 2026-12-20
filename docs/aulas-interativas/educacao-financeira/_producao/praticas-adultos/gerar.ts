@@ -87,8 +87,11 @@ for (const curso of catalogo.courses) {
     perfil !== 'realizador-educadores'
   )
     continue
-  assert.equal(curso.lessons.length, perfil === 'realizador' ? 14 : 20)
-  for (const [i, arquivo] of curso.lessons.entries()) {
+  const aulasComVideo = curso.lessons.filter(
+    (arquivo) => !arquivo.endsWith('/simulado-final-formacao.manifesto.json'),
+  )
+  assert.equal(aulasComVideo.length, perfil === 'realizador' ? 14 : 20)
+  for (const [i, arquivo] of aulasComVideo.entries()) {
     const caminho = resolve(raiz, arquivo)
     const aula: unknown = JSON.parse(readFileSync(caminho, 'utf8'))
     assert(isLearningManifest(aula), arquivo)
@@ -165,5 +168,5 @@ for (const curso of catalogo.courses) {
     const pasta = curso.folder.replace(/\/nativo$/, '/roteiros')
     roteiro(resolve(raiz, pasta, clipe.partKey.replace(/-p01$/, '.roteiro.md')), casos, comum)
   }
-  console.log(`${perfil}: ${curso.lessons.length} aulas, ${curso.lessons.length * 2} práticas`)
+  console.log(`${perfil}: ${aulasComVideo.length} aulas, ${aulasComVideo.length * 2} práticas`)
 }
