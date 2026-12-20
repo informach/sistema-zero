@@ -1,15 +1,12 @@
 'use client'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { FamilyTrialState as Trial } from '@sistemazero/core/family-commerce'
 import { Compass, Gift } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { diaDaSemana, roteiroDaSemana } from '@/lib/semana-em-familia'
 
-type Trial =
-  | { state: 'hidden' | 'expired' }
-  | { state: 'available'; invite: boolean }
-  | { state: 'active'; startedAt: string; endsAt: string }
 async function requestTrial(action?: 'show' | 'activate'): Promise<Trial> {
   const response = await fetch('/api/familia/experimentar', {
     cache: 'no-store',

@@ -270,7 +270,7 @@ describe('rota e peças da página', () => {
 
   test('a página e o Termo estão no sitemap', async () => {
     const config = await Bun.file(new URL('../../astro.config.mjs', import.meta.url)).text()
-    expect(config).toContain('`${site}/kids/vilao-em-aliado`')
-    expect(config).toContain('`${site}/kids/vilao-em-aliado/termos`')
+    expect(config).toMatch(/\$\{site\}\/kids\/vilao-em-aliado`/)
+    expect(config).toMatch(/\$\{site\}\/kids\/vilao-em-aliado\/termos`/)
   })
 })

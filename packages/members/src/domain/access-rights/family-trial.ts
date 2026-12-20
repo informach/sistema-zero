@@ -1,6 +1,12 @@
 import { benefitDelivery } from '@sistemazero/core/commerce/family-order'
+import type { FamilyTrialAction, FamilyTrialState } from '@sistemazero/core/family-commerce'
 import type { AccessSourceCommand } from './source-command'
 import { stableAccessId } from './stable-id'
+
+export type FamilyTrialService = (
+  actor: { userId: string; sessionId: string },
+  action: FamilyTrialAction,
+) => Promise<FamilyTrialState>
 
 export const TRIAL_POLICY = 'family-kids-trial-v1'
 export const TRIAL_MS = 7 * 86400000

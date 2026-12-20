@@ -24,11 +24,11 @@ const gateway = createServer((req, res) => {
   for (const course of PARENT_SCHOOL) {
     if (course.slug === slug || 'path' in course) continue
     if (path === `/catalog/products/by-sku/${course.slug}`)
-      return send(200, { primaryOfferSlug: course.slug + '-avulso' })
+      return send(200, { primaryOfferSlug: `${course.slug}-avulso` })
     if (path === `/catalog/offers/${course.slug}-avulso`)
       return send(200, {
         id: offerId,
-        slug: course.slug + '-avulso',
+        slug: `${course.slug}-avulso`,
         name: course.title,
         isAvailable: true,
         priceCents: course.price * 100,

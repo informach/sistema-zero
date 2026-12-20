@@ -24,6 +24,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
         checkedAt: new Date(now).toISOString(),
         validUntil: new Date(now + 1200).toISOString(),
       })
+      let selected = profileIds.slice(0, 1)
       const trial = createFamilyTrial(
         db,
         {
@@ -36,7 +37,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
             op: 'selection_scope',
             ...proof(),
             familyId,
-            profileIds,
+            profileIds: selected,
             allowed: true,
           }),
         },
@@ -51,6 +52,8 @@ test.skipIf(!accessRightsDatabaseUrl)(
         },
         () => new Date(now),
       )
+      expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
+      selected = profileIds
       expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: true })
       const shown = await Promise.all([trial(actor, 'show'), trial(actor, 'show')])
       expect(shown.filter((s) => 'invite' in s && s.invite)).toHaveLength(1)

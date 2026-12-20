@@ -38,13 +38,24 @@ export const learningIndicatorsSchema = z
       .strict()
       .optional(),
     scope: z.enum(['tudo', 'meus_cursos']).default('tudo'),
+    /** Famílias com sete dias completos. O total e cada complemento respeitam o piso. */
+    familyTrial: z
+      .object({ activated: count, used: count, subscribed: count })
+      .strict()
+      .refine(({ activated, used, subscribed }) => {
+        if (activated === null) return used === null && subscribed === null
+        if (indicatorCount(activated) === null) return false
+        return [used, subscribed].every(
+          (value) => value === null || indicatorActivation(activated, value).activated === value,
+        )
+      }, 'Os indicadores da semana não podem revelar grupos pequenos.')
+      .optional(),
     /**
      * Adultos cujo primeiro acesso a um curso da Família começou no período (e já teve os 7 dias
      * para começar) e que abriram ou concluíram uma aula de curso da Família em até 7 dias. O uso
      * só da criança não conta. Numerador e taxa só aparecem quando não recompõem um grupo
      * positivo de menos de dez pessoas, inclusive pelo complemento.
      */
-    familyTrial: z.object({ activated: count, used: count, subscribed: count }).strict().optional(),
     parentActivation: z
       .object({ newParents: count, activated: count, rate })
       .strict()
@@ -117,6 +128,7 @@ export const learningIndicatorsSchema = z
     ),
   })
   .strict()
+  .refine((data) => data.scope === 'tudo' || !data.familyTrial, 'Indicador exclusivo da equipe.')
 export type LearningIndicators = z.infer<typeof learningIndicatorsSchema>
 
 /** Até quantas contas de teste a leitura deixa de fora (a lista vem do Payments pelo BFF). */

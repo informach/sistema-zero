@@ -76,6 +76,7 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import type { FamilyTrialService } from '../../../domain/access-rights/family-trial'
 import { CourseMovedError } from '../../../domain/course/course.errors'
 import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -197,9 +198,7 @@ export interface MembersRoutesDeps {
     | 'showcase'
     | 'lessonRuntime'
   >
-  familyTrial?: ReturnType<
-    typeof import('../../../infrastructure/persistence/drizzle/family-trial').createFamilyTrial
-  >
+  familyTrial?: FamilyTrialService
   courseExecution: {
     parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
     collection: Pick<LearningCourseExecution['collection'], 'list'>

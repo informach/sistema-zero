@@ -1,6 +1,10 @@
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import { eq, sql } from 'drizzle-orm'
-import { TRIAL_MS, trialLicense } from '../../../domain/access-rights/family-trial'
+import {
+  type FamilyTrialService,
+  TRIAL_MS,
+  trialLicense,
+} from '../../../domain/access-rights/family-trial'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
@@ -14,14 +18,13 @@ import { readActiveEntitlements } from './entitlement.repository'
 import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
 import { familyTrials } from './schema'
 
-export type TrialAction = 'read' | 'show' | 'activate'
 export function createFamilyTrial(
   db: Database,
   authority: FamilyCommerceAuthorityReader | undefined,
   regular: OwnRegularSessionAuthority,
   clock: () => Date,
-) {
-  return async (actor: { userId: string; sessionId: string }, action: TrialAction) => {
+): FamilyTrialService {
+  return async (actor, action) => {
     const hidden = { state: 'hidden' as const }
     if (!authority) return hidden
     const start = clock()
@@ -42,7 +45,9 @@ export function createFamilyTrial(
     if (
       !selection.allowed ||
       selection.familyId !== familyId ||
-      selection.accountId !== actor.userId
+      selection.accountId !== actor.userId ||
+      selection.profileIds.length !== profileIds.length ||
+      !profileIds.every((id) => selection.profileIds.includes(id))
     )
       return hidden
     const current = () => {
@@ -61,7 +66,7 @@ export function createFamilyTrial(
       await tx.execute(sql`set local lock_timeout='1500ms'`)
       if (action !== 'read')
         await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${'trial:' + familyId},0))`,
+          sql`select pg_advisory_xact_lock(hashtextextended(${`trial:${familyId}`},0))`,
         )
       const [prior] = await tx
         .select()
@@ -78,10 +83,10 @@ export function createFamilyTrial(
       }
       const now = current()
       if (prior?.endsAt)
-        return prior.endsAt > now
+        return prior.startedAt && prior.endsAt > now
           ? {
               state: 'active' as const,
-              startedAt: prior.startedAt?.toISOString(),
+              startedAt: prior.startedAt.toISOString(),
               endsAt: prior.endsAt.toISOString(),
             }
           : { state: 'expired' as const }

@@ -39,7 +39,7 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts }) => {
     await page.clock.install()
-    await page.goto(origin + '/?variacao=em-dia')
+    await page.goto(`${origin}/?variacao=em-dia`)
     await page.getByText('Conhecer o presente').waitFor()
     await page.clock.fastForward(13000)
     await page.getByRole('dialog').waitFor()
@@ -57,12 +57,12 @@ await runFamiliaComponentBrowser(
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 800 })
       for (let i = 1; i <= 7; i++) {
-        const day = page.getByRole('button', { name: 'Dia ' + i, exact: true })
+        const day = page.getByRole('button', { name: `Dia ${i}`, exact: true })
         await day.click()
         assert.equal(await day.getAttribute('aria-pressed'), 'true')
         assert.ok(await page.getByRole('dialog').evaluate((e) => e.scrollWidth <= e.clientWidth))
       }
-      await page.screenshot({ path: join(artifacts, 'dia-' + width + '.png') })
+      await page.screenshot({ path: join(artifacts, `dia-${width}.png`) })
     }
     await page.keyboard.press('Escape')
     await page.getByText('Abrir roteiro').click()

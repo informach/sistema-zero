@@ -82,6 +82,44 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
     await current()
       .sql`truncate catalog.family_catalog_preparations,catalog.products,catalog.offers,catalog.family_price_revisions,catalog.family_price_heads,catalog.family_price_publications,catalog.family_pricing_quotes,catalog.family_price_approvals cascade`
   })
+  test('Escola de Pais atualiza a oferta principal do Vilão sem duplicar ou alterar a cortesia', async () => {
+    const { sql: query } = current()
+    const migration = await Bun.file(
+      path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations/0020_parent_school.sql',
+      ),
+    ).text()
+    await query.unsafe(migration)
+    const [item] =
+      await query`select id, primary_offer_id from catalog.products where sku='transformando-o-vilao-em-aliado'`
+    if (!item) throw new Error('Produto ausente')
+    await query`update catalog.offers set slug='vilao-venda',status='active',price_cents=2700,access_mode='fixed',access_duration_value=6,access_duration_unit='months' where id=${item.primary_offer_id}`
+    await query`insert into catalog.offers(id, product_id,code,slug,name,price_cents,access_mode,access_duration_value,access_duration_unit,created_at,updated_at)
+       values(gen_random_uuid(),${item.id},'cortesia','vilao-cortesia','Cortesia',0,'fixed',7,'days',now(),now())`
+    await query.unsafe(migration)
+    const rows =
+      await query`select o.id,o.slug,o.status,o.price_cents,o.access_mode,o.access_duration_value,o.access_duration_unit,p.primary_offer_id from catalog.offers o join catalog.products p on p.id=o.product_id where p.sku='transformando-o-vilao-em-aliado' order by o.slug`
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toMatchObject({
+      slug: 'vilao-cortesia',
+      price_cents: 0,
+      access_mode: 'fixed',
+      access_duration_value: 7,
+      access_duration_unit: 'days',
+    })
+    expect(rows[1]).toMatchObject({
+      id: item.primary_offer_id,
+      primary_offer_id: item.primary_offer_id,
+      slug: 'vilao-venda',
+      status: 'active',
+      price_cents: 4700,
+      access_mode: 'lifetime',
+      access_duration_unit: null,
+      access_duration_value: null,
+    })
+  })
+
   test('estado administrativo sinaliza a próxima página em vez de ocultar a oferta101', async () => {
     const productId = randomUUID()
     await current()
