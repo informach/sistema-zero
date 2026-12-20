@@ -45,3 +45,34 @@ As [oito aulas de Tecnologia](https://github.com/informach/sistema-zero/actions/
 Ao testar o avanço, assistir até o fim e repetir com uma lacuna superior a 10%. O [ajuste do player](https://github.com/informach/sistema-zero/pull/570) trata a diferença entre a duração de 2 segundos e o último intervalo de 2,005333 segundos informado pelo Vimeo. A cobertura mínima continua em 90%.
 
 A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/50610119562) acrescentou uma biblioteca com seis missões e uma trilha publicada do Explorador. O total esperado passou a 3.634 itens em 97 bibliotecas. Os testes locais percorreram as 18 rodadas em 320, 360, 768 e 1.366 pixels, com salvamento simulado. A conferência de respostas e retomada usa o avaliador do produto. Falta validar no navegador com uma conta dessa faixa.
+
+## Novas verificações de 20/12
+
+### Biblioteca e acesso
+
+- A [retirada das versões anteriores](https://github.com/informach/sistema-zero/actions/runs/50612109598) atingiu as 229 revisões de Matemática e as 16 de Educação financeira registradas no diagnóstico inicial. A conferência manteve os 54 jogos do Explorador e os nove da Faísca nos grupos revisados.
+- A [Vila dos Comandos](https://github.com/informach/sistema-zero/actions/runs/50610119562) acrescentou seis jogos com 18 rodadas no Básico de Computação do Explorador. A soma de itens esperados nas três áreas passou de 3.628 para 3.634.
+- A presença de Educação financeira na trilha da Faísca também foi confirmada com um perfil sem cobertura do curso. Nesse caso, a página de conteúdo permaneceu bloqueada. Para testar a aula completa é preciso repetir com uma licença válida para aquele perfil.
+
+### Educação financeira
+
+A [revisão dos simulados](https://github.com/informach/sistema-zero/pull/587) manteve 15 questões e 54 pontos para Explorador e Construtor e 20 questões e 74 pontos para cada faixa seguinte. Os 110 itens passaram de 74 para 110 conjuntos distintos de alternativas, independentemente da ordem das letras. O gerador confere duplicações antes de produzir as folhas, os comentários e os roteiros de voz. A [reprodução](../aulas-interativas/educacao-financeira/_producao/REPRODUCAO.md) inclui a avaliação mediada da Faísca, sem nota.
+
+As 26 aulas de Explorador e Construtor passaram pelo teste local de interação por toque. A medição em Chromium conferiu 52 quadros iniciais e as 26 segundas etapas do Construtor com larguras de 320, 360, 768 e 1.366 pixels. Os quadros isolados não apresentaram rolagem horizontal nem cortes nas medidas dos botões e valores. Ainda é preciso observar o uso com estudantes das faixas de destino.
+
+### Escola de Pais e comunicação
+
+O [encerramento de Transformando o vilão em aliado](https://github.com/informach/sistema-zero/actions/runs/50612959089) foi atualizado em staging. A rota pública `/kids/vilao-em-aliado` abriu a venda avulsa e `/i/vilao-em-aliado` levou à cortesia. Para testar o cadeado do curso, compare a oferta publicada vinculada e o caso sem oferta própria. Confira a matrícula antes de iniciar a aula. O teste da primeira aula do adulto cobriu entradas simultâneas e preservou históricos antigos sem origem confirmada.
+
+A [releitura da ajuda](https://github.com/informach/sistema-zero/actions/runs/50612627972) conferiu as duas revisões da Escola de Pais. Antes de validar a entrega de mensagens, use uma caixa de homologação. Não houve disparo durante esta verificação.
+
+### Carregamento após o PR 583
+
+A conferência autenticada em duas larguras incluiu 82 leituras do Família e 50 do Kids, excluída a rota reservada à equipe. As medições abaixo registram o evento de carregamento da página em oito navegações por combinação. Esse evento pode anteceder a disponibilidade de todas as ferramentas.
+
+| Aplicativo | Tela | Mediana | Máximo |
+| --- | --- | ---: | ---: |
+| Kids | Quarto | 962 ms | 1.113 ms |
+| Kids | Estúdio | 1.034 ms | 1.346 ms |
+| Família | Quarto | 793 ms | 2.543 ms |
+| Família | Estúdio | 610 ms | 1.232 ms |
