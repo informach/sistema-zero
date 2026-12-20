@@ -315,7 +315,7 @@ function CenaDupla({
               'Livro • O coelho tem pelos.'
             ) : (
               <>
-                <span>Palpite da IA • Penas</span>
+                <span>Palpite da máquina • Penas</span>
                 {depois && <b>Livro • O corpo do coelho é coberto de pelos.</b>}
               </>
             )}

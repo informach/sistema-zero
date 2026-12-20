@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { createFaiscaGameState } from '../src/activity-games'
+import { BNCC_CATALOG_ROWS } from '../src/bncc/catalog.generated'
 import { isInteractiveBlock, isLearningManifest, publicInteractiveBlock } from '../src/learning'
 import {
   evaluateLearningNoServidor,
@@ -90,3 +91,17 @@ for (const [i, par] of planos.entries()) {
     },
   )
 }
+
+test('A Faísca articula os objetivos da Educação Infantil e as habilidades do 1º ano em cada roteiro', () => {
+  const ler = (nome: string) => readFileSync(pasta + '../roteiros/' + nome + '.md', 'utf8')
+  const linhas = [...ler('BNCC').matchAll(/^## ((?:EI03|EF01)CO\d+) · Aulas? (.+)$/gm)]
+  const catalogo = BNCC_CATALOG_ROWS.map(([c]) => c).filter((c) => /^(EI03|EF01)CO/.test(c))
+  expect(linhas.map((m) => m[1]).sort()).toEqual(catalogo.sort())
+  for (const [, codigo, ids] of linhas) {
+    for (const i of ids!.split(' e ')) {
+      expect(curso.lessonFiles).toContain('aula-' + i + '.manifesto.json')
+      expect(ler('aula-' + i)).toContain(codigo!)
+    }
+  }
+  expect(ler('aula-4')).toContain('algoritmo')
+})

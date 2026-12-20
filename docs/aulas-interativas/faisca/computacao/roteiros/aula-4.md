@@ -2,7 +2,7 @@
 
 Criar e testar mais de um caminho para a mesma chegada.
 
-EI03CO03 · EI03CO04 · EI03CO05
+EI03CO03 · EI03CO04 · EI03CO05 · EF01CO03
 
 ## Para onde aponta a seta?
 
@@ -30,4 +30,4 @@ A borboleta está do outro lado do jardim. Olhe bem a ponta das setas. Agora há
 
 ## Para observar
 
-Reproduzam o caminho com passos no chão. Aceite todas as rotas que chegam à flor.
+Reproduzam o caminho com passos no chão. Aceite todas as rotas que chegam à flor. Na ponte para o 1º ano, dê nome ao que a criança fez depois de brincar. Diga “Você criou um algoritmo, uma sequência de passos para chegar à flor. Como fica o algoritmo se a gente trocar as setas?”. Peça que reorganize os cartões, antecipe o voo e teste. Na aula 5, retomem a palavra ao corrigir o caminho com a pedra. A criança pode responder apontando.
