@@ -1,6 +1,6 @@
 # Compromissos e preços
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Uma parcela faz parte de um compromisso
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Um produto custa R$ 540 à vista ou R$ 90 de entrada mais seis parcelas de R$ 80. Qual é o total parcelado?
+
+**Apoio.** Coloque a entrada na linha zero e as parcelas nas seis linhas seguintes.
+
+**Só as parcelas.** Quatro parcelas de R$ 70 aparecem em destaque. Somar só essas parcelas produz R$ 280.
+
+**Com entrada.** A entrada de R$ 60 também sai do orçamento. O total do contrato chega a R$ 340.
+
+**Resposta e devolutiva.** R$ 570. A entrada também entra no compromisso: 90 + 6 × 80 = 570.
+
+### Aplique em outro caso
+
+Com R$ 100 compravam-se dez unidades de um item. O preço unitário passa de R$ 10 para R$ 12,50. Quantas unidades completas os mesmos R$ 100 compram?
+
+**Apoio.** Mantenha o valor disponível e altere apenas o preço por unidade.
+
+**Resposta e devolutiva.** 8. R$ 100 divididos por R$ 12,50 compram oito unidades. O poder de compra caiu.

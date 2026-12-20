@@ -1,6 +1,6 @@
 # Lidar com expectativas de resultado / Montar o plano de acompanhamento
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Lidar com expectativas de resultado
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Que evidência deve orientar a revisão? A compreensão observada por tópico e numa situação nova, com o apoio utilizado registrado.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Num simulado houve quatro erros. Três envolviam a base de uma porcentagem. Qual meta de retomada é observável?
+
+**Apoio.** O número de acertos resume o resultado. O padrão dos erros revela um ponto de ensino.
+
+**Resposta e devolutiva.** Identificar a base e explicá-la em dois problemas novos. A meta associa o padrão observado a uma ação verificável.
+
+### Aplique em outro caso
+
+No próximo mês há poucos dias disponíveis. Como combinar um plano de acompanhamento que possa ser ajustado?
+
+**Apoio.** O jovem já disse quais horários funcionam e qual tipo de ajuda prefere.
+
+**Resposta e devolutiva.** Escolher uma prática curta por semana e combinar uma data de revisão do plano. Uma meta pequena com data de revisão permite ajustar a rotina com a participação do jovem.

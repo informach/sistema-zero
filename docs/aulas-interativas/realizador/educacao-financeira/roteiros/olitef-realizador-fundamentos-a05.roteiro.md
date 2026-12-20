@@ -1,6 +1,6 @@
 # O tempo e os juros
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. O valor inicial como referência
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Confira o que muda em cada período. Com os mesmos 1500 reais e dez por cento por período, o primeiro saldo é 1650. O segundo é 1815. O acréscimo do segundo período é 165. Para explicar a diferença, apontamos o saldo que serviu de base em cada linha, em vez de apenas repetir o nome do regime.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Em um exemplo com juros simples de 3% ao mês sobre R$ 500 por dois meses, qual é o total?
+
+**Apoio.** Calcule a parcela mensal uma vez. O principal segue igual nas duas linhas.
+
+**Juros simples.** Com R$ 200 e 10% por período, cada período acrescenta R$ 20. Dois períodos resultam em R$ 240.
+
+**Juros compostos.** O primeiro período leva o saldo a R$ 220. O segundo acrescenta R$ 22 e o saldo chega a R$ 242.
+
+**Resposta e devolutiva.** R$ 530. A parcela mensal é R$ 15. Em dois meses são R$ 30 de juros.
+
+### Aplique em outro caso
+
+Agora os juros são compostos, nas mesmas condições e sem outras cobranças. Quanto se acumula em dois meses?
+
+**Apoio.** Atualize o saldo após o primeiro mês e use o novo saldo no segundo.
+
+**Resposta e devolutiva.** R$ 530,45. O saldo passa a R$ 515 e depois a R$ 530,45. O segundo juro é de R$ 15,45.

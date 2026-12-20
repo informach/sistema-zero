@@ -1,6 +1,6 @@
 # Resultados e datas
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Ganhar reais e ganhar poder de compra
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Coloque os valores na linha do tempo. Compare cem reais hoje com cento e vinte e um daqui a dois períodos sob taxa hipotética de dez por cento. Ao multiplicar cem por um vírgula dez duas vezes, chegamos a cento e vinte e um. A equivalência vale nesse modelo, que desconsidera custos e risco e supõe a alternativa disponível.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma aplicação sobe de R$ 100 para R$ 105 no ano. A cesta que custava R$ 100 passa a R$ 108. O que ocorreu?
+
+**Apoio.** Compare o valor acumulado com o preço atualizado da mesma cesta.
+
+**Cesta a R$ 208.** Se o saldo de R$ 200 sobe para R$ 210, o dinheiro acumulado cobre a cesta.
+
+**Cesta a R$ 214.** Com o mesmo saldo acumulado de R$ 210, agora faltam R$ 4 para a cesta.
+
+**Resposta e devolutiva.** Houve ganho em reais e perda de poder de compra. O saldo nominal cresceu R$ 5, mas não acompanha o preço da mesma cesta.
+
+### Aplique em outro caso
+
+Num exemplo em que R$ 100 disponíveis hoje acumulam 10% líquidos até o ano que vem, qual oferta para o ano que vem equivale a esses R$ 100 hoje?
+
+**Apoio.** Leve as duas ofertas à mesma data usando a taxa do enunciado.
+
+**Resposta e devolutiva.** R$ 110 daqui a um ano. Na taxa assumida, 100 passa a 110 em um ano. A equivalência depende da taxa e da data.

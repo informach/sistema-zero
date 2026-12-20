@@ -17,7 +17,11 @@ import {
   materializeActivityManifestContent,
 } from '../../../../packages/core/src/activity-manifests'
 import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../../packages/core/src/age-bands'
-import { isLearningManifest } from '../../../../packages/core/src/learning'
+import {
+  evaluateLearning,
+  isLearningManifest,
+  publicInteractiveBlock,
+} from '../../../../packages/core/src/learning'
 import { isFaiscaGameActivityCompleta } from '../../../../packages/core/src/learning/faisca-game-server'
 import { lerSimulado } from '../../../../packages/member-shell/src/components/activity-library/explorador-simulado/modelo'
 
@@ -438,6 +442,7 @@ for (const library of catalog.libraries) {
   }
   assert.equal(activities - previous, library.activities, library.slug)
 }
+let praticasAdultos = 0
 for (const course of catalog.courses) {
   for (const path of course.lessons) {
     const aula = json(path)
@@ -471,15 +476,53 @@ for (const course of catalog.courses) {
         path,
       )
     }
+    if (
+      [
+        'educacao-financeira-realizador',
+        'educacao-financeira-realizador-responsaveis',
+        'educacao-financeira-realizador-educadores',
+      ].includes(aula.courseSlug)
+    ) {
+      const pratica = aula.sections.at(-1)
+      const chaves = ['faca-voce-explorar', 'faca-voce-aplicar']
+      assert.equal(pratica?.key, 'faca-voce', path)
+      assert.equal(pratica.intent, 'application', path)
+      assert.deepEqual(pratica.blockKeys, chaves, path)
+      assert.deepEqual(pratica.completion?.blockIds, chaves, path)
+      for (const chave of chaves) {
+        const item = aula.blocks.find((b) => b.key === chave)
+        assert(item && 'content' in item && item.content.kind === 'interactive', path)
+        const bloco = item.content
+        assert(bloco.required && bloco.checkpoint && bloco.activity.type === 'html', path)
+        const { correctChoiceId, choices, explanation } = bloco.checkpoint
+        const incorreta = choices.find((opcao) => opcao.id !== correctChoiceId)
+        assert(incorreta, path)
+        assert(!evaluateLearning(bloco, { checkpoint: correctChoiceId }).passed, path)
+        assert(
+          !evaluateLearning(bloco, { checkpoint: incorreta.id, participated: true }).passed,
+          path,
+        )
+        const resultado = evaluateLearning(bloco, {
+          checkpoint: correctChoiceId,
+          participated: true,
+        })
+        assert(resultado.passed && resultado.verifiedBy === 'server', path)
+        assert(!('correctChoiceId' in (publicInteractiveBlock(bloco).checkpoint ?? {})), path)
+        assert(!bloco.activity.html.includes(explanation), path)
+        praticasAdultos++
+      }
+    }
     lessons++
   }
 }
 assert.equal(catalog.courses.length, 9)
 assert.equal(lessons, 127)
+assert.equal(praticasAdultos, 108)
 assert.equal(catalog.tracks.length, 9)
 const report = {
   courses: 9,
   lessonPlacements: lessons,
+  adultLessonPractices: praticasAdultos,
   libraries: catalog.libraries.length,
   manifests,
   activities,

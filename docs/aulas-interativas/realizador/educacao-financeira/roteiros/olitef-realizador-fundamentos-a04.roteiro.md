@@ -1,6 +1,6 @@
 # Partes e mudanças de preço
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Uma parte de qual total?
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Compare as duas etiquetas. O preço de 240 reais cai pela metade. O desconto é 120 e o preço final também é 120. Agora compare com retirar apenas dez por cento: o desconto seria 24, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma loja informa que R$ 45 correspondem a 15% do preço original. Qual era o preço original?
+
+**Apoio.** Se 15 partes de 100 valem R$ 45, encontre primeiro o valor de uma parte.
+
+**Base de R$ 120.** 10% valem R$ 12.
+
+**Base de R$ 240.** 10% valem R$ 24. O percentual é o mesmo, mas o desconto em reais dobra.
+
+**Resposta e devolutiva.** R$ 300. Cada 1% vale R$ 3. O preço original corresponde a 100 dessas partes.
+
+### Aplique em outro caso
+
+Um preço de R$ 250 cai 20% e depois sobe 20%. Qual é o preço final?
+
+**Apoio.** Monte duas etiquetas sucessivas. A segunda mudança usa a etiqueta já alterada.
+
+**Resposta e devolutiva.** R$ 240. A queda leva o preço a R$ 200. O aumento de 20% sobre R$ 200 acrescenta R$ 40.

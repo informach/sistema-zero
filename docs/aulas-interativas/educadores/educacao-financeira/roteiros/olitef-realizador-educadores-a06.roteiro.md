@@ -1,6 +1,6 @@
 # Trabalhar com famílias e com EJA / Revisar o curso e produzir um plano de ensino
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Trabalhar com famílias e com EJA
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Quais evidências faltam depois da revisão editorial dos arquivos? Gravação e escuta, revisão da edição, uso com estudantes e análise da compreensão; revisão editorial não substitui essas etapas.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Ao planejar uma aula de EJA sobre orçamento, como incluir experiências sem exigir exposição?
+
+**Apoio.** A turma traz repertórios variados, e valores pessoais podem ser informações sensíveis.
+
+**Resposta e devolutiva.** Oferecer um orçamento fictício e convidar relatos voluntários sem valores pessoais. Uma situação comum permite comparar estratégias e acolher repertórios com privacidade.
+
+### Aplique em outro caso
+
+Um plano de curso prevê comparar duas ofertas de crédito. Qual evidência final permite revisar o ensino?
+
+**Apoio.** Na unidade, a turma já comparou dois exemplos com entrada e parcelas. O próximo caso pode variar prazo e tarifa.
+
+**Resposta e devolutiva.** Pedir que justifiquem a decisão em um novo caso com prazos e tarifas diferentes. Um caso novo mostra se os estudantes conseguem reconstruir a comparação a partir dos próprios dados.

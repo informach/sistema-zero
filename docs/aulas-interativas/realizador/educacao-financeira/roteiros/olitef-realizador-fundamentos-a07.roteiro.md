@@ -1,6 +1,6 @@
 # Entender a economia
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. A taxa de referência e o Copom
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+O Copom eleva a meta da Selic. Qual afirmação está de acordo com o papel dessa taxa?
+
+**Apoio.** Separe a referência da política monetária dos contratos de crédito oferecidos a clientes.
+
+**Taxa de referência varia.** A meta da Selic sobe. Isso muda a referência da política monetária.
+
+**Contrato em curso.** Um contrato prefixado não troca de taxa só porque a referência mudou. Consulte o contrato para verificar sua regra.
+
+**Resposta e devolutiva.** É uma referência, e o efeito sobre o crédito depende do contrato e de outros fatores. A meta orienta a política monetária e influencia taxas. Cada contrato tem suas condições.
+
+### Aplique em outro caso
+
+O PIB real cresceu, mas o desemprego aumentou em uma região no mesmo período. Há contradição?
+
+**Apoio.** O PIB resume produção de um território. O indicador de trabalho é regional.
+
+**Resposta e devolutiva.** As duas medidas podem variar em sentidos diferentes. A produção total e a situação de trabalho de uma região medem aspectos diferentes.

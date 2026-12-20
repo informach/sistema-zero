@@ -1,6 +1,6 @@
 # Acompanhar sem tomar a decisão / Conhecer a faixa e observar a pessoa
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Acompanhar sem tomar a decisão
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Uma idade maior permite retirar automaticamente os apoios visuais? Não. A retirada depende de compreensão observada em outra situação, não só da idade.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+O jovem quer comprar um ingresso, mas também precisa recarregar o transporte. Qual frase ajuda a decidir?
+
+**Apoio.** Ele já consegue ler os dois preços e explicar o que é mais urgente para ele.
+
+**Resposta e devolutiva.** Quanto sobra em cada opção e de qual gasto você precisará primeiro. Uma pergunta de comparação preserva a decisão e traz à conversa as consequências.
+
+### Aplique em outro caso
+
+Uma criança identifica moedas, mas conta a mesma ficha duas vezes ao simular um pagamento. Qual ajuste cabe?
+
+**Apoio.** Ela reconhece os valores. O obstáculo apareceu ao acompanhar quais fichas já usou.
+
+**Resposta e devolutiva.** Criar um espaço para mover as fichas que já saíram. Mover cada ficha uma vez permite enxergar a saída e conserva o raciocínio da criança.

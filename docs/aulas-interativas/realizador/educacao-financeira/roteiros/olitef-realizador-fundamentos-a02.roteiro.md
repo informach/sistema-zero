@@ -1,6 +1,6 @@
 # Escolhas e organização
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. O que importa nesta escolha?
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Vamos separar os movimentos. No caso fictício, entram 1500 reais. Saem 600 e 450. Somamos as duas saídas e encontramos 1050. O saldo é 450. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma pessoa tem R$ 95 até amanhã. O transporte custa R$ 35, o almoço custa R$ 32 e o ingresso custa R$ 40. Se a prioridade é garantir os dois primeiros, qual plano cabe?
+
+**Apoio.** Separe as prioridades antes de decidir se há espaço para o ingresso.
+
+**Com passeio.** Primeiro reserve R$ 28 para transporte e R$ 24 para alimentação. Com mais R$ 30 de passeio, o gasto fica R$ 82.
+
+**Sem passeio.** Ficam somente transporte e alimentação. Com R$ 76 disponíveis, o saldo após os dois é R$ 24.
+
+**Resposta e devolutiva.** Pagar transporte e almoço e adiar o ingresso. Os dois gastos prioritários somam R$ 67. Sobram R$ 28, abaixo do preço do ingresso.
+
+### Aplique em outro caso
+
+No início do dia havia R$ 80. Entraram R$ 50 e saíram R$ 35 e R$ 60. Quanto resta?
+
+**Apoio.** Trace quatro linhas no extrato. Some a entrada, subtraia cada saída uma vez.
+
+**Resposta e devolutiva.** R$ 35. O saldo final é 80 + 50 − 35 − 60 = 35.

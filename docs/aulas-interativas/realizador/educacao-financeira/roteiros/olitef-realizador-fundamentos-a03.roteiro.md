@@ -1,6 +1,6 @@
 # Comparar e planejar
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Comparar o que realmente se compra
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Vamos conferir o plano. A meta do exemplo é de 1500 reais. Já existem 300; faltam 1200. Cada novo aporte é de 200. Sem rendimento ou mudança de preço, depois de 6 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma embalagem de 600 g custa R$ 12 e outra de 1 kg custa R$ 22. Qual custa menos por 100 g?
+
+**Apoio.** Converta cada massa em grupos de 100 g e divida o preço pelo número de grupos.
+
+**Embalagem de 200 g.** Cinco embalagens de R$ 4 chegam a 1 kg por R$ 20.
+
+**Embalagem de 500 g.** Duas embalagens de R$ 9 chegam a 1 kg por R$ 18.
+
+**Resposta e devolutiva.** A de 600 g, a R$ 2 por 100 g. A menor custa 12 ÷ 6 = R$ 2 por 100 g, e a maior 22 ÷ 10 = R$ 2,20.
+
+### Aplique em outro caso
+
+Uma meta exige R$ 210. Já há R$ 60 e é possível guardar R$ 40 por semana. Quantas semanas completas são necessárias?
+
+**Apoio.** Compare o saldo depois da terceira semana com o saldo depois da quarta.
+
+**Resposta e devolutiva.** 4 semanas. Faltam R$ 150. Três depósitos dão R$ 120 e quatro dão R$ 160.
