@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c73d007457111de36df86758e5ca4e8d1cee624a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'be15fac5ebc9ab6c946af1c25ed35d58243676fe'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -44,7 +44,7 @@ jobs:
           bun install --frozen-lockfile --ignore-scripts
           bun build packages/admin/src/server/vimeo.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - uses: ./.github/actions/setup-railway
-      - name: videoAulas
+      - name: videoCapas
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -129,7 +129,7 @@ jobs:
            let phase='consulta'
            try{
            const folder='/me/projects/'+encodeURIComponent(e.VIMEO_FOLDER_ID)+'/videos'
-           const page=async url=>(await v.vimeoFetch(url+'&per_page=50')).data
+           const page=async url=>(await v.vimeoFetch(url+'&per_page=60&fields=uri,name,status,duration')).data
            const recent=await page(folder+'?sort=date&direction=desc')
            let matches=recent.filter(x=>x.name===name)
            if(!matches.length)matches=(await page('/me/videos?sort=date&direction=desc')).filter(x=>x.name===name)
@@ -137,16 +137,18 @@ jobs:
            let id=matches[0]&&v.parseVimeoIdFromUri(matches[0].uri)
            if(!id){
            if(!allowCreate)return {error:'ausente',recent:recent.length,similar:recent.filter(x=>x.name?.startsWith('SZ-STG-20261220-')).length,small:recent.filter(x=>x.duration===2).length}
-           phase='ticket'
-           const t=await v.createUploadTicket({name,sizeBytes:bytes.length})
-           id=t.vimeoVideoId
+           if(tag==='comum')throw Error('origem')
+           phase='copiar video de teste'
+           const common=recent.filter(x=>x.name==='SZ-STG-20261220-4627f211-comum')
+           if(common.length!==1||common[0].duration!==2||common[0].status!=='available')throw Error('origem')
+           const masterId=v.parseVimeoIdFromUri(common[0].uri)
+           const copy=await v.vimeoFetch('/me/videos/'+masterId+'/copy',{method:'POST',body:JSON.stringify({name})})
+           id=v.parseVimeoIdFromUri(copy.uri)
+           if(!id||masterId===id)throw Error('origem')
            phase='pasta'
            await v.addVideoToFolder(id,e.VIMEO_FOLDER_ID)
            phase='privacidade'
            await v.applyPrivacy(id,domains)
-           phase='envio'
-           const response=await fetch(t.uploadLink,{method:'PATCH',headers:{'Tus-Resumable':'1.0.0','Content-Type':'application/offset+octet-stream','Upload-Offset':'0'},body:bytes,signal:AbortSignal.timeout(30000)})
-           if(!response.ok||Number(response.headers.get('upload-offset'))!==bytes.length)return {error:phase,status:response.status}
            }
            phase='processamento'
            let state=await v.getVideo(id)
@@ -175,6 +177,8 @@ jobs:
            phase='capa'
            const image=Buffer.from(cover,'base64')
            const picture=await v.uploadVideoThumbnail(id,image,'image/png')
+           const check=await v.vimeoFetch('/videos/'+id+'?fields=pictures')
+           if(!check.pictures?.uri?.endsWith('/'+picture))throw Error('capa')
            if(!picture)throw Error('capa')
            }
            return {id,src:state.embedUrl,status:state.status,seconds:state.duration,domains:privacy.length}
@@ -355,8 +359,5 @@ jobs:
           }
 
           const common=video('comum',false)
-          for(const course of courses.slice(0,19)){
-           const count=(course.lessons??course.modules.flatMap(m=>m.lessons)).length
-           for(let i=0;i<count;i+=12)editions(course,i,12)
-          }
+          for(let i=0;i<8;i++)editions(courses[19],i,1)
           NODE
