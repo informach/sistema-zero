@@ -12,7 +12,10 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
-import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import {
+  ActivityRequestError,
+  createActivityPlayerApi,
+} from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import caminhos from '../public/computacao-faisca/avancado/roteiro.json'
 import ritmo from '../public/computacao-faisca/intermediario/roteiro.json'
 import roteiro from '../public/computacao-faisca/roteiro.json'
@@ -562,4 +565,92 @@ test('os dois sinais são recuperados da tentativa por etapa mesmo sem rascunho 
       expect(session.stars[3]).toBe(2)
       expect(session.signs).toEqual({ gesture, drawing })
     }
+})
+
+test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar estrelas', async () => {
+  const game = games[0]!
+  const item = items[0]!
+  const template = playerView({ content: game })
+  const view = { ...template, attempt: { ...template.attempt, variantId: game.variantId } }
+  const starts: string[] = []
+  const interactions: string[] = []
+  const ctrl = new AbortController()
+  const api = {
+    ...createActivityPlayerApi('/api/bibliotecas'),
+    get: async () => view,
+    interact: async (_: string, raw: unknown) => {
+      const cmd = RecordActivityInteractionCommandSchema.parse(raw)
+      interactions.push(JSON.stringify(cmd))
+      if (interactions.length === 1)
+        throw new ActivityRequestError(503, 'ACTIVITY_UNAVAILABLE', 'Temporário')
+      return {
+        ...view,
+        interactions: [
+          {
+            stepId: cmd.stepId,
+            state: cmd.state,
+            result: 'passed' as const,
+            summary: 'OK',
+            feedback: 'OK',
+            recordedAt: new Date().toISOString(),
+            withSupport: cmd.withSupport,
+          },
+        ],
+      }
+    },
+  }
+  const session = await conectar(ids.library, [item], ctrl.signal, api, async (url, init) => {
+    if (String(url).includes('/acesso/'))
+      return Response.json({
+        title: 'Computação',
+        description: '',
+        libraryId: ids.library,
+        libraryLicenseId: ids.license,
+      })
+    if (init?.method !== 'POST') return Response.json([])
+    starts.push(String(init.body))
+    if (starts.length === 1)
+      return Response.json({ error: { code: 'ACTIVITY_UNAVAILABLE' } }, { status: 503 })
+    return Response.json(view)
+  })
+  await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
+  expect(session.stars).toEqual([1])
+  expect(starts).toEqual([starts[0], starts[0]])
+  expect(interactions).toEqual([interactions[0], interactions[0]])
+})
+
+test('não repete recusas, erros desconhecidos ou uma abertura abandonada', async () => {
+  for (const [status, code, abort, expected] of [
+    [403, 'FORBIDDEN', false, 1],
+    [503, 'OTHER', false, 1],
+    [503, 'ACTIVITY_UNAVAILABLE', true, 1],
+    [503, 'ACTIVITY_UNAVAILABLE', false, 2],
+  ] as const) {
+    let calls = 0
+    const ctrl = new AbortController()
+    const session = await conectar(
+      ids.library,
+      [items[0]!],
+      ctrl.signal,
+      undefined,
+      async (url, init) => {
+        if (String(url).includes('/acesso/'))
+          return Response.json({
+            title: 'Computação',
+            description: '',
+            libraryId: ids.library,
+            libraryLicenseId: ids.license,
+          })
+        if (init?.method !== 'POST') return Response.json([])
+        calls++
+        if (abort) ctrl.abort()
+        return Response.json({ error: { code } }, { status })
+      },
+    )
+    await expect(
+      session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false }),
+    ).rejects.toThrow()
+    expect(calls).toBe(expected)
+    expect(session.stars).toEqual([0])
+  }
 })
