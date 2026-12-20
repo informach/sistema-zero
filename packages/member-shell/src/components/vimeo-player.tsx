@@ -5,6 +5,7 @@ import Player from '@vimeo/player'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
+import { vimeoCoverage } from '../lib/vimeo-coverage'
 import type { LessonVideoControls } from './lesson-player-context'
 import { LessonVideoFloatContext } from './lesson-video-float'
 
@@ -160,16 +161,7 @@ export function VimeoPlayer({
       try {
         const [duration, played] = await Promise.all([player.getDuration(), player.getPlayed()])
         if (disposed || duration <= 0) return
-        const ranges: VideoWatchCoverage['ranges'] = []
-        // SDK versions describe these as objects; the iframe also sends tuple arrays.
-        for (const range of played) {
-          if (Array.isArray(range) && typeof range[0] === 'number' && typeof range[1] === 'number')
-            ranges.push([range[0], range[1]])
-          else if (typeof range.start === 'number' && typeof range.end === 'number')
-            ranges.push([range.start, range.end])
-          else throw new Error('Trechos do Vimeo inválidos.')
-        }
-        callbacksRef.current.onCoverage?.({ duration, ranges })
+        callbacksRef.current.onCoverage?.(vimeoCoverage(duration, played))
         setTrackingFailed(false)
       } catch {
         if (!disposed) setTrackingFailed(true)
