@@ -18,6 +18,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'explorador-intermediario': '/computacao-explorador/intermediario/',
     'explorador-avancado': '/computacao-explorador/avancado/',
     'construtor-basico': '/computacao-construtor/',
+    'construtor-avancado': '/computacao-construtor/avancado/',
     'construtor-intermediario': '/computacao-construtor/intermediario/',
   }
   const pasta = pastas[nivel]
@@ -31,26 +32,30 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
-    nivel === 'construtor-intermediario'
-      ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
-      : !ilhasDoFaisca
-        ? ''
-        : resource(path + 'style.css').then((r) => r.text()),
-    nivel !== 'basico' ? text('style.css') : '',
-    url(path + 'Baloo2.woff2'),
-    url(path + 'Nunito.woff2'),
-    Promise.all(
-      ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
-        name,
-        await url('/zappy/' + name + '.webp'),
-      ]),
-    ),
-    text('roteiro.json'),
-    text('icons.json'),
-    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
-    text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
-  ])
+  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] =
+    await Promise.all([
+      nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
+        ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
+        : !ilhasDoFaisca
+          ? ''
+          : resource(path + 'style.css').then((r) => r.text()),
+      nivel === 'construtor-avancado'
+        ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
+        : '',
+      nivel !== 'basico' ? text('style.css') : '',
+      url(path + 'Baloo2.woff2'),
+      url(path + 'Nunito.woff2'),
+      Promise.all(
+        ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
+          name,
+          await url('/zappy/' + name + '.webp'),
+        ]),
+      ),
+      text('roteiro.json'),
+      text('icons.json'),
+      !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+      text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
+    ])
   // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
   const falas = new Set([
     'Vamos!',
@@ -72,6 +77,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
  <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
  @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
  </style><style>${style}
+${oficina}
 ${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return

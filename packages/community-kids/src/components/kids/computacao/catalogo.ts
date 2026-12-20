@@ -72,7 +72,20 @@ export const oficina = [
   'A vez de imprimir',
   'Quem organiza a cabine?',
 ] as const
+export const cena = [
+  'Um piso inteiro',
+  'A feira em quatro vistas',
+  'Atendimento da feira',
+  'Montagem em equipe',
+  'O mapa em trânsito',
+  'O boato da feira',
+  'Um trabalho que mudou',
+  'Ferramenta certa',
+  'Guia do visitante',
+  'Revisão antes da mostra',
+] as const
 const niveis = {
+  'construtor-avancado': cena,
   'construtor-intermediario': oficina,
   'construtor-basico': feira,
   'explorador-avancado': parque,
@@ -105,6 +118,7 @@ const variante: Record<Nivel, string> = {
   'explorador-avancado': 'Explorar o parque',
   'construtor-basico': 'Explorar a feira',
   'construtor-intermediario': 'Explorar a oficina',
+  'construtor-avancado': 'Explorar a mostra',
 }
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)

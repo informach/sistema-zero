@@ -1,0 +1,126 @@
+{
+  "biblioteca": "computacao-construtor-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-construtor-avancado-piso",
+      "titulo": "Um piso inteiro",
+      "bncc": ["EF04CO03"],
+      "rodadas": ["Uma fileira de azulejos", "Uma repetição dentro da outra", "Até a borda"],
+      "evidencias": [
+        "Ajusta a repetição simples.",
+        "Encaixa a repetição de peças na de fileiras.",
+        "Testa a parada pela borda e a contagem externa."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-construtor-avancado-vistas",
+      "titulo": "A feira em quatro vistas",
+      "bncc": ["EF15CO01"],
+      "rodadas": ["Uma ficha para a banca", "Quem vem primeiro?", "Posição e caminho"],
+      "evidencias": [
+        "Agrupa número, palavra e valor lógico num registro.",
+        "Ordena uma lista usando o horário.",
+        "Relaciona uma coordenada na matriz a um percurso no grafo."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-construtor-avancado-atendimento",
+      "titulo": "Atendimento da feira",
+      "bncc": ["EF15CO02"],
+      "rodadas": ["Organize a recepção", "Uma regra para a fila", "Um ingresso vencido"],
+      "evidencias": [
+        "Ordena as instruções.",
+        "Testa a decisão dentro da repetição.",
+        "Adapta a regra e prevê uma exceção."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-construtor-avancado-montagem",
+      "titulo": "Montagem em equipe",
+      "bncc": ["EF15CO04"],
+      "rodadas": ["Separe as tarefas", "O aviso pode sair?", "Mudança de palco"],
+      "evidencias": [
+        "Atribui cada parte a uma equipe.",
+        "Testa o som depois de ligar o cabo e decide quando avisar.",
+        "Recombina o plano após uma mudança."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-construtor-avancado-mapa",
+      "titulo": "O mapa em trânsito",
+      "bncc": ["EF15CO05"],
+      "rodadas": ["Guarde o caminho", "Desvio no caminho", "Reconstrua a rota"],
+      "evidencias": [
+        "Codifica as posições.",
+        "Edita o trajeto e envia movimentos.",
+        "Reconstrói os pontos a partir das setas."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-construtor-avancado-boato",
+      "titulo": "O boato da feira",
+      "bncc": ["EF05CO08"],
+      "rodadas": ["Quem fez a postagem?", "Uma segunda fonte", "O que já sabemos?"],
+      "evidencias": [
+        "Compara autoria e data.",
+        "Distingue confirmação independente de repetição.",
+        "Separa fato de promessa incerta."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-construtor-avancado-trabalho",
+      "titulo": "Um trabalho que mudou",
+      "bncc": ["EF05CO10"],
+      "rodadas": ["Entreviste Joana", "O que mudou?", "Sua história em três cenas"],
+      "evidencias": [
+        "Recupera informação de uma entrevista.",
+        "Compara ganho e risco.",
+        "Conta a consequência da mudança em uma tirinha."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-construtor-avancado-ferramenta",
+      "titulo": "Ferramenta certa",
+      "bncc": ["EF05CO011"],
+      "rodadas": ["Dois mapas na entrada", "A rede caiu", "Prepare a visita"],
+      "evidencias": [
+        "Testa a atualização em rede.",
+        "Contrasta disponibilidade e atualidade.",
+        "Prepara e defende a escolha com base no teste."
+      ]
+    },
+    {
+      "numero": 9,
+      "atividade": "computacao-construtor-avancado-guia",
+      "titulo": "Guia do visitante",
+      "bncc": ["EF15CO08"],
+      "rodadas": ["Busque uma rota sem escadas", "Confira o horário", "Crie seu guia"],
+      "evidencias": [
+        "Busca uma rota acessível.",
+        "Confronta as datas e corrige uma informação.",
+        "Combina dados e expressão visual para orientar uma visitante."
+      ]
+    },
+    {
+      "numero": 10,
+      "atividade": "computacao-construtor-avancado-revisao",
+      "titulo": "Revisão antes da mostra",
+      "bncc": ["EF15CO09"],
+      "rodadas": ["Confira os direitos", "Uma foto da turma", "Libere a versão correta"],
+      "evidencias": [
+        "Confere a licença de uso.",
+        "Repara um conflito entre imagem e público.",
+        "Monta a versão autorizada com atribuição."
+      ]
+    }
+  ]
+}
