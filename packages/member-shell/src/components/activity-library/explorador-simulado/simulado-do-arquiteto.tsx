@@ -38,6 +38,7 @@ import {
   type Questao,
   type Simulado,
   textoDaExplicacao,
+  textoDosPontos,
 } from './modelo'
 import { jogoDaAulaDoArquiteto } from './modelo-arquiteto'
 import {
@@ -976,6 +977,8 @@ export function PlayerDoArquiteto({
   const acertos = correcao ? corrigiveis.filter((i) => correcao[i]?.acertou).length : 0
   const explicadas = simulado.questoes.length - corrigiveis.length
   const acertosTxt = `Acertou ${acertos} de ${corrigiveis.length}`
+  const pontosDaProva = textoDosPontos(correcao)
+  const resultadoTxt = pontosDaProva ? `${acertosTxt} · ${pontosDaProva}` : acertosTxt
   const adulto = realizador
     ? itemCNoResultado(explicadas)
     : explicadas
@@ -1139,7 +1142,7 @@ export function PlayerDoArquiteto({
               : tela === 'resultado'
                 ? [
                     'Você entregou o simulado.',
-                    `${acertosTxt}.`,
+                    `${resultadoTxt}.`,
                     ...(adulto ? [adulto] : []),
                     ...conferiu.linhas,
                     conferiu.riscou,
@@ -1508,7 +1511,7 @@ export function PlayerDoArquiteto({
     ) : tela === 'resultado' && correcao ? (
       <TelaResultadoDoArquiteto
         retrato={retrato}
-        acertos={acertosTxt}
+        acertos={resultadoTxt}
         adulto={adulto}
         tempoFinal={tempoFinal}
         quadrados={quadrados}

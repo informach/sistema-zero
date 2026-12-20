@@ -8,7 +8,10 @@ import { initialConstructorPlay } from '../../../../packages/core/src/activity-g
 import { initialInventorPlay } from '../../../../packages/core/src/activity-games/inventor-financas'
 import { toLearnerActivityInteraction } from '../../../../packages/core/src/activity-interactions'
 import { evaluateActivityInteraction } from '../../../../packages/core/src/activity-interactions/evaluate'
-import { toLearnerActivityContent } from '../../../../packages/core/src/activity-library'
+import {
+  toActivityAssessmentReview,
+  toLearnerActivityContent,
+} from '../../../../packages/core/src/activity-library'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
@@ -42,6 +45,7 @@ type EditorialAssessment = {
     correctAnswer: string
     explanation: string
     points?: number
+    macro?: string
   }[]
 }
 
@@ -95,6 +99,29 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
       source.maximumPoints,
       source.questions.reduce((total, q) => total + q.points!, 0),
     )
+    const positions = source.questions.map((q) => q.options.indexOf(q.correctAnswer))
+    for (let position = 0; position < 5; position++) {
+      assert.equal(positions.filter((value) => value === position).length, positions.length / 5)
+    }
+    assert(!positions.some((value, i) => value === positions[i + 1] && value === positions[i + 2]))
+    const blueprint =
+      source.questions.length === 15
+        ? [
+            [3, 3, 3, 3, 4, 4, 5, 5],
+            [3, 3, 3, 4, 5],
+            [3, 3],
+          ]
+        : [
+            [3, 3, 3, 3, 3, 4, 4, 4, 5, 5],
+            [3, 3, 3, 4, 4, 4, 5, 5],
+            [3, 3],
+          ]
+    for (const [i, macro] of ['MA01', 'MA02', 'MA03'].entries()) {
+      assert.deepEqual(
+        source.questions.filter((question) => question.macro === macro).map(({ points }) => points),
+        blueprint[i],
+      )
+    }
   }
   if (band === 'realizador') {
     const route = json(`${folder}configuracao.json`) as {
@@ -116,6 +143,8 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
     if (!young) assert.equal(variant.estimatedMinutes, source.durationMinutes)
     const learner = toLearnerActivityContent(content, variant.id)
     assert(learner)
+    const review = toActivityAssessmentReview(content, variant.id)
+    assert.equal(review.length, young ? 0 : source.questions.length)
     if (!young) {
       // É o mesmo leitor que dá entrada às seis telas de prova dos perfis do Kids.
       const exam = lerSimulado(learner)
@@ -142,6 +171,7 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
       assert.equal(correct?.label, question.correctAnswer)
       assert.equal(step.learning?.sourceItemId, question.key)
       if (!young) {
+        assert.equal(review[i]?.assessmentWeight, question.points)
         assert(step.learning?.problemFamilyKey?.startsWith(`simulado-${band}:educacao-financeira:`))
       }
       const projected = toLearnerActivityInteraction(definition)

@@ -261,7 +261,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
+                          "label": "Pegar o que precisa sem combinar o pagamento."
                         },
                         {
                           "id": "opcao-2",
@@ -269,15 +269,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Criar dinheiro ao trocar de banca."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Criar dinheiro ao trocar de banca."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "Pegar o que precisa sem combinar o pagamento."
+                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
                         },
                         {
                           "id": "blank",
@@ -286,7 +286,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
@@ -303,7 +303,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q01"
@@ -324,11 +324,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o limite de crédito."
+                          "label": "Só a mensagem enviada pelo vendedor."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só a mensagem enviada pelo vendedor."
+                          "label": "O valor na etiqueta do produto."
                         },
                         {
                           "id": "opcao-3",
@@ -336,11 +336,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor na etiqueta do produto."
+                          "label": "O extrato da própria conta."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O extrato da própria conta."
+                          "label": "Só o limite de crédito."
                         },
                         {
                           "id": "blank",
@@ -349,7 +349,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "O extrato mostra os movimentos registrados na conta.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O extrato mostra os movimentos registrados na conta.",
@@ -366,7 +366,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q02"
@@ -387,23 +387,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 17,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 14,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 17,00"
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "R$ 23,00"
+                          "label": "R$ 15,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 9,00"
+                          "label": "R$ 23,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 15,00"
+                          "label": "R$ 9,00"
                         },
                         {
                           "id": "blank",
@@ -412,7 +412,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-5",
                       "explanation": "Os dois pagamentos somam 14. Sobram 9 reais.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Os dois pagamentos somam 14. Sobram 9 reais.",
@@ -429,7 +429,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q03"
@@ -450,23 +450,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 1,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 4,00"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "R$ 3,00"
+                          "id": "opcao-2",
+                          "label": "R$ 1,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 5,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-4",
                           "label": "R$ 12,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 3,00"
                         },
                         {
                           "id": "blank",
@@ -475,7 +475,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-5",
                       "explanation": "Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.",
@@ -492,7 +492,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q04"
@@ -513,23 +513,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 20,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 13,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 17,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 14,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
                           "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 13,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 17,00"
                         },
                         {
                           "id": "blank",
@@ -538,7 +538,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-1",
                       "explanation": "O desconto sai do preço: 17 menos 3.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O desconto sai do preço: 17 menos 3.",
@@ -555,7 +555,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q05"
@@ -580,19 +580,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                          "label": "Responder com o código, mas sem o nome."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Enviar o código e depois apagar a mensagem."
+                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Mandar só metade do código."
+                          "label": "Enviar o código e depois apagar a mensagem."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Responder com o código, mas sem o nome."
+                          "label": "Mandar só metade do código."
                         },
                         {
                           "id": "blank",
@@ -601,7 +601,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-3",
                       "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
@@ -618,7 +618,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q06"
@@ -639,15 +639,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "5 semanas"
+                          "label": "7 semanas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "12 semanas"
+                          "label": "3 semanas"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "3 semanas"
+                          "label": "5 semanas"
                         },
                         {
                           "id": "opcao-4",
@@ -655,7 +655,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "7 semanas"
+                          "label": "12 semanas"
                         },
                         {
                           "id": "blank",
@@ -681,7 +681,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q07"
@@ -702,19 +702,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 0,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 2,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 6,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "R$ 15,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 0,00"
                         },
                         {
                           "id": "opcao-5",
@@ -744,7 +744,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q08"
@@ -765,7 +765,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "O governo federal, por meio do Tesouro Nacional."
                         },
                         {
                           "id": "opcao-2",
@@ -773,11 +773,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "As outras pessoas da turma."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As outras pessoas da turma."
+                          "label": "A loja onde a pessoa faz compras."
                         },
                         {
                           "id": "opcao-5",
@@ -790,7 +790,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-1",
                       "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
@@ -807,7 +807,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q09"
@@ -832,19 +832,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O índice de inflação."
+                          "label": "O Banco A."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Tesouro Nacional."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Quem fez a aplicação."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "O índice de inflação."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O Banco A."
+                          "label": "O Tesouro Nacional."
                         },
                         {
                           "id": "blank",
@@ -853,7 +853,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
@@ -870,7 +870,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q10"
@@ -891,11 +891,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "Qual número aparece primeiro no cartão."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "O nome de quem desenhou o tabuleiro."
                         },
                         {
                           "id": "opcao-3",
@@ -933,7 +933,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q11"
@@ -954,23 +954,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Qual é o tamanho da letra do anúncio?"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
-                        },
-                        {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "O nome do produto garante o pagamento?"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Será que toda aplicação paga a mesma coisa?"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A taxa maior faz o dinheiro aparecer antes?"
                         },
                         {
                           "id": "blank",
@@ -979,7 +979,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
@@ -996,7 +996,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q12"
@@ -1017,23 +1017,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Contar quantos botões há na página."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Olhar a ordem em que os produtos aparecem."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "Escolher pelo desenho da tela."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "Usar a taxa como se fosse a garantia."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-4",
                           "label": "Ler o tipo de produto e as condições de cobertura."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Contar quantos botões há na página."
                         },
                         {
                           "id": "blank",
@@ -1042,7 +1042,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
@@ -1059,7 +1059,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q13"
@@ -1080,7 +1080,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "Um preço garantido para revenda."
                         },
                         {
                           "id": "opcao-2",
@@ -1088,15 +1088,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Uma promessa de receber o mesmo valor todo mês."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Um empréstimo ao governo federal."
                         },
                         {
                           "id": "blank",
@@ -1122,7 +1122,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q14"
@@ -1143,19 +1143,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Os dois são taxas de juros de uma mesma conta."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "A B3 é um índice. O Ibovespa é um banco."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "Os dois são depósitos cobertos da mesma forma."
                         },
                         {
                           "id": "opcao-5",
@@ -1168,7 +1168,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
@@ -1185,7 +1185,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q15"
@@ -1230,7 +1230,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
+                          "label": "Pegar o que precisa sem combinar o pagamento."
                         },
                         {
                           "id": "opcao-2",
@@ -1238,15 +1238,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Criar dinheiro ao trocar de banca."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Criar dinheiro ao trocar de banca."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "Pegar o que precisa sem combinar o pagamento."
+                          "label": "Fazer todas as bancas cobrarem o mesmo valor."
                         },
                         {
                           "id": "blank",
@@ -1255,7 +1255,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.",
@@ -1272,7 +1272,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q01"
@@ -1293,11 +1293,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o limite de crédito."
+                          "label": "Só a mensagem enviada pelo vendedor."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só a mensagem enviada pelo vendedor."
+                          "label": "O valor na etiqueta do produto."
                         },
                         {
                           "id": "opcao-3",
@@ -1305,11 +1305,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor na etiqueta do produto."
+                          "label": "O extrato da própria conta."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O extrato da própria conta."
+                          "label": "Só o limite de crédito."
                         },
                         {
                           "id": "blank",
@@ -1318,7 +1318,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "O extrato mostra os movimentos registrados na conta.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O extrato mostra os movimentos registrados na conta.",
@@ -1335,7 +1335,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q02"
@@ -1356,23 +1356,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 17,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 14,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 17,00"
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "R$ 23,00"
+                          "label": "R$ 15,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 9,00"
+                          "label": "R$ 23,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 15,00"
+                          "label": "R$ 9,00"
                         },
                         {
                           "id": "blank",
@@ -1381,7 +1381,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-5",
                       "explanation": "Os dois pagamentos somam 14. Sobram 9 reais.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Os dois pagamentos somam 14. Sobram 9 reais.",
@@ -1398,7 +1398,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q03"
@@ -1419,23 +1419,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 1,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 4,00"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "R$ 3,00"
+                          "id": "opcao-2",
+                          "label": "R$ 1,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 5,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-4",
                           "label": "R$ 12,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 3,00"
                         },
                         {
                           "id": "blank",
@@ -1444,7 +1444,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-5",
                       "explanation": "Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.",
@@ -1461,7 +1461,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q04"
@@ -1482,23 +1482,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 20,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 13,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 17,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 14,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
                           "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 13,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 20,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 17,00"
                         },
                         {
                           "id": "blank",
@@ -1507,7 +1507,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-1",
                       "explanation": "O desconto sai do preço: 17 menos 3.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O desconto sai do preço: 17 menos 3.",
@@ -1524,7 +1524,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-5:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q05"
@@ -1549,19 +1549,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
+                          "label": "Responder com o código, mas sem o nome."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Enviar o código e depois apagar a mensagem."
+                          "label": "Deixar o código em segredo e pedir ajuda a um adulto de confiança."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Mandar só metade do código."
+                          "label": "Enviar o código e depois apagar a mensagem."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Responder com o código, mas sem o nome."
+                          "label": "Mandar só metade do código."
                         },
                         {
                           "id": "blank",
@@ -1570,7 +1570,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-3",
                       "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
@@ -1587,7 +1587,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q06"
@@ -1608,15 +1608,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "5 semanas"
+                          "label": "7 semanas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "12 semanas"
+                          "label": "3 semanas"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "3 semanas"
+                          "label": "5 semanas"
                         },
                         {
                           "id": "opcao-4",
@@ -1624,7 +1624,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "7 semanas"
+                          "label": "12 semanas"
                         },
                         {
                           "id": "blank",
@@ -1650,7 +1650,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-7:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q07"
@@ -1671,19 +1671,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 0,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 2,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 6,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "R$ 15,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 0,00"
                         },
                         {
                           "id": "opcao-5",
@@ -1713,7 +1713,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-8:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q08"
@@ -1734,7 +1734,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A loja onde a pessoa faz compras."
+                          "label": "O governo federal, por meio do Tesouro Nacional."
                         },
                         {
                           "id": "opcao-2",
@@ -1742,11 +1742,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O governo federal, por meio do Tesouro Nacional."
+                          "label": "As outras pessoas da turma."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As outras pessoas da turma."
+                          "label": "A loja onde a pessoa faz compras."
                         },
                         {
                           "id": "opcao-5",
@@ -1759,7 +1759,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-1",
                       "explanation": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.",
@@ -1776,7 +1776,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-9:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q09"
@@ -1801,19 +1801,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O índice de inflação."
+                          "label": "O Banco A."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Tesouro Nacional."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Quem fez a aplicação."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "O índice de inflação."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O Banco A."
+                          "label": "O Tesouro Nacional."
                         },
                         {
                           "id": "blank",
@@ -1822,7 +1822,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
@@ -1839,7 +1839,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-10:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q10"
@@ -1860,11 +1860,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O nome de quem desenhou o tabuleiro."
+                          "label": "Qual número aparece primeiro no cartão."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Qual número aparece primeiro no cartão."
+                          "label": "O nome de quem desenhou o tabuleiro."
                         },
                         {
                           "id": "opcao-3",
@@ -1902,7 +1902,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q11"
@@ -1923,23 +1923,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Qual é o tamanho da letra do anúncio?"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
-                        },
-                        {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "O nome do produto garante o pagamento?"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Será que toda aplicação paga a mesma coisa?"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A taxa maior faz o dinheiro aparecer antes?"
                         },
                         {
                           "id": "blank",
@@ -1948,7 +1948,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
@@ -1965,7 +1965,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-12:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q12"
@@ -1986,23 +1986,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Contar quantos botões há na página."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Olhar a ordem em que os produtos aparecem."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "Escolher pelo desenho da tela."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "Usar a taxa como se fosse a garantia."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-4",
                           "label": "Ler o tipo de produto e as condições de cobertura."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Contar quantos botões há na página."
                         },
                         {
                           "id": "blank",
@@ -2011,7 +2011,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
@@ -2028,7 +2028,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-13:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q13"
@@ -2049,7 +2049,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um empréstimo ao governo federal."
+                          "label": "Um preço garantido para revenda."
                         },
                         {
                           "id": "opcao-2",
@@ -2057,15 +2057,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Uma promessa de receber o mesmo valor todo mês."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Um saldo em dinheiro igual ao lucro da empresa."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "Um preço garantido para revenda."
+                          "label": "Um empréstimo ao governo federal."
                         },
                         {
                           "id": "blank",
@@ -2091,7 +2091,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-14:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q14"
@@ -2112,19 +2112,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os dois são taxas de juros de uma mesma conta."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Os dois são taxas de juros de uma mesma conta."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Os dois são depósitos cobertos da mesma forma."
+                          "label": "A B3 é um índice. O Ibovespa é um banco."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A B3 é um índice. O Ibovespa é um banco."
+                          "label": "Os dois são depósitos cobertos da mesma forma."
                         },
                         {
                           "id": "opcao-5",
@@ -2137,7 +2137,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.",
@@ -2154,7 +2154,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v2-15:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v2-q15"

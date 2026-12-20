@@ -4,109 +4,109 @@ Escute a situação e cada alternativa antes de escolher.
 
 Questão 1. Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
 
-Alternativa A. Fazer todas as bancas cobrarem o mesmo valor.
+Alternativa A. Pegar o que precisa sem combinar o pagamento.
 
 Alternativa B. Obrigar a outra banca a aceitar o objeto.
 
-Alternativa C. Criar dinheiro ao trocar de banca.
+Alternativa C. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
 
-Alternativa D. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+Alternativa D. Criar dinheiro ao trocar de banca.
 
-Alternativa E. Pegar o que precisa sem combinar o pagamento.
+Alternativa E. Fazer todas as bancas cobrarem o mesmo valor.
 
 Questão 2. Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
 
-Alternativa A. Só o limite de crédito.
+Alternativa A. Só a mensagem enviada pelo vendedor.
 
-Alternativa B. Só a mensagem enviada pelo vendedor.
+Alternativa B. O valor na etiqueta do produto.
 
 Alternativa C. A lista de contatos do celular.
 
-Alternativa D. O valor na etiqueta do produto.
+Alternativa D. O extrato da própria conta.
 
-Alternativa E. O extrato da própria conta.
+Alternativa E. Só o limite de crédito.
 
 Questão 3. Dedé tinha 23 reais. Pagou 8 reais por papel e 6 reais por tinta. Quanto sobrou?
 
-Alternativa A. R$ 17,00
+Alternativa A. R$ 14,00
 
-Alternativa B. R$ 14,00
+Alternativa B. R$ 17,00
 
-Alternativa C. R$ 23,00
+Alternativa C. R$ 15,00
 
-Alternativa D. R$ 9,00
+Alternativa D. R$ 23,00
 
-Alternativa E. R$ 15,00
+Alternativa E. R$ 9,00
 
 Questão 4. Dedé precisa de 3 cadernos iguais. O pacote com essa quantidade sai por 12 reais. Um caderno avulso custa 5 reais. Quanto o pacote economiza?
 
-Alternativa A. R$ 1,00
+Alternativa A. R$ 4,00
 
-Alternativa B. R$ 4,00
+Alternativa B. R$ 1,00
 
-Alternativa C. R$ 3,00
+Alternativa C. R$ 5,00
 
-Alternativa D. R$ 5,00
+Alternativa D. R$ 12,00
 
-Alternativa E. R$ 12,00
+Alternativa E. R$ 3,00
 
 Questão 5. Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?
 
-Alternativa A. R$ 20,00
+Alternativa A. R$ 14,00
 
-Alternativa B. R$ 13,00
+Alternativa B. R$ 3,00
 
-Alternativa C. R$ 17,00
+Alternativa C. R$ 13,00
 
-Alternativa D. R$ 14,00
+Alternativa D. R$ 20,00
 
-Alternativa E. R$ 3,00
+Alternativa E. R$ 17,00
 
 Questão 6. Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
 Alternativa A. Abrir o link para ver se aparece um logotipo.
 
-Alternativa B. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+Alternativa B. Responder com o código, mas sem o nome.
 
-Alternativa C. Enviar o código e depois apagar a mensagem.
+Alternativa C. Deixar o código em segredo e pedir ajuda a um adulto de confiança.
 
-Alternativa D. Mandar só metade do código.
+Alternativa D. Enviar o código e depois apagar a mensagem.
 
-Alternativa E. Responder com o código, mas sem o nome.
+Alternativa E. Mandar só metade do código.
 
 Questão 7. Dedé quer juntar 28 reais e já tem 12. Vai guardar 4 reais por semana, sem rendimento. Quantas semanas faltam?
 
-Alternativa A. 5 semanas
+Alternativa A. 7 semanas
 
-Alternativa B. 12 semanas
+Alternativa B. 3 semanas
 
-Alternativa C. 3 semanas
+Alternativa C. 5 semanas
 
 Alternativa D. 4 semanas
 
-Alternativa E. 7 semanas
+Alternativa E. 12 semanas
 
 Questão 8. Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais. Quanto sobra ao fazer as duas coisas?
 
-Alternativa A. R$ 0,00
+Alternativa A. R$ 6,00
 
-Alternativa B. R$ 2,00
+Alternativa B. R$ 15,00
 
-Alternativa C. R$ 6,00
+Alternativa C. R$ 2,00
 
-Alternativa D. R$ 15,00
+Alternativa D. R$ 0,00
 
 Alternativa E. R$ 1,00
 
 Questão 9. Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
 
-Alternativa A. A loja onde a pessoa faz compras.
+Alternativa A. O governo federal, por meio do Tesouro Nacional.
 
 Alternativa B. Quem comprou o título.
 
-Alternativa C. O governo federal, por meio do Tesouro Nacional.
+Alternativa C. As outras pessoas da turma.
 
-Alternativa D. As outras pessoas da turma.
+Alternativa D. A loja onde a pessoa faz compras.
 
 Alternativa E. O índice de preços.
 
@@ -114,19 +114,19 @@ Questão 10. Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco 
 
 Alternativa A. A loja na qual se usará o dinheiro.
 
-Alternativa B. O índice de inflação.
+Alternativa B. O Banco A.
 
-Alternativa C. O Tesouro Nacional.
+Alternativa C. Quem fez a aplicação.
 
-Alternativa D. Quem fez a aplicação.
+Alternativa D. O índice de inflação.
 
-Alternativa E. O Banco A.
+Alternativa E. O Tesouro Nacional.
 
 Questão 11. Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
 
-Alternativa A. O nome de quem desenhou o tabuleiro.
+Alternativa A. Qual número aparece primeiro no cartão.
 
-Alternativa B. Qual número aparece primeiro no cartão.
+Alternativa B. O nome de quem desenhou o tabuleiro.
 
 Alternativa C. Em que dia as fichas poderão ser retiradas.
 
@@ -136,48 +136,48 @@ Alternativa E. A cor do cartão.
 
 Questão 12. Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
 
-Alternativa A. Será que toda aplicação paga a mesma coisa?
+Alternativa A. Qual é o tamanho da letra do anúncio?
 
-Alternativa B. Qual é o tamanho da letra do anúncio?
+Alternativa B. Quem se compromete a pagar e o que pode acontecer se não pagar?
 
-Alternativa C. A taxa maior faz o dinheiro aparecer antes?
+Alternativa C. O nome do produto garante o pagamento?
 
-Alternativa D. Quem se compromete a pagar e o que pode acontecer se não pagar?
+Alternativa D. Será que toda aplicação paga a mesma coisa?
 
-Alternativa E. O nome do produto garante o pagamento?
+Alternativa E. A taxa maior faz o dinheiro aparecer antes?
 
 Questão 13. Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
 
-Alternativa A. Contar quantos botões há na página.
+Alternativa A. Olhar a ordem em que os produtos aparecem.
 
-Alternativa B. Olhar a ordem em que os produtos aparecem.
+Alternativa B. Escolher pelo desenho da tela.
 
-Alternativa C. Escolher pelo desenho da tela.
+Alternativa C. Usar a taxa como se fosse a garantia.
 
-Alternativa D. Usar a taxa como se fosse a garantia.
+Alternativa D. Ler o tipo de produto e as condições de cobertura.
 
-Alternativa E. Ler o tipo de produto e as condições de cobertura.
+Alternativa E. Contar quantos botões há na página.
 
 Questão 14. Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
 
-Alternativa A. Um empréstimo ao governo federal.
+Alternativa A. Um preço garantido para revenda.
 
 Alternativa B. Uma pequena participação na empresa.
 
-Alternativa C. Um saldo em dinheiro igual ao lucro da empresa.
+Alternativa C. Uma promessa de receber o mesmo valor todo mês.
 
-Alternativa D. Uma promessa de receber o mesmo valor todo mês.
+Alternativa D. Um saldo em dinheiro igual ao lucro da empresa.
 
-Alternativa E. Um preço garantido para revenda.
+Alternativa E. Um empréstimo ao governo federal.
 
 Questão 15. Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
 
-Alternativa A. Os dois são taxas de juros de uma mesma conta.
+Alternativa A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
 
-Alternativa B. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Alternativa B. Os dois são taxas de juros de uma mesma conta.
 
-Alternativa C. Os dois são depósitos cobertos da mesma forma.
+Alternativa C. A B3 é um índice. O Ibovespa é um banco.
 
-Alternativa D. A B3 é um índice. O Ibovespa é um banco.
+Alternativa D. Os dois são depósitos cobertos da mesma forma.
 
 Alternativa E. A B3 mede o preço dos alimentos. O Ibovespa é uma conta bancária.

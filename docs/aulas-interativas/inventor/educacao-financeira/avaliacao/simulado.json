@@ -10,11 +10,11 @@
     {
       "prompt": "Na feira da escola. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
       "options": [
-        "No orçamento da loja, sem registrar o do comprador.",
+        "Como se fosse renda nova.",
         "Só quando o limite do cartão acabar.",
-        "Só depois de pagar juros.",
         "Como compromisso com a data e o valor da fatura.",
-        "Como se fosse renda nova."
+        "Só depois de pagar juros.",
+        "No orçamento da loja, sem registrar o do comprador."
       ],
       "correctAnswer": "Como compromisso com a data e o valor da fatura.",
       "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
@@ -29,11 +29,11 @@
     {
       "prompt": "Na feira da escola. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
       "options": [
-        "Usar apenas o rendimento anunciado antes dos custos.",
-        "Somar a inflação ao saldo final como se fosse depósito.",
-        "Usar o rendimento líquido e a inflação do mesmo período.",
         "Comparar somente os nomes dos produtos.",
-        "Comparar qualquer taxa anual com a inflação de um dia."
+        "Usar apenas o rendimento anunciado antes dos custos.",
+        "Usar o rendimento líquido e a inflação do mesmo período.",
+        "Comparar qualquer taxa anual com a inflação de um dia.",
+        "Somar a inflação ao saldo final como se fosse depósito."
       ],
       "correctAnswer": "Usar o rendimento líquido e a inflação do mesmo período.",
       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -47,7 +47,7 @@
     },
     {
       "prompt": "Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
-      "options": ["R$ 250,00", "R$ 45,00", "R$ 160,00", "R$ 205,00", "R$ 295,00"],
+      "options": ["R$ 205,00", "R$ 250,00", "R$ 295,00", "R$ 45,00", "R$ 160,00"],
       "correctAnswer": "R$ 205,00",
       "explanation": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
       "responseType": "choice",
@@ -60,7 +60,7 @@
     },
     {
       "prompt": "Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
-      "options": ["R$ 66,00", "R$ 22,00", "R$ 62,00", "R$ 60,00", "R$ 63,00"],
+      "options": ["R$ 60,00", "R$ 66,00", "R$ 62,00", "R$ 22,00", "R$ 63,00"],
       "correctAnswer": "R$ 66,00",
       "explanation": "Multiplique cada parcela de R$ 22,00 por 3.",
       "responseType": "choice",
@@ -73,7 +73,7 @@
     },
     {
       "prompt": "Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?",
-      "options": ["15%", "10%", "20%", "5%", "9%"],
+      "options": ["15%", "9%", "5%", "20%", "10%"],
       "correctAnswer": "10%",
       "explanation": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
       "responseType": "choice",
@@ -86,7 +86,7 @@
     },
     {
       "prompt": "Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?",
-      "options": ["R$ 325,00", "R$ 0,00", "R$ 75,00", "R$ 50,00", "R$ 25,00"],
+      "options": ["R$ 0,00", "R$ 25,00", "R$ 50,00", "R$ 325,00", "R$ 75,00"],
       "correctAnswer": "R$ 75,00",
       "explanation": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
       "responseType": "choice",
@@ -99,7 +99,7 @@
     },
     {
       "prompt": "Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
-      "options": ["R$ 275,00", "R$ 300,00", "R$ 327,50", "R$ 302,50", "R$ 250,00"],
+      "options": ["R$ 327,50", "R$ 250,00", "R$ 302,50", "R$ 300,00", "R$ 275,00"],
       "correctAnswer": "R$ 302,50",
       "explanation": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
       "responseType": "choice",
@@ -112,7 +112,7 @@
     },
     {
       "prompt": "Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?",
-      "options": ["R$ 60,00", "R$ 6,00", "R$ 10,00", "R$ 66,00", "R$ 16,00"],
+      "options": ["R$ 6,00", "R$ 66,00", "R$ 16,00", "R$ 10,00", "R$ 60,00"],
       "correctAnswer": "R$ 10,00",
       "explanation": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
       "responseType": "choice",
@@ -125,7 +125,7 @@
     },
     {
       "prompt": "Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
-      "options": ["R$ 20,00", "R$ 60,00", "R$ 90,00", "R$ 250,00", "R$ 0,00"],
+      "options": ["R$ 250,00", "R$ 60,00", "R$ 0,00", "R$ 20,00", "R$ 90,00"],
       "correctAnswer": "R$ 20,00",
       "explanation": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
       "responseType": "choice",
@@ -138,7 +138,7 @@
     },
     {
       "prompt": "Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?",
-      "options": ["R$ 200,00", "R$ 275,00", "R$ 250,00", "R$ 25,00", "R$ 225,00"],
+      "options": ["R$ 225,00", "R$ 250,00", "R$ 25,00", "R$ 275,00", "R$ 200,00"],
       "correctAnswer": "R$ 225,00",
       "explanation": "A redução é de R$ 25,00. Subtraia do preço original.",
       "responseType": "choice",
@@ -152,11 +152,11 @@
     {
       "prompt": "Na feira da escola. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
       "options": [
-        "Que não existe risco de crédito.",
-        "A regra de cálculo, que será aplicada à taxa do período.",
-        "O valor final exato em reais.",
         "Que a taxa nunca cairá.",
-        "Que o rendimento será de 90% do dinheiro aplicado."
+        "Que o rendimento será de 90% do dinheiro aplicado.",
+        "Que não existe risco de crédito.",
+        "O valor final exato em reais.",
+        "A regra de cálculo, que será aplicada à taxa do período."
       ],
       "correctAnswer": "A regra de cálculo, que será aplicada à taxa do período.",
       "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
@@ -171,11 +171,11 @@
     {
       "prompt": "Na feira da escola. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
       "options": [
-        "O dinheiro precisa estar disponível antes do vencimento da despesa.",
-        "O nome do emissor substitui a data de acesso.",
         "O vencimento da despesa muda quando se compra o título.",
+        "O nome do emissor substitui a data de acesso.",
+        "A existência de inflação elimina a diferença de prazo.",
         "A taxa mais alta antecipa a data de venda.",
-        "A existência de inflação elimina a diferença de prazo."
+        "O dinheiro precisa estar disponível antes do vencimento da despesa."
       ],
       "correctAnswer": "O dinheiro precisa estar disponível antes do vencimento da despesa.",
       "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
@@ -190,11 +190,11 @@
     {
       "prompt": "Na feira da escola. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?",
       "options": [
-        "O índice de inflação.",
-        "O Tesouro Nacional.",
-        "A loja na qual se usará o dinheiro.",
+        "O Banco A.",
         "Quem fez a aplicação.",
-        "O Banco A."
+        "O Tesouro Nacional.",
+        "O índice de inflação.",
+        "A loja na qual se usará o dinheiro."
       ],
       "correctAnswer": "O Banco A.",
       "explanation": "O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.",
@@ -210,10 +210,10 @@
       "prompt": "Na feira da escola. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
       "options": [
         "O administrador do índice de ações.",
-        "O Banco Central.",
+        "A empresa emissora da debênture.",
         "A corretora em qualquer situação.",
         "Quem comprou o papel.",
-        "A empresa emissora da debênture."
+        "O Banco Central."
       ],
       "correctAnswer": "A empresa emissora da debênture.",
       "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
@@ -228,11 +228,11 @@
     {
       "prompt": "Na feira da escola. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
       "options": [
-        "Toda dívida de empresa é um depósito bancário.",
-        "A venda pelo banco não torna a debênture elegível à garantia ordinária.",
         "A maior taxa garante cobertura maior.",
-        "Tudo que aparece no aplicativo recebe cobertura.",
-        "A garantia cobre qualquer perda na revenda."
+        "A venda pelo banco não torna a debênture elegível à garantia ordinária.",
+        "A garantia cobre qualquer perda na revenda.",
+        "Toda dívida de empresa é um depósito bancário.",
+        "Tudo que aparece no aplicativo recebe cobertura."
       ],
       "correctAnswer": "A venda pelo banco não torna a debênture elegível à garantia ordinária.",
       "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
@@ -248,10 +248,10 @@
       "prompt": "Na feira da escola. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
       "options": [
         "A regra de aniversário e o menor saldo do período.",
-        "O preço atual de uma ação.",
-        "O rendimento passado do Ibovespa.",
+        "A marca do cartão da conta.",
         "A data da próxima fatura do cartão.",
-        "A marca do cartão da conta."
+        "O rendimento passado do Ibovespa.",
+        "O preço atual de uma ação."
       ],
       "correctAnswer": "A regra de aniversário e o menor saldo do período.",
       "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
@@ -266,10 +266,10 @@
     {
       "prompt": "Na feira da escola. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
       "options": [
-        "Qual é o tamanho da letra do anúncio?",
-        "Quem se compromete a pagar e o que pode acontecer se não pagar?",
         "Será que toda aplicação paga a mesma coisa?",
         "O nome do produto garante o pagamento?",
+        "Quem se compromete a pagar e o que pode acontecer se não pagar?",
+        "Qual é o tamanho da letra do anúncio?",
         "A taxa maior faz o dinheiro aparecer antes?"
       ],
       "correctAnswer": "Quem se compromete a pagar e o que pode acontecer se não pagar?",
@@ -285,11 +285,11 @@
     {
       "prompt": "Na feira da escola. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?",
       "options": [
-        "Contar quantos botões há na página.",
-        "Ler o tipo de produto e as condições de cobertura.",
-        "Olhar a ordem em que os produtos aparecem.",
         "Usar a taxa como se fosse a garantia.",
-        "Escolher pelo desenho da tela."
+        "Escolher pelo desenho da tela.",
+        "Olhar a ordem em que os produtos aparecem.",
+        "Ler o tipo de produto e as condições de cobertura.",
+        "Contar quantos botões há na página."
       ],
       "correctAnswer": "Ler o tipo de produto e as condições de cobertura.",
       "explanation": "A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.",
@@ -304,10 +304,10 @@
     {
       "prompt": "Na feira da escola. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
       "options": [
-        "Todos os ETFs contêm uma única ação.",
+        "O fundo garante que sempre haverá ganho.",
         "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.",
         "O índice se torna devedor de quem investe.",
-        "O fundo garante que sempre haverá ganho.",
+        "Todos os ETFs contêm uma única ação.",
         "A compra vira um depósito bancário com a mesma proteção."
       ],
       "correctAnswer": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.",
@@ -323,11 +323,11 @@
     {
       "prompt": "Na feira da escola. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
       "options": [
+        "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.",
         "A cota dá direito a morar em qualquer imóvel do fundo.",
         "Todo FII garante o capital pelo FGC.",
-        "O preço da cota só muda quando um prédio é vendido.",
-        "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.",
-        "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+        "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.",
+        "O preço da cota só muda quando um prédio é vendido."
       ],
       "correctAnswer": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.",
       "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",

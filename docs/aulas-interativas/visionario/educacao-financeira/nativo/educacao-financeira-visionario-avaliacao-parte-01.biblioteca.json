@@ -306,19 +306,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Como se fosse renda nova."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "No orçamento da loja, sem registrar o do comprador."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Só depois de pagar juros."
+                          "label": "Como compromisso com a data e o valor da fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-5",
@@ -331,7 +331,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
@@ -348,7 +348,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
@@ -369,15 +369,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Comparar somente os nomes dos produtos."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-4",
@@ -385,7 +385,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
                         },
                         {
                           "id": "blank",
@@ -394,7 +394,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -411,7 +411,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
@@ -432,7 +432,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 690,00"
+                          "label": "R$ 420,00"
                         },
                         {
                           "id": "opcao-2",
@@ -440,15 +440,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 420,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 90,00"
+                          "label": "R$ 690,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 600,00"
+                          "label": "R$ 90,00"
                         },
                         {
                           "id": "blank",
@@ -474,7 +474,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
@@ -495,23 +495,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 127,00"
+                          "label": "R$ 135,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 130,00"
+                          "label": "R$ 127,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 27,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 125,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 130,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 135,00"
+                          "label": "R$ 27,00"
                         },
                         {
                           "id": "blank",
@@ -520,7 +520,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-1",
                       "explanation": "Multiplique cada parcela de R$ 27,00 por 5.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Multiplique cada parcela de R$ 27,00 por 5.",
@@ -537,7 +537,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
@@ -562,19 +562,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "40%"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "19%"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "20%"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
+                          "label": "40%"
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "25%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "19%"
                         },
                         {
                           "id": "blank",
@@ -583,7 +583,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
@@ -600,7 +600,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
@@ -625,7 +625,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 600,00"
+                          "label": "R$ 1.200,00"
                         },
                         {
                           "id": "opcao-3",
@@ -633,11 +633,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 120,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "blank",
@@ -646,7 +646,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
@@ -663,7 +663,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
@@ -684,23 +684,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 720,00"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "R$ 840,00"
-                        },
-                        {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "R$ 984,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "R$ 864,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "blank",
@@ -709,7 +709,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
@@ -726,7 +726,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
@@ -751,15 +751,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 150,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 100,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 175,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 150,00"
                         },
                         {
                           "id": "opcao-5",
@@ -789,7 +789,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
@@ -810,19 +810,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 125,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 0,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "R$ 205,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 125,00"
                         },
                         {
                           "id": "opcao-5",
@@ -835,7 +835,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
@@ -852,7 +852,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
@@ -873,7 +873,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 480,00"
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "opcao-2",
@@ -881,7 +881,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 840,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-4",
@@ -889,7 +889,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 120,00"
+                          "label": "R$ 480,00"
                         },
                         {
                           "id": "blank",
@@ -915,7 +915,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
@@ -940,15 +940,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
+                          "label": "Somente a duração em meses."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
+                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somente a duração em meses."
+                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
                         },
                         {
                           "id": "opcao-5",
@@ -961,7 +961,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-3",
                       "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
@@ -978,7 +978,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
@@ -1011,11 +1011,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "A taxa mais alta antecipa a data de venda."
                         },
                         {
                           "id": "blank",
@@ -1041,7 +1041,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
@@ -1062,15 +1062,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A empresa emissora da debênture."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Quem comprou o papel."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "A corretora em qualquer situação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "opcao-4",
@@ -1078,7 +1078,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "A empresa emissora da debênture."
                         },
                         {
                           "id": "blank",
@@ -1087,7 +1087,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
@@ -1104,7 +1104,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
@@ -1125,23 +1125,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se há ações do grupo na bolsa."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "A quantidade de aplicativos que oferecem os CDBs."
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                          "id": "opcao-2",
+                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "Só o percentual do CDI."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
+                          "label": "Se há ações do grupo na bolsa."
                         },
                         {
                           "id": "blank",
@@ -1150,7 +1150,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-4",
                       "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
@@ -1167,7 +1167,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
@@ -1188,15 +1188,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o valor prometido para o vencimento."
+                          "label": "O preço de venda naquele dia e os custos da operação."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só o dinheiro originalmente aplicado."
+                          "label": "Só o valor prometido para o vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O preço de venda naquele dia e os custos da operação."
+                          "label": "Só o dinheiro originalmente aplicado."
                         },
                         {
                           "id": "opcao-4",
@@ -1213,7 +1213,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-1",
                       "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
@@ -1230,7 +1230,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
@@ -1251,11 +1251,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                          "label": "A palavra “educação” no nome do produto."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A palavra “educação” no nome do produto."
+                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
                         },
                         {
                           "id": "opcao-3",
@@ -1263,11 +1263,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
+                          "label": "A soma de todas as entradas, sem considerar as datas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A soma de todas as entradas, sem considerar as datas."
+                          "label": "As datas das despesas e das entradas previstas, mês a mês."
                         },
                         {
                           "id": "blank",
@@ -1276,7 +1276,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
@@ -1293,7 +1293,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
@@ -1314,23 +1314,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O rendimento antes de qualquer desconto."
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "A quantidade de cobranças, sem olhar os valores."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "O valor do imposto somado ao retorno bruto."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "O valor maior que aparece no anúncio."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O rendimento antes de qualquer desconto."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
                         },
                         {
                           "id": "blank",
@@ -1339,7 +1339,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
@@ -1356,7 +1356,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
@@ -1377,15 +1377,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "O risco desaparece porque os nomes são diferentes."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "O risco depende apenas da tela usada para comprar."
+                          "label": "O único risco é perder o acesso ao celular."
                         },
                         {
                           "id": "opcao-4",
@@ -1393,7 +1393,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O único risco é perder o acesso ao celular."
+                          "label": "O risco depende apenas da tela usada para comprar."
                         },
                         {
                           "id": "blank",
@@ -1419,7 +1419,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
@@ -1444,19 +1444,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A carteira necessariamente subiu o mesmo percentual."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Toda ação brasileira subiu naquele período."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "O índice pagará a diferença se alguma ação cair."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
+                          "label": "A carteira necessariamente subiu o mesmo percentual."
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Toda ação brasileira subiu naquele período."
                         },
                         {
                           "id": "blank",
@@ -1465,7 +1465,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
@@ -1482,7 +1482,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
@@ -1503,23 +1503,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Só o preço da ação no dia da compra."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Só a distribuição, pois ela compensa qualquer queda."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "A alta de um índice que não contém a ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Só o preço da ação no dia da compra."
                         },
                         {
                           "id": "blank",
@@ -1528,7 +1528,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-2",
                       "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
@@ -1545,7 +1545,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"
@@ -1590,19 +1590,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Como se fosse renda nova."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "No orçamento da loja, sem registrar o do comprador."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Só depois de pagar juros."
+                          "label": "Como compromisso com a data e o valor da fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-5",
@@ -1615,7 +1615,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
@@ -1632,7 +1632,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
@@ -1653,15 +1653,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Comparar somente os nomes dos produtos."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-4",
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
                         },
                         {
                           "id": "blank",
@@ -1678,7 +1678,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -1695,7 +1695,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
@@ -1716,7 +1716,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 690,00"
+                          "label": "R$ 420,00"
                         },
                         {
                           "id": "opcao-2",
@@ -1724,15 +1724,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 420,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 90,00"
+                          "label": "R$ 690,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 600,00"
+                          "label": "R$ 90,00"
                         },
                         {
                           "id": "blank",
@@ -1758,7 +1758,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
@@ -1779,23 +1779,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 127,00"
+                          "label": "R$ 135,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 130,00"
+                          "label": "R$ 127,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 27,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 125,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 130,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 135,00"
+                          "label": "R$ 27,00"
                         },
                         {
                           "id": "blank",
@@ -1804,7 +1804,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-1",
                       "explanation": "Multiplique cada parcela de R$ 27,00 por 5.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Multiplique cada parcela de R$ 27,00 por 5.",
@@ -1821,7 +1821,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
@@ -1846,19 +1846,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "40%"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "19%"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "20%"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
+                          "label": "40%"
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "25%"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "19%"
                         },
                         {
                           "id": "blank",
@@ -1867,7 +1867,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
@@ -1884,7 +1884,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
@@ -1909,7 +1909,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 600,00"
+                          "label": "R$ 1.200,00"
                         },
                         {
                           "id": "opcao-3",
@@ -1917,11 +1917,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 1.200,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 120,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "blank",
@@ -1930,7 +1930,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
@@ -1947,7 +1947,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
@@ -1968,23 +1968,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 720,00"
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "R$ 840,00"
-                        },
-                        {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "R$ 984,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "R$ 864,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "blank",
@@ -1993,7 +1993,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
@@ -2010,7 +2010,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
@@ -2035,15 +2035,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 150,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 100,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 175,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 150,00"
                         },
                         {
                           "id": "opcao-5",
@@ -2073,7 +2073,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
@@ -2094,19 +2094,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 125,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 0,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "R$ 205,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 125,00"
                         },
                         {
                           "id": "opcao-5",
@@ -2119,7 +2119,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-3",
                       "explanation": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
@@ -2136,7 +2136,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
@@ -2157,7 +2157,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 480,00"
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "opcao-2",
@@ -2165,7 +2165,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 840,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-4",
@@ -2173,7 +2173,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 120,00"
+                          "label": "R$ 480,00"
                         },
                         {
                           "id": "blank",
@@ -2199,7 +2199,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
@@ -2224,15 +2224,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
+                          "label": "Somente a duração em meses."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
+                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somente a duração em meses."
+                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
                         },
                         {
                           "id": "opcao-5",
@@ -2245,7 +2245,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-3",
                       "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
@@ -2262,7 +2262,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
@@ -2295,11 +2295,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "A taxa mais alta antecipa a data de venda."
                         },
                         {
                           "id": "blank",
@@ -2325,7 +2325,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
@@ -2346,15 +2346,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A empresa emissora da debênture."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Quem comprou o papel."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "A corretora em qualquer situação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "opcao-4",
@@ -2362,7 +2362,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "A empresa emissora da debênture."
                         },
                         {
                           "id": "blank",
@@ -2371,7 +2371,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
@@ -2388,7 +2388,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
@@ -2409,23 +2409,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se há ações do grupo na bolsa."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "A quantidade de aplicativos que oferecem os CDBs."
                         },
                         {
-                          "id": "opcao-3",
-                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                          "id": "opcao-2",
+                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "Só o percentual do CDI."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
+                          "label": "Se há ações do grupo na bolsa."
                         },
                         {
                           "id": "blank",
@@ -2434,7 +2434,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-4",
                       "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
@@ -2451,7 +2451,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
@@ -2472,15 +2472,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só o valor prometido para o vencimento."
+                          "label": "O preço de venda naquele dia e os custos da operação."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só o dinheiro originalmente aplicado."
+                          "label": "Só o valor prometido para o vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O preço de venda naquele dia e os custos da operação."
+                          "label": "Só o dinheiro originalmente aplicado."
                         },
                         {
                           "id": "opcao-4",
@@ -2497,7 +2497,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-1",
                       "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
@@ -2514,7 +2514,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
@@ -2535,11 +2535,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                          "label": "A palavra “educação” no nome do produto."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A palavra “educação” no nome do produto."
+                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
                         },
                         {
                           "id": "opcao-3",
@@ -2547,11 +2547,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
+                          "label": "A soma de todas as entradas, sem considerar as datas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A soma de todas as entradas, sem considerar as datas."
+                          "label": "As datas das despesas e das entradas previstas, mês a mês."
                         },
                         {
                           "id": "blank",
@@ -2560,7 +2560,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
@@ -2577,7 +2577,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
@@ -2598,23 +2598,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O rendimento antes de qualquer desconto."
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "A quantidade de cobranças, sem olhar os valores."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
                           "label": "O valor do imposto somado ao retorno bruto."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
                           "label": "O valor maior que aparece no anúncio."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O rendimento antes de qualquer desconto."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
                         },
                         {
                           "id": "blank",
@@ -2623,7 +2623,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
@@ -2640,7 +2640,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
@@ -2661,15 +2661,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "O risco desaparece porque os nomes são diferentes."
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
+                        },
+                        {
                           "id": "opcao-3",
-                          "label": "O risco depende apenas da tela usada para comprar."
+                          "label": "O único risco é perder o acesso ao celular."
                         },
                         {
                           "id": "opcao-4",
@@ -2677,7 +2677,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O único risco é perder o acesso ao celular."
+                          "label": "O risco depende apenas da tela usada para comprar."
                         },
                         {
                           "id": "blank",
@@ -2703,7 +2703,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
@@ -2728,19 +2728,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A carteira necessariamente subiu o mesmo percentual."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Toda ação brasileira subiu naquele período."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "O índice pagará a diferença se alguma ação cair."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-3",
+                          "label": "A carteira necessariamente subiu o mesmo percentual."
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Toda ação brasileira subiu naquele período."
                         },
                         {
                           "id": "blank",
@@ -2749,7 +2749,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-4",
                       "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
@@ -2766,7 +2766,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
@@ -2787,23 +2787,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Só o preço da ação no dia da compra."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Só a distribuição, pois ela compensa qualquer queda."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "A alta de um índice que não contém a ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Só o preço da ação no dia da compra."
                         },
                         {
                           "id": "blank",
@@ -2812,7 +2812,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-2",
                       "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
@@ -2829,7 +2829,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"

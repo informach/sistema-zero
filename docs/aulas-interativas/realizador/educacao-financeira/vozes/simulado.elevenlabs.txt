@@ -4,83 +4,83 @@ Escute a situação e cada alternativa antes de escolher.
 
 Questão 1. No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?
 
-Alternativa A. Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.
+Alternativa A. Contar como recebido todo orçamento enviado a clientes.
 
-Alternativa B. Contar como recebido todo orçamento enviado a clientes.
+Alternativa B. Comprar tudo parcelado para neutralizar a variação.
 
-Alternativa C. Somar o limite do cartão à renda mensal.
+Alternativa C. Assumir que o melhor mês vai se repetir.
 
-Alternativa D. Assumir que o melhor mês vai se repetir.
+Alternativa D. Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.
 
-Alternativa E. Comprar tudo parcelado para neutralizar a variação.
+Alternativa E. Somar o limite do cartão à renda mensal.
 
 Questão 2. No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
 
-Alternativa A. A imagem do comprovante, mesmo sem entrada registrada.
+Alternativa A. O valor digitado pelo comprador no aplicativo dele.
 
-Alternativa B. O limite de crédito disponível para você.
+Alternativa B. O nome do banco escrito no comprovante.
 
-Alternativa C. O nome do banco escrito no comprovante.
+Alternativa C. O limite de crédito disponível para você.
 
-Alternativa D. O valor digitado pelo comprador no aplicativo dele.
+Alternativa D. A entrada registrada no extrato da sua conta.
 
-Alternativa E. A entrada registrada no extrato da sua conta.
+Alternativa E. A imagem do comprovante, mesmo sem entrada registrada.
 
 Questão 3. No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
 
-Alternativa A. R$ 800,00
+Alternativa A. R$ 115,00
 
-Alternativa B. R$ 570,00
+Alternativa B. R$ 685,00
 
-Alternativa C. R$ 115,00
+Alternativa C. R$ 915,00
 
-Alternativa D. R$ 685,00
+Alternativa D. R$ 570,00
 
-Alternativa E. R$ 915,00
+Alternativa E. R$ 800,00
 
 Questão 4. No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
 
-Alternativa A. R$ 168,00
+Alternativa A. R$ 28,00
 
-Alternativa B. R$ 166,00
+Alternativa B. R$ 162,00
 
-Alternativa C. R$ 160,00
+Alternativa C. R$ 166,00
 
-Alternativa D. R$ 28,00
+Alternativa D. R$ 160,00
 
-Alternativa E. R$ 162,00
+Alternativa E. R$ 168,00
 
 Questão 5. No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais. Qual foi o aumento percentual dessa cesta?
 
-Alternativa A. 12,5%
+Alternativa A. 24%
 
-Alternativa B. 30%
+Alternativa B. 12,5%
 
 Alternativa C. 25%
 
-Alternativa D. 24%
+Alternativa D. 30%
 
 Alternativa E. 50%
 
 Questão 6. No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos. Qual é só o total de juros?
 
-Alternativa A. R$ 1.200,00
+Alternativa A. R$ 200,00
 
 Alternativa B. R$ 2.000,00
 
-Alternativa C. R$ 0,00
+Alternativa C. R$ 1.000,00
 
-Alternativa D. R$ 200,00
+Alternativa D. R$ 0,00
 
-Alternativa E. R$ 1.000,00
+Alternativa E. R$ 1.200,00
 
 Questão 7. No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada. Qual é o saldo após duas rodadas?
 
-Alternativa A. R$ 800,00
+Alternativa A. R$ 1.250,00
 
-Alternativa B. R$ 1.000,00
+Alternativa B. R$ 800,00
 
-Alternativa C. R$ 1.250,00
+Alternativa C. R$ 1.000,00
 
 Alternativa D. R$ 1.200,00
 
@@ -88,27 +88,27 @@ Alternativa E. R$ 1.450,00
 
 Questão 8. Uma pessoa recebe R$ 3.200 líquidos no mês. Aluguel e contas somam R$ 1.460, comida e transporte somam R$ 920 e a reserva planejada é de R$ 400. Quanto fica livre depois das três separações?
 
-Alternativa A. R$ 400,00
+Alternativa A. R$ 1.740,00
 
-Alternativa B. R$ 420,00
+Alternativa B. R$ 820,00
 
-Alternativa C. R$ 1.340,00
+Alternativa C. R$ 420,00
 
-Alternativa D. R$ 1.740,00
+Alternativa D. R$ 1.340,00
 
-Alternativa E. R$ 820,00
+Alternativa E. R$ 400,00
 
 Questão 9. Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 360 e duas parcelas de R$ 350. Quanto a mais custa parcelar, considerando só esses pagamentos?
 
-Alternativa A. R$ 10,00
+Alternativa A. R$ 700,00
 
 Alternativa B. R$ 70,00
 
-Alternativa C. R$ 60,00
+Alternativa C. R$ 10,00
 
-Alternativa D. R$ 700,00
+Alternativa D. R$ 360,00
 
-Alternativa E. R$ 360,00
+Alternativa E. R$ 60,00
 
 Questão 10. No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período. Qual é seu valor presente?
 
@@ -124,37 +124,37 @@ Alternativa E. R$ 600,00
 
 Questão 11. No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?
 
-Alternativa A. Somente a duração em meses.
+Alternativa A. Só o maior percentual destacado.
 
-Alternativa B. O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+Alternativa B. O último valor do CDI como se fosse o valor garantido para o próximo ano.
 
-Alternativa C. O último valor do CDI como se fosse o valor garantido para o próximo ano.
+Alternativa C. O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
 
 Alternativa D. A taxa com o custo somado ao rendimento.
 
-Alternativa E. Só o maior percentual destacado.
+Alternativa E. Somente a duração em meses.
 
 Questão 12. No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?
 
-Alternativa A. Se o investimento de seis meses é anunciado com taxa maior.
+Alternativa A. Se o anúncio menciona “reserva” em alguma parte.
 
 Alternativa B. Se o nome da segunda aplicação parece mais seguro.
 
-Alternativa C. Se a aplicação cobra uma taxa mensal.
+Alternativa C. Quando o dinheiro pode cair na conta em relação à data da manutenção.
 
-Alternativa D. Quando o dinheiro pode cair na conta em relação à data da manutenção.
+Alternativa D. Se a aplicação cobra uma taxa mensal.
 
-Alternativa E. Se o anúncio menciona “reserva” em alguma parte.
+Alternativa E. Se o investimento de seis meses é anunciado com taxa maior.
 
 Questão 13. No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?
 
-Alternativa A. Toda oscilação de preço passa a ser coberta pelo FGC.
+Alternativa A. O risco desaparece porque os nomes são diferentes.
 
 Alternativa B. A dificuldade dessa empresa para honrar seus compromissos.
 
 Alternativa C. O único risco é perder o acesso ao celular.
 
-Alternativa D. O risco desaparece porque os nomes são diferentes.
+Alternativa D. Toda oscilação de preço passa a ser coberta pelo FGC.
 
 Alternativa E. O risco depende apenas da tela usada para comprar.
 
@@ -162,71 +162,71 @@ Questão 14. No planejamento de um curso profissional. Uma pessoa encontra dois 
 
 Alternativa A. Os limites e critérios aplicáveis ao conjunto do conglomerado.
 
-Alternativa B. A quantidade de aplicativos que oferecem os CDBs.
+Alternativa B. O limite de cada oferta como se os bancos fossem sempre independentes.
 
 Alternativa C. Se há ações do grupo na bolsa.
 
-Alternativa D. O limite de cada oferta como se os bancos fossem sempre independentes.
+Alternativa D. A quantidade de aplicativos que oferecem os CDBs.
 
 Alternativa E. Só o percentual do CDI.
 
 Questão 15. No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?
 
-Alternativa A. Só o dinheiro originalmente aplicado.
+Alternativa A. O preço de venda naquele dia e os custos da operação.
 
-Alternativa B. O preço de venda naquele dia e os custos da operação.
+Alternativa B. A taxa da compra como se ainda fosse o preço de saída.
 
-Alternativa C. A taxa da compra como se ainda fosse o preço de saída.
+Alternativa C. Só o valor prometido para o vencimento.
 
 Alternativa D. A nota de crédito como se fixasse qualquer preço de venda.
 
-Alternativa E. Só o valor prometido para o vencimento.
+Alternativa E. Só o dinheiro originalmente aplicado.
 
 Questão 16. No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?
 
 Alternativa A. A palavra “educação” no nome do produto.
 
-Alternativa B. A idade dos participantes, mesmo se não mudar o fluxo.
+Alternativa B. A soma de todas as entradas, sem considerar as datas.
 
-Alternativa C. As datas das despesas e das entradas previstas, mês a mês.
+Alternativa C. O total das mensalidades dividido pelo número de investimentos.
 
-Alternativa D. O total das mensalidades dividido pelo número de investimentos.
+Alternativa D. As datas das despesas e das entradas previstas, mês a mês.
 
-Alternativa E. A soma de todas as entradas, sem considerar as datas.
+Alternativa E. A idade dos participantes, mesmo se não mudar o fluxo.
 
 Questão 17. No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?
 
-Alternativa A. O rendimento antes de qualquer desconto.
+Alternativa A. O valor maior que aparece no anúncio.
 
-Alternativa B. O valor maior que aparece no anúncio.
+Alternativa B. O valor do imposto somado ao retorno bruto.
 
-Alternativa C. O valor recebido após descontar as taxas e os impostos aplicáveis.
+Alternativa C. O rendimento antes de qualquer desconto.
 
 Alternativa D. A quantidade de cobranças, sem olhar os valores.
 
-Alternativa E. O valor do imposto somado ao retorno bruto.
+Alternativa E. O valor recebido após descontar as taxas e os impostos aplicáveis.
 
 Questão 18. No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
 
-Alternativa A. Toda queda de preço prova que o emissor deixou de pagar.
+Alternativa A. A venda muda quem emitiu o título.
 
-Alternativa B. O prazo contratado deixa de existir para todos.
+Alternativa B. Uma venda antecipada garante o valor previsto para o vencimento.
 
-Alternativa C. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+Alternativa C. Toda queda de preço prova que o emissor deixou de pagar.
 
-Alternativa D. Uma venda antecipada garante o valor previsto para o vencimento.
+Alternativa D. O prazo contratado deixa de existir para todos.
 
-Alternativa E. A venda muda quem emitiu o título.
+Alternativa E. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
 
 Questão 19. No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?
 
-Alternativa A. O índice pagará a diferença se alguma ação cair.
+Alternativa A. A carteira necessariamente subiu o mesmo percentual.
 
-Alternativa B. A carteira necessariamente subiu o mesmo percentual.
+Alternativa B. Toda ação brasileira subiu naquele período.
 
-Alternativa C. Precisa conferir as ações da carteira, pois o índice mede outra composição.
+Alternativa C. O índice pagará a diferença se alguma ação cair.
 
-Alternativa D. Toda ação brasileira subiu naquele período.
+Alternativa D. Precisa conferir as ações da carteira, pois o índice mede outra composição.
 
 Alternativa E. As ações passaram a ter retorno fixo.
 
@@ -234,10 +234,10 @@ Questão 20. No planejamento de um curso profissional. Uma ação distribuiu din
 
 Alternativa A. Só o preço da ação no dia da compra.
 
-Alternativa B. Só a distribuição, pois ela compensa qualquer queda.
+Alternativa B. O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
 
-Alternativa C. Só a venda, pois a distribuição não faz parte do investimento.
+Alternativa C. Só a distribuição, pois ela compensa qualquer queda.
 
-Alternativa D. A alta de um índice que não contém a ação.
+Alternativa D. Só a venda, pois a distribuição não faz parte do investimento.
 
-Alternativa E. O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+Alternativa E. A alta de um índice que não contém a ação.

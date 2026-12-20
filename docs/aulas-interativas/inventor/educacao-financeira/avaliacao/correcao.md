@@ -2,7 +2,7 @@
 
 Faixa Inventor. Use depois da tentativa.
 
-## Questão 1 • D
+## Questão 1 • C
 
 Como compromisso com a data e o valor da fatura.
 
@@ -14,73 +14,73 @@ Usar o rendimento líquido e a inflação do mesmo período.
 
 A comparação de poder de compra usa grandezas do mesmo período e considera os custos.
 
-## Questão 3 • D
+## Questão 3 • A
 
 R$ 205,00
 
 O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.
 
-## Questão 4 • A
+## Questão 4 • B
 
 R$ 66,00
 
 Multiplique cada parcela de R$ 22,00 por 3.
 
-## Questão 5 • B
+## Questão 5 • E
 
 10%
 
 A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.
 
-## Questão 6 • C
+## Questão 6 • E
 
 R$ 75,00
 
 Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.
 
-## Questão 7 • D
+## Questão 7 • C
 
 R$ 302,50
 
 Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.
 
-## Questão 8 • C
+## Questão 8 • D
 
 R$ 10,00
 
 Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.
 
-## Questão 9 • A
+## Questão 9 • D
 
 R$ 20,00
 
 O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.
 
-## Questão 10 • E
+## Questão 10 • A
 
 R$ 225,00
 
 A redução é de R$ 25,00. Subtraia do preço original.
 
-## Questão 11 • B
+## Questão 11 • E
 
 A regra de cálculo, que será aplicada à taxa do período.
 
 O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.
 
-## Questão 12 • A
+## Questão 12 • E
 
 O dinheiro precisa estar disponível antes do vencimento da despesa.
 
 O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
 
-## Questão 13 • E
+## Questão 13 • A
 
 O Banco A.
 
 O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
 
-## Questão 14 • E
+## Questão 14 • B
 
 A empresa emissora da debênture.
 
@@ -98,13 +98,13 @@ A regra de aniversário e o menor saldo do período.
 
 Ter acesso ao dinheiro e receber o rendimento são condições diferentes.
 
-## Questão 17 • B
+## Questão 17 • C
 
 Quem se compromete a pagar e o que pode acontecer se não pagar?
 
 Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
 
-## Questão 18 • B
+## Questão 18 • D
 
 Ler o tipo de produto e as condições de cobertura.
 
@@ -116,7 +116,7 @@ O fundo procura reproduzir o desempenho de uma referência segundo sua estratég
 
 O índice orienta a estratégia. O valor da cota e o resultado podem variar.
 
-## Questão 20 • E
+## Questão 20 • D
 
 Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
 

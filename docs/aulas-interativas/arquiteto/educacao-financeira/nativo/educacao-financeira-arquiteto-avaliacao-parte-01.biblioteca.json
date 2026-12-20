@@ -306,11 +306,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "No orçamento da loja, sem registrar o do comprador."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Como se fosse renda nova."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-3",
@@ -318,11 +318,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "Só quando o limite do cartão acabar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "Como se fosse renda nova."
                         },
                         {
                           "id": "blank",
@@ -348,7 +348,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q01"
@@ -369,7 +369,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "Somar a inflação ao saldo final como se fosse depósito."
                         },
                         {
                           "id": "opcao-2",
@@ -377,15 +377,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "Comparar somente os nomes dos produtos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
                           "id": "blank",
@@ -394,7 +394,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -411,7 +411,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q02"
@@ -432,23 +432,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 65,00"
+                          "label": "R$ 465,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 270,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 400,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 335,00"
                         },
                         {
+                          "id": "opcao-3",
+                          "label": "R$ 270,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 65,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 465,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "blank",
@@ -457,7 +457,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.",
@@ -474,7 +474,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q03"
@@ -495,15 +495,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 80,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 84,00"
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "R$ 88,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-4",
@@ -520,7 +520,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-2",
                       "explanation": "Multiplique cada parcela de R$ 22,00 por 4.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Multiplique cada parcela de R$ 22,00 por 4.",
@@ -537,7 +537,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q04"
@@ -562,19 +562,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "30%"
+                          "label": "14%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "20%"
+                          "label": "30%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "7,5%"
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "14%"
+                          "label": "7,5%"
                         },
                         {
                           "id": "blank",
@@ -600,7 +600,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q05"
@@ -621,23 +621,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 60,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 640,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 180,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 240,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 640,00"
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "R$ 0,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "blank",
@@ -646,7 +646,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-1",
                       "explanation": "Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.",
@@ -663,7 +663,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q06"
@@ -684,23 +684,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 589,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 529,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 520,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 460,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 589,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 400,00"
+                          "label": "R$ 529,00"
                         },
                         {
                           "id": "blank",
@@ -709,7 +709,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.",
@@ -726,7 +726,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q07"
@@ -789,7 +789,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q08"
@@ -814,7 +814,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 50,00"
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-3",
@@ -826,7 +826,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 80,00"
+                          "label": "R$ 50,00"
                         },
                         {
                           "id": "blank",
@@ -835,7 +835,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.",
@@ -852,7 +852,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q09"
@@ -873,7 +873,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 400,00"
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "opcao-2",
@@ -881,15 +881,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 340,00"
+                          "label": "R$ 460,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 60,00"
+                          "label": "R$ 340,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 460,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "blank",
@@ -898,7 +898,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-4",
                       "explanation": "A redução é de R$ 60,00. Subtraia do preço original.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A redução é de R$ 60,00. Subtraia do preço original.",
@@ -915,7 +915,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q10"
@@ -948,11 +948,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor final exato em reais."
+                          "label": "Que a taxa nunca cairá."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "O valor final exato em reais."
                         },
                         {
                           "id": "blank",
@@ -978,7 +978,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q11"
@@ -999,23 +999,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A existência de inflação elimina a diferença de prazo."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O nome do emissor substitui a data de acesso."
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
+                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "A taxa mais alta antecipa a data de venda."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "A existência de inflação elimina a diferença de prazo."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "O nome do emissor substitui a data de acesso."
                         },
                         {
                           "id": "blank",
@@ -1024,7 +1024,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
@@ -1041,7 +1041,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q12"
@@ -1066,19 +1066,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem comprou o papel."
+                          "label": "A corretora em qualquer situação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Banco Central."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "O administrador do índice de ações."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Quem comprou o papel."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "A corretora em qualquer situação."
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "blank",
@@ -1104,7 +1104,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q13"
@@ -1125,23 +1125,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A maior taxa garante cobertura maior."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A garantia cobre qualquer perda na revenda."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Toda dívida de empresa é um depósito bancário."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "A garantia cobre qualquer perda na revenda."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "Tudo que aparece no aplicativo recebe cobertura."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A maior taxa garante cobertura maior."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
                         },
                         {
                           "id": "blank",
@@ -1150,7 +1150,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
@@ -1167,7 +1167,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q14"
@@ -1188,15 +1188,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Uma venda antecipada garante o valor previsto para o vencimento."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "A venda muda quem emitiu o título."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
                         },
                         {
                           "id": "opcao-4",
@@ -1204,7 +1204,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
+                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
                         },
                         {
                           "id": "blank",
@@ -1213,7 +1213,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
@@ -1230,7 +1230,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q15"
@@ -1251,7 +1251,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "A data da próxima fatura do cartão."
                         },
                         {
                           "id": "opcao-2",
@@ -1259,15 +1259,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "A regra de aniversário e o menor saldo do período."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O preço atual de uma ação."
+                          "label": "O rendimento passado do Ibovespa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "O preço atual de uma ação."
                         },
                         {
                           "id": "blank",
@@ -1276,7 +1276,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
@@ -1293,7 +1293,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q16"
@@ -1314,23 +1314,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se todo título paga integralmente no primeiro dia."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Se a escola aceita o título como se fosse moeda."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Se o nome do título reserva uma vaga."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Se haverá um pagamento ligado à nota do estudante."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
                           "label": "Se o início e o calendário do fluxo atendem à despesa na data necessária."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Se a escola aceita o título como se fosse moeda."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Se todo título paga integralmente no primeiro dia."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Se o nome do título reserva uma vaga."
                         },
                         {
                           "id": "blank",
@@ -1339,7 +1339,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.",
@@ -1356,7 +1356,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q17"
@@ -1377,7 +1377,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Qual é o tamanho da letra do anúncio?"
                         },
                         {
                           "id": "opcao-2",
@@ -1385,15 +1385,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "O nome do produto garante o pagamento?"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Será que toda aplicação paga a mesma coisa?"
                         },
                         {
                           "id": "blank",
@@ -1402,7 +1402,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-4",
                       "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
@@ -1419,7 +1419,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q18"
@@ -1440,7 +1440,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "Todos os ETFs contêm uma única ação."
                         },
                         {
                           "id": "opcao-2",
@@ -1448,7 +1448,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "A compra vira um depósito bancário com a mesma proteção."
                         },
                         {
                           "id": "opcao-4",
@@ -1456,7 +1456,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "O índice se torna devedor de quem investe."
                         },
                         {
                           "id": "blank",
@@ -1482,7 +1482,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q19"
@@ -1503,11 +1503,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "O preço da cota só muda quando um prédio é vendido."
                         },
                         {
                           "id": "opcao-3",
@@ -1515,7 +1515,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
                         },
                         {
                           "id": "opcao-5",
@@ -1528,7 +1528,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
@@ -1545,7 +1545,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q20"
@@ -1590,11 +1590,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "No orçamento da loja, sem registrar o do comprador."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Como se fosse renda nova."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-3",
@@ -1602,11 +1602,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "Só quando o limite do cartão acabar."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "Como se fosse renda nova."
                         },
                         {
                           "id": "blank",
@@ -1632,7 +1632,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q01"
@@ -1653,7 +1653,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "Somar a inflação ao saldo final como se fosse depósito."
                         },
                         {
                           "id": "opcao-2",
@@ -1661,15 +1661,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "Comparar somente os nomes dos produtos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
                           "id": "blank",
@@ -1678,7 +1678,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -1695,7 +1695,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q02"
@@ -1716,23 +1716,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 65,00"
+                          "label": "R$ 465,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 270,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 400,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 335,00"
                         },
                         {
+                          "id": "opcao-3",
+                          "label": "R$ 270,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 65,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 465,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "blank",
@@ -1741,7 +1741,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-2",
                       "explanation": "O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.",
@@ -1758,7 +1758,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q03"
@@ -1779,15 +1779,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 80,00"
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "R$ 84,00"
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "R$ 88,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-4",
@@ -1804,7 +1804,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-2",
                       "explanation": "Multiplique cada parcela de R$ 22,00 por 4.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Multiplique cada parcela de R$ 22,00 por 4.",
@@ -1821,7 +1821,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q04"
@@ -1846,19 +1846,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "30%"
+                          "label": "14%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "20%"
+                          "label": "30%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "7,5%"
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "14%"
+                          "label": "7,5%"
                         },
                         {
                           "id": "blank",
@@ -1884,7 +1884,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q05"
@@ -1905,23 +1905,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 60,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 640,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 180,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 240,00"
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 640,00"
+                        },
+                        {
+                          "id": "opcao-4",
                           "label": "R$ 0,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "blank",
@@ -1930,7 +1930,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
+                      "answerId": "opcao-1",
                       "explanation": "Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.",
@@ -1947,7 +1947,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q06"
@@ -1968,23 +1968,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 589,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 529,00"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "R$ 520,00"
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-3",
                           "label": "R$ 460,00"
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "R$ 589,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 400,00"
+                          "label": "R$ 529,00"
                         },
                         {
                           "id": "blank",
@@ -1993,7 +1993,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.",
@@ -2010,7 +2010,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q07"
@@ -2073,7 +2073,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q08"
@@ -2098,7 +2098,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 50,00"
+                          "label": "R$ 80,00"
                         },
                         {
                           "id": "opcao-3",
@@ -2110,7 +2110,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 80,00"
+                          "label": "R$ 50,00"
                         },
                         {
                           "id": "blank",
@@ -2119,7 +2119,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-5",
                       "explanation": "O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.",
@@ -2136,7 +2136,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q09"
@@ -2157,7 +2157,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 400,00"
+                          "label": "R$ 60,00"
                         },
                         {
                           "id": "opcao-2",
@@ -2165,15 +2165,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 340,00"
+                          "label": "R$ 460,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 60,00"
+                          "label": "R$ 340,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 460,00"
+                          "label": "R$ 400,00"
                         },
                         {
                           "id": "blank",
@@ -2182,7 +2182,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
+                      "answerId": "opcao-4",
                       "explanation": "A redução é de R$ 60,00. Subtraia do preço original.",
                       "feedbackByChoiceId": {
                         "opcao-1": "A redução é de R$ 60,00. Subtraia do preço original.",
@@ -2199,7 +2199,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q10"
@@ -2232,11 +2232,11 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O valor final exato em reais."
+                          "label": "Que a taxa nunca cairá."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "O valor final exato em reais."
                         },
                         {
                           "id": "blank",
@@ -2262,7 +2262,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q11"
@@ -2283,23 +2283,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A existência de inflação elimina a diferença de prazo."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O nome do emissor substitui a data de acesso."
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
-                          "id": "opcao-4",
+                          "id": "opcao-2",
+                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "A taxa mais alta antecipa a data de venda."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "A existência de inflação elimina a diferença de prazo."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "O nome do emissor substitui a data de acesso."
                         },
                         {
                           "id": "blank",
@@ -2308,7 +2308,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
@@ -2325,7 +2325,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q12"
@@ -2350,19 +2350,19 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Quem comprou o papel."
+                          "label": "A corretora em qualquer situação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Banco Central."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "O administrador do índice de ações."
                         },
                         {
+                          "id": "opcao-4",
+                          "label": "Quem comprou o papel."
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "A corretora em qualquer situação."
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "blank",
@@ -2388,7 +2388,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q13"
@@ -2409,23 +2409,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A maior taxa garante cobertura maior."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A garantia cobre qualquer perda na revenda."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Toda dívida de empresa é um depósito bancário."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
+                          "label": "A garantia cobre qualquer perda na revenda."
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "Tudo que aparece no aplicativo recebe cobertura."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A maior taxa garante cobertura maior."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
                         },
                         {
                           "id": "blank",
@@ -2434,7 +2434,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-5",
                       "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
@@ -2451,7 +2451,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q14"
@@ -2472,15 +2472,15 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
-                        },
-                        {
-                          "id": "opcao-2",
                           "label": "Uma venda antecipada garante o valor previsto para o vencimento."
                         },
                         {
-                          "id": "opcao-3",
+                          "id": "opcao-2",
                           "label": "A venda muda quem emitiu o título."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
                         },
                         {
                           "id": "opcao-4",
@@ -2488,7 +2488,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Receber menos do que se esperava mesmo que o emissor continue pagando normalmente."
+                          "label": "Toda queda de preço prova que o emissor deixou de pagar."
                         },
                         {
                           "id": "blank",
@@ -2497,7 +2497,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.",
@@ -2514,7 +2514,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q15"
@@ -2535,7 +2535,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "A data da próxima fatura do cartão."
                         },
                         {
                           "id": "opcao-2",
@@ -2543,15 +2543,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "A regra de aniversário e o menor saldo do período."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O preço atual de uma ação."
+                          "label": "O rendimento passado do Ibovespa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "O preço atual de uma ação."
                         },
                         {
                           "id": "blank",
@@ -2560,7 +2560,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-3",
                       "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
@@ -2577,7 +2577,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q16"
@@ -2598,23 +2598,23 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se todo título paga integralmente no primeiro dia."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Se a escola aceita o título como se fosse moeda."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Se o nome do título reserva uma vaga."
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "Se haverá um pagamento ligado à nota do estudante."
                         },
                         {
-                          "id": "opcao-5",
+                          "id": "opcao-2",
                           "label": "Se o início e o calendário do fluxo atendem à despesa na data necessária."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Se a escola aceita o título como se fosse moeda."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Se todo título paga integralmente no primeiro dia."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Se o nome do título reserva uma vaga."
                         },
                         {
                           "id": "blank",
@@ -2623,7 +2623,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
+                      "answerId": "opcao-2",
                       "explanation": "O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.",
@@ -2640,7 +2640,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q17"
@@ -2661,7 +2661,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "Qual é o tamanho da letra do anúncio?"
                         },
                         {
                           "id": "opcao-2",
@@ -2669,15 +2669,15 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "O nome do produto garante o pagamento?"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "Será que toda aplicação paga a mesma coisa?"
                         },
                         {
                           "id": "blank",
@@ -2686,7 +2686,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-4",
                       "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
@@ -2703,7 +2703,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q18"
@@ -2724,7 +2724,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "Todos os ETFs contêm uma única ação."
                         },
                         {
                           "id": "opcao-2",
@@ -2732,7 +2732,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "A compra vira um depósito bancário com a mesma proteção."
                         },
                         {
                           "id": "opcao-4",
@@ -2740,7 +2740,7 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "O índice se torna devedor de quem investe."
                         },
                         {
                           "id": "blank",
@@ -2766,7 +2766,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q19"
@@ -2787,11 +2787,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "O preço da cota só muda quando um prédio é vendido."
                         },
                         {
                           "id": "opcao-3",
@@ -2799,7 +2799,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
                         },
                         {
                           "id": "opcao-5",
@@ -2812,7 +2812,7 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
                       "feedbackByChoiceId": {
                         "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
@@ -2829,7 +2829,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q20"

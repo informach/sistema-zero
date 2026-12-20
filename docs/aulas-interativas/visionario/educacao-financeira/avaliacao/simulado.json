@@ -10,10 +10,10 @@
     {
       "prompt": "Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
       "options": [
-        "No orçamento da loja, sem registrar o do comprador.",
         "Como se fosse renda nova.",
-        "Só depois de pagar juros.",
+        "No orçamento da loja, sem registrar o do comprador.",
         "Como compromisso com a data e o valor da fatura.",
+        "Só depois de pagar juros.",
         "Só quando o limite do cartão acabar."
       ],
       "correctAnswer": "Como compromisso com a data e o valor da fatura.",
@@ -29,11 +29,11 @@
     {
       "prompt": "Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
       "options": [
-        "Usar apenas o rendimento anunciado antes dos custos.",
         "Usar o rendimento líquido e a inflação do mesmo período.",
-        "Comparar qualquer taxa anual com a inflação de um dia.",
+        "Comparar somente os nomes dos produtos.",
+        "Usar apenas o rendimento anunciado antes dos custos.",
         "Somar a inflação ao saldo final como se fosse depósito.",
-        "Comparar somente os nomes dos produtos."
+        "Comparar qualquer taxa anual com a inflação de um dia."
       ],
       "correctAnswer": "Usar o rendimento líquido e a inflação do mesmo período.",
       "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
@@ -47,7 +47,7 @@
     },
     {
       "prompt": "Na preparação de um festival. A equipe recebeu 600 reais. Dos 180 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
-      "options": ["R$ 690,00", "R$ 510,00", "R$ 420,00", "R$ 90,00", "R$ 600,00"],
+      "options": ["R$ 420,00", "R$ 510,00", "R$ 600,00", "R$ 690,00", "R$ 90,00"],
       "correctAnswer": "R$ 510,00",
       "explanation": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
       "responseType": "choice",
@@ -60,7 +60,7 @@
     },
     {
       "prompt": "Na preparação de um festival. Um fornecedor pede 125 reais à vista. Outro cobra 5 parcelas de 27 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
-      "options": ["R$ 127,00", "R$ 130,00", "R$ 27,00", "R$ 125,00", "R$ 135,00"],
+      "options": ["R$ 135,00", "R$ 127,00", "R$ 125,00", "R$ 130,00", "R$ 27,00"],
       "correctAnswer": "R$ 135,00",
       "explanation": "Multiplique cada parcela de R$ 27,00 por 5.",
       "responseType": "choice",
@@ -73,7 +73,7 @@
     },
     {
       "prompt": "Na preparação de um festival. Uma cesta que custava 125 reais passou a custar 150 reais. Qual foi o aumento percentual dessa cesta?",
-      "options": ["10%", "40%", "19%", "20%", "25%"],
+      "options": ["10%", "20%", "40%", "25%", "19%"],
       "correctAnswer": "20%",
       "explanation": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
       "responseType": "choice",
@@ -86,7 +86,7 @@
     },
     {
       "prompt": "Na preparação de um festival. Uma simulação aplica juros simples de 20% por período a 600 reais durante 5 períodos. Qual é só o total de juros?",
-      "options": ["R$ 0,00", "R$ 600,00", "R$ 480,00", "R$ 1.200,00", "R$ 120,00"],
+      "options": ["R$ 0,00", "R$ 1.200,00", "R$ 480,00", "R$ 120,00", "R$ 600,00"],
       "correctAnswer": "R$ 600,00",
       "explanation": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
       "responseType": "choice",
@@ -99,7 +99,7 @@
     },
     {
       "prompt": "Na preparação de um festival. Num modelo sem taxas ou aportes, 600 reais rendem 20% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
-      "options": ["R$ 600,00", "R$ 720,00", "R$ 840,00", "R$ 984,00", "R$ 864,00"],
+      "options": ["R$ 720,00", "R$ 984,00", "R$ 864,00", "R$ 600,00", "R$ 840,00"],
       "correctAnswer": "R$ 864,00",
       "explanation": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
       "responseType": "choice",
@@ -112,7 +112,7 @@
     },
     {
       "prompt": "Na preparação de um festival. O preço de 125 reais sobe 25 reais e depois recebe 20% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?",
-      "options": ["R$ 120,00", "R$ 150,00", "R$ 100,00", "R$ 175,00", "R$ 125,00"],
+      "options": ["R$ 120,00", "R$ 100,00", "R$ 175,00", "R$ 150,00", "R$ 125,00"],
       "correctAnswer": "R$ 120,00",
       "explanation": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
       "responseType": "choice",
@@ -125,7 +125,7 @@
     },
     {
       "prompt": "Na preparação de um festival. A equipe já separou 180 reais para uma meta de 600 reais. Vai guardar mais 125 reais por mês durante 5 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
-      "options": ["R$ 600,00", "R$ 125,00", "R$ 0,00", "R$ 205,00", "R$ 180,00"],
+      "options": ["R$ 0,00", "R$ 600,00", "R$ 205,00", "R$ 125,00", "R$ 180,00"],
       "correctAnswer": "R$ 205,00",
       "explanation": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
       "responseType": "choice",
@@ -138,7 +138,7 @@
     },
     {
       "prompt": "Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?",
-      "options": ["R$ 480,00", "R$ 720,00", "R$ 840,00", "R$ 600,00", "R$ 120,00"],
+      "options": ["R$ 840,00", "R$ 720,00", "R$ 120,00", "R$ 600,00", "R$ 480,00"],
       "correctAnswer": "R$ 600,00",
       "explanation": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
       "responseType": "choice",
@@ -153,9 +153,9 @@
       "prompt": "Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
       "options": [
         "Só o maior percentual destacado.",
+        "Somente a duração em meses.",
         "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.",
         "O último valor do CDI como se fosse o valor garantido para o próximo ano.",
-        "Somente a duração em meses.",
         "A taxa com o custo somado ao rendimento."
       ],
       "correctAnswer": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.",
@@ -174,8 +174,8 @@
         "A existência de inflação elimina a diferença de prazo.",
         "O dinheiro precisa estar disponível antes do vencimento da despesa.",
         "O nome do emissor substitui a data de acesso.",
-        "A taxa mais alta antecipa a data de venda.",
-        "O vencimento da despesa muda quando se compra o título."
+        "O vencimento da despesa muda quando se compra o título.",
+        "A taxa mais alta antecipa a data de venda."
       ],
       "correctAnswer": "O dinheiro precisa estar disponível antes do vencimento da despesa.",
       "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
@@ -190,11 +190,11 @@
     {
       "prompt": "Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
       "options": [
-        "A empresa emissora da debênture.",
         "Quem comprou o papel.",
         "A corretora em qualquer situação.",
+        "O Banco Central.",
         "O administrador do índice de ações.",
-        "O Banco Central."
+        "A empresa emissora da debênture."
       ],
       "correctAnswer": "A empresa emissora da debênture.",
       "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
@@ -209,11 +209,11 @@
     {
       "prompt": "Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
       "options": [
-        "Se há ações do grupo na bolsa.",
         "A quantidade de aplicativos que oferecem os CDBs.",
-        "Os limites e critérios aplicáveis ao conjunto do conglomerado.",
+        "O limite de cada oferta como se os bancos fossem sempre independentes.",
         "Só o percentual do CDI.",
-        "O limite de cada oferta como se os bancos fossem sempre independentes."
+        "Os limites e critérios aplicáveis ao conjunto do conglomerado.",
+        "Se há ações do grupo na bolsa."
       ],
       "correctAnswer": "Os limites e critérios aplicáveis ao conjunto do conglomerado.",
       "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
@@ -228,9 +228,9 @@
     {
       "prompt": "Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
       "options": [
+        "O preço de venda naquele dia e os custos da operação.",
         "Só o valor prometido para o vencimento.",
         "Só o dinheiro originalmente aplicado.",
-        "O preço de venda naquele dia e os custos da operação.",
         "A taxa da compra como se ainda fosse o preço de saída.",
         "A nota de crédito como se fixasse qualquer preço de venda."
       ],
@@ -247,11 +247,11 @@
     {
       "prompt": "Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
       "options": [
-        "As datas das despesas e das entradas previstas, mês a mês.",
         "A palavra “educação” no nome do produto.",
-        "O total das mensalidades dividido pelo número de investimentos.",
         "A idade dos participantes, mesmo se não mudar o fluxo.",
-        "A soma de todas as entradas, sem considerar as datas."
+        "O total das mensalidades dividido pelo número de investimentos.",
+        "A soma de todas as entradas, sem considerar as datas.",
+        "As datas das despesas e das entradas previstas, mês a mês."
       ],
       "correctAnswer": "As datas das despesas e das entradas previstas, mês a mês.",
       "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
@@ -266,11 +266,11 @@
     {
       "prompt": "Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
       "options": [
-        "O valor recebido após descontar as taxas e os impostos aplicáveis.",
-        "O rendimento antes de qualquer desconto.",
         "A quantidade de cobranças, sem olhar os valores.",
         "O valor do imposto somado ao retorno bruto.",
-        "O valor maior que aparece no anúncio."
+        "O valor maior que aparece no anúncio.",
+        "O rendimento antes de qualquer desconto.",
+        "O valor recebido após descontar as taxas e os impostos aplicáveis."
       ],
       "correctAnswer": "O valor recebido após descontar as taxas e os impostos aplicáveis.",
       "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
@@ -285,11 +285,11 @@
     {
       "prompt": "Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
       "options": [
-        "Toda oscilação de preço passa a ser coberta pelo FGC.",
         "O risco desaparece porque os nomes são diferentes.",
-        "O risco depende apenas da tela usada para comprar.",
+        "Toda oscilação de preço passa a ser coberta pelo FGC.",
+        "O único risco é perder o acesso ao celular.",
         "A dificuldade dessa empresa para honrar seus compromissos.",
-        "O único risco é perder o acesso ao celular."
+        "O risco depende apenas da tela usada para comprar."
       ],
       "correctAnswer": "A dificuldade dessa empresa para honrar seus compromissos.",
       "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
@@ -305,10 +305,10 @@
       "prompt": "Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
       "options": [
         "As ações passaram a ter retorno fixo.",
-        "A carteira necessariamente subiu o mesmo percentual.",
-        "Toda ação brasileira subiu naquele período.",
         "O índice pagará a diferença se alguma ação cair.",
-        "Precisa conferir as ações da carteira, pois o índice mede outra composição."
+        "A carteira necessariamente subiu o mesmo percentual.",
+        "Precisa conferir as ações da carteira, pois o índice mede outra composição.",
+        "Toda ação brasileira subiu naquele período."
       ],
       "correctAnswer": "Precisa conferir as ações da carteira, pois o índice mede outra composição.",
       "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
@@ -323,11 +323,11 @@
     {
       "prompt": "Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
       "options": [
-        "Só a venda, pois a distribuição não faz parte do investimento.",
-        "Só o preço da ação no dia da compra.",
-        "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.",
         "Só a distribuição, pois ela compensa qualquer queda.",
-        "A alta de um índice que não contém a ação."
+        "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.",
+        "A alta de um índice que não contém a ação.",
+        "Só a venda, pois a distribuição não faz parte do investimento.",
+        "Só o preço da ação no dia da compra."
       ],
       "correctAnswer": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.",
       "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",

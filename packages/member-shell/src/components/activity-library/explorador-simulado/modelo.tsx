@@ -526,6 +526,7 @@ export type Correcao = Readonly<{
   /** A resposta certa escrita, na questão de número ("55" ou "55 cm"); null na escolha. */
   certaTexto: string | null
   acertou: boolean
+  peso?: number
   /** O porquê da escolha errada, como o servidor devolveu depois de encerrar. */
   porque: string
   comoPensar: string
@@ -598,6 +599,7 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       certa,
       certaTexto: questao.tipo === 'numero' ? (review?.answerText ?? null) : null,
       acertou,
+      ...(review?.assessmentWeight !== undefined ? { peso: review.assessmentWeight } : {}),
       porque,
       comoPensar: review?.explanation ?? '',
       aula: aulaDaHabilidade(review?.skillKey),
@@ -614,6 +616,19 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       ...(review?.whereItAppears ? { ondeAparece: review.whereItAppears } : {}),
     }
   })
+}
+
+/** A pontuação aparece quando todo o gabarito da tentativa informa os pesos. */
+export function textoDosPontos(correcao: readonly Correcao[] | null): string | null {
+  if (!correcao?.length) return null
+  let total = 0
+  let pontos = 0
+  for (const item of correcao) {
+    if (item.peso === undefined) return null
+    total += item.peso
+    if (item.acertou) pontos += item.peso
+  }
+  return `${pontos} de ${total} pontos`
 }
 
 /**

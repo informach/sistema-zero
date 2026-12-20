@@ -240,7 +240,7 @@ def final_activity(data):
             step['title'] = f'{"Situação" if young else "Questão"} {i}'
             if not young:
                 step['learning']['skillKey'] = 'educacao-financeira-' + question['macro'].lower()
-                step['learning']['problemFamilyKey'] = f'simulado-{band}:educacao-financeira:{question["family"]}'
+                step['learning']['problemFamilyKey'] = f'simulado-{band}:educacao-financeira:{question["family"]}:peso-{question["points"]}'
     if not young:
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))

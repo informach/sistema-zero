@@ -2,13 +2,13 @@
 
 Faixa Visionário. Use depois da tentativa.
 
-## Questão 1 • D
+## Questão 1 • C
 
 Como compromisso com a data e o valor da fatura.
 
 Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.
 
-## Questão 2 • B
+## Questão 2 • A
 
 Usar o rendimento líquido e a inflação do mesmo período.
 
@@ -20,25 +20,25 @@ R$ 510,00
 
 O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.
 
-## Questão 4 • E
+## Questão 4 • A
 
 R$ 135,00
 
 Multiplique cada parcela de R$ 27,00 por 5.
 
-## Questão 5 • D
+## Questão 5 • B
 
 20%
 
 A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.
 
-## Questão 6 • B
+## Questão 6 • E
 
 R$ 600,00
 
 Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.
 
-## Questão 7 • E
+## Questão 7 • C
 
 R$ 864,00
 
@@ -50,7 +50,7 @@ R$ 120,00
 
 O desconto incide sobre R$ 150,00, que é o preço depois do aumento.
 
-## Questão 9 • D
+## Questão 9 • C
 
 R$ 205,00
 
@@ -62,7 +62,7 @@ R$ 600,00
 
 Divida R$ 720,00 pelo fator correspondente a 100% + 20%.
 
-## Questão 11 • B
+## Questão 11 • C
 
 O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
 
@@ -74,31 +74,31 @@ O dinheiro precisa estar disponível antes do vencimento da despesa.
 
 O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
 
-## Questão 13 • A
+## Questão 13 • E
 
 A empresa emissora da debênture.
 
 Distribuir o investimento e emitir a dívida são papéis diferentes.
 
-## Questão 14 • C
+## Questão 14 • D
 
 Os limites e critérios aplicáveis ao conjunto do conglomerado.
 
 A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.
 
-## Questão 15 • C
+## Questão 15 • A
 
 O preço de venda naquele dia e os custos da operação.
 
 O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.
 
-## Questão 16 • A
+## Questão 16 • E
 
 As datas das despesas e das entradas previstas, mês a mês.
 
 Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.
 
-## Questão 17 • A
+## Questão 17 • E
 
 O valor recebido após descontar as taxas e os impostos aplicáveis.
 
@@ -110,13 +110,13 @@ A dificuldade dessa empresa para honrar seus compromissos.
 
 Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.
 
-## Questão 19 • E
+## Questão 19 • D
 
 Precisa conferir as ações da carteira, pois o índice mede outra composição.
 
 A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.
 
-## Questão 20 • C
+## Questão 20 • B
 
 O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
 

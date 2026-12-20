@@ -162,12 +162,20 @@ def generate():
             ('MA01', 'FFFFFMMMDD'), ('MA02', 'FFFMMMDD'), ('MA03', 'FF')]
         labels = [(macro, rating) for macro, ratings in groups for rating in ratings]
         difficulty = {'F': ('fácil', 3), 'M': ('médio', 4), 'D': ('difícil', 5)}
-        for i, (q, (macro, rating)) in enumerate(zip(questions, labels, strict=True), 1):
+        positions = list(range(5)) * (len(questions) // 5)
+        rng = random.Random(dataset['key'])
+        rng.shuffle(positions)
+        while any(a == b == c for a, b, c in zip(positions, positions[1:], positions[2:])):
+            rng.shuffle(positions)
+        for i, (q, (macro, rating), position) in enumerate(zip(questions, labels, positions, strict=True), 1):
             grade, points = difficulty[rating]
             q.update(key=f'{dataset["key"]}-v2-q{i:02d}', family=f'avaliacao-reservada-{band}-v2-{i}',
                      reservedForAssessment=True, macro=macro, targetDifficulty=grade, points=points)
             assert len(q['options']) == len(set(q['options'])) == 5
-            random.Random(q['key']).shuffle(q['options'])
+            alternatives = [option for option in q['options'] if option != q['correctAnswer']]
+            rng.shuffle(alternatives)
+            alternatives.insert(position, q['correctAnswer'])
+            q['options'] = alternatives
             student += [f'## Questão {i}', '', q['prompt'], ''] + [
                 f'- {chr(65+j)}. {option}' for j, option in enumerate(q['options'])
             ] + ['']

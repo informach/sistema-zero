@@ -342,6 +342,7 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
   await p.tocar('Começar o simulado')
   expect(p.tem('renda que talvez não entre')).toBe(true)
   expect(p.tem(explanation)).toBe(false)
+  expect(p.tem('de 74 pontos')).toBe(false)
   await p.tocar('Ler em partes')
   expect(p.tem('O que pede')).toBe(true)
   await p.tocar('Ver a figura')
@@ -358,6 +359,7 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
     },
   })
   expect(resultado.tem('Acertou 1 de 20')).toBe(true)
+  expect(resultado.tem('3 de 74 pontos')).toBe(true)
   expect(buscouQuestaoAberta).toBe(false)
   await resultado.tocar('Ver a correção')
   await resultado.tocar('Anterior')
