@@ -1,6 +1,7 @@
 import { PensaBoardViewSchema } from '@sistemazero/core/pensa'
 import {
   type PensaFaiscaStory,
+  pensaIdeaBoardId,
   pensaIdeaProjectId,
   readPensaFaiscaStory,
 } from '@sistemazero/core/pensa/faisca'
@@ -30,6 +31,20 @@ export function pensaIdeaMatchesProject(boardId: string | null, projectId: strin
   } catch {
     return false
   }
+}
+
+/** A galeria da Faísca também abre o jogo sem ?ideia=. Um vínculo explícito
+ * divergente nunca autoriza uma leitura. A permissão do quadro continua no BFF. */
+export function resolvePensaIdeaBoard(
+  projectId: string | null,
+  linkedBoardId: string | null,
+  fromFaiscaGallery: boolean,
+): string | null {
+  if (!projectId) return null
+  if (linkedBoardId !== null) {
+    return pensaIdeaMatchesProject(linkedBoardId, projectId) ? linkedBoardId : null
+  }
+  return fromFaiscaGallery ? pensaIdeaBoardId(projectId) : null
 }
 
 /**

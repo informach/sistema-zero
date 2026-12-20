@@ -1,3 +1,4 @@
+import { pensaIdeaBoardId } from '@sistemazero/core/pensa/faisca'
 import { CREATOR_GALLERY_EMPTY } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -68,8 +69,6 @@ export const FAISCA_PLACE_LABEL: Readonly<Record<FaiscaGamePlace, string>> = {
   mesa: CENA_VIVA_START_CHOICES[1].title,
   outro: 'Outro jogo',
 }
-
-const PENSA_IDEA_ID = /^ideia-[0-9a-f]{32}$/
 
 /** Projeto que pede o cartão de sempre (recuperar, baixar a cópia guardada). */
 function needsRecoveryCard(summary: ProjectSummary): boolean {
@@ -401,7 +400,7 @@ function GameTile({
       document.removeEventListener('keydown', onKey)
     }
   }, [menuOpen, onCloseMenu])
-  const idea = PENSA_IDEA_ID.test(summary.id)
+  const idea = pensaIdeaBoardId(summary.id) !== null
   return (
     <li className="sz-fx-jogo" data-sz-faisca-game={summary.id}>
       <button

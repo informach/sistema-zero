@@ -4526,6 +4526,43 @@
     }
   }
 
+  /* Na aula estreita e no celular, a mesa precisa da largura inteira.
+     A rolagem inclui os botões de edição e deixa o desenho 3D livre. */
+  @container mesa-faisca (max-width: 42rem) {
+    .mld-fx-body {
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .mld-fx-rail {
+      width: auto;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.75rem 0.875rem;
+    }
+    .mld-fx-stage {
+      flex: 1 0 auto;
+    }
+    .mld-fx-stage__canvas {
+      min-height: 14rem;
+    }
+    [data-mld-faisca] .mld-fx-side {
+      width: 100%;
+      overflow: visible;
+    }
+    .mld-fx-actions {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .mld-fx-acao--tirar {
+      flex-direction: column;
+    }
+    .mld-fx-cores {
+      grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+      padding: 0.25rem;
+      gap: 1rem;
+    }
+  }
+
   /* A festa do "Pronto!". */
   .mld-fx-festa {
     position: absolute;
@@ -6570,6 +6607,19 @@
     position: fixed;
     inset: 4rem 0.75rem auto;
     width: auto;
+  }
+  .mld-fx--inventor .mld-inv-topo {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
+  }
+  .mld-fx--inventor .mld-inv-tarefas {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.375rem;
+  }
+  .mld-fx--inventor .mld-inv-vistas__grupo {
+    flex: none;
   }
   .mld-fx--inventor .mld-inv-vistas {
     max-width: calc(100% - 1rem);

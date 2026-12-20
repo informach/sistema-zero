@@ -209,6 +209,14 @@ export function pensaIdeaProjectId(boardId: string): string {
   return `ideia-${hex}`
 }
 
+/** Inverte o id determinístico ao reabrir pela galeria, sem depender do endereço do Pensa. */
+export function pensaIdeaBoardId(projectId: string): string | null {
+  const match = /^ideia-([0-9a-f]{8})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{4})([0-9a-f]{12})$/.exec(
+    projectId,
+  )
+  return match ? match.slice(1).join('-') : null
+}
+
 // ── A história da ponte ──────────────────────────────────────────────────────────────────────
 
 export const PENSA_FAISCA_STEPS = ['primeiro', 'depois', 'final'] as const

@@ -2223,7 +2223,11 @@
   }
   [data-pinta-theme] .pin-faisca--explorador .pin-faisca-trilho {
     flex-direction: row;
+    /* As faixas seguintes definem a largura da coluna no desktop.
+       Na horizontal, o trilho sempre acompanha a área de desenho. */
     width: auto;
+    min-width: 100%;
+    box-sizing: border-box;
     padding: 0.5rem 0.75rem 0.75rem;
     overflow-x: auto;
     overflow-y: hidden;

@@ -5,6 +5,7 @@ import {
   pensaIdeaBoardPath,
   pensaIdeaMatchesProject,
   pensaIdeaStudioPath,
+  resolvePensaIdeaBoard,
 } from '../src/lib/pensa-idea'
 
 /**
@@ -78,6 +79,16 @@ describe('os endereços da ideia', () => {
     expect(pensaIdeaMatchesProject(null, PROJECT_ID)).toBe(false)
     expect(pensaIdeaMatchesProject(BOARD_ID, null)).toBe(false)
   })
+})
+
+test('a galeria da Faísca recupera o mesmo quadro sem depender do link original', () => {
+  expect(resolvePensaIdeaBoard(PROJECT_ID, null, true)).toBe(BOARD_ID)
+  expect(resolvePensaIdeaBoard(PROJECT_ID, BOARD_ID, false)).toBe(BOARD_ID)
+  expect(resolvePensaIdeaBoard(PROJECT_ID, null, false)).toBeNull()
+  expect(resolvePensaIdeaBoard(PROJECT_ID, BOARD_ID.replace('0', '1'), true)).toBeNull()
+  expect(resolvePensaIdeaBoard(`${PROJECT_ID}-copia`, null, true)).toBeNull()
+  expect(resolvePensaIdeaBoard(PROJECT_ID.replace('ideia-', 'pensa-'), null, true)).toBeNull()
+  expect(resolvePensaIdeaBoard(null, BOARD_ID, true)).toBeNull()
 })
 
 describe('loadPensaIdeaStory', () => {

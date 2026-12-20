@@ -31,11 +31,7 @@ import type { EmbeddedCreationControl } from '../../lib/embedded-creation-contro
 import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
-import {
-  loadPensaIdeaStory,
-  pensaIdeaBoardPath,
-  pensaIdeaMatchesProject,
-} from '../../lib/pensa-idea'
+import { loadPensaIdeaStory, pensaIdeaBoardPath, resolvePensaIdeaBoard } from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -113,7 +109,7 @@ export function StudioFullClient({
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
-  ideaBoardId = null,
+  ideaBoardId: linkedBoardId = null,
   pintaOwned = false,
   moldaOwned = false,
   narrationEnabled = false,
@@ -723,8 +719,12 @@ export function StudioFullClient({
   // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Quadro que não é uma
   // ideia da Faísca: sem faixa. Falha de rede ou do servidor: a faixa diz "Sua ideia não veio
   // agora" com "Tentar de novo" (canvas "Estados da Faísca, parte 2"); o jogo abre igual.
-  const ideaProjectId =
-    !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
+  const ideaProjectId = !taskId && view.name === 'editor' ? view.projectId : null
+  const ideaBoardId = resolvePensaIdeaBoard(
+    ideaProjectId,
+    ideaProjectId === initialProjectId ? linkedBoardId : null,
+    creatorBand === 'faisca',
+  )
   const [loadedIdea, setLoadedIdea] = useState<{
     story: PensaFaiscaStory | 'failed'
     boardId: string
