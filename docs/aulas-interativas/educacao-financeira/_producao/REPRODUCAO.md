@@ -25,7 +25,7 @@ python3 docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/g
 bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
 ```
 
-Sem `--check`, o gerador atualiza os arquivos de avaliação, os roteiros de voz e os sete manifestos finais. A validação confere a faixa e a posição no catálogo, compara os gabaritos com as duas variantes nativas e testa a projeção do aluno sem soluções. O relatório inclui as contagens e os hashes das fontes e dos manifestos. Para homologação, use os sete manifestos na prévia do Admin e confirme que as tentativas anteriores continuam ligadas às suas revisões.
+Sem `--check`, o gerador atualiza os arquivos de avaliação, os roteiros de voz e os sete manifestos finais. A validação confere a faixa, seu nome de exibição no título da biblioteca e a posição no catálogo, compara os gabaritos com as duas variantes nativas e testa a projeção do aluno sem soluções. O relatório inclui as contagens e os hashes das fontes e dos manifestos. Para homologação, use os sete manifestos na prévia do Admin e confirme que as tentativas anteriores continuam ligadas às suas revisões.
 
 ## Staging
 

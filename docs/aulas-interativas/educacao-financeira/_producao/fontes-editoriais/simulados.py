@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,random
 from atividades import choice, clean, money
+from perfis import PROFILE_NAMES
 from projeto import BASE
 
 def cq(prompt,good,bad,explanation):
@@ -148,8 +149,6 @@ LEVELS = {
     'visionario': 'Nível3',
     'realizador': 'Percurso adulto',
 }
-TITLES = {band: band.capitalize() for band in LEVELS}
-TITLES['visionario'] = 'Visionário'
 
 
 def write_json(path, value):
@@ -193,8 +192,8 @@ def generate():
         dataset = dict(key=f'olitef-{band}-simulado-autoral', publicName=title, internalLevel=level,
                        ageBand=band, state='autoria-local-nao-publicada', version=3,
                        durationMinutes=90 if junior else 100, questions=questions)
-        student = [f'# {title} • {TITLES[band]}', '', student_intro, '']
-        answer = ['# Respostas comentadas', '', f'Faixa {TITLES[band]}. Use depois da tentativa.', '']
+        student = [f'# {title} • {PROFILE_NAMES[band]}', '', student_intro, '']
+        answer = ['# Respostas comentadas', '', f'Faixa {PROFILE_NAMES[band]}. Use depois da tentativa.', '']
         groups = [('MA01', 'FFFFMMDD'), ('MA02', 'FFFMD'), ('MA03', 'FF')] if junior else [
             ('MA01', 'FFFFFMMMDD'), ('MA02', 'FFFMMMDD'), ('MA03', 'FF')]
         labels = [(macro, rating) for macro, ratings in groups for rating in ratings]

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,copy,math,re,textwrap,os
 from faisca_pratica import incluir_pratica
+from perfis import PROFILE_NAMES
 from projeto import REPO,COMMON,TARGETS
 
 NS='informach.educacao-financeira'
@@ -244,7 +245,7 @@ def final_activity(data):
     if not young:
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
-    title = 'Educação financeira • ' + band + (' • pequenas escolhas' if young else ' • revisão final')
+    title = 'Educação financeira • ' + PROFILE_NAMES[band] + (' • Pequenas escolhas' if young else ' • Revisão final')
     return library_manifest(slug, title, [activity], version=activity['contentVersion'])
 
 
