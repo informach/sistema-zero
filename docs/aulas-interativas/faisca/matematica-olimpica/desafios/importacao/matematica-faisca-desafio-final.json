@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-faisca-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-faisca-desafio-final",
     "title": "Matemática · Faísca · Desafio final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "matematica-faisca-desafio-final",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "A feira das brincadeiras",
         "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
@@ -484,25 +484,25 @@
                     "version": 1,
                     "prompt": "Veja as formas que se repetem. O que vem no espaço vazio?",
                     "hints": [
-                      "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                      "Aponte os dois grupos de três formas. Com que forma cada grupo começa?"
                     ],
                     "figure": {
                       "title": "Bandeirinhas em fila",
-                      "description": "Círculo, quadrado, quadrado, círculo, espaço vazio.",
+                      "description": "Círculo, quadrado e quadrado. Círculo, quadrado e quadrado. Depois, um espaço vazio.",
                       "kind": "illustration",
                       "width": 420,
                       "height": 180,
                       "elements": [
                         {
                           "shape": "circle",
-                          "center": [64, 87],
+                          "center": [32, 87],
                           "radius": 18,
                           "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [121, 69],
+                          "origin": [70, 69],
                           "width": 36,
                           "height": 36,
                           "color": "teal",
@@ -510,7 +510,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [191, 69],
+                          "origin": [126, 69],
                           "width": 36,
                           "height": 36,
                           "color": "teal",
@@ -518,14 +518,30 @@
                         },
                         {
                           "shape": "circle",
-                          "center": [279, 87],
+                          "center": [200, 87],
                           "radius": 18,
                           "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [328, 59],
+                          "origin": [238, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [294, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [348, 59],
                           "width": 56,
                           "height": 56,
                           "color": "ink",
@@ -533,7 +549,7 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [348, 96],
+                          "origin": [369, 96],
                           "text": "?",
                           "size": 24,
                           "color": "ink"
@@ -558,12 +574,12 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou.",
-                        "opcao-3": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                        "opcao-2": "Aponte os dois grupos de três formas. Com que forma cada grupo começa?",
+                        "opcao-3": "Aponte os dois grupos de três formas. Com que forma cada grupo começa?"
                       },
-                      "explanation": "Depois de cada círculo vêm dois quadrados. O próximo é o primeiro quadrado do segundo grupo."
+                      "explanation": "Cada grupo começa com um círculo. Depois dos dois quadrados, começa outro grupo com um círculo."
                     }
                   }
                 },
@@ -1208,25 +1224,25 @@
                     "version": 1,
                     "prompt": "Veja as formas que se repetem. O que vem no espaço vazio?",
                     "hints": [
-                      "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                      "Aponte os dois grupos de três formas. Com que forma cada grupo começa?"
                     ],
                     "figure": {
                       "title": "Bandeirinhas em fila",
-                      "description": "Círculo, quadrado, quadrado, círculo, espaço vazio.",
+                      "description": "Círculo, quadrado e quadrado. Círculo, quadrado e quadrado. Depois, um espaço vazio.",
                       "kind": "illustration",
                       "width": 420,
                       "height": 180,
                       "elements": [
                         {
                           "shape": "circle",
-                          "center": [64, 87],
+                          "center": [32, 87],
                           "radius": 18,
                           "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [121, 69],
+                          "origin": [70, 69],
                           "width": 36,
                           "height": 36,
                           "color": "teal",
@@ -1234,7 +1250,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [191, 69],
+                          "origin": [126, 69],
                           "width": 36,
                           "height": 36,
                           "color": "teal",
@@ -1242,14 +1258,30 @@
                         },
                         {
                           "shape": "circle",
-                          "center": [279, 87],
+                          "center": [200, 87],
                           "radius": 18,
                           "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [328, 59],
+                          "origin": [238, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [294, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [348, 59],
                           "width": 56,
                           "height": 56,
                           "color": "ink",
@@ -1257,7 +1289,7 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [348, 96],
+                          "origin": [369, 96],
                           "text": "?",
                           "size": 24,
                           "color": "ink"
@@ -1282,12 +1314,12 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou.",
-                        "opcao-3": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                        "opcao-2": "Aponte os dois grupos de três formas. Com que forma cada grupo começa?",
+                        "opcao-3": "Aponte os dois grupos de três formas. Com que forma cada grupo começa?"
                       },
-                      "explanation": "Depois de cada círculo vêm dois quadrados. O próximo é o primeiro quadrado do segundo grupo."
+                      "explanation": "Cada grupo começa com um círculo. Depois dos dois quadrados, começa outro grupo com um círculo."
                     }
                   }
                 },

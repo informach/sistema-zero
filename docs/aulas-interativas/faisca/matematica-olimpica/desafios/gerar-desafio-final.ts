@@ -95,20 +95,23 @@ const situacoes = [
     title: 'Bandeirinhas em fila',
     skill: 'f-padrao',
     prompt: 'Veja as formas que se repetem. O que vem no espaço vazio?',
-    description: 'Círculo, quadrado, quadrado, círculo, espaço vazio.',
+    description:
+      'Círculo, quadrado e quadrado. Círculo, quadrado e quadrado. Depois, um espaço vazio.',
     elements: [
-      bolinha(64, 87),
-      caixa(121, 69, 36, 36, 'teal', false),
-      caixa(191, 69, 36, 36, 'teal', false),
-      bolinha(279, 87),
-      caixa(328, 59, 56, 56),
-      legenda(348, 96, '?'),
+      bolinha(32, 87),
+      caixa(70, 69, 36, 36, 'teal', false),
+      caixa(126, 69, 36, 36, 'teal', false),
+      bolinha(200, 87),
+      caixa(238, 69, 36, 36, 'teal', false),
+      caixa(294, 69, 36, 36, 'teal', false),
+      caixa(348, 59, 56, 56),
+      legenda(369, 96, '?'),
     ],
     options: ['Círculo', 'Quadrado', 'Triângulo'],
-    correct: 1,
-    hint: 'Ache o primeiro grupo de três formas e veja como o segundo grupo começou.',
+    correct: 0,
+    hint: 'Aponte os dois grupos de três formas. Com que forma cada grupo começa?',
     explanation:
-      'Depois de cada círculo vêm dois quadrados. O próximo é o primeiro quadrado do segundo grupo.',
+      'Cada grupo começa com um círculo. Depois dos dois quadrados, começa outro grupo com um círculo.',
   },
   {
     id: 'posicao',
@@ -221,7 +224,7 @@ export const manifesto = ActivityManifestSchema.parse({
   kind: 'library',
   sourceNamespace: namespace,
   key: slug,
-  contentVersion: 1,
+  contentVersion: 2,
   library: {
     slug,
     title: 'Matemática · Faísca · Desafio final',
@@ -232,7 +235,7 @@ export const manifesto = ActivityManifestSchema.parse({
     {
       sourceNamespace: namespace,
       key: slug,
-      contentVersion: 1,
+      contentVersion: 2,
       content: {
         title,
         description: objective,
