@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7d9600d574faf4f7907b4d4b845d9764a261724d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0df7a2fe567009bc5909de02daf63c6fef2379fe'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: trilhas
+      - name: previas
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -35,13 +35,13 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
           import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
-          function remote(cmd){
+          function remote(cmd,input){
            const ssh=prepareSsh(process.env)
            const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
            try{
             let output=''
             try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:170000,maxBuffer:10485760})
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
             }catch(e){output=String(e.stdout??'')}
             const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
             if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
@@ -70,64 +70,33 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const publication=readFileSync(math+'publicacao-remota.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return link(p,call)')+'\n'+publication+'\n'+link.toString()
-          async function link(p,call){
-           const libs=new Map()
-           let after=''
-           for(let n=0;n<80;n++){
-            const res=await call('/activity-libraries?limit=20'+after)
-            for(const l of res.items)libs.set(l.slug,l.id)
-            if(!res.nextCursor)break
-            after='&after='+encodeURIComponent(JSON.stringify(res.nextCursor))
-           }
-           const result=[]
-           for(const comp of [true,false]){
-           let phase='bibliotecas'
-           try{
-           const slugs=comp?['basico','intermediario','avancado'].map(x=>'computacao-faisca-'+x):['base','intermediaria','aberta'].map(x=>'avaliacao-realizador-'+x)
-           const items=[]
-           for(const slug of slugs){
-           const id=libs.get(slug)
-           if(!id)throw Error('biblioteca ausente '+slug)
-           const l=await call('/activity-libraries/'+id)
-           if(l.state!=='published'||l.slug!==slug||l.publishedActivityCount!==(comp?6:1))throw Error('incompleta '+slug)
-           items.push({kind:'library',id,challenge:false})
-           }
-           phase='trilha'
-           const name=comp?'Computação · Faísca':'Matemática · Realizador'
-           const ageBand=comp?'faisca':'realizador',areaSlug=comp?'computacao':'matematica'
-           const ownedTrackNames=[name]
-           const matrix=await call('/band-tracks')
-           const found=matrix.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand===ageBand&&t.areaSlug===areaSlug)
-           if(found.length>1||(!comp&&!found.length))throw Error('matriz')
-           const track=found.length?await call('/band-tracks/'+found[0].id):await perform({...p,action:'track',ownedTrackNames,track:{name,ageBand,areaSlug,audience:'kids',objective:'Descobrir padrões, criar sequências e escolher o que compartilhar com segurança.',goals:['Mostrar os passos de um plano.','Testar uma ideia e ajustar o que não deu certo.','Pedir ajuda antes de compartilhar dados.'],items}},call)
-           if(track.name!==name||track.ageBand!==ageBand||track.areaSlug!==areaSlug||track.archived)throw Error('identidade')
-           const previous=track.items.map(({kind,id,challenge,unitId})=>({kind,id,challenge,unit:unitId??null}))
-           if(comp&&(previous.length!==3||previous.some((x,i)=>x.kind!=='library'||x.id!==items[i].id||x.challenge)))throw Error('divergencia')
-           if(!comp&&track.status!=='published')throw Error('rascunho')
-           const next=previous.slice()
-           if(!comp){
-           const anchor=next.findIndex(x=>x.kind==='library'&&x.id===libs.get('matematica-realizador-avancado'))
-           if(anchor<0)throw Error('referencia')
-           const missing=items.filter(t=>!next.some(x=>x.kind===t.kind&&x.id===t.id))
-           next.splice(anchor+1,0,...missing.map(t=>({...t,unit:next[anchor].unit})))
-           }
-           phase='publicar'
-           if(track.status!=='published'||next.length!==previous.length){
-           await call('/band-tracks/'+track.id,'PATCH',{version:track.version,status:'published',...(comp?{}:{items:next})})
-           }
-           const live=await call('/band-tracks/'+track.id)
-           if(live.status!=='published'||live.items.length!==next.length||live.items.some((x,i)=>x.id!==next[i].id||x.challenge!==next[i].challenge||(x.unitId??null)!==next[i].unit))throw Error('vinculos')
-           if(items.some(y=>!live.items.some(x=>x.id===y.id&&x.state==='live')))throw Error('estado')
-           result.push({name,total:live.items.length,added:live.items.length-previous.length,state:live.status})
-           }catch(e){result.push({comp,phase,error:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,180)})}
-           }
-           return result
+          const source=original.replace('return perform(p, call)','return inspect(p,call)')+'\n'+inspect.toString()
+          async function inspect(p,call){
+           const m=p.manifest
+           const scope=m.library.slug
+           const preview=await call('/activity-manifests/preview','POST',{manifest:m,targetLibraryId:null})
+           const counts={}
+           for(const x of preview.items)counts[x.status]=(counts[x.status]||0)+1
+           const out={scope,library:preview.library.status,counts}
+           if(counts.conflict||preview.library.status==='conflict') out.reason=(preview.library.reason||preview.items.find(x=>x.status==='conflict')?.reason||'conflito').slice(0,145)
+           return out
           }
-          const results=request(source,async p=>run(p),null)
-          for(const row of results){console.log('CATALOGO trilhas '+JSON.stringify(row));if(!row.state)process.exitCode=1}
+          function probe(m){
+           try{return request(source,async(p,manifest)=>run({...p,manifest}),m)}catch(e){return {scope:m.library.slug,error:e.message.slice(0,84)}}
+          }
+          const fin=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
+          const mt=read(math+'catalogo-staging.json')
+          const lib=(a,slug)=>a.libraries.find(b=>b.slug===slug).files[0]
+          for(const file of [lib(fin,'educacao-financeira-realizador-avancado'),lib(fin,'educacao-financeira-faisca-basico'),lib(mt,'matematica-realizador-basico'),lib(mt,'matematica-arquiteto-intermediario'),lib(mt,'avaliacao-canguru-s-realizador')]){
+           const res=probe(read(file))
+           console.log('CATALOGO diagnostico '+JSON.stringify(res))
+           if(res.error)process.exitCode=1
+          }
           NODE
