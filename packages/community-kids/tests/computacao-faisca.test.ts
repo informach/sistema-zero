@@ -514,8 +514,8 @@ test('os dois sinais são recuperados da tentativa por etapa mesmo sem rascunho 
   const game = advanced[3]!
   const content = toLearnerActivityContent(game, game.variants[0]!.id)!
   const template = playerView({ content })
-  for (const gesture of ['hand', 'clap'])
-    for (const drawing of ['leaf', 'star']) {
+  for (const gesture of ['hand', 'clap'] as const)
+    for (const drawing of ['leaf', 'star'] as const) {
       const view: ActivityPlayerView = {
         ...template,
         attempt: { ...template.attempt, activityId: item.activityId, variantId: content.variantId },
