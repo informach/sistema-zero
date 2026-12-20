@@ -101,7 +101,7 @@
   input,
   button,
   .home {
-    font: 800 1rem Nunito;
+    font: 800 1rem Nunito, sans-serif;
     color: #182640;
     min-height: 46px;
     border: 1.5px solid #bccee0;
@@ -152,7 +152,7 @@
     border-color: var(--bd);
   }
   .stats b {
-    font: 800 1.7rem / 1.05 Baloo2;
+    font: 800 1.7rem / 1.05 Baloo2, sans-serif;
     display: block;
   }
   .stats span {
@@ -513,7 +513,7 @@
             <option>Plano</option>
           </select></label
         ><label>Buscar<input type="search" id="term" placeholder="Código ou tema"></label
-        ><button id="clear">Limpar</button>
+        ><button type="button" id="clear">Limpar</button>
       </div>
     </section>
     <details class="guide">
@@ -548,7 +548,7 @@
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
-    <div class="bar"><b id="total" role="status"></b><button id="expand">Abrir fichas</button></div>
+    <div class="bar"><b id="total" role="status"></b><button type="button" id="expand">Abrir fichas</button></div>
     <section class="list" id="list"></section>
   </main>
   <script>
@@ -3662,8 +3662,10 @@
   by('clear').onclick = clearFilters
   level.onchange = axis.onchange = statusEl.onchange = term.oninput = render
   by('expand').onclick = () => {
-    let show = !!document.querySelector('#list details:not([open])')
-    document.querySelectorAll('#list details').forEach((x) => (x.open = show))
+    const show = !!document.querySelector('#list details:not([open])')
+    document.querySelectorAll('#list details').forEach((x) => {
+      x.open = show
+    })
     by('expand').textContent = show ? 'Fechar fichas' : 'Abrir fichas'
   }
   render()

@@ -55,20 +55,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
   ])
-  // As três falas do tucano são arquivos da atividade. Funcionam inclusive sem a narração do Zappy.
-  const sons =
-    nivel === 'explorador-avancado'
-      ? Object.fromEntries(
-          await Promise.all(
-            ['apple', 'grape', 'banana'].map(async (fruit) => [
-              fruit,
-              await url(pasta + fruit + '.mp3'),
-            ]),
-          ),
-        )
-      : {}
   const config = JSON.stringify({
-    sons,
     images: Object.fromEntries(images),
     roteiro: JSON.parse(roteiro, (_, value) => {
       if (typeof value === 'string') falas.add(value)
@@ -84,7 +71,7 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
- const {images,roteiro,icons,sons}=${config}
+ const {images,roteiro,icons}=${config}
  ${ilhas}
  ${jogos}
  },{once:true})

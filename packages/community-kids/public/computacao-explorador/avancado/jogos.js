@@ -573,21 +573,10 @@ function endVoice(completed) {
   highlight()
   showVoice(false)
 }
-const recording = new Audio()
 function playStory(fruit) {
-  stopVoice()
-  const current = playing
-  recording.src = sons[fruit]
-  recording.onended = () => {
-    if (current === playing) showVoice(false)
-  }
-  showVoice(true)
-  recording.play().catch(() => {
-    if (current === playing) speak(stories[fruit])
-  })
+  return speak(stories[fruit])
 }
 function stopVoice() {
-  recording.pause()
   if (phrases.length) port.postMessage({ type: 'stopNarration' })
   playing++
   endVoice(false)
@@ -1480,7 +1469,9 @@ function story() {
           }),
           'waveform',
         ) +
-        btn('hear', words.play, icon('play'), 'btn sunny reset') +
+        (initial.narracao
+          ? btn('hear', words.play, icon('play'), 'btn sunny reset')
+          : '<strong>' + stories[fruit || 'apple'] + '</strong>') +
         '</div>'
       : file === 'text'
         ? '<div class="paper">' +
@@ -1496,7 +1487,9 @@ function story() {
             : sentenceText) +
           '</strong>' +
           (edit
-            ? btn('hear', words.original, icon('volume-2') + words.original, 'btn original')
+            ? initial.narracao
+              ? btn('hear', words.original, icon('volume-2') + words.original, 'btn original')
+              : '<span>' + stories[fruit || 'apple'] + '</span>'
             : '') +
           '</div>'
         : drawing
