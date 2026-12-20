@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 1500 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 1520. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma mensagem que parece vir do banco exige código de acesso em cinco minutos para liberar um saldo. Qual é a primeira ação adequada?
+
+**Apoio.** Separe a urgência alegada da possibilidade de verificar no canal oficial já conhecido.
+
+**Contato na mensagem.** O contato indicado pelo remetente pode fazer parte do próprio golpe e não confirma a origem.
+
+**Canal conhecido.** Um canal oficial que você já usa permite conferir a alegação sem seguir o contato da mensagem.
+
+**Resposta e devolutiva.** Não compartilhar o código e verificar pelo canal oficial. O código pode autorizar acesso. A confirmação deve ocorrer por um canal independente da mensagem.
+
+### Aplique em outro caso
+
+Uma oferta parece mais barata porque diz «R$ 79 por mês». A pergunta pede o custo em um ano com taxa inicial, sem reajuste. O que registrar antes de escolher?
+
+**Apoio.** Use uma linha para a taxa inicial e outra para o total das 12 mensalidades.
+
+**Resposta e devolutiva.** Taxa inicial mais 12 mensalidades. Ler o período e separar cobranças únicas de recorrentes evita responder outra pergunta.

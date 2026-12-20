@@ -1,6 +1,6 @@
 # Poupar com uma finalidade
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Guardar, investir e ter um objetivo
 
@@ -47,3 +47,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma despesa conhecida vence semana que vem. Um produto só permite retirar o dinheiro em 90 dias. Que condição esse produto deixa de atender?
+
+**Apoio.** Compare o dia em que o dinheiro é necessário com o primeiro dia em que pode sair.
+
+**Retirada em 10 dias.** Uma despesa no dia 20 pode usar o recurso se o dinheiro estiver disponível a tempo e sem outras restrições.
+
+**Retirada em 30 dias.** A mesma despesa no dia 20 vence antes de o dinheiro ficar disponível.
+
+**Resposta e devolutiva.** Disponibilidade na data do pagamento. A liquidez precisa ser compatível com a data da despesa, mesmo que a remuneração esteja descrita.
+
+### Aplique em outro caso
+
+Dois produtos permitem resgate na data desejada. Um promete taxa maior, mas o emissor tem risco de crédito maior. Qual comparação está faltando?
+
+**Apoio.** O prazo resolve só uma parte. Compare a origem e as condições do pagamento.
+
+**Resposta e devolutiva.** Quem paga, quais riscos assume e quais proteções se aplicam. Rendimento esperado e possibilidade de receber o combinado são informações diferentes.

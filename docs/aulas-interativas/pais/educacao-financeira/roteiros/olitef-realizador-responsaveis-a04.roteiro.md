@@ -1,6 +1,6 @@
 # Usar as três bibliotecas / Dar devolutiva e retomar
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Usar as três bibliotecas
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: O que registrar além de certo ou errado? A relação que faltou, o apoio usado e a compreensão numa nova tentativa.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+A criança entende um orçamento com fichas e erra o mesmo orçamento quando aparece numa tabela. Qual prática escolher para retomar?
+
+**Apoio.** O conceito já aparece na ação. A dificuldade surgiu na mudança de representação.
+
+**Resposta e devolutiva.** Escolher uma atividade curta que conecte cada ficha à sua linha da tabela. A ponte entre as duas representações localiza o obstáculo e permite verificar a compreensão.
+
+### Aplique em outro caso
+
+O jovem escolheu a parcela menor e esqueceu de contar a entrada. Qual devolutiva favorece uma nova tentativa?
+
+**Apoio.** A tela mostra entrada, parcelas e datas. O jovem já comparou os valores mensais.
+
+**Resposta e devolutiva.** Pedir que marque todas as cobranças na linha do tempo e compare o total. A devolutiva identifica uma relação ausente e deixa a recomposição com o jovem.

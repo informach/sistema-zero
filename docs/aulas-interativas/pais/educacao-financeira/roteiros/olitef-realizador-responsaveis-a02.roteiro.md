@@ -1,6 +1,6 @@
 # Dinheiro sem vergonha ou obrigação / Explicar uma conta sem pular a ideia
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Dinheiro sem vergonha ou obrigação
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Qual dado precisa ficar visível em toda porcentagem? O todo usado como base; também é preciso dizer se o resultado é desconto, preço final ou outra grandeza.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Uma conversa sobre orçamento em casa deixa a criança preocupada com as contas. Como continuar?
+
+**Apoio.** A atividade pode usar uma família inventada e fichas fictícias.
+
+**Resposta e devolutiva.** Explicar que a decisão real é dos adultos e usar o caso inventado. É possível estudar escolhas sem transferir a responsabilidade financeira para a criança.
+
+### Aplique em outro caso
+
+O jovem chama R$ 20 de desconto em duas etiquetas de 20%. Qual pergunta ajuda?
+
+**Apoio.** Uma etiqueta parte de R$ 100 e a outra de R$ 200.
+
+**Resposta e devolutiva.** Em qual preço R$ 20 representam uma parte em cinco. Comparar cada desconto com a base torna visível que o mesmo valor corresponde a proporções diferentes.

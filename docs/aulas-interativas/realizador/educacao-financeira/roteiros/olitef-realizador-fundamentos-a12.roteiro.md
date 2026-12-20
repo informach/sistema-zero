@@ -1,6 +1,6 @@
 # Participação e mercado
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Emprestar e ser sócio são papéis diferentes
 
@@ -45,3 +45,27 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Organize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
+
+### Explore o caso
+
+Uma ação e um título de dívida foram emitidos pela mesma empresa. O que muda para quem compra?
+
+**Apoio.** Separe a participação na empresa do direito contratual a um pagamento.
+
+**Papel de credor.** Um título de dívida dá direito ao pagamento previsto no contrato, sujeito aos riscos do título.
+
+**Papel de sócio.** Uma ação representa uma participação na empresa e pode ter ganhos ou perdas.
+
+**Resposta e devolutiva.** A ação representa participação e o título representa uma dívida da empresa. O papel de sócio é diferente do papel de credor, mesmo quando a empresa é a mesma.
+
+### Aplique em outro caso
+
+Um fundo que busca acompanhar um índice fica abaixo dele em certa semana. Qual dado vale examinar?
+
+**Apoio.** Compare fundo e índice no mesmo intervalo. Um fundo tem custos e sua própria carteira.
+
+**Resposta e devolutiva.** Custos, composição e metodologia de acompanhamento. Um índice é uma referência. A carteira, os custos e a execução podem gerar diferenças.
