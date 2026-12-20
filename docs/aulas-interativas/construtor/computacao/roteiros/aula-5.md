@@ -24,7 +24,7 @@ Uma ferramenta de inteligência artificial sugeriu parar depois do segundo vaso.
 
 **Na tela.** Começar com as duas decisões certas e uma parada precoce. Mostrar o último vaso seco.
 
-**Faça você.** Teste a sugestão da IA. Corrija a parada para cuidar dos três vasos.
+**Faça você.** Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.
 
 **Pistas.** Os dois primeiros vasos receberam os cuidados certos. Mude a regra que encerra as visitas.
 

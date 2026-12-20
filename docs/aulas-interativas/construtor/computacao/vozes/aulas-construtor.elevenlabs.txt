@@ -164,7 +164,7 @@ computacao-construtor-a05-p02
 
 Uma ferramenta de inteligência artificial sugeriu parar depois do segundo vaso. Parece que tudo funcionou, até olharmos o terceiro. Vamos acompanhar o programa, procurar a primeira falha e corrigir uma parte só. Anote na apresentação que a sugestão foi testada pela equipe.
 
-Teste a sugestão da IA. Corrija a parada para cuidar dos três vasos.
+Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.
 
 Os dois primeiros vasos receberam os cuidados certos.
 
@@ -176,7 +176,7 @@ O vaso seco precisa ser regado. Reveja a primeira decisão.
 
 Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?
 
-A equipe revisou a sugestão da IA. O terceiro vaso também recebeu água.
+A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água.
 
 computacao-construtor-a06-p01
 
@@ -354,7 +354,7 @@ Uma única exceção pode derrubar uma frase sobre todos.
 
 Esse registro combina com o palpite. Procure uma exceção.
 
-A conclusão deve respeitar as três observações e reconhecer a sugestão da IA.
+A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.
 
 Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida.
 

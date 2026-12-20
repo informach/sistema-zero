@@ -79,7 +79,7 @@
                   "cena": "palpite",
                   "historia": "Uma ferramenta de inteligência artificial sugeriu que todas as aves registradas eram azuis. A planilha tem três observações. Examine cada registro, procure uma exceção e escreva uma conclusão que os dados apoiam. Guarde também a origem da sugestão.",
                   "titulo": "A revisão do relatório",
-                  "quadro": "Palpite da IA • Todas as aves eram azuis.",
+                  "quadro": "Palpite da ferramenta • Todas as aves eram azuis.",
                   "grupos": [
                     {
                       "nome": "Registro que contradiz",
@@ -91,7 +91,7 @@
                     },
                     {
                       "nome": "Origem",
-                      "opcoes": ["IA e revisão da turma", "Só observação da IA"]
+                      "opcoes": ["Ferramenta e revisão da turma", "Só a ferramenta"]
                     }
                   ]
                 },
@@ -100,7 +100,7 @@
                   "cena": "palpite",
                   "planos": [[1, 2, 0]],
                   "ajuste": "Esse registro combina com o palpite. Procure uma exceção.",
-                  "tente": "A conclusão deve respeitar as três observações e reconhecer a sugestão da IA.",
+                  "tente": "A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.",
                   "explanation": "Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida."
                 }
               }

@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Teste a sugestão da IA. Corrija a parada para cuidar dos três vasos.",
+                "prompt": "Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.",
                 "hints": [
                   "Os dois primeiros vasos receberam os cuidados certos.",
                   "Mude a regra que encerra as visitas."
@@ -105,7 +105,7 @@
                   "planos": [[0, 1, 1]],
                   "ajuste": "O vaso seco precisa ser regado. Reveja a primeira decisão.",
                   "tente": "Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?",
-                  "explanation": "A equipe revisou a sugestão da IA. O terceiro vaso também recebeu água."
+                  "explanation": "A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água."
                 }
               }
             }

@@ -8,7 +8,7 @@ O Guia de Perfis Pedagógicos do Construtor (9 e 10 anos), nas seções Chegada,
 
 ## Experiências e acompanhamento
 
-Usar a primeira experiência para experimentar a representação e a segunda para mudar uma condição ou depurar. Na lista, experimentar a retirada e a inserção antes de conferir. Na rede, procurar as duas ligações possíveis. Na rega, executar a sugestão de IA antes de corrigi-la. No ateliê, guardar o arquivo em um dispositivo acompanhado e comparar cartaz e apresentação. Nenhuma ação publica conteúdo fora da tela. As páginas de pesquisa, licenças e arquivos de campo são simulados. Completar a investigação da aula 10 com navegação orientada, conforme o roteiro.
+Usar a primeira experiência para experimentar a representação e a segunda para mudar uma condição ou depurar. Na lista, experimentar a retirada e a inserção antes de conferir. Na rede, procurar as duas ligações possíveis. Na rega, executar a sugestão da ferramenta antes de corrigi-la. No ateliê, guardar o arquivo em um dispositivo acompanhado e comparar cartaz e apresentação. Nenhuma ação publica conteúdo fora da tela. As páginas de pesquisa, licenças e arquivos de campo são simulados. Completar a investigação da aula 10 com navegação orientada, conforme o roteiro.
 
 ## Importação
 
