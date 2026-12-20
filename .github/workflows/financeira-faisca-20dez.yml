@@ -1,4 +1,4 @@
-name: BNCC da Faísca • catálogo de staging
+name: Computação da Faísca • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'd738f63db221f52be6cd0932a6914e2212ba4703'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '47d67bdd0a80aeef621b92c263a6bcc610c2b33c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -78,7 +78,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=false
+           const aplicar=true
            const slug='computacao-faisca'
            const codes=[...Array.from({length:7},(_,i)=>'EF01CO0'+(i+1)),...Array.from({length:11},(_,i)=>'EI03CO'+String(i+1).padStart(2,'0'))]
            const report={sha:process.env.RAILWAY_GIT_COMMIT_SHA,aplicar}
