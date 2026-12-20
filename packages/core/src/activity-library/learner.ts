@@ -186,6 +186,7 @@ export const ActivityAssessmentReviewSchema = z
         answerText: z.string().trim().min(1).max(160).optional(),
         explanation: z.string().trim().min(1).max(4_000),
         skillKey: z.string().trim().min(1).max(120).nullable(),
+        assessmentWeight: z.union([z.literal(3), z.literal(4), z.literal(5)]).optional(),
         /** A questão explicada (justificativa): um jeito de resolver e a rubrica do adulto. */
         sampleResponse: z.string().trim().min(1).max(4_000).optional(),
         rubric: z.array(z.string().trim().min(1).max(1_600)).min(1).max(6).readonly().optional(),
@@ -256,10 +257,15 @@ export function toActivityAssessmentReview(
         ...(solution.investigate ? { investigate: solution.investigate } : {}),
         ...(solution.whereItAppears ? { whereItAppears: solution.whereItAppears } : {}),
       })
-      if (interaction.kind === 'choice')
+      if (interaction.kind === 'choice') {
+        const family = item.learning?.problemFamilyKey ?? ''
+        const weight = Number(
+          /^simulado-[a-z]+:educacao-financeira:[^:]+:peso-([345])$/.exec(family)?.[1],
+        )
         return [
           {
             stepId: item.id,
+            ...(weight === 3 || weight === 4 || weight === 5 ? { assessmentWeight: weight } : {}),
             answerId: interaction.solution.answerId,
             explanation: interaction.solution.explanation,
             skillKey,
@@ -272,6 +278,7 @@ export function toActivityAssessmentReview(
             ...extras(interaction.solution),
           },
         ]
+      }
       if (interaction.kind === 'numeric') {
         const value = interaction.solution.value.toLocaleString('pt-BR', {
           maximumFractionDigits: 6,

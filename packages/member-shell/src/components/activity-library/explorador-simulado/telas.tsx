@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { BALOO, FONTE_BALOO } from '../games/explorador/m1-pecas'
 import { ExploradorFigura } from './figuras'
-import { type Correcao, faltamTexto, type Questao, type Simulado } from './modelo'
+import { type Correcao, faltamTexto, type Questao, type Simulado, textoDosPontos } from './modelo'
 import {
   Botao3,
   CartaoDaAlternativa,
@@ -509,11 +509,13 @@ export function TelaResultado({
   onVer: (i?: number) => void
 }>) {
   const lado = retrato ? 56 : 64
+  const pontosDaProva = textoDosPontos(correcao)
   return (
     <div className="flex flex-1 flex-col" style={{ gap: retrato ? 10 : 16 }}>
       <h1 style={titulo(retrato, 40, 26)}>Você entregou o simulado!</h1>
       <span style={{ ...BALOO, fontSize: retrato ? 24 : 32, color: T.noite }}>
         {`Acertou ${acertos} de ${total}`}
+        {pontosDaProva && <span> · {pontosDaProva}</span>}
       </span>
       <span style={textoCinza(retrato, 17, 14)}>
         Verde é a que você acertou. Toque numa questão para ver a correção.
@@ -522,7 +524,9 @@ export function TelaResultado({
         role="group"
         aria-label={`As ${total} questões`}
         className={retrato ? 'grid justify-center' : 'flex flex-wrap'}
-        style={retrato ? { gridTemplateColumns: `repeat(5, ${lado}px)`, gap: 10 } : { gap: 8 }}
+        style={
+          retrato ? { gridTemplateColumns: 'repeat(5, minmax(0, 56px))', gap: 10 } : { gap: 8 }
+        }
       >
         {correcao.map((c, i) => (
           <button
@@ -534,8 +538,9 @@ export function TelaResultado({
             className="cursor-pointer active:translate-y-1"
             style={{
               ...BALOO,
-              width: lado,
-              height: lado,
+              width: retrato ? '100%' : lado,
+              height: retrato ? 'auto' : lado,
+              aspectRatio: 1,
               border: 0,
               borderRadius: retrato ? 16 : 18,
               padding: 0,

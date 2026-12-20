@@ -1,82 +1,123 @@
-# Respostas comentadas • simulado
-Perfil: visionario. Conteúdo de mediação, separado da tentativa.
+# Respostas comentadas
 
-## Questão1 • E
-Unidade de conta, além de facilitar pagamentos.
-Uma unidade comum permite expressar e comparar valores.
+Faixa Visionário. Use depois da tentativa.
 
-## Questão2 • B
-Seguradora e corretora de valores, respectivamente.
-Os serviços são diferentes; é necessário reconhecer a função institucional.
+## Questão 1 • C
 
-## Questão3 • A
-R$ 160,00
-Saídas de 590; saldo de 750−590=160.
+Como compromisso com a data e o valor da fatura.
 
-## Questão4 • C
-Utilidade, custo completo e efeito sobre os outros compromissos.
-O anúncio não demonstra adequação ao orçamento ou ao objetivo.
+Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.
 
-## Questão5 • B
-A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
-Identifique as variáveis antes de relacionar efeitos.
+## Questão 2 • A
 
-## Questão6 • B
-R$ 180,00
-200 × 1,20=240;240 × 0,75=180. A segunda base é 240.
+Usar o rendimento líquido e a inflação do mesmo período.
 
-## Questão7 • C
-R$ 300,00
-O fator é 1,10²=1,21.363 ÷ 1,21=300.
+A comparação de poder de compra usa grandezas do mesmo período e considera os custos.
 
-## Questão8 • D
-Não; o indicador não mostra sozinho a distribuição.
-Produção agregada e distribuição são informações diferentes.
+## Questão 3 • B
 
-## Questão9 • B
-R$ 40,00
-Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.
+R$ 510,00
 
-## Questão10 • E
-R$ 663,64
-Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.
+O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.
 
-## Questão11 • B
-A regra de remuneração, mas não necessariamente o valor nominal futuro.
-Conhecer a regra não é conhecer o valor que a referência ainda terá.
+## Questão 4 • A
 
-## Questão12 • E
-A restrição de liquidez diante do prazo necessário.
-O prazo de acesso não atende à necessidade.
+R$ 135,00
 
-## Questão13 • D
-Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.
+Multiplique cada parcela de R$ 27,00 por 5.
 
-## Questão14 • E
-Não; o produto não recebe essa cobertura por causa do canal de venda.
-A elegibilidade depende de produto, emissor e regras, não do aplicativo.
+## Questão 5 • B
 
-## Questão15 • E
-Debêntures e ações, respectivamente.
-Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.
+20%
 
-## Questão16 • C
-Confundir liquidez com o momento e a regra de crédito de rendimento.
-A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.
+A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.
 
-## Questão17 • E
-9.2 porcentagem
-1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.
+## Questão 6 • E
 
-## Questão18 • B
-A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
-As fontes de risco e as proteções devem ser analisadas separadamente.
+R$ 600,00
 
-## Questão19 • E
-ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
-A classificação depende da estrutura e dos ativos; não garante rendimento fixo.
+Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.
 
-## Questão20 • C
-R$ 3,00
-76+7−80=3. Considerar só a venda deixaria a distribuição de fora.
+## Questão 7 • C
+
+R$ 864,00
+
+Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.
+
+## Questão 8 • A
+
+R$ 120,00
+
+O desconto incide sobre R$ 150,00, que é o preço depois do aumento.
+
+## Questão 9 • C
+
+R$ 205,00
+
+O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.
+
+## Questão 10 • D
+
+R$ 600,00
+
+Divida R$ 720,00 pelo fator correspondente a 100% + 20%.
+
+## Questão 11 • C
+
+O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+
+O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.
+
+## Questão 12 • B
+
+O dinheiro precisa estar disponível antes do vencimento da despesa.
+
+O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
+
+## Questão 13 • E
+
+A empresa emissora da debênture.
+
+Distribuir o investimento e emitir a dívida são papéis diferentes.
+
+## Questão 14 • D
+
+Os limites e critérios aplicáveis ao conjunto do conglomerado.
+
+A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.
+
+## Questão 15 • A
+
+O preço de venda naquele dia e os custos da operação.
+
+O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.
+
+## Questão 16 • E
+
+As datas das despesas e das entradas previstas, mês a mês.
+
+Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.
+
+## Questão 17 • E
+
+O valor recebido após descontar as taxas e os impostos aplicáveis.
+
+O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.
+
+## Questão 18 • D
+
+A dificuldade dessa empresa para honrar seus compromissos.
+
+Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.
+
+## Questão 19 • D
+
+Precisa conferir as ações da carteira, pois o índice mede outra composição.
+
+A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.
+
+## Questão 20 • B
+
+O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+
+O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.

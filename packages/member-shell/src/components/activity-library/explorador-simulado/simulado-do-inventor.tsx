@@ -23,6 +23,7 @@ import {
   lerSimulado,
   type Questao,
   type Simulado,
+  textoDosPontos,
 } from './modelo'
 import { suaRespostaNoConstrutor } from './modelo-construtor'
 import { jogoDaAulaDoInventor } from './modelo-inventor'
@@ -501,6 +502,8 @@ export function PlayerDoInventor({
   const acertos = correcao ? corrigiveis.filter((i) => correcao[i]?.acertou).length : 0
   const explicadas = simulado.questoes.length - corrigiveis.length
   const acertosTxt = `Acertou ${acertos} de ${corrigiveis.length}`
+  const pontosDaProva = textoDosPontos(correcao)
+  const resultadoTxt = pontosDaProva ? `${acertosTxt} · ${pontosDaProva}` : acertosTxt
   const adulto = explicadas
     ? explicadas === 1
       ? 'O item c o adulto confere pela rubrica.'
@@ -563,7 +566,7 @@ export function PlayerDoInventor({
             : tela === 'resultado'
               ? [
                   'Você entregou o simulado.',
-                  `${acertosTxt}.`,
+                  `${resultadoTxt}.`,
                   ...(adulto ? [adulto] : []),
                   ...conferiu,
                   'Vale treinar:',
@@ -751,7 +754,7 @@ export function PlayerDoInventor({
     ) : tela === 'resultado' && correcao ? (
       <TelaResultadoDoInventor
         retrato={retrato}
-        acertos={acertosTxt}
+        acertos={resultadoTxt}
         adulto={adulto}
         tempoFinal={tempoFinal}
         quadrados={quadrados}

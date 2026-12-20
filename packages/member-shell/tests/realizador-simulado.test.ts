@@ -279,7 +279,7 @@ test('Simulado do Realizador: calculadora, Ler em partes, sem meta, a olímpica 
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b4 pass\b/)
+    expect(output).toMatch(/\b5 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

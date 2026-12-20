@@ -12,6 +12,19 @@ Sequência do gerador `fontes-editoriais/construir.py`: `preparar`, `derivados`,
 
 Os manifestos nativos são produzidos por `preparar-laboratorios.ts` e `fontes-editoriais/nativo.py`; `verificar-nativo.ts` usa os schemas, a projeção do aluno e o avaliador reais. Ilustrações importadas são primitivas gráficas limitadas; não executam SVG ou HTML arbitrário. As soluções continuam privadas.
 
+## Simulados e desafio final
+
+A edição atual usa os três macrotemas da OLITEF e gera seis provas com 110 questões, além das seis situações mediadas da Faísca. O player e a correção em papel usam pesos de 3, 4 e 5 pontos por questão. O player também mostra os acertos. Os roteiros de voz trazem apenas os enunciados e as alternativas.
+
+Execute na raiz com as dependências do repositório e do workflow de materiais instaladas.
+
+```sh
+python3 docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/gerar_simulados.py --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+```
+
+Sem `--check`, o gerador atualiza os arquivos de avaliação, os roteiros de voz e os sete manifestos finais. A validação confere a faixa e a posição no catálogo, compara os gabaritos com as duas variantes nativas e testa a projeção do aluno sem soluções. O relatório inclui as contagens e os hashes das fontes e dos manifestos. Para homologação, use os sete manifestos na prévia do Admin e confirme que as tentativas anteriores continuam ligadas às suas revisões.
+
 ## Staging
 
 `cadastrar-staging.ts` usa o operador real verificado no arquivo privado `.cache/olitef/operador.json`, revalida sua autoridade e só aceita o ambiente staging. As ações `probe`, `area`, `courses` e `libraries` utilizam APIs oficiais. Recibos por curso/lote permitem retomada; conflito editorial exige exame, sem substituição silenciosa. Não há ação de publicação nesse operador.

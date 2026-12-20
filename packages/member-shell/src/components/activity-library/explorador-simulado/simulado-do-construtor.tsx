@@ -4,7 +4,13 @@ import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { type ReactNode, type Ref, useMemo } from 'react'
 import { FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
 import { type FalasDoSimulado, type PropsDoSimulado, useSimulado } from './estado'
-import { leituraDaQuestao, lerSimulado, type Questao, type Simulado } from './modelo'
+import {
+  leituraDaQuestao,
+  lerSimulado,
+  type Questao,
+  type Simulado,
+  textoDosPontos,
+} from './modelo'
 import {
   avisoDeEntrega,
   marcadasNaPausa,
@@ -212,6 +218,7 @@ export function PlayerDoConstrutor({
     ? 'As com bolinha amarela você marcou para revisar. Toque numa questão para ver ou mudar.'
     : 'Toque numa questão para ver ou mudar. Quando quiser, entregue.'
   const aviso = avisoDeEntrega(faltam, quantasMarcadas)
+  const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
   const treinos = correcao ? valeTreinarNoConstrutor(simulado, correcao, retrato ? 3 : 4) : []
   const corr = correcao?.[q]
@@ -231,6 +238,7 @@ export function PlayerDoConstrutor({
               ? [
                   'Você entregou o simulado.',
                   `Acertou ${acertos} de ${total}.`,
+                  ...(pontosDaProva ? [pontosDaProva] : []),
                   'Vale treinar:',
                   ...treinos,
                 ]

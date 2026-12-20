@@ -188,10 +188,70 @@ def entry(key,title,objective,band,tier,steps,prerequisite='',assessment=False,s
         content['variants'].append(dict(key='familia' if audience=='home' else 'educador',title='Praticar' if audience=='home' else 'Praticar com mediação',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience=audience,devices=['desktop','tablet','phone'],format='solve',authorialContribution='Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=min(240,max(5,len(steps)*4)),prerequisites=prerequisite_text(prerequisite),supports=supports,alternatives=['Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio.'],steps=copy.deepcopy(native_steps)))
     return dict(sourceNamespace=NS,key=key,contentVersion=2,content=content)
 
+def library_manifest(slug, title, entries, version=2):
+    return dict(schemaVersion=1, kind='library', sourceNamespace=NS, key=slug,
+                contentVersion=version, library=dict(
+                    slug=slug, title=title[:120],
+                    description='Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.',
+                    curriculumFramework=None), activities=entries)
+
+
+def final_activity(data):
+    band = data['ageBand']
+    young = band == 'faisca'
+    slug = 'educacao-financeira-' + band + ('-desafio' if young else '-avaliacao')
+    objective = ('Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala.'
+                 if young else 'Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.')
+    steps = []
+    for question in data['questions']:
+        definition = interaction(question, 'avaliacao', band)
+        definition.pop('figure', None)
+        if not young:
+            definition['config']['choices'].append(dict(id='blank', label='Deixar esta questão em branco'))
+            definition['solution']['feedbackByChoiceId']['blank'] = 'Ficou em branco.'
+        if band == 'realizador':
+            given, separator, asks = question['prompt'].rpartition('. ')
+            if separator and asks.endswith('?'):
+                definition['config']['readingParts'] = dict(know=[given+'.'], asks=asks)
+        if young:
+            elements = []
+            for i, (label, value) in enumerate(question['visualCards']):
+                y = 10 + 85*i
+                elements.extend([
+                    dict(shape='rect', origin=[10, y], width=580, height=75, color='teal', outline=True),
+                    dict(shape='text', origin=[24, y+27], text=label, size=21, color='ink'),
+                    dict(shape='text', origin=[24, y+58], text=value, size=25, color='ink'),
+                ])
+            definition['figure'] = dict(kind='illustration', title='Veja as informações',
+                                        description=question['prompt'], width=600, height=180,
+                                        elements=elements)
+        steps.append((question['key'], definition))
+    activity = entry(slug, data['publicName'], objective, band, 'avancado', steps, assessment=not young)
+    activity['contentVersion'] = 3
+    content = activity['content']
+    if not young:
+        content['startingInstructions'] = (
+            'Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. '
+            'Depois de entregar, confira a correção comentada.')
+    for variant in content['variants']:
+        variant['title'] = data['publicName']
+        variant['estimatedMinutes'] = data.get('durationMinutes', 15)
+        for i, (step, question) in enumerate(zip(variant['steps'], data['questions'], strict=True), 1):
+            step['title'] = f'{"Situação" if young else "Questão"} {i}'
+            if not young:
+                step['learning']['skillKey'] = 'educacao-financeira-' + question['macro'].lower()
+                step['learning']['problemFamilyKey'] = f'simulado-{band}:educacao-financeira:{question["family"]}:peso-{question["points"]}'
+    if not young:
+        content['learning']['skillKeys'] = list(dict.fromkeys(
+            'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
+    title = 'Educação financeira • ' + band + (' • pequenas escolhas' if young else ' • revisão final')
+    return library_manifest(slug, title, [activity], version=3)
+
+
 def library(folder,slug,title,entries):
     paths=[]
     for i in range(0,len(entries),40):
-        manifest=dict(schemaVersion=1,kind='library',sourceNamespace=NS,key=slug,contentVersion=2,library=dict(slug=slug,title=title[:120],description='Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.',curriculumFramework=None),activities=entries[i:i+40])
+        manifest=library_manifest(slug,title,entries[i:i+40])
         path=folder/'nativo'/f'{slug}-parte-{i//40+1:02d}.biblioteca.json';save(path,manifest);paths.append(path.relative_to(REPO).as_posix())
     return paths
 
@@ -262,18 +322,15 @@ def generate():
                     q=dict(responseType='justification',prompt=a['prompt'],correctAnswer=a['expectedAnswer'],explanation=a['explanation'],rubric=a['rubric'])
                     entries.append(entry(a['key'],a['title'],a['objective'],band,tier,[(a['key'],interaction(q,'mediacao',band))]))
                 slug='educacao-financeira-'+band+'-'+tier;files=library(folder,slug,'Educação financeira • '+('Pais' if band.endswith('responsaveis') else 'Educadores')+' • '+tier,entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))
-        assessment=folder/'avaliacao/simulado.json'
-        if band=='realizador':assessment=TARGETS['visionario']/'avaliacao/simulado.json'
+        assessment = folder/'avaliacao'/('desafio-final.json' if band=='faisca' else 'simulado.json')
         if assessment.exists():
-            d=read(assessment);steps=[(q['key'],interaction(q,'avaliacao',band)) for q in d['questions']]
-            slug='educacao-financeira-'+band+'-avaliacao';a=entry(slug,'Revisão final de educação financeira','Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.',band,'avancado',steps,assessment=True)
-            files=library(folder,slug,'Educação financeira • '+band+' • revisão final',[a]);catalog['libraries'].append(dict(profile=band,tier='avaliacao',slug=slug,activities=1,files=files,officialTimedExam=False))
-        if band=='faisca':
-            d=read(folder/'avaliacao/desafio-final.json');slug='educacao-financeira-faisca-desafio'
-            topics=['orcamento','precos','metas','risco','acoes','bolsa']
-            steps=[(q['key'],interaction(q,topics[i],band)) for i,q in enumerate(d['questions'])]
-            a=entry(slug,'Desafio das pequenas escolhas','Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.',band,'avancado',steps)
-            files=library(folder,slug,'Educação financeira • Faísca • pequenas escolhas',[a]);catalog['libraries'].append(dict(profile=band,tier='desafio',slug=slug,activities=1,files=files,officialTimedExam=False))
+            manifest = final_activity(read(assessment))
+            slug = manifest['library']['slug']
+            path = folder/'nativo'/f'{slug}-parte-01.biblioteca.json'
+            save(path, manifest)
+            catalog['libraries'].append(dict(profile=band, tier='desafio' if band=='faisca' else 'avaliacao',
+                                             slug=slug, activities=1, files=[path.relative_to(REPO).as_posix()],
+                                             officialTimedExam=False))
     courses(catalog)
     for c in catalog['courses']:
         items=[dict(kind='course',slug=c['slug'])]+[dict(kind='library',slug=x['slug']) for x in catalog['libraries'] if x['profile']==c['profile']]

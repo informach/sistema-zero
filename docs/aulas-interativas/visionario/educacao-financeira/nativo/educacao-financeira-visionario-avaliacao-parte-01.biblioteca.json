@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-visionario-avaliacao",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "library": {
     "slug": "educacao-financeira-visionario-avaliacao",
     "title": "Educação financeira • visionario • revisão final",
@@ -14,14 +14,14 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-visionario-avaliacao",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
-        "title": "Revisão final de educação financeira",
-        "description": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+        "title": "Simulado de educação financeira",
+        "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+            "observableResult": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
             "criterionKeys": [
               "criterio-1",
               "criterio-2",
@@ -210,7 +210,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "startingInstructions": "Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. Depois de entregar, confira a correção comentada.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -244,8 +244,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Revisão editorial por faixa: Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-              "objective": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
+              "objective": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
@@ -260,7 +260,9 @@
           "sourceKey": "educacao-financeira-visionario-avaliacao",
           "sourceKind": "assessment-bank",
           "skillKeys": [
-            "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos."
+            "educacao-financeira-ma01",
+            "educacao-financeira-ma02",
+            "educacao-financeira-ma03"
           ],
           "prerequisiteKeys": [],
           "trackKeys": ["educacao-financeira-visionario"],
@@ -269,7 +271,7 @@
         "variants": [
           {
             "key": "familia",
-            "title": "Praticar",
+            "title": "Simulado de educação financeira",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "assessment"
@@ -281,7 +283,7 @@
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
-            "estimatedMinutes": 80,
+            "estimatedMinutes": 100,
             "prerequisites": [],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
@@ -291,48 +293,53 @@
             "steps": [
               {
                 "key": "etapa-1",
-                "title": "Situação 1",
+                "title": "Questão 1",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+                    "prompt": "Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Garantia de que todo preço será fixo."
+                          "label": "Como se fosse renda nova."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Garantia de que qualquer pessoa tem a mesma renda."
+                          "label": "No orçamento da loja, sem registrar o do comprador."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Criação automática de recursos por cartão."
+                          "label": "Como compromisso com a data e o valor da fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Substituição de todo planejamento."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Unidade de conta, além de facilitar pagamentos."
+                          "label": "Só quando o limite do cartão acabar."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+                      "answerId": "opcao-3",
+                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-2": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-3": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-4": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-5": "Uma unidade comum permite expressar e comparar valores."
+                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -340,57 +347,62 @@
                 "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q01",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q01"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
                 }
               },
               {
                 "key": "etapa-2",
-                "title": "Situação 2",
+                "title": "Questão 2",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+                    "prompt": "Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As instituições têm todas exatamente a mesma função."
+                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Seguradora e corretora de valores, respectivamente."
+                          "label": "Comparar somente os nomes dos produtos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Índice de inflação e salário."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somente uma loja de bens de consumo."
+                          "label": "Somar a inflação ao saldo final como se fosse depósito."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Cartão de crédito e moeda."
+                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                      "answerId": "opcao-1",
+                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-2": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-3": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-4": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-5": "Os serviços são diferentes; é necessário reconhecer a função institucional."
+                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -398,57 +410,62 @@
                 "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q02",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q02"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
                 }
               },
               {
                 "key": "etapa-3",
-                "title": "Situação 3",
+                "title": "Questão 3",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+                    "prompt": "Na preparação de um festival. A equipe recebeu 600 reais. Dos 180 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 160,00"
+                          "label": "R$ 420,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 170,00"
+                          "label": "R$ 510,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 140,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 750,00"
+                          "label": "R$ 690,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 590,00"
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Saídas de 590; saldo de 750−590=160.",
+                      "answerId": "opcao-2",
+                      "explanation": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-2": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-3": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-4": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-5": "Saídas de 590; saldo de 750−590=160."
+                        "opcao-1": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-2": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-3": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-4": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-5": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -456,57 +473,62 @@
                 "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q03",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q03"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
                 }
               },
               {
                 "key": "etapa-4",
-                "title": "Situação 4",
+                "title": "Questão 4",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+                    "prompt": "Na preparação de um festival. Um fornecedor pede 125 reais à vista. Outro cobra 5 parcelas de 27 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somente o tamanho do brinde."
+                          "label": "R$ 135,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comprar antes de conhecer o total."
+                          "label": "R$ 127,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Utilidade, custo completo e efeito sobre os outros compromissos."
+                          "label": "R$ 125,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar limite do cartão à renda."
+                          "label": "R$ 130,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Ignorar as demais despesas."
+                          "label": "R$ 27,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                      "answerId": "opcao-1",
+                      "explanation": "Multiplique cada parcela de R$ 27,00 por 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-2": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-3": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-4": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-5": "O anúncio não demonstra adequação ao orçamento ou ao objetivo."
+                        "opcao-1": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-2": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-3": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-4": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-5": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -514,57 +536,62 @@
                 "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q04",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q04"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
                 }
               },
               {
                 "key": "etapa-5",
-                "title": "Situação 5",
+                "title": "Questão 5",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta da Selic é diferente do IPCA porque:",
+                    "prompt": "Na preparação de um festival. Uma cesta que custava 125 reais passou a custar 150 reais. Qual foi o aumento percentual dessa cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "IPCA é o órgão que decide a Selic."
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação."
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As duas expressões são sinônimos de PIB."
+                          "label": "40%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As duas medem exclusivamente o lucro das empresas."
+                          "label": "25%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Selic é uma taxa máxima que toda loja cobra."
+                          "label": "19%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+                      "explanation": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-2": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-3": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-4": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-5": "Identifique as variáveis antes de relacionar efeitos."
+                        "opcao-1": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-2": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-3": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-4": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-5": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -572,57 +599,62 @@
                 "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q05",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q05"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
                 }
               },
               {
                 "key": "etapa-6",
-                "title": "Situação 6",
+                "title": "Questão 6",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+                    "prompt": "Na preparação de um festival. Uma simulação aplica juros simples de 20% por período a 600 reais durante 5 períodos. Qual é só o total de juros?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 200,00"
+                          "label": "R$ 0,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 180,00"
+                          "label": "R$ 1.200,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 190,00"
+                          "label": "R$ 480,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 240,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 150,00"
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                      "answerId": "opcao-5",
+                      "explanation": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-2": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-3": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-4": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-5": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240."
+                        "opcao-1": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-2": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-3": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-4": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-5": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -630,57 +662,62 @@
                 "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q06",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q06"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
                 }
               },
               {
                 "key": "etapa-7",
-                "title": "Situação 7",
+                "title": "Questão 7",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+                    "prompt": "Na preparação de um festival. Num modelo sem taxas ou aportes, 600 reais rendem 20% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 360,00"
+                          "label": "R$ 720,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 290,40"
+                          "label": "R$ 984,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 300,00"
+                          "label": "R$ 864,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 330,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 326,70"
+                          "label": "R$ 840,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                      "explanation": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-2": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-3": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-4": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-5": "O fator é 1,10²=1,21.363 ÷ 1,21=300."
+                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -688,57 +725,62 @@
                 "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q07",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q07"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
                 }
               },
               {
                 "key": "etapa-8",
-                "title": "Situação 8",
+                "title": "Questão 8",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+                    "prompt": "Na preparação de um festival. O preço de 125 reais sobe 25 reais e depois recebe 20% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sim; PIB é o extrato individual de cada pessoa."
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Sim; crescimento elimina qualquer desigualdade."
+                          "label": "R$ 100,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Sim; toda família recebe a mesma fração do PIB."
+                          "label": "R$ 175,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não; o indicador não mostra sozinho a distribuição."
+                          "label": "R$ 150,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A produção de serviços nunca entra no PIB."
+                          "label": "R$ 125,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
-                      "explanation": "Produção agregada e distribuição são informações diferentes.",
+                      "answerId": "opcao-1",
+                      "explanation": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-2": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-3": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-4": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-5": "Produção agregada e distribuição são informações diferentes."
+                        "opcao-1": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-2": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-3": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-4": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-5": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -746,57 +788,62 @@
                 "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q08",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q08"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
                 }
               },
               {
                 "key": "etapa-9",
-                "title": "Situação 9",
+                "title": "Questão 9",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?",
+                    "prompt": "Na preparação de um festival. A equipe já separou 180 reais para uma meta de 600 reais. Vai guardar mais 125 reais por mês durante 5 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 50,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 40,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 90,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 0,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 205,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 125,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 20,00"
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                      "answerId": "opcao-3",
+                      "explanation": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-2": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-3": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-4": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-5": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar."
+                        "opcao-1": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-2": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-3": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-4": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-5": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -804,57 +851,62 @@
                 "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q09",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q09"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
                 }
               },
               {
                 "key": "etapa-10",
-                "title": "Situação 10",
+                "title": "Questão 10",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10% por período e sem custos, qual é a soma dos valores presentes dessas obrigações?",
+                    "prompt": "Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 770,00"
+                          "label": "R$ 720,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 700,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 630,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 663,64"
+                          "label": "R$ 480,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                      "answerId": "opcao-4",
+                      "explanation": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-2": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-3": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-4": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-5": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão."
+                        "opcao-1": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-2": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-3": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-4": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-5": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -862,57 +914,62 @@
                 "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q10",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q10"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
                 }
               },
               {
                 "key": "etapa-11",
-                "title": "Situação 11",
+                "title": "Questão 11",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+                    "prompt": "Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O preço futuro de todas as ações."
+                          "label": "Só o maior percentual destacado."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A regra de remuneração, mas não necessariamente o valor nominal futuro."
+                          "label": "Somente a duração em meses."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A ausência de qualquer regra."
+                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um ganho certo de 100% sobre o capital."
+                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Uma taxa de inflação obrigatoriamente igual ao CDI."
+                          "label": "A taxa com o custo somado ao rendimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                      "answerId": "opcao-3",
+                      "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-2": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-3": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-4": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-5": "Conhecer a regra não é conhecer o valor que a referência ainda terá."
+                        "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-2": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-3": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-4": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-5": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -920,57 +977,62 @@
                 "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q11",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q11"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
                 }
               },
               {
                 "key": "etapa-12",
-                "title": "Situação 12",
+                "title": "Questão 12",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+                    "prompt": "Na preparação de um festival. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma mudança da meta Selic, que não foi informada."
+                          "label": "A existência de inflação elimina a diferença de prazo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma rentabilidade abaixo da inflação, que não foi informada."
+                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A existência de taxa anual."
+                          "label": "O nome do emissor substitui a data de acesso."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A preferência pessoal pelo número 180."
+                          "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A restrição de liquidez diante do prazo necessário."
+                          "label": "A taxa mais alta antecipa a data de venda."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "O prazo de acesso não atende à necessidade.",
+                      "answerId": "opcao-2",
+                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso não atende à necessidade.",
-                        "opcao-2": "O prazo de acesso não atende à necessidade.",
-                        "opcao-3": "O prazo de acesso não atende à necessidade.",
-                        "opcao-4": "O prazo de acesso não atende à necessidade.",
-                        "opcao-5": "O prazo de acesso não atende à necessidade."
+                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -978,57 +1040,62 @@
                 "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q12",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q12"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
                 }
               },
               {
                 "key": "etapa-13",
-                "title": "Situação 13",
+                "title": "Questão 13",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+                    "prompt": "Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Retorno definido pela nota do aluno."
+                          "label": "Quem comprou o papel."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Dividendo fixo perpétuo de uma empresa."
+                          "label": "A corretora em qualquer situação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Garantia de vaga universitária."
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto."
+                          "label": "O administrador do índice de ações."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um CDB de cooperativa, obrigatoriamente."
+                          "label": "A empresa emissora da debênture."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
-                      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                      "answerId": "opcao-5",
+                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-2": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-3": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-4": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-5": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição."
+                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1036,57 +1103,62 @@
                 "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q13",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q13"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
                 }
               },
               {
                 "key": "etapa-14",
-                "title": "Situação 14",
+                "title": "Questão 14",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+                    "prompt": "Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sim; toda dívida de empresa é depósito bancário."
+                          "label": "A quantidade de aplicativos que oferecem os CDBs."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia ordinária cobre qualquer perda de preço."
+                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Sim; a taxa define o direito à cobertura."
+                          "label": "Só o percentual do CDI."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Sim; qualquer ativo no aplicativo recebe a garantia."
+                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Não; o produto não recebe essa cobertura por causa do canal de venda."
+                          "label": "Se há ações do grupo na bolsa."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                      "answerId": "opcao-4",
+                      "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-2": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-3": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-4": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-5": "A elegibilidade depende de produto, emissor e regras, não do aplicativo."
+                        "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-2": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-3": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-4": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-5": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1094,57 +1166,62 @@
                 "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q14",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q14"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
                 }
               },
               {
                 "key": "etapa-15",
-                "title": "Situação 15",
+                "title": "Questão 15",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+                    "prompt": "Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "IPCA e TR."
+                          "label": "O preço de venda naquele dia e os custos da operação."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Saldo e limite de cartão."
+                          "label": "Só o valor prometido para o vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Ações e CDB emitido pela empresa não financeira."
+                          "label": "Só o dinheiro originalmente aplicado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Pix e orçamento."
+                          "label": "A taxa da compra como se ainda fosse o preço de saída."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Debêntures e ações, respectivamente."
+                          "label": "A nota de crédito como se fixasse qualquer preço de venda."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                      "answerId": "opcao-1",
+                      "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-2": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-3": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-4": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-5": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado."
+                        "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-2": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-3": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-4": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-5": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1152,57 +1229,62 @@
                 "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q15",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q15"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
                 }
               },
               {
                 "key": "etapa-16",
-                "title": "Situação 16",
+                "title": "Questão 16",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+                    "prompt": "Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não é erro: sacar sempre garante o ciclo integral."
+                          "label": "A palavra “educação” no nome do produto."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confundir PIB com produção industrial apenas."
+                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Confundir liquidez com o momento e a regra de crédito de rendimento."
+                          "label": "O total das mensalidades dividido pelo número de investimentos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Tratar o limite de crédito como prazo."
+                          "label": "A soma de todas as entradas, sem considerar as datas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Não chamar toda aplicação de ação."
+                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                      "answerId": "opcao-5",
+                      "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-2": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-3": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-4": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-5": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente."
+                        "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-2": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-3": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-4": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-5": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1210,57 +1292,62 @@
                 "criterionKeys": ["criterio-16"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q16",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q16"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
                 }
               },
               {
                 "key": "etapa-17",
-                "title": "Situação 17",
+                "title": "Questão 17",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+                    "prompt": "Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "5 porcentagem"
+                          "label": "A quantidade de cobranças, sem olhar os valores."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "20 porcentagem"
+                          "label": "O valor do imposto somado ao retorno bruto."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "4 porcentagem"
+                          "label": "O valor maior que aparece no anúncio."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "9 porcentagem"
+                          "label": "O rendimento antes de qualquer desconto."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "9.2 porcentagem"
+                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-2": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-3": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-4": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-5": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação."
+                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1268,57 +1355,62 @@
                 "criterionKeys": ["criterio-17"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q17",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q17"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
                 }
               },
               {
                 "key": "etapa-18",
-                "title": "Situação 18",
+                "title": "Questão 18",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+                    "prompt": "Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não é preciso conhecer o devedor."
+                          "label": "O risco desaparece porque os nomes são diferentes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez."
+                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Oscilação é sempre a mesma coisa que inadimplência."
+                          "label": "O único risco é perder o acesso ao celular."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda garantia fixa o preço de qualquer venda."
+                          "label": "A dificuldade dessa empresa para honrar seus compromissos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Cobertura significa resgate instantâneo de qualquer produto."
+                          "label": "O risco depende apenas da tela usada para comprar."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                      "answerId": "opcao-4",
+                      "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-2": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-3": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-4": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-5": "As fontes de risco e as proteções devem ser analisadas separadamente."
+                        "opcao-1": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-2": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-3": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-4": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-5": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1326,57 +1418,62 @@
                 "criterionKeys": ["criterio-18"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q18",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q18"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
                 }
               },
               {
                 "key": "etapa-19",
-                "title": "Situação 19",
+                "title": "Questão 19",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual correspondência de produto e característica é adequada?",
+                    "prompt": "Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "FII é uma taxa de inflação."
+                          "label": "As ações passaram a ter retorno fixo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Fiagro investe exclusivamente em ações de bancos."
+                          "label": "O índice pagará a diferença se alguma ação cair."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo ETF investe somente em uma ação."
+                          "label": "A carteira necessariamente subiu o mesmo percentual."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "BDR é o nome de uma conta corrente nacional."
+                          "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários."
+                          "label": "Toda ação brasileira subiu naquele período."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                      "answerId": "opcao-4",
+                      "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-2": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-3": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-4": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-5": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo."
+                        "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-2": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-3": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-4": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-5": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1384,57 +1481,62 @@
                 "criterionKeys": ["criterio-19"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q19",
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q19"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
                 }
               },
               {
                 "key": "etapa-20",
-                "title": "Situação 20",
+                "title": "Questão 20",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+                    "prompt": "Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 7,00"
+                          "label": "Só a distribuição, pois ela compensa qualquer queda."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ -4,00"
+                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 3,00"
+                          "label": "A alta de um índice que não contém a ação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 11,00"
+                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 4,00"
+                          "label": "Só o preço da ação no dia da compra."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                      "answerId": "opcao-2",
+                      "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-2": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-3": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-4": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-5": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora."
+                        "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-2": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-3": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-4": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-5": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1442,18 +1544,18 @@
                 "criterionKeys": ["criterio-20"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q20",
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q20"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"
                 }
               }
             ]
           },
           {
             "key": "educador",
-            "title": "Praticar com mediação",
+            "title": "Simulado de educação financeira",
             "modality": "interactive",
             "interactionPolicy": {
               "mode": "assessment"
@@ -1465,7 +1567,7 @@
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
-            "estimatedMinutes": 80,
+            "estimatedMinutes": 100,
             "prerequisites": [],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
@@ -1475,48 +1577,53 @@
             "steps": [
               {
                 "key": "etapa-1",
-                "title": "Situação 1",
+                "title": "Questão 1",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+                    "prompt": "Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Garantia de que todo preço será fixo."
+                          "label": "Como se fosse renda nova."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Garantia de que qualquer pessoa tem a mesma renda."
+                          "label": "No orçamento da loja, sem registrar o do comprador."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Criação automática de recursos por cartão."
+                          "label": "Como compromisso com a data e o valor da fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Substituição de todo planejamento."
+                          "label": "Só depois de pagar juros."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Unidade de conta, além de facilitar pagamentos."
+                          "label": "Só quando o limite do cartão acabar."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+                      "answerId": "opcao-3",
+                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-2": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-3": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-4": "Uma unidade comum permite expressar e comparar valores.",
-                        "opcao-5": "Uma unidade comum permite expressar e comparar valores."
+                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1524,57 +1631,62 @@
                 "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q01",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q01"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
                 }
               },
               {
                 "key": "etapa-2",
-                "title": "Situação 2",
+                "title": "Questão 2",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+                    "prompt": "Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As instituições têm todas exatamente a mesma função."
+                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Seguradora e corretora de valores, respectivamente."
+                          "label": "Comparar somente os nomes dos produtos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Índice de inflação e salário."
+                          "label": "Usar apenas o rendimento anunciado antes dos custos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somente uma loja de bens de consumo."
+                          "label": "Somar a inflação ao saldo final como se fosse depósito."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Cartão de crédito e moeda."
+                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                      "answerId": "opcao-1",
+                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-2": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-3": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-4": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
-                        "opcao-5": "Os serviços são diferentes; é necessário reconhecer a função institucional."
+                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1582,57 +1694,62 @@
                 "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q02",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q02"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
                 }
               },
               {
                 "key": "etapa-3",
-                "title": "Situação 3",
+                "title": "Questão 3",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+                    "prompt": "Na preparação de um festival. A equipe recebeu 600 reais. Dos 180 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 160,00"
+                          "label": "R$ 420,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 170,00"
+                          "label": "R$ 510,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 140,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 750,00"
+                          "label": "R$ 690,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 590,00"
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Saídas de 590; saldo de 750−590=160.",
+                      "answerId": "opcao-2",
+                      "explanation": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-2": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-3": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-4": "Saídas de 590; saldo de 750−590=160.",
-                        "opcao-5": "Saídas de 590; saldo de 750−590=160."
+                        "opcao-1": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-2": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-3": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-4": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "opcao-5": "O caixa só registra o que já saiu: R$ 600,00 menos R$ 90,00.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1640,57 +1757,62 @@
                 "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q03",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q03"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
                 }
               },
               {
                 "key": "etapa-4",
-                "title": "Situação 4",
+                "title": "Questão 4",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+                    "prompt": "Na preparação de um festival. Um fornecedor pede 125 reais à vista. Outro cobra 5 parcelas de 27 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somente o tamanho do brinde."
+                          "label": "R$ 135,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comprar antes de conhecer o total."
+                          "label": "R$ 127,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Utilidade, custo completo e efeito sobre os outros compromissos."
+                          "label": "R$ 125,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar limite do cartão à renda."
+                          "label": "R$ 130,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Ignorar as demais despesas."
+                          "label": "R$ 27,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                      "answerId": "opcao-1",
+                      "explanation": "Multiplique cada parcela de R$ 27,00 por 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-2": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-3": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-4": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
-                        "opcao-5": "O anúncio não demonstra adequação ao orçamento ou ao objetivo."
+                        "opcao-1": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-2": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-3": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-4": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "opcao-5": "Multiplique cada parcela de R$ 27,00 por 5.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1698,57 +1820,62 @@
                 "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q04",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q04"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
                 }
               },
               {
                 "key": "etapa-5",
-                "title": "Situação 5",
+                "title": "Questão 5",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta da Selic é diferente do IPCA porque:",
+                    "prompt": "Na preparação de um festival. Uma cesta que custava 125 reais passou a custar 150 reais. Qual foi o aumento percentual dessa cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "IPCA é o órgão que decide a Selic."
+                          "label": "10%"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação."
+                          "label": "20%"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "As duas expressões são sinônimos de PIB."
+                          "label": "40%"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "As duas medem exclusivamente o lucro das empresas."
+                          "label": "25%"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Selic é uma taxa máxima que toda loja cobra."
+                          "label": "19%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+                      "explanation": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-2": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-3": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-4": "Identifique as variáveis antes de relacionar efeitos.",
-                        "opcao-5": "Identifique as variáveis antes de relacionar efeitos."
+                        "opcao-1": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-2": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-3": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-4": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "opcao-5": "A diferença é 25 reais. Compare a diferença com o preço inicial, de 125 reais.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1756,57 +1883,62 @@
                 "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q05",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q05"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
                 }
               },
               {
                 "key": "etapa-6",
-                "title": "Situação 6",
+                "title": "Questão 6",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+                    "prompt": "Na preparação de um festival. Uma simulação aplica juros simples de 20% por período a 600 reais durante 5 períodos. Qual é só o total de juros?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 200,00"
+                          "label": "R$ 0,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 180,00"
+                          "label": "R$ 1.200,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 190,00"
+                          "label": "R$ 480,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 240,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 150,00"
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                      "answerId": "opcao-5",
+                      "explanation": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-2": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-3": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-4": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
-                        "opcao-5": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240."
+                        "opcao-1": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-2": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-3": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-4": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "opcao-5": "Cada período rende R$ 120,00 sobre o capital inicial. Multiplique por 5.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1814,57 +1946,62 @@
                 "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q06",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q06"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
                 }
               },
               {
                 "key": "etapa-7",
-                "title": "Situação 7",
+                "title": "Questão 7",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+                    "prompt": "Na preparação de um festival. Num modelo sem taxas ou aportes, 600 reais rendem 20% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 360,00"
+                          "label": "R$ 720,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 290,40"
+                          "label": "R$ 984,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 300,00"
+                          "label": "R$ 864,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 330,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 326,70"
+                          "label": "R$ 840,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                      "explanation": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-2": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-3": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-4": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
-                        "opcao-5": "O fator é 1,10²=1,21.363 ÷ 1,21=300."
+                        "opcao-1": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-2": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-3": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-4": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "opcao-5": "Na primeira rodada, o saldo chega a R$ 720,00. Na segunda, aplique 20% sobre esse novo saldo.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1872,57 +2009,62 @@
                 "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q07",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q07"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
                 }
               },
               {
                 "key": "etapa-8",
-                "title": "Situação 8",
+                "title": "Questão 8",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+                    "prompt": "Na preparação de um festival. O preço de 125 reais sobe 25 reais e depois recebe 20% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sim; PIB é o extrato individual de cada pessoa."
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Sim; crescimento elimina qualquer desigualdade."
+                          "label": "R$ 100,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Sim; toda família recebe a mesma fração do PIB."
+                          "label": "R$ 175,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não; o indicador não mostra sozinho a distribuição."
+                          "label": "R$ 150,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A produção de serviços nunca entra no PIB."
+                          "label": "R$ 125,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
-                      "explanation": "Produção agregada e distribuição são informações diferentes.",
+                      "answerId": "opcao-1",
+                      "explanation": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-2": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-3": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-4": "Produção agregada e distribuição são informações diferentes.",
-                        "opcao-5": "Produção agregada e distribuição são informações diferentes."
+                        "opcao-1": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-2": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-3": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-4": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "opcao-5": "O desconto incide sobre R$ 150,00, que é o preço depois do aumento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1930,57 +2072,62 @@
                 "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q08",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q08"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
                 }
               },
               {
                 "key": "etapa-9",
-                "title": "Situação 9",
+                "title": "Questão 9",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?",
+                    "prompt": "Na preparação de um festival. A equipe já separou 180 reais para uma meta de 600 reais. Vai guardar mais 125 reais por mês durante 5 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 50,00"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "R$ 40,00"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "R$ 90,00"
-                        },
-                        {
-                          "id": "opcao-4",
                           "label": "R$ 0,00"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 205,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 125,00"
+                        },
+                        {
                           "id": "opcao-5",
-                          "label": "R$ 20,00"
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                      "answerId": "opcao-3",
+                      "explanation": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-2": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-3": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-4": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
-                        "opcao-5": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar."
+                        "opcao-1": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-2": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-3": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-4": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "opcao-5": "O total guardado será R$ 805,00. Compare com a meta de R$ 600,00.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -1988,57 +2135,62 @@
                 "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q09",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q09"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
                 }
               },
               {
                 "key": "etapa-10",
-                "title": "Situação 10",
+                "title": "Questão 10",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10% por período e sem custos, qual é a soma dos valores presentes dessas obrigações?",
+                    "prompt": "Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 600,00"
+                          "label": "R$ 840,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ 770,00"
+                          "label": "R$ 720,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 700,00"
+                          "label": "R$ 120,00"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 630,00"
+                          "label": "R$ 600,00"
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 663,64"
+                          "label": "R$ 480,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                      "answerId": "opcao-4",
+                      "explanation": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-2": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-3": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-4": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
-                        "opcao-5": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão."
+                        "opcao-1": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-2": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-3": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-4": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "opcao-5": "Divida R$ 720,00 pelo fator correspondente a 100% + 20%.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2046,57 +2198,62 @@
                 "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q10",
+                  "skillKey": "educacao-financeira-ma01",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q10"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
                 }
               },
               {
                 "key": "etapa-11",
-                "title": "Situação 11",
+                "title": "Questão 11",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+                    "prompt": "Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O preço futuro de todas as ações."
+                          "label": "Só o maior percentual destacado."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A regra de remuneração, mas não necessariamente o valor nominal futuro."
+                          "label": "Somente a duração em meses."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A ausência de qualquer regra."
+                          "label": "O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um ganho certo de 100% sobre o capital."
+                          "label": "O último valor do CDI como se fosse o valor garantido para o próximo ano."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Uma taxa de inflação obrigatoriamente igual ao CDI."
+                          "label": "A taxa com o custo somado ao rendimento."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                      "answerId": "opcao-3",
+                      "explanation": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-2": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-3": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-4": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
-                        "opcao-5": "Conhecer a regra não é conhecer o valor que a referência ainda terá."
+                        "opcao-1": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-2": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-3": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-4": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "opcao-5": "O percentual anunciado usa uma referência. Custos, condições e prazo influenciam o valor que a pessoa poderá usar.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2104,57 +2261,62 @@
                 "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q11",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q11"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
                 }
               },
               {
                 "key": "etapa-12",
-                "title": "Situação 12",
+                "title": "Questão 12",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+                    "prompt": "Na preparação de um festival. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma mudança da meta Selic, que não foi informada."
+                          "label": "A existência de inflação elimina a diferença de prazo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma rentabilidade abaixo da inflação, que não foi informada."
+                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A existência de taxa anual."
+                          "label": "O nome do emissor substitui a data de acesso."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A preferência pessoal pelo número 180."
+                          "label": "O vencimento da despesa muda quando se compra o título."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A restrição de liquidez diante do prazo necessário."
+                          "label": "A taxa mais alta antecipa a data de venda."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "O prazo de acesso não atende à necessidade.",
+                      "answerId": "opcao-2",
+                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso não atende à necessidade.",
-                        "opcao-2": "O prazo de acesso não atende à necessidade.",
-                        "opcao-3": "O prazo de acesso não atende à necessidade.",
-                        "opcao-4": "O prazo de acesso não atende à necessidade.",
-                        "opcao-5": "O prazo de acesso não atende à necessidade."
+                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2162,57 +2324,62 @@
                 "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q12",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q12"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
                 }
               },
               {
                 "key": "etapa-13",
-                "title": "Situação 13",
+                "title": "Questão 13",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+                    "prompt": "Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Retorno definido pela nota do aluno."
+                          "label": "Quem comprou o papel."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Dividendo fixo perpétuo de uma empresa."
+                          "label": "A corretora em qualquer situação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Garantia de vaga universitária."
+                          "label": "O Banco Central."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto."
+                          "label": "O administrador do índice de ações."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um CDB de cooperativa, obrigatoriamente."
+                          "label": "A empresa emissora da debênture."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-4",
-                      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                      "answerId": "opcao-5",
+                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-2": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-3": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-4": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
-                        "opcao-5": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição."
+                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2220,57 +2387,62 @@
                 "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q13",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q13"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
                 }
               },
               {
                 "key": "etapa-14",
-                "title": "Situação 14",
+                "title": "Questão 14",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+                    "prompt": "Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sim; toda dívida de empresa é depósito bancário."
+                          "label": "A quantidade de aplicativos que oferecem os CDBs."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia ordinária cobre qualquer perda de preço."
+                          "label": "O limite de cada oferta como se os bancos fossem sempre independentes."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Sim; a taxa define o direito à cobertura."
+                          "label": "Só o percentual do CDI."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Sim; qualquer ativo no aplicativo recebe a garantia."
+                          "label": "Os limites e critérios aplicáveis ao conjunto do conglomerado."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Não; o produto não recebe essa cobertura por causa do canal de venda."
+                          "label": "Se há ações do grupo na bolsa."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                      "answerId": "opcao-4",
+                      "explanation": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-2": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-3": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-4": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
-                        "opcao-5": "A elegibilidade depende de produto, emissor e regras, não do aplicativo."
+                        "opcao-1": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-2": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-3": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-4": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "opcao-5": "A proteção tem critérios e limites. Produtos de emissores do mesmo conglomerado precisam ser considerados em conjunto.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2278,57 +2450,62 @@
                 "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q14",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q14"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
                 }
               },
               {
                 "key": "etapa-15",
-                "title": "Situação 15",
+                "title": "Questão 15",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+                    "prompt": "Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "IPCA e TR."
+                          "label": "O preço de venda naquele dia e os custos da operação."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Saldo e limite de cartão."
+                          "label": "Só o valor prometido para o vencimento."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Ações e CDB emitido pela empresa não financeira."
+                          "label": "Só o dinheiro originalmente aplicado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Pix e orçamento."
+                          "label": "A taxa da compra como se ainda fosse o preço de saída."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Debêntures e ações, respectivamente."
+                          "label": "A nota de crédito como se fixasse qualquer preço de venda."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                      "answerId": "opcao-1",
+                      "explanation": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-2": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-3": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-4": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
-                        "opcao-5": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado."
+                        "opcao-1": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-2": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-3": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-4": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "opcao-5": "O valor do vencimento e o preço numa saída antecipada seguem condições diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2336,57 +2513,62 @@
                 "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q15",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q15"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
                 }
               },
               {
                 "key": "etapa-16",
-                "title": "Situação 16",
+                "title": "Questão 16",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+                    "prompt": "Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não é erro: sacar sempre garante o ciclo integral."
+                          "label": "A palavra “educação” no nome do produto."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confundir PIB com produção industrial apenas."
+                          "label": "A idade dos participantes, mesmo se não mudar o fluxo."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Confundir liquidez com o momento e a regra de crédito de rendimento."
+                          "label": "O total das mensalidades dividido pelo número de investimentos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Tratar o limite de crédito como prazo."
+                          "label": "A soma de todas as entradas, sem considerar as datas."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Não chamar toda aplicação de ação."
+                          "label": "As datas das despesas e das entradas previstas, mês a mês."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                      "answerId": "opcao-5",
+                      "explanation": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-2": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-3": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-4": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
-                        "opcao-5": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente."
+                        "opcao-1": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-2": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-3": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-4": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "opcao-5": "Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo com um total previsto suficiente.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2394,57 +2576,62 @@
                 "criterionKeys": ["criterio-16"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q16",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q16"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
                 }
               },
               {
                 "key": "etapa-17",
-                "title": "Situação 17",
+                "title": "Questão 17",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+                    "prompt": "Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "5 porcentagem"
+                          "label": "A quantidade de cobranças, sem olhar os valores."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "20 porcentagem"
+                          "label": "O valor do imposto somado ao retorno bruto."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "4 porcentagem"
+                          "label": "O valor maior que aparece no anúncio."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "9 porcentagem"
+                          "label": "O rendimento antes de qualquer desconto."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "9.2 porcentagem"
+                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-2": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-3": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-4": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
-                        "opcao-5": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação."
+                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2452,57 +2639,62 @@
                 "criterionKeys": ["criterio-17"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q17",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q17"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
                 }
               },
               {
                 "key": "etapa-18",
-                "title": "Situação 18",
+                "title": "Questão 18",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+                    "prompt": "Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não é preciso conhecer o devedor."
+                          "label": "O risco desaparece porque os nomes são diferentes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez."
+                          "label": "Toda oscilação de preço passa a ser coberta pelo FGC."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Oscilação é sempre a mesma coisa que inadimplência."
+                          "label": "O único risco é perder o acesso ao celular."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Toda garantia fixa o preço de qualquer venda."
+                          "label": "A dificuldade dessa empresa para honrar seus compromissos."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Cobertura significa resgate instantâneo de qualquer produto."
+                          "label": "O risco depende apenas da tela usada para comprar."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                      "answerId": "opcao-4",
+                      "explanation": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-2": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-3": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-4": "As fontes de risco e as proteções devem ser analisadas separadamente.",
-                        "opcao-5": "As fontes de risco e as proteções devem ser analisadas separadamente."
+                        "opcao-1": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-2": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-3": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-4": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "opcao-5": "Papéis diferentes podem depender do mesmo devedor. A diversificação precisa levar em conta quem tem de pagar.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2510,57 +2702,62 @@
                 "criterionKeys": ["criterio-18"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q18",
+                  "skillKey": "educacao-financeira-ma02",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q18"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
                 }
               },
               {
                 "key": "etapa-19",
-                "title": "Situação 19",
+                "title": "Questão 19",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual correspondência de produto e característica é adequada?",
+                    "prompt": "Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "FII é uma taxa de inflação."
+                          "label": "As ações passaram a ter retorno fixo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Fiagro investe exclusivamente em ações de bancos."
+                          "label": "O índice pagará a diferença se alguma ação cair."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo ETF investe somente em uma ação."
+                          "label": "A carteira necessariamente subiu o mesmo percentual."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "BDR é o nome de uma conta corrente nacional."
+                          "label": "Precisa conferir as ações da carteira, pois o índice mede outra composição."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários."
+                          "label": "Toda ação brasileira subiu naquele período."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5",
-                      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                      "answerId": "opcao-4",
+                      "explanation": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-2": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-3": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-4": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
-                        "opcao-5": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo."
+                        "opcao-1": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-2": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-3": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-4": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "opcao-5": "A variação de uma carteira de referência não determina a variação de outra com ativos ou pesos diferentes.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2568,57 +2765,62 @@
                 "criterionKeys": ["criterio-19"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q19",
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q19"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
                 }
               },
               {
                 "key": "etapa-20",
-                "title": "Situação 20",
+                "title": "Questão 20",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+                    "prompt": "Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "R$ 7,00"
+                          "label": "Só a distribuição, pois ela compensa qualquer queda."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "R$ -4,00"
+                          "label": "O valor recebido na distribuição, a venda, o custo da compra e os custos da operação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "R$ 3,00"
+                          "label": "A alta de um índice que não contém a ação."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "R$ 11,00"
+                          "label": "Só a venda, pois a distribuição não faz parte do investimento."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "R$ 4,00"
+                          "label": "Só o preço da ação no dia da compra."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                      "answerId": "opcao-2",
+                      "explanation": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-2": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-3": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-4": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
-                        "opcao-5": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora."
+                        "opcao-1": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-2": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-3": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-4": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "opcao-5": "O resultado reúne os fluxos efetivos: entradas de distribuição e venda menos compra e custos.",
+                        "blank": "Ficou em branco."
                       }
                     }
                   }
@@ -2626,11 +2828,11 @@
                 "criterionKeys": ["criterio-20"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q20",
+                  "skillKey": "educacao-financeira-ma03",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-q20"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"
                 }
               }
             ]

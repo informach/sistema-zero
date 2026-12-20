@@ -1,0 +1,243 @@
+Simulado de educação financeira
+
+Escute a situação e cada alternativa antes de escolher.
+
+Questão 1. Na organização de um torneio. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+
+Alternativa A. No orçamento da loja, sem registrar o do comprador.
+
+Alternativa B. Só depois de pagar juros.
+
+Alternativa C. Como compromisso com a data e o valor da fatura.
+
+Alternativa D. Só quando o limite do cartão acabar.
+
+Alternativa E. Como se fosse renda nova.
+
+Questão 2. Na organização de um torneio. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+
+Alternativa A. Somar a inflação ao saldo final como se fosse depósito.
+
+Alternativa B. Comparar qualquer taxa anual com a inflação de um dia.
+
+Alternativa C. Comparar somente os nomes dos produtos.
+
+Alternativa D. Usar apenas o rendimento anunciado antes dos custos.
+
+Alternativa E. Usar o rendimento líquido e a inflação do mesmo período.
+
+Questão 3. Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+
+Alternativa A. R$ 465,00
+
+Alternativa B. R$ 335,00
+
+Alternativa C. R$ 270,00
+
+Alternativa D. R$ 65,00
+
+Alternativa E. R$ 400,00
+
+Questão 4. Na organização de um torneio. Um fornecedor pede 80 reais à vista. Outro cobra 4 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+
+Alternativa A. R$ 84,00
+
+Alternativa B. R$ 88,00
+
+Alternativa C. R$ 80,00
+
+Alternativa D. R$ 82,00
+
+Alternativa E. R$ 22,00
+
+Questão 5. Na organização de um torneio. Uma cesta que custava 80 reais passou a custar 92 reais. Qual foi o aumento percentual dessa cesta?
+
+Alternativa A. 15%
+
+Alternativa B. 14%
+
+Alternativa C. 30%
+
+Alternativa D. 20%
+
+Alternativa E. 7,5%
+
+Questão 6. Na organização de um torneio. Uma simulação aplica juros simples de 15% por período a 400 reais durante 4 períodos. Qual é só o total de juros?
+
+Alternativa A. R$ 240,00
+
+Alternativa B. R$ 180,00
+
+Alternativa C. R$ 640,00
+
+Alternativa D. R$ 0,00
+
+Alternativa E. R$ 60,00
+
+Questão 7. Na organização de um torneio. Num modelo sem taxas ou aportes, 400 reais rendem 15% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+
+Alternativa A. R$ 400,00
+
+Alternativa B. R$ 520,00
+
+Alternativa C. R$ 460,00
+
+Alternativa D. R$ 589,00
+
+Alternativa E. R$ 529,00
+
+Questão 8. Na organização de um torneio. O preço de 80 reais sobe 12 reais e depois recebe 15% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
+
+Alternativa A. R$ 68,00
+
+Alternativa B. R$ 80,00
+
+Alternativa C. R$ 92,00
+
+Alternativa D. R$ 78,20
+
+Alternativa E. R$ 104,00
+
+Questão 9. Na organização de um torneio. A equipe já separou 130 reais para uma meta de 400 reais. Vai guardar mais 80 reais por mês durante 4 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+
+Alternativa A. R$ 0,00
+
+Alternativa B. R$ 80,00
+
+Alternativa C. R$ 400,00
+
+Alternativa D. R$ 130,00
+
+Alternativa E. R$ 50,00
+
+Questão 10. Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje com redução de 15%. Qual é o valor a pagar?
+
+Alternativa A. R$ 60,00
+
+Alternativa B. R$ 280,00
+
+Alternativa C. R$ 460,00
+
+Alternativa D. R$ 340,00
+
+Alternativa E. R$ 400,00
+
+Questão 11. Na organização de um torneio. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+
+Alternativa A. Que não existe risco de crédito.
+
+Alternativa B. Que o rendimento será de 90% do dinheiro aplicado.
+
+Alternativa C. A regra de cálculo, que será aplicada à taxa do período.
+
+Alternativa D. Que a taxa nunca cairá.
+
+Alternativa E. O valor final exato em reais.
+
+Questão 12. Na organização de um torneio. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+
+Alternativa A. O vencimento da despesa muda quando se compra o título.
+
+Alternativa B. O dinheiro precisa estar disponível antes do vencimento da despesa.
+
+Alternativa C. A taxa mais alta antecipa a data de venda.
+
+Alternativa D. A existência de inflação elimina a diferença de prazo.
+
+Alternativa E. O nome do emissor substitui a data de acesso.
+
+Questão 13. Na organização de um torneio. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+
+Alternativa A. A empresa emissora da debênture.
+
+Alternativa B. A corretora em qualquer situação.
+
+Alternativa C. O administrador do índice de ações.
+
+Alternativa D. Quem comprou o papel.
+
+Alternativa E. O Banco Central.
+
+Questão 14. Na organização de um torneio. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+
+Alternativa A. Toda dívida de empresa é um depósito bancário.
+
+Alternativa B. A garantia cobre qualquer perda na revenda.
+
+Alternativa C. Tudo que aparece no aplicativo recebe cobertura.
+
+Alternativa D. A maior taxa garante cobertura maior.
+
+Alternativa E. A venda pelo banco não torna a debênture elegível à garantia ordinária.
+
+Questão 15. Na organização de um torneio. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+
+Alternativa A. Uma venda antecipada garante o valor previsto para o vencimento.
+
+Alternativa B. A venda muda quem emitiu o título.
+
+Alternativa C. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+
+Alternativa D. O prazo contratado deixa de existir para todos.
+
+Alternativa E. Toda queda de preço prova que o emissor deixou de pagar.
+
+Questão 16. Na organização de um torneio. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+
+Alternativa A. A data da próxima fatura do cartão.
+
+Alternativa B. A marca do cartão da conta.
+
+Alternativa C. A regra de aniversário e o menor saldo do período.
+
+Alternativa D. O rendimento passado do Ibovespa.
+
+Alternativa E. O preço atual de uma ação.
+
+Questão 17. Na organização de um torneio. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+
+Alternativa A. Se haverá um pagamento ligado à nota do estudante.
+
+Alternativa B. Se o início e o calendário do fluxo atendem à despesa na data necessária.
+
+Alternativa C. Se a escola aceita o título como se fosse moeda.
+
+Alternativa D. Se todo título paga integralmente no primeiro dia.
+
+Alternativa E. Se o nome do título reserva uma vaga.
+
+Questão 18. Na organização de um torneio. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+
+Alternativa A. Qual é o tamanho da letra do anúncio?
+
+Alternativa B. A taxa maior faz o dinheiro aparecer antes?
+
+Alternativa C. O nome do produto garante o pagamento?
+
+Alternativa D. Quem se compromete a pagar e o que pode acontecer se não pagar?
+
+Alternativa E. Será que toda aplicação paga a mesma coisa?
+
+Questão 19. Na organização de um torneio. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+
+Alternativa A. Todos os ETFs contêm uma única ação.
+
+Alternativa B. O fundo garante que sempre haverá ganho.
+
+Alternativa C. A compra vira um depósito bancário com a mesma proteção.
+
+Alternativa D. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
+
+Alternativa E. O índice se torna devedor de quem investe.
+
+Questão 20. Na organização de um torneio. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+
+Alternativa A. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
+
+Alternativa B. O preço da cota só muda quando um prédio é vendido.
+
+Alternativa C. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
+
+Alternativa D. A cota dá direito a morar em qualquer imóvel do fundo.
+
+Alternativa E. Todo FII garante o capital pelo FGC.

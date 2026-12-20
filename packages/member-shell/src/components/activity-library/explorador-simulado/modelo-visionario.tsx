@@ -42,6 +42,40 @@ export function rotuloDoTreinoDoVisionario(jogo: number): string {
 
 export type CartaoDaConsulta = Readonly<{ id: string; titulo: string; texto: string }>
 
+/** Fórmulas para conferir as contas do simulado de Educação Financeira. */
+export const CONSULTA_DE_EDUCACAO_FINANCEIRA: readonly CartaoDaConsulta[] = [
+  {
+    id: 'orcamento',
+    titulo: 'Orçamento',
+    texto:
+      'Saldo disponível = saldo inicial + entradas − saídas. Uma conta a vencer compromete o orçamento, mas ainda não saiu do caixa.',
+  },
+  {
+    id: 'preco',
+    titulo: 'Comparar preços',
+    texto:
+      'Compare a mesma quantidade e inclua entrega, taxas e parcelas. Divida a diferença pelo preço inicial para achar a variação percentual.',
+  },
+  {
+    id: 'juros',
+    titulo: 'Juros e prazos',
+    texto:
+      'Nos juros simples, a taxa incide sobre o valor inicial. Nos compostos, incide sobre o saldo atualizado. Use a taxa do mesmo período.',
+  },
+  {
+    id: 'poder-de-compra',
+    titulo: 'Poder de compra',
+    texto:
+      'Compare o rendimento líquido com a inflação no mesmo intervalo. Um saldo maior pode comprar menos.',
+  },
+  {
+    id: 'risco',
+    titulo: 'Risco e acesso',
+    texto:
+      'Confira quem deve pagar, em que data o dinheiro pode ser usado e se o valor pode variar na saída.',
+  },
+]
+
 /** Os 12 cartões da folha de consulta: fórmulas e convenções, os mesmos nas quatro provas. */
 export const CONSULTA_DO_VISIONARIO: readonly CartaoDaConsulta[] = [
   { id: 'unidades', titulo: 'Unidades', texto: '1 GB = 1000 MB · 1 h = 60 min · 1 L = 1000 mL' },

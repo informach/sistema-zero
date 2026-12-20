@@ -15,6 +15,7 @@ import {
   lerSimulado,
   type Questao,
   type Simulado,
+  textoDosPontos,
   valeTreinar,
 } from './modelo'
 import { BarraDoSimulado, Botao3, type Ponto, T, ZappyDoSimulado } from './pecas'
@@ -205,6 +206,7 @@ function Player({
     : `Você já passou por ${vistas} das ${total} questões.`
   const respire =
     'Respire fundo e estique os braços. Se quiser parar, pode sair: fica tudo guardado para continuar outro dia.'
+  const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
   const treinarTexto = correcao ? valeTreinar(simulado, correcao, retrato ? 3 : 5) : ''
   const corr = correcao?.[q]
@@ -227,6 +229,7 @@ function Player({
               ? [
                   'Você entregou o simulado!',
                   `Acertou ${acertos} de ${total}.`,
+                  ...(pontosDaProva ? [pontosDaProva] : []),
                   `Vale treinar: ${treinarTexto}`,
                 ]
               : [
