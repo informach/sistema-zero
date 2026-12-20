@@ -1,5 +1,7 @@
 # Inventor(a)
 
+[Computação · Missão Aurora](computacao/roteiros/README.md) reúne quinze aulas com programação em blocos, redes, cidadania digital e criação de uma página jogável. [Matriz da BNCC](computacao/roteiros/BNCC.md).
+
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 11 a 12 anos, exemplos resolvidos, três bibliotecas de prática e simulado.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).

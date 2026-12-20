@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-14",
+  "title": "Construa uma corrida",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois pontos para chegar\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma fase mais longa\n\nProgramar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Rochas não pontuam. Teste a pista e confira as regras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe a corrida. Uma estrela vale 1 e a meta é 2.",
+                "hints": [
+                  "Compare a mudança no placar ao pegar uma estrela.",
+                  "Um caminho de rochas deve terminar com zero."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "jogo",
+                  "historia": "Vamos construir um jogo por turnos. Em cada coluna escolha a pista de cima ou a de baixo. Uma estrela vale um ponto e uma rocha não dá pontos. O objetivo é atingir dois pontos e parar imediatamente. Monte a regra. Depois, experimente os dois caminhos e confira o placar.",
+                  "titulo": "Dois pontos para chegar",
+                  "quadro": "Rochas não pontuam. Teste a pista e confira as regras.",
+                  "grupos": [
+                    {
+                      "nome": "Ao tocar uma estrela",
+                      "opcoes": ["Somar 1", "Somar 2", "Não pontuar"]
+                    },
+                    {
+                      "nome": "Ao tocar uma rocha",
+                      "opcoes": ["Não pontuar", "Somar 1"]
+                    },
+                    {
+                      "nome": "Encerrar ao atingir",
+                      "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "jogo",
+                  "planos": [[0, 0, 1]],
+                  "ajuste": "Uma estrela precisa acrescentar exatamente um ponto.",
+                  "tente": "Observe o placar ao passar pela rocha e o instante em que a corrida deve parar.",
+                  "explanation": "O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos. Jogue outra rota."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Estrela vale 1. Rocha vale zero. A nova meta é 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ajuste a meta para 3 sem mudar o valor dos objetos.",
+                "hints": [
+                  "Compare a meta nova com a da primeira fase.",
+                  "Troque apenas a condição de encerramento."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajustar",
+                  "historia": "A equipe quer uma fase de três pontos. Reutilize a regra do placar e mude apenas a meta. A primeira versão ainda para na segunda estrela. Reproduza a falha e confira se a nova versão também funciona quando a nave encontra uma rocha.",
+                  "titulo": "Uma fase mais longa",
+                  "quadro": "Estrela vale 1. Rocha vale zero. A nova meta é 3.",
+                  "grupos": [
+                    {
+                      "nome": "Ao tocar uma estrela",
+                      "opcoes": ["Somar 1", "Somar 2", "Não pontuar"]
+                    },
+                    {
+                      "nome": "Ao tocar uma rocha",
+                      "opcoes": ["Não pontuar", "Somar 1"]
+                    },
+                    {
+                      "nome": "Encerrar ao atingir",
+                      "opcoes": ["1 ponto", "2 pontos", "3 pontos"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "A fase inicial já permite obter 3 pontos?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajustar",
+                  "planos": [[0, 0, 2]],
+                  "ajuste": "O valor da estrela já funcionava. Preserve a mesma pontuação.",
+                  "tente": "Faça a rocha valer zero e confira o limite que encerra esta fase.",
+                  "explanation": "A mesma regra serve a duas fases. Alterar a meta mudou quando o jogo termina."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois pontos para chegar",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma fase mais longa",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar pontuação e encerramento, jogar e revisar o comportamento de uma corrida por turnos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

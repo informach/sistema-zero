@@ -1,0 +1,166 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-2",
+  "title": "O primeiro percurso",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Caminhos ao redor da cratera\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A garra automática\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O robô segue a ordem dos blocos. O centro está bloqueado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue à antena em quatro passos sem pisar na cratera.",
+                "hints": [
+                  "Contorne o centro por uma das bordas.",
+                  "Veja onde o veículo para. Em que passo ele mudou de direção?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "trilha",
+                  "historia": "O veículo começa no canto de baixo, à esquerda. A antena está no canto oposto e existe uma cratera no centro. Cada seta atravessa uma casa. Planeje quatro passos e observe a execução. Há mais de um caminho. Troque a ordem de dois passos para testar sua hipótese.",
+                  "titulo": "Caminhos ao redor da cratera",
+                  "quadro": "O robô segue a ordem dos blocos. O centro está bloqueado.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "trilha",
+                  "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
+                  "ajuste": "Observe a borda escolhida.",
+                  "tente": "Veja o primeiro trecho em que o robô sai da borda ou ultrapassa a antena.",
+                  "explanation": "Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Em cada volta, avance e então decida se usa a garra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Visite as quatro casas. Recolha só as pedras.",
+                "hints": ["Compare voltas e casas.", "Uma volta não obriga a fechar a garra."],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ciclo",
+                  "historia": "Na segunda pista, há minério em algumas casas. O veículo avança antes de verificar o chão. Dentro de cada volta, a garra deve fechar só onde houver minério. Esse teste é uma condição. Um bloco de repetição permite percorrer a faixa inteira sem escrever quatro vezes o mesmo comando.",
+                  "titulo": "A garra automática",
+                  "quadro": "Em cada volta, avance e então decida se usa a garra.",
+                  "grupos": [
+                    {
+                      "nome": "Repetir",
+                      "opcoes": ["2 vezes", "4 vezes", "3 vezes"]
+                    },
+                    {
+                      "nome": "Depois de avançar",
+                      "opcoes": [
+                        "Coletar sempre",
+                        "Coletar se houver pedra",
+                        "Coletar se estiver vazio"
+                      ]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantas pedras vão para o depósito?",
+                    "opcoes": ["2", "3", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ciclo",
+                  "planos": [[1, 1]],
+                  "ajuste": "A faixa não terminou. Conte uma volta por casa.",
+                  "tente": "A garra não deve tentar pegar o chão vazio. Verifique a condição.",
+                  "explanation": "A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Caminhos ao redor da cratera",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A garra automática",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

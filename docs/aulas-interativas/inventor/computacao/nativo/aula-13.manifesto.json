@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-13",
+  "title": "O laboratório de luz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um turno de observação\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A conclusão da equipe\n\nModelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Luz, sombra, luz, luz. Cada período iluminado rende 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule a energia dos quatro períodos do modelo.",
+                "hints": [
+                  "Conte os períodos com luz.",
+                  "O último período também entra no cálculo."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "historia": "Este modelo escolar usa quatro períodos iguais. A cada período com luz, o painel produz duas unidades de energia. Na sombra, produz zero. Programe a soma percorrendo a lista. Depois compare o total com a previsão da equipe. Os números foram inventados para o teste.",
+                  "titulo": "Um turno de observação",
+                  "quadro": "Luz, sombra, luz, luz. Cada período iluminado rende 2.",
+                  "grupos": [
+                    {
+                      "nome": "Somar quando",
+                      "opcoes": ["Sempre", "Há luz", "Há sombra"]
+                    },
+                    {
+                      "nome": "Valor por período",
+                      "opcoes": ["1 unidade", "2 unidades", "4 unidades"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Qual é a energia ao final?",
+                    "opcoes": ["4", "6", "8"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "medir",
+                  "planos": [[1, 1]],
+                  "ajuste": "Compare os símbolos. A sombra deve contribuir com zero.",
+                  "tente": "Uma unidade por período contaria períodos. Queremos a energia gerada.",
+                  "explanation": "Três períodos iluminados renderam seis unidades no modelo simulado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Série A • 3 períodos de luz. Série B • 2. Cada período rende 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare a nova série e assine a fonte dos dados.",
+                "hints": [
+                  "Use o mesmo valor por período.",
+                  "Como os números foram obtidos nesta aula?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "historia": "Na segunda série há apenas dois períodos com luz. A produção muda sem que a regra precise mudar. Para compartilhar, indique que usamos uma simulação, compare as duas séries e evite transformar um resultado do modelo em uma afirmação sobre qualquer painel real.",
+                  "titulo": "A conclusão da equipe",
+                  "quadro": "Série A • 3 períodos de luz. Série B • 2. Cada período rende 2.",
+                  "grupos": [
+                    {
+                      "nome": "Produção de B",
+                      "opcoes": ["2 unidades", "4 unidades", "6 unidades"]
+                    },
+                    {
+                      "nome": "Comparação com A",
+                      "opcoes": ["2 a menos", "2 a mais"]
+                    },
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Medição real na Lua", "Simulação escolar"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modelo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Dois períodos com duas unidades cada. Confira o produto.",
+                  "tente": "Compare com as seis unidades de A e identifique a origem da lista.",
+                  "explanation": "A segunda série produziu duas unidades a menos. A conclusão vale para este modelo escolar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um turno de observação",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A conclusão da equipe",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar a produção de energia com uma lista de medições simuladas e explicitar os limites do modelo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

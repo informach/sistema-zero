@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-7",
+  "title": "Rotas de comunicação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A ponte de rádio\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando uma linha cai\n\nExplorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A fala com B e C. Acrescente uma ligação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue A a D passando por uma única estação.",
+                "hints": [
+                  "Uma das pontas da nova ligação deve alcançar D.",
+                  "Siga as linhas da estação escolhida."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "rota",
+                  "historia": "Cada círculo representa uma estação. As linhas mostram conexões que funcionam nos dois sentidos. A base A já fala com B e C. D está isolada. Instale uma conexão e escolha por onde passar. Esse mapa de pontos e ligações é um grafo.",
+                  "titulo": "A ponte de rádio",
+                  "quadro": "A fala com B e C. Acrescente uma ligação.",
+                  "grupos": [
+                    {
+                      "nome": "Nova ligação",
+                      "opcoes": ["B com D", "B com C", "C com D"]
+                    },
+                    {
+                      "nome": "Passar por",
+                      "opcoes": ["B", "C"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "rota",
+                  "planos": [[0, 0], [2, 1]],
+                  "ajuste": "D ainda está isolada.",
+                  "tente": "A primeira etapa existe, mas o caminho parou. Mude a parada ou a ligação.",
+                  "explanation": "A mensagem chegou em dois saltos. Você pode testar uma rota pela outra estação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A linha tracejada está fora de serviço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre a estação mais conectada e conte seus vizinhos.",
+                "hints": [
+                  "Conte as linhas contínuas de cada círculo.",
+                  "Não some uma conexão que precisa de intermediário."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "grau",
+                  "historia": "O grau de um ponto é o número de ligações que chegam a ele. Falhou a ligação de B com D. Mesmo assim, outra estação mantém contato com todas as outras. Encontre essa estação e conte os vizinhos diretos dela.",
+                  "titulo": "Quando uma linha cai",
+                  "quadro": "A linha tracejada está fora de serviço.",
+                  "grupos": [
+                    {
+                      "nome": "Estação",
+                      "opcoes": ["A", "B", "C", "D"]
+                    },
+                    {
+                      "nome": "Grau",
+                      "opcoes": ["1", "2", "3"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "D ainda recebe mensagens de A?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "grau",
+                  "planos": [[2, 2]],
+                  "ajuste": "Outra estação tem mais vizinhos diretos. Veja as linhas que chegam até C.",
+                  "tente": "Confira as três pontas que saem de C. A falha não passa por ela.",
+                  "explanation": "C está ligada a A, B e D. O grau de C é três."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A ponte de rádio",
+      "objective": "Explorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando uma linha cai",
+      "objective": "Explorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explorar vizinhança, grau de um vértice e caminhos alternativos em um grafo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

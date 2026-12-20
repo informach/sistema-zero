@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-6",
+  "title": "Trabalho em módulos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Da coleta à entrega\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A mesma rotina em duas bases\n\nDecompor a entrega de uma amostra e reutilizar uma rotina parametrizada.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cada módulo depende do resultado do anterior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ordene os módulos para entregar uma amostra.",
+                "hints": [
+                  "Qual parte encontra a amostra?",
+                  "O depósito só funciona com a garra cheia."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modulos",
+                  "historia": "Uma equipe cuida do sensor, outra do depósito. O sensor encontra a pedra. A garra pega o objeto encontrado. O depósito recebe o que está na garra. Essas partes menores são módulos. Vamos experimentar o que ocorre quando um módulo começa sem receber o que precisa.",
+                  "titulo": "Da coleta à entrega",
+                  "quadro": "Cada módulo depende do resultado do anterior.",
+                  "grupos": [
+                    {
+                      "nome": "Início",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    },
+                    {
+                      "nome": "Depois",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    },
+                    {
+                      "nome": "Fim",
+                      "opcoes": ["Guardar", "Detectar", "Coletar"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "modulos",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "Ainda não sabemos onde a pedra está.",
+                  "tente": "O módulo não recebeu o que precisava. Confira a saída do anterior.",
+                  "explanation": "O sensor passou a posição para a garra. A garra entregou a pedra ao depósito."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atenda Sul e Norte uma vez cada, em qualquer ordem.",
+                "hints": [
+                  "Confira o tamanho do lote da base escolhida.",
+                  "A segunda chamada precisa atender a outra base."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "reuso",
+                  "historia": "A rotina entregar recebe um número e faz uma viagem por amostra. Há duas na Base Sul e três na Norte. As equipes podem começar por qualquer base. Uma chamada por base é suficiente se cada uma passar o tamanho correto de seu lote.",
+                  "titulo": "A mesma rotina em duas bases",
+                  "quadro": "Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.",
+                  "grupos": [
+                    {
+                      "nome": "Chamar primeiro",
+                      "opcoes": ["Sul (2)", "Norte (3)", "Norte (2)"]
+                    },
+                    {
+                      "nome": "Chamar depois",
+                      "opcoes": ["Sul (2)", "Norte (3)", "Norte (2)"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Qual será o total de viagens?",
+                    "opcoes": ["2", "3", "5"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "reuso",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "A Base Norte tem três amostras. Ajuste o parâmetro.",
+                  "tente": "Observe o lote que falta. Não chame duas vezes a mesma base.",
+                  "explanation": "Dois mais três. A rotina entregou cinco amostras com duas chamadas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Da coleta à entrega",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A mesma rotina em duas bases",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decompor a entrega de uma amostra e reutilizar uma rotina parametrizada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
