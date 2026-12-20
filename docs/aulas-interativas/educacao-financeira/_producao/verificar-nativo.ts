@@ -78,16 +78,17 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
   const path = files[0]!
   const manifest = ActivityManifestSchema.parse(json(path))
   assert(manifest.kind === 'library')
-  assert.equal(manifest.contentVersion, 3)
+  assert.equal(manifest.contentVersion, young ? 3 : 4)
   assert.equal(manifest.activities.length, 1)
   const entry = manifest.activities[0]!
   assert.equal(entry.key, slug)
-  assert.equal(entry.contentVersion, 3)
-  assert.equal(source.version, 2)
+  assert.equal(entry.contentVersion, manifest.contentVersion)
+  assert.equal(source.version, young ? 2 : 3)
   assert.equal(source.ageBand, band)
   assert.equal(source.questions.length, assessmentSizes[band])
   assert.equal(new Set(source.questions.map(({ key }) => key)).size, source.questions.length)
   const { record } = entry.content
+  assert(record, `Avaliação sem ficha de faixa etária em ${path}`)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   assert.equal(record.ageBand, band)
   assert.deepEqual(record.suggestedAges, maxAge === null ? null : { from: minAge, to: maxAge })
@@ -442,7 +443,8 @@ for (const course of catalog.courses) {
     assert(isLearningManifest(aula), `Manifesto de aula inválido: ${path}`)
     if (
       aula.courseSlug === 'educacao-financeira-faisca' ||
-      aula.courseSlug === 'educacao-financeira-explorador'
+      aula.courseSlug === 'educacao-financeira-explorador' ||
+      aula.courseSlug === 'educacao-financeira-construtor'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(

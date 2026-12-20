@@ -1,6 +1,6 @@
 # Poupança e títulos públicos
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Poupar é uma ação; poupança é um produto
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a10-p01`
 
-**Na tela:** No "Guardar para depois é poupar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja o que muda com a data", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Poupar é reservar dinheiro para o futuro", colocar lado a lado março e abril. Ligar as duas datas com uma linha. No "No dia vinte de março surge uma necessidade", abrir dois caminhos em vinte de março. No primeiro, retirar o depósito e interromper a linha. No "No outro caminho chegamos a cinco de abril", alcançar a data de aniversário no segundo caminho. Comparar os dois sem atribuir uma taxa fixa à poupança.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Guardar para depois é poupar. A caderneta de poupança é um dos lugares que aparecem quando os adultos falam de aplicações. Ela tem uma regra para calcular e creditar rendimentos.
+[curious] Poupar é reservar dinheiro para o futuro. A poupança é uma aplicação com regras próprias. Imagine um único depósito feito em cinco de março. Marque no calendário o dia cinco de abril, aniversário desse depósito.
 
-[engaging, conversational voice] Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa. A caixa guarda as fichas; ela não aumenta o valor sozinha. Na poupança, precisamos observar a regra e a data em que o rendimento é creditado. Para esta primeira conversa, basta separar o hábito de guardar do nome de um produto.
+[engaging, conversational voice] No dia vinte de março surge uma necessidade. Se a pessoa retirar tudo nesse dia, terá acesso ao dinheiro. O depósito ainda não completou o ciclo para receber o rendimento. Quando poderia ocorrer o crédito se o dinheiro ficasse aplicado?
 
-[engaging, conversational voice] A poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento. Ela não rende do mesmo jeito em todo cenário. Retirar o dinheiro e receber o rendimento são aspectos diferentes.
-
-[engaging, conversational voice] Veja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.
+[engaging, conversational voice] No outro caminho chegamos a cinco de abril. A regra de remuneração da poupança leva em conta a Selic e a Taxa Referencial. Usando as duas linhas, explique a diferença entre data de acesso e data de rendimento.
 ```
 
 ## Parte 2. Os títulos do Tesouro e seus objetivos
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a10-p02`
 
-**Na tela:** No "Quando alguém compra um título público, está emprestando dinheiro ao governo federal", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Os nomes dos títulos ajudam a reconhecer propostas diferentes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Selic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare os objetivos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Comprar um título público federal é emprestar dinheiro ao governo federal", representar o empréstimo com uma seta até o governo e a devolução prevista com uma seta de outra cor. No "O Tesouro Selic acompanha uma referência de juros", ligar as três regras à legenda da aula anterior. Deixar o Tesouro Reserva em nota consultável com condições próprias de acesso. No "No Educa mais, o período de renda para estudos dura cinco anos", alinhar Educa+ e RendA+ pelo primeiro pagamento. Separar tempo de espera de tempo de recebimento e manter o governo no destino inicial.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Quando alguém compra um título público, está emprestando dinheiro ao governo federal. Isso é diferente de comprar uma parte de uma loja. Existe um combinado de pagamento e uma regra de rendimento.
+[curious] Comprar um título público federal é emprestar dinheiro ao governo federal. O Tesouro Nacional define as condições de pagamento. Vamos consultar três exemplos para descobrir o que pode mudar de um título para outro.
 
-[engaging, conversational voice] Os nomes dos títulos ajudam a reconhecer propostas diferentes. Selic lembra uma referência de juros. IPCA mais lembra inflação e uma taxa. Educa mais foi pensado para uma renda por um período ligado aos estudos; Renda mais, para renda complementar por um período maior. Não vamos decorar todos os detalhes de uma vez. Primeiro, vamos distinguir emprestar de virar sócio e olhar quando o dinheiro será necessário.
+[engaging, conversational voice] O Tesouro Selic acompanha uma referência de juros. O Prefixado define a taxa no começo. O Tesouro IPCA mais combina inflação e taxa. Vender antes do vencimento pode mudar o resultado, porque o preço de venda pode variar.
 
-[engaging, conversational voice] Selic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa. Educa+ organiza pagamentos por cinco anos e RendA+ por vinte anos, a partir de uma data. Tesouro Reserva tem condições próprias de acesso. O quadro de consulta permite reconhecer sem decorar tudo de uma vez.
-
-[engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.
+[engaging, conversational voice] No Educa mais, o período de renda para estudos dura cinco anos. No Renda mais, a renda complementar dura vinte anos. Os pagamentos começam em uma data futura. O que muda entre os dois planos e quem continua sendo o devedor?
 ```

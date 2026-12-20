@@ -4,9 +4,9 @@ Faixa Construtor. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+Pagar a compra necessária e adiar a outra.
 
-Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.
+Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.
 
 ## Questão 2 • C
 
@@ -16,78 +16,78 @@ Confira o crédito no seu próprio banco. Uma imagem pode representar um agendam
 
 ## Questão 3 • B
 
-R$ 25,00
+R$ 51,00
 
-Os dois pagamentos somam 31. Sobram 25 reais.
+Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.
 
 ## Questão 4 • D
 
-R$ 6,00
+R$ 4,00
 
-Os avulsos custam 36 reais. Tire os 30 reais do pacote para obter a economia.
+Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.
 
 ## Questão 5 • B
 
-R$ 29,00
+R$ 21,00
 
-O desconto sai do preço: 36 menos 7.
+O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.
 
 ## Questão 6 • E
 
-Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+Chamar um adulto de confiança e manter a senha em segredo.
 
-Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.
+Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.
 
 ## Questão 7 • A
 
-4 semanas
+5 semanas
 
-Faltam 36 reais. Divida esse valor por 9.
+Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.
 
 ## Questão 8 • A
 
 R$ 7,00
 
-As duas partes somam 49 reais. Compare o total com os 56 reais disponíveis.
+Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.
 
 ## Questão 9 • B
 
-O governo federal, por meio do Tesouro Nacional.
+No título público federal.
 
-O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.
+O governo federal emite o título público federal. O banco emite o CDB.
 
 ## Questão 10 • D
 
-O Banco A.
+Esse dinheiro fica disponível tarde demais.
 
-O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
+A turma precisa pagar antes do dia permitido para a retirada.
 
 ## Questão 11 • A
 
-Em que dia as fichas poderão ser retiradas.
+A primeira, com duas moedas a mais.
 
-Saber quanto pode entrar não diz quando será possível retirar.
+Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.
 
 ## Questão 12 • E
 
-Quem se compromete a pagar e o que pode acontecer se não pagar?
+Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
 
-Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+Pressa, segredo e promessa de ganho fácil são sinais de alerta.
 
 ## Questão 13 • D
 
-Ler o tipo de produto e as condições de cobertura.
+Três moedas.
 
-A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.
+A proteção cobre cinco das oito moedas. Ainda faltam três.
 
 ## Questão 14 • E
 
-Uma pequena participação na empresa.
+Pode cair se as pessoas esperarem vendas menores.
 
-A ação é uma participação. Seu valor e seus resultados podem variar.
+Uma ação representa uma parte da empresa e seu preço pode subir ou cair.
 
 ## Questão 15 • C
 
-A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+Outras ações da cesta podem ter subido o bastante.
 
-A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.
+O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.

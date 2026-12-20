@@ -4,15 +4,15 @@ Faixa Visionário. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Como compromisso com a data e o valor da fatura.
+O custo efetivo total e as datas das parcelas de cada proposta.
 
-Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.
+Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.
 
 ## Questão 2 • A
 
-Usar o rendimento líquido e a inflação do mesmo período.
+Ficou igual, pois o saldo e os preços cresceram na mesma proporção.
 
-A comparação de poder de compra usa grandezas do mesmo período e considera os custos.
+Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.
 
 ## Questão 3 • B
 
@@ -70,15 +70,15 @@ O percentual anunciado usa uma referência. Custos, condições e prazo influenc
 
 ## Questão 12 • B
 
-O dinheiro precisa estar disponível antes do vencimento da despesa.
+Na segunda-feira seguinte.
 
-O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.
+O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.
 
 ## Questão 13 • E
 
-A empresa emissora da debênture.
+Emitir debêntures, assumindo uma obrigação de pagamento.
 
-Distribuir o investimento e emitir a dívida são papéis diferentes.
+Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.
 
 ## Questão 14 • D
 
@@ -100,9 +100,9 @@ Quando as entradas começam depois das despesas, pode haver falta de caixa mesmo
 
 ## Questão 17 • E
 
-O valor recebido após descontar as taxas e os impostos aplicáveis.
+A incidência de tributos e os custos de cada produto.
 
-O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.
+Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.
 
 ## Questão 18 • D
 

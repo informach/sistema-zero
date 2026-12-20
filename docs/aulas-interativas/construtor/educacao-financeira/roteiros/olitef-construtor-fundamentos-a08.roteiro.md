@@ -1,6 +1,6 @@
 # Poupar com uma finalidade
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Guardar, investir e ter um objetivo
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a08-p01`
 
-**Na tela:** No "Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Separar dinheiro é poupar; aplicar com uma regra de remuneração é investir", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira de onde veio o aumento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O cofrinho da turma começou com vinte reais", separar uma entrada confirmada de uma previsão com data futura. Manter o saldo inicial visível. No "O saldo de hoje é de trinta e cinco reais", mover quinze reais para a barra de saldo. Manter os dois reais previstos fora dela. No "No mês seguinte, o extrato mostra trinta e sete reais", avançar o mês. Exibir o crédito de dois e conferir vinte mais quinze mais dois.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte. Agora tem cinco porque colocou mais duas. A caixa não criou fichas. Isso é guardar para usar depois.
+[curious] O cofrinho da turma começou com vinte reais. Hoje chegaram quinze reais para o projeto. No extrato também aparece uma previsão de dois reais de rendimento para o mês seguinte. Quais valores já estão disponíveis?
 
-[engaging, conversational voice] Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos. Vamos conhecer essas ideias em histórias. Para começar, basta distinguir o que a pessoa colocou do que seria um ganho. Não é preciso receber mesada, ter uma conta ou fazer uma compra para acompanhar.
+[engaging, conversational voice] O saldo de hoje é de trinta e cinco reais. Todo o aumento veio do depósito, que também chamamos de aporte. Poupar é reservar para depois. Um rendimento tem outra origem e depende das regras da aplicação.
 
-[engaging, conversational voice] Separar dinheiro é poupar; aplicar com uma regra de remuneração é investir. Uma nova quantia que colocamos é um aporte. Se o total aumentou, confira de onde veio o aumento antes de chamá-lo de rendimento.
-
-[engaging, conversational voice] Confira de onde veio o aumento. Começamos com 20 reais e acrescentamos 15, sem rendimento. O saldo é 35. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 37. A origem da mudança fica identificada.
+[engaging, conversational voice] No mês seguinte, o extrato mostra trinta e sete reais. Não houve novos aportes nem saídas. O que explica a mudança? Confira o lançamento de rendimento e compare com a previsão inicial. Em situações reais, é preciso observar também os riscos.
 ```
 
 ## Parte 2. Risco, retorno, prazo e liquidez
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a08-p02`
 
-**Na tela:** No "Um personagem precisa das fichas amanhã", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Poder recuperar o dinheiro quando precisamos tem um nome: liquidez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Crédito: quem deve pode não pagar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare a necessidade e os prazos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A feira será amanhã e a turma precisa pagar o transporte", colocar as duas datas de acesso no mesmo calendário que a data de pagamento. No "Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez", marcar a janela de acesso antes da feira e deixar o outro valor depois do evento. No "Agora mude a pergunta", organizar data, emissor e etiqueta em linhas independentes. Voltar à data da feira para justificar a prioridade.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um personagem precisa das fichas amanhã. Uma caixa permite retirar hoje. A outra só abre depois de muitas rodadas. Mesmo que a segunda prometa mais fichas, ela não atende ao prazo de amanhã.
+[curious] A feira será amanhã e a turma precisa pagar o transporte. Uma alternativa permite retirar o dinheiro hoje. Outra oferece um valor maior, mas só libera o dinheiro no fim do mês. Qual consegue atender ao prazo?
 
-[engaging, conversational voice] Poder recuperar o dinheiro quando precisamos tem um nome: liquidez. Também precisamos saber se quem deve pagar vai conseguir e se o valor pode mudar. Vamos comparar uma coisa de cada vez: quando posso pegar, quem precisa devolver e quanto pode valer. Os desenhos ajudam a manter essas perguntas visíveis.
+[engaging, conversational voice] Conseguir usar o dinheiro a tempo sem uma grande perda de valor tem a ver com liquidez. Quando o recurso está preso além da data necessária, há um problema de liquidez para esse plano.
 
-[engaging, conversational voice] Crédito: quem deve pode não pagar. Mercado: o preço pode variar. Liquidez: pode ser difícil obter o dinheiro no momento necessário. Compare um desses critérios por vez antes de combiná-los.
-
-[engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.
+[engaging, conversational voice] Agora mude a pergunta. Quem deve pode deixar de pagar? Esse é o risco de crédito. O preço pode cair antes da venda? Esse é o risco de mercado. Explique qual das três pistas você olharia primeiro para pagar o transporte.
 ```

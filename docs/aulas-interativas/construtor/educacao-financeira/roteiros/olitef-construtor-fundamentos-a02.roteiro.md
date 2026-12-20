@@ -1,6 +1,6 @@
 # Escolhas e organização
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O que importa nesta escolha?
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a02-p01`
 
-**Na tela:** No "Uma personagem vai sair na chuva e precisa de proteção", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em outro dia, ela já está protegida e guardou fichas para brincar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O mesmo objeto pode ser necessário numa situação e adiável em outra", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora olhe a situação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Falta uma hora para acabar a promoção de lápis", colocar lado a lado o aviso da loja e a lista do projeto. Pausar. No "O anúncio tenta acelerar a escolha", riscar lápis da lista de faltas e destacar a cartolina. Deixar a verba visível. No "A escola acaba de doar uma cartolina", levar a doação ao painel da feira. Mudar o estado do material sem reduzir o dinheiro disponível.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma personagem vai sair na chuva e precisa de proteção. Ela pode escolher uma capa que serve ou um brinquedo que acabou de ver. O brinquedo pode ser divertido, mas não resolve ficar molhada. A pergunta é: do que ela precisa nessa situação?
+[curious] Falta uma hora para acabar a promoção de lápis. A turma já tem lápis para todos, mas ainda precisa de uma cartolina para montar a exposição. O que tem prazo aqui, a tarefa ou o anúncio?
 
-[engaging, conversational voice] Em outro dia, ela já está protegida e guardou fichas para brincar. Agora pode fazer uma escolha diferente. Ter vontade de algo não é errado. A gente aprende a olhar o que precisa primeiro, o que pode esperar e o que cabe nas fichas disponíveis. Também pode pedir ajuda ou dizer que ainda não decidiu.
+[engaging, conversational voice] O anúncio tenta acelerar a escolha. Vamos verificar o que já temos, o que falta e quanto podemos gastar. Um desconto pode ajudar quando o produto atende ao plano. Também podemos escolher esperar.
 
-[engaging, conversational voice] O mesmo objeto pode ser necessário numa situação e adiável em outra. Uma escolha que não cabe agora pode ganhar outro prazo. A justificativa depende do contexto, não de uma lista de compras permitidas.
-
-[engaging, conversational voice] Agora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.
+[engaging, conversational voice] A escola acaba de doar uma cartolina. O que você mudaria na lista? A necessidade foi atendida de outro jeito. Podemos consultar a turma antes de destinar a sobra a uma nova compra.
 ```
 
 ## Parte 2. Entradas, saídas e saldo
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a02-p02`
 
-**Na tela:** No "Aqui estão as fichas que chegaram: oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Chamar uma coluna de entrou e outra de saiu ajuda a enxergar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Receitas e despesas precisam ser do mesmo período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos separar os movimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A caixa da feira recebeu oitenta reais nesta semana", mostrar a entrada e os três registros em ordem de data. Marcar o limite da semana. No "Vamos separar as despesas pagas das previstas", mover somente as duas despesas pagas ao extrato. Conferir a soma dos gastos com a sobra. No "Chegou uma correção no recibo do transporte", reduzir o transporte de vinte e quatro para vinte. Pausar e atualizar o saldo para vinte e oito com as duas versões lado a lado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Aqui estão as fichas que chegaram: oito. Aqui está o que a personagem usou: três para um item e duas para outro. Vamos separar o que saiu do que continua com ela. Três mais duas são cinco. Das oito fichas, sobraram três.
+[curious] A caixa da feira recebeu oitenta reais nesta semana. Foram pagos trinta e dois em materiais e vinte e quatro em transporte. O lanche da próxima semana já aparece no planejamento. Ele entra nas despesas de hoje?
 
-[engaging, conversational voice] Chamar uma coluna de entrou e outra de saiu ajuda a enxergar. O que sobra é o saldo. Se não der para comprar tudo, a personagem pode mudar a escolha ou esperar. Se precisar, a gente conta as fichas uma a uma e deixa os grupos visíveis. Não precisa fazer a conta só de cabeça.
+[engaging, conversational voice] Vamos separar as despesas pagas das previstas. Trinta e dois mais vinte e quatro dão cinquenta e seis. Dos oitenta, ficam vinte e quatro reais. Esse saldo ajuda a planejar o lanche.
 
-[engaging, conversational voice] Receitas e despesas precisam ser do mesmo período. Uma conta que aparece todo mês pode mudar de valor. Separe o que você recebeu, o que pagou e o que apenas prometeu pagar depois.
-
-[engaging, conversational voice] Vamos separar os movimentos. No caso fictício, entram 80 reais. Saem 32 e 24. Somamos as duas saídas e encontramos 56. O saldo é 24. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.
+[engaging, conversational voice] Chegou uma correção no recibo do transporte. O grupo vai receber quatro reais de volta. O saldo deve aumentar ou diminuir? Antes de trocar a etiqueta, explique sua previsão usando o recibo.
 ```

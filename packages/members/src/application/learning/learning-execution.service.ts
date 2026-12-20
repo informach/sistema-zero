@@ -7,6 +7,7 @@ import { playbackLessonStructure } from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   AccountSessionLearningStorageContextSchema,
+  type LearningDeliveryActor,
   type LearningShowcaseRequest,
   LearningShowcaseRequestSchema,
   type LearningShowcaseSource,
@@ -105,6 +106,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   constructor(
     private readonly deps: {
       authorization: Pick<LearningLessonAuthorization, 'lesson'>
+      parentAdmission?: (
+        actor: Extract<LearningDeliveryActor, { kind: 'adult_account' }>,
+        assertLesson: () => number,
+      ) => Promise<void>
       schoolAuthorization?: Pick<SchoolLessonAuthorization, 'lesson'>
       /**
        * C2: the badge's explicit admission. Every school write goes through it after the lesson
@@ -689,7 +694,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   /**
    * C2: the authorization of a write. The badge is admitted explicitly here, after the lesson,
    * the seat and the sequence lock were authorized and before the canonical writer runs, inside
-   * the same short Auth window. An account request is unchanged.
+   * the same short Auth window. A parent lesson also admits a new adult before its first fact.
    */
   private async writable(
     request: LearningExecutionRequest,
@@ -698,7 +703,28 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     expectedCourseSlug?: string,
   ) {
     const scope = await this.authorize(request, lessonId, action, expectedCourseSlug)
-    if (!isSchoolLearningExecutionRequest(request)) return scope
+    if (!isSchoolLearningExecutionRequest(request)) {
+      if (
+        !scope.privileged &&
+        scope.course.learner === 'parents' &&
+        scope.context.kind === 'adult_account' &&
+        this.deps.parentAdmission
+      ) {
+        const { regularSessionId, sessionExpiresAt } = request.actor
+        if (!regularSessionId || !sessionExpiresAt) throw new LearningIdentityUnavailableError()
+        await this.deps.parentAdmission(
+          {
+            kind: 'adult_account',
+            accountId: scope.context.accountId,
+            sessionId: regularSessionId,
+            sessionExpiresAt,
+          },
+          scope.assertCurrent,
+        )
+        scope.assertCurrent()
+      }
+      return scope
+    }
     if (!this.deps.schoolAdmission)
       throw new ForbiddenError('A execução escolar está indisponível.')
     await this.deps.schoolAdmission.prepare(request)

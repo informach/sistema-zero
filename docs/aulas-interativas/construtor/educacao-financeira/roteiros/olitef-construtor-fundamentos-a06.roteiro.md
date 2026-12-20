@@ -1,6 +1,6 @@
 # Compromissos e preços
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Uma parcela faz parte de um compromisso
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a06-p01`
 
-**Na tela:** No "A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ter parcelas iguais não demonstra ausência de juros", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos somar o compromisso", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A mochila custa oitenta reais à vista", mostrar quatro recibos distintos de vinte e cinco e manter a etiqueta à vista fora da fila. No "Duas parcelas dão cinquenta reais", agrupar os recibos em pares e comparar cem com oitenta. Marcar os meses ocupados no calendário. No "Em um financiamento, a parte que reduz a dívida original se chama amortização", separar uma parcela ilustrativa em amortização e juros sem atribuir valores ao contrato da mochila. Não converter a diferença em taxa.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três. Vamos colocar três grupos de três na mesa: são nove fichas ao todo. Cada pagamento é menor que seis, mas o conjunto custa mais.
+[curious] A mochila custa oitenta reais à vista. O cartaz também oferece quatro parcelas de vinte e cinco. Qual seria o gasto se a família escolhesse o pagamento parcelado? Monte uma fila com todos os vencimentos.
 
-[engaging, conversational voice] O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto. Por isso a gente pergunta quanto vai pagar no total e o que ficará comprometido. Nas nossas histórias, os compromissos são de faz de conta. Crianças podem conhecer o assunto sem assumir dívidas ou responsabilidades dos adultos.
+[engaging, conversational voice] Duas parcelas dão cinquenta reais. Quatro dão cem. Comparando os totais, o plano parcelado custa vinte reais a mais. A parcela pequena precisa caber no orçamento de cada mês, inclusive depois de levar a mochila.
 
-[engaging, conversational voice] Ter parcelas iguais não demonstra ausência de juros. Compare o total com o preço à vista. Parte de um pagamento pode devolver o principal e outra parte pagar encargos. O nome da devolução do principal é amortização.
-
-[engaging, conversational voice] Vamos somar o compromisso. Um preço à vista é 80 reais. Outra proposta tem quatro parcelas de 25. O total parcelado é 100; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.
+[engaging, conversational voice] Em um financiamento, a parte que reduz a dívida original se chama amortização. Outra parte pode pagar juros. Para descobrir a taxa mensal, precisamos conhecer os valores financiados e as datas. A diferença de vinte reais sozinha não revela essa taxa.
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a06-p02`
 
-**Na tela:** No "Ontem, dez fichas compravam cinco itens de duas fichas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando muitos preços aumentam numa economia, usamos a palavra inflação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Subir o preço de um único produto não demonstra a inflação de uma economia", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o dinheiro e os preços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A turma reservou cem reais para uma cesta", sobrepor duas listas idênticas e alinhar as barras de cem e cento e dez. No "Faltam dez reais", mostrar uma etiqueta menor e duas maiores. Manter o total coerente com os valores apresentados. No "Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo", ampliar para alimentação, transporte e outros serviços e comparar duas listas de consumo. Não generalizar a taxa da cesta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Ontem, dez fichas compravam cinco itens de duas fichas. Na nova etiqueta, cada item custa cinco fichas. As mesmas dez agora compram dois. O número de fichas não mudou, mas a quantidade que conseguimos comprar mudou.
+[curious] A turma reservou cem reais para uma cesta. No mês anterior, esse valor cobria a compra inteira. Agora os mesmos produtos e quantidades custam cento e dez. Qual parte do preço ficou descoberta?
 
-[engaging, conversational voice] Quando muitos preços aumentam numa economia, usamos a palavra inflação. Nem tudo aumenta igual. Para aprender, vamos olhar as etiquetas da mesma cesta em dois momentos. Podemos comparar usando objetos e apontar em qual situação o mesmo dinheiro compra mais. Não precisamos começar calculando porcentagens.
+[engaging, conversational voice] Faltam dez reais. O dinheiro reservado ficou igual, mas compra menos daquela cesta. Essa perda de poder de compra pode acontecer mesmo que alguns itens tenham ficado mais baratos.
 
-[engaging, conversational voice] Subir o preço de um único produto não demonstra a inflação de uma economia. Os índices usam uma cesta de itens. Nesta aula, compare primeiro a mesma cesta em dois momentos e reconheça o papel de um índice.
-
-[engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.
+[engaging, conversational voice] Para acompanhar a inflação, um índice considera muitos produtos e serviços ao longo do tempo. Cada grupo tem um peso. Duas famílias com compras diferentes podem sentir aumentos diferentes. Que outras etiquetas você consultaria antes de tirar uma conclusão?
 ```

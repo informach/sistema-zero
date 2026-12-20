@@ -1,6 +1,6 @@
 # Entender a economia
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. A taxa de referência e o Copom
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a07-p01`
 
-**Na tela:** No "Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Isso é diferente do preço que aparece na loja", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Copom é o comitê do Banco Central que decide a meta da Selic", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja uma notícia fictícia", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Um jornal fictício traz duas informações", recortar as duas notícias e realçar primeiro reais e depois por cento ao ano. No "Quem decide a meta da Selic é o Copom, um grupo do Banco Central", mover a escala de dez a doze e alinhar as duas unidades diferentes. No "O preço do pão ficou igual neste exemplo", mostrar um caminho com calendário entre os juros e possíveis efeitos. Manter a etiqueta do pão no mesmo valor.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic. Ela ajuda a orientar os juros da economia. Quem decide sua meta é um grupo do Banco Central chamado Copom.
+[curious] Um jornal fictício traz duas informações. O pão continua a dois reais e a meta da Selic passou de dez para doze por cento ao ano. Uma informação é um preço. A outra é uma referência de juros.
 
-[engaging, conversational voice] Isso é diferente do preço que aparece na loja. Se um cartaz diz Selic de dez por cento ao ano, ele está falando de uma referência de juros, não de um desconto de dez reais. Nas nossas imagens, vamos separar três cartões: juros, preços e produção. Cada um conta uma parte diferente da história da economia.
+[engaging, conversational voice] Quem decide a meta da Selic é o Copom, um grupo do Banco Central. Na escala, caminhe de dez até doze. A diferença é de dois pontos percentuais. Qual unidade acompanha o número dois na outra notícia?
 
-[engaging, conversational voice] Copom é o comitê do Banco Central que decide a meta da Selic. A decisão influencia juros, mas não fixa todos os preços das lojas. Selic, inflação e produção respondem a perguntas diferentes.
-
-[engaging, conversational voice] Veja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.
+[engaging, conversational voice] O preço do pão ficou igual neste exemplo. Mudanças nos juros podem influenciar crédito, consumo e preços ao longo do tempo. Uma nova meta não determina quanto cada padaria precisa cobrar amanhã.
 ```
 
 ## Parte 2. Produção não conta toda a história
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a07-p02`
 
-**Na tela:** No "Numa cidade, pessoas fazem produtos e prestam serviços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Produtos e serviços entram na compreensão do PIB", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos observar a cidade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Vamos montar um retrato da produção da cidade", encaixar a farinha dentro da barra do pão. Mostrar a repetição antes de descartá-la. No "O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período", somar cinquenta e trinta. Situar a produção da bicicleta em um ano anterior e excluir seu valor da soma atual. No "Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída", comparar a barra do total com duas distribuições possíveis entre famílias. Manter o mesmo total em ambas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Numa cidade, pessoas fazem produtos e prestam serviços. Uma pessoa produz pão. Outra conserta bicicletas. Outra oferece um serviço de transporte. A economia reúne muitos tipos de produção.
+[curious] Vamos montar um retrato da produção da cidade. A padaria vendeu cinquenta reais em pães às famílias. Vinte reais de farinha já entraram no custo desses pães. Se somarmos a farinha de novo, o que acontecerá?
 
-[engaging, conversational voice] Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período. Ela não mostra sozinha se todas as pessoas vivem bem. Na nossa cidade desenhada, pode haver mais produção e ainda existirem pessoas precisando de apoio. Vamos separar duas perguntas: quanto foi produzido e como as pessoas estão vivendo.
+[engaging, conversational voice] O PIB considera o valor dos bens e serviços finais produzidos num lugar durante um período. Aos pães podemos somar trinta reais de consertos. A revenda de uma bicicleta usada entre vizinhos não produz outra bicicleta.
 
-[engaging, conversational voice] Produtos e serviços entram na compreensão do PIB. Ele considera produção final num período, não toda a riqueza que já existe. Para saber sobre distribuição da renda e bem-estar, precisamos de outras informações.
-
-[engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.
+[engaging, conversational voice] Se a cidade produzir mais no próximo ano, todas as famílias receberão mais? O total da produção não revela como a renda foi distribuída. Para conhecer o bem-estar precisamos investigar outras informações.
 ```

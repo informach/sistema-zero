@@ -4,7 +4,7 @@ Faixa Explorador. Use depois da tentativa.
 
 ## Questão 1 • C
 
-Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+Vender o brinquedo à colega e usar o dinheiro na banca de livros.
 
 Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.
 

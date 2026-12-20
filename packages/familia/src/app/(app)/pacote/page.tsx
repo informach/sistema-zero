@@ -96,7 +96,8 @@ export default async function PackageLockPage({
   // e, desde o lote 6 da Mesa da família, o curso do adulto. Sem oferta à venda agora, só o
   // pacote: nunca preço inventado.
   const school = parentCourse && course ? parentSchoolCourse(course.courseSlug) : null
-  const saleRef = course?.salesOfferRef ?? (school ? `${school.slug}-avulso` : null)
+  // O checkout só aceita a referência vinculada no cadastro publicado do curso.
+  const saleRef = course?.salesOfferRef
   const resolved = saleRef
     ? await getSaleOfferReadonly(saleRef, parentCourse ? 'kids' : 'adult').catch(() => null)
     : null

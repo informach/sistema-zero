@@ -9,23 +9,106 @@
       "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a03-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte dois totais com entrega. Deixe uma etiqueta de fora.",
+                "hints": [
+                  "Só uma loja ainda precisa somar o frete.",
+                  "Compare quarenta mais três com quarenta e quatro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "O frete de A caiu para R$ 3. O que mudou?",
+                  "titulo": "Duas entregas",
+                  "consulta": "Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Total de A", "Total de B"],
+                    "itens": ["R$ 44", "R$ 40", "R$ 46"]
+                  },
+                  "respostas": [
+                    "B ainda custa menos",
+                    "As lojas empataram",
+                    "A ficou R$ 1 mais barata"
+                  ],
+                  "leituras": [
+                    "Mesma caixa. Loja A cobra R$ 40 e frete de R$ 6. Loja B cobra R$ 44 com entrega incluída. Espaços. Total de A, Total de B. Peças. R$ 44, R$ 40, R$ 46.",
+                    "B ainda custa menos ou As lojas empataram ou A ficou R$ 1 mais barata."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[2, 0]],
+                  "fim": 2,
+                  "ajuste": "Quarenta é o preço de A antes da entrega. B já inclui esse custo.",
+                  "tente": "Use o novo frete no lugar dos seis anteriores.",
+                  "explanation": "B ganhava por dois reais. Com o novo frete, A custa quarenta e três reais e passa a ser a mais barata."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete os três registros do cofrinho.",
+                "hints": [
+                  "Dê saltos de quinze. A segunda e a quarta semanas não estão no quadro.",
+                  "Compare o depósito menor com o previsto."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "Um depósito foi de R$ 10 em vez de R$ 15. Quanto faltou ao fim das cinco semanas?",
+                  "titulo": "Meta de R$ 95",
+                  "consulta": "Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Após 1 semana", "Após 3 semanas", "Após 5 semanas"],
+                    "itens": ["R$ 65", "R$ 95", "R$ 35", "R$ 80"]
+                  },
+                  "respostas": ["R$ 5", "R$ 10", "R$ 15"],
+                  "leituras": [
+                    "Já há R$ 20. A cada semana entram mais R$ 15. O preço permanece o mesmo. Espaços. Após 1 semana, Após 3 semanas, Após 5 semanas. Peças. R$ 65, R$ 95, R$ 35, R$ 80.",
+                    "R$ 5 ou R$ 10 ou R$ 15."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "ajuste": "Comece em vinte. Passe por trinta e cinco, cinquenta e sessenta e cinco. Continue até a quinta semana.",
+                  "tente": "Os outros quatro depósitos continuam iguais. Só mudou a diferença entre quinze e dez.",
+                  "explanation": "Um aporte cinco reais menor deixa noventa reais guardados. Faltam cinco para a meta."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +118,7 @@
       "title": "Comparar o que realmente se compra",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +132,7 @@
       "title": "Quanto falta e em quanto tempo?",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +140,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare o custo entregue e teste um plano de depósitos com prazo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

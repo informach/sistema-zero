@@ -227,7 +227,7 @@ def final_activity(data):
                                         elements=elements)
         steps.append((question['key'], definition))
     activity = entry(slug, data['publicName'], objective, band, 'avancado', steps, assessment=not young)
-    activity['contentVersion'] = 3
+    activity['contentVersion'] = data['version'] + 1
     content = activity['content']
     if not young:
         content['startingInstructions'] = (
@@ -245,7 +245,7 @@ def final_activity(data):
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
     title = 'Educação financeira • ' + band + (' • pequenas escolhas' if young else ' • revisão final')
-    return library_manifest(slug, title, [activity], version=3)
+    return library_manifest(slug, title, [activity], version=activity['contentVersion'])
 
 
 def library(folder,slug,title,entries):
@@ -272,7 +272,7 @@ def courses(catalog):
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
                 sections[0]['blockKeys'].append('consulta')
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
-            if band in ('faisca', 'explorador'): incluir_pratica(manifest,li,band)
+            if band in ('faisca', 'explorador', 'construtor'): incluir_pratica(manifest,li,band)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
         md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):

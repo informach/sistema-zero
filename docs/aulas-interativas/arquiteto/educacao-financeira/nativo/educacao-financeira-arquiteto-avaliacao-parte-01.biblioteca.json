@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-arquiteto-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-arquiteto-avaliacao",
     "title": "Educação financeira • arquiteto • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-arquiteto-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -299,30 +299,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "Uma parcela apenas quando sobra dinheiro."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só depois de pagar juros."
+                          "label": "O preço total como renda disponível."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "O valor de cada parcela no mês de sua fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "Somente o limite restante do cartão."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Como se fosse renda nova."
+                          "label": "Apenas o valor da primeira parcela."
                         },
                         {
                           "id": "blank",
@@ -332,13 +332,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-2": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-3": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-4": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-5": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -348,10 +348,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -362,30 +362,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "O poder de compra permaneceu igual."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "O poder de compra subiu 5%."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "O saldo em reais diminuiu."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "A cesta ficou mais barata em reais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "O dinheiro compra uma fração menor da cesta."
                         },
                         {
                           "id": "blank",
@@ -395,13 +395,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "O saldo cresceu, mas os preços da cesta avançaram mais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-2": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-3": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-4": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-5": "O saldo cresceu, mas os preços da cesta avançaram mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -411,10 +411,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -474,10 +474,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -537,10 +537,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -600,10 +600,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -663,10 +663,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -726,10 +726,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -789,10 +789,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -852,10 +852,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -915,10 +915,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -929,30 +929,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Que não existe risco de crédito."
+                          "label": "O prazo do título diminui."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Que o rendimento será de 90% do dinheiro aplicado."
+                          "label": "O saldo acumulado volta ao valor inicial."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A regra de cálculo, que será aplicada à taxa do período."
+                          "label": "A taxa de rendimento acompanha a queda do CDI."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "A taxa fica presa ao CDI do dia da compra."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor final exato em reais."
+                          "label": "O título passa a pagar 100% de lucro."
                         },
                         {
                           "id": "blank",
@@ -962,13 +962,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                      "explanation": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-2": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-3": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-4": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-5": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                        "opcao-1": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-2": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-3": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-4": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-5": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -978,10 +978,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -992,30 +992,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "Sexta-feira."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "Quarta-feira."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Quinta-feira."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Segunda-feira depois do prazo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "Sábado."
                         },
                         {
                           "id": "blank",
@@ -1025,13 +1025,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-2": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-3": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-4": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-5": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1041,10 +1041,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1055,30 +1055,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A empresa emissora da debênture."
+                          "label": "Na debênture."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A corretora em qualquer situação."
+                          "label": "Na ação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O administrador do índice de ações."
+                          "label": "No papel que for vendido primeiro."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem comprou o papel."
+                          "label": "Em ambos, porque foram emitidos pela empresa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "Em nenhum, porque só um banco pode ter credores."
                         },
                         {
                           "id": "blank",
@@ -1088,13 +1088,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "A debênture representa dívida. A ação representa participação no capital.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-2": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-3": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-4": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-5": "A debênture representa dívida. A ação representa participação no capital.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1104,10 +1104,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1118,30 +1118,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda dívida de empresa é um depósito bancário."
+                          "label": "Separar os limites pela cor dos cartões."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia cobre qualquer perda na revenda."
+                          "label": "Comparar só as taxas dos depósitos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Tudo que aparece no aplicativo recebe cobertura."
+                          "label": "Aplicar um limite separado para cada depósito."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A maior taxa garante cobertura maior."
+                          "label": "Contar apenas o depósito mais antigo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
+                          "label": "Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado."
                         },
                         {
                           "id": "blank",
@@ -1151,13 +1151,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                      "explanation": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-2": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-3": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-4": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-5": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                        "opcao-1": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-2": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-3": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-4": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-5": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1167,10 +1167,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1181,7 +1181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+                    "prompt": "Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1230,10 +1230,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -1244,30 +1244,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "Recebe uma taxa maior por sair antes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A marca do cartão da conta."
+                          "label": "Recebe o mês inteiro."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "O depósito retirado antes do aniversário não recebe esse rendimento."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "Recebe sempre metade do mês."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço atual de uma ação."
+                          "label": "Recebe juros proporcionais a cada hora."
                         },
                         {
                           "id": "blank",
@@ -1277,13 +1277,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                      "explanation": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-2": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-3": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-4": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-5": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                        "opcao-1": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-2": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-3": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-4": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-5": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1293,10 +1293,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -1307,7 +1307,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?",
+                    "prompt": "Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1356,10 +1356,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -1370,30 +1370,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "O emissor certamente deixará de pagar."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "O título paga a matrícula automaticamente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "O valor de março vale como pagamento em janeiro."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "O vencimento ocorre depois da data em que o dinheiro é necessário."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Um prazo maior sempre reduz o valor investido."
                         },
                         {
                           "id": "blank",
@@ -1403,13 +1403,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-2": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-3": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-4": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-5": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1419,10 +1419,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -1433,30 +1433,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "A troca de cartão de quem comprou cotas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O fundo garante que sempre haverá ganho."
+                          "label": "A mudança de senha de um cotista."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "A data de aniversário de uma conta de poupança."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia."
+                          "label": "Uma mudança de regra que eleve os custos de todo o setor."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "Uma venda feita por uma única loja do bairro."
                         },
                         {
                           "id": "blank",
@@ -1466,13 +1466,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                      "explanation": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-2": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-3": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-4": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-5": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                        "opcao-1": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-2": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-3": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-4": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-5": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1482,10 +1482,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -1496,30 +1496,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "A receita de aluguéis cair e o valor distribuído diminuir."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "Os cotistas virarem donos diretos de salas específicas."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês."
+                          "label": "O fundo passar a pagar juros fixos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "O preço da cota dobrar por contrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Todo FII garante o capital pelo FGC."
+                          "label": "Os aluguéis das salas vazias ficarem garantidos pela bolsa."
                         },
                         {
                           "id": "blank",
@@ -1529,13 +1529,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                      "explanation": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-2": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-3": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-4": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-5": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                        "opcao-1": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-2": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-3": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-4": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-5": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1545,10 +1545,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q20"
                 }
               }
             ]
@@ -1583,30 +1583,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "Uma parcela apenas quando sobra dinheiro."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só depois de pagar juros."
+                          "label": "O preço total como renda disponível."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "O valor de cada parcela no mês de sua fatura."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "Somente o limite restante do cartão."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Como se fosse renda nova."
+                          "label": "Apenas o valor da primeira parcela."
                         },
                         {
                           "id": "blank",
@@ -1616,13 +1616,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-2": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-3": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-4": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
+                        "opcao-5": "A aprovação compromete também as próximas faturas, mesmo sem juros.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1632,10 +1632,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1646,30 +1646,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "O poder de compra permaneceu igual."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "O poder de compra subiu 5%."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "O saldo em reais diminuiu."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "A cesta ficou mais barata em reais."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "O dinheiro compra uma fração menor da cesta."
                         },
                         {
                           "id": "blank",
@@ -1679,13 +1679,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "O saldo cresceu, mas os preços da cesta avançaram mais.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-2": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-3": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-4": "O saldo cresceu, mas os preços da cesta avançaram mais.",
+                        "opcao-5": "O saldo cresceu, mas os preços da cesta avançaram mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1695,10 +1695,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1758,10 +1758,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1821,10 +1821,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1884,10 +1884,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -1947,10 +1947,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -2010,10 +2010,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -2073,10 +2073,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -2136,10 +2136,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -2199,10 +2199,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -2213,30 +2213,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+                    "prompt": "Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Que não existe risco de crédito."
+                          "label": "O prazo do título diminui."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Que o rendimento será de 90% do dinheiro aplicado."
+                          "label": "O saldo acumulado volta ao valor inicial."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A regra de cálculo, que será aplicada à taxa do período."
+                          "label": "A taxa de rendimento acompanha a queda do CDI."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Que a taxa nunca cairá."
+                          "label": "A taxa fica presa ao CDI do dia da compra."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor final exato em reais."
+                          "label": "O título passa a pagar 100% de lucro."
                         },
                         {
                           "id": "blank",
@@ -2246,13 +2246,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                      "explanation": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-2": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-3": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-4": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
-                        "opcao-5": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+                        "opcao-1": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-2": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-3": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-4": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
+                        "opcao-5": "O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2262,10 +2262,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -2276,30 +2276,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "Sexta-feira."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "Quarta-feira."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Quinta-feira."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Segunda-feira depois do prazo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "Sábado."
                         },
                         {
                           "id": "blank",
@@ -2309,13 +2309,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-2": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-3": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-4": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
+                        "opcao-5": "Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2325,10 +2325,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -2339,30 +2339,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A empresa emissora da debênture."
+                          "label": "Na debênture."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A corretora em qualquer situação."
+                          "label": "Na ação."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O administrador do índice de ações."
+                          "label": "No papel que for vendido primeiro."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem comprou o papel."
+                          "label": "Em ambos, porque foram emitidos pela empresa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O Banco Central."
+                          "label": "Em nenhum, porque só um banco pode ter credores."
                         },
                         {
                           "id": "blank",
@@ -2372,13 +2372,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "A debênture representa dívida. A ação representa participação no capital.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-2": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-3": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-4": "A debênture representa dívida. A ação representa participação no capital.",
+                        "opcao-5": "A debênture representa dívida. A ação representa participação no capital.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2388,10 +2388,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2402,30 +2402,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+                    "prompt": "Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Toda dívida de empresa é um depósito bancário."
+                          "label": "Separar os limites pela cor dos cartões."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A garantia cobre qualquer perda na revenda."
+                          "label": "Comparar só as taxas dos depósitos."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Tudo que aparece no aplicativo recebe cobertura."
+                          "label": "Aplicar um limite separado para cada depósito."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A maior taxa garante cobertura maior."
+                          "label": "Contar apenas o depósito mais antigo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A venda pelo banco não torna a debênture elegível à garantia ordinária."
+                          "label": "Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado."
                         },
                         {
                           "id": "blank",
@@ -2435,13 +2435,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                      "explanation": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-2": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-3": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-4": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
-                        "opcao-5": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+                        "opcao-1": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-2": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-3": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-4": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
+                        "opcao-5": "O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2451,10 +2451,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2465,7 +2465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
+                    "prompt": "Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2514,10 +2514,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -2528,30 +2528,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+                    "prompt": "Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A data da próxima fatura do cartão."
+                          "label": "Recebe uma taxa maior por sair antes."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A marca do cartão da conta."
+                          "label": "Recebe o mês inteiro."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A regra de aniversário e o menor saldo do período."
+                          "label": "O depósito retirado antes do aniversário não recebe esse rendimento."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento passado do Ibovespa."
+                          "label": "Recebe sempre metade do mês."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O preço atual de uma ação."
+                          "label": "Recebe juros proporcionais a cada hora."
                         },
                         {
                           "id": "blank",
@@ -2561,13 +2561,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                      "explanation": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-2": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-3": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-4": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
-                        "opcao-5": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+                        "opcao-1": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-2": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-3": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-4": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
+                        "opcao-5": "O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2577,10 +2577,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -2591,7 +2591,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?",
+                    "prompt": "Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2640,10 +2640,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -2654,30 +2654,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?",
+                    "prompt": "Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Qual é o tamanho da letra do anúncio?"
+                          "label": "O emissor certamente deixará de pagar."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A taxa maior faz o dinheiro aparecer antes?"
+                          "label": "O título paga a matrícula automaticamente."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do produto garante o pagamento?"
+                          "label": "O valor de março vale como pagamento em janeiro."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Quem se compromete a pagar e o que pode acontecer se não pagar?"
+                          "label": "O vencimento ocorre depois da data em que o dinheiro é necessário."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Será que toda aplicação paga a mesma coisa?"
+                          "label": "Um prazo maior sempre reduz o valor investido."
                         },
                         {
                           "id": "blank",
@@ -2687,13 +2687,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                      "explanation": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-2": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-3": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-4": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
-                        "opcao-5": "Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.",
+                        "opcao-1": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-2": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-3": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-4": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
+                        "opcao-5": "Mesmo que o valor final seja suficiente, ele chega depois da matrícula.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2703,10 +2703,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -2717,30 +2717,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
+                    "prompt": "Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todos os ETFs contêm uma única ação."
+                          "label": "A troca de cartão de quem comprou cotas."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O fundo garante que sempre haverá ganho."
+                          "label": "A mudança de senha de um cotista."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A compra vira um depósito bancário com a mesma proteção."
+                          "label": "A data de aniversário de uma conta de poupança."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia."
+                          "label": "Uma mudança de regra que eleve os custos de todo o setor."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O índice se torna devedor de quem investe."
+                          "label": "Uma venda feita por uma única loja do bairro."
                         },
                         {
                           "id": "blank",
@@ -2750,13 +2750,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                      "explanation": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-2": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-3": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-4": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
-                        "opcao-5": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+                        "opcao-1": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-2": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-3": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-4": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
+                        "opcao-5": "Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2766,10 +2766,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -2780,30 +2780,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na organização de um torneio. Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+                    "prompt": "Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos."
+                          "label": "A receita de aluguéis cair e o valor distribuído diminuir."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O preço da cota só muda quando um prédio é vendido."
+                          "label": "Os cotistas virarem donos diretos de salas específicas."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês."
+                          "label": "O fundo passar a pagar juros fixos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A cota dá direito a morar em qualquer imóvel do fundo."
+                          "label": "O preço da cota dobrar por contrato."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Todo FII garante o capital pelo FGC."
+                          "label": "Os aluguéis das salas vazias ficarem garantidos pela bolsa."
                         },
                         {
                           "id": "blank",
@@ -2813,13 +2813,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                      "explanation": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-2": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-3": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-4": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
-                        "opcao-5": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+                        "opcao-1": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-2": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-3": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-4": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
+                        "opcao-5": "Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2829,10 +2829,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-arquiteto:educacao-financeira:avaliacao-reservada-arquiteto-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-arquiteto-simulado-autoral-v3-q20"
                 }
               }
             ]
