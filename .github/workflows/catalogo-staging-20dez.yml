@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '381d1770c8236f49f06f007b23a6ff49fa71c669'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e892066c25f79f8de705aa277d90093a1b170a25'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -44,7 +44,7 @@ jobs:
           bun install --frozen-lockfile --ignore-scripts
           bun build packages/admin/src/server/vimeo.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - uses: ./.github/actions/setup-railway
-      - name: video599
+      - name: videoB599
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -198,7 +198,7 @@ jobs:
            const blocks=(d,k)=>d.blocks.filter(b=>b.content.kind===k)
            const active=blocks(liveBefore,'video')
            const targets=doc.blocks.filter(b=>b.content?.kind==='interactive')
-           if(active.length!==plans.length||active.some((b,i)=>b.content.durationSeconds!==2||new URL(b.content.src).pathname!=='/video/'+media[i].id||b.id!==originals[i].id))throw Error('midia diferente')
+           if(active.length!==plans.length||active.some((b,i)=>b.content.durationSeconds!==2||new URL(b.content.src).pathname!=='/video/'+media[i].id))throw Error('midia diferente')
            if(targets.length!==2||targets.some(b=>!b.content.required||b.content.activity.type!=='html'))throw Error('pratica')
            const diff=await preview(doc)
            const checkInteractive=d=>targets.every((x,i)=>same(blocks(d,'interactive')[i]?.content,x.content))&&blocks(d,'interactive').length===2
@@ -223,7 +223,42 @@ jobs:
            initial=draft.document
            }
            if(!checkInteractive(initial)||blocks(initial,'quiz').length)throw Error('pratica divergente')
-           const changedIds=false
+           const original=initial
+           let changedIds=false
+           async function replace(document,restore){
+           const previous=draft.document
+           const diff=await preview(document)
+           const actions=diff.blocks
+           if(diff.fingerprint!==draft.revision||diff.removedExamples.length||diff.removedSections.length||actions.filter(x=>x.action==='create').length!==plans.length||actions.filter(x=>x.action==='remove').length!==plans.length||actions.some(x=>!['preserve','create'].includes(x.action)&&!(x.action==='remove'&&previous.plannedVideos.some(v=>v.blockId===x.id))))throw Error('previa de troca '+actions.map(x=>x.action).join(','))
+           if(restore&&!same(diff.sections,original.sections))throw Error('restauracao de secoes')
+           const result=await call('/lessons/'+l.id+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
+           changedIds=!restore
+           draft=result
+           if(!draft.revision||!draft.document)draft=await call(path)
+           }
+           try{
+           if(active.some((b,i)=>b.id!==originals[i].id)){
+           const prior=await preview(doc)
+           if(prior.fingerprint!==draft.revision||prior.removedExamples.length||prior.removedSections.length||prior.blocks.some(x=>x.action!=='preserve')||!same(prior.sections,initial.sections))throw Error('autoria distinta '+prior.blocks.map(x=>x.action).join(',')+' '+same(prior.sections,initial.sections))
+           const tmp=structuredClone(doc),keys=new Map()
+           for(const item of tmp.blocks.filter(b=>b.plannedVideo)){
+           keys.set(item.key,'qa-'+item.key)
+           item.key=keys.get(item.key)
+           item.plannedVideo='Homologação • '+item.plannedVideo
+           }
+           const key=k=>keys.get(k)??k
+           for(const s of tmp.sections){
+           s.blockKeys=s.blockKeys.map(key)
+           if(s.completion)s.completion.blockIds=s.completion.blockIds.map(key)
+           }
+           phase='novo bloco'
+           await replace(tmp,false)
+           initial=draft.document
+           pending=initial.plannedVideos
+           originals=pending.map(v=>initial.blocks.find(b=>b.id===v.blockId))
+           if(!same(initial.attachments,original.attachments)||!same(initial.blocks.filter(b=>b.content.kind!=='video'),original.blocks.filter(b=>b.content.kind!=='video'))||pending.length!==plans.length||pending.some((x,i)=>x.videoId!==null||x.instructions!==tmp.blocks.filter(b=>b.plannedVideo)[i].plannedVideo))throw Error('troca divergente')
+           if(active.some((b,i)=>b.id!==originals[i].id))throw Error('referencias anteriores distintas')
+           }
            const sections=structuredClone(initial.sections)
            for(const s of [...sections]){
            if(s.completion?.blockIds.length)continue
@@ -272,6 +307,16 @@ jobs:
            if(!same(initial.sections,sections))await patch({type:'structure',sections:initial.sections})
            const restored=await call(path)
            if(!same(restored.document,initial))throw Error('restauracao divergente')
+           summary.restored++
+           rollback=false
+           }
+           }
+           }finally{
+           if(changedIds){
+           rollback=true
+           await replace(doc,true)
+           const restored=await call(path)
+           if(!same(restored.document,original))throw Error('rascunho alterado '+Object.keys(original).filter(k=>!same(restored.document[k],original[k])).join(','))
            summary.restored++
            rollback=false
            }
