@@ -272,7 +272,8 @@ export class SceneAxisHandles {
       y = ((1 - projected.y) * height) / 2
     // Na montagem por toque, deixe espaço até a borda também quando a peça
     // nasce ao lado de outra. A ponta continua com 44 px e o arraste não muda.
-    const limit = this.canvas.hasAttribute('data-mld-montar')
+    const compact = this.canvas.hasAttribute('data-mld-montar') || width < 900 || height < 520
+    const limit = compact
       ? Math.max(
           48,
           Math.min(width * 0.29, height * 0.29, x - 24, width - x - 24, y - 24, height - y - 24),
