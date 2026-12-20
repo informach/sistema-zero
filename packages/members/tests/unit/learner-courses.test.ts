@@ -13,7 +13,9 @@ import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.a
 import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 
-function setup() {
+function setup(
+  parentSchool?: import('../../src/application/access/parent-school').ParentSchoolAccess,
+) {
   const base = Date.parse('2027-01-10T12:00:00Z'),
     creator = randomUUID(),
     authorizer = randomUUID(),
@@ -218,6 +220,7 @@ function setup() {
     })
   let factsContext: LearningStorageContext | null = null
   const service = new LearnerCoursesService({
+    parentSchool,
     clock,
     own,
     recorded,
@@ -449,4 +452,33 @@ test('coleção antiga soma licença pessoal e matrícula paga sem expor o curso
   expect(f.state.entitlementCalls).toEqual([f.owner, f.owner])
   f.manual.splice(0)
   expect((await list()).courses.map((c) => c.courseSlug)).toEqual([paid.slug])
+})
+
+test('Escola de Pais soma cursos publicados durante o plano e mantém a compra avulsa quando acaba', async () => {
+  let signed = true
+  const f = setup(async () =>
+    signed ? { endsAt: f.base + 86400000, validUntil: f.base + 1000 } : null,
+  )
+  const accountId = randomUUID()
+  for (const course of f.courses) course.learner = 'parents'
+  const first = f.courses[0]
+  if (!first) throw Error('Curso ausente.')
+  f.grants.push(f.grant(accountId, first))
+  const request: LearningCourseRequest = {
+    actor: {
+      accountId,
+      userId: accountId,
+      regularSessionId: f.sessionId,
+      sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
+      privileged: false,
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
+  }
+  const list = async () =>
+    (await f.service.list(request, 'kids', 'parents')).courses.map((c) => c.courseSlug)
+  expect(await list()).toHaveLength(2)
+  f.courses.push({ ...first, id: randomUUID(), slug: 'curso-publicado-depois' })
+  expect(await list()).toHaveLength(3)
+  signed = false
+  expect(await list()).toEqual([first.slug])
 })

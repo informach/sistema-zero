@@ -139,8 +139,18 @@ export class EntitlementAggregate {
     now: Date,
     expiresAt: Date,
   ): EntitlementAggregate {
+    return EntitlementAggregate.virtualCourse(userId, courseSlug, now, expiresAt, 'live-seat')
+  }
+
+  static virtualCourse(
+    userId: string,
+    courseSlug: string,
+    now: Date,
+    expiresAt: Date,
+    origin: 'live-seat' | 'parent-school',
+  ): EntitlementAggregate {
     return new EntitlementAggregate({
-      id: 'virtual-live-seat',
+      id: `virtual-${origin}`,
       version: 0,
       userId,
       productId: 'virtual',
@@ -153,7 +163,7 @@ export class EntitlementAggregate {
         offerSlug: 'virtual',
         productId: 'virtual',
         sku: 'virtual',
-        name: 'Vaga na turma da oficina ao vivo',
+        name: origin === 'parent-school' ? 'Escola de Pais' : 'Vaga na turma da oficina ao vivo',
         kind: 'internal',
         accessType: 'course',
         courseRef: courseSlug,
@@ -162,12 +172,12 @@ export class EntitlementAggregate {
       },
       status: 'active',
       sourceKind: 'manual',
-      sourceId: 'live-seat',
+      sourceId: origin,
       subscriptionId: null,
       grantedAt: now,
       expiresAt,
       revokedAt: null,
-      idempotencyKey: `virtual-live:${userId}:${courseSlug}`,
+      idempotencyKey: `virtual-${origin === 'live-seat' ? 'live' : origin}:${userId}:${courseSlug}`,
       createdAt: now,
       updatedAt: now,
     })

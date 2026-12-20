@@ -197,6 +197,9 @@ export interface MembersRoutesDeps {
     | 'showcase'
     | 'lessonRuntime'
   >
+  familyTrial?: ReturnType<
+    typeof import('../../../infrastructure/persistence/drizzle/family-trial').createFamilyTrial
+  >
   courseExecution: {
     parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
     collection: Pick<LearningCourseExecution['collection'], 'list'>
@@ -453,6 +456,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       })
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
+      )
+      .get('/parents/family-trial', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.familyTrial?.(parentActor(headers), 'read') ?? { state: 'hidden' }
+      })
+      .post(
+        '/parents/family-trial',
+        ({ headers, set, body }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.familyTrial?.(parentActor(headers), body.action) ?? { state: 'hidden' }
+        },
+        {
+          body: t.Object(
+            { action: t.Union([t.Literal('show'), t.Literal('activate')]) },
+            { additionalProperties: false },
+          ),
+        },
       )
       // Listagens por VITRINE: `?audience=adult|kids` (ausente → adult; inválido → 400).
       .onBeforeHandle(({ headers, query }) => {

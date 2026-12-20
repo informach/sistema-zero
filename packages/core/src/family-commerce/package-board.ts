@@ -102,7 +102,7 @@ export const FAMILY_PACKAGE_BOARD_TEXT = Object.freeze({
   economiaNoAno: `${familyPackagePrice(FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS)} a menos no ano`,
   inclui: Object.freeze([
     'Todo o catálogo digital publicado e o que sair durante a assinatura: cursos, bibliotecas de atividades e experiências.',
-    'Cursos para os pais em trilhas, com dúvidas dentro de cada aula.',
+    'Escola de Pais completa durante a assinatura, com espaço para dúvidas nas aulas.',
     'Comunidade entre famílias.',
     'Criação de jogos para adultos e crianças, com Estúdio, Pinta, Molda e Pensa.',
   ]),
@@ -114,7 +114,7 @@ export const FAMILY_PACKAGE_BOARD_TEXT = Object.freeze({
   itensDoPacote: Object.freeze([
     Object.freeze({
       titulo: 'Todo o catálogo digital',
-      detalhe: 'Cursos, trilhas e o que for publicado enquanto você assina',
+      detalhe: 'Cursos e trilhas para a família, incluindo os lançamentos durante a assinatura',
     }),
     Object.freeze({
       titulo: 'Bibliotecas de atividades',

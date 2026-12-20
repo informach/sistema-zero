@@ -9205,3 +9205,11 @@ export const realizadorPlacements = members.table(
 
 export { creationProfileOrigins } from './creation-profile-origin.schema'
 export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'
+
+/** Um convite por família. A licença efetiva e suas alocações vivem no ledger de acesso. */
+export const familyTrials = members.table('family_trials', {
+  familyId: uuid('family_id').primaryKey(),
+  shownAt: timestamp('shown_at', { withTimezone: true }).notNull(),
+  startedAt: timestamp('started_at', { withTimezone: true }),
+  endsAt: timestamp('ends_at', { withTimezone: true }),
+})

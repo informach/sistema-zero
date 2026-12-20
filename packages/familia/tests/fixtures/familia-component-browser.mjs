@@ -150,7 +150,10 @@ export async function runFamiliaComponentBrowser(options, verify) {
     })
     await new Promise((done) => server.listen(0, '127.0.0.1', done))
     const origin = `http://127.0.0.1:${server.address().port}`
-    browser = await chromium.launch({ headless: true })
+    browser = await chromium.launch({
+      headless: true,
+      executablePath: process.env.QA_CHROMIUM_PATH,
+    })
     const context = await browser.newContext({
       viewport: { width: 1024, height: 1000 },
       permissions: ['clipboard-read', 'clipboard-write'],

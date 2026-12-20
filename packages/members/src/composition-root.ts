@@ -286,6 +286,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFamilyProfileAllocationsRepository } from './infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
+import { createFamilyTrial } from './infrastructure/persistence/drizzle/family-trial'
 import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
@@ -607,6 +608,11 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     clock,
   })
+  const parentSchool = parentSchoolAccess(
+    familyCommerceAuthority({ env, clock }),
+    createHubAccessReader(db, clock),
+    clock,
+  )
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
@@ -619,6 +625,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // E6: a Jornada do professor no app Escola (fonte `institution_link` vigente).
     schoolAccessRepository,
     profileScopedAccess,
+    parentSchool,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
@@ -1925,6 +1932,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const courseExecution = createLearningCourseExecution({
+    parentSchool,
     schoolSeats,
     db,
     clock,
@@ -2425,6 +2433,16 @@ export async function createApplication(env: Env): Promise<Application> {
         tracks: learnerTracks,
       }),
       execution: learningExecution,
+      familyTrial: createFamilyTrial(
+        db,
+        familyCommerceAuthority({ env, clock }),
+        createOwnRegularSessionHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        clock,
+      ),
       courseExecution,
       // "Ler a transcrição" (Mesa da família, lote 4): a legenda do vídeo, sob demanda.
       lessonTranscripts: new LessonTranscriptsService({
@@ -3092,6 +3110,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { parentSchoolAccess } from './application/access/parent-school'
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { BandTrackService } from './application/band-tracks/band-track.service'
 import { LearnerTracksService } from './application/band-tracks/learner-tracks.service'

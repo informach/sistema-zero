@@ -15,28 +15,10 @@ export function analyticsPage(path: string): PageContext | null {
       funnel: null,
       publicText: true,
     }
-  // A página pública do guia para pais é a oferta do funil `kids/vilao-em-aliado` desde 25/11/2026
-  // (antes, curso gratuito fora dos funis, `kind: 'curso-pais'`). O id fica o mesmo para o painel
-  // juntar os dados de antes e de depois.
-  if (normalized === '/kids/vilao-em-aliado')
-    return {
-      id: 'kids/vilao-em-aliado',
-      path: normalized,
-      kind: 'oferta',
-      funnel: 'kids/vilao-em-aliado',
-      publicText: true,
-    }
-  // O curso para pais da Vivianne (25/11/2026): a página pública é a oferta do funil.
-  if (normalized === '/kids/como-ajudar-seu-filho-autista-nas-frustracoes')
-    return {
-      id: 'kids/como-ajudar-seu-filho-autista-nas-frustracoes',
-      path: normalized,
-      kind: 'oferta',
-      funnel: 'kids/como-ajudar-seu-filho-autista-nas-frustracoes',
-      publicText: true,
-    }
   const [, audience, product, step, ...variant] = normalized.split('/')
   const f = getFunnel(audience, product)
+  if (!step && f?.parentsCourseSlug && normalized === f.basePath)
+    return { id: f.key, path: normalized, kind: 'oferta', funnel: f.key, publicText: true }
   if (
     !f ||
     !step ||

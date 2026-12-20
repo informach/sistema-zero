@@ -5,7 +5,7 @@
 // como no Cadê. Venda: a copy de
 // `guiaPaisVenda` com o preço do catálogo (e o cupom já cotado) e o pré-checkout. Modo presente
 // (`?presente=`, 26/11/2026): a mesma página de venda, com o selo de quem dá o presente e o MESMO
-// cartão com o preço riscado até R$ 0 e o cadastro do guia numa janela (`PresenteAcao`/`PresenteJanela`). O presente do fim do guia continua surpresa.
+// cartão com o preço riscado até R$ 0 e o cadastro do guia numa janela (`PresenteAcao`/`PresenteJanela`).
 import { precoDoDesafio } from '../../../funnels/desafio-primeiro-jogo/oferta/preco'
 import {
   comPreco,
@@ -93,6 +93,7 @@ const barra = cartao
           <h3 class="c9-plano__nome">{venda.oferta.selo}</h3>
           <PrecoDoCartao de={preco.precoCheio} valor={preco.preco} sufixo={venda.oferta.sufixo} desconto={preco.precoCheio && preco.descontoPct ? `${preco.descontoPct}% de desconto` : null} classeDesconto="c9-tag c9-cor--rosa" />
           <p class="c9-plano__texto">{venda.oferta.texto}</p>
+          <p class="c9-plano__texto">A compra avulsa dá acesso permanente. Já assina o pacote da família? Abra a Escola de Pais em Aprender, sem pagar de novo.</p>
           <button type="button" class="c9-plano__btn" data-checkout-cta data-analytics-id="guia-oferta-comprar">{venda.oferta.cta}</button>
           {venda.oferta.garantia && <p class="c9-plano__texto">{venda.oferta.garantia}</p>}
         </article>

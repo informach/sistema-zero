@@ -1,5 +1,6 @@
 'use client'
 
+import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
 import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
 import { BookOpen, Search, SearchX } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -62,6 +63,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
     if (abaAntiga) router.replace('/aprender?acesso=lista#todos-os-cursos', { scroll: false })
   }, [abaAntiga, router])
   const { filters, filtered, setFilter, clearFilters } = useCatalogFilters(data.courses)
+  const [pais, setPais] = useState(false)
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     (data.saved ?? []).map((ref) => ref.courseId),
   )
@@ -85,8 +87,16 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
   const acesso = filtroDeAcesso(searchParams.get('acesso'), searchParams.get('aba'))
   const ordem = ordemDosCursos(searchParams.get('ordem'))
   const linhas = useMemo(
-    () => applyCatalogSort(filtrarPorAcesso(filtered, acesso, salvos), ordem),
-    [filtered, acesso, salvos, ordem],
+    () =>
+      applyCatalogSort(
+        filtrarPorAcesso(
+          pais ? filtered.filter((course) => course.forParents) : filtered,
+          acesso,
+          salvos,
+        ),
+        ordem,
+      ),
+    [filtered, acesso, salvos, ordem, pais],
   )
   const busca = filters.q.trim()
   const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
@@ -131,13 +141,35 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             <NaoDeuParaLer parte="os cursos para responsáveis" />
           </section>
         ) : null}
+        {data.courses.some((c) => c.forParents) ? (
+          <section
+            id="escola-de-pais"
+            className="sz-card flex flex-wrap items-center justify-between gap-4 p-5"
+          >
+            <div className="min-w-0 flex-1 basis-72">
+              <h2 className="sz-h3">Escola de Pais</h2>
+              <p className="mt-1 text-muted-foreground">
+                Conheça as aulas demonstrativas. Cada compra avulsa dá acesso permanente ao curso. A
+                assinatura mensal ou anual inclui todos os cursos enquanto o plano estiver ativo.
+              </p>
+            </div>
+            <button
+              className="sz-btn-outline max-sm:w-full"
+              type="button"
+              aria-pressed={pais}
+              onClick={() => setPais(!pais)}
+            >
+              {pais ? 'Ver todos os cursos' : 'Ver Escola de Pais'}
+            </button>
+          </section>
+        ) : null}
         {vazio ? (
           <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
             <BookOpen className="size-9 text-muted-foreground" aria-hidden />
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
           </section>
         ) : null}
-        {busca ? null : (
+        {busca || pais ? null : (
           <>
             <ContinueAssistindo itens={data.emAndamento} tons={tons} agora={agora} />
             <TrilhasParaVoce trilhas={data.trilhas} />
@@ -158,13 +190,16 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
         {data.courses.length ? (
           <TodosOsCursos
             linhas={linhas}
-            total={data.courses.length}
+            total={pais ? data.courses.filter((c) => c.forParents).length : data.courses.length}
             tons={tons}
             busca={busca}
             acesso={acesso}
             ordem={ordem}
             setFilter={setFilter}
-            clearFilters={clearFilters}
+            clearFilters={() => {
+              setPais(false)
+              clearFilters()
+            }}
             primeiro={data.emAndamento[0]?.course.courseId ?? null}
           />
         ) : null}
@@ -275,6 +310,7 @@ function TodosOsCursos({
           </thead>
           <tbody className="max-md:flex max-md:flex-col">
             {linhas.map((course) => {
+              const demo = course.forParents ? parentSchoolCourse(course.courseSlug) : null
               const total = aulasDoCurso(course)
               return (
                 <tr
@@ -295,6 +331,15 @@ function TodosOsCursos({
                         {course.title}
                       </b>
                     </span>
+                    {demo ? (
+                      <details className="mt-1 max-w-prose">
+                        <summary className="cursor-pointer py-2 font-bold text-(--link)">
+                          Aula demonstrativa
+                        </summary>
+                        <h3 className="font-extrabold">{demo.sample}</h3>
+                        <p className="mt-1 leading-relaxed">{demo.example}</p>
+                      </details>
+                    ) : null}
                   </td>
                   {algumApresentador ? (
                     <td className="text-muted-foreground max-md:order-1">

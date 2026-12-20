@@ -158,7 +158,7 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 })
 
-describe('Aula 7: jornada autenticada e identidade infantil', () => {
+describe('Aula 7 do Vilão encerra a aprendizagem em família', () => {
   const pasta = resolve(PASTA_PAIS, 'transformando-o-vilao-em-aliado')
   const base = 'transformando-o-vilao-em-aliado-aula-7'
   const manifesto = JSON.parse(
@@ -166,33 +166,19 @@ describe('Aula 7: jornada autenticada e identidade infantil', () => {
   ) as Manifesto
   const fala = readFileSync(resolve(pasta, `${base}.elevenlabs.txt`), 'utf8')
 
-  test('benefício nativo independe de campanha e não é requisito para concluir a aula', () => {
-    const presente = manifesto.blocks.find((bloco) => bloco.key === 'presente')
-    expect(presente?.content?.kind).toBe('gift')
-    // Desde fe0bb71fb o presente da Aula 7 é um benefício permanente do curso (`benefitCode`).
-    expect(presente?.content?.benefitCode).toBe('vilao-em-aliado-cade')
-    expect(presente?.content).not.toHaveProperty('campaignCode')
-    for (const secao of manifesto.sections) {
-      expect((secao.completion as { blockIds: string[] }).blockIds).not.toContain('presente')
-    }
+  test('conclusão com certificado e sem resgate comercial', () => {
+    expect(manifesto.blocks.some((b) => b.content?.kind === 'gift')).toBe(false)
+    const certificate = manifesto.blocks.find((b) => b.content?.kind === 'certificate')
+    expect(certificate?.key).toBe('certificado')
+    const last = manifesto.sections.at(-1)?.completion as { blockIds: string[] }
+    expect(last.blockIds).toContain('certificado')
     expect(manifesto.blocks.filter((bloco) => bloco.plannedVideo)).toHaveLength(3)
   })
 
-  test('fala orienta ativação na conta, identidade e aparelho sem novo cadastro do responsável', () => {
-    for (const trecho of [
-      'Ativar meu presente',
-      'conta com que você já está logado',
-      'Editar perfil',
-      'apelido público',
-      'nome completo',
-      'Autorizar aparelho',
-    ]) {
-      expect(fala).toContain(trecho)
-    }
-    expect(fala).not.toMatch(/outra aba|preencha.*e-mail|informe.*mesmo e-mail/i)
-    expect(fala).toContain('A gente não guarda a gravação na plataforma')
-    expect(fala).toContain('se você autorizar')
-    expect(fala).toContain('idade recomendada')
-    expect(fala).toMatch(/perfil (?:de |de uma |para uma )criança/)
+  test('a prática pode ser realizada sem assinatura ou aparelho', () => {
+    expect(fala).toContain('duas folhas de papel e uma moeda')
+    expect(fala).toContain('permissões de comunicação e publicação')
+    expect(fala).toContain('emitir o seu certificado')
+    expect(fala).not.toMatch(/ativar|presente|resgatar|assinar/i)
   })
 })

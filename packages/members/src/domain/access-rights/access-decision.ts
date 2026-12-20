@@ -14,6 +14,7 @@ import {
   type GrantEvidence,
   GrantEvidenceSchema,
 } from './access-facts'
+import { TRIAL_POLICY } from './family-trial'
 
 export type { AccessSelection } from './access-facts'
 
@@ -28,7 +29,10 @@ export function isPurchasedFamilyTool(evidence: GrantEvidence, familyId?: string
   const { grant } = evidence
   return (
     grant.resource.kind === 'free_tool' &&
-    grant.source.kind === 'purchase' &&
+    (grant.source.kind === 'purchase' ||
+      (grant.source.kind === 'manual' &&
+        grant.policyVersion === TRIAL_POLICY &&
+        grant.endsAt !== null)) &&
     grant.beneficiary.kind === 'family' &&
     (familyId === undefined || grant.beneficiary.familyId === familyId)
   )

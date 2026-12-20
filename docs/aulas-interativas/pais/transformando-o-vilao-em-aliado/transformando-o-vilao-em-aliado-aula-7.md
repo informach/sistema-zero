@@ -1,15 +1,13 @@
-# Aula 7. Um presente para vocês experimentarem
+# Aula 7. Um plano para criar juntos
 
-**Objetivo:** Conhecer o ambiente seguro em que a criança cria e receber o presente: sete dias de Cadê Todo Mundo.
+**Objetivo**
 
-**Ideia central:** O responsável tem o controle. A criança experimenta, na prática, usar a tela para criar.
+Transformar uma atividade de tela em uma oportunidade de autoria com a criança ou o adolescente.
 
-| Parte | O que a explicação desenvolve |
+| Parte | Experiência |
 | --- | --- |
-| 1. Você no controle | Mostrar que o presente fica na mesma plataforma, nos dois lados dela (área dos pais e área da criança), o controle que o responsável tem, o nome completo privado e o apelido público da criança. |
-| 2. O que tem na área da criança | Mostrar o que existe na área da criança, cursos e ferramentas de criação, e o atendimento na área dos pais. |
-| 3. O presente: sete dias de Cadê Todo Mundo | Entregar o presente, o Cadê Todo Mundo por sete dias, com os três passos para quem já está na área dos pais (pegar o presente, criar ou usar o perfil do filho e autorizar o aparelho), fechar a reflexão sobre o futuro dos filhos e deixar a mensagem final. |
+| Você no controle | Combinem o tempo, o aparelho e a privacidade. |
+| O que tem na área da criança | Escolham uma ideia e testem no papel ou na ferramenta que preferirem. |
+| Uma regra, duas tentativas | Mudem uma regra e comparem o resultado com a previsão. |
 
-**Formato:** vídeos com a Helena. Único convite do curso: o presente do Cadê Todo Mundo por sete dias, pelo botão abaixo do vídeo. Sem quiz nem tarefa.
-
-**Conclusão:** assistir aos vídeos desta aula e emitir o certificado, que registra a conclusão do curso. O presente está disponível independentemente do certificado.
+A experiência em casa é opcional. Para concluir, assista aos três vídeos e emita o certificado. A atividade pode ser feita sem conta infantil.

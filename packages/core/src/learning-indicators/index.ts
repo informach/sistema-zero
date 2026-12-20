@@ -44,6 +44,7 @@ export const learningIndicatorsSchema = z
      * só da criança não conta. Numerador e taxa só aparecem quando não recompõem um grupo
      * positivo de menos de dez pessoas, inclusive pelo complemento.
      */
+    familyTrial: z.object({ activated: count, used: count, subscribed: count }).strict().optional(),
     parentActivation: z
       .object({ newParents: count, activated: count, rate })
       .strict()

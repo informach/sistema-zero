@@ -20,6 +20,7 @@ export class LearnerParentCatalogService {
   constructor(
     private readonly deps: {
       own: LearningOwnIdentityService
+      parentSchool?: import('../access/parent-school').ParentSchoolAccess
       catalog: LearningParentCatalogReader
     },
   ) {}
@@ -30,12 +31,17 @@ export class LearnerParentCatalogService {
     if (own.context.kind !== 'adult_account') throw new AccessDeniedError()
     own.assertCurrent()
     if (audience !== 'kids') return { courses: [] }
-    const courses = await this.deps.catalog.read(
-      own.context,
-      own.role !== null && isTeamRole(own.role),
-      own.assertCurrent,
-    )
-    own.assertCurrent()
+    const [courses, family] = await Promise.all([
+      this.deps.catalog.read(
+        own.context,
+        own.role !== null && isTeamRole(own.role),
+        own.assertCurrent,
+      ),
+      this.deps.parentSchool?.(own.context.accountId),
+    ])
+    const at = own.assertCurrent()
+    if (family && family.validUntil > at)
+      return { courses: courses.map((course) => ({ ...course, hasAccess: true })) }
     return { courses }
   }
 }

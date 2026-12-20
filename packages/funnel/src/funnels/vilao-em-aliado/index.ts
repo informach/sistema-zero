@@ -1,13 +1,4 @@
-// Funil kids do guia para pais "Transformando o vilão em aliado" (`kids/vilao-em-aliado`,
-// 25/11/2026): curso pago normal, com 6 meses de acesso (27/11/2026; antes, 1 ano). A página pública `/kids/vilao-em-aliado` é a página de
-// venda dele (o mesmo corpo de `/kids/vilao-em-aliado/oferta`); o presente sai pelos links de
-// campanha e de embaixador, que abrem a página no modo presente (`?presente=`). Quem assiste é o
-// adulto, no Sistema Zero Família (Aprender, prateleira Para pais).
-//
-// Oferta no catálogo: a principal do produto (marcada no Admin) (a oferta de 6 meses, R$ 27, do curso
-// `transformando-o-vilao-em-aliado`). Registrado por último: a landing `/kids` segue abrindo o
-// Desafio.
-
+// Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
 import { TERMOS_GUIA_PAIS } from '../../content/legal/termos-guia-pais'
 import type {
   FunnelCheckoutIntro,
@@ -19,7 +10,7 @@ import type {
 
 const GUIA_PRODUTO: FunnelCopy = {
   nome: 'Transformando o vilão em aliado',
-  precoLabel: 'R$ 27',
+  precoLabel: 'R$ 47',
   artigo: 'o',
 }
 
@@ -34,7 +25,7 @@ const GUIA_LANDING: FunnelLanding = {
 const GUIA_CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do guia',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender, na prateleira Para pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o guia aparece no Sistema Zero Família, em Aprender, na Escola de Pais.',
   ],
 }
 
@@ -48,7 +39,7 @@ const GUIA_OBRIGADO: FunnelObrigado = {
   entrega: [
     'Transformando o vilão em aliado: 7 aulas curtas em vídeo.',
     'Apostila para consultar e certificado no final.',
-    'O guia fica na sua conta pelo prazo contratado, contado da aprovação do pagamento.',
+    'O guia fica na sua conta nas condições confirmadas na compra.',
     'Pagamento único, sem assinatura.',
   ],
   passos: [
@@ -59,7 +50,7 @@ const GUIA_OBRIGADO: FunnelObrigado = {
     },
     {
       titulo: 'Abra Aprender',
-      texto: 'O guia fica em Aprender, na prateleira Para pais.',
+      texto: 'O guia fica em Aprender, na Escola de Pais.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -85,19 +76,18 @@ export const VILAO_EM_ALIADO: FunnelDef = {
   seoDescription:
     'Guia para pais, em 7 aulas curtas em vídeo. A Helena mostra como a tela que hoje vira briga em casa pode ser sua aliada no desenvolvimento do seu filho.',
   theme: 'kids',
-  lifetimeAccess: false,
-  // 6 meses de acesso (decisão de 27/11/2026: prazo único das compras avulsas; nada de vitalício).
+  lifetimeAccess: true,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
-    accessDurationValue: 6,
-    accessDurationUnit: 'months',
+    accessMode: 'lifetime',
+    accessDurationValue: null,
+    accessDurationUnit: null,
     guaranteeDays: null,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: ['transformando-o-vilao-em-aliado'],
-  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-10' },
+  legal: { termos: TERMOS_GUIA_PAIS, termsVersion: 'guia-pais-2026-12-20' },
   content: {
     copy: GUIA_PRODUTO,
     landing: GUIA_LANDING,

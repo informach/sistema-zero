@@ -1,0 +1,17 @@
+---
+import OfertaPage from '../../components/funnel/OfertaPage.astro'
+import { resolveOfferPage } from '../../server/offer-page'
+
+export const prerender = false
+const page = await resolveOfferPage(
+  { audience: 'kids', produto: 'educacao-financeira-realizador-responsaveis' },
+  Astro.url,
+  Astro.site,
+)
+if (page instanceof Response) return page
+Astro.response.headers.set(
+  'cache-control',
+  page.noStore ? 'no-store' : 'public, max-age=60, stale-while-revalidate=300',
+)
+---
+<OfertaPage {...page} />

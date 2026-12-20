@@ -11,7 +11,7 @@ o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aul
 
 **Regra desta versão:** tudo o que foi dito no encontro está no curso, com os mesmos exemplos, argumentos e jeito de explicar. Saíram apenas as repetições, as perguntas a quem assistia ao vivo, a logística do encontro e a segunda oferta. A ordem foi corrigida onde o encontro se adiantou ou deixou uma promessa sem fechar; as correções estão listadas em Fontes. As explicações da psicóloga que participou do encontro viraram fala da Helena; os casos de consultório são contados como relatos da psicóloga que acompanha o André, sem nome. O detalhamento está em [Fontes](fontes.md).
 
-**Convite único:** o Cadê Todo Mundo por sete dias, na Aula 7. Nenhuma outra aula oferece nada, e nenhum outro projeto, cupom ou plano é oferecido.
+O encerramento é uma atividade opcional em família, sem oferta comercial.
 
 | Material | Arquivo |
 | --- | --- |
@@ -27,7 +27,7 @@ o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aul
 | 4. Programar não é um bicho de sete cabeças | [Conteúdo](transformando-o-vilao-em-aliado-aula-4.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-4.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-4.manifesto.json) |
 | 5. Será que meu filho consegue? | [Conteúdo](transformando-o-vilao-em-aliado-aula-5.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-5.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-5.manifesto.json) |
 | 6. Como nasce um jogo | [Conteúdo](transformando-o-vilao-em-aliado-aula-6.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-6.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-6.manifesto.json) |
-| 7. Um presente para vocês experimentarem | [Conteúdo](transformando-o-vilao-em-aliado-aula-7.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-7.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-7.manifesto.json) |
+| 7. Um plano para criar juntos | [Conteúdo](transformando-o-vilao-em-aliado-aula-7.md) | [Fala e produção](transformando-o-vilao-em-aliado-aula-7.roteiro.md) | [Manifesto](transformando-o-vilao-em-aliado-aula-7.manifesto.json) |
 
 ## Gravação e edição
 
@@ -37,7 +37,7 @@ o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aul
 - Os **depoimentos são fixos**: os mesmos cortes exibidos no encontro entram no ponto marcado em cada roteiro, com a Helena apresentando e comentando. A transcrição de cada corte está no roteiro para localizar o arquivo. Identificar nome e vínculo de quem fala, distinguindo Débora, mãe do Bernardo, da filha da Helena.
 - **Isabela:** a história e o corte estão na Aula 5. A autorização dada pela família foi para a apresentação; confirmar a autorização de nome e imagem para o curso antes de publicar.
 - **Demonstração (Aula 6, Parte 2):** clipe só de captura de tela, com a fala por cima. A tela é gravada pelo robô do EdiAula no palco de gravação, no Estúdio da Aula 1 do Cadê (Parte 4: o jardim, Achados em zero e o Quando clicar ou tocar vazio), com os gestos no "Na tela" do roteiro, na mão da professora. Edição automática pelo fluxo `apps/ediaula/scripts/aula-automatica` do informach-apps (curso `vilao`).
-- **Plataforma (Aula 7):** a área dos pais é gravada pelo robô no staging, com uma conta de ensaio por tomada em nome de uma responsável fictícia (Mariana Alves Costa) e crianças fictícias (Bia; Luquinha), numa aula de QA com o presente e o certificado reais. A área da criança (ferramentas, entrada com o código, Cursos, Mural) entra por prints na edição. Os gestos e os trechos de edição estão no "Na tela" de cada parte.
+- Na aula 7, usar conta de ensaio e o roteiro atualizado.
 
 | Aula | Chave do clipe | Título da parte |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aul
 | 6 | `video-a6-familia` | O assunto que abre a conversa |
 | 7 | `video-a7-plataforma` | Você no controle |
 | 7 | `video-a7-ferramentas` | O que tem na área da criança |
-| 7 | `video-a7-presente` | O presente: sete dias de Cadê Todo Mundo |
+| 7 | `video-a7-plano` | Uma regra, duas tentativas |
 
 As chaves de clipe mudaram em relação à versão de 17/11, porque as partes são outras. Nenhum vídeo havia sido gravado ou vinculado. Os manifestos listam as chaves antigas em `retireBlockKeys`.
 
@@ -73,26 +73,14 @@ As chaves de clipe mudaram em relação à versão de 17/11, porque as partes s�
 2. Atualizar títulos e descrições conforme [Módulos](modulos.md) e importar os sete manifestos.
 3. Os vídeos estão como `plannedVideo`. Vincular as gravações novas.
 4. O bloco `apostila` continua na Aula 1.
-5. Na Aula 7, o bloco `presente` usa o tipo `gift` com `benefitCode: vilao-em-aliado-cade`, resolvido no próprio ambiente. É benefício do curso, disponível enquanto a pessoa tem acesso ao guia, comprado ou recebido de presente; não depende do certificado. Publicar os serviços compatíveis e converter a antiga campanha antes de atualizar o bloco. A oferta `cade-todo-mundo-7-dias` conserva o identificador, com 15 dias reais, 7 divulgados e aviso dos 8 extras, sem cartão e sem renovar ao revisitar a aula. Inclui o Mural pelo mesmo prazo, seguido de acesso de visitante. O resgate utiliza a conta autenticada, sem formulário externo. O roteiro e o texto do ElevenLabs da Aula 7 foram revisados em 19/11: ativação na conta logada, criação ou uso de perfil, nome completo privado, apelido público e autorização do aparelho.
-
-   O Admin mostra os resgates em **Curso → Benefícios**, com pessoas, datas e filtro por período. Em **Origem das vendas**, a origem imediata é “Dentro do curso”, separada da origem do acesso ao guia (campanha, embaixador, compra ou outra fonte). Referência antiga ausente aparece como “Origem não identificada”; não reconstruir por suposição. O código anterior e seus resgates são preservados na conversão.
-6. O bloco `certificado` passou para a Aula 7 e registra a conclusão. O presente não depende do certificado.
+5. Retirar o bloco de resgate da Aula 7 e manter o certificado. Preservar os benefícios já concedidos.
+6. Regravar os trechos alterados das aulas 1, 6 e 7, atualizar legendas e anexar a apostila revisada. Conferir a conclusão numa conta de teste antes de publicar. Manter os identificadores de curso e aulas.
 
 ## Página de divulgação
 
-A porta de entrada do curso é a página pública `/kids/vilao-em-aliado`, no funil
-(`packages/funnel`, ver o `CLAUDE.md` de lá). O responsável conhece o curso e se cadastra de graça;
-o presente da Aula 7 continua em segredo na página. Para ela abrir o cadastro, é preciso, no Admin:
+A página `/kids/vilao-em-aliado` usa a oferta principal existente. A compra avulsa de R$ 47 dá acesso permanente. A assinatura dá acesso durante a vigência. Para conceder uma cortesia, use uma campanha no Admin.
 
-1. Publicar o curso com o slug `transformando-o-vilao-em-aliado`.
-2. Criar no catálogo a oferta sem prazo do curso.
-3. Criar a campanha de presente Kids com o código `vilao-em-aliado`, ligada a essa oferta, com
-   data final distante. Enquanto a campanha não existir, a página mostra "As inscrições abrem em
-   breve".
-4. Preencher o endereço da página no campo de página de vendas do curso.
-
-O mesmo e-mail que se cadastra no curso consegue resgatar o presente da Aula 7: o curso para pais
-não ocupa a vaga do presente Kids no serviço de presentes.
+## Histórico anterior à revisão da Escola de Pais
 
 ## Estado desta entrega
 
