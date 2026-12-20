@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { defaultLessonSection, type LessonSection } from '../../../packages/core/src/learning'
 import { runUsingAdmin } from '../../aulas-interativas/matematica-olimpica/producao/staging-remoto.mjs'
 import sample from '../../aulas-interativas/pais/educacao-financeira/nativo/simulado-final-formacao.manifesto.json'
 
@@ -11,7 +12,7 @@ const request = {
   moduleId: 'b',
   documents: [sample],
 }
-function api(existing = false, divergent = false) {
+function api(existing = false, divergent = false, initial?: LessonSection) {
   const writes: string[] = []
   const entry = { id: 'x', slug: sample.lessonSlug, isPublished: false }
   const call = async (path: string, method = 'GET') => {
@@ -35,7 +36,7 @@ function api(existing = false, divergent = false) {
             slug: entry.slug,
             title: sample.title,
             blocks: [],
-            sections: [],
+            sections: initial ? [initial] : [],
             attachments: [],
             plannedVideos: [],
           },
@@ -44,7 +45,7 @@ function api(existing = false, divergent = false) {
         return {
           fingerprint: 'r',
           blocks: [{ action: divergent ? 'update' : 'create' }, { action: 'create' }],
-          removedSections: [],
+          removedSections: initial ? [{ id: initial.id, title: initial.title }] : [],
           removedExamples: [],
         }
       case '/lessons/x/import-learning':
@@ -83,4 +84,24 @@ test('um rascunho com alterações não é substituído', async () => {
   const { call, writes } = api(true, true)
   await expect(runUsingAdmin(request, call)).rejects.toThrow('divergente')
   expect(writes).toEqual(['/lessons/x/import-preview'])
+})
+
+test('aceita a seção vazia criada pelo Members e protege edições mesmo sem blocos', async () => {
+  const empty = defaultLessonSection('x', sample.title, [])
+  const fresh = api(true, false, empty)
+  await runUsingAdmin(request, fresh.call)
+  expect(fresh.writes).toEqual(['/lessons/x/import-preview', '/lessons/x/import-learning'])
+  for (const changes of [
+    { id: 'outra' },
+    { teacherNotes: 'Anotações do editor' },
+    { title: 'Uma introdução personalizada' },
+    { objective: 'Objetivo já revisado' },
+    { blockIds: ['b'] },
+    { pendingMedia: ['Parte em preparação'] },
+    { completion: { version: 1 as const, blockIds: [] } },
+  ]) {
+    const { call, writes } = api(true, false, { ...empty, ...changes })
+    await expect(runUsingAdmin(request, call)).rejects.toThrow('divergente')
+    expect(writes).toEqual(['/lessons/x/import-preview'])
+  }
 })
