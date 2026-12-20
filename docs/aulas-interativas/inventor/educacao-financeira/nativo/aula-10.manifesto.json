@@ -9,23 +9,120 @@
       "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a10-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Depósito único na poupança em 8 de maio. O rendimento é creditado no mesmo dia do mês seguinte, se o dinheiro ficar na conta até lá.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize as datas dos dois caminhos.",
+                "hints": [
+                  "Observe o mês e o dia. Uma retirada total encerra o caminho antecipado.",
+                  "Compare a regra do ciclo com o momento em que se pode pedir o dinheiro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "depois": "Por que poder sacar não significa receber juros naquele dia?",
+                  "titulo": "A data do crédito",
+                  "consulta": "Depósito único na poupança em 8 de maio. O rendimento é creditado no mesmo dia do mês seguinte, se o dinheiro ficar na conta até lá.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Depósito", "Retirada antes da data", "Aniversário se mantiver"],
+                    "itens": ["8 de junho", "7 de junho", "8 de maio", "30 de maio"]
+                  },
+                  "respostas": [
+                    "Só se pode sacar no aniversário.",
+                    "O rendimento é sempre diário.",
+                    "A data de acesso difere da data de crédito."
+                  ],
+                  "leituras": [
+                    "Depósito único na poupança em 8 de maio. O rendimento é creditado no mesmo dia do mês seguinte, se o dinheiro ficar na conta até lá. Destinos. Depósito, Retirada antes da data, Aniversário se mantiver. Peças. 8 de junho, 7 de junho, 8 de maio, 30 de maio.",
+                    "Opção 1. Só se pode sacar no aniversário. Opção 2. O rendimento é sempre diário. Opção 3. A data de acesso difere da data de crédito."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é a primeira data de crédito de juros se o depósito ficar na conta?",
+                    "opcoes": ["7 de junho", "8 de maio", "8 de junho"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Observe o mês e o dia. Uma retirada total encerra o caminho antecipado.",
+                  "tente": "Teste a explicação. Compare a regra do ciclo com o momento em que se pode pedir o dinheiro.",
+                  "explanation": "Há acesso ao dinheiro antes do aniversário. Retirar tudo no dia 7 interrompe o ciclo. Poupar também é um hábito que pode ocorrer fora dessa aplicação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Em uma simulação, Educa+ e RendA+ começam a pagar no mesmo ano. Educa+ prevê renda mensal por 5 anos e RendA+ por 20. São títulos públicos federais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Converta os prazos e identifique o emissor.",
+                "hints": [
+                  "Cada ano tem doze meses. Não confunda o distribuidor com quem recebe o empréstimo.",
+                  "O número de pagamentos e o valor mensal são informações diferentes."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "depois": "Podemos concluir que o segundo plano paga quatro vezes mais dinheiro?",
+                  "titulo": "Quando começa a renda?",
+                  "consulta": "Em uma simulação, Educa+ e RendA+ começam a pagar no mesmo ano. Educa+ prevê renda mensal por 5 anos e RendA+ por 20. São títulos públicos federais.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Educa+ em meses", "RendA+ em meses", "Emissor"],
+                    "itens": ["240", "Governo federal", "60", "Banco distribuidor"]
+                  },
+                  "respostas": [
+                    "Sim, o número de parcelas basta.",
+                    "Não, faltam os valores de cada parcela.",
+                    "Sim, o banco garante a proporção."
+                  ],
+                  "leituras": [
+                    "Em uma simulação, Educa+ e RendA+ começam a pagar no mesmo ano. Educa+ prevê renda mensal por 5 anos e RendA+ por 20. São títulos públicos federais. Destinos. Educa+ em meses, RendA+ em meses, Emissor. Peças. 240, Governo federal, 60, Banco distribuidor.",
+                    "Opção 1. Sim, o número de parcelas basta. Opção 2. Não, faltam os valores de cada parcela. Opção 3. Sim, o banco garante a proporção."
+                  ],
+                  "previsao": {
+                    "pergunta": "Um dos planos tem quatro vezes mais pagamentos?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Cada ano tem doze meses. Não confunda o distribuidor com quem recebe o empréstimo.",
+                  "tente": "Teste a explicação. O número de pagamentos e o valor mensal são informações diferentes.",
+                  "explanation": "São 60 e 240 pagamentos. Isso compara duração, sem determinar os valores mensais. Ambos os títulos são emitidos pelo governo federal."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "Poupar é uma ação; poupança é um produto",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "Os títulos do Tesouro e seus objetivos",
       "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Investigar a data de aniversário da poupança e o fluxo de títulos públicos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

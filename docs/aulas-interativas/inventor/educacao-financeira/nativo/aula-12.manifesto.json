@@ -9,23 +9,126 @@
       "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a12-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque os fluxos reais da operação.",
+                "hints": [
+                  "Considere a compra, a venda e o pagamento recebido. Uma cotação não é dinheiro em caixa.",
+                  "Compare a diferença de preços com o dividendo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Como o retorno bruto ficou positivo apesar da queda de preço?",
+                  "titulo": "Preço e retorno",
+                  "consulta": "Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Venda realizada", "Cotação em outro dia", "Compra", "Dividendo"],
+                    "valores": [7600, 8800, -8000, 600]
+                  },
+                  "respostas": [
+                    "A venda ocorreu por R$ 88.",
+                    "O dividendo superou a perda de R$ 4.",
+                    "O dividendo é o preço de venda."
+                  ],
+                  "leituras": [
+                    "Ação comprada por R$ 80 e vendida por R$ 76. Durante a posse houve dividendo de R$ 6. A cotação chegou a R$ 88 em outro dia. Ignore custos e tributos. Valor inicial, 0 reais. Venda realizada, mais 76 reais. Cotação em outro dia, mais 88 reais. Compra, menos 80 reais. Dividendo, mais 6 reais.",
+                    "Opção 1. A venda ocorreu por R$ 88. Opção 2. O dividendo superou a perda de R$ 4. Opção 3. O dividendo é o preço de venda."
+                  ],
+                  "previsao": {
+                    "pergunta": "Depois do dividendo, qual será o sinal do resultado?",
+                    "opcoes": ["Positivo", "Nulo", "Negativo"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Considere a compra, a venda e o pagamento recebido. Uma cotação não é dinheiro em caixa.",
+                  "tente": "Teste a explicação. Compare a diferença de preços com o dividendo.",
+                  "explanation": "A venda e o dividendo somam R$ 82. O ganho bruto foi R$ 2, ou 2,5% dos R$ 80. Não há garantia de novos dividendos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize quatro instrumentos usando a legenda.",
+                "hints": [
+                  "Separe os dois setores, a referência de desempenho e a origem do ativo.",
+                  "Um resultado conjunto pode esconder movimentos em direções opostas."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "Por que o índice pode subir enquanto uma ação cai?",
+                  "titulo": "Mapa da bolsa",
+                  "consulta": "B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Setor imobiliário",
+                      "Agronegócio",
+                      "Segue um índice",
+                      "Ativo do exterior"
+                    ],
+                    "itens": ["BDR", "Fiagro", "ETF", "FII"]
+                  },
+                  "respostas": [
+                    "Ele resume uma carteira, e seus componentes variam.",
+                    "A B3 fixa o preço de cada ação.",
+                    "Cada papel tem sempre o mesmo peso."
+                  ],
+                  "leituras": [
+                    "B3 é a bolsa. Ibovespa é um índice. ETF pode acompanhar um índice. FII liga-se ao mercado imobiliário, Fiagro ao agronegócio e BDR representa valor mobiliário do exterior. Destinos. Setor imobiliário, Agronegócio, Segue um índice, Ativo do exterior. Peças. BDR, Fiagro, ETF, FII.",
+                    "Opção 1. Ele resume uma carteira, e seus componentes variam. Opção 2. A B3 fixa o preço de cada ação. Opção 3. Cada papel tem sempre o mesmo peso."
+                  ],
+                  "previsao": {
+                    "pergunta": "Se o índice subir, toda ação negociada na bolsa sobe?",
+                    "opcoes": ["Nem sempre", "Sempre"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[3, 1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Separe os dois setores, a referência de desempenho e a origem do ativo.",
+                  "tente": "Teste a explicação. Um resultado conjunto pode esconder movimentos em direções opostas.",
+                  "explanation": "Um índice representa uma carteira de referência. Uma queda pode ser compensada por altas de outros componentes. O índice não é a bolsa."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +138,7 @@
       "title": "Emprestar e ser sócio são papéis diferentes",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +152,7 @@
       "title": "Bolsa, índices e diferentes fundos",
       "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +160,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir o retorno bruto de uma ação e distinguir instrumentos do mercado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

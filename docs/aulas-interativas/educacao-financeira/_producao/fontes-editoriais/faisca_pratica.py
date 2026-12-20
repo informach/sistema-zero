@@ -1,4 +1,4 @@
-"""Prática após os dois vídeos nos cursos de Faísca, Explorador e Construtor."""
+"""Prática após os dois vídeos nos cursos de Faísca, Explorador, Construtor e Inventor."""
 import json
 import sys
 from copy import deepcopy
@@ -15,8 +15,8 @@ def incluir_pratica(manifesto, numero, band='faisca'):
     aula = ler('faca-voce.json', band)[numero - 1]
     momentos = []
     for (chave, titulo), caso in zip(NOMES, aula['casos'], strict=True):
-        dados = dict(mechanic={'faisca': 'aula_financas', 'explorador': 'aula_exp_financas', 'construtor': 'aula_ct_financas'}[band], cena=caso['cena'])
-        solucao = {k: caso[k] for k in ('inicio', 'fim', 'ajuste', 'excesso', 'tente', 'explanation') if k in caso}
+        dados = dict(mechanic={'faisca': 'aula_financas', 'explorador': 'aula_exp_financas', 'construtor': 'aula_ct_financas', 'inventor': 'aula_ct_financas'}[band], cena=caso['cena'])
+        solucao = {k: caso[k] for k in ('inicio', 'fim', 'previsao', 'ajuste', 'excesso', 'tente', 'explanation') if k in caso}
         rodada = dict(version=1, kind='faisca_game', prompt=caso['prompt'], hints=caso['hints'],
                       config=dict(**dados, depois=caso['depois'], **caso.get('config', {})), solution=dict(**dados, **solucao))
         momentos.append(dict(key=chave, title=titulo, rever=caso['rever'], interaction=rodada))
@@ -29,6 +29,8 @@ def incluir_pratica(manifesto, numero, band='faisca'):
         secao['blockKeys'] = [k for k in secao['blockKeys'] if k not in remover]
     conteudo = dict(kind='interactive', title='Faça você', instructions='Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.' if band != 'faisca' else 'Brinque com Debinha. Você pode tocar ou pedir uma dica.',
                     hints=[], required=True, activity=dict(type='faisca-game', momentos=momentos))
+    if band == 'inventor':
+        conteudo['instructions'] = 'Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.'
     manifesto['blocks'].append(dict(key=chave, content=conteudo))
     manifesto['sections'].append(dict(key=chave, title='Faça você', objective=aula['objetivo'],
         intent='application', blockKeys=[chave], workspaceKey=None, externalTool=None, pendingMedia=[],
@@ -48,6 +50,9 @@ def gerar(conferir, band):
         if not conferir:
             arquivo.write_text(json.dumps(novo, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         for c in pratica['casos']:
+            if band == 'inventor':
+                prev = c['config']['previsao']
+                falas.extend([prev['pergunta'], ' ou '.join(prev['opcoes']) + '.'])
             if band != 'faisca':
                 falas.extend(c['config']['leituras'])
                 falas.extend(c['config']['painel'].get('narracao', []))
@@ -62,4 +67,4 @@ def gerar(conferir, band):
 
 
 if __name__ == '__main__':
-    gerar('--check' in sys.argv, 'construtor' if '--construtor' in sys.argv else 'explorador' if '--explorador' in sys.argv else 'faisca')
+    gerar('--check' in sys.argv, 'inventor' if '--inventor' in sys.argv else 'construtor' if '--construtor' in sys.argv else 'explorador' if '--explorador' in sys.argv else 'faisca')

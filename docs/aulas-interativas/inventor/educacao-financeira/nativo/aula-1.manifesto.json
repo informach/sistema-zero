@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
     },
     {
       "key": "consulta",
@@ -36,6 +20,121 @@
         "items": [],
         "bookPreview": true
       }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa R$ 38,50 e tinta R$ 36,50. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma tiragem sem extras. Mantenha a reserva.",
+                "hints": [
+                  "Use dois materiais e só uma encadernação. Precisa sobrar pelo menos R$ 25.",
+                  "Compare os preços de dois acabamentos em reais mantendo os materiais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Por que o dinheiro ajuda a comparar os dois projetos?",
+                  "titulo": "A primeira tiragem",
+                  "consulta": "O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa R$ 38,50 e tinta R$ 36,50. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 12000,
+                    "itens": ["Papel", "Tinta", "Espiral", "Grampo", "Capa extra"],
+                    "valores": [-3850, -3650, -1800, -1200, -1500]
+                  },
+                  "respostas": [
+                    "As duas sobras serão iguais.",
+                    "Toda troca exige uma nota.",
+                    "Uma unidade comum revela a diferença de R$ 6."
+                  ],
+                  "leituras": [
+                    "O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa 38 reais e 50 centavos e tinta 36 reais e 50 centavos. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25. Valor inicial, 120 reais. Papel, menos 38 reais e 50 centavos. Tinta, menos 36 reais e 50 centavos. Espiral, menos 18 reais. Grampo, menos 12 reais. Capa extra, menos 15 reais.",
+                    "Opção 1. As duas sobras serão iguais. Opção 2. Toda troca exige uma nota. Opção 3. Uma unidade comum revela a diferença de R$ 6."
+                  ],
+                  "previsao": {
+                    "pergunta": "As duas encadernações cabem no orçamento, uma de cada vez?",
+                    "opcoes": ["Só grampo", "As duas", "Nenhuma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1, 2], [0, 1, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Use dois materiais e só uma encadernação. Precisa sobrar pelo menos R$ 25.",
+                  "tente": "Teste a explicação. Compare os preços de dois acabamentos em reais mantendo os materiais.",
+                  "explanation": "Com espiral sobram R$ 27. Com grampo sobram R$ 33. Os dois planos funcionam. Usar a mesma unidade torna visível a diferença de R$ 6."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o saldo de hoje.",
+                "hints": [
+                  "Separe o que já ocorreu do que está agendado ou exige empréstimo.",
+                  "O banco registra a conta. Pix é a forma de transferir. Confira a data de cada saída."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Por que amanhã podem restar R$ 55, sem outras operações?",
+                  "titulo": "Extrato do clube",
+                  "consulta": "Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 5000,
+                    "itens": ["Limite", "Débito pago", "Pix recebido", "Vencimento amanhã"],
+                    "valores": [10000, -6500, 9000, -2000]
+                  },
+                  "respostas": [
+                    "Se a cobrança for paga, restarão R$ 55.",
+                    "O Pix é uma dívida do clube.",
+                    "O limite aumenta o saldo."
+                  ],
+                  "leituras": [
+                    "Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100. Valor inicial, 50 reais. Limite, mais 100 reais. Débito pago, menos 65 reais. Pix recebido, mais 90 reais. Vencimento amanhã, menos 20 reais.",
+                    "Opção 1. Se a cobrança for paga, restarão R$ 55. Opção 2. O Pix é uma dívida do clube. Opção 3. O limite aumenta o saldo."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo de hoje passa de R$ 100?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 2]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Separe o que já ocorreu do que está agendado ou exige empréstimo.",
+                  "tente": "Teste a explicação. O banco registra a conta. Pix é a forma de transferir. Confira a data de cada saída.",
+                  "explanation": "Hoje há R$ 75. Pagando a conta, sobram R$ 55. O limite é crédito oferecido pelo banco e não dinheiro recebido."
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -44,7 +143,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -58,7 +157,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -66,6 +165,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar preço, custo completo e saldo disponível em uma produção de fanzines.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

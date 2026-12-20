@@ -2,6 +2,10 @@ import { z } from 'zod'
 import { card, cardSolution } from '../comum'
 import { defineExplorador, xexplanation, xint, xnotYet, xok, xshortText, xunique } from './base'
 
+import { kMarcaPrevisao, kprevisao, kprevisaoCerta, kprevisaoEscolha } from './kit-aulas'
+
+// O Inventor registra uma hipótese antes de montar o mesmo tipo de quadro do Construtor.
+// A previsão não pontua. O servidor só compara depois de conferir os dados.
 const mechanic = z.literal('aula_ct_financas')
 const cena = xint(1, 26)
 const itens = z.array(xshortText).min(2).max(5).refine(xunique).readonly()
@@ -19,6 +23,7 @@ const config = z
     mechanic,
     cena,
     painel,
+    previsao: kprevisao.optional(),
     titulo: xshortText,
     consulta: xshortText,
     leituras: z.tuple([xexplanation, xexplanation]).readonly(),
@@ -33,6 +38,7 @@ const solution = z
   .strictObject({
     mechanic,
     cena,
+    previsao: kprevisaoCerta.optional(),
     inicio: z.array(resposta).min(1).max(4).refine(xunique).readonly(),
     fim,
     ajuste: xshortText,
@@ -45,6 +51,7 @@ const play = z
   .strictObject({
     mechanic,
     cena,
+    previsao: kprevisaoEscolha.optional(),
     pecas: z.array(xint(-1, 4)).max(5).readonly(),
     confirmou: z.boolean(),
     fim: fim.nullable(),
@@ -65,12 +72,13 @@ function confere(t: Painel, a: readonly number[], b: readonly number[]) {
 const logica = defineExplorador(
   { config, play, solution },
   {
-    label: 'Construtor · Planejar, comparar e cuidar',
+    label: 'Educação financeira · Planejar, comparar e cuidar',
     guide: {
       skill: 'Selecionar dados, conferir um registro e justificar uma revisão.',
       home: 'Altere um preço ou prazo e peça para mostrar o que muda na conta.',
     },
-    configIssue({ card, painel: t }) {
+    configIssue({ card, painel: t, previsao, respostas }) {
+      if (previsao && respostas.length !== 3) return [['respostas'], 'Ofereça três justificativas.']
       if (card) return [['card'], 'A prática não usa prova.']
       if (
         t.tipo === 'extrato' ? t.itens.length !== t.valores.length : t.alvos.length > t.itens.length
@@ -81,6 +89,9 @@ const logica = defineExplorador(
     solutionIssue(c, s) {
       return s.cena !== c.cena ||
         s.card ||
+        (c.previsao
+          ? s.previsao === undefined || s.previsao >= c.previsao.opcoes.length
+          : s.previsao !== undefined) ||
         s.inicio.some(
           (v, i) =>
             !cabe(c.painel, v, true) || s.inicio.slice(0, i).some((w) => confere(c.painel, v, w)),
@@ -89,14 +100,23 @@ const logica = defineExplorador(
         ? 'Solução inválida para o quadro.'
         : null
     },
-    initialPlay: ({ cena, painel: t }) => ({
+    initialPlay: ({ cena, painel: t, previsao }) => ({
+      ...(previsao ? { previsao: null } : {}),
       mechanic: 'aula_ct_financas',
       cena,
       pecas: t.tipo === 'extrato' ? [] : t.alvos.map(() => -1),
       confirmou: false,
       fim: null,
     }),
-    playIssue({ cena, painel: t, respostas }, p) {
+    playIssue({ cena, painel: t, respostas, previsao }, p) {
+      if (previsao) {
+        if (
+          p.previsao == null
+            ? p.confirmou || p.pecas.some((v) => v !== -1)
+            : p.previsao >= previsao.opcoes.length
+        )
+          return 'Previsão incompatível.'
+      } else if (p.previsao !== undefined) return 'Quadro sem previsão.'
       return cena !== p.cena ||
         !cabe(t, p.pecas, p.confirmou) ||
         (p.fim !== null && (!p.confirmou || p.fim >= respostas.length))
@@ -109,10 +129,13 @@ const logica = defineExplorador(
       if (!p.confirmou) return xnotYet('Complete e confira seu registro.', 'Sem confirmação.')
       if (!s.inicio.some((v) => confere(c.painel, v, p.pecas)))
         return xnotYet(s.ajuste, 'Revise o registro.', ['ajustar'])
-      if (p.fim === null) return xnotYet(c.depois, 'Registro conferido.', ['etapa-2'])
+      const marca = kMarcaPrevisao(c, s, p)
+      const marcas = marca ? ['etapa-2', marca, `observado-${s.previsao}`] : ['etapa-2']
+      if (p.fim === null) return xnotYet(c.depois, 'Registro conferido.', marcas)
       if (p.fim !== s.fim)
-        return xnotYet(s.tente, 'Compare a nova condição.', ['etapa-2', 'ajustar'])
-      return xok(s.explanation, 'Registro e revisão concluídos.')
+        return xnotYet(s.tente, 'Compare a nova condição.', [...marcas, 'ajustar'])
+      const resultado = xok(s.explanation, 'Registro e revisão concluídos.')
+      return marca ? { ...resultado, marks: [marca, `observado-${s.previsao}`] } : resultado
     },
   },
 )

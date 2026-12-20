@@ -444,7 +444,8 @@ for (const course of catalog.courses) {
     if (
       aula.courseSlug === 'educacao-financeira-faisca' ||
       aula.courseSlug === 'educacao-financeira-explorador' ||
-      aula.courseSlug === 'educacao-financeira-construtor'
+      aula.courseSlug === 'educacao-financeira-construtor' ||
+      aula.courseSlug === 'educacao-financeira-inventor'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(

@@ -13,7 +13,7 @@ const { createRoot } = await import('react-dom/client')
 
 // Verifica o contrato entre o quadro desenhado e o motor. Os resultados pedagógicos
 // independentes da autoria ficam nos testes de aulas financeiras do core.
-for (const faixa of ['explorador', 'construtor']) {
+for (const faixa of ['explorador', 'construtor', 'inventor']) {
   for (let aula = 1; aula <= 13; aula++) {
     test(`${faixa} · dois quadros financeiros por toque na aula ${aula}`, async () => {
       const file =
@@ -70,6 +70,13 @@ for (const faixa of ['explorador', 'construtor']) {
         await act(async () => render())
         try {
           if (config.mechanic === 'aula_ct_financas' && solution.mechanic === 'aula_ct_financas') {
+            if (faixa === 'inventor') {
+              expect(el.querySelector('.ct-confirmar')).toBeNull()
+              await toque('.ct-hipotese button', Number(!solution.previsao))
+              expect(el.querySelector('.ct-registro strong')?.textContent).toBe(
+                config.previsao?.opcoes[Number(!solution.previsao)],
+              )
+            }
             expect(el.querySelector('.ct-escolhas')).toBeNull()
             expect(el.querySelector<HTMLButtonElement>('.ct-confirmar')?.disabled).toBe(true)
             const escolha = solution.inicio[0]!
@@ -88,7 +95,12 @@ for (const faixa of ['explorador', 'construtor']) {
             }
             expect(results).toEqual([])
             await toque('.ct-confirmar')
-            expect([...marks]).toEqual(['etapa-2'])
+            if (faixa === 'inventor') {
+              expect([...marks]).toContain('previsao-diferente')
+              expect(el.querySelector('.ct-registro b')?.textContent).toContain(
+                config.previsao!.opcoes[solution.previsao!]!,
+              )
+            } else expect([...marks]).toEqual(['etapa-2'])
             await toque('.ct-escolhas button', Number(!solution.fim))
             expect([...marks]).toContain('ajustar')
             await toque('.ct-escolhas button', solution.fim)
