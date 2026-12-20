@@ -1,4 +1,4 @@
-name: Educação Financeira do Construtor • catálogo de staging
+name: Staging • PR 584 • Educação financeira do Construtor
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,201 +10,136 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '44254d36659950450a982a6cc42cd0ba1273295d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'ab9ddb78889428d8cc3980210d1814fd71e94ae7'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 150
+    env:
+      SOURCE: 27a44563c67bcc07e2b562d57b60a8dbf0786cba
+      HEAD_STAGING: 172d64f1a4b14b006c5d0804fdf57754b846a6a0
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 27a44563c67bcc07e2b562d57b60a8dbf0786cba
+          ref: staging
+          fetch-depth: 30
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
+            .github/workflows
             .railway
-            scripts/ci
-            scripts/release
-            docs/aulas-interativas/construtor/educacao-financeira/nativo
-            docs/aulas-interativas/matematica-olimpica/producao
-      - uses: actions/checkout@v5
+            scripts
+            docs/aulas-interativas
+            packages
+            patches
+      - name: Conferir origem e escopo, sem alterações de infraestrutura
+        run: |
+          test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$HEAD_STAGING"
+          test "$(git rev-parse HEAD^1)" = "$SOURCE"
+          git merge-base --is-ancestor "$SOURCE" "$HEAD_STAGING"
+          git diff --exit-code "$SOURCE" "$HEAD_STAGING" -- .github .railway scripts packages/auth packages/community-kids packages/admin packages/core packages/member-shell docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-*.manifesto.json
+          test "$(git diff --name-only "$SOURCE" "$HEAD_STAGING" | grep -vcE '^packages/(members|familia)/' || true)" = 0
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^1)" = 46722d65227bd66c1161b672433c847ca99417f5
+          test "$(git rev-parse HEAD^2)" = abdb5f8afa8eaa0af1d321efe4f6d0e764152ba1
+          git diff --exit-code HEAD^1 HEAD -- packages/auth packages/members .railway .github scripts
+      - uses: oven-sh/setup-bun@v2
         with:
-          ref: 46722d65227bd66c1161b672433c847ca99417f5
-          path: anterior
-          persist-credentials: false
-          sparse-checkout: docs/aulas-interativas/construtor/educacao-financeira/nativo
-      - uses: ./.github/actions/setup-railway
-      - name: Conferir treze aulas do Construtor
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Verificar o PR e as experiências
+        run: |
+          git diff -z --name-only HEAD^1 HEAD | xargs -0 node_modules/.bin/biome ci --diagnostic-level=error --no-errors-on-unmatched
+          bun test ./packages/core/tests/aulas-construtor-financas.test.ts ./packages/core/tests/aulas-explorador-financas.test.ts ./packages/core/tests/aulas-faisca-financas.test.ts ./packages/member-shell/tests/aulas-financeiras.test.ts
+          bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+      - name: Provar CORS do R2 público
+        working-directory: packages/admin
         env:
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: bun run r2:cors:public:check
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar staging e confirmar o backend ativo e concluir o PR 584 nos dois leitores
+        env:
+          GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
-          node --input-type=module <<'NODE'
-          import {execFileSync} from 'node:child_process'
-          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
-          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
-          function remote(cmd,input){
-           const ssh=prepareSsh(process.env)
-           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
-           try{
-            let output=''
-            try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
-            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
-            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
-            return JSON.parse(result.slice(12))
-           }finally{ssh.dispose()}
-          }
+          set -euo pipefail
+          conferir_staging() {
+            test "$(git rev-parse HEAD)" = "$SOURCE"
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$HEAD_STAGING"
+            node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs'
-          import {gzipSync} from 'node:zlib'
-          const read=f=>JSON.parse(readFileSync(f,'utf8'))
-          const dir='docs/aulas-interativas/'
-          const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
-          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
-          async function verified(email){
-           const e=process.env
-           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
-           const sql=new Bun.SQL(e.DATABASE_URL)
-           try{
-           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
-           if(!row)throw Error('Sem administrador ativo correspondente')
-           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
-           }finally{await sql.close()}
-          }
-          function request(source,fn,payload){
-           const body=JSON.stringify({payload,mail})
-           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
-             const b64=gzipSync(body).toString('base64')
-             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
-           }
-           return remote(cmd)
-          }
-          const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
-          async function lessons(p,call){
-           const aplicar=false
-           const slug='educacao-financeira-construtor'
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           const matching=list.items.filter(c=>c.slug===slug)
-           if(matching.length!==1)throw Error('curso')
-           const course=await call('/courses/'+matching[0].id)
-           if(course.audience!=='kids'||course.status!=='published'||course.slug!==slug)throw Error('escopo')
-           const aulas=course.modules.flatMap(m=>m.lessons)
-           if(aulas.length!==13||p.payload.length!==13)throw Error('quantidade')
-           const summary=[]
-           for(const [i,{old,doc}] of p.payload.entries()){
-           const l=aulas.find(x=>x.slug===doc.lessonSlug)
-           if(!l||!l.isPublished||doc.courseSlug!==slug||doc.lessonSlug!==old.lessonSlug||old.courseSlug!==slug)throw Error('aula')
-           const path='/lessons/'+l.id
-           const before=await call(path+'/draft'),draft=before.document
-           const live=(await call(path+'/draft/published')).document
-           const preview=document=>call(path+'/import-preview','POST',{document,mode:'preserve'})
-           const prior=await preview(old),diff=await preview(doc)
-           const videos=live.blocks.filter(b=>b.content.kind==='video')
-           const orig=draft.blocks.filter(b=>b.content.kind==='video')
-           const from=old.blocks.filter(b=>b.content?.kind==='dialogue')
-           const validOld=prior.fingerprint===before.revision&&prior.blocks.every(x=>x.action==='preserve')&&!prior.removedExamples.length&&!prior.removedSections.length&&same(prior.sections,draft.sections)
-           const intact=draft.title===doc.title&&draft.slug===doc.lessonSlug&&!before.canUndoRestore&&same(draft.plannedVideos.map(x=>x.instructions),doc.blocks.filter(b=>b.plannedVideo).map(x=>x.plannedVideo))&&orig.length===2&&orig.every(b=>!b.content.src)&&draft.plannedVideos.every(x=>x.videoId===null)
-           const media=videos.length===2&&videos.every(b=>b.content.durationSeconds===2&&new URL(b.content.src).hostname==='player.vimeo.com')
-           const retire=diff.blocks.filter(x=>x.action==='retire')
-           const allowed=diff.fingerprint===before.revision&&!diff.removedExamples.length&&!diff.removedSections.length&&diff.blocks.every(x=>['retire','preserve','create'].includes(x.action))&&diff.blocks.filter(x=>x.action==='create').length===1&&retire.length===2&&retire.every(x=>from.some(a=>a.key===x.label&&same(a.content,draft.blocks.find(b=>b.id===x.id)?.content)))
-           const agree=live.blocks.length===draft.blocks.length&&draft.blocks.filter(b=>b.content.kind!=='video').every(b=>live.blocks.some(x=>x.id===b.id&&same(x.content,b.content)))
-           const row={aula:i+1,validOld,intact,media,allowed,agree,actions:diff.blocks.map(x=>x.action),idsIguais:videos.every(v=>orig.some(b=>b.id===v.id)),material:live.blocks.filter(b=>b.content.kind==='materials').length}
-           summary.push(row)
-           const pratica=doc.blocks.find(x=>x.key==='faca-voce')?.content
-           if(!pratica?.required||pratica.activity.momentos.length!==2||pratica.activity.momentos.some(m=>m.interaction.config.mechanic!=='aula_ct_financas'))throw Error('autoria')
-           const praticaOk=document=>document.blocks.filter(b=>b.content.kind==='interactive').length===1&&document.blocks.some(b=>same(b.content,pratica)&&document.sections.some(s=>s.intent==='application'&&s.completion?.blockIds.includes(b.id)))&&!document.blocks.some(b=>b.content.kind==='dialogue')
-           const atual=praticaOk(draft)&&diff.blocks.every(x=>x.action==='preserve')&&same(diff.sections,draft.sections)
-           if(atual&&praticaOk(live)&&media){row.situacao='confirmada';continue}
-           const qa=structuredClone(doc)
-           const chave=k=>k.startsWith('video-')?'qa-'+k:k
-           for(const b of qa.blocks.filter(b=>b.plannedVideo)){
-             b.key=chave(b.key)
-             b.plannedVideo='Homologação • '+b.plannedVideo
-           }
-           for(const s of qa.sections){
-             s.blockKeys=s.blockKeys.map(chave)
-             if(s.completion)s.completion.blockIds=s.completion.blockIds.map(chave)
-           }
-           const check=await preview(qa)
-           const midias=videos.map(v=>new URL(v.content.src).pathname.split('/').at(-1))
-           const preserva=videos.every(b=>check.blocks.some(x=>x.action==='create'&&x.id===b.id))&&midias.every(id=>/^\d+$/.test(id))
-           const unchanged=live.blocks.filter(b=>b.content.kind!=='video').every(b=>draft.blocks.some(x=>x.id===b.id&&same(x.content,b.content))||from.some(x=>same(x.content,b.content)))&&live.blocks.filter(b=>b.content.kind==='dialogue').length===2
-           row.preparado=preserva&&intact&&media&&unchanged&&((validOld&&allowed&&agree)||atual)
-           if(!aplicar)continue
-           if(!row.preparado){row.situacao='bloqueada';break}
-           let etapa='importação',changed=false
-           let ed=before
-           const current=()=>call(path+'/draft')
-           async function importar(document,pre){
-             if(pre.fingerprint!==ed.revision||pre.removedExamples.length||pre.removedSections.length)throw Error('prévia')
-             const saved=await call(path+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:ed.revision,operationId:crypto.randomUUID()})
-             ed=saved
-           }
-           try{
-             if(!atual)await importar(doc,diff)
-             const autoria=await current();etapa='rascunho'
-             if(ed.revision!==autoria.revision||!same(draft.attachments,autoria.document.attachments)||!same(draft.plannedVideos,autoria.document.plannedVideos)||!same(diff.sections,autoria.document.sections)||!draft.blocks.filter(x=>x.content.kind!=='dialogue').every(b=>autoria.document.blocks.some(x=>same(x,b)))||!praticaOk(autoria.document))throw Error('releitura')
-             etapa='mídia de homologação'
-             const tmp=await preview(qa)
-             const compat=(pre,from,to)=>pre.blocks.filter(x=>x.action==='create').length===2&&pre.blocks.filter(x=>x.action==='remove').length===2&&pre.blocks.every(x=>x.action==='preserve'||(x.action==='remove'&&from.some(b=>b.id===x.id))||(x.action==='create'&&to.some(b=>b.id===x.id)))
-             if(!compat(tmp,orig,videos))throw Error('mídia')
-             const rota=path+'/draft'
-             try{
-               await importar(qa,tmp)
-               changed=true
-               etapa='vídeos';const teste=await current()
-               if(teste.revision!==ed.revision||!praticaOk(teste.document)||!same(teste.document.attachments,draft.attachments))throw Error('integridade')
-               const plans=teste.document.plannedVideos
-               if(plans.length!==2||!plans.every((plan,i)=>plan.blockId===videos[i].id&&plan.videoId===null))throw Error('ordem')
-               async function patch(change){
-                 ed=await call(rota,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})
-               }
-               for(const b of videos)await patch({type:'block',block:{id:b.id,content:b.content}})
-               await patch({type:'planned-videos',plannedVideos:plans.map((v,i)=>({...v,videoId:midias[i]}))})
-               const ok=doc=>praticaOk(doc)&&videos.every(v=>doc.blocks.some(b=>b.id===v.id&&same(b.content,v.content)))&&same(live.attachments,doc.attachments)&&same(tmp.sections,doc.sections)&&live.blocks.filter(x=>x.content.kind==='materials').every(b=>doc.blocks.some(x=>same(b,x)))
-               etapa='validação'
-               const candidato=await current()
-               if(candidato.revision!==ed.revision||!ok(candidato.document))throw Error('candidato')
-               const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[...new Set(midias)]})
-               const issues=await call(rota+'/validate','POST',cmd())
-               if(issues.length){row.pendencias=issues.length;throw Error('incompleta')}
-               etapa='publicação de staging'
-               ed=await call(rota+'/publish','POST',cmd())
-               etapa='releitura'
-               if(!ok((await call(rota+'/published')).document))throw Error('publicado')
-               row.situacao='publicada';row.momentos=pratica.activity.momentos.length;row.videos=videos.length
-             }finally{
-               if(changed){
-                 row.restaurada=false
-                 const voltar=await preview(doc)
-                 if(!compat(voltar,videos,orig)||!same(voltar.sections,autoria.document.sections))throw Error('retorno')
-                 await importar(doc,voltar)
-                 const final=await current()
-                 if(final.revision!==ed.revision||!same(final.document,autoria.document))throw Error('autoria')
-                 row.restaurada=true
-               }
-             }
-           }catch(error){
-             row.falhou=etapa
-             row.motivo=/^[a-zãçíéó ]{1,40}$/.test(error.message)?error.message:'API'
-             break
-           }
-           }
-           return summary
-          }
-          const docs=Array.from({length:13},(_,i)=>{
-           const file=dir+'construtor/educacao-financeira/nativo/aula-'+(i+1)+'.manifesto.json'
-           return {doc:read(file),old:read('anterior/'+file)}
-          })
-          const result=request(source,async(p,payload)=>run({...p,payload}),docs)
-          console.log('CONSTRUTOR '+JSON.stringify(result))
-          const {appendFileSync}=await import('node:fs')
-          appendFileSync(process.env.GITHUB_STEP_SUMMARY,JSON.stringify(result))
-          for(const row of result)console.log('::notice title=Construtor::'+JSON.stringify(row))
-          if(result.length!==13||result.some(r=>r.falhou||r.situacao==='bloqueada'||(!r.preparado&&r.situacao!=='confirmada')))process.exitCode=1
+          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
+          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
+          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
+          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
+          console.log('Autodeploy conferido',check.checked)
           NODE
+          }
+          conferir_staging
+          node scripts/ci/kids-journey-rollout.mjs preflight "$SOURCE"
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
+          conferir_staging
+          declare -A SVC_ID=(
+            [admin]=e00eca0b-5323-4424-9b58-fdb073cfce82
+            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
+          )
+          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
+
+          declare -A DEP=()
+          disparar() {
+            local s="$1"
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
+              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
+            RESP=$(gql "$BODY")
+            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
+            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
+            DEP[$s]="$ID"
+            echo "  $s → deployment $ID"
+          }
+
+          # Uma consulta readonly por round para toda a onda, com backoff da API.
+          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
+          esperar() {
+            local entries='[]' s
+            for s in "$@"; do
+              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
+                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
+            done
+            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
+          }
+
+          for s in community-kids admin; do
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" '{query:"query($s:String!,$e:String!){serviceInstance(serviceId:$s,environmentId:$e){activeDeployments{id status meta}}}",variables:{s:$sid,e:$eid}}')
+            RESP=$(gql "$BODY")
+            test "$(jq -r '.data.serviceInstance.activeDeployments|length' <<< "$RESP")" = 1
+            test "$(jq -r '.data.serviceInstance.activeDeployments[0].status' <<< "$RESP")" = SUCCESS
+            LIVE=$(jq -r '.data.serviceInstance.activeDeployments[0].meta.commitHash' <<< "$RESP")
+            [[ "$LIVE" =~ ^[a-f0-9]{40}$ ]]
+            git merge-base --is-ancestor "$LIVE" "$SOURCE"
+            test "$LIVE" != "$SOURCE"
+          done
+          for sid in 8c57d71d-3a8e-48f1-9627-63f1528b9a48 aa282801-ffba-477c-af6d-394b2f4f9af9; do
+            BODY=$(jq -nc --arg sid "$sid" --arg eid "$STAGING_ENV_ID" '{query:"query($s:String!,$e:String!){serviceInstance(serviceId:$s,environmentId:$e){activeDeployments{id status meta}}}",variables:{s:$sid,e:$eid}}')
+            RESP=$(gql "$BODY")
+            test "$(jq -r '.data.serviceInstance.activeDeployments|length' <<< "$RESP")" = 1
+            test "$(jq -r '.data.serviceInstance.activeDeployments[0].status' <<< "$RESP")" = SUCCESS
+            test "$(jq -r '.data.serviceInstance.activeDeployments[0].meta.commitHash' <<< "$RESP")" = "$SOURCE"
+          done
+          disparar community-kids
+          disparar admin
+          esperar community-kids admin
