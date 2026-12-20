@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'eb48a2fdae8d30cd8edb4f417004391366abe633'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'fca79ce74c5994cb99856b7757fa67dad6e0eace'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -84,7 +84,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=false
+           const aplicar=true
            const slug='educacao-financeira-faisca'
            const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
            const same=(a,b)=>clean(a)===clean(b)
@@ -147,7 +147,7 @@ jobs:
            }
            try{
              if(!atual)await importar(doc,diff)
-             const autoria=await current()
+             const autoria=await current();etapa='rascunho'
              if(ed.revision!==autoria.revision||!same(draft.attachments,autoria.document.attachments)||!same(draft.plannedVideos,autoria.document.plannedVideos)||!same(diff.sections,autoria.document.sections)||!draft.blocks.filter(x=>x.content.kind!=='dialogue').every(b=>autoria.document.blocks.some(x=>same(x,b)))||!praticaOk(autoria.document))throw Error('releitura')
              etapa='mídia de homologação'
              const tmp=await preview(qa)
@@ -157,14 +157,14 @@ jobs:
              try{
                await importar(qa,tmp)
                changed=true
-               const teste=await current()
+               etapa='vídeos';const teste=await current()
                if(teste.revision!==ed.revision||!praticaOk(teste.document)||!same(teste.document.attachments,draft.attachments))throw Error('integridade')
                const plans=teste.document.plannedVideos
                if(plans.length!==2||!plans.every((plan,i)=>plan.blockId===videos[i].id&&plan.videoId===null))throw Error('ordem')
                async function patch(change){
                  ed=await call(rota,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})
                }
-               for(const b of videos)await patch({type:'block',block:b})
+               for(const b of videos)await patch({type:'block',block:{id:b.id,content:b.content}})
                await patch({type:'planned-videos',plannedVideos:plans.map((v,i)=>({...v,videoId:midias[i]}))})
                const ok=doc=>praticaOk(doc)&&videos.every(v=>doc.blocks.some(b=>b.id===v.id&&same(b.content,v.content)))&&same(live.attachments,doc.attachments)&&same(tmp.sections,doc.sections)&&live.blocks.filter(x=>x.content.kind==='materials').every(b=>doc.blocks.some(x=>same(b,x)))
                etapa='validação'
@@ -177,7 +177,7 @@ jobs:
                ed=await call(rota+'/publish','POST',cmd())
                etapa='releitura'
                if(!ok((await call(rota+'/published')).document))throw Error('publicado')
-               row.situacao='publicada'
+               row.situacao='publicada';row.momentos=pratica.activity.momentos.length;row.videos=videos.length
              }finally{
                if(changed){
                  row.restaurada=false
