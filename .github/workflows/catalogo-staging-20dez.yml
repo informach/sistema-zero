@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3e2c9f47567e5fa6bf7cfd145cf55fe3b0bd8256'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6ac7e76a33767fe668f4ceecb8d37e52bdc6ada3'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: fe2ac59d3e8e33d4bd2287659a026866a317bf23
+          ref: d71ffc54b6c8a6b1878783b64b4737ce71e9e918
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: nomes593
+      - name: links592
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -54,8 +54,9 @@ jobs:
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','fe2ac59d3e8e33d4bd2287659a026866a317bf23'],{encoding:'utf8'}).trim().toLowerCase()
+          const mail=execFileSync('git',['show','-s','--format=%ae','d71ffc54b6c8a6b1878783b64b4737ce71e9e918'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          const comp=['faisca','explorador','construtor','inventor','arquiteto','visionario','realizador'].map(b=>{const slug='computacao-'+b+(b==='faisca'?'-desafio-final':'-simulado-final');return {slug,files:[dir+b+'/computacao/avaliacoes/'+slug+'.json']}}).map(({slug,files})=>{const m=read(files[0]);if(m.library.slug!==slug||m.contentVersion!==1||m.activities[0].key!==slug)throw Error('escopo');return m})
           async function verified(email){
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
@@ -84,30 +85,39 @@ jobs:
             after='&after='+encodeURIComponent(JSON.stringify(res.nextCursor))
            }
            const result=[]
-           for(const [slug,previous,title] of p.items){
-           let phase='conferir'
+           for(const ageBand of ['faisca','explorador']){
+           let phase='matriz'
            try{
-           const id=libs.get(slug)
-           if(!id)throw Error('ausente')
-           const path='/activity-libraries/'+id
-           const l=await call(path)
-           if(l.id!==id||l.slug!==slug||l.state!=='published'||l.publishedActivityCount!==1||![previous,title].includes(l.title))throw Error('divergente')
-           phase='titulo'
-           if(l.title!==title)await call(path,'PATCH',{libraryId:id,requestId:crypto.randomUUID(),expectedVersion:l.version,title,description:l.description,curriculumFramework:l.curriculumFramework})
-           phase='releitura'
-           const fresh=await call(path)
-           if(fresh.title!==title||fresh.slug!==slug||fresh.description!==l.description||fresh.curriculumFramework!==l.curriculumFramework||fresh.state!==l.state||fresh.publishedActivityCount!==1)throw Error('releitura')
-           result.push({slug,state:fresh.state,updated:l.title!==title})
-           }catch(e){result.push({slug,phase,error:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,100)})}
+           const areaSlug='computacao',audience='kids'
+           const name='Computação · '+(ageBand==='faisca'?'Faísca':'Explorador')
+           const prefix='computacao-'+ageBand+'-'
+           const expected=(ageBand==='faisca'?['basico','intermediario','avancado']:['basico','intermediario']).map(level=>libs.get(prefix+level))
+           const slug=prefix+(ageBand==='faisca'?'desafio':'simulado')+'-final'
+           const target=libs.get(slug)
+           if(!target||expected.some(id=>!id))throw Error('biblioteca ausente')
+           const l=await call('/activity-libraries/'+target)
+           if(l.state!=='published'||l.slug!==slug||l.publishedActivityCount!==1)throw Error('biblioteca')
+           const matrix=await call('/band-tracks')
+           const found=matrix.tracks.filter(t=>!t.archived&&t.audience===audience&&t.ageBand===ageBand&&t.areaSlug===areaSlug)
+           if(found.length!==1)throw Error('matriz')
+           const track=await call('/band-tracks/'+found[0].id)
+           if(track.status!=='published'||track.name!==name||track.ageBand!==ageBand||track.areaSlug!==areaSlug||track.archived)throw Error('identidade')
+           const prev=track.items
+           const all=[...expected,target]
+           if(!(ageBand==='explorador'?[1,2,3]:[3,4]).includes(prev.length)||!prev.every((x,i)=>x.id===all[i]&&x.kind==='library'&&!x.challenge&&x.state==='live'&&!x.unitId))throw Error('itens distintos')
+           phase='publicar'
+           if(prev.length<all.length){
+           const items=all.map(id=>({kind:'library',id,challenge:false,unit:null}))
+           await call('/band-tracks/'+track.id,'PATCH',{version:track.version,status:'published',items})
+           }
+           phase='conferir'
+           const live=await call('/band-tracks/'+track.id)
+           if(live.status!=='published'||live.items.length!==all.length||!live.items.every((x,i)=>x.id===all[i]&&x.kind==='library'&&!x.challenge&&x.state==='live'&&!x.unitId))throw Error('releitura')
+           result.push({name,total:live.items.length,added:live.items.length-prev.length,state:live.status})
+           }catch(e){result.push({ageBand,phase,error:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,120)})}
            }
            return result
           }
-          const items=[["educacao-financeira-arquiteto-avaliacao", "Educação financeira • arquiteto • revisão final", "Educação financeira • Arquiteto • Revisão final"], ["educacao-financeira-construtor-avaliacao", "Educação financeira • construtor • revisão final", "Educação financeira • Construtor • Revisão final"], ["educacao-financeira-explorador-avaliacao", "Educação financeira • explorador • revisão final", "Educação financeira • Explorador • Revisão final"], ["educacao-financeira-faisca-desafio", "Educação financeira • faisca • pequenas escolhas", "Educação financeira • Faísca • Pequenas escolhas"], ["educacao-financeira-inventor-avaliacao", "Educação financeira • inventor • revisão final", "Educação financeira • Inventor • Revisão final"], ["educacao-financeira-realizador-avaliacao", "Educação financeira • realizador • revisão final", "Educação financeira • Realizador • Revisão final"], ["educacao-financeira-visionario-avaliacao", "Educação financeira • visionario • revisão final", "Educação financeira • Visionário • Revisão final"]]
-          for(const [slug,prev,title] of items){
-           const library=read(dir+'educacao-financeira/_producao/catalogo-nativo.json').libraries.find(l=>l.slug===slug)
-           const m=read(library.files[0])
-           if(m.library.slug!==slug||m.library.title!==title||m.activities.length!==1||m.activities[0].key!==slug||prev===title)throw Error('fonte')
-          }
-          const results=request(trackSource,async(p,items)=>run({...p,items}),items)
-          for(const row of results){console.log('CATALOGO nomes '+JSON.stringify(row));if(!row.state)process.exitCode=1}
+          const results=request(trackSource,async p=>run(p),null)
+          for(const row of results){console.log('CATALOGO trilhas '+JSON.stringify(row));if(!row.state)process.exitCode=1}
           NODE
