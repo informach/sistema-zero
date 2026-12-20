@@ -1,0 +1,1467 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-explorador-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-explorador-basico",
+    "title": "Computação • Explorador • Básico",
+    "description": "Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-carteiro",
+      "contentVersion": 1,
+      "content": {
+        "title": "O carteiro da praça",
+        "description": "Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Testar uma seta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Combinar três movimentos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Rever o caminho após a pintura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Veja a seta na rua. Toque na mesma seta e depois em Testar.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Acompanhe a carta a cada seta. Vale mais de um caminho até o sino. Peça que a criança mostre o que mudou com a pintura.",
+          "Consegue mostrar outro caminho até o sino?"
+        ],
+        "professionalGuidance": [
+          "Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.",
+          "Acompanhe a carta a cada seta. Vale mais de um caminho até o sino. Peça que a criança mostre o que mudou com a pintura.",
+          "Consegue mostrar outro caminho até o sino?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Testar uma seta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual seta leva a carta até o sino? Veja a seta na rua. Toque na mesma seta e depois em Testar.",
+                    "hints": [
+                      "Cada seta move a carta um quadrinho. Veja para onde a seta azul aponta."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 2,
+                        "minY": 0,
+                        "maxY": 2
+                      },
+                      "start": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "target": {
+                        "x": 2,
+                        "y": 1
+                      },
+                      "obstacles": [],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 1
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "A carta andou um quadrinho para a direita e chegou ao sino."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Combinar três movimentos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas casas da mesma cor! Monte um caminho de três setas até a casa com sino.",
+                    "hints": [
+                      "Conte os quadrinhos até o sino. Você pode começar subindo ou indo para a direita."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 2,
+                        "minY": 0,
+                        "maxY": 2
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 2,
+                        "y": 1
+                      },
+                      "obstacles": [],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 3
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "A carta chegou! Será que outra ordem de setas também funciona?"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rever o caminho após a pintura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As casas mudaram de cor! Toque na casa com sino. Depois teste seu caminho de novo.",
+                    "hints": ["O sino ficou no mesmo lugar. O que precisa mudar nas setas?"],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 2,
+                        "minY": 0,
+                        "maxY": 2
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 2,
+                        "y": 1
+                      },
+                      "obstacles": [],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 3
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "A cor mudou, mas o sino continua na mesma posição."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Acompanhe a carta a cada seta. Vale mais de um caminho até o sino. Peça que a criança mostre o que mudou com a pintura.",
+              "objective": "Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-mapa",
+      "contentVersion": 1,
+      "content": {
+        "title": "O mapa sem enfeites",
+        "description": "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Retirar as flores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Preservar só o sino.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Comparar os dois mapas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Desligue as flores. Compare seu mapa com a rua.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+          "Se a pintura mudar de novo, qual pista fica?"
+        ],
+        "professionalGuidance": [
+          "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
+          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+          "Se a pintura mudar de novo, qual pista fica?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Retirar as flores",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mapa 1 · Tire as flores Desligue as flores. Compare seu mapa com a rua.",
+                    "hints": ["Deixe os telhados coloridos e o sino. Tire o enfeite do jardim."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "layers-011",
+                          "label": "Cores e flores"
+                        },
+                        {
+                          "id": "layers-111",
+                          "label": "Sino, cores e flores"
+                        },
+                        {
+                          "id": "layers-100",
+                          "label": "Só o sino"
+                        },
+                        {
+                          "id": "layers-010",
+                          "label": "Só as cores"
+                        },
+                        {
+                          "id": "layers-110",
+                          "label": "Sino e cores"
+                        },
+                        {
+                          "id": "layers-101",
+                          "label": "Sino e flores"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "layers-110",
+                      "feedbackByChoiceId": {
+                        "layers-011": "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim.",
+                        "layers-111": "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim.",
+                        "layers-100": "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim.",
+                        "layers-010": "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim.",
+                        "layers-101": "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim."
+                      },
+                      "explanation": "Mesmo sem as flores, ainda dá para achar a casa pelo sino."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Preservar só o sino",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mapa 2 · Só o essencial Tire o que sobrou de enfeite. Guarde a pista da entrega.",
+                    "hints": ["Imagine a rua sem pintura. O que ainda identifica uma casa só?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "layers-011",
+                          "label": "Cores e flores"
+                        },
+                        {
+                          "id": "layers-111",
+                          "label": "Sino, cores e flores"
+                        },
+                        {
+                          "id": "layers-100",
+                          "label": "Só o sino"
+                        },
+                        {
+                          "id": "layers-010",
+                          "label": "Só as cores"
+                        },
+                        {
+                          "id": "layers-110",
+                          "label": "Sino e cores"
+                        },
+                        {
+                          "id": "layers-101",
+                          "label": "Sino e flores"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "layers-100",
+                      "feedbackByChoiceId": {
+                        "layers-011": "Imagine a rua sem pintura. O que ainda identifica uma casa só?",
+                        "layers-111": "Imagine a rua sem pintura. O que ainda identifica uma casa só?",
+                        "layers-010": "Imagine a rua sem pintura. O que ainda identifica uma casa só?",
+                        "layers-110": "Imagine a rua sem pintura. O que ainda identifica uma casa só?",
+                        "layers-101": "Imagine a rua sem pintura. O que ainda identifica uma casa só?"
+                      },
+                      "explanation": "Seu segundo mapa só precisa do sino para mostrar a casa certa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Comparar os dois mapas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino está na casa da direita em ambos os mapas. Onde entregar a carta?",
+                    "hints": ["Procure o mesmo símbolo nos dois mapas, mesmo sem a cor."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "houses-0-0",
+                          "label": "Esquerda nos dois mapas"
+                        },
+                        {
+                          "id": "houses-2-2",
+                          "label": "Direita nos dois mapas"
+                        },
+                        {
+                          "id": "houses-1-1",
+                          "label": "Centro nos dois mapas"
+                        },
+                        {
+                          "id": "houses-0-2",
+                          "label": "Esquerda no primeiro e direita no segundo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "houses-2-2",
+                      "feedbackByChoiceId": {
+                        "houses-0-0": "Procure o mesmo símbolo nos dois mapas, mesmo sem a cor.",
+                        "houses-1-1": "Procure o mesmo símbolo nos dois mapas, mesmo sem a cor.",
+                        "houses-0-2": "Procure o mesmo símbolo nos dois mapas, mesmo sem a cor."
+                      },
+                      "explanation": "Nos dois mapas o sino mostra a mesma casa. A cor era uma pista extra."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-padroes-classificacao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+              "objective": "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-oficina",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas máquinas na oficina",
+        "description": "Montar, executar e corrigir uma sequência com os comandos de cada máquina.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar, executar e corrigir uma sequência com os comandos de cada máquina.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Preparar a impressora.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Frear na bandeira.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Corrigir a ordem trocada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte o plano para imprimir. A impressora está sem papel.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare os comandos aceitos pela impressora e pelo carrinho. Peça à criança que troque uma instrução inadequada e simule a nova sequência.",
+          "Qual comando o carrinho entende e a impressora não?"
+        ],
+        "professionalGuidance": [
+          "Montar, executar e corrigir uma sequência com os comandos de cada máquina.",
+          "Compare os comandos aceitos pela impressora e pelo carrinho. Peça à criança que troque uma instrução inadequada e simule a nova sequência.",
+          "Qual comando o carrinho entende e a impressora não?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Preparar a impressora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Imprima uma estrela Monte o plano para imprimir. A impressora está sem papel.",
+                    "hints": [
+                      "O comando de andar é do carrinho. Para imprimir, a folha precisa estar no lugar."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "print",
+                          "label": "Imprimir"
+                        },
+                        {
+                          "id": "paper",
+                          "label": "Pôr papel"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["paper", "print"],
+                      "explanation": "A folha entrou primeiro. Agora a estrela está no papel!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Frear na bandeira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há dois espaços até a bandeira. Como chegar e parar nela?",
+                    "hints": ["Cada toque em Andar avança um espaço. O freio vem no final."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "stop",
+                          "label": "Frear"
+                        },
+                        {
+                          "id": "go-0",
+                          "label": "Avançar o primeiro espaço"
+                        },
+                        {
+                          "id": "go-1",
+                          "label": "Avançar o segundo espaço"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["go-0", "go-1", "stop"],
+                      "explanation": "O carrinho andou duas vezes e freou na bandeira."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Corrigir a ordem trocada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Troque a ordem de andar por um comando da impressora. Como imprimir uma estrela?",
+                    "hints": ["Uma impressora não tem rodas. Qual comando põe a folha no lugar?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "print",
+                          "label": "Imprimir"
+                        },
+                        {
+                          "id": "paper",
+                          "label": "Pôr papel"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["paper", "print"],
+                      "explanation": "Andar é do carrinho. Com o comando certo, a impressora funcionou!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Compare os comandos aceitos pela impressora e pelo carrinho. Peça à criança que troque uma instrução inadequada e simule a nova sequência.",
+              "objective": "Montar, executar e corrigir uma sequência com os comandos de cada máquina.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-computador",
+      "contentVersion": 1,
+      "content": {
+        "title": "O que dá para tocar?",
+        "description": "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escrever com o teclado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Carimbar no programa de desenho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Trocar a tela e recuperar a figura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Toque na peça que serve para escrever. Onde aparece o texto?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+          "Qual peça você trocou? O que continuou igual?"
+        ],
+        "professionalGuidance": [
+          "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
+          "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+          "Qual peça você trocou? O que continuou igual?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escrever com o teclado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Escreva na tela Toque na peça que serve para escrever. Onde aparece o texto?",
+                    "hints": ["Procure as letras no teclado, embaixo da tela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "screen",
+                          "label": "Tela"
+                        },
+                        {
+                          "id": "keyboard",
+                          "label": "Teclado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "keyboard",
+                      "feedbackByChoiceId": {
+                        "screen": "Procure as letras no teclado, embaixo da tela."
+                      },
+                      "explanation": "Você usou o teclado para escrever. A tela mostrou a palavra."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Carimbar no programa de desenho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No programa de desenho, coloque a figura escolhida primeiro, depois as outras duas e carimbe a primeira.",
+                    "hints": ["O programa de desenho tem um pincel. Procure o ícone na tela."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "stamp",
+                          "label": "Carimbar a primeira figura"
+                        },
+                        {
+                          "id": "house",
+                          "label": "Casa"
+                        },
+                        {
+                          "id": "bird",
+                          "label": "Pássaro"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Estrela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["house", "stamp"], ["bird", "stamp"], ["star", "stamp"]],
+                      "explanation": "Seu desenho ficou salvo! Você mudou de programa e usou as mesmas peças."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Trocar a tela e recuperar a figura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tela quebrou! O desenho está salvo. O que trocar para vê-lo de novo?",
+                    "hints": ["O programa ainda funciona. As rachaduras estão em qual peça?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "app",
+                          "label": "Reabrir o programa"
+                        },
+                        {
+                          "id": "keyboard",
+                          "label": "Trocar o teclado"
+                        },
+                        {
+                          "id": "screen",
+                          "label": "Trocar a tela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "screen",
+                      "feedbackByChoiceId": {
+                        "app": "O programa ainda funciona. As rachaduras estão em qual peça?",
+                        "keyboard": "O programa ainda funciona. As rachaduras estão em qual peça?"
+                      },
+                      "explanation": "Você trocou a tela. O programa e seu desenho continuam lá!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+              "objective": "Distinguir um programa de uma peça ao criar e recuperar um desenho.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-escola",
+      "contentVersion": 1,
+      "content": {
+        "title": "A escola e a praça",
+        "description": "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Fotografar as flores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Gravar o canto do pássaro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Combinar imagem e som.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Como guardar todas as cores das flores no tablet?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+          "Como você guardaria o som da chuva?"
+        ],
+        "professionalGuidance": [
+          "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
+          "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+          "Como você guardaria o som da chuva?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Fotografar as flores",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As flores da escola Como guardar todas as cores das flores no tablet?",
+                    "hints": ["Qual ferramenta guarda uma imagem com todas as cores?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "camera",
+                          "label": "Tirar uma foto"
+                        },
+                        {
+                          "id": "mic",
+                          "label": "Gravar o som"
+                        },
+                        {
+                          "id": "pen",
+                          "label": "Fazer uma anotação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "camera",
+                      "feedbackByChoiceId": {
+                        "mic": "Qual ferramenta guarda uma imagem com todas as cores?",
+                        "pen": "Qual ferramenta guarda uma imagem com todas as cores?"
+                      },
+                      "explanation": "A câmera fez uma foto. A turma vai poder comparar as cores."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Gravar o canto do pássaro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O canto da praça Use o mesmo tablet para guardar o canto do passarinho.",
+                    "hints": ["Uma foto mostra o bico. Qual ferramenta guarda o som?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "camera",
+                          "label": "Tirar uma foto"
+                        },
+                        {
+                          "id": "mic",
+                          "label": "Gravar o som"
+                        },
+                        {
+                          "id": "pen",
+                          "label": "Fazer uma anotação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "mic",
+                      "feedbackByChoiceId": {
+                        "camera": "Uma foto mostra o bico. Qual ferramenta guarda o som?",
+                        "pen": "Uma foto mostra o bico. Qual ferramenta guarda o som?"
+                      },
+                      "explanation": "O microfone gravou o canto. Você usou o mesmo tablet para guardar um som."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Combinar imagem e som",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um recado para a turma Guarde as cores e o canto do pássaro. Escolha dois registros.",
+                    "hints": [
+                      "Pense na foto das flores e no som da praça. De quais registros você precisa agora?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "camera-pen",
+                          "label": "Foto e anotação"
+                        },
+                        {
+                          "id": "camera-mic",
+                          "label": "Foto e gravação"
+                        },
+                        {
+                          "id": "mic-pen",
+                          "label": "Gravação e anotação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "camera-mic",
+                      "feedbackByChoiceId": {
+                        "camera-pen": "Pense na foto das flores e no som da praça. De quais registros você precisa agora?",
+                        "mic-pen": "Pense na foto das flores e no som da praça. De quais registros você precisa agora?"
+                      },
+                      "explanation": "A foto mostra as cores e a gravação traz o canto. Um tablet fez as duas coisas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+              "objective": "Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-basico-numero",
+      "contentVersion": 1,
+      "content": {
+        "title": "O número sem legenda",
+        "description": "Relacionar um número à origem e à unidade para distinguir idade de temperatura.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Relacionar um número à origem e à unidade para distinguir idade de temperatura.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Completar a idade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ler a temperatura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Comparar duas informações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um número isolado admite várias interpretações. Convide a criança a relacionar número, fonte e unidade para construir informações diferentes.",
+          "O que mais o número doze poderia contar?"
+        ],
+        "professionalGuidance": [
+          "Relacionar um número à origem e à unidade para distinguir idade de temperatura.",
+          "Um número isolado admite várias interpretações. Convide a criança a relacionar número, fonte e unidade para construir informações diferentes.",
+          "O que mais o número doze poderia contar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a vila",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Completar a idade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos anos? A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+                    "hints": ["O que a gente conta a cada aniversário?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "years",
+                          "label": "8 anos"
+                        },
+                        {
+                          "id": "degrees",
+                          "label": "8 °C"
+                        },
+                        {
+                          "id": "items",
+                          "label": "8 livros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "years",
+                      "feedbackByChoiceId": {
+                        "degrees": "O que a gente conta a cada aniversário?",
+                        "items": "O que a gente conta a cada aniversário?"
+                      },
+                      "explanation": "Oito anos é uma idade. Foi a legenda que explicou o número."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Ler a temperatura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Outro oito! O mesmo número veio do termômetro. Complete a temperatura.",
+                    "hints": ["No termômetro, o pequeno círculo acompanha a letra C."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "years",
+                          "label": "8 anos"
+                        },
+                        {
+                          "id": "degrees",
+                          "label": "8 °C"
+                        },
+                        {
+                          "id": "items",
+                          "label": "8 livros"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "degrees",
+                      "feedbackByChoiceId": {
+                        "years": "No termômetro, o pequeno círculo acompanha a letra C.",
+                        "items": "No termômetro, o pequeno círculo acompanha a letra C."
+                      },
+                      "explanation": "Oito graus Celsius é uma temperatura. O número é igual, mas a informação mudou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Comparar duas informações",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O primeiro 12 veio do termômetro e o segundo, do aniversário. Quais são as legendas?",
+                    "hints": ["Olhe a origem do número. Um veio da festa, o outro do termômetro."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "years-degrees",
+                          "label": "12 anos e 12 °C"
+                        },
+                        {
+                          "id": "degrees-degrees",
+                          "label": "12 °C e 12 °C"
+                        },
+                        {
+                          "id": "degrees-years",
+                          "label": "12 °C e 12 anos"
+                        },
+                        {
+                          "id": "years-years",
+                          "label": "12 anos e 12 anos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "degrees-years",
+                      "feedbackByChoiceId": {
+                        "years-degrees": "Olhe a origem do número. Um veio da festa, o outro do termômetro.",
+                        "degrees-degrees": "Olhe a origem do número. Um veio da festa, o outro do termômetro.",
+                        "years-years": "Olhe a origem do número. Um veio da festa, o outro do termômetro."
+                      },
+                      "explanation": "Doze anos e doze graus Celsius dizem coisas diferentes, mesmo com o mesmo número."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Um número isolado admite várias interpretações. Convide a criança a relacionar número, fonte e unidade para construir informações diferentes.",
+              "objective": "Relacionar um número à origem e à unidade para distinguir idade de temperatura.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

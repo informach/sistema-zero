@@ -23,11 +23,11 @@ import {
   avancado,
   convites,
   intermediario,
-  nivelDasIlhas,
+  mapaDeComputacao,
   ordemDosJogos,
   titulos,
-} from '../src/components/kids/faisca/computacao/catalogo'
-import { conectar, resposta } from '../src/components/kids/faisca/computacao/tentativas'
+} from '../src/components/kids/computacao/catalogo'
+import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 
 const read = (file: string) =>
@@ -204,8 +204,8 @@ const catalogue = middle.map((game, i) => ({
   variants: game.variants.map(({ id, title }) => ({ id, title })).reverse(),
 }))
 test('distingue as ilhas por nível e exige os dois convites na última parada', () => {
-  expect(nivelDasIlhas(items)).toBe('basico')
-  expect(nivelDasIlhas(catalogue)).toBe('intermediario')
+  expect(mapaDeComputacao(items)).toBe('basico')
+  expect(mapaDeComputacao(catalogue)).toBe('intermediario')
   expect(ordemDosJogos([...catalogue].reverse())).toEqual(catalogue)
   expect(ordemDosJogos([...catalogue.slice(0, 5), items[5]!])).toBeNull()
   expect(
@@ -461,7 +461,7 @@ const islands = advanced.map((a, i) => ({
 }))
 test('as seis paradas do avançado seguem o mapa e o recorte BNCC', () => {
   const map = JSON.parse(read('mapa-avancado.json'))
-  expect(nivelDasIlhas(islands)).toBe('avancado')
+  expect(mapaDeComputacao(islands)).toBe('avancado')
   expect(ordemDosJogos([...islands].reverse())).toEqual(islands)
   expect(ordemDosJogos([...islands.slice(0, 5), catalogue[5]!])).toBeNull()
   expect(map.biblioteca).toBe('computacao-faisca-avancado')

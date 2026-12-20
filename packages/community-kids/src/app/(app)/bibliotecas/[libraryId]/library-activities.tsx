@@ -13,6 +13,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
+import { MapaComputacao } from '@/components/kids/computacao/mapa'
 import { FinanceMap } from '@/components/kids/construtor/financeira'
 import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
 import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
@@ -22,8 +24,6 @@ import {
 } from '@/components/kids/construtor/matematica/tentativas'
 import { VilaMap } from '@/components/kids/explorador/vila'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
-import { ordemDosJogos } from '@/components/kids/faisca/computacao/catalogo'
-import { ComputacaoFaisca } from '@/components/kids/faisca/computacao/mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -77,9 +77,9 @@ export function LibraryActivities({
     activityKey,
   )
   const items = catalog.page?.items
-  // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
+  // Os mapas especializados só abrem quando o catálogo completo corresponde ao roteiro.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
-  const ilhas = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
+  const computacao = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
   const finance = items && financeLibrary(items)
@@ -87,10 +87,15 @@ export function LibraryActivities({
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
-  if (ilhas && !catalog.page?.hasMore)
+  if (computacao && !catalog.page?.hasMore)
     return (
       <>
-        <ComputacaoFaisca items={ilhas} library={libraryId} subject={subjectKey} voltar={voltar} />
+        <MapaComputacao
+          items={computacao}
+          library={libraryId}
+          subject={subjectKey}
+          voltar={voltar}
+        />
         {avaliacoes}
       </>
     )

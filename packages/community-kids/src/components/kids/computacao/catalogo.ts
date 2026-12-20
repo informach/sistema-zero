@@ -27,11 +27,19 @@ export const avancado = [
   'Aviso à turma',
   'Meu nome fica comigo',
 ] as const
-const niveis = { basico: titulos, intermediario, avancado }
+export const vila = [
+  'O carteiro da praça',
+  'O mapa sem enfeites',
+  'Duas máquinas na oficina',
+  'O que dá para tocar?',
+  'A escola e a praça',
+  'O número sem legenda',
+] as const
+const niveis = { basico: titulos, intermediario, avancado, 'explorador-basico': vila }
 export type Nivel = keyof typeof niveis
 
-export function nivelDasIlhas(items: readonly { title: string }[]): Nivel | null {
-  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
+export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | null {
+  for (const nivel of Object.keys(niveis) as Nivel[]) {
     const titles = niveis[nivel]
     if (
       items.length === titles.length &&
@@ -43,13 +51,21 @@ export function nivelDasIlhas(items: readonly { title: string }[]): Nivel | null
 }
 
 export function ordemDosJogos(items: readonly Item[]) {
-  const nivel = nivelDasIlhas(items)
+  const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
+  const explorador = nivel === 'explorador-basico'
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
-    if (item?.ageBand !== 'faisca' || item.learningArea !== 'computacao') return null
-    const variants = title === intermediario[5] ? Object.values(convites) : ['Brincar nas ilhas']
+    if (
+      item?.ageBand !== (explorador ? 'explorador' : 'faisca') ||
+      item.learningArea !== 'computacao'
+    )
+      return null
+    const variants =
+      title === intermediario[5]
+        ? Object.values(convites)
+        : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
     if (
       item.variants.length !== variants.length ||
       !variants.every((name) => item.variants.some((v) => v.title === name)) ||

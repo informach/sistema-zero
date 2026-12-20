@@ -10,7 +10,7 @@ import {
   createActivityPlayerApi,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { avancado, type Convite, convites, type Item, intermediario } from './catalogo'
+import { avancado, type Convite, convites, type Item, intermediario, vila } from './catalogo'
 
 type View = ActivityPlayerView
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -28,6 +28,17 @@ export function resposta(
     interaction.config.choices.some((c) => c.id === answer)
   )
     return { kind: 'choice', choiceId: answer }
+  if (interaction.kind === 'grid_path' && Array.isArray(answer)) {
+    const { allowedCommands, maxCommands } = interaction.config
+    const commands = answer.map((cmd) => allowedCommands.find((x) => x === cmd))
+    if (
+      commands.length &&
+      commands.length <= maxCommands &&
+      commands.every((cmd) => cmd !== undefined)
+    )
+      return { kind: 'grid_path', commands }
+    throw Error('Caminho incompatível com a revisão.')
+  }
   if (interaction.kind === 'ordering' && Array.isArray(answer)) {
     const steps = interaction.config.steps
     if (answer.length === steps.length && steps.every((s) => answer.includes(s.id)))
@@ -90,7 +101,24 @@ export async function conectar(
     starts = new Map<number, string>()
   // O primeiro cartão de cada etapa confirmada identifica o sinal escolhido.
   const signs: { gesture?: 'clap' | 'hand'; drawing?: 'leaf' | 'star' } = {}
-  function recuperarSinais(view: View, item: Item) {
+  const memoria: { plan?: readonly string[]; stamp?: number } = {}
+  function recuperarEscolhas(view: View, item: Item) {
+    // Tanto a rota quanto o carimbo são criações da segunda rodada, reutilizadas na terceira.
+    if (item.title === vila[0] || item.title === vila[3]) {
+      const step = view.content.steps[1]
+      const saved = view.interactions?.find(
+        (i) => i.stepId === step?.id && i.result === 'passed',
+      )?.state
+      if (item.title === vila[0] && saved?.kind === 'grid_path') {
+        const arrows = { N: 'U', E: 'R', S: 'D', W: 'L' }
+        memoria.plan = saved.commands.map((c) => arrows[c])
+      }
+      if (item.title === vila[3] && saved?.kind === 'ordering') {
+        const index = ['house', 'bird', 'star'].findIndex((id) => id === saved.order[0])
+        if (index >= 0) memoria.stamp = index
+      }
+      return
+    }
     if (item.title !== avancado[3]) return
     function selecionado(index: number) {
       const stepId = view.content.steps[index]?.id
@@ -119,7 +147,7 @@ export async function conectar(
           const chosen = item.variants.find((v) => v.id === view.attempt.variantId)
           invite = chosen?.title === convites.cake ? 'cake' : 'ball'
         }
-        recuperarSinais(view, item)
+        recuperarEscolhas(view, item)
         opened.set(game, card.attemptId)
         return feitas(view)
       }
@@ -258,12 +286,13 @@ export async function conectar(
     )
       view = await api.complete(id, view.attempt.version)
     if (feitas(view) <= round) throw Error()
-    recuperarSinais(view, item)
+    recuperarEscolhas(view, item)
     stars[game] = feitas(view)
     return true
   }
   return {
     stars,
+    vila: memoria,
     signs,
     submit,
     get invite() {
