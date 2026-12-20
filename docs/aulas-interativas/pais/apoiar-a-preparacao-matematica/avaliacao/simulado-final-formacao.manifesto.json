@@ -51,7 +51,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Como você poderia organizar a lista para perceber quando um par já apareceu?"
+                "label": "Como você pode organizar a lista para perceber quando repetiu um par?"
               },
               {
                 "id": "opcao-2",
@@ -135,7 +135,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Pedir que marque a partida como ponto zero e conte os saltos até a data de chegada"
+                "label": "Marcar a partida como zero e contar os saltos até a chegada"
               },
               {
                 "id": "opcao-2",
@@ -171,7 +171,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Recuperar o desenho e perguntar se falta algum caminho antes de fechar a lista"
+                "label": "Retomar o desenho e perguntar se falta algum caminho"
               },
               {
                 "id": "opcao-4",
@@ -195,7 +195,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Reconhecer a frustração e combinar uma pausa ou ajuda num ponto que ele consiga mostrar"
+                "label": "Acolher a frustração e combinar uma pausa ou uma pista no ponto em que travou"
               },
               {
                 "id": "opcao-3",
@@ -227,7 +227,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Ignorar o tempo e estudar apenas o conteúdo daquela questão"
+                "label": "Reservar metade do tempo para resolver a primeira questão difícil antes de ler as outras, em qualquer prova"
               },
               {
                 "id": "opcao-4",
@@ -255,7 +255,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Verificar a escolha de unidade em dois casos novos e conferir separadamente a cópia do dado"
+                "label": "Conferir a unidade em dois novos problemas e rever como checar o número copiado"
               },
               {
                 "id": "opcao-4",
@@ -275,7 +275,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Usar novos números em um desenho e pedir que explique onde estão os grupos e as sobras"
+                "label": "Mudar os números e pedir que desenhe e explique os grupos e a sobra"
               },
               {
                 "id": "opcao-2",

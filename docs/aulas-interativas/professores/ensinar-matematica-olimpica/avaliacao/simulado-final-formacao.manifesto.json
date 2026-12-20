@@ -35,7 +35,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Pedir que compare frações de um mesmo inteiro, represente cada parte e justifique a ordem"
+                "label": "Pedir que desenhem frações do mesmo inteiro e justifiquem a ordem"
               },
               {
                 "id": "blank",
@@ -55,7 +55,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Marcar quatro linhas de seis, associar 4 × 6 ao agrupamento e pedir um caso novo"
+                "label": "Ligar as quatro filas de seis a 4 × 6 e propor outra malha"
               },
               {
                 "id": "opcao-3",
@@ -79,7 +79,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Registrar uma previsão, manter a área fixa em dois estados e comparar os perímetros calculados"
+                "label": "Pedir uma previsão, manter a área fixa e comparar os perímetros de dois retângulos"
               },
               {
                 "id": "opcao-2",
@@ -115,7 +115,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Proibir duas combinações e pedir um critério que conte os casos restantes sem repetir"
+                "label": "Excluir dois pares e pedir uma regra para contar os demais sem repetição"
               },
               {
                 "id": "opcao-4",
@@ -139,7 +139,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Pedir que indique no enunciado a quantidade que representa 100%"
+                "label": "Perguntar que quantidade vale 100% nesse caso"
               },
               {
                 "id": "opcao-3",
@@ -175,7 +175,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Pedir que represente os dois números como 3a e 3b, com a e b inteiros, e interprete a soma"
+                "label": "Pedir que expliquem a soma de 3a e 3b, com a e b inteiros"
               },
               {
                 "id": "blank",
@@ -199,7 +199,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Adicionar um novo valor a um conjunto diferente e pedir previsão e justificativa sobre a média"
+                "label": "Pedir que prevejam e expliquem o efeito de um dado a mais em outra amostra"
               },
               {
                 "id": "opcao-4",
@@ -219,7 +219,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Rotular os caminhos e oferecer controle por teclado com os mesmos dados de distância"
+                "label": "Rotular as rotas e permitir usar o teclado sem mudar as distâncias"
               },
               {
                 "id": "opcao-2",
@@ -247,7 +247,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Verificar só se os valores finais coincidem"
+                "label": "Comparar os dois valores finais com o visor de uma calculadora, sem rever os passos"
               },
               {
                 "id": "opcao-2",
@@ -279,7 +279,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Explorar tabelas com e sem taxa fixa e justificar um caso novo na avaliação"
+                "label": "Comparar tabelas com e sem taxa fixa e pedir análise de um caso novo"
               },
               {
                 "id": "opcao-3",

@@ -56,6 +56,15 @@ test('as quatro formações terminam com uma aula que pode ser concluída pelo q
     expect(validateQuizAuthoring(quiz)).toBeNull()
     expect(quiz.questions).toHaveLength(10)
 
+    // A extensão das alternativas não deve garantir aprovação, mesmo nos empates.
+    for (const extreme of [Math.min, Math.max]) {
+      const hits = quiz.questions.filter((q) => {
+        const options = q.choices.filter((c) => c.id !== 'blank')
+        const length = extreme(...options.map((c) => c.label.length))
+        return options.some((c) => c.label.length === length && q.correctChoiceIds.includes(c.id))
+      })
+      expect(hits.length * 10).toBeLessThan(quiz.passingScore)
+    }
     const publicado = toMemberFacingQuizContent(quiz)
     for (const [i, questao] of quiz.questions.entries()) {
       expect(questao.choices).toHaveLength(5)
