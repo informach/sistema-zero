@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f6b493aa318ad72fd69a20a3d8d619c57679ebc4'
+    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ac1ee6c37ffec8c7d5b1a799660a4ad5b10901c6'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -19,7 +19,7 @@ jobs:
           ref: f6b493aa318ad72fd69a20a3d8d619c57679ebc4
           persist-credentials: false
       - uses: ./.github/actions/setup-railway
-      - name: diagnostico
+      - name: conferencia
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -42,35 +42,52 @@ jobs:
             return JSON.parse(result.slice(12))
            }finally{ssh.dispose()}
           }
-          async function inventory() {
-            const env=process.env
-            if(env.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e' || env.RAILWAY_ENVIRONMENT_NAME!=='staging'||env.RAILWAY_SERVICE_NAME!=='members'||env.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3') throw Error('alvo')
-            const sql=new Bun.SQL(env.DATABASE_URL)
-            try {
-              return await sql.begin('read only',async tx=>{
-                const libraries=await tx`select l.slug,l.state,count(a.id)::int as total,count(r.id) filter(where w.revision_id is null)::int as active
-                  from members.activity_libraries l left join members.activities a on a.library_id=l.id
-                  left join members.activity_revisions r on r.id=a.current_revision_id
-                  left join members.activity_revision_withdrawals w on w.revision_id=r.id
-                  where l.slug ~ '^(matematica-|avaliacao-|educacao-financeira-|computacao-faisca-)'
-                  group by l.id order by l.slug`
-                const courses=await tx`select c.slug,c.audience,c.status,count(distinct l.id)::int as lessons,
-                  count(distinct l.id) filter(where l.is_published)::int as live,
-                  count(distinct l.id) filter(where l.is_published and b.kind='interactive')::int as interactive,
-                  count(distinct l.id) filter(where l.is_published and b.kind='coming_soon')::int as soon,
-                  count(distinct l.id) filter(where l.is_published and b.kind='video')::int as video
-                  from members.courses c left join members.lessons l on l.course_id=c.id and l.archived_at is null
-                  left join members.lesson_blocks b on b.lesson_id=l.id and b.archived_at is null
-                  where c.slug ~ '^(matematica-olimpica-|educacao-financeira-)' group by c.id order by c.slug`
-                const tracks=await tx`select t.area_slug,t.age_band,t.audience,t.status,count(i.id)::int as total
-                  from members.editorial_tracks t left join members.editorial_track_items i on i.track_id=t.id
-                  where t.archived_at is null and t.area_slug in ('matematica','educacao-financeira','computacao')
-                  group by t.id order by t.area_slug,t.age_band`
-                return {libraries,courses,tracks}
-              })
-            } finally {await sql.close()}
+          async function inspect() {
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+            return await sql.begin('read only',async tx=>{
+              const refs=await tx`select l.slug,m.source_key as key,m.content_version as v,r.title,d.content_sha256=m.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as same
+                from members.activity_libraries l join members.activities a on a.library_id=l.id
+                join members.activity_revisions r on r.id=a.current_revision_id
+                left join members.activity_revision_withdrawals w on w.revision_id=r.id
+                left join members.activity_manifest_activities m on m.activity_id=a.id
+                left join members.activity_drafts d on d.activity_id=a.id
+                where w.revision_id is null and l.slug ~ '^(matematica-|avaliacao-|educacao-financeira-|computacao-faisca-)' order by l.slug,m.source_key`
+              const sessions=await tx`select c.slug,c.status,count(l.id)::int as total,count(l.id) filter(where l.is_published)::int as published,
+                 count(l.id) filter(where d.document::text like '%"interactive"%')::int as with_interactive,
+                 sum(jsonb_array_length(d.document->'plannedVideos'))::int as planned,
+                 count(l.id) filter(where exists (select 1 from jsonb_array_elements(d.document->'plannedVideos') v where v->>'videoId' is not null))::int as with_media
+                 from members.courses c left join members.lessons l on l.course_id=c.id and l.archived_at is null
+                 left join members.lesson_drafts d on d.lesson_id=l.id
+                 where c.slug ~ '^(matematica-olimpica-|educacao-financeira-|apoiar-a-preparacao-matematica$|ensinar-matematica-olimpica$)' group by c.id order by c.slug`
+              const linked=await tx`select distinct coalesce(l.slug,la.slug) as slug
+                 from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id
+                 left join members.activity_libraries l on l.id=i.library_id left join members.activities a on a.id=i.activity_id
+                 left join members.activity_libraries la on la.id=a.library_id
+                 where t.status='published' and t.archived_at is null and t.area_slug in ('matematica','educacao-financeira','computacao')`
+              return {refs,sessions,linked}
+            })
+           }finally{await sql.close()}
           }
-          const cmd = '('+inventory.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(data))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
-          const data=remote(cmd)
-          for(const [scope,rows] of Object.entries(data))for(const row of rows) console.log('CATALOGO '+scope+' '+JSON.stringify(row))
+          import {readFileSync} from 'node:fs'
+          import {gunzipSync} from 'node:zlib'
+          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
+          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          for(const row of data.sessions)console.log('CATALOGO aulas '+JSON.stringify(row))
+          const dir='docs/aulas-interativas/'
+          const comp=['basico','intermediario','avancado'].map(n=>({slug:'computacao-faisca-'+n,files:[dir+'faisca/computacao/bibliotecas/'+n+'.json']}))
+          const libs=[...read(dir+'matematica-olimpica/producao/catalogo-staging.json').libraries,...read(dir+'educacao-financeira/_producao/catalogo-nativo.json').libraries,...comp]
+          for(const {slug,files} of libs){
+           const actual=data.refs.filter(x=>x.slug===slug)
+           const map=new Map(actual.map(x=>[x.key,x]))
+           const want=files.flatMap(f=>read(f).activities)
+           const present=want.filter(x=>map.has(x.key))
+           const title=present.filter(x=>x.content.title===map.get(x.key).title)
+           const byVersion=title.filter(x=>x.contentVersion===map.get(x.key).v)
+           const info={slug,want:want.length,live:actual.length,key:present.length,title:title.length,v:byVersion.length,synced:actual.filter(x=>x.synced).length,same:actual.filter(x=>x.same).length,track:data.linked.some(x=>x.slug===slug)}
+           console.log('CATALOGO chaves '+JSON.stringify(info))
+          }
           NODE
