@@ -79,11 +79,11 @@ describe.each(cursos)('curso para pais %s', (curso) => {
     const manifesto = JSON.parse(readFileSync(resolve(pastaManifestos, nome), 'utf8')) as Manifesto
     expect(isLearningManifest(manifesto)).toBe(true)
     expect(manifesto.courseSlug).toBe(pacote?.courseSlug ?? curso)
-    expect(manifesto.lessonSlug).toBe(
-      pacote
-        ? `${pacote.courseSlug}-${nome.replace('.manifesto.json', '')}`
-        : nome.replace('.manifesto.json', ''),
-    )
+    // O arquivo do simulado identifica a formação. O identificador da aula
+    // termina em -simulado-final, como nos demais simulados para adultos.
+    const base = nome.replace('.manifesto.json', '')
+    const sufixo = base === 'simulado-final-formacao' ? 'simulado-final' : base
+    expect(manifesto.lessonSlug).toBe(pacote ? `${pacote.courseSlug}-${sufixo}` : base)
     for (const secao of manifesto.sections) {
       expect(isSectionCompletion(secao.completion)).toBe(true)
       expect(secao.workspaceKey).toBeNull()
