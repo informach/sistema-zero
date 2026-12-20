@@ -231,7 +231,11 @@ function Transferir({
             {fonte}
             {segunda && cena === 'loja' && <Icone tipo="lapis" />}
           </div>
-          <div className="ef-slots">
+          <div
+            className="ef-slots"
+            role="group"
+            aria-label={`${fonte}, ${soltas.length} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+          >
             {soltas.map(ficha)}
             {!soltas.length && <span className="ef-empty">0</span>}
           </div>
@@ -251,7 +255,11 @@ function Transferir({
             )}
             {destino}
           </div>
-          <div className="ef-slots">
+          <div
+            className="ef-slots"
+            role="group"
+            aria-label={`${destino}, ${base + moved.length + extra} de ${alvo} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+          >
             {numeros.slice(0, base).map((i) => (
               <span className="ef-saved" key={`b${i}`}>
                 <FaiscaFinArt name="moeda" />
@@ -276,7 +284,10 @@ function Transferir({
               type="button"
               className="ef-demo"
               disabled={disabled}
-              onClick={() => setDemo(demo ? 0 : 1)}
+              onClick={() => {
+                if (demo === 2) lembrar(0)
+                setDemo(demo ? 0 : 1)
+              }}
             >
               {demo ? <X /> : <Play />}
               {demo ? 'Parar' : 'Ver como'}
@@ -405,7 +416,7 @@ function Comparar({
           {dupla(
             escolha(
               1,
-              'Abre hoje',
+              segunda ? 'Aberta desde o início' : 'Abre hoje',
               <>
                 {caixa}
                 <LockKeyholeOpen color="#007552" />
@@ -508,16 +519,23 @@ function Comparar({
 export function AulaFinancas(props: Props) {
   const { play, config, marks, disabled, onDecide, onPlay } = props
   const { cena } = config
-  const segunda = marks.has('etapa-2') || play.fim !== null
+  const segunda = marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
   const feito = marks.has('concluida')
   const escolha: Escolher = (v, nome, arte) => {
-    const marcado = (segunda ? play.fim : play.inicio) === v
+    const marcado = (segunda ? play.fim : play.inicio) === v && (feito || marks.has('ajustar'))
     return (
       <button
         type="button"
         key={v}
         disabled={disabled}
         aria-label={nome}
+        aria-description={
+          cena === 'precos'
+            ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
+            : cena === 'sobrou'
+              ? `${v === 1 ? 2 : 3} fichas disponíveis`
+              : undefined
+        }
         aria-pressed={marcado}
         className="ef-choice"
         data-erro={marcado && marks.has('ajustar')}
