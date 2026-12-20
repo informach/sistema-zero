@@ -522,4 +522,72 @@
   .ct-painel[data-calculo="true"] .ct-lembrete {
     display: block;
   }
+
+  .ct-painel[data-apoio="true"] {
+    --ct-azul: #104940;
+    border-color: #9ecdc3;
+    background: #f3f9f7;
+  }
+  .ct-painel[data-apoio="true"] .ct-registro,
+  .ct-painel[data-apoio="true"] .ct-revisao {
+    background: #deefeb;
+    color: #103e39;
+    border-color: #197a6b;
+  }
+  .ct-painel[data-apoio="true"] .ct-plano [aria-current] {
+    color: #104940;
+    border-color: #08796a;
+  }
+  .ct-painel[data-apoio="true"] .ct-plano li {
+    border-color: #c1d9d3;
+  }
+  .ct-recursos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+  .ct-recursos details {
+    max-width: 100%;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #91bfb5;
+    color: #104940;
+  }
+  .ct-recursos details[open] {
+    flex-basis: 100%;
+  }
+  .ct-recursos summary {
+    min-height: 46px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .ct-recursos summary:focus-visible {
+    outline: 3px solid #ac4a00;
+    border-radius: 10px;
+  }
+  .ct-recursos svg {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .ct-recursos .ct-exemplo {
+    padding: 2px 14px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .ct-exemplo p {
+    flex: 1 1 260px;
+  }
+  .ct-rascunho [data-calculadora] {
+    width: min(340px, 100%);
+    margin: 0 auto 8px;
+  }
+  .ct-rascunho [data-calculadora] > div {
+    display: grid;
+  }
 }

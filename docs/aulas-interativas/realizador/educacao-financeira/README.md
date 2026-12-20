@@ -1,6 +1,6 @@
 # Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
-Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
+Curso com dois vídeos previstos por aula, uma prática interativa obrigatória e apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
 - [Abrir o percurso](index.html).
 - [Apostila PDF](apostila.pdf).
@@ -8,7 +8,7 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 - [Orientações de produção](roteiros/README-producao.md).
 - [Pesquisa e projeto comum](../../educacao-financeira/index.html).
 
-14 aulas e 28 partes, com fala integral para gravação.
+14 aulas, 28 partes com fala integral para gravação e 28 momentos de prática. [Autoria das práticas](roteiros/faca-voce.json) e [orientações para observação](roteiros/README-producao.md).
 
 Público: aluno de 18 a 24 anos. Preparação única até o Ensino Médio, sem seleção de série; bibliotecas básica, intermediária e avançada.
 

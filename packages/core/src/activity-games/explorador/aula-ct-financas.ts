@@ -18,7 +18,7 @@ const painel = z.discriminatedUnion('tipo', [
   }),
   z.strictObject({ tipo: z.enum(['ligar', 'etapas']), itens, alvos: itens }),
 ])
-// O Arquiteto compara alternativas. No Visionário, o número é registrado em
+// O Arquiteto compara alternativas. No Visionário e no Realizador, o número é registrado em
 // centésimos da unidade exibida, sem comparar valores em ponto flutuante.
 const calculo = z
   .strictObject({
@@ -40,6 +40,7 @@ const config = z
     revisao: z.union([kprevisao, calculo]).optional(),
     titulo: xshortText,
     consulta: xshortText,
+    apoio: xexplanation.optional(),
     leituras: z.tuple([xexplanation, xexplanation]).readonly(),
     depois: xshortText,
     respostas: itens,

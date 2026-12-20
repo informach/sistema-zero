@@ -9,88 +9,141 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um CDB do Banco A foi comprado por uma plataforma B. Quem tem a obrigação contratual de pagar o CDB?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A plataforma B, por exibir a oferta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>O Banco A, emissor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>O Tesouro Nacional</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Localize no comprovante os papéis de emissor e distribuidor.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Muda a plataforma</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>O mesmo CDB é distribuído por outra plataforma. O emissor continua sendo quem tem a dívida.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Muda o emissor</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Outra instituição emite um novo CDB. É outra obrigação, mesmo que a plataforma e a taxa pareçam iguais.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um CDB do Banco A foi comprado por uma plataforma B. Quem tem a obrigação contratual de pagar o CDB?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "A plataforma B, por exibir a oferta"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada título ao seu emissor.",
+                "hints": [
+                  "O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "Some R$ 120 à posição de R$ 300 sem alterar o total.",
+                  "Distinga título de dívida de participação societária."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Qual afirmação descreve a posição na empresa?",
+                  "apoio": "Se dois títulos de um banco somam R$ 300 numa carteira de R$ 600, a exposição ao banco é de 50%, mesmo que os títulos tenham sido comprados em canais diferentes.",
+                  "titulo": "A mesma corretora",
+                  "consulta": "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["RDC", "Debênture", "CDB"],
+                    "alvos": ["Banco", "Cooperativa", "Empresa"]
+                  },
+                  "respostas": [
+                    "Comprar a debênture dá direito a voto como acionista.",
+                    "A pessoa é credora da empresa e depende de sua capacidade de pagar.",
+                    "A corretora assume automaticamente a dívida."
+                  ],
+                  "leituras": [
+                    "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos. Destinos. Banco, Cooperativa, Empresa. Peças. RDC, Debênture, CDB.",
+                    "Opção 1. Comprar a debênture dá direito a voto como acionista. Opção 2. A pessoa é credora da empresa e depende de sua capacidade de pagar. Opção 3. A corretora assume automaticamente a dívida."
+                  ],
+                  "previsao": {
+                    "pergunta": "O banco responde por metade da carteira?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se R$ 120 do CDB forem realocados para o RDC, qual será a participação da cooperativa no total em %?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = novo valor do RDC ÷ total da carteira × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 4200,
+                  "variacao": "Confira a conta. Some R$ 120 à posição de R$ 300 sem alterar o total.",
+                  "ajuste": "Confira o quadro. O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "tente": "Distinga título de dívida de participação societária.",
+                  "explanation": "O CDB começa com R$ 500 dos R$ 1.000. Depois da troca, o RDC soma R$ 420, ou 42%. O emissor da debênture continua devendo conforme o contrato."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "O Banco A, emissor"
-            },
-            {
-              "id": "c",
-              "label": "O Tesouro Nacional"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some por conglomerado e depois aplique cada limite.",
+                "hints": [
+                  "No grupo A, o CDB e o RDB compartilham o limite.",
+                  "Compare o máximo de 430 mil nos dois grupos com o teto restante. Subtraia do total de 470 mil.",
+                  "Verifique o histórico de pagamentos da garantia dentro da janela considerada."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Que informação adicional mudou a cobertura?",
+                  "apoio": "Em um exemplo com limite de 100 por grupo, dois saldos de 70 e 50 no mesmo grupo somam 120. O excedente é 20. Confira ainda se existe teto global disponível.",
+                  "titulo": "Limites e histórico",
+                  "consulta": "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["430 mil", "40 mil", "290 mil", "470 mil"],
+                    "alvos": [
+                      "Total no grupo A",
+                      "Dentro dos limites de A e B",
+                      "Excedente sem cobertura"
+                    ]
+                  },
+                  "respostas": [
+                    "A quantidade de contas abertas.",
+                    "O uso de uma segunda corretora.",
+                    "O teto global remanescente no período."
+                  ],
+                  "leituras": [
+                    "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre. Destinos. Total no grupo A, Dentro dos limites de A e B, Excedente sem cobertura. Peças. 430 mil, 40 mil, 290 mil, 470 mil.",
+                    "Opção 1. A quantidade de contas abertas. Opção 2. O uso de uma segunda corretora. Opção 3. O teto global remanescente no período."
+                  ],
+                  "previsao": {
+                    "pergunta": "O limite por grupo cobre os 470 mil?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se restarem só 300 mil de teto global para esses pagamentos, quanto ficará sem cobertura, em milhares de reais?",
+                    "unidade": "mil R$",
+                    "modelo": "Excedente = total elegível − menor valor entre teto restante e soma dos limites aplicáveis."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 17000,
+                  "variacao": "Confira a conta. Compare o máximo de 430 mil nos dois grupos com o teto restante. Subtraia do total de 470 mil.",
+                  "ajuste": "Confira o quadro. No grupo A, o CDB e o RDB compartilham o limite.",
+                  "tente": "Verifique o histórico de pagamentos da garantia dentro da janela considerada.",
+                  "explanation": "A soma inicial dos limites aplicáveis é de R$ 430 mil e sobram R$ 40 mil. Com apenas R$ 300 mil de teto restante, R$ 170 mil ficam de fora. As regras do FGCoop são próprias."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "O emissor assume a obrigação. A plataforma pode distribuir o produto sem ser a devedora."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois produtos do mesmo banco aparecem lado a lado, um CDB e uma cota de fundo. Como conferir se há cobertura do FGC?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Assumir a mesma cobertura porque aparecem na mesma tela</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Concluir pela taxa: o produto de taxa maior sempre tem cobertura</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Checar a elegibilidade de cada produto, sem presumir cobertura para o fundo</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Consulte separadamente as regras do produto, do emissor e os limites aplicáveis.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois produtos do mesmo banco aparecem lado a lado, um CDB e uma cota de fundo. Como conferir se há cobertura do FGC?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Assumir a mesma cobertura porque aparecem na mesma tela"
-            },
-            {
-              "id": "b",
-              "label": "Concluir pela taxa: o produto de taxa maior sempre tem cobertura"
-            },
-            {
-              "id": "c",
-              "label": "Checar a elegibilidade de cada produto, sem presumir cobertura para o fundo"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A cobertura segue regras próprias. Cotas de fundos não são cobertas pelo FGC."
+          ]
         }
       }
     }
@@ -101,7 +154,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +168,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +180,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Identificar a obrigação do emissor e calcular a parcela que excede os limites da cobertura.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }
