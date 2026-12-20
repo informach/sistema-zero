@@ -87,6 +87,67 @@ test('conclusão para no segundo 503 e nunca repete uma recusa de acesso', async
   expect(denied).toHaveLength(1)
 })
 
+test('recupera a confirmação com a mesma operação e a resposta original após 503', async () => {
+  const api = createActivityPlayerApi('/api/bibliotecas')
+  const initial = playerView()
+  const order = ['a', 'b']
+  const command = {
+    operationId: randomUUID(),
+    stepId: PLAYER_IDS.play,
+    expectedVersion: initial.attempt.version,
+    action: 'submit' as const,
+    state: { kind: 'ordering' as const, order },
+    withSupport: false,
+  }
+  const calls = fakeFetch(() => {
+    if (order[0] === 'b') return Response.json(initial)
+    // O aluno pode continuar a mexer enquanto o servidor confirma a jogada.
+    order.reverse()
+    return unavailable()
+  })
+  const result = await api.interact(initial.attempt.id, command)
+  expect(result.attempt.id).toBe(initial.attempt.id)
+  expect(calls).toHaveLength(2)
+  expect(calls[0]).toMatchObject({
+    url: `/api/bibliotecas/tentativas/${initial.attempt.id}/interactions`,
+    method: 'POST',
+    body: { operationId: command.operationId, state: { order: ['a', 'b'] } },
+  })
+  expect(calls[1]).toEqual(calls[0])
+})
+
+test('salvar para no segundo 503 e respeita conflito, acesso e falhas alheias à atividade', async () => {
+  const api = createActivityPlayerApi('/api/bibliotecas')
+  const save = (signal?: AbortSignal) =>
+    api.interact(
+      PLAYER_IDS.attempt,
+      {
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        stepId: PLAYER_IDS.play,
+        action: 'save',
+        state: { kind: 'ordering', order: [] },
+        withSupport: false,
+      },
+      signal,
+    )
+  const ctrl = new AbortController()
+  const abandoned = fakeFetch(() => {
+    ctrl.abort()
+    return unavailable()
+  })
+  await expect(save(ctrl.signal)).rejects.toMatchObject({ name: 'AbortError' })
+  expect(abandoned).toHaveLength(1)
+  const calls = fakeFetch(unavailable)
+  await expect(save()).rejects.toMatchObject({ status: 503 })
+  expect(calls).toHaveLength(2)
+  for (const status of [401, 403, 409, 429, 503]) {
+    const denied = fakeFetch(() => Response.json({ error: { code: 'UNAVAILABLE' } }, { status }))
+    await expect(save()).rejects.toMatchObject({ status })
+    expect(denied).toHaveLength(1)
+  }
+})
+
 const PROJECT_TEXT = JSON.stringify({ blocksState: { blocks: { blocks: [] } } })
 const Workspace = ({ onRevision }: { onRevision: (saved: never) => void }) => (
   <button
