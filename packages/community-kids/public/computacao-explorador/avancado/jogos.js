@@ -1312,7 +1312,7 @@ function meadow(night = false) {
   ).replace('<svg ', '<svg preserveAspectRatio="none" ')
 }
 function field() {
-  let s = state,
+  const s = state,
     now = s.pos ?? startPos(),
     goal = dest(),
     show = id === 5,
@@ -1575,7 +1575,7 @@ function fact() {
   ]
 }
 function search() {
-  let s = state,
+  const s = state,
     guideMode = tool(),
     a = s.animal,
     k = s.topic
@@ -1728,7 +1728,7 @@ const bia = avatar('#503242', '#c37d55', '#f95186', 1),
   friend = avatar('#31273f', '#995637', '#ffc632'),
   parentPic = avatar('#834c33', '#f0bb83', '#9372eb', 1)
 function album() {
-  let s = state,
+  const s = state,
     who =
       {
         me: [bia],
@@ -1902,7 +1902,7 @@ function move(cmd, k) {
     )
 }
 async function check(replay = false) {
-  let s = state,
+  const s = state,
     token = seq,
     wait = (n) => new Promise((ok) => setTimeout(ok, n * (slow ? 1.7 : 1)))
   if (id === 2) {
