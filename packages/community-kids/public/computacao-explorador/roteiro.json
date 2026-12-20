@@ -1,0 +1,263 @@
+{
+  "intro": "Vamos explorar a vila? Toque em uma missão para começar.",
+  "done": "A vila está completa! Você ganhou as dezoito estrelas. Escolha uma missão para jogar de novo.",
+  "games": [
+    {
+      "title": "O carteiro da praça",
+      "bncc": "EF02CO01 · EF02CO02",
+      "adult": "Acompanhe a carta a cada seta. Vale mais de um caminho até o sino. Peça que a criança mostre o que mudou com a pintura.",
+      "rounds": [
+        [
+          "Qual seta leva a carta até o sino?",
+          "Veja a seta na rua. Toque na mesma seta e depois em Testar.",
+          "Cada seta move a carta um quadrinho. Veja para onde a seta azul aponta.",
+          "A carta andou um quadrinho para a direita e chegou ao sino."
+        ],
+        [
+          "Duas casas da mesma cor!",
+          "Monte um caminho de três setas até a casa com sino.",
+          "Conte os quadrinhos até o sino. Você pode começar subindo ou indo para a direita.",
+          "A carta chegou! Será que outra ordem de setas também funciona?"
+        ],
+        [
+          "As casas mudaram de cor!",
+          "Toque na casa com sino. Depois teste seu caminho de novo.",
+          "O sino ficou no mesmo lugar. O que precisa mudar nas setas?",
+          "A pintura mudou. O sino ficou no lugar e o mesmo caminho funcionou!"
+        ]
+      ]
+    },
+    {
+      "title": "O mapa sem enfeites",
+      "bncc": "EF02CO01",
+      "adult": "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+      "rounds": [
+        [
+          "Mapa 1 · Tire as flores",
+          "Desligue as flores. Compare seu mapa com a rua.",
+          "Deixe os telhados coloridos e o sino. Tire o enfeite do jardim.",
+          "Mesmo sem as flores, ainda dá para achar a casa pelo sino."
+        ],
+        [
+          "Mapa 2 · Só o essencial",
+          "Tire o que sobrou de enfeite. Guarde a pista da entrega.",
+          "Imagine a rua sem pintura. O que ainda identifica uma casa só?",
+          "Seu segundo mapa só precisa do sino para mostrar a casa certa."
+        ],
+        [
+          "O sino mudou de casa!",
+          "Toque na casa com sino em cada um dos seus mapas.",
+          "Procure o mesmo símbolo nos dois mapas, mesmo sem a cor.",
+          "Nos dois mapas o sino mostra a mesma casa. A cor era uma pista extra."
+        ]
+      ]
+    },
+    {
+      "title": "Duas máquinas na oficina",
+      "bncc": "EF02CO03",
+      "adult": "Compare os comandos aceitos pela impressora e pelo carrinho. Peça à criança que troque uma instrução inadequada e simule a nova sequência.",
+      "rounds": [
+        [
+          "Imprima uma estrela",
+          "Monte o plano para imprimir. A impressora está sem papel.",
+          "O comando de andar é do carrinho. Para imprimir, a folha precisa estar no lugar.",
+          "A folha entrou primeiro. Agora a estrela está no papel!"
+        ],
+        [
+          "Pare na bandeira",
+          "Conte os espaços. Monte o plano para frear na bandeira.",
+          "Cada toque em Andar avança um espaço. O freio vem no final.",
+          "O carrinho andou duas vezes e freou na bandeira."
+        ],
+        [
+          "Uma ordem trocada",
+          "Troque a ordem que a impressora não entende. Depois teste.",
+          "Uma impressora não tem rodas. Qual comando põe a folha no lugar?",
+          "Andar é do carrinho. Com o comando certo, a impressora funcionou!"
+        ]
+      ]
+    },
+    {
+      "title": "O que dá para tocar?",
+      "bncc": "EF02CO04",
+      "adult": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+      "rounds": [
+        [
+          "Escreva na tela",
+          "Toque na peça que serve para escrever. Onde aparece o texto?",
+          "Procure as letras no teclado, embaixo da tela.",
+          "Você usou o teclado para escrever. A tela mostrou a palavra."
+        ],
+        [
+          "Agora vamos desenhar",
+          "Abra o programa de desenho e escolha um carimbo.",
+          "O programa de desenho tem um pincel. Procure o ícone na tela.",
+          "Seu desenho ficou salvo! Você mudou de programa e usou as mesmas peças."
+        ],
+        [
+          "A tela quebrou!",
+          "O desenho está salvo. O que trocar para vê-lo de novo?",
+          "O programa ainda funciona. As rachaduras estão em qual peça?",
+          "Você trocou a tela. O programa e seu desenho continuam lá!"
+        ]
+      ]
+    },
+    {
+      "title": "A escola e a praça",
+      "bncc": "EF02CO05",
+      "adult": "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+      "rounds": [
+        [
+          "As flores da escola",
+          "Como guardar todas as cores das flores no tablet?",
+          "Qual ferramenta guarda uma imagem com todas as cores?",
+          "A câmera fez uma foto. A turma vai poder comparar as cores."
+        ],
+        [
+          "O canto da praça",
+          "Use o mesmo tablet para guardar o canto do passarinho.",
+          "Uma foto mostra o bico. Qual ferramenta guarda o som?",
+          "O microfone gravou o canto. Você usou o mesmo tablet para guardar um som."
+        ],
+        [
+          "Um recado para a turma",
+          "Guarde as cores e o canto do pássaro. Escolha dois registros.",
+          "Pense na foto das flores e no som da praça. De quais registros você precisa agora?",
+          "A foto mostra as cores e a gravação traz o canto. Um tablet fez as duas coisas."
+        ]
+      ]
+    },
+    {
+      "title": "O número sem legenda",
+      "bncc": "EF03CO04",
+      "adult": "Um número isolado admite várias interpretações. Convide a criança a relacionar número, fonte e unidade para construir informações diferentes.",
+      "rounds": [
+        [
+          "Quantos anos?",
+          "A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+          "O que a gente conta a cada aniversário?",
+          "Oito anos é uma idade. Foi a legenda que explicou o número."
+        ],
+        [
+          "Outro oito!",
+          "O mesmo número veio do termômetro. Complete a temperatura.",
+          "No termômetro, o pequeno círculo acompanha a letra C.",
+          "Oito graus Celsius é uma temperatura. O número é igual, mas a informação mudou."
+        ],
+        [
+          "Dois cartões, o mesmo número",
+          "Escolha a legenda de cada cartão. Toque nele se quiser trocar.",
+          "Olhe a origem do número. Um veio da festa, o outro do termômetro.",
+          "Doze anos e doze graus Celsius dizem coisas diferentes, mesmo com o mesmo número."
+        ]
+      ]
+    }
+  ],
+  "missions": [
+    ["Você guiou a carta!", "Consegue mostrar outro caminho até o sino?"],
+    ["Dois mapas, uma pista!", "Se a pintura mudar de novo, qual pista fica?"],
+    ["Oficina em ação!", "Qual comando o carrinho entende e a impressora não?"],
+    ["Seu desenho voltou!", "Qual peça você trocou? O que continuou igual?"],
+    ["Recado completo!", "Como você guardaria o som da chuva?"],
+    ["Cada número tem uma história!", "O que mais o número doze poderia contar?"]
+  ],
+  "stampNames": ["Casa", "Pássaro", "Estrela"],
+  "words": {
+    "L": "Esquerda",
+    "R": "Direita",
+    "U": "Cima",
+    "D": "Baixo",
+    "paper": "Pôr papel",
+    "print": "Imprimir",
+    "go": "Andar",
+    "stop": "Frear",
+    "bell": "Sino",
+    "paint": "Cores",
+    "flower": "Flores",
+    "keyboard": "Teclado",
+    "screen": "Tela",
+    "app": "Desenhar",
+    "write": "Escrever",
+    "camera": "Foto",
+    "mic": "Gravar",
+    "pen": "Anotar",
+    "years": "Anos",
+    "degrees": "Graus Celsius",
+    "items": "Livros",
+    "test": "Testar",
+    "check": "Conferir",
+    "fix": "Ajustar",
+    "next": "Continuar",
+    "again": "Tentar de novo",
+    "end": "Ver conquista",
+    "map": "Voltar ao mapa"
+  },
+  "msg": {
+    "alternate": "Você mudou a ordem das setas e chegou ao mesmo sino por outro caminho!",
+    "stamp": "Agora escolha um carimbo para o seu desenho.",
+    "stampOk": "Carimbou! Você pode trocar a figura ou tocar em Conferir.",
+    "stampHint": "Toque em uma das três figuras para desenhar na tela.",
+    "room": "Toque na ferramenta marcada para tirar o registro. Depois escolha outra.",
+    "soundSchool": "Sinal da escola",
+    "soundPark": "Canto do pássaro",
+    "hide": "Você pode ligar e desligar cada detalhe do mapa.",
+    "other": "Agora marque a casa no outro mapa.",
+    "stopped": "Toque no passo marcado para trocar o comando.",
+    "otherTag": "Agora escolha a legenda do outro cartão.",
+    "fill": "Escolha a nova legenda para o cartão marcado.",
+    "readyTwo": "Os dois cartões já têm legenda. Quer conferir?",
+    "playAgain": "Jogar de novo",
+    "nextMission": "Próxima missão",
+    "testRoute": "Acompanhe a carta e a seta que acende.",
+    "testMachine": "Veja o que a máquina faz a cada comando.",
+    "same": "Para manter o passo, toque nele outra vez.",
+    "pairFirst": "Já temos um registro. Escolha mais um.",
+    "loading": "Folha no lugar",
+    "printed": "Estrela impressa",
+    "noSheet": "Sem papel",
+    "wrongScreen": "O programa abriu de novo, mas as rachaduras continuam. Qual peça quebrou?",
+    "wrongKeyboard": "Você trocou o teclado. As rachaduras da tela continuam.",
+    "rightUnit": "O cartão com a festa pede uma idade. Qual legenda conta aniversários?",
+    "ageUnit": "O termômetro mostra a temperatura. Qual legenda mede o calor ou o frio?",
+    "firstStep": "Primeiro passo",
+    "secondStep": "Segundo passo",
+    "thirdStep": "Terceiro passo",
+    "home": "Toque na casa com sino para testar seu plano.",
+    "helpPlan": "Para trocar um comando, toque nele e depois escolha outro.",
+    "mapOne": "Mapa um",
+    "mapTwo": "Mapa dois",
+    "correct": "Tudo pronto! Toque em Conferir.",
+    "edge": "Essa seta sairia da rua. Toque nela para trocar.",
+    "miss": "Veja onde a carta parou. Toque em uma seta do plano para trocar.",
+    "wrong": "Essa casa não tem sino. Procure o sino dourado na outra casa.",
+    "path": "Toque em uma seta do plano para trocar ou use Desfazer.",
+    "nobell": "Sem o sino, como saber qual é a casa? Ligue a pista do sino.",
+    "extra": "Ainda sobrou um detalhe. Desligue o que não ajuda a achar a casa.",
+    "first": "O primeiro mapa ainda precisa das cores. Tire apenas as flores.",
+    "both": "Olhe os telhados. Marque onde está o sino em cada mapa.",
+    "truck": "Esse comando é do carrinho. Toque na peça marcada e troque a ordem.",
+    "printer": "Esse comando é da impressora. O carrinho só entende Andar e Frear.",
+    "empty": "Ainda não há papel. Coloque uma folha antes de imprimir.",
+    "full": "A folha já está na impressora. O que falta para sair a estrela?",
+    "early": "Você freou antes da bandeira. Conte quantos espaços ainda faltam.",
+    "late": "O carrinho passou da bandeira. Onde ele precisava frear?",
+    "type": "Essa peça mostra imagens. Para digitar, procure as teclas com letras.",
+    "soft": "Esse programa escreve. Toque no pincel para desenhar.",
+    "part": "O desenho ainda está salvo. Para vê-lo, troque a peça com rachaduras.",
+    "pic": "Esse registro não guarda as cores das flores. Tente fazer uma imagem.",
+    "song": "O canto é um som. Que ferramenta permite ouvir o passarinho depois?",
+    "pair": "Falta uma pista. Tire a anotação e escolha algo que guarde a cor ou o canto.",
+    "cake": "O número veio do bolo. Procure a legenda que conta aniversários.",
+    "temp": "O número veio do termômetro. Procure a unidade de temperatura.",
+    "revise": "Confira as imagens. Toque no cartão que quer mudar e escolha outra legenda.",
+    "target": "Escolha a casa com sino antes de testar o plano.",
+    "slot": "Toque no comando que você quer trocar. Depois escolha outro.",
+    "swap": "Escolha outro comando para o lugar marcado.",
+    "complete": "Você ganhou três estrelas! Vamos para a próxima missão?",
+    "resume": "Vamos continuar de onde você parou?",
+    "ready": "Tudo pronto! Toque em Testar para ver o que acontece.",
+    "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
+    "changed": "O jogo mudou. Vamos refazer esta rodada?",
+    "saving": "Guardando sua estrela…"
+  }
+}

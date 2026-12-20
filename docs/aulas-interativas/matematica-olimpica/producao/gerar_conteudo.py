@@ -155,7 +155,8 @@ def export_course(c):
             shift=number%5;vals=vals[shift:]+vals[:shift]
             quiz=dict(kind='quiz',passingScore=100,questions=[dict(id='q1',prompt=q['prompt'],choices=[dict(id=chr(97+k),label=str(round(v,9))) for k,v in enumerate(vals)],correctChoiceIds=[chr(97+vals.index(value))],explanation=q['solution'])])
             blocks.append(dict(key='verificacao',content=quiz))
-            sections.append(dict(key='revisao',title='Uma resposta para conferir',objective='Aplicar a ideia num caso novo.',intent='explanation',blockKeys=['verificacao'],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[])))
+            # A resposta é formativa e acompanha o último vídeo, sem criar uma parte sem critério.
+            sections[-1]['blockKeys'].append('verificacao')
         write(path.with_suffix('.roteiro.md'),'\n'.join(script))
         write(path.with_suffix('.elevenlabs.txt'),'\n\n[long pause]\n\n'.join(audio)+'\n')
         dump(path.with_suffix('.manifesto.json'),dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections))

@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, type FrameLocator, type Page, test } from '@playwright/test'
 import { OrthographicCamera, Vector3 } from 'three'
+import {
+  BEHAVIOR_AREAS_STATE_KEY,
+  BEHAVIOR_AREAS_STATE_VERSION,
+} from '../src/blockly/blocksStateVersion'
 import type { Project } from '../src/core/project'
 import { buildClassicFileMap } from '../src/export/fileMap'
 import { defaultMinifiers } from '../src/export/minify'
@@ -134,19 +138,22 @@ async function expectStars(surface: Surface, count: number) {
   await expect.poll(async () => (await state(surface)).estrelas).toBe(count)
 }
 
+async function restartStage(surface: Surface) {
+  await surface.getByRole('button', { name: 'Rodar', exact: true }).click()
+  await expect
+    .poll(() => state(surface))
+    .toMatchObject({
+      estrelas: 1,
+      estrelasIniciais: 1,
+      luz: false,
+      fim: false,
+      condicao: { id: 'luz-acesa', resultado: false },
+    })
+}
+
 async function exerciseStage(surface: Surface, palco: Palco) {
-  await touchActor(surface, palco, 1, 2)
-  await expectStars(surface, 2)
-  await touchActor(surface, palco, 3, 2)
-  await expectStars(surface, 1)
-  await touchActor(surface, palco, 3, 2)
-  await expectStars(surface, 0)
-  for (const count of [1, 2, 3]) {
-    await touchActor(surface, palco, 1, 2)
-    await expectStars(surface, count)
-  }
-  await touchActor(surface, palco, 5, 2)
-  await expectStars(surface, 1)
+  // Use a partida desde o início, sem incluir o tempo de abertura do editor.
+  await restartStage(surface)
   await touchActor(surface, palco, 1, 2)
   await expectStars(surface, 2)
   // O laço continua até a criança mudar a luz; só o destinatário de sol reage.
@@ -172,17 +179,20 @@ async function exerciseStage(surface: Surface, palco: Palco) {
     )
   await expectPicture(surface, 'signal', 'Sinal enviado: sol')
   await expectPicture(surface, 'condition', 'Último teste: 2 estrelas? Sim.')
-  // Rodar recomeça a contagem e a luz; Parar cancela inclusive um Repetir até pendente.
-  await surface.getByRole('button', { name: 'Rodar', exact: true }).click()
-  await expect
-    .poll(() => state(surface))
-    .toMatchObject({
-      estrelas: 1,
-      estrelasIniciais: 1,
-      luz: false,
-      fim: false,
-      condicao: { id: 'luz-acesa', resultado: false },
-    })
+  // Com a luz acesa, a repetição já terminou. Os demais toques do placar
+  // não competem com o limite de 60 s da espera, mesmo em WebGL por software.
+  await touchActor(surface, palco, 3, 2)
+  await expectStars(surface, 1)
+  await touchActor(surface, palco, 3, 2)
+  await expectStars(surface, 0)
+  for (const count of [1, 2, 3]) {
+    await touchActor(surface, palco, 1, 2)
+    await expectStars(surface, count)
+  }
+  await touchActor(surface, palco, 5, 2)
+  await expectStars(surface, 1)
+  // Rodar limpa também o sinal. Parar cancela inclusive um Repetir até pendente.
+  await restartStage(surface)
   await expect(surface.locator('[data-sz-cena-observation="signal"]')).toHaveCount(0)
   await surface.getByRole('button', { name: 'Parar', exact: true }).click()
   await expect.poll(() => state(surface)).toMatchObject({ rodando: 0, fim: true })
@@ -374,7 +384,14 @@ for (const palco of ['2d', '3d'] as const) {
     await expect
       .poll(async () => JSON.stringify(await readProjectStorageRecord(page, projectBlocksKey(id))))
       .toContain('"SINAL":"coracao"')
-    const saved = await readProjectStorageRecord(page, projectBlocksKey(id))
+    // A Ponte grava o programa antes de o Blockly atribuir os ids e marcar a
+    // versão do layout. Compare os dois registros depois dessa segunda gravação.
+    const readBlocks = () => readProjectStorageRecord(page, projectBlocksKey(id))
+    await expect.poll(readBlocks, { timeout: 30_000 }).toMatchObject({
+      id,
+      blocksState: { [BEHAVIOR_AREAS_STATE_KEY]: BEHAVIOR_AREAS_STATE_VERSION },
+    })
+    const saved = await readBlocks()
     expect(JSON.stringify(saved)).toContain('coracao')
     expectCleanRuntime()
     phase = 'reabertura do projeto'
