@@ -1,6 +1,6 @@
 # Escolhas e organização
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. O que importa nesta escolha?
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a02-p01`
 
-**Na tela:** No "Duas pessoas querem comprar o mesmo tênis", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Desejos também fazem parte da vida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Anúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "As respostas podem mudar quando recebemos informação nova", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora olhe a situação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O anúncio acaba hoje", pause a contagem do anúncio e destaque a necessidade de seis sessões. No "Compare custos para o mesmo número de usos", trace a reta do aluguel e a linha da compra, assinalando seis e oito usos. No "Os noventa reais de diferença têm outro uso possível", desloque a linha da compra para cima e deixe a nova interseção para o estudante estimar.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Duas pessoas querem comprar o mesmo tênis. Uma precisa substituir o único par que ficou pequeno. A outra tem pares em bom estado e gostou de uma novidade. O objeto é igual, mas a necessidade não é. Para decidir, precisamos saber a situação, a finalidade e os recursos disponíveis.
+[curious] O anúncio acaba hoje. Mas o que o grupo precisa de verdade? Para gravar seis episódios, ter acesso ao microfone resolve o problema. Comprar é uma das maneiras de conseguir esse acesso.
 
-[engaging, conversational voice] Desejos também fazem parte da vida. Lazer, beleza, presentes e convivência podem ter importância. Planejar não significa proibir tudo de que a gente gosta. Significa perceber o que acontece quando usamos o dinheiro numa escolha e deixamos outras para depois. Essa alternativa que fica de fora é o custo de oportunidade.
+[engaging, conversational voice] Compare custos para o mesmo número de usos. Alugar por quarenta e cinco reais por sessão custa duzentos e setenta em seis sessões. A compra por trezentos e sessenta empata com oito aluguéis, se ignorarmos manutenção e revenda.
 
-[engaging, conversational voice] Anúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção. Essas mensagens não respondem se a compra cabe no orçamento. Uma pausa pode ajudar a perguntar: preciso disso agora? Qual é o custo completo? O que deixarei de fazer?
-
-[engaging, conversational voice] As respostas podem mudar quando recebemos informação nova. E nem todo problema financeiro se resolve cortando desejos: renda insuficiente e despesas essenciais também limitam as escolhas. Vamos analisar personagens e dados fictícios, sem pedir que você exponha a situação da sua família.
-
-[engaging, conversational voice] Agora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.
+[engaging, conversational voice] Os noventa reais de diferença têm outro uso possível. O benefício da melhor alternativa abandonada é o custo de oportunidade. Que escolha você faria se a manutenção entrasse na conta?
 ```
 
 ## Parte 2. Entradas, saídas e saldo
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a02-p02`
 
-**Na tela:** No "Um orçamento reúne o que se espera receber e gastar num período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O saldo é a diferença entre entradas e saídas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Algumas despesas se repetem, mas nem sempre mantêm o mesmo valor", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Registrar ajuda a localizar o que aconteceu e planejar o próximo período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos separar os movimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O orçamento fecha no azul", abra um calendário mensal com colunas de entradas, saídas e saldo acumulado. No "Comece com cento e vinte reais", atualize o saldo por data e marque o menor valor alcançado. No "Agora adie a primeira entrada", arraste a entrada até o dia quinze sem alterar a despesa e realce o intervalo descoberto.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um orçamento reúne o que se espera receber e gastar num período. Receita é uma entrada; despesa é uma saída. Para comparar, precisamos usar o mesmo período. Não faz sentido subtrair uma conta anual inteira de uma renda semanal sem ajustar as datas.
+[curious] O orçamento fecha no azul. Isso garante dinheiro na data de cada pagamento? Uma previsão organiza receitas e despesas esperadas. Um fluxo de caixa registra quando os recursos entram ou saem.
 
-[engaging, conversational voice] O saldo é a diferença entre entradas e saídas. Se entram trezentos reais e saem duzentos e quarenta, sobram sessenta. Se as saídas forem trezentos e vinte, faltam vinte. Um saldo positivo é uma informação do período, não uma promessa de que todos os meses serão iguais.
+[engaging, conversational voice] Comece com cento e vinte reais. No dia cinco entram cento e oitenta. No dia dez saem duzentos e setenta. Restam trinta reais, mesmo que outra receita esteja confirmada para o dia vinte.
 
-[engaging, conversational voice] Algumas despesas se repetem, mas nem sempre mantêm o mesmo valor. A conta de energia pode variar todos os meses. Uma despesa fixa também pode ser essencial ou dispensável, e uma variável pode ser essencial. São classificações diferentes.
-
-[engaging, conversational voice] Registrar ajuda a localizar o que aconteceu e planejar o próximo período. Crédito recebido precisa ser identificado como empréstimo: aumenta o caixa hoje, mas cria uma obrigação futura. E, quando registramos uma compra no cartão e seu pagamento, precisamos escolher uma forma de controle que não conte a mesma despesa duas vezes. O orçamento é uma ferramenta de decisão, não um julgamento da família.
-
-[engaging, conversational voice] Vamos separar os movimentos. No caso fictício, entram 1000 reais. Saem 400 e 300. Somamos as duas saídas e encontramos 700. O saldo é 300. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.
+[engaging, conversational voice] Agora adie a primeira entrada. O total de receitas do mês continua igual, mas a conta do dia dez vence antes. Calcule quanto falta naquela data e pense em um prazo que evite a falta de caixa.
 ```

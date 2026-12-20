@@ -9,23 +9,143 @@
       "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a14-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o custo mínimo confirmado de B.",
+                "hints": [
+                  "Inclua as três cobranças obrigatórias e exclua o pedido de código.",
+                  "O custo de A permanece em R$ 278. Use cinco cobranças em B.",
+                  "Considere o custo recorrente e a origem verificável da oferta."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "depois": "Qual procedimento protege os dados e melhora a comparação?",
+                  "titulo": "Desconto com assinatura",
+                  "consulta": "A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": [
+                      "Produto B",
+                      "Mensalidade 1",
+                      "Mensagem",
+                      "Mensalidade 2",
+                      "Mensalidade 3"
+                    ],
+                    "valores": [24000, 1400, -3000, 1400, 1400]
+                  },
+                  "respostas": [
+                    "Enviar só parte do código.",
+                    "Conferir renovação e cancelamento no canal oficial, sem enviar códigos.",
+                    "Confiar na urgência e ignorar as mensalidades."
+                  ],
+                  "leituras": [
+                    "A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso. Valor inicial, 0 reais. Produto B, mais 240 reais. Mensalidade 1, mais 14 reais. Mensagem, menos 30 reais. Mensalidade 2, mais 14 reais. Mensalidade 3, mais 14 reais.",
+                    "Opção 1. Enviar só parte do código. Opção 2. Conferir renovação e cancelamento no canal oficial, sem enviar códigos. Opção 3. Confiar na urgência e ignorar as mensalidades."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual oferta confirmada custa menos?",
+                    "opcoes": ["B", "A", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a assinatura de B durar cinco meses, quanto B custará a mais que A?",
+                    "unidade": "R$",
+                    "modelo": "Diferença = produto B + meses × mensalidade − (produto A + frete)."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "inicio": [[0, 1, 3, 4]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 3200,
+                  "variacao": "Confira a conta. O custo de A permanece em R$ 278. Use cinco cobranças em B.",
+                  "ajuste": "Confira o quadro. Inclua as três cobranças obrigatórias e exclua o pedido de código.",
+                  "tente": "Considere o custo recorrente e a origem verificável da oferta.",
+                  "explanation": "No mínimo, B custa R$ 282 e A, R$ 278. Em cinco meses, B chega a R$ 310. Um código de acesso pode autorizar ações na conta. Não o compartilhe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste qual fator repetido duas vezes produz o acumulado.",
+                "hints": [
+                  "Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
+                  "Os dois acréscimos usam a mesma base inicial de R$ 500.",
+                  "Confira se o modelo permite dividir a taxa acumulada pelo número de anos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "depois": "Que erro explicaria marcar 10,5% como taxa composta anual?",
+                  "titulo": "Auditoria de uma resposta",
+                  "consulta": "Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 550", "1,21", "1,10", "R$ 552,50"],
+                    "alvos": ["Fator acumulado", "Fator anual", "Saldo após ano 1"]
+                  },
+                  "respostas": [
+                    "Comparar fatores anuais.",
+                    "Dividir a alta total de 21% por dois, como no regime simples.",
+                    "Multiplicar 1,10 por 1,10."
+                  ],
+                  "leituras": [
+                    "Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual. Destinos. Fator acumulado, Fator anual, Saldo após ano 1. Peças. R$ 550, 1,21, 1,10, R$ 552,50.",
+                    "Opção 1. Comparar fatores anuais. Opção 2. Dividir a alta total de 21% por dois, como no regime simples. Opção 3. Multiplicar 1,10 por 1,10."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual taxa anual reproduz o saldo?",
+                    "opcoes": ["21%", "10,5%", "10%"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a mesma taxa anual de 10% incidisse em regime simples por dois anos, qual seria o montante?",
+                    "unidade": "R$",
+                    "modelo": "Montante simples = capital × (1 + taxa decimal × anos)."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 60000,
+                  "variacao": "Confira a conta. Os dois acréscimos usam a mesma base inicial de R$ 500.",
+                  "ajuste": "Confira o quadro. Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.",
+                  "tente": "Confira se o modelo permite dividir a taxa acumulada pelo número de anos.",
+                  "explanation": "No composto, R$ 500 vezes 1,10 duas vezes dão R$ 605. No simples, os dois juros de R$ 50 levam a R$ 600. Reconstruir o saldo testa a unidade e o regime escolhidos."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +155,7 @@
       "title": "Ofertas, pressão e proteção dos dados",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +169,7 @@
       "title": "Como pensar e conferir suas respostas",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +177,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conferir uma oferta com cobrança recorrente e analisar a unidade pedida em uma questão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

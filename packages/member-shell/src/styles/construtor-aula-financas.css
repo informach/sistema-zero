@@ -425,4 +425,101 @@
       display: none;
     }
   }
+
+  .ct-painel[data-calculo="true"] {
+    --ct-azul: #142146;
+    border-color: #bfcee5;
+    background: #f6f8fc;
+  }
+  .ct-painel[data-calculo="true"] .ct-plano [aria-current],
+  .ct-painel[data-calculo="true"] .ct-registro {
+    border-color: #ffca3a;
+    color: var(--ct-azul);
+  }
+  .ct-painel[data-calculo="true"] .ct-registro {
+    background: #fff6da;
+  }
+  .ct-painel[data-calculo="true"] .ct-revisao {
+    background: #e7efff;
+    border-color: var(--ct-azul);
+    color: var(--ct-azul);
+  }
+  .ct-calculo,
+  .ct-calculo details[open] {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-calculo details {
+    max-width: 340px;
+    width: 100%;
+  }
+  .ct-calculo summary {
+    cursor: pointer;
+    min-height: 44px;
+    color: #12419f;
+    line-height: 44px;
+  }
+  .ct-calculo summary svg {
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .ct-calculo details > button {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .ct-calculo [data-calculadora] > div {
+    display: grid;
+  }
+  .ct-calculo [data-calculadora] output {
+    overflow-x: auto !important;
+  }
+  .ct-resultado,
+  .ct-resultado label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .ct-resultado {
+    flex-wrap: wrap;
+  }
+  .ct-resultado label {
+    flex: 1 1 170px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .ct-resultado button {
+    flex: 1 0 auto;
+  }
+  .ct-resultado input {
+    min-width: 0;
+    width: 100%;
+    min-height: 50px;
+    background: white;
+    border: 2px solid #59749e;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: right;
+    font: inherit;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ct-resultado input:focus-visible,
+  .ct-calculo summary:focus-visible {
+    outline: 3px solid #285cbd;
+    outline-offset: 2px;
+  }
+  .ct-resultado input[aria-invalid="true"] {
+    border-color: #9f3119;
+  }
+  .ct-calculo span {
+    font-size: 15px;
+  }
+  .ct-calculo span[data-erro="true"] {
+    color: #902509;
+  }
+  .ct-painel[data-calculo="true"] .ct-lembrete {
+    display: block;
+  }
 }
