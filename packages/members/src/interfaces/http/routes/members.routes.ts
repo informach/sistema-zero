@@ -76,6 +76,7 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import type { FamilyTrialService } from '../../../domain/access-rights/family-trial'
 import { CourseMovedError } from '../../../domain/course/course.errors'
 import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -197,6 +198,7 @@ export interface MembersRoutesDeps {
     | 'showcase'
     | 'lessonRuntime'
   >
+  familyTrial?: FamilyTrialService
   courseExecution: {
     parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
     collection: Pick<LearningCourseExecution['collection'], 'list'>
@@ -453,6 +455,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       })
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
+      )
+      .get('/parents/family-trial', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.familyTrial?.(parentActor(headers), 'read') ?? { state: 'hidden' }
+      })
+      .post(
+        '/parents/family-trial',
+        ({ headers, set, body }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.familyTrial?.(parentActor(headers), body.action) ?? { state: 'hidden' }
+        },
+        {
+          body: t.Object(
+            { action: t.Union([t.Literal('show'), t.Literal('activate')]) },
+            { additionalProperties: false },
+          ),
+        },
       )
       // Listagens por VITRINE: `?audience=adult|kids` (ausente → adult; inválido → 400).
       .onBeforeHandle(({ headers, query }) => {

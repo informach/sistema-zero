@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { HubAccessCheckRequestSchema } from '@sistemazero/core/hub-access'
 import { eq } from 'drizzle-orm'
+import { parentSchoolAccess } from '../../src/application/access/parent-school'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { readProfileHubAccess } from '../../src/application/access-check/profile-hub-access'
@@ -284,6 +285,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     )
     await expect(save('pinta', [familyId], true)).rejects.toThrow('Não foi possível conferir')
     for (const tool of ['pinta', 'molda', 'studio', 'pensa'] as const) await save(tool)
+    const school = parentSchoolAccess(
+      {
+        async adultCommunityScope(accountId) {
+          return {
+            op: 'adult_community_scope',
+            accountId,
+            familyIds: [familyId],
+            checkedAt: clock().toISOString(),
+            validUntil: new Date(now + 1000).toISOString(),
+          }
+        },
+      },
+      createHubAccessReader(db, clock),
+      clock,
+    )
+    expect(await school(account)).toEqual({ endsAt: end.getTime(), validUntil: now + 1000 })
     const paid = await readTools()
     expect(paid.access.communities).toEqual(tools)
     expect(paid.access.familyTool).toBe(true)
@@ -315,6 +332,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
       .where(eq(accessGrantSources.id, source.id))
     await expect(reserveAgain()).rejects.toThrow('Seu acesso atual não permite reservar')
     expect((await readTools()).access.communities).toEqual([])
+    expect(await school(account)).toBeNull()
     expect((await read([familyId])).access.communities).toEqual([])
   })
 })

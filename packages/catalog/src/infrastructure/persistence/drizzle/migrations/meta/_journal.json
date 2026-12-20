@@ -141,6 +141,13 @@
       "when": 1796115196920,
       "tag": "0019_demonic_bucky",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797758455788,
+      "tag": "0020_parent_school",
+      "breakpoints": true
     }
   ]
 }

@@ -213,8 +213,9 @@ export class LearningCourseAuthorization {
           !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
         )
           throw new AccessDeniedError()
-        period =
-          state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
+        period = legacy.familyProofUntil
+          ? null
+          : state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
             ? {
                 startsAt: state.snapshot.accessStartsAt ?? state.grantedAt.toISOString(),
                 endsAt: state.expiresAt?.toISOString() ?? null,
@@ -222,12 +223,15 @@ export class LearningCourseAuthorization {
             : null
         if (state.expiresAt) deadline = Math.min(deadline, state.expiresAt.getTime())
         access = { accessType: state.accessType, expiresAt: state.expiresAt?.toISOString() ?? null }
-        commerceAccessSource = {
-          entitlementId: state.id,
-          sourceKind: state.sourceKind,
-          sourceId: state.sourceId,
-          subscriptionId: state.subscriptionId,
-        }
+        if (legacy.familyProofUntil) deadline = Math.min(deadline, legacy.familyProofUntil)
+        commerceAccessSource = legacy.familyProofUntil
+          ? null
+          : {
+              entitlementId: state.id,
+              sourceKind: state.sourceKind,
+              sourceId: state.sourceId,
+              subscriptionId: state.subscriptionId,
+            }
         accessReason = legacy.accessReason
       }
     } else {

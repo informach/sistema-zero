@@ -40,7 +40,7 @@
             "pageId": "a6"
           },
           {
-            "title": "Aula 7. Um presente para vocês experimentarem",
+            "title": "Aula 7. Um plano para criar juntos",
             "text": "O ambiente, os controles do responsável e as ferramentas. Páginas {{pagina:a7}} a {{pagina:a7-ferramentas}}.",
             "pageId": "a7"
           }
@@ -608,8 +608,8 @@
       },
       {
         "kind": "delivery",
-        "title": "O seu presente",
-        "text": "Ele está na última aula do curso, logo abaixo do vídeo. Assista até o final para abrir."
+        "title": "Em família",
+        "text": "Inventem uma regra, testem duas versões e conversem sobre o que mudou."
       }
     ],
     "theme": "ambar"
@@ -625,7 +625,7 @@
       },
       {
         "kind": "note",
-        "text": "Este é o modelo do certificado. Ao concluir as aulas, emita o seu na Aula 7, com seu nome e a data de conclusão. A ativação do presente é opcional e não é necessária para emitir o certificado."
+        "text": "Este é o modelo do certificado. Ao concluir as aulas, emita o seu na Aula 7, com seu nome e a data de conclusão. Guardem o mapa que criaram para jogar outra vez."
       }
     ],
     "theme": "azul"

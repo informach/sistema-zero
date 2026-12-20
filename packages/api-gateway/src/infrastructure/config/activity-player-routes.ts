@@ -43,6 +43,11 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     maxBodyBytes,
   })
   return [
+    read('members-parents-family-trial', '/members/parents/family-trial', 30),
+    {
+      ...write('members-parents-family-trial-action', '/members/parents/family-trial', 10, 1024),
+      audit: {},
+    },
     read('members-activity-learning', '/members/activity-learning', 60),
     read('members-activity-assessments', '/members/activity-assessments', 60),
     read(

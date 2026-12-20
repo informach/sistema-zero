@@ -14,7 +14,9 @@ mock.module('next/navigation', () => ({
   ...navigation,
   useRouter: () => ({ push() {}, replace() {}, prefetch() {}, back() {}, refresh() {} }),
 }))
-const { PackageLockView } = await import('../src/components/familia/package/package-lock-view')
+const { PackageLockView, precoDoCursoSozinho } = await import(
+  '../src/components/familia/package/package-lock-view'
+)
 
 const offer: CommerceCatalogOffer = {
   id: '40000000-0000-4000-8000-000000000009',
@@ -62,6 +64,18 @@ describe('o cadeado do curso para pais', () => {
     expect(html).toMatch(/R\$\s97 · acesso por 6 meses/)
     expect(html).toContain('Quem assina o pacote já tem este curso.')
     expect(html).toContain('href="/conta/assinar"')
+  })
+
+  test('compra permanente da Escola de Pais', () => {
+    expect(
+      precoDoCursoSozinho({
+        ...offer,
+        priceCents: 4700,
+        accessMode: 'lifetime',
+        accessDurationUnit: null,
+        accessDurationValue: null,
+      }),
+    ).toMatch(/R\$\s47 · acesso permanente/)
   })
 
   test('sem oferta à venda, só o pacote', () => {

@@ -1,0 +1,111 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import { familyCourseSupplements } from '../../src/domain/access-rights/access-facts'
+import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { adultFamilyPackageUntilOn } from '../../src/infrastructure/persistence/drizzle/adult-family-package'
+import { createFamilyTrial } from '../../src/infrastructure/persistence/drizzle/family-trial'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+test.skipIf(!accessRightsDatabaseUrl)(
+  'convite e ativação únicos por família, licenças por perfil e fim do teste',
+  async () => {
+    const store = await openAccessRightsDatabase()
+    try {
+      const { db } = store.connection
+      const familyId = randomUUID(),
+        profileIds = [randomUUID(), randomUUID()],
+        accountId = randomUUID()
+      const actor = { userId: accountId, sessionId: randomUUID() }
+      let now = Date.now()
+      const proof = () => ({
+        accountId,
+        checkedAt: new Date(now).toISOString(),
+        validUntil: new Date(now + 1200).toISOString(),
+      })
+      let selected = profileIds.slice(0, 1)
+      const trial = createFamilyTrial(
+        db,
+        {
+          checkoutScope: async () => ({
+            op: 'checkout_scope',
+            ...proof(),
+            family: { familyId, familyVersion: 1, profileIds, legacyAccountIds: [] },
+          }),
+          selectionScope: async () => ({
+            op: 'selection_scope',
+            ...proof(),
+            familyId,
+            profileIds: selected,
+            allowed: true,
+          }),
+        },
+        {
+          read: async (request) => ({
+            state: 'resolved',
+            request,
+            ...proof(),
+            userVersion: 1,
+            role: 'customer',
+          }),
+        },
+        () => new Date(now),
+      )
+      expect(await trial(actor, 'activate')).toEqual({ state: 'hidden' })
+      selected = profileIds
+      expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: true })
+      const shown = await Promise.all([trial(actor, 'show'), trial(actor, 'show')])
+      expect(shown.filter((s) => 'invite' in s && s.invite)).toHaveLength(1)
+      expect(await trial(actor, 'read')).toEqual({ state: 'available', invite: false })
+      now += 86400000
+      const [a, b] = await Promise.all([trial(actor, 'activate'), trial(actor, 'activate')])
+      expect(a).toEqual(b)
+      expect(a).toEqual({
+        state: 'active',
+        startedAt: new Date(now).toISOString(),
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      })
+      expect(
+        await db.transaction((tx) =>
+          adultFamilyPackageUntilOn(tx, [familyId], new Date(now).toISOString()),
+        ),
+      ).toBeNull()
+      const rights = new DrizzleAccessRightsRepository(db)
+      for (const profileId of profileIds) {
+        const evidence = await rights.profileEvidence(profileId)
+        const selection = {
+          profileId,
+          action: 'read' as const,
+          resource: { kind: 'course' as const, courseId: randomUUID() },
+        }
+        expect(licenseCoverage(selection, evidence, new Date(now)).state).toBe('covered')
+        expect(
+          licenseCoverage(
+            selection,
+            familyCourseSupplements(evidence, profileId, familyId),
+            new Date(now),
+          ).state,
+        ).toBe('covered')
+        expect(familyCourseSupplements(evidence, profileId, randomUUID())).toHaveLength(0)
+        expect(licenseCoverage(selection, evidence, new Date(now + TRIAL_MS)).state).not.toBe(
+          'covered',
+        )
+        for (const tool of ['pinta', 'molda', 'pensa', 'studio'] as const) {
+          expect(
+            licenseCoverage(
+              { profileId, resource: { kind: 'free_tool', tool }, action: 'start' },
+              evidence,
+              new Date(now),
+            ).state,
+          ).toBe('covered')
+        }
+      }
+      now += TRIAL_MS
+      expect(await trial(actor, 'activate')).toEqual({ state: 'expired' })
+    } finally {
+      await store.close()
+    }
+  },
+  120000,
+)

@@ -27,6 +27,16 @@
         "pose": "speaking",
         "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
       }
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Educação financeira em família",
+        "bodyText": "Conheceu formas de conversar sobre escolhas financeiras, acompanhar a prática e rever um plano em família."
+      }
     }
   ],
   "sections": [
@@ -35,13 +45,18 @@
       "title": "Lidar com expectativas de resultado",
       "objective": "Usar domínio como meta de treino sem prometer medalha.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -49,13 +64,20 @@
       "title": "Montar o plano de acompanhamento",
       "objective": "Integrar vídeos, atividades, registros e revisão final.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": [
+        "video-2",
+        "ponte-2",
+        "certificado"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": [
+          "video-2",
+          "certificado"
+        ]
       }
     }
   ]

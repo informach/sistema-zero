@@ -24,6 +24,7 @@ import { COMUNIDADE_ADULTO } from './comunidade-adulto'
 import { COMUNIDADE_DOS_CRIADORES } from './comunidade-dos-criadores'
 import { DESAFIO_ADULTO } from './desafio-adulto'
 import { DESAFIO_PRIMEIRO_JOGO } from './desafio-primeiro-jogo'
+import { schoolFunnels } from './parent-school'
 import { VILAO_EM_ALIADO } from './vilao-em-aliado'
 
 export type Audience = 'pro' | 'kids'
@@ -315,6 +316,7 @@ export const FUNNELS: Record<string, FunnelDef> = {
   [VILAO_EM_ALIADO.key]: VILAO_EM_ALIADO,
   // Curso para pais com a psicóloga Vivianne Lima (25/11/2026), também por último.
   [AUTISMO_FRUSTRACOES.key]: AUTISMO_FRUSTRACOES,
+  ...schoolFunnels,
 }
 
 /** Chaves válidas de funil (p/ validar `{ funnel }` recebido do cliente em /api/leads). */

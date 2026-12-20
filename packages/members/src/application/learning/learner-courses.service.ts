@@ -67,6 +67,7 @@ export class LearnerCoursesService {
         | 'findCoursesByIds'
         | 'adultJourneyReading'
       >
+      parentSchool?: import('../access/parent-school').ParentSchoolAccess
       facts: LearningCourseCollectionReader
       /** Lote FC1: o perfil Kids precisa estar admitido na conta (no lugar do currículo da Jornada). */
       kidsRegistry: KidsProfileRegistry
@@ -137,7 +138,11 @@ export class LearnerCoursesService {
         sharedForAdult(course)
           ? adultSharedJourneyEntitlement(course.slug, active, reading)
           : selection.forCourse(course.slug)
-    let deadline = window.deadline,
+    const family =
+      parents && ownAccountId && !commercialExempt && !selection.master
+        ? await this.deps.parentSchool?.(ownAccountId)
+        : null
+    let deadline = Math.min(window.deadline, family?.validUntil ?? Infinity),
       last = window.started.getTime(),
       closed = false
     const assertCurrent = () => {
@@ -156,9 +161,16 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     const profileLicense = recorded?.profileLicense
-    if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
+    if (
+      !family &&
+      !commercialExempt &&
+      !selection.master &&
+      !selection.bySlug.size &&
+      !profileLicense
+    )
       return { viewMode: 'study', courses: [] }
     const candidates =
+      family ||
       commercialExempt ||
       selection.master ||
       (profileLicense && (!recorded?.supplemental || recorded.includesJourney))
@@ -167,7 +179,7 @@ export class LearnerCoursesService {
             [...selection.bySlug.keys()],
             learner,
           )
-    if (selection.master && selection.bySlug.size) {
+    if ((family || selection.master) && selection.bySlug.size) {
       const present = new Set(candidates.map((course) => course.slug)),
         missing = [...selection.bySlug.keys()].filter((slug) => !present.has(slug))
       if (missing.length)
@@ -227,7 +239,10 @@ export class LearnerCoursesService {
       if (
         !state ||
         state.course.version !== course.version ||
-        (!entitlement && !license && !commercialExempt)
+        (!entitlement &&
+          !license &&
+          !commercialExempt &&
+          !(family && isParentsCourse(course) && course.status === 'published'))
       )
         throw new LearningConflictError()
       const direct = license?.independent
@@ -254,8 +269,9 @@ export class LearnerCoursesService {
           course,
           entitlement ?? {
             accessType: license?.resource.kind === 'journey' ? 'journey' : 'course',
-            expiresAt:
-              license?.coverage.validUntil == null
+            expiresAt: family
+              ? new Date(family.endsAt).toISOString()
+              : license?.coverage.validUntil == null
                 ? null
                 : new Date(license.coverage.validUntil).toISOString(),
           },

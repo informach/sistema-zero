@@ -118,7 +118,11 @@ export class LearningLessonAuthorization {
         )
           throw new AccessDeniedError()
         if (!commercialExempt) {
-          const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
+          const {
+            entitlement,
+            course: currentCourse,
+            familyProofUntil,
+          } = await this.deps.legacy.requireById(
             context.accountId,
             course.id,
             actor.privileged,
@@ -129,13 +133,18 @@ export class LearningLessonAuthorization {
           if (currentCourse.id !== course.id || currentCourse.version !== course.version)
             throw new LearningIdentityUnavailableError()
           const source = entitlement.toSnapshot()
-          grantDeadline = source.expiresAt?.getTime() ?? Infinity
-          commerceAccessSource = {
-            entitlementId: source.id,
-            sourceKind: source.sourceKind,
-            sourceId: source.sourceId,
-            subscriptionId: source.subscriptionId,
-          }
+          grantDeadline = Math.min(
+            source.expiresAt?.getTime() ?? Infinity,
+            familyProofUntil ?? Infinity,
+          )
+          commerceAccessSource = familyProofUntil
+            ? null
+            : {
+                entitlementId: source.id,
+                sourceKind: source.sourceKind,
+                sourceId: source.sourceId,
+                subscriptionId: source.subscriptionId,
+              }
         }
       } else {
         const sid = IdentityUuidSchema.safeParse(actor.regularSessionId)

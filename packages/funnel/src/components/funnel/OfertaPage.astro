@@ -19,6 +19,7 @@ import ComunidadeContinuarBody from './oferta/ComunidadeContinuarBody.astro'
 import CursoPaisAutismoBody from './oferta/CursoPaisAutismoBody.astro'
 import Desafio917Body from './oferta/Desafio917Body.astro'
 import DesafioAdultoBody from './oferta/DesafioAdultoBody.astro'
+import EscolaPaisBody from './oferta/EscolaPaisBody.astro'
 import GuiaPaisBody from './oferta/GuiaPaisBody.astro'
 
 // Cada funil tem o seu corpo de oferta, escolhido pela CHAVE do funil (nunca por exclusão: um funil
@@ -48,7 +49,7 @@ const corpo =
                 ? 'guia-pais'
                 : f.key === AUTISMO_FRUSTRACOES.key
                   ? 'curso-autismo'
-                  : null
+                  : f.parentsCourseSlug ? 'escola-pais' : null
 if (!corpo) throw new Error(`Funil sem corpo de oferta declarado: ${f.key}`)
 ---
 
@@ -73,6 +74,8 @@ if (!corpo) throw new Error(`Funil sem corpo de oferta declarado: ${f.key}`)
     <CadeAdultoBody {...bodyProps} />
   ) : corpo === 'guia-pais' ? (
     <GuiaPaisBody {...bodyProps} />
+  ) : corpo === 'escola-pais' ? (
+    <EscolaPaisBody {...bodyProps} />
   ) : corpo === 'curso-autismo' ? (
     <CursoPaisAutismoBody {...bodyProps} />
   ) : (

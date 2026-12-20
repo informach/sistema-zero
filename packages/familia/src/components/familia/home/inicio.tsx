@@ -28,6 +28,7 @@ import {
   temDecisoes,
 } from '@/lib/inicio'
 import { welcomePurposesLine } from '@/lib/welcome-purposes'
+import { SemanaEmFamilia } from './semana-em-familia'
 
 /**
  * O Início do Família (Mesa da família, lote 2), já com tudo lido (`readHome`): o cabeçalho e o
@@ -93,6 +94,12 @@ export function Inicio({
         ) : null}
       </PageBand>
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
+        {home.children.length ? (
+          <SemanaEmFamilia
+            perfis={home.children.map(({ id, name, band }) => ({ id, name, band }))}
+            convidar={resumo.decisions === 0}
+          />
+        ) : null}
         {home.temCrianca ? (
           <ComCrianca home={home} now={now} playUrl={playUrl} />
         ) : (

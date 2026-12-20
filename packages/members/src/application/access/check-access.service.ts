@@ -23,6 +23,7 @@ function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean
 }
 
 export interface CourseAccess {
+  familyProofUntil?: number
   accessReason?: CourseAccessReason
   course: Course
   entitlement: EntitlementAggregate
@@ -93,6 +94,7 @@ export class CheckAccessService {
     private readonly adultCopies?: AdultJourneyCopies,
     private readonly schoolStaff?: SchoolStaffJourneyLicenses,
     private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
+    private readonly parentSchool?: import('./parent-school').ParentSchoolAccess,
   ) {}
 
   async requireBySlug(
@@ -174,6 +176,28 @@ export class CheckAccessService {
       this.clock(),
       { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
     )
+    if (
+      !entitlement &&
+      parentsCourse &&
+      course.status === 'published' &&
+      course.modality === 'recorded'
+    ) {
+      const family = await this.parentSchool?.(userId)
+      const now = this.clock()
+      if (family && family.validUntil > now.getTime())
+        return {
+          course,
+          accessReason: 'parents',
+          familyProofUntil: family.validUntil,
+          entitlement: EntitlementAggregate.virtualCourse(
+            userId,
+            course.slug,
+            now,
+            new Date(family.endsAt),
+            'parent-school',
+          ),
+        }
+    }
     if (!entitlement)
       return this.requireRecordedCohortSeat(userId, course, learnerId ?? userId, scope)
     const active = await this.entitlements.listActiveByUser(userId, this.clock())

@@ -6,14 +6,14 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 **Clipe:** `video-a1-abertura`
 
-**Na tela:** No "eu preparei um presente", sinalizar o presente sem revelar o que é [na edição: caixa de presente fechada e o texto: um presente espera por você no final]. No "meu nome é Helena", mostrar a apresentadora e sua identificação [na edição: Helena, da área de tecnologia]. No "o que é que a gente mais deseja para os nossos filhos", mostrar a reflexão [na edição: pergunta em destaque]. No "a gente vive num mundo de telas", voltar para a apresentadora [na edição: avatar da Helena].
+**Na tela:** No "meu nome é Helena", mostrar a apresentadora e sua identificação [na edição: Helena, da área de tecnologia]. No "o que é que a gente mais deseja para os nossos filhos", mostrar a reflexão [na edição: pergunta em destaque]. No "a gente vive num mundo de telas", voltar para a apresentadora [na edição: avatar da Helena].
 
 **Fala para ElevenLabs:**
 
 ```text
 [upbeat, welcoming voice] Oi! Que bom que você está aqui. A gente vai conversar sobre como transformar o maior vilão dos pais, que são as telas, no nosso maior aliado para ajudar no desenvolvimento dos nossos filhos.
 
-[excited] E, antes de começar, eu já quero te avisar de uma coisa: eu preparei um presente para você e para o seu filho, e ele está guardado lá no final do curso. [short pause] [engaging, energetic, conversational voice] Eu não vou contar agora o que é, para não estragar a surpresa. Só te adianto que não é um material para ler, nem mais um vídeo para assistir. É algo para o seu filho viver, em casa. E que você não vai encontrar em nenhum outro lugar. [upbeat, encouraging voice] Quanto mais você entender do que a gente vai conversar aqui, mais sentido esse presente vai fazer. Então fica comigo até o final, tá?
+[curious] Antes de começar, lembra de uma coisa que o seu filho gosta muito de fazer na tela. Guarda essa cena. No fim do curso, a gente vai voltar a ela e pensar numa mudança pequena que vocês podem experimentar juntos.
 
 [warmly] E, para quem ainda não me conhece, meu nome é Helena. Eu sou da área de tecnologia e sou mãe, e mais para a frente eu te conto como esse assunto entrou na minha casa. [engaging, energetic, conversational voice] Então a nossa conversa aqui vai juntar essas duas coisas: a tecnologia e o desenvolvimento das nossas crianças e dos nossos adolescentes.
 
@@ -36,7 +36,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 **Clipe:** `video-a1-pergunta`
 
-**Na tela:** No "tirar a tela, ninguém vai conseguir", mostrar a apresentadora [na edição: avatar da Helena]. No "o que eu posso oferecer dentro dessa tela para desenvolver o meu filho", mostrar a pergunta [na edição: pergunta em destaque]. No "a tela pode só entreter", comparar os dois usos [na edição: tela que só entretém e tela que faz pensar, lado a lado]. No "que tela é essa, que faz pensar", voltar para a apresentadora [na edição: avatar da Helena]. No "o que a gente vai ver nesse caminho", mostrar o mapa do curso [na edição: os três usos da tela; de onde veio a ideia; como funciona na prática; as dúvidas dos pais; o presente, com a caixa ainda fechada].
+**Na tela:** No "tirar a tela, ninguém vai conseguir", mostrar a apresentadora [na edição: avatar da Helena]. No "o que eu posso oferecer dentro dessa tela para desenvolver o meu filho", mostrar a pergunta [na edição: pergunta em destaque]. No "a tela pode só entreter", comparar os dois usos [na edição: tela que só entretém e tela que faz pensar, lado a lado]. No "que tela é essa, que faz pensar", voltar para a apresentadora [na edição: avatar da Helena]. No "o que a gente vai ver nesse caminho", mostrar o mapa do curso [na edição: os três usos da tela; de onde veio a ideia; como funciona na prática; as dúvidas dos pais; uma experiência em família].
 
 **Fala para ElevenLabs:**
 
@@ -55,6 +55,6 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [curious] E aí você deve estar se perguntando: mas que tela é essa, que faz pensar? E o que o meu filho pode fazer nela? [upbeat, encouraging voice] É isso que a gente vai descobrir junto daqui para a frente.
 
-[curious] E o que a gente vai ver nesse caminho? [engaging, energetic, conversational voice] Primeiro, eu vou te mostrar os três jeitos de usar a tela, e qual deles mais desenvolve. Depois, eu te conto de onde veio essa ideia, lá dentro da minha casa, e por onde o seu filho pode começar. Aí eu te mostro como isso funciona na prática, e você vai ver que não é difícil. A gente também conversa sobre as dúvidas que os pais mais têm. [excited] E, lá no final, você abre o presente. [upbeat, encouraging voice] Clique em Concluir aula para continuar.
+[curious] E o que a gente vai ver nesse caminho? [engaging, energetic, conversational voice] Primeiro, eu vou te mostrar os três jeitos de usar a tela, e qual deles mais desenvolve. Depois, eu te conto de onde veio essa ideia, lá dentro da minha casa, e por onde o seu filho pode começar. Aí eu te mostro como isso funciona na prática, e você vai ver que não é difícil. A gente também conversa sobre as dúvidas que os pais mais têm. [excited] E, lá no final, a gente monta um plano para experimentar em casa. [upbeat, encouraging voice] Clique em Concluir aula para continuar.
 ```
 

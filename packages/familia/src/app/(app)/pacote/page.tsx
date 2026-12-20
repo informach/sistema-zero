@@ -1,3 +1,4 @@
+import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { Metadata } from 'next'
@@ -94,11 +95,12 @@ export default async function PackageLockPage({
   // O curso à venda sozinho, pela oferta de venda dele: o curso para pais (produto do Kids, #32)
   // e, desde o lote 6 da Mesa da família, o curso do adulto. Sem oferta à venda agora, só o
   // pacote: nunca preço inventado.
-  const saleOffer = course?.salesOfferRef
-    ? await getSaleOfferReadonly(course.salesOfferRef, parentCourse ? 'kids' : 'adult').catch(
-        () => null,
-      )
+  const school = parentCourse && course ? parentSchoolCourse(course.courseSlug) : null
+  const saleRef = course?.salesOfferRef ?? (school ? `${school.slug}-avulso` : null)
+  const resolved = saleRef
+    ? await getSaleOfferReadonly(saleRef, parentCourse ? 'kids' : 'adult').catch(() => null)
     : null
+  const saleOffer = school && resolved?.product.sku !== school.slug ? null : resolved
   if (
     origin.kind === 'tool' &&
     tools?.kind === 'ready' &&

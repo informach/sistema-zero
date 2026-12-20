@@ -30,12 +30,12 @@ A apostila tem dez páginas. As páginas 2 a 8 acompanham as aulas de 1 a 7. A p
 3. Anexar [apostila.pdf](apostila.pdf) no bloco de materiais da terceira parte da aula 1. A lista de anexos está vazia até o envio real. Conferir o download com a conta de responsável. O [gerador do PDF](../../../aulas-interativas-tecnico/recursos/pensar-tambem-se-treina/gerar-apostila.py) usa as fontes do projeto.
 4. Os seis desafios das aulas 2 a 7 têm duas perguntas comentadas cada. A conclusão não depende deles, da atividade de casa, de uma compra ou de entrega de criação. Na aula 8, conferir a emissão do certificado como registro do curso do adulto. Validar fundo, assinaturas e carga horária no Admin. Não reaproveitar assinaturas por conta própria.
 5. Conferir na versão que será publicada o [Mapa de habilidades](../../../../packages/core/src/skills/index.ts), o [cartão no Família](../../../../packages/familia/src/app/%28app%29/minha-familia/_components/child-skills.tsx), o Pensa, o pedido do Mural no Explorador e o acesso às atividades por perfil. Mostrar apenas telas de demonstração autorizadas. O jogo da gata e os problemas ilustrativos não são ofertas de projetos prontos.
-6. Na aula 8, o convite editorial é experimentar o plano em casa e conhecer os cursos de preparação matemática e educação financeira quando disponíveis. Confirmar os títulos no catálogo. Uma oferta comercial ainda depende de decisão. O curso não anuncia pacote, preço, presente ou prazo.
+6. Na aula 8, o convite editorial é experimentar o plano em casa e conhecer os cursos de preparação matemática e educação financeira quando disponíveis. Confirmar os títulos no catálogo. A compra avulsa custa R$ 97 e dá acesso permanente. A assinatura mensal ou anual inclui o curso enquanto estiver ativa. O curso não anuncia pacote, preço, presente ou prazo.
 7. Antes do lançamento, testar no ambiente de homologação a inscrição por código, a conta de responsável, os vídeos, o anexo, o quiz opcional, a retomada, o certificado e os lembretes de início, retomada e conclusão. Confirmar que o curso não aparece como atividade do perfil infantil.
 
-### Transição do curso de entrada
+### Relação com o curso de entrada
 
-A substituição de *Transformando o vilão em aliado* está planejada. Manter o acesso anterior, os certificados e o benefício `vilao-em-aliado-cade` de quem já o recebeu. Decidir sobre arquivo e endereço da página pública `/kids/vilao-em-aliado`. Depoimentos do curso anterior não atestam resultados deste curso.
+Os dois cursos são independentes. Transformando o vilão em aliado continua no Mapa de habilidades. Pensar também se treina aprofunda o acompanhamento familiar. Ambos integram a Escola de Pais no Família, com compra avulsa, assinatura ou cortesia de campanha.
 
 Somente após a publicação e a verificação de direitos, avaliar com a equipe a troca de `PARENT_ENTRY_COURSE`, da tela de inscrição e dos destinos de `parentLesson`. Pensar em passos leva à aula 3, testar e corrigir e persistir à aula 4, planejar, dividir o problema e criar e mostrar à aula 5. Conferir o teste do Mapa e as prévias dos lembretes antes de alterar os destinos.
 

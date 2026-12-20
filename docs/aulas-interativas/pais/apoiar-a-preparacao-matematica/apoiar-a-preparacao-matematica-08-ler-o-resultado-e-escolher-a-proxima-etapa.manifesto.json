@@ -15,6 +15,16 @@
     {
       "key": "video-8-aplicar",
       "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md, Parte 3."
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Como acompanhar a preparação matemática",
+        "bodyText": "Conheceu estratégias para apoiar a resolução de problemas, analisar tentativas e planejar a próxima etapa de estudo em família."
+      }
     }
   ],
   "sections": [
@@ -23,13 +33,17 @@
       "title": "Ler o resultado e escolher a próxima etapa",
       "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
       "intent": "explanation",
-      "blockKeys": ["video-8-ideia"],
+      "blockKeys": [
+        "video-8-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-8-ideia"]
+        "blockIds": [
+          "video-8-ideia"
+        ]
       }
     },
     {
@@ -37,13 +51,17 @@
       "title": "Uma situação para analisar",
       "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
       "intent": "explanation",
-      "blockKeys": ["video-8-caso"],
+      "blockKeys": [
+        "video-8-caso"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-8-caso"]
+        "blockIds": [
+          "video-8-caso"
+        ]
       }
     },
     {
@@ -51,13 +69,19 @@
       "title": "Leve a ideia para sua prática",
       "objective": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
       "intent": "explanation",
-      "blockKeys": ["video-8-aplicar"],
+      "blockKeys": [
+        "video-8-aplicar",
+        "certificado"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-8-aplicar"]
+        "blockIds": [
+          "video-8-aplicar",
+          "certificado"
+        ]
       }
     }
   ]

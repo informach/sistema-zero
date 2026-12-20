@@ -10,6 +10,7 @@ import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { PURCHASE_FULFILLMENT_POLICY } from '../commerce/purchase-delivery'
+import { TRIAL_POLICY } from './family-trial'
 
 export const AccessSelectionSchema = z
   .strictObject({
@@ -63,6 +64,16 @@ export function familyCourseSupplements(
   familyId: string | null,
 ) {
   return evidence.filter(({ grant, allocation }) => {
+    if (grant.source.kind === 'manual' && grant.policyVersion === TRIAL_POLICY)
+      return (
+        grant.beneficiary.kind === 'family' &&
+        grant.beneficiary.familyId === familyId &&
+        grant.endsAt !== null &&
+        allocation?.profileId === profileId &&
+        allocation.owner.kind === 'family' &&
+        allocation.owner.familyId === familyId &&
+        (grant.resource.kind === 'journey' || grant.resource.kind === 'digital_catalog')
+      )
     if (grant.source.kind === 'manual')
       return (
         grant.resource.kind === 'course' &&

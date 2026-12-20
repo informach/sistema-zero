@@ -58,8 +58,10 @@ export interface PackageLockViewProps {
   outroAdulto?: string | null
 }
 
-/** "R$ 97 · acesso por 6 meses": o preço e o prazo da oferta (sem prazo fixo, só o preço). */
+/** "R$ 97 · acesso por 6 meses": o preço e o prazo da oferta. */
 export function precoDoCursoSozinho(offer: CommerceCatalogOffer): string {
+  if (offer.accessMode === 'lifetime' && offer.pricingMode === 'one_time')
+    return `${money(offer.priceCents)} · acesso permanente`
   const acesso = accessText(offer)
   return acesso
     ? `${money(offer.priceCents)} · ${acesso.charAt(0).toLowerCase()}${acesso.slice(1)}`

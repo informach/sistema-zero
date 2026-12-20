@@ -161,7 +161,7 @@ test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formati
       const required = sections.flatMap((s) => s.completion?.blockIds ?? [])
       expect(required.sort(), file).toEqual(
         blocks
-          .filter((b) => ['video', 'interactive'].includes(b.content.kind))
+          .filter((b) => ['video', 'interactive', 'certificate'].includes(b.content.kind))
           .map((b) => b.id)
           .sort(),
       )

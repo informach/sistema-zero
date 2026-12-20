@@ -2,7 +2,7 @@
  * Run after `bun run build`: node --import tsx tests/browser/curso-pais-vilao.ts
  *
  * A página do guia para pais (`/kids/vilao-em-aliado`), desde 25/11/2026 a página de VENDA do funil
- * `kids/vilao-em-aliado` (R$ 27, seis meses), que abre no modo presente pelos links de campanha e de
+ * `kids/vilao-em-aliado` (R$ 47, acesso permanente), que abre no modo presente pelos links de campanha e de
  * embaixador (`?presente=<código>`). Sobe o build com um catálogo e um referrals falsos (pelo
  * gateway falso, que não confere o HMAC) e confere, a 320, 390, 768 e 1440 px: um h1, tema Kids,
  * página indexável, sem rolagem lateral, imagens carregadas, o bloco de compra no topo com o preço
@@ -91,15 +91,14 @@ const gateway = createServer((req, res) => {
         slug: OFERTA,
         name: 'Transformando o vilão em aliado',
         isAvailable: true,
-        priceCents: 2700,
+        priceCents: 4700,
         currency: 'BRL',
         guaranteeDays: 7,
         pricingMode: 'one_time',
         billingIntervalMonths: null,
-        // A venda do guia é por 6 meses (decisão de 27/11/2026): o contrato da página recusa vitalícia.
-        accessMode: 'fixed',
-        accessDurationValue: 6,
-        accessDurationUnit: 'months',
+        accessMode: 'lifetime',
+        accessDurationValue: null,
+        accessDurationUnit: null,
         product: { name: 'Transformando o vilão em aliado' },
         content: { allowsCoupon: true },
       })
@@ -257,12 +256,12 @@ try {
       `${largura}: botão do topo`,
     )
     const compra = page.locator('section#oferta')
-    assert.match(await compra.innerText(), /R\$\s?27/, `${largura}: preço do catálogo`)
+    assert.match(await compra.innerText(), /R\$\s?47/, `${largura}: preço do catálogo`)
     assert.equal(await compra.locator('[data-checkout-cta]').count(), 1, `${largura}: comprar`)
     assert.equal(await compra.locator('input[name="email"]').count(), 0, `${largura}: sem cadastro`)
     assert.equal(await page.locator('section.c9-fim a[href="#oferta"]').count(), 1)
     const corpo = await page.locator('body').innerText()
-    assert.match(corpo, /6 meses/, `${largura}: prazo da venda`)
+    assert.match(corpo, /acesso permanente/, `${largura}: prazo da venda`)
     assert.doesNotMatch(
       corpo,
       /1 ano|12 meses|183 dias/,
@@ -296,7 +295,7 @@ try {
   await page.evaluate(() => window.scrollTo(0, 1900))
   const barra = page.locator('[data-presente-barra]')
   await barra.locator('a').waitFor({ state: 'visible' })
-  assert.match(await barra.innerText(), /R\$\s?27\s+Pagamento único\s+Quero o guia/)
+  assert.match(await barra.innerText(), /R\$\s?47\s+Pagamento único\s+Quero o guia/)
   assert.ok(
     await barra.evaluate((el) => el.scrollWidth <= el.clientWidth),
     'barra sem rolagem lateral',
@@ -322,7 +321,7 @@ try {
     const cartao = page.locator('#oferta .c9-plano')
     assert.match(
       await cartao.innerText(),
-      /Um presente da campanha Encontro de pais para você[\s\S]*De R\$\s?27 por\s+R\$\s?0\s+sem custo e sem cartão\s+6 meses de acesso ao guia, contados do cadastro\.\s+Quero o meu presente/,
+      /Um presente da campanha Encontro de pais para você[\s\S]*De R\$\s?47 por\s+R\$\s?0\s+sem custo e sem cartão\s+6 meses de acesso ao guia, contados do cadastro\.\s+Quero o meu presente/,
       `presente ${largura}: cartão`,
     )
     // Um cartão só: nada de moldura do formulário dentro dele.

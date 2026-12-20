@@ -125,6 +125,7 @@
     "./help": "./src/help/index.ts",
     "./referrals": "./src/referrals/index.ts",
     "./course/certificate": "./src/course/certificate.ts",
+    "./course/parent-school": "./src/course/parent-school.ts",
     "./course/learner": "./src/course/learner.ts",
     "./course/distribution": "./src/course/distribution.ts",
     "./course/modality": "./src/course/modality.ts",

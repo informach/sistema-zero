@@ -509,6 +509,36 @@ function LearningTab({ query }: { query: string }) {
           ? 'Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa.'
           : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. As contas de teste da equipe podem entrar nestes números.'}
       </p>
+      {platformWide && data.familyTrial ? (
+        <IndicatorCard
+          question="Como as famílias aproveitaram os sete dias?"
+          answer="Famílias que ativaram o presente no período e já completaram os sete dias."
+          howToRead="O uso considera o último registro diário de atividade no Kids dentro dos sete dias. A contratação conta o início de um pacote mensal ou anual nesse intervalo. Grupos pequenos ficam ocultos."
+        >
+          <Table>
+            <TableBody>
+              <TableRow>
+                <TableCell>Ativaram o presente</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {countLabel(data.familyTrial.activated)}
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>Usaram o Kids</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {countLabel(data.familyTrial.used)}
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>Iniciaram um pacote</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {countLabel(data.familyTrial.subscribed)}
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </IndicatorCard>
+      ) : null}
       {platformWide ? <PlatformLearning data={data} activation={activation} bands={bands} /> : null}
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
         <div className="min-w-0 space-y-1">

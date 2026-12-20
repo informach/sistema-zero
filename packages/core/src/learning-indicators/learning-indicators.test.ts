@@ -21,6 +21,27 @@ describe('indicadores de aprendizagem', () => {
     expect(indicatorCount(10)).toBe(10)
   })
 
+  test('a semana exige escopo global e protege pequenos grupos e complementos', () => {
+    const accepts = (
+      activated: number | null,
+      used: number | null,
+      subscribed: number | null,
+      scope = 'tudo',
+    ) =>
+      learningIndicatorsSchema.safeParse({
+        ...base,
+        scope,
+        familyTrial: { activated, used, subscribed },
+      }).success
+    expect(accepts(null, null, null)).toBe(true)
+    expect(accepts(20, 10, 0)).toBe(true)
+    expect(accepts(20, 10, 0, 'meus_cursos')).toBe(false)
+    expect(accepts(9, null, null)).toBe(false)
+    expect(accepts(20, 11, null)).toBe(false)
+    expect(accepts(20, null, 1)).toBe(false)
+    expect(accepts(null, 10, null)).toBe(false)
+  })
+
   test('o contrato é estrito: nada por pessoa entra', () => {
     expect(learningIndicatorsSchema.safeParse(base).success).toBe(true)
     expect(learningIndicatorsSchema.safeParse({ ...base, people: [] }).success).toBe(false)

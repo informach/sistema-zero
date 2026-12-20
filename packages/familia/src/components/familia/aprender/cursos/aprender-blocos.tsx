@@ -402,7 +402,8 @@ export function AcaoDoCurso({
         prefetch={false}
         className={cn('sz-btn-outline', BOTAO_PEQUENO, className)}
       >
-        Ver o pacote<span className="sr-only">: {course.title}</span>
+        {course.forParents ? 'Ver opções' : 'Ver o pacote'}
+        <span className="sr-only">: {course.title}</span>
       </Link>
     )
   const href = cursoHref(
