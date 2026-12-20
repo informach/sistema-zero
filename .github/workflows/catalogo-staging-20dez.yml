@@ -6,17 +6,17 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: leitura-aulas-staging-20dez
+  group: operacao-catalogo-staging-20dez
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ff77505324fc2b13f96195d6a48c91d73ef026e3'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1dcb59be44258b117e91ec766ac66221d6f54617'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: f254e816aa10a3d6ae1f869310fef3b0e1e213f3
+          ref: f6b493aa318ad72fd69a20a3d8d619c57679ebc4
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -24,17 +24,8 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
-            packages
-            patches
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - name: Preparar adaptador privado do Admin
-        run: |
-          bun install --frozen-lockfile --ignore-scripts
-          bun build packages/admin/src/server/r2.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - uses: ./.github/actions/setup-railway
-      - name: apostila
+      - name: percursos
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -63,7 +54,7 @@ jobs:
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
+          const mail=execFileSync('git',['show','-s','--format=%ae','f6b493aa318ad72fd69a20a3d8d619c57679ebc4'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
@@ -79,83 +70,70 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
-             const b64=gzipSync(body).toString('base64')
-             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
-           }
            return remote(cmd)
           }
-          function storage(cmd,input){
-           const ssh=prepareSsh(process.env)
-           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
-           try{
-            let output=''
-            try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','e00eca0b-5323-4424-9b58-fdb073cfce82','-i',ssh.identity,'--','node','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
-            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
-            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
-            return JSON.parse(result.slice(12))
-           }finally{ssh.dispose()}
-          }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return attach(p,call)')+'\n'+attach.toString()
-          async function attach(p,call){
-           const {slug,key,bytes,stage}=p.payload
-           if(!['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].includes(slug)||!key.startsWith('cursos/'+slug+'/staging/'))throw Error('escopo')
-           const matches=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
-           if(matches.length!==1)throw Error('curso')
-           const c=await call('/courses/'+matches[0].id)
-           const first=c.modules[0].lessons[0]
-           if(c.status!=='draft'||c.learner!=='parents'||c.audience!=='kids'||first.slug!==slug+'-aula-1'||first.isPublished)throw Error('aula')
-           const path='/lessons/'+first.id+'/draft'
-           let d=await call(path)
-           const blocks=d.document.blocks.filter(b=>b.content.kind==='materials')
-           if(blocks.length!==1)throw Error('material')
-           const b=blocks[0],url='r2priv:'+key
-           const found=d.document.attachments.find(a=>a.url===url&&a.sizeBytes===bytes)
-           if(d.document.attachments.length!==Number(!!found)||b.content.items.length>Number(!!found))throw Error('independente')
-           if(stage==='pre')return {ok:true,version:d.revision}
-           if(p.payload.version!==d.revision)throw Error('versao')
-           const id=found?.id??crypto.randomUUID(),label='Apostila · '+c.title
-           async function change(change){
-           const saved=await call(path,'PATCH',{operationId:crypto.randomUUID(),expectedRevision:d.revision,change})
-           d=await call(path)
-           if(saved.revision&&saved.revision!==d.revision)throw Error('versao')
+          const publication=readFileSync(math+'publicacao-remota.mjs','utf8')
+          const source=original.replace('return perform(p, call)','return link(p,call)')+'\n'+publication+'\n'+link.toString()
+          async function link(p,call){
+           const libs=new Map()
+           let after=''
+           for(let n=0;n<80;n++){
+            const res=await call('/activity-libraries?limit=20'+after)
+            for(const l of res.items)libs.set(l.slug,l.id)
+            if(!res.nextCursor)break
+            after='&after='+encodeURIComponent(JSON.stringify(res.nextCursor))
            }
-           if(!found)await change({type:'attachments',attachments:[{id,url,label,fileType:'application/pdf',sizeBytes:bytes,zappyStudentNotebook:false}]})
-           if(!b.content.items.length)await change({type:'block',block:{id:b.id,content:{...b.content,items:[{id:'apostila-1',kind:'file',attachmentId:id,label}]}}})
-           return {ok:d.document.attachments.some(a=>a.id===id&&a.url===url&&a.sizeBytes===bytes)&&d.document.blocks.find(x=>x.id===b.id).content.items.some(x=>x.attachmentId===id)}
+           const {tracks,old}=p.payload
+           const result=[]
+           const matrix=await call('/band-tracks')
+           for(const expected of tracks){
+           const {ageBand,areaSlug,items}=expected
+           const out={ageBand,areaSlug}
+           try{
+           const found=matrix.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand===ageBand&&t.areaSlug===areaSlug)
+           if(found.length!==1)throw Error('identidade')
+           const path='/band-tracks/'+found[0].id
+           const track=await call(path)
+           if(track.status!=='published'||track.archived||track.ageBand!==ageBand||track.areaSlug!==areaSlug)throw Error('trilha')
+           const expectedIds=[]
+           for(const {kind,slug} of items){
+           if(kind==='library'){
+           if(!libs.has(slug))throw Error('biblioteca')
+           expectedIds.push(libs.get(slug))
+           }else if(kind==='course'){
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           const selected=list.items.filter(x=>x.slug===slug&&x.status==='published')
+           if(selected.length!==1)throw Error('curso')
+           expectedIds.push(selected[0].id)
+           }else throw Error('tipo')
+           }
+           const aligned=xs=>xs.length===items.length&&xs.every((x,i)=>x.id===expectedIds[i]&&x.kind===items[i].kind&&x.state==='live')
+           if(ageBand==='realizador'&&areaSlug==='matematica'&&track.name==='Matemática · Realizador'&&track.items.length===23){
+           const extra=track.items.filter(x=>!expectedIds.includes(x.id))
+           if(old.length!==13||extra.length!==13||!old.every(s=>s.startsWith('avaliacao-')&&s.endsWith('-realizador')&&extra.some(x=>x.kind==='library'&&x.id===libs.get(s)&&!x.challenge&&!x.unitId)))throw Error('extras')
+           const retained=expectedIds.map(id=>track.items.find(x=>x.id===id))
+           if(retained.some(x=>!x)||!aligned(retained)||retained.some(x=>x.unitId))throw Error('divergencia')
+           const next=retained.map(({kind,id,challenge})=>({kind,id,challenge,unit:null}))
+           await call(path,'PATCH',{version:track.version,status:'published',items:next})
+           out.detached=extra.length
+           }
+           const live=await call(path)
+           out.matches=aligned(live.items)
+           out.total=live.items.length
+           out.visible=live.items.filter(x=>x.state==='live').length
+           out.examCount=live.items.filter(x=>[...libs.entries()].some(([slug,id])=>slug.startsWith('avaliacao-')&&id===x.id)).length
+           if(!out.matches)out.order=live.items.map(x=>[...libs.entries()].find(([s,id])=>id===x.id)?.[0]??x.kind)
+           }catch(e){out.error=e.message.replace(/[0-9a-f-]{20,}/g,'*').slice(0,100)}
+           result.push(out)
+           }
+           return result
           }
-          async function upload(){
-           const e=process.env
-           if(e.RAILWAY_SERVICE_NAME!=='admin'||e.RAILWAY_SERVICE_ID!=='e00eca0b-5323-4424-9b58-fdb073cfce82'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||(e.COURSE_PUBLICATION_ENVIRONMENT&&e.COURSE_PUBLICATION_ENVIRONMENT!=='staging'))throw Error('alvo')
-           const {readFileSync}=require('node:fs')
-           const {createHash}=require('node:crypto')
-           const {gunzipSync}=require('node:zlib')
-           const {bundle,slug,sha,file,key}=JSON.parse(gunzipSync(Buffer.from(readFileSync(0,'utf8').trim(),'base64')))
-           const bytes=Buffer.from(file,'base64')
-           if(sha!==createHash('sha256').update(bytes).digest('hex')||key!=='cursos/'+slug+'/staging/'+sha+'/apostila.pdf'||!['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].includes(slug))throw Error('arquivo')
-           const adapter={exports:{}}
-           new Function('module','exports','require',bundle)(adapter,adapter.exports,require)
-           const {r2DigestPrivateObject,r2PutObjectPrivate}=adapter.exports
-           const exists=await r2DigestPrivateObject(key,bytes.length)
-           if(!exists)await r2PutObjectPrivate({key,body:bytes,contentType:'application/pdf'})
-           const stored=await r2DigestPrivateObject(key,bytes.length)
-           return {ok:stored?.sha256===sha&&stored?.bytes===bytes.length&&stored?.contentType==='application/pdf'}
-          }
-          const cmd='('+upload.toString()+')().then(r=>console.log("SZ_CATALOGO="+JSON.stringify(r))).catch(e=>console.log("SZ_FALHA="+(["alvo","arquivo"].includes(e.message)?e.message:e.name)))'
-          for(const [slug,sha] of Object.entries({'pensar-tambem-se-treina':'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca','tecnologia-para-aprender-a-vida-toda':'ee418e6d246add168ae68d2c1ea4c5a2c28a1b2dbb0b66d430de450e46caa084'})){
-           const pdf=readFileSync(dir+'pais/'+slug+'/apostila.pdf')
-           const key='cursos/'+slug+'/staging/'+sha+'/apostila.pdf'
-           const payload={slug,key,bytes:pdf.length}
-           const runApi=extra=>request(source,async(p,payload)=>run({...p,payload}),{...payload,...extra})
-           const pre=runApi({stage:'pre'})
-           if(!pre.ok)throw Error('escopo')
-           const uploaded=storage(cmd,gzipSync(JSON.stringify({bundle:readFileSync('/tmp/admin-catalogo.cjs','utf8'),file:pdf.toString('base64'),slug,sha,key})).toString('base64'))
-           if(!uploaded.ok)throw Error('digest')
-           const {ok}=runApi({stage:'attach',version:pre.version})
-           console.log('CATALOGO privada '+JSON.stringify({slug,bytes:pdf.length,ok}))
-           if(!ok)throw Error('vinculo')
-          }
+          const m=read(math+'catalogo-staging.json')
+          const f=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
+          const old=m.libraries.filter(l=>!m.tracks.some(t=>t.items.some(x=>x.slug===l.slug))).map(l=>l.slug)
+          const tracks=[...m.tracks,...f.tracks.map(t=>({...t,areaSlug:'educacao-financeira'}))].filter(x=>x.audience==='kids')
+          tracks.push({ageBand:'faisca',areaSlug:'computacao',items:comp.map(m=>({kind:'library',slug:m.library.slug}))})
+          const results=request(source,async(p,payload)=>run({...p,payload}),{tracks,old})
+          for(const row of results){console.log('CATALOGO percurso '+JSON.stringify(row));if(!row.matches)process.exitCode=1}
           NODE
