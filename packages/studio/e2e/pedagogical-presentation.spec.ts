@@ -20,18 +20,19 @@ for (const band of AGE_BANDS) {
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
     await page.getByRole('button', { name: startByBand[band], exact: true }).click()
-    if (band === 'faisca') {
-      // Na Faísca o primeiro toque escolhe o palco. O Estúdio dá o nome inicial.
+    const criaNoPalco = band === 'faisca' || band === 'explorador'
+    if (criaNoPalco) {
+      // Nas duas faixas, a criança escolhe o palco e o Estúdio dá o nome inicial.
       await page
-        .locator('[data-sz-faisca-start]')
-        .getByRole('button', { name: 'No palco', exact: true })
+        .getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+        .getByRole('button', { name: /^No palco\b/ })
         .click()
     } else {
       await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
       await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
     }
     await page.locator('.blocklySvg').first().waitFor()
-    if (!['faisca', 'explorador'].includes(band))
+    if (!criaNoPalco)
       await expect(
         page.locator('.blocklyToolboxCategory').filter({ hasText: 'Programação' }),
       ).toBeVisible()
@@ -55,7 +56,7 @@ for (const band of AGE_BANDS) {
     await page.getByRole('button', { name: 'Desfazer', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Refazer', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Refazer', exact: true }).click()
-    if (['faisca', 'explorador'].includes(band)) {
+    if (criaNoPalco) {
       // Cena Viva (C4): o projeto novo destas faixas se controla pelo palco; a barra de cima não
       // repete Rodar nem Parar.
       await expect(page.getByRole('button', { name: 'Parar', exact: true })).toHaveCount(0)
