@@ -9,23 +9,120 @@
       "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a03-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. O clube precisa de 60 adesivos. A vende 20 por R$ 14 e cobra R$ 6 por pedido. B vende 30 por R$ 23 com entrega incluída.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte os totais para a mesma quantidade.",
+                "hints": [
+                  "Use três pacotes de A e dois de B. Some um frete ao pedido de A.",
+                  "Quanto A economiza em produtos? Compare esse valor ao frete único."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "Por que A perde mesmo cobrando menos por adesivo antes da entrega?",
+                  "titulo": "Adesivos por lote",
+                  "consulta": "O clube precisa de 60 adesivos. A vende 20 por R$ 14 e cobra R$ 6 por pedido. B vende 30 por R$ 23 com entrega incluída.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["A sem frete", "A entregue", "B entregue"],
+                    "itens": ["R$ 46", "R$ 42", "R$ 48", "R$ 60"]
+                  },
+                  "respostas": [
+                    "Cada pacote de A paga frete.",
+                    "O frete supera os R$ 4 de vantagem inicial.",
+                    "Dois pacotes de A bastam."
+                  ],
+                  "leituras": [
+                    "O clube precisa de 60 adesivos. A vende 20 por R$ 14 e cobra R$ 6 por pedido. B vende 30 por R$ 23 com entrega incluída. Destinos. A sem frete, A entregue, B entregue. Peças. R$ 46, R$ 42, R$ 48, R$ 60.",
+                    "Opção 1. Cada pacote de A paga frete. Opção 2. O frete supera os R$ 4 de vantagem inicial. Opção 3. Dois pacotes de A bastam."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja tem o menor total entregue?",
+                    "opcoes": ["Loja A", "Loja B", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Use três pacotes de A e dois de B. Some um frete ao pedido de A.",
+                  "tente": "Teste a explicação. Quanto A economiza em produtos? Compare esse valor ao frete único.",
+                  "explanation": "Em A, cada adesivo custa R$ 0,70 antes da entrega. Os R$ 42 viram R$ 48. B entrega os mesmos 60 adesivos por R$ 46."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 210. A equipe tem R$ 60 e planeja guardar R$ 30 por semana. Na terceira semana, só poderá guardar R$ 10. Não há rendimento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre o plano com o aporte menor.",
+                "hints": [
+                  "Some apenas R$ 10 na terceira semana. Volte a R$ 30 nas seguintes.",
+                  "Calcule a diferença entre R$ 210 e o saldo final."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "Que ajuste fecha exatamente a meta na quinta semana?",
+                  "titulo": "Meta de R$ 210",
+                  "consulta": "Meta de R$ 210. A equipe tem R$ 60 e planeja guardar R$ 30 por semana. Na terceira semana, só poderá guardar R$ 10. Não há rendimento.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Fim da 2ª semana", "Fim da 3ª", "Fim da 5ª"],
+                    "itens": ["R$ 210", "R$ 130", "R$ 120", "R$ 190"]
+                  },
+                  "respostas": [
+                    "Acrescentar R$ 10 na quarta e R$ 10 na quinta.",
+                    "Pular a terceira semana.",
+                    "Contar juros de R$ 30."
+                  ],
+                  "leituras": [
+                    "Meta de R$ 210. A equipe tem R$ 60 e planeja guardar R$ 30 por semana. Na terceira semana, só poderá guardar R$ 10. Não há rendimento. Destinos. Fim da 2ª semana, Fim da 3ª, Fim da 5ª. Peças. R$ 210, R$ 130, R$ 120, R$ 190.",
+                    "Opção 1. Acrescentar R$ 10 na quarta e R$ 10 na quinta. Opção 2. Pular a terceira semana. Opção 3. Contar juros de R$ 30."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta de R$ 210 será atingida até o fim da quinta semana?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[2, 1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Some apenas R$ 10 na terceira semana. Volte a R$ 30 nas seguintes.",
+                  "tente": "Teste a explicação. Calcule a diferença entre R$ 210 e o saldo final.",
+                  "explanation": "Quatro aportes de R$ 30 e um de R$ 10 somam R$ 130. Com os R$ 60 iniciais são R$ 190. Dois reforços de R$ 10 cobrem a diferença."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "Comparar o que realmente se compra",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "Quanto falta e em quanto tempo?",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar preço por unidade com frete e testar o prazo de uma meta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

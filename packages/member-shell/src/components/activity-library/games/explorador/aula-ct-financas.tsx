@@ -35,6 +35,10 @@ export function AulaCtFinancas({
     const timer = setTimeout(() => mostrar(demo === 3 ? 0 : demo + 1), demo === 2 ? 1600 : 950)
     return () => clearTimeout(timer)
   }, [demo])
+  const prev = config.previsao
+  const antes = prev && play.previsao == null
+  const hipotese = prev && play.previsao != null ? prev.opcoes[play.previsao] : undefined
+  const observado = prev?.opcoes.find((_, i) => marks.has(`observado-${i}`))
   const feito = marks.has('concluida')
   const etapa = feito || marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
   const locked = etapa || disabled || demo > 0
@@ -69,7 +73,17 @@ export function AulaCtFinancas({
   const itens = exemplo && t.tipo !== 'extrato' ? ['R$ 6', 'R$ 10'] : t.itens
   const Icon = t.tipo === 'extrato' ? Wallet : t.tipo === 'etapas' ? Layers : ClipboardList
   return (
-    <div className="ct-painel" data-painel={t.tipo}>
+    <div className="ct-painel" data-painel={t.tipo} data-investigar={!!prev}>
+      {prev && (
+        <ol className="ct-plano" aria-label="Investigação">
+          {['Prever', 'Testar', 'Explicar'].map((nome, i) => (
+            <li key={nome} aria-current={i === (antes ? 0 : etapa ? 2 : 1) ? 'step' : undefined}>
+              <span>{i + 1} · </span>
+              {nome}
+            </li>
+          ))}
+        </ol>
+      )}
       <header>
         <Icon aria-hidden />
         <strong>{config.titulo}</strong>
@@ -84,160 +98,207 @@ export function AulaCtFinancas({
           ? 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
           : config.consulta}
       </p>
-      {t.tipo === 'extrato' ? (
-        <>
-          <div className="ct-recibos">
-            {itens.map((nome, i) => {
-              const v = t.valores[i] ?? 0
-              const P = v < 0 ? ArrowUpRight : ArrowDownLeft
-              const inclui = pecas.includes(i)
-              if (etapa && !inclui) return null
-              return (
-                <button
-                  key={nome}
-                  type="button"
-                  disabled={locked}
-                  aria-pressed={inclui}
-                  aria-label={`${nome}, ${v < 0 ? 'menos' : 'mais'} ${reais(Math.abs(v))}`}
-                  data-exemplo={ativo === i}
-                  onClick={() => salvar(inclui ? pecas.filter((x) => x !== i) : [...pecas, i])}
-                >
-                  <P aria-hidden />
-                  <span>{nome}</span>
-                  <b>
-                    {v < 0 ? '−' : '+'} {reais(Math.abs(v))}
-                  </b>
-                  <span className="ct-tick">{inclui && <Check aria-hidden />}</span>
-                </button>
-              )
-            })}
-          </div>
-          <div className="ct-total" data-falta={saldo < 0} aria-live="polite" aria-atomic="true">
-            <span>
-              Início <b>{reais(t.base)}</b>
-            </span>
-            {orcamento && (
-              <span>
-                Usado <b>{reais(t.base - saldo)}</b>
-              </span>
-            )}
-            <span>
-              {saldo < 0 ? 'Faltam' : orcamento ? 'Sobra' : 'Resultado'}{' '}
-              <b key={saldo}>{reais(Math.abs(saldo))}</b>
-            </span>
-          </div>
-        </>
-      ) : (
-        <>
-          {!etapa && (
-            <div className="ct-itens">
-              {itens.map((nome, i) => (
-                <button
-                  type="button"
-                  key={nome}
-                  {...drag.bind(String(i), locked)}
-                  disabled={locked}
-                  aria-pressed={ativo === i}
-                  data-emuso={pecas.includes(i)}
-                  onClick={drag.tap(() => selecionar(item === i ? null : i))}
-                >
-                  {nome}
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
-            {(exemplo ? ['Metade de R$ 12', 'Metade de R$ 20'] : t.alvos).map((nome, d) => {
-              const i = pecas[d] ?? -1
-              const valor = itens[i]
-              return (
-                <button
-                  type="button"
-                  key={nome}
-                  disabled={locked}
-                  data-fg-drop={d}
-                  data-cheio={i !== -1}
-                  onClick={() => {
-                    if (item !== null) mover(item, d)
-                    else if (i !== -1) salvar(pecas.map((v, k) => (k === d ? -1 : v)))
-                  }}
-                >
-                  <span>
-                    {t.tipo === 'etapas' && <em>{d + 1}</em>}
-                    {nome}
-                  </span>
-                  <b key={valor} aria-live="polite">
-                    {valor ?? 'Colocar aqui'}
-                    {valor && !locked && <RotateCcw aria-hidden />}
-                  </b>
-                </button>
-              )
-            })}
-          </div>
-        </>
-      )}
-      {etapa ? (
-        <>
-          {play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>}
+      {prev && antes ? (
+        <div className="ct-hipotese">
+          <p>Qual é sua hipótese? Você vai testá-la no quadro. A previsão não vale nota.</p>
           <div className="ct-escolhas">
-            {config.respostas.map((op, i) => (
+            {prev.opcoes.map((op, i) => (
               <button
                 key={op}
                 type="button"
                 disabled={disabled}
-                aria-pressed={play.fim === i}
-                data-erro={marks.has('ajustar') && play.fim === i}
-                onClick={() => decide({ ...play, fim: i })}
+                onClick={() => onPlay({ ...play, previsao: i })}
               >
-                {play.fim === i &&
-                  (feito ? <Check aria-hidden /> : marks.has('ajustar') ? <X aria-hidden /> : null)}
                 {op}
               </button>
             ))}
           </div>
-        </>
+          <ZappyOuvirButton
+            textos={[`${prev.opcoes.join(' ou ')}.`]}
+            rotulo="Ouvir previsões"
+            compacto
+          />
+        </div>
       ) : (
         <>
-          <small role="status">
-            {demo
-              ? demo === 3
-                ? 'Agora experimente.'
-                : t.tipo === 'extrato'
-                  ? 'Veja o total mudar e voltar.'
-                  : 'Exemplo com outras peças.'
-              : t.tipo === 'extrato'
-                ? 'Toque para incluir ou retirar um valor.'
-                : item !== null
-                  ? 'Escolha onde colocar a peça.'
-                  : 'Toque na peça e no espaço. Para soltar, toque no espaço de novo.'}
-          </small>
-          <div className="ct-acoes">
-            {vazio && (
-              <button
-                type="button"
-                disabled={disabled}
-                onClick={() => {
-                  selecionar(null)
-                  mostrar(demo ? 0 : 1)
-                }}
+          {hipotese && (
+            <div className="ct-registro" role="status">
+              <p>{prev?.pergunta}</p>
+              <span>Minha previsão</span>
+              <strong>{hipotese}</strong>
+              {marks.has('previsao-certa') && <p>O registro confirma sua previsão.</p>}
+              {marks.has('previsao-diferente') && (
+                <p>
+                  O resultado foi diferente. <b>Resultado · {observado}</b>
+                </p>
+              )}
+            </div>
+          )}
+          {t.tipo === 'extrato' ? (
+            <>
+              <div className="ct-recibos">
+                {itens.map((nome, i) => {
+                  const v = t.valores[i] ?? 0
+                  const P = v < 0 ? ArrowUpRight : ArrowDownLeft
+                  const inclui = pecas.includes(i)
+                  if (etapa && !inclui) return null
+                  return (
+                    <button
+                      key={nome}
+                      type="button"
+                      disabled={locked}
+                      aria-pressed={inclui}
+                      aria-label={`${nome}, ${v < 0 ? 'menos' : 'mais'} ${reais(Math.abs(v))}`}
+                      data-exemplo={ativo === i}
+                      onClick={() => salvar(inclui ? pecas.filter((x) => x !== i) : [...pecas, i])}
+                    >
+                      <P aria-hidden />
+                      <span>{nome}</span>
+                      <b>
+                        {v < 0 ? '−' : '+'} {reais(Math.abs(v))}
+                      </b>
+                      <span className="ct-tick">{inclui && <Check aria-hidden />}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              <div
+                className="ct-total"
+                data-falta={saldo < 0}
+                aria-live="polite"
+                aria-atomic="true"
               >
-                {demo ? <X aria-hidden /> : <Play aria-hidden />}
-                {demo ? 'Parar' : 'Ver como'}
-              </button>
-            )}
-            <button
-              type="button"
-              className="ct-confirmar"
-              disabled={!pronto || locked}
-              onClick={() => {
-                selecionar(null)
-                decide({ ...play, confirmou: true, fim: null })
-              }}
-            >
-              Conferir
-              <Check aria-hidden />
-            </button>
-          </div>
+                <span>
+                  Início <b>{reais(t.base)}</b>
+                </span>
+                {orcamento && (
+                  <span>
+                    Usado <b>{reais(t.base - saldo)}</b>
+                  </span>
+                )}
+                <span>
+                  {saldo < 0 ? 'Faltam' : orcamento ? 'Sobra' : 'Resultado'}{' '}
+                  <b key={saldo}>{reais(Math.abs(saldo))}</b>
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              {!etapa && (
+                <div className="ct-itens">
+                  {itens.map((nome, i) => (
+                    <button
+                      type="button"
+                      key={nome}
+                      {...drag.bind(String(i), locked)}
+                      disabled={locked}
+                      aria-pressed={ativo === i}
+                      data-emuso={pecas.includes(i)}
+                      onClick={drag.tap(() => selecionar(item === i ? null : i))}
+                    >
+                      {nome}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
+                {(exemplo ? ['Metade de R$ 12', 'Metade de R$ 20'] : t.alvos).map((nome, d) => {
+                  const i = pecas[d] ?? -1
+                  const valor = itens[i]
+                  return (
+                    <button
+                      type="button"
+                      key={nome}
+                      disabled={locked}
+                      data-fg-drop={d}
+                      data-cheio={i !== -1}
+                      onClick={() => {
+                        if (item !== null) mover(item, d)
+                        else if (i !== -1) salvar(pecas.map((v, k) => (k === d ? -1 : v)))
+                      }}
+                    >
+                      <span>
+                        {t.tipo === 'etapas' && <em>{d + 1}</em>}
+                        {nome}
+                      </span>
+                      <b key={valor} aria-live="polite">
+                        {valor ?? 'Colocar aqui'}
+                        {valor && !locked && <RotateCcw aria-hidden />}
+                      </b>
+                    </button>
+                  )
+                })}
+              </div>
+            </>
+          )}
+          {etapa ? (
+            <>
+              {play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>}
+              <div className="ct-escolhas">
+                {config.respostas.map((op, i) => (
+                  <button
+                    key={op}
+                    type="button"
+                    disabled={disabled}
+                    aria-pressed={play.fim === i}
+                    data-erro={marks.has('ajustar') && play.fim === i}
+                    onClick={() => decide({ ...play, fim: i })}
+                  >
+                    {play.fim === i &&
+                      (feito ? (
+                        <Check aria-hidden />
+                      ) : marks.has('ajustar') ? (
+                        <X aria-hidden />
+                      ) : null)}
+                    {op}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <small role="status">
+                {demo
+                  ? demo === 3
+                    ? 'Agora experimente.'
+                    : t.tipo === 'extrato'
+                      ? 'Veja o total mudar e voltar.'
+                      : 'Exemplo com outras peças.'
+                  : t.tipo === 'extrato'
+                    ? 'Toque para incluir ou retirar um valor.'
+                    : item !== null
+                      ? 'Escolha onde colocar a peça.'
+                      : 'Toque na peça e no espaço. Para soltar, toque no espaço de novo.'}
+              </small>
+              <div className="ct-acoes">
+                {vazio && (
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => {
+                      selecionar(null)
+                      mostrar(demo ? 0 : 1)
+                    }}
+                  >
+                    {demo ? <X aria-hidden /> : <Play aria-hidden />}
+                    {demo ? 'Parar' : 'Ver como'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="ct-confirmar"
+                  disabled={!pronto || locked}
+                  onClick={() => {
+                    selecionar(null)
+                    decide({ ...play, confirmou: true, fim: null })
+                  }}
+                >
+                  Conferir
+                  <Check aria-hidden />
+                </button>
+              </div>
+            </>
+          )}
         </>
       )}
     </div>

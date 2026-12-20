@@ -56,11 +56,11 @@ def derivatives():
         folder=BASE/'cursos'/c['profile']
         for lesson in c['lessons']:
             md=['# '+lesson['title'],'','Fonte de produção. A aula do aluno acontece em vídeo.',''];voice=[]
-            if c['profile'] in ('faisca', 'explorador', 'construtor'):md[2]='Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.'
+            if c['profile'] in ('faisca', 'explorador', 'construtor', 'inventor'):md[2]='Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.'
             for i,part in enumerate(lesson['parts'],1):
                 paragraphs=part['script'].split('\n\n')
                 anchors=[p.split('. ')[0].rstrip('.') for p in paragraphs]
-                if c['profile'] not in ('faisca', 'explorador', 'construtor'):
+                if c['profile'] not in ('faisca', 'explorador', 'construtor', 'inventor'):
                     part['screenDirection']=' '.join('No "'+a+'", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].' for a in anchors)
                 part['audioScript']='\n\n'.join(('[curious] ' if n==0 else '[engaging, conversational voice] ')+p for n,p in enumerate(paragraphs))
                 if part.get('presentationPlan'):part['presentationPlan']['visualBeats']=anchors
