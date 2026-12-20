@@ -40,6 +40,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('o diário de testes do Inventor no Po
     spoken: false,
   }
 
+  // A preparação executa o histórico completo de migrations. Os testes mantêm o prazo padrão.
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     const now = at(0)
@@ -84,7 +85,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('o diário de testes do Inventor no Po
         revision: randomUUID(),
         sections: [{ id: parte, title: 'Conferir antes de andar' }] as never,
       })
-  })
+  }, 60_000)
   afterAll(async () => {
     await database?.close()
   })
