@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '652c6d83db176bdd40b1fa6866b29286ecc8df07'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'adbfc5c049b5263a41b6edf560c93e6d1217f8a0'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: previa245
+      - name: retirar245
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -131,7 +131,7 @@ jobs:
           }
           const slug='educacao-financeira-faisca-basico'
           library(slug,['parte-01','jogos-03'].map(s=>dir+'faisca/educacao-financeira/nativo/'+slug+'-'+s+'.biblioteca.json'),[16,9])
-          const result=request(source,async(p,payload)=>run({...p,payload}),{sets,apply:false})
+          const result=request(source,async(p,payload)=>run({...p,payload}),{sets,apply:true})
           for(const row of result)console.log('CATALOGO revisoes '+JSON.stringify(row))
           if(result.some(x=>!x.ok))process.exitCode=1
           NODE
