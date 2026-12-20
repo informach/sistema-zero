@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-3",
+  "title": "Uma coisa de cada vez",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma flor no vaso\n\nOrganizar e executar uma sequência curta de imagens.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um copo de suco\n\nOrganizar e executar uma sequência curta de imagens.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Primeiro a semente. Depois a água. A flor aparece com o tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a história da semente até a flor.",
+                "hints": ["Qual figura mostra o começo?", "Deixe a flor para o final."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "semente",
+                  "historia": "Vou plantar uma semente no vaso com terra. Cubro com um pouquinho de terra e rego com cuidado. O sol ajuda. Passam muitos dias. Olhe a flor! Não foi tudo de uma vez. Mostre com a mão como começa e como termina.",
+                  "titulo": "Uma flor no vaso"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "semente",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "O vasinho ainda está vazio. Por onde começamos?",
+                  "tente": "A água vem antes da flor. Troque os cartões.",
+                  "explanation": "Semente, água e, dias depois, uma flor!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O suco veio da laranja que Dedé espremeu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque em ordem. Como o suco chegou ao copo?",
+                "hints": [
+                  "Comece pela fruta inteira.",
+                  "O que aconteceu entre a fruta e o copo cheio?"
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "suco",
+                  "historia": "Dedé pegou uma laranja. Com ajuda de um adulto, espremeu a fruta. O suco caiu no copo. Se eu lhe mostrar primeiro o copo cheio, dá para contar como ele ficou assim? Mostre os passos sem precisar falar.",
+                  "titulo": "Um copo de suco"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "suco",
+                  "planos": [[2, 0, 1]],
+                  "ajuste": "Procure a laranja que ainda está inteira.",
+                  "tente": "Antes do copo cheio, precisamos espremer a laranja.",
+                  "explanation": "Você mostrou a fruta, o espremedor e o suco pronto."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma flor no vaso",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um copo de suco",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Organizar e executar uma sequência curta de imagens.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

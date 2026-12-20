@@ -1,0 +1,130 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-6",
+  "title": "E se o tempo mudar?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Olhe o céu\n\nObservar uma condição visível e mudar a escolha quando ela muda.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Piquenique no jardim\n\nObservar uma condição visível e mudar a escolha quando ela muda.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha combinou guarda-chuva na chuva e chapéu no sol.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Está chovendo. Escolha o que Debinha abre.",
+                "hints": [
+                  "Veja as gotas. O que abre para segurar a chuva?",
+                  "O que ela usa na cabeça quando faz sol?"
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "chuva",
+                  "historia": "Debinha vai brincar no quintal. Está chovendo? Vejo gotas. Se está chovendo, ela abre o guarda-chuva. Quando a chuva para e o sol aparece, ela troca o guarda-chuva pelo chapéu. Vamos brincar de mudar o céu?",
+                  "titulo": "Olhe o céu",
+                  "depois": "A chuva parou. Escolha o chapéu de sol."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "chuva",
+                  "planos": [[1, 0]],
+                  "ajuste": "Ainda está chovendo. O que dá para abrir?",
+                  "tente": "As gotas sumiram. Escolha o chapéu.",
+                  "explanation": "O céu mudou e você mudou a escolha."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Com sol, gramado. Com chuva, casinha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Está sol. Leve o piquenique para o gramado.",
+                "hints": ["Procure a árvore ao ar livre.", "Onde há um telhado?"],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "sol",
+                  "historia": "O sol apareceu. Dedé combinou fazer o piquenique no gramado se o céu estiver ensolarado. Se chover, vai levar a cesta para a casinha. Olhe o céu cada vez que for escolher. O que faria se as gotas voltassem?",
+                  "titulo": "Piquenique no jardim",
+                  "depois": "Começou a chover. Onde há um teto?"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "sol",
+                  "planos": [[0, 1]],
+                  "ajuste": "Com sol, Dedé combinou ficar lá fora.",
+                  "tente": "Está molhando! Leve a cesta para a casinha.",
+                  "explanation": "Quando choveu, você protegeu o piquenique."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Olhe o céu",
+      "objective": "Observar uma condição visível e mudar a escolha quando ela muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Piquenique no jardim",
+      "objective": "Observar uma condição visível e mudar a escolha quando ela muda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Observar uma condição visível e mudar a escolha quando ela muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
