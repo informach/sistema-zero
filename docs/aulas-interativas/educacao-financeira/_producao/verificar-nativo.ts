@@ -88,6 +88,7 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
   assert.equal(source.questions.length, assessmentSizes[band])
   assert.equal(new Set(source.questions.map(({ key }) => key)).size, source.questions.length)
   const { record } = entry.content
+  assert(record, `Avaliação sem ficha de faixa etária em ${path}`)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   assert.equal(record.ageBand, band)
   assert.deepEqual(record.suggestedAges, maxAge === null ? null : { from: minAge, to: maxAge })
