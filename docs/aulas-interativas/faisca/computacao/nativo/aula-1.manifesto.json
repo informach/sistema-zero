@@ -1,0 +1,125 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-1",
+  "title": "Quem vem depois?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Duas figuras, um ritmo\n\nContinuar um par que se repete.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando escurece\n\nContinuar um par que se repete.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Voltaram juntas a flor e a abelha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Flor, abelha, flor, abelha. Continue a fila.",
+                "hints": ["Aponte para o primeiro par.", "Repita as duas figuras na mesma ordem."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "jardim",
+                  "historia": "Debinha enfeitou o jardim. Uma flor, uma abelha. Outra flor, outra abelha. Percebeu o pedacinho que volta? Vou bater uma palma para a flor e levantar as mãos para a abelha. Palma, mãos ao alto. Vamos repetir? Agora faltam dois enfeites.",
+                  "titulo": "Duas figuras, um ritmo"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "jardim",
+                  "planos": [[1, 0]],
+                  "ajuste": "Depois da abelha começa outro par. Olhe a primeira figura.",
+                  "tente": "O par começou bem. Quem vem junto com a flor?",
+                  "explanation": "Flor e abelha! Você repetiu o par."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No cordão, cada lua vinha com uma estrela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Lua, estrela, lua, estrela. Complete o céu.",
+                "hints": ["Veja quem abre cada par.", "Quem vem logo depois da lua?"],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "noite",
+                  "historia": "Já anoiteceu. Dedé fez um cordão com luas e estrelas. Vamos descobrir o que volta? Olhe duas figuras de cada vez. Aponte a primeira. E agora a segunda. Você pode usar os mesmos gestos de antes com as novas figuras.",
+                  "titulo": "Quando escurece"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "noite",
+                  "planos": [[0, 1]],
+                  "ajuste": "Veja onde o par começa. A estrela vem depois.",
+                  "tente": "Compare o fim dos dois pares.",
+                  "explanation": "Lua e estrela voltaram na mesma ordem."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Duas figuras, um ritmo",
+      "objective": "Continuar um par que se repete.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando escurece",
+      "objective": "Continuar um par que se repete.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Continuar um par que se repete.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

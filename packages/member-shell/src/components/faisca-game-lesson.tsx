@@ -32,6 +32,7 @@ function estadoDo(
     try {
       const state = JSON.parse(raw) as ActivityFaiscaGameState
       if (
+        config.mechanic === 'aula_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
         config.mechanic === 'aula_ct_financas'
@@ -92,9 +93,16 @@ export function FaiscaGameMomentos({
   const [mexeu, setMexeu] = useState(false)
   const [reinicios, reiniciar] = useState(0)
   const [dicas, setDicas] = useState(0)
+  const [historiaAberta, abrirHistoria] = useState(false)
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
+  const narrativas = activity.momentos.flatMap((m) => {
+    const c = m.interaction.config
+    return c.mechanic === 'aula_computacao'
+      ? [{ key: m.key, titulo: c.titulo, texto: c.historia }]
+      : []
+  })
   const total = activity.momentos.length
   const ultimo = index === total - 1
   const state = estadoDo(activity, answers, index)
@@ -127,6 +135,7 @@ export function FaiscaGameMomentos({
     onCheck()
   }
   const irPara = (i: number) => {
+    abrirHistoria(false)
     setIndex(i)
     setMexeu(true)
     setDicas(0)
@@ -143,6 +152,24 @@ export function FaiscaGameMomentos({
 
   return (
     <div className="sz-faisca-faca space-y-4" data-momento={momento.key}>
+      {!!narrativas.length && (
+        <details
+          className="pc-historias"
+          key={momento.key}
+          onToggle={(e) => abrirHistoria(e.currentTarget.open)}
+        >
+          <summary>Ouvir a história</summary>
+          {historiaAberta &&
+            narrativas.map((item, i) => (
+              <div key={item.key}>
+                <span>
+                  {i + 1} · {item.titulo}
+                </span>
+                <ZappyOuvirButton textos={[item.texto]} rotulo={'Ouvir ' + item.titulo} compacto />
+              </div>
+            ))}
+        </details>
+      )}
       {/* No celular, os momentos e o Rever cabem numa linha: só o momento atual diz o nome. */}
       <div className="flex items-center justify-between gap-2 sm:gap-3">
         <ol className="flex min-w-0 items-center gap-2" aria-label="Momentos">
@@ -207,6 +234,7 @@ export function FaiscaGameMomentos({
         onReset={() => {
           // Desmontar também cancela o temporizador da demonstração de transferência.
           if (
+            momento.interaction.config.mechanic === 'aula_computacao' ||
             momento.interaction.config.mechanic === 'aula_financas' ||
             momento.interaction.config.mechanic === 'aula_exp_financas' ||
             momento.interaction.config.mechanic === 'aula_ct_financas'

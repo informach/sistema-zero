@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-9",
+  "title": "Posso mostrar?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O desenho de Dedé\n\nEnsaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pausa.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Hora de pedir ajuda\n\nEnsaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pausa.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de mostrar algo de outra pessoa, pergunte a ela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quer mostrar o desenho de Dedé? Pergunte a ele primeiro.",
+                "hints": [
+                  "Procure o balão da pergunta.",
+                  "Dedé disse não. Onde guardar o desenho?"
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "foto",
+                  "historia": "Debinha quer mostrar a outra pessoa o desenho de Dedé. De quem é o desenho? Antes de mostrar, ela pergunta: Dedé, posso mostrar? Ele prefere que fique guardado. Tudo bem. Debinha respeita a escolha dele e guarda o desenho.",
+                  "titulo": "O desenho de Dedé",
+                  "depois": "Dedé disse não. Guarde o desenho dele."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "foto",
+                  "planos": [[0, 1]],
+                  "ajuste": "Ainda não sabemos se Dedé quer mostrar. Pergunte antes.",
+                  "tente": "Dedé disse não. Vamos guardar o desenho dele.",
+                  "explanation": "Você perguntou e respeitou a resposta."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Se a tela pedir uma foto, pare e chame um adulto de confiança.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A tela pediu uma foto. Chame um adulto.",
+                "hints": [
+                  "Deixe a câmera quieta e procure a pessoa.",
+                  "Escolha um jeito confortável de fazer uma pausa."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "aviso",
+                  "historia": "Apareceu um pedido de foto na tela. Eu não preciso resolver isso. Paro e chamo um adulto de confiança. Você pode apontar quem chamaria. Já combinamos uma pausa. Posso olhar para longe ou esticar os braços. Escolha o que for confortável para você.",
+                  "titulo": "Hora de pedir ajuda",
+                  "depois": "Hora da pausa. Quer olhar longe ou se espreguiçar?"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "aviso",
+                  "planos": [[1, 0], [1, 1]],
+                  "ajuste": "Não precisa mandar foto. Chame um adulto.",
+                  "tente": "Pode escolher qualquer uma das pausas.",
+                  "explanation": "Você pediu ajuda. Agora aproveite sua pausa fora da tela."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O desenho de Dedé",
+      "objective": "Ensaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pausa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Hora de pedir ajuda",
+      "objective": "Ensaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pausa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ensaiar pedir permissão, respeitar uma recusa, procurar ajuda e combinar uma pausa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-4",
+  "title": "Um voo até a flor",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Para onde aponta a seta?\n\nCriar e testar mais de um caminho para a mesma chegada.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A flor mais distante\n\nCriar e testar mais de um caminho para a mesma chegada.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma setinha vale um passo. A abelha pode chegar de dois jeitos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha duas setas e teste o voo até a flor.",
+                "hints": ["Olhe o lado da flor.", "Experimente uma seta de cada tipo."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "abelha",
+                  "historia": "A abelha quer chegar à flor. Cada seta faz a abelha voar uma casa. Esta seta leva para o lado. Esta outra leva para cima. Vou colocar uma de cada vez e testar. E se eu começar pela outra seta? Veja se também dá certo.",
+                  "titulo": "Para onde aponta a seta?"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "abelha",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Veja de onde a abelha sai.",
+                  "tente": "Ela precisa ir para o lado e para cima. Mude uma seta.",
+                  "explanation": "Chegou! As duas ordens levam à mesma flor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A borboleta pode subir no começo, no meio ou no final.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a borboleta até a flor com três setas.",
+                "hints": [
+                  "A flor está à esquerda.",
+                  "Faça dois passos para o lado e um para cima."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "borboleta",
+                  "historia": "A borboleta está do outro lado do jardim. Olhe bem a ponta das setas. Agora há três lugares para os passos. A borboleta precisa subir, mas você escolhe quando. Acompanhe com o dedo antes de começar o voo.",
+                  "titulo": "A flor mais distante"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "borboleta",
+                  "planos": [[0, 0, 1], [0, 1, 0], [1, 0, 0]],
+                  "ajuste": "Veja a ponta de cada seta.",
+                  "tente": "Use uma subida só. Confira os passos para o lado.",
+                  "explanation": "A borboleta chegou! Você pode subir no começo, no meio ou no fim."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Para onde aponta a seta?",
+      "objective": "Criar e testar mais de um caminho para a mesma chegada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A flor mais distante",
+      "objective": "Criar e testar mais de um caminho para a mesma chegada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar e testar mais de um caminho para a mesma chegada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

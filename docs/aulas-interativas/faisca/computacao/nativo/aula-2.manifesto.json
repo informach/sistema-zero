@@ -1,0 +1,125 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-2",
+  "title": "Cada um no seu grupo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Plantas e bichos\n\nSeparar figuras por uma característica e mudar a regra.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A regra mudou\n\nSeparar figuras por uma característica e mudar a regra.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma casa é das plantas. A outra é dos bichos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte as plantas. Depois junte os bichos.",
+                "hints": ["A flor é uma planta.", "O peixe é um bicho, mesmo sem asas."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "bichos",
+                  "historia": "Uma flor e uma árvore crescem no jardim. São plantas. A abelha e o peixinho são bichos. Vou fazer duas casas. Aqui já mora uma flor. Na outra casa está uma abelha. Quem pode ir com cada uma? Use a pista que já está na casa.",
+                  "titulo": "Plantas e bichos"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "bichos",
+                  "planos": [[1, 0]],
+                  "ajuste": "O peixe não é uma planta. Mude a primeira casa.",
+                  "tente": "Na casa da abelha falta um bicho. Procure o peixe.",
+                  "explanation": "A árvore ficou com a flor. O peixe ficou com a abelha."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Agora vale olhar quem voa e quem não voa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte quem voa. Depois junte quem não voa.",
+                "hints": ["Quem voa como a borboleta?", "Quem fica com o caracol?"],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "voo",
+                  "historia": "Agora a pergunta é outra. Quem voa? Veja a borboleta bater as asas. O peixe nada, mas não sai voando. A abelha e o peixe eram do mesmo grupo. Será que vão continuar juntos? Experimente com estas duas casas novas.",
+                  "titulo": "A regra mudou"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "voo",
+                  "planos": [[0, 1]],
+                  "ajuste": "O peixe nada. Quem pode voar com a borboleta?",
+                  "tente": "O caracol não voa. Procure outro que não voa.",
+                  "explanation": "A abelha voa. O peixe não. Mudou a regra, mudaram os grupos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Plantas e bichos",
+      "objective": "Separar figuras por uma característica e mudar a regra.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A regra mudou",
+      "objective": "Separar figuras por uma característica e mudar a regra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar figuras por uma característica e mudar a regra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
