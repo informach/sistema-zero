@@ -590,7 +590,7 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
       return Response.json({ error: { code: 'ACTIVITY_UNAVAILABLE' } }, { status: 503 })
     return Response.json(view)
   })
-  const network = spyOn(globalThis, 'fetch').mockImplementation(async (_, init) => {
+  const send = async (_: unknown, init?: { body?: unknown }) => {
     const cmd = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
     interactions.push(JSON.stringify(cmd))
     if (interactions.length === 1)
@@ -609,7 +609,10 @@ test('um 503 temporário ao abrir ou salvar repete o mesmo pedido, sem duplicar 
         },
       ],
     })
-  })
+  }
+  const network = spyOn(globalThis, 'fetch').mockImplementation(
+    Object.assign(send, { preconnect: globalThis.fetch.preconnect }),
+  )
   try {
     await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
   } finally {
