@@ -1,6 +1,6 @@
 # Poupar com uma finalidade
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Guardar, investir e ter um objetivo
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a08-p01`
 
-**Na tela:** No "Poupar é separar uma parte dos recursos para outro momento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Há três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O resultado de uma aplicação precisa separar o que foi depositado do que rendeu", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Conhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira de onde veio o aumento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O saldo cresceu cem reais", coloque lado a lado saldo inicial de setecentos e saldo final de oitocentos e deixe a origem da diferença em aberto. No "Veja a ordem no extrato", anote rendimento e custos antes da linha de fechamento e separe os fluxos do titular. No "Agora mude apenas o custo", mude a célula dos custos e mantenha fixos o capital inicial e as datas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Poupar é separar uma parte dos recursos para outro momento. Investir é aplicar recursos em algo com expectativa de benefício, respeitando suas condições e riscos. O cofrinho pode ajudar a poupar, mas não paga juros apenas porque o dinheiro ficou ali.
+[curious] O saldo cresceu cem reais. Quanto disso foi rendimento? Poupar é separar recursos para depois. Investir envolve aplicar recursos buscando um resultado. Dinheiro novo que você deposita também aumenta o saldo.
 
-[engaging, conversational voice] Há três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar. Uma reserva para imprevistos tem exigências diferentes de um objetivo distante.
+[engaging, conversational voice] Veja a ordem no extrato. Quarenta e dois reais de rendimento menos sete de custos deixam trinta e cinco de ganho líquido. Só então entram cento e trinta de aporte e saem sessenta e cinco de saque.
 
-[engaging, conversational voice] O resultado de uma aplicação precisa separar o que foi depositado do que rendeu. Se entraram cem reais iniciais e mais vinte por depósito, chegar a cento e vinte não demonstra juro. O acréscimo pode ter vindo apenas do novo aporte.
-
-[engaging, conversational voice] Conhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda. Vamos trabalhar com exemplos hipotéticos. Não há uma aplicação que seja a melhor para todo mundo. A finalidade e as condições vêm antes da maior taxa anunciada. Para crianças, o cuidado com despesas essenciais continua sendo responsabilidade dos adultos.
-
-[engaging, conversational voice] Confira de onde veio o aumento. Começamos com 200 reais e acrescentamos 150, sem rendimento. O saldo é 350. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 352. A origem da mudança fica identificada.
+[engaging, conversational voice] Agora mude apenas o custo. Para calcular a taxa líquida do período, divida o ganho depois dos custos pelos setecentos reais iniciais. Um aporte no meio do período exigiria rever por quanto tempo o dinheiro esteve aplicado.
 ```
 
 ## Parte 2. Risco, retorno, prazo e liquidez
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a08-p02`
 
-**Na tela:** No "Rentabilidade é a relação entre resultado e valor investido", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Risco de crédito é a possibilidade de o devedor não pagar", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma taxa anunciada maior não elimina esses riscos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para comparar, coloque as condições lado a lado", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Mais retorno potencial não basta para ordenar todas as opções", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare a necessidade e os prazos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Qual proposta atende ao vencimento", alinhe as duas liberações com o vencimento e identifique o valor necessário. No "Liquidez envolve tempo e condições de venda", separe em três colunas as perguntas sobre data, preço e pagamento pelo emissor. No "Uma alternativa vale setecentos e cinquenta reais hoje", destaque a distância entre a cotação e a obrigação e indique a base do cálculo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Rentabilidade é a relação entre resultado e valor investido. Liquidez é a facilidade de transformar um recurso em dinheiro disponível, nas condições e no prazo necessários. Vencimento é a data prevista para o compromisso terminar. Uma aplicação pode ter vencimento distante e permitir venda antes, mas por um preço diferente.
+[curious] Qual proposta atende ao vencimento? Uma conta de setecentos e vinte reais vence dia doze. Receber setecentos e trinta e cinco no dia onze atende ao prazo. Receber mais no dia quinze pode chegar tarde demais.
 
-[engaging, conversational voice] Risco de crédito é a possibilidade de o devedor não pagar. Risco de mercado envolve oscilações de preço ou taxa que afetam o valor. Risco de liquidez envolve dificuldade de obter o dinheiro quando precisamos, inclusive sem aceitar uma perda relevante.
+[engaging, conversational voice] Liquidez envolve tempo e condições de venda. O preço pode cair, o que ilustra risco de mercado. Também existe o risco de crédito, quando quem deve deixa de cumprir a obrigação.
 
-[engaging, conversational voice] Uma taxa anunciada maior não elimina esses riscos. Pode ser oferecida como compensação por condições menos favoráveis. Diversificar pode reduzir a concentração, mas não retira todos os riscos. Vários produtos do mesmo emissor ainda podem compartilhar uma mesma fonte de risco.
-
-[engaging, conversational voice] Para comparar, coloque as condições lado a lado. Uma reserva para um gasto inesperado precisa estar acessível; uma aplicação travada pode não servir mesmo oferecendo mais retorno. Na questão, a melhor alternativa é a que atende aos critérios informados, não a que tem sempre o maior número. Pedir a regra de resgate e identificar o devedor é parte da análise.
-
-[engaging, conversational voice] Mais retorno potencial não basta para ordenar todas as opções. Uma restrição de liquidez pode excluir uma alternativa antes da comparação de taxas. Uma garantia de crédito também não cobre automaticamente perdas de mercado.
-
-[engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.
+[engaging, conversational voice] Uma alternativa vale setecentos e cinquenta reais hoje. Se for possível vender a tempo, quantos reais ela pode perder sem comprometer o pagamento? Para achar a queda percentual, use o preço de hoje como base.
 ```

@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
     },
     {
       "key": "consulta",
@@ -36,6 +20,137 @@
         "items": [],
         "bookPreview": true
       }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre uma proposta sem o letreiro.",
+                "hints": [
+                  "Some o som a uma só cobertura e confira se restam R$ 150.",
+                  "Aplique o fator 1,08 só ao som.",
+                  "Compare o teto calculado com cada preço, sem somar as duas coberturas."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Qual plano respeita o novo teto?",
+                  "titulo": "Festival independente",
+                  "consulta": "O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 90000,
+                    "itens": ["Som", "Tenda", "Lona", "Letreiro"],
+                    "valores": [-46000, -28000, -21500, -6500]
+                  },
+                  "respostas": [
+                    "Ambos, pois o caixa não mudou.",
+                    "Nenhum, pois houve aumento.",
+                    "Só a lona, pois a tenda ultrapassa o teto."
+                  ],
+                  "leituras": [
+                    "O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora. Valor inicial, 900 reais. Som, menos 460 reais. Tenda, menos 280 reais. Lona, menos 215 reais. Letreiro, menos 65 reais.",
+                    "Opção 1. Ambos, pois o caixa não mudou. Opção 2. Nenhum, pois houve aumento. Opção 3. Só a lona, pois a tenda ultrapassa o teto."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quais coberturas cabem, uma por vez?",
+                    "opcoes": ["Só a lona", "As duas", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o som subir 8%, qual será o preço máximo da cobertura para manter a reserva?",
+                    "unidade": "R$",
+                    "modelo": "Teto da cobertura = caixa − reserva − preço atualizado do som."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 25320,
+                  "variacao": "Confira a conta. Aplique o fator 1,08 só ao som.",
+                  "ajuste": "Confira o quadro. Some o som a uma só cobertura e confira se restam R$ 150.",
+                  "tente": "Compare o teto calculado com cada preço, sem somar as duas coberturas.",
+                  "explanation": "O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione somente os movimentos já liquidados.",
+                "hints": [
+                  "Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
+                  "Parta dos R$ 487 conferidos e retire as duas saídas.",
+                  "Distinga o prestador do serviço, o instrumento e a origem do dinheiro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Qual informação explica a diferença entre saldo e limite?",
+                  "titulo": "Conciliação de caixa",
+                  "consulta": "Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 36000,
+                    "itens": ["Pix agendado", "Débito pago", "Limite", "Pix recebido"],
+                    "valores": [-8000, -14800, 30000, 27500]
+                  },
+                  "respostas": [
+                    "O banco oferece crédito. Pix é um meio de transferência.",
+                    "O Pix cria um empréstimo a cada operação.",
+                    "A instituição deposita todo o limite como receita."
+                  ],
+                  "leituras": [
+                    "Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã. Valor inicial, 360 reais. Pix agendado, menos 80 reais. Débito pago, menos 148 reais. Limite, mais 300 reais. Pix recebido, mais 275 reais.",
+                    "Opção 1. O banco oferece crédito. Pix é um meio de transferência. Opção 2. O Pix cria um empréstimo a cada operação. Opção 3. A instituição deposita todo o limite como receita."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo de hoje supera R$ 500?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Amanhã o Pix será pago e haverá uma tarifa de R$ 2,50. Sem outras operações, qual será o saldo?",
+                    "unidade": "R$",
+                    "modelo": "Saldo projetado = saldo de hoje − pagamentos futuros − tarifas."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 40450,
+                  "variacao": "Confira a conta. Parta dos R$ 487 conferidos e retire as duas saídas.",
+                  "ajuste": "Confira o quadro. Saldo disponível não inclui o limite nem antecipa a saída de amanhã.",
+                  "tente": "Distinga o prestador do serviço, o instrumento e a origem do dinheiro.",
+                  "explanation": "O Pix recebido aumentou o saldo para R$ 635 antes do débito. O dia fecha em R$ 487. Depois das duas saídas ficam R$ 404,50. O limite pode gerar dívida."
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -44,7 +159,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -58,7 +173,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -66,6 +181,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Preparar um orçamento com reserva e conciliar os pagamentos com o extrato.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

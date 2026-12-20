@@ -9,23 +9,137 @@
       "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a08-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre os fluxos efetivos do período.",
+                "hints": [
+                  "O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
+                  "Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
+                  "Separe a movimentação externa do resultado da aplicação."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "Por que não dividir o aumento do saldo pelo capital inicial para medir o retorno?",
+                  "titulo": "Qual é o rendimento?",
+                  "consulta": "Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 70000,
+                    "itens": ["Aporte", "Rendimento", "Custo", "Saque", "Previsão futura"],
+                    "valores": [13000, 4200, -700, -6500, 3000]
+                  },
+                  "respostas": [
+                    "O saque rendeu juros extras.",
+                    "Os custos são sempre nulos.",
+                    "A variação do saldo inclui dinheiro colocado e retirado pela pessoa."
+                  ],
+                  "leituras": [
+                    "Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque. Valor inicial, 700 reais. Aporte, mais 130 reais. Rendimento, mais 42 reais. Custo, menos 7 reais. Saque, menos 65 reais. Previsão futura, mais 30 reais.",
+                    "Opção 1. O saque rendeu juros extras. Opção 2. Os custos são sempre nulos. Opção 3. A variação do saldo inclui dinheiro colocado e retirado pela pessoa."
+                  ],
+                  "previsao": {
+                    "pergunta": "O aumento do saldo passa de 10% do inicial?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os custos subirem para R$ 14, qual será a taxa líquida do período em % sobre os R$ 700?",
+                    "unidade": "%",
+                    "modelo": "Taxa líquida = (rendimento bruto − custos) ÷ saldo que rendeu × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[0, 1, 2, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 400,
+                  "variacao": "Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.",
+                  "ajuste": "Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.",
+                  "tente": "Separe a movimentação externa do resultado da aplicação.",
+                  "explanation": "O primeiro saldo fecha em R$ 800. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue o evento ao risco correspondente.",
+                "hints": [
+                  "Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
+                  "O valor pode cair R$ 30. A base é o preço de R$ 750.",
+                  "Uma margem admissível não é uma previsão do mercado."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Qual limite dessa conclusão exige cuidado?",
+                  "titulo": "Reserva e liquidez",
+                  "consulta": "É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Resgate tarde", "Preço cai", "Emissor não paga"],
+                    "alvos": ["Risco de mercado", "Risco de crédito", "Risco de liquidez"]
+                  },
+                  "respostas": [
+                    "A margem calculada não garante o preço de venda nem a liquidação a tempo.",
+                    "O preço futuro não pode cair mais.",
+                    "A data de B se antecipa com a queda de C."
+                  ],
+                  "leituras": [
+                    "É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas. Destinos. Risco de mercado, Risco de crédito, Risco de liquidez. Peças. Resgate tarde, Preço cai, Emissor não paga.",
+                    "Opção 1. A margem calculada não garante o preço de venda nem a liquidação a tempo. Opção 2. O preço futuro não pode cair mais. Opção 3. A data de B se antecipa com a queda de C."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual opção prevê valor suficiente a tempo sem venda antecipada?",
+                    "opcoes": ["C", "B", "A"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se C puder ser vendida a tempo, qual a queda máxima em % sobre R$ 750 para ainda cobrir a obrigação?",
+                    "unidade": "%",
+                    "modelo": "Margem percentual = (valor atual − obrigação) ÷ valor atual × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 400,
+                  "variacao": "Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.",
+                  "ajuste": "Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data de acesso.",
+                  "tente": "Uma margem admissível não é uma previsão do mercado.",
+                  "explanation": "Uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +149,7 @@
       "title": "Guardar, investir e ter um objetivo",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +163,7 @@
       "title": "Risco, retorno, prazo e liquidez",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +171,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir resultado líquido e definir um valor mínimo para cumprir uma obrigação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

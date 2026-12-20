@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
+import { CalculoFinancas } from './calculo-financas'
 import type { ExploradorGameProps } from './tipos'
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -47,6 +48,7 @@ export function AulaCtFinancas({
     marks.has('etapa-2') ||
     (play.confirmou && (play.fim !== null || play.revisao != null) && !marks.has('ajustar'))
   const mudanca = config.revisao
+  const calculo = mudanca && 'unidade' in mudanca
   const revisar =
     mudanca &&
     etapa &&
@@ -54,7 +56,7 @@ export function AulaCtFinancas({
     !marks.has('revisada') &&
     (play.fim === null || marks.has('revisar'))
   const roteiro = mudanca
-    ? ['Prever', 'Testar', 'Variar', 'Explicar']
+    ? ['Prever', 'Testar', calculo ? 'Calcular' : 'Variar', 'Explicar']
     : ['Prever', 'Testar', 'Explicar']
   const passo = antes ? 0 : !etapa ? 1 : revisar || !mudanca ? 2 : 3
   // O botão usado deixa de existir ao avançar. Mantenha o teclado perto do próximo passo.
@@ -64,10 +66,14 @@ export function AulaCtFinancas({
     if (!mudanca || disabled || passoAnterior.current === passo) return
     passoAnterior.current = passo
     const alvo =
-      passo === 1 ? '.ct-recibos, .ct-itens' : passo === 2 ? '.ct-alternativas' : '.ct-escolhas'
+      passo === 1
+        ? '.ct-recibos, .ct-itens'
+        : passo === 2
+          ? '.ct-alternativas, .ct-resultado'
+          : '.ct-escolhas'
     painelRef.current
       ?.querySelector(alvo)
-      ?.querySelector<HTMLButtonElement>('button:enabled')
+      ?.querySelector<HTMLElement>('input:enabled, button:enabled')
       ?.focus({ preventScroll: true })
   }, [mudanca, passo, disabled])
   const locked = etapa || disabled || demo > 0
@@ -114,6 +120,7 @@ export function AulaCtFinancas({
       data-painel={t.tipo}
       data-investigar={!!prev}
       data-revisao={!!mudanca}
+      data-calculo={!!calculo}
     >
       {prev && (
         <ol className="ct-plano" aria-label="Investigação">
@@ -130,10 +137,20 @@ export function AulaCtFinancas({
         <strong>{config.titulo}</strong>
         <ZappyOuvirButton
           textos={[
-            revisar && mudanca ? mudanca.opcoes.join(' ou ') + '.' : config.leituras[etapa ? 1 : 0],
+            revisar && mudanca
+              ? 'modelo' in mudanca
+                ? mudanca.modelo
+                : mudanca.opcoes.join(' ou ') + '.'
+              : config.leituras[etapa ? 1 : 0],
           ]}
           rotulo={
-            revisar ? 'Ouvir alternativas da mudança' : etapa ? 'Ouvir as opções' : 'Ouvir os dados'
+            revisar
+              ? calculo
+                ? 'Ouvir a fórmula'
+                : 'Ouvir alternativas da mudança'
+              : etapa
+                ? 'Ouvir as opções'
+                : 'Ouvir os dados'
           }
           compacto
         />
@@ -294,25 +311,40 @@ export function AulaCtFinancas({
               <strong>Nova condição</strong>
               <p className={revisar ? 'ct-lembrete' : undefined}>{mudanca.pergunta}</p>
               {revisar ? (
-                <div className="ct-alternativas">
-                  {mudanca.opcoes.map((op, i) => (
-                    <button
-                      type="button"
-                      key={op}
-                      disabled={disabled}
-                      aria-pressed={play.revisao === i}
-                      data-erro={marks.has('ajustar') && play.revisao === i}
-                      onClick={() => decide({ ...play, revisao: i, fim: null })}
-                    >
-                      {play.revisao === i && marks.has('ajustar') && <X aria-hidden />}
-                      {op}
-                    </button>
-                  ))}
-                </div>
+                'unidade' in mudanca ? (
+                  <CalculoFinancas
+                    unidade={mudanca.unidade}
+                    modelo={mudanca.modelo}
+                    inicial={play.revisao}
+                    disabled={!!disabled}
+                    conferir={(revisao) => decide({ ...play, revisao, fim: null })}
+                  />
+                ) : (
+                  <div className="ct-alternativas">
+                    {mudanca.opcoes.map((op, i) => (
+                      <button
+                        type="button"
+                        key={op}
+                        disabled={disabled}
+                        aria-pressed={play.revisao === i}
+                        data-erro={marks.has('ajustar') && play.revisao === i}
+                        onClick={() => decide({ ...play, revisao: i, fim: null })}
+                      >
+                        {play.revisao === i && marks.has('ajustar') && <X aria-hidden />}
+                        {op}
+                      </button>
+                    ))}
+                  </div>
+                )
               ) : (
                 play.revisao != null && (
                   <b>
-                    <Check aria-hidden /> {mudanca.opcoes[play.revisao]}
+                    <Check aria-hidden />{' '}
+                    {'opcoes' in mudanca
+                      ? mudanca.opcoes[play.revisao]
+                      : mudanca.unidade === 'R$'
+                        ? reais(play.revisao)
+                        : (play.revisao / 100).toLocaleString('pt-BR') + ' ' + mudanca.unidade}
                   </b>
                 )
               )}

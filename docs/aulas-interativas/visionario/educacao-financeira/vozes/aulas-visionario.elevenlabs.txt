@@ -1,0 +1,815 @@
+Confira a conta. Aplique o fator 1,08 só ao som.
+
+Se o som subir 8%, qual será o preço máximo da cobertura para manter a reserva?
+
+Teto da cobertura = caixa − reserva − preço atualizado do som.
+
+Quais coberturas cabem, uma por vez?
+
+Só a lona ou As duas ou Nenhuma.
+
+O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora. Valor inicial, 900 reais. Som, menos 460 reais. Tenda, menos 280 reais. Lona, menos 215 reais. Letreiro, menos 65 reais.
+
+Opção 1. Ambos, pois o caixa não mudou. Opção 2. Nenhum, pois houve aumento. Opção 3. Só a lona, pois a tenda ultrapassa o teto.
+
+Registre uma proposta sem o letreiro.
+
+Some o som a uma só cobertura e confira se restam R$ 150.
+
+Aplique o fator 1,08 só ao som.
+
+Compare o teto calculado com cada preço, sem somar as duas coberturas.
+
+Marque para incluir e desmarque para retirar. O coletivo tem R$ 900 e reserva R$ 150. Precisa de som por R$ 460 e uma cobertura. Tenda custa R$ 280 e lona, R$ 215. O letreiro é opcional e ficará de fora.
+
+Confira o quadro. Some o som a uma só cobertura e confira se restam R$ 150.
+
+Qual plano respeita o novo teto?
+
+O novo som custa R$ 496,80. Dos R$ 750 disponíveis para gastos, sobram R$ 253,20 para cobertura. A tenda excede esse teto em R$ 26,80.
+
+Confira a conta. Parta dos R$ 487 conferidos e retire as duas saídas.
+
+Amanhã o Pix será pago e haverá uma tarifa de R$ 2,50. Sem outras operações, qual será o saldo?
+
+Saldo projetado = saldo de hoje − pagamentos futuros − tarifas.
+
+O saldo de hoje supera R$ 500?
+
+Não ou Sim.
+
+Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã. Valor inicial, 360 reais. Pix agendado, menos 80 reais. Débito pago, menos 148 reais. Limite, mais 300 reais. Pix recebido, mais 275 reais.
+
+Opção 1. O banco oferece crédito. Pix é um meio de transferência. Opção 2. O Pix cria um empréstimo a cada operação. Opção 3. A instituição deposita todo o limite como receita.
+
+Selecione somente os movimentos já liquidados.
+
+Saldo disponível não inclui o limite nem antecipa a saída de amanhã.
+
+Parta dos R$ 487 conferidos e retire as duas saídas.
+
+Distinga o prestador do serviço, o instrumento e a origem do dinheiro.
+
+Marque para incluir e desmarque para retirar. Saldo inicial de R$ 360. Hoje entraram R$ 275 por Pix e saiu um débito de R$ 148. Há R$ 300 de limite e um Pix de R$ 80 agendado para amanhã.
+
+Confira o quadro. Saldo disponível não inclui o limite nem antecipa a saída de amanhã.
+
+Qual informação explica a diferença entre saldo e limite?
+
+O Pix recebido aumentou o saldo para R$ 635 antes do débito. O dia fecha em R$ 487. Depois das duas saídas ficam R$ 404,50. O limite pode gerar dívida.
+
+Confira a conta. Localize o empate e avance uma sessão para obter vantagem estrita.
+
+Se a compra incluir R$ 45 de manutenção no período, a partir de quantas sessões inteiras comprar será mais barato?
+
+Custo de compra = preço + manutenção. Custo de locação = sessões × diária.
+
+Qual alternativa custa menos para seis sessões?
+
+Comprar ou Alugar ou Empate.
+
+Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo. Destinos. Aluguel em 6 sessões, Diferença para a compra, Sessões para empate. Peças. 8, R$ 90, R$ 270, R$ 315.
+
+Opção 1. A contagem regressiva garante o menor custo. Opção 2. Alugar libera verba e evita pagar por uso incerto. Opção 3. A compra é sempre um desperdício.
+
+Compare os custos para o mesmo uso.
+
+Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.
+
+Localize o empate e avance uma sessão para obter vantagem estrita.
+
+A urgência do anúncio não aumenta o número de usos confirmados.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um microfone custa R$ 360 ou pode ser alugado por R$ 45 por sessão. Há seis sessões certas. Uma oferta termina hoje. Ignore revenda, manutenção e custo do dinheiro no tempo.
+
+Confira o quadro. Multiplique a diária pelo número de sessões. Divida o preço de compra pela diária para obter o empate.
+
+Qual critério sustenta a decisão com só seis sessões confirmadas?
+
+Com manutenção, comprar custa R$ 405. Nove aluguéis empatam com esse valor. A compra só fica mais barata no décimo uso, sob as hipóteses dadas.
+
+Confira a conta. Até o dia 10 só o saldo inicial estará disponível.
+
+Se a entrada do dia 5 atrasar para o dia 15, quanto faltará no dia 10 para pagar integralmente?
+
+Falta = compromisso − recursos disponíveis até o vencimento.
+
+O menor saldo após um evento fica abaixo de R$ 50?
+
+Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160. Destinos. Dia 5, Dia 10, Dia 20, Dia 25. Peças. R$ 130, R$ 300, R$ 30, R$ 290.
+
+Opção 1. O projeto perde a entrada atrasada. Opção 2. Pode faltar caixa antes de uma entrada posterior. Opção 3. O saldo de abertura deixa de existir.
+
+Reconstrua o caixa na ordem das datas.
+
+O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.
+
+Até o dia 10 só o saldo inicial estará disponível.
+
+Procure o primeiro compromisso que vence antes de haver recursos suficientes.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 120. No dia 5 entram R$ 180. No dia 10 saem R$ 270. No dia 20 entram R$ 260. No dia 25 saem R$ 160.
+
+Confira o quadro. O fechamento de uma linha abre a seguinte. Some entradas e retire saídas.
+
+O que o fechamento do mês deixa de mostrar?
+
+O mês ainda termina com R$ 130 se todos os pagamentos forem feitos sem custo extra. Seria preciso antecipar R$ 150 ou renegociar o prazo para evitar a falta no dia 10.
+
+Confira a conta. Calcule primeiro o número de folhas excedentes.
+
+Se a tiragem cair para 120 folhas, qual será o total em A?
+
+Acima de 100 folhas, custo de A = 80 + (quantidade − 100) × 0,50.
+
+Qual gráfica tem o menor total?
+
+A ou B ou Empate.
+
+Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido. Destinos. A até 100, A excedente, A total, B total. Peças. R$ 25, R$ 107,50, R$ 80, R$ 105.
+
+Opção 1. A, porque tudo custa R$ 0,50. Opção 2. Empatam, pois o frete é igual. Opção 3. B, pois o pedido fica em R$ 88.
+
+Separe as faixas antes de comparar.
+
+Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.
+
+Calcule primeiro o número de folhas excedentes.
+
+Inclua os R$ 10 de B e compare com o novo total de A.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido.
+
+Confira o quadro. Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.
+
+Quem vence com 120 folhas?
+
+Com 150 folhas, A custa R$ 105 e B, R$ 107,50. Em 120 folhas, A passa a R$ 90 e B a R$ 88. A regra por faixas muda a vantagem.
+
+Confira a conta. Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.
+
+Após dois aportes exatos, o terceiro mês fica sem depósito. Quanto guardar por mês nos três meses restantes?
+
+Novo aporte = (meta − saldo já formado) ÷ número de depósitos restantes.
+
+R$ 115 por mês bastam?
+
+Sim ou Não.
+
+Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas. Destinos. Falta inicial, Aporte mensal exato, Saldo após 4 aportes exatos. Peças. R$ 710, R$ 720, R$ 120, R$ 690.
+
+Opção 1. O grupo consegue aumentar cada um dos três aportes em R$ 40. Opção 2. O mês sem aporte gera juros automaticamente. Opção 3. O saldo inicial aumenta por conta própria.
+
+Complete o plano que chega exatamente à meta.
+
+Divida o que falta por seis e teste o acumulado no quarto mês.
+
+Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.
+
+Separe a conta matemática da capacidade real de guardar mais.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas.
+
+Confira o quadro. Divida o que falta por seis e teste o acumulado no quarto mês.
+
+Qual hipótese sustenta o novo plano?
+
+Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas.
+
+Confira a conta. Multiplique 0,80 por 0,30 e converta para porcentagem.
+
+Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?
+
+Fração do total = fração disponível × fração aplicada ao disponível.
+
+A criação recebe 30% do total inicial?
+
+Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva. Destinos. Reserva, Base da criação, Verba da criação. Peças. R$ 180, R$ 600, R$ 200, R$ 240.
+
+Opção 1. A taxa de 30% passou a 50%. Opção 2. A base disponível cresceu de R$ 600 para R$ 640. Opção 3. A reserva foi contada como receita.
+
+Identifique a base de cada parcela.
+
+Retire a reserva antes de usar o fator 0,30.
+
+Multiplique 0,80 por 0,30 e converta para porcentagem.
+
+Compare as bases em reais antes de comparar os percentuais.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.
+
+Confira o quadro. Retire a reserva antes de usar o fator 0,30.
+
+Por que a verba da criação aumenta?
+
+A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual.
+
+Confira a conta. Compare a economia com os R$ 750 iniciais.
+
+Se a loja oferecer um único desconto com o mesmo efeito, qual será a taxa em %?
+
+Desconto único = (1 − preço final ÷ preço original) × 100.
+
+O desconto total atinge 30%?
+
+Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos. Destinos. Após 20%, Após os dois descontos, Economia em reais. Peças. R$ 210, R$ 525, R$ 600, R$ 540.
+
+Opção 1. O total cairia para R$ 525. Opção 2. O primeiro percentual sempre pesa mais. Opção 3. Os fatores trocam de ordem e o produto se mantém.
+
+Aplique as reduções em sequência.
+
+Multiplique por 0,80 e depois por 0,90.
+
+Compare a economia com os R$ 750 iniciais.
+
+Identifique a operação que combina os dois fatores de preço.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.
+
+Confira o quadro. Multiplique por 0,80 e depois por 0,90.
+
+E se a ordem dos dois descontos fosse invertida, sem arredondamento?
+
+Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários.
+
+Confira a conta. O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.
+
+Se o prazo for prorrogado para onze meses com a mesma regra, qual será o montante?
+
+Montante simples = capital × (1 + taxa mensal decimal × meses).
+
+Os juros ultrapassam R$ 100?
+
+Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses. Destinos. Taxa mensal simples, Juros em 8 meses, Montante. Peças. R$ 896, R$ 96, 1,5%, R$ 144.
+
+Opção 1. Quando escrevemos a taxa como decimal. Opção 2. Quando o contrato incorpora juros à base a cada mês. Opção 3. Quando o prazo é contado em meses.
+
+Converta prazo e taxa para a mesma unidade.
+
+No regime simples, divida a taxa anual por doze. A base continua em R$ 800.
+
+O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.
+
+Identifique a condição necessária para preservar um acréscimo constante.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses.
+
+Confira o quadro. No regime simples, divida a taxa anual por doze. A base continua em R$ 800.
+
+Quando essa projeção deixa de valer?
+
+R$ 800 a 1,5% simples por mês geram R$ 96 em oito meses e R$ 132 em onze. Com capitalização, a base seria atualizada a cada mês.
+
+Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.
+
+Se B continuar por mais um período, qual será o saldo? Arredonde para centavos apenas no fim.
+
+Saldo seguinte = saldo anterior × (1 + taxa decimal).
+
+Em qual período B começa a superar A?
+
+Primeiro ou Segundo ou Terceiro.
+
+Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos. Destinos. Fim do período 1, ambas, Fim do período 2, A, Fim do período 2, B. Peças. R$ 660, R$ 630, R$ 661,50, R$ 690.
+
+Opção 1. Saldo anterior × 1,05. Opção 2. Saldo anterior + R$ 30. Opção 3. Capital inicial × 0,05.
+
+Preencha a planilha até o segundo período.
+
+A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.
+
+Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.
+
+Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos.
+
+Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.
+
+Que fórmula pode ser copiada em todas as linhas de B?
+
+R$ 661,50 vezes 1,05 dão R$ 694,575, arredondados para R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados.
+
+Confira a conta. Calcule 2% de R$ 640 antes de retirar os juros da prestação.
+
+Dos R$ 640 financiados, o primeiro mês cobra 2% de juros. Quanto da primeira parcela de R$ 170 amortiza a dívida?
+
+Amortização = prestação − juros do mês. A tarifa já foi paga na entrada.
+
+A diferença nominal supera R$ 50?
+
+Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês. Destinos. Soma das parcelas, Total com entrada e tarifa, Diferença nominal. Peças. R$ 840, R$ 680, R$ 60, R$ 860.
+
+Opção 1. A tarifa não tem custo. Opção 2. Há quatro parcelas iguais, então a taxa é zero. Opção 3. O cálculo precisa do valor financiado e das datas de cada pagamento.
+
+Identifique todas as saídas de dinheiro.
+
+A entrada e a tarifa ocorrem uma vez cada.
+
+Calcule 2% de R$ 640 antes de retirar os juros da prestação.
+
+Compare o dinheiro disponibilizado no início com a sequência dos desembolsos.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês.
+
+Confira o quadro. A entrada e a tarifa ocorrem uma vez cada.
+
+Por que dividir a diferença nominal pelo preço à vista não fornece a taxa mensal efetiva?
+
+As saídas nominais totalizam R$ 860. Na primeira parcela, R$ 12,80 são juros e R$ 157,20 amortizam a dívida. O custo efetivo considera o fluxo completo, com seus encargos.
+
+Confira a conta. Use metade de 10% e metade de menos 5%.
+
+E se a cesta inicial tivesse pesos iguais, com as mesmas variações? Qual seria a alta em %?
+
+Variação ponderada = soma de cada peso decimal × respectiva variação em %.
+
+A cesta sobe mais de 3%?
+
+Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades. Destinos. Nova alimentação, Novo transporte, Nova cesta. Peças. R$ 520, R$ 190, R$ 330, R$ 525.
+
+Opção 1. O grupo que mais encareceu perdeu peso inicial. Opção 2. O preço da passagem deixou de cair. Opção 3. O IPCA nacional passou a 2,5%.
+
+Calcule cada componente pelo peso inicial.
+
+As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.
+
+Use metade de 10% e metade de menos 5%.
+
+Compare os pesos antes de comparar taxas e não generalize uma cesta local.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades.
+
+Confira o quadro. As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.
+
+O que explica a diferença em relação ao primeiro cenário?
+
+A primeira cesta subiu 4%. Com pesos iguais subiria 2,5%. Um índice depende da cesta e dos pesos. Estes exemplos não medem a inflação nacional.
+
+Confira a conta. A base da volta é 12. Use a diferença de dois pontos percentuais.
+
+Se a meta voltar de 12% a 10%, qual será a redução relativa em %, em valor positivo? Use duas casas decimais.
+
+Redução relativa = (taxa anterior − taxa nova) ÷ taxa anterior × 100.
+
+A meta cresceu mais de 10% em termos relativos?
+
+Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%. Destinos. Alta da meta em pontos percentuais, Referência entre bancos, Preços ao consumidor. Peças. 5%, 11%, 2, 12%.
+
+Opção 1. A inflação foi de 5%. Opção 2. A base mudou, embora a diferença seja de dois pontos em cada sentido. Opção 3. A taxa DI decide a meta.
+
+Separe as três medidas.
+
+Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.
+
+A base da volta é 12. Use a diferença de dois pontos percentuais.
+
+Observe o denominador usado em cada direção.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%.
+
+Confira o quadro. Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.
+
+Por que os movimentos de ida e volta diferem em termos relativos?
+
+A ida representa 2 sobre 10, ou 20%. A volta representa 2 sobre 12, cerca de 16,67%. O Copom define a meta. Um contrato não precisa mudar na mesma proporção.
+
+Confira a conta. Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.
+
+Se a população atual fosse de 32 mil pessoas com o mesmo PIB atual, quanto seria o PIB nominal por pessoa, em reais?
+
+PIB por pessoa = PIB total em reais ÷ habitantes.
+
+O volume real total cresceu?
+
+Cresceu ou Caiu ou Ficou igual.
+
+Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%. Destinos. PIB anterior em milhões de reais, Fator nominal, Fator real. Peças. 1,20, 1,00, 500, 480.
+
+Opção 1. Não. O quociente não mostra a distribuição de renda. Opção 2. Sim. O PIB é dividido igualmente. Opção 3. Sim. A população maior garante salários maiores.
+
+Deflacione a variação nominal.
+
+Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.
+
+Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.
+
+Pergunte se o cálculo informa quem recebeu os valores.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%.
+
+Confira o quadro. Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.
+
+Podemos dizer que cada habitante recebeu essa quantia?
+
+Com 30 mil pessoas, a média é R$ 20 mil. Com 32 mil, cai para R$ 18.750. PIB por pessoa é uma média da produção, sem indicar a renda de cada habitante.
+
+Confira a conta. Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.
+
+Se os custos subirem para R$ 14, qual será a taxa líquida do período em % sobre os R$ 700?
+
+Taxa líquida = (rendimento bruto − custos) ÷ saldo que rendeu × 100.
+
+O aumento do saldo passa de 10% do inicial?
+
+Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque. Valor inicial, 700 reais. Aporte, mais 130 reais. Rendimento, mais 42 reais. Custo, menos 7 reais. Saque, menos 65 reais. Previsão futura, mais 30 reais.
+
+Opção 1. O saque rendeu juros extras. Opção 2. Os custos são sempre nulos. Opção 3. A variação do saldo inclui dinheiro colocado e retirado pela pessoa.
+
+Registre os fluxos efetivos do período.
+
+O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.
+
+Retire R$ 14 dos R$ 42 e use a base antes dos fluxos finais.
+
+Separe a movimentação externa do resultado da aplicação.
+
+Marque para incluir e desmarque para retirar. Saldo inicial de R$ 700. No fechamento entram R$ 42 de rendimento e saem R$ 7 de custos. Só depois entram R$ 130 de aporte e saem R$ 65 de saque.
+
+Confira o quadro. O aporte e o saque mudam o saldo, mas ocorreram depois do rendimento.
+
+Por que não dividir o aumento do saldo pelo capital inicial para medir o retorno?
+
+O primeiro saldo fecha em R$ 800. Com custos de R$ 14, o retorno líquido é R$ 28 sobre R$ 700, ou 4%. A data dos fluxos importa para escolher a base.
+
+Confira a conta. O valor pode cair R$ 30. A base é o preço de R$ 750.
+
+Se C puder ser vendida a tempo, qual a queda máxima em % sobre R$ 750 para ainda cobrir a obrigação?
+
+Margem percentual = (valor atual − obrigação) ÷ valor atual × 100.
+
+Qual opção prevê valor suficiente a tempo sem venda antecipada?
+
+C ou B ou A.
+
+É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas. Destinos. Risco de mercado, Risco de crédito, Risco de liquidez. Peças. Resgate tarde, Preço cai, Emissor não paga.
+
+Opção 1. A margem calculada não garante o preço de venda nem a liquidação a tempo. Opção 2. O preço futuro não pode cair mais. Opção 3. A data de B se antecipa com a queda de C.
+
+Ligue o evento ao risco correspondente.
+
+Separe o preço negociado, a capacidade de pagamento e a data de acesso.
+
+O valor pode cair R$ 30. A base é o preço de R$ 750.
+
+Uma margem admissível não é uma previsão do mercado.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. É preciso pagar R$ 720 no dia 12. A libera R$ 735 no dia 11. B libera R$ 770 no dia 15. C vale R$ 750 hoje, mas só pode ser vendida a preço de mercado. Ignore taxas.
+
+Confira o quadro. Separe o preço negociado, a capacidade de pagamento e a data de acesso.
+
+Qual limite dessa conclusão exige cuidado?
+
+Uma queda de 4% deixa exatamente R$ 720. Uma queda maior já cria falta. As datas são parte do problema e a venda a tempo foi uma hipótese.
+
+Confira a conta. Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.
+
+E se a inflação for de 4%? Qual será a taxa nominal de C em %?
+
+Taxa combinada = (fator de inflação × fator real − 1) × 100.
+
+C supera A ao combinar os fatores?
+
+Não ou Sim ou Empate.
+
+Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.
+
+Opção 1. A recebe a taxa DI. Opção 2. O componente de inflação de C mudou. A manteve a taxa fixa. Opção 3. A taxa real de C foi reduzida.
+
+Associe cada contrato à sua regra.
+
+No híbrido, o fator de inflação multiplica o fator da taxa real.
+
+Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.
+
+Isole a variável que foi alterada entre as simulações.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.
+
+Confira o quadro. No híbrido, o fator de inflação multiplica o fator da taxa real.
+
+Por que a ordem entre A e C se inverte?
+
+Com inflação de 6%, C rende 11,30% no modelo. Com 4%, rende 9,20%. A mantém 11%. A regra é conhecida, mas o índice futuro e o risco do emissor precisam ser considerados.
+
+Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.
+
+Qual CDI acumulado, em %, faria X e Y empatarem?
+
+No empate, multiplicador de X × CDI = taxa de Y.
+
+Quem lidera no cenário inicial?
+
+X ou Y ou Empate.
+
+Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos. Destinos. Taxa de X, Taxa de Y, Vantagem em pontos percentuais. Peças. 12%, 1,2, 10,8%, 9%.
+
+Opção 1. O CDI sempre será 10%. Opção 2. O prefixado segue o CDI. Opção 3. O cálculo simplifica fatores diários e desconsidera custos e tributos.
+
+Compare as regras para o mesmo período.
+
+Multiplique a taxa de referência por 1,20.
+
+Divida os 12% por 1,20. Não aplique o multiplicador ao capital.
+
+Identifique as hipóteses que o exercício pediu para ignorar.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos.
+
+Confira o quadro. Multiplique a taxa de referência por 1,20.
+
+Que limite impede usar o empate como promessa?
+
+No modelo, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação.
+
+Confira a conta. Some 0,5% de R$ 600 e 0,5% de R$ 400.
+
+Se tudo ficar na conta até 15 de junho, qual será a soma dos dois primeiros créditos em reais?
+
+Crédito de cada ciclo = depósito mantido × taxa mensal decimal.
+
+Em 10 de junho os dois depósitos já receberam juros?
+
+Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário. Destinos. Primeiro crédito, Segundo crédito previsto, Juro recebido até 10 de junho. Peças. 15 de junho, R$ 3, 5 de junho, R$ 5.
+
+Opção 1. A TR era negativa. Opção 2. O segundo ciclo ainda estava em curso. Opção 3. A taxa mensal vale apenas para o primeiro depósito.
+
+Separe os dois ciclos.
+
+Só o primeiro depósito completou um mês até a data da consulta.
+
+Some 0,5% de R$ 600 e 0,5% de R$ 400.
+
+Compare as duas datas de aniversário com a data da consulta.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física. Depósitos de R$ 600 em 5 de maio e R$ 400 em 15 de maio. Use 0,5% ao mês e TR zero. Não há saque até 10 de junho. Cada depósito tem seu aniversário.
+
+Confira o quadro. Só o primeiro depósito completou um mês até a data da consulta.
+
+Por que o extrato de 10 de junho ainda não mostrava a soma inteira?
+
+O primeiro ciclo gera R$ 3 e o segundo, R$ 2. Até 10 de junho só houve o primeiro crédito. A regra do exemplo depende da data de cada depósito e da taxa adotada.
+
+Confira a conta. Distribua R$ 36 mil por 240 meses.
+
+Que parcela mensal do RendA+ igualaria a soma do Educa+ mantendo os 20 anos?
+
+Parcela mensal = soma desejada ÷ número de pagamentos.
+
+Qual tem maior soma de parcelas?
+
+Educa+ ou RendA+ ou São iguais.
+
+Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma. Destinos. Meses no Educa+, Meses no RendA+, Soma no Educa+, Soma no RendA+. Peças. R$ 43.200, 240, 60, R$ 36.000.
+
+Opção 1. Para comparar valor presente, precisamos das datas e de uma taxa de desconto. Opção 2. Somar parcelas sempre resolve qualquer comparação. Opção 3. Os pagamentos mensais são perpétuos.
+
+Converta anos em meses e some os pagamentos.
+
+Multiplique cada prazo por doze e depois pelo pagamento correspondente.
+
+Distribua R$ 36 mil por 240 meses.
+
+Considere quando cada parcela fica disponível.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Na simulação em reais de hoje, Educa+ paga R$ 600 por mês por 5 anos e RendA+ paga R$ 180 por mês por 20 anos. Ignore o valor do dinheiro no tempo nesta primeira soma.
+
+Confira o quadro. Multiplique cada prazo por doze e depois pelo pagamento correspondente.
+
+Qual ressalva importa antes de chamar os fluxos de equivalentes?
+
+R$ 150 por 240 meses e R$ 600 por 60 meses somam R$ 36 mil cada. A distribuição no tempo é diferente. O Tesouro é o emissor e o preço de venda antecipada pode variar.
+
+Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.
+
+Se R$ 150 do CDB forem transferidos para debêntures, qual será a participação da dívida da empresa na carteira, em %?
+
+Participação = valor da posição ÷ total mantido × 100.
+
+A empresa recebe mais capital que o banco?
+
+Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.
+
+Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB.
+
+Vincule a dívida ao emissor.
+
+A corretora distribui. Verifique a obrigação que cada instrumento representa.
+
+A posição da empresa aumenta e o total da carteira continua em R$ 1.000.
+
+Compare a fração da carteira que depende do pagamento pela empresa.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.
+
+Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.
+
+O que essa mudança faz com o risco de crédito da empresa na carteira?
+
+A exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos.
+
+Confira a conta. Use 180 + 110 + 210 e subtraia um único limite de 250.
+
+Se A e B fossem um único conglomerado, qual seria o excedente total, em milhares de reais?
+
+Excedente = total elegível do grupo − limite, se o total superar o limite.
+
+Todo o valor está dentro dos limites por grupo?
+
+Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível. Destinos. Total do grupo A, Dentro dos limites, A e B, Excedente em A. Peças. 460 mil, 40 mil, 290 mil, 500 mil.
+
+Opção 1. O número de aplicativos. Opção 2. O produto passou a ser uma ação. Opção 3. O agrupamento dos emissores sob o mesmo limite.
+
+Aplique o limite a cada conglomerado.
+
+Some A antes de limitar. Em B os 210 já estão abaixo do teto.
+
+Use 180 + 110 + 210 e subtraia um único limite de 250.
+
+Separe produto, titular, conglomerado e canal de compra.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível.
+
+Confira o quadro. Some A antes de limitar. Em B os 210 já estão abaixo do teto.
+
+Que dado alterou a cobertura do exemplo?
+
+Separados, os grupos deixam R$ 40 mil acima dos limites. Juntos, R$ 250 mil. Cobertura real exige conferir elegibilidade, teto global e regulamento do FGC. O FGCoop tem regras próprias.
+
+Confira a conta. Some venda e dividendos. Retire a compra e os custos antes de dividir.
+
+Se a venda ocorresse por R$ 490, com o restante igual, qual seria o retorno sobre os R$ 500 iniciais em %?
+
+Retorno = resultado após custos ÷ valor de compra × 100.
+
+Qual é o sinal do resultado após custos?
+
+Negativo ou Nulo ou Positivo.
+
+Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos. Valor inicial, 0 reais. Compra, menos 500 reais. Máxima, mais 540 reais. Venda, mais 475 reais. Custos, menos 5 reais. Dividendos, mais 45 reais.
+
+Opção 1. O dividendo entrou nesta conta, sem garantia de repetição. Opção 2. O maior preço observado sempre vira caixa. Opção 3. Ação dá direito a uma remuneração fixa mensal.
+
+Reconstrua somente o dinheiro que entrou e saiu.
+
+A máxima não foi realizada. Inclua a distribuição e os custos.
+
+Some venda e dividendos. Retire a compra e os custos antes de dividir.
+
+Diferencie uma distribuição realizada de uma promessa futura.
+
+Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.
+
+Confira o quadro. A máxima não foi realizada. Inclua a distribuição e os custos.
+
+Qual interpretação protege contra uma conclusão exagerada?
+
+No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos.
+
+Confira a conta. Use 0,80 × 10 e desconte 0,20 × 20.
+
+Com peso de 80% em A e 20% em B, qual seria a variação da carteira em %?
+
+Variação do período = peso de A × taxa de A + peso de B × taxa de B.
+
+A carteira sobe ou cai?
+
+Cai ou Sobe ou Empata.
+
+B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento. Destinos. Fundo que segue um índice, Fundo imobiliário, Cadeias do agronegócio, Certificado de ativo externo. Peças. BDR, Fiagro, ETF de índice, FII.
+
+Opção 1. A bolsa garante os ganhos. Opção 2. Todos os ativos têm pesos idênticos. Opção 3. Contribuições positivas podem superar as quedas ponderadas.
+
+Identifique a função de cada instrumento.
+
+Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.
+
+Use 0,80 × 10 e desconte 0,20 × 20.
+
+Compare a contribuição de cada posição ao resultado conjunto.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento.
+
+Confira o quadro. Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.
+
+Como um índice pode subir mesmo se parte dos componentes cair?
+
+Com 70% em A, a carteira soma 7 menos 6, ou 1%. Com 80%, soma 8 menos 4, ou 4%. Cada índice segue sua metodologia. Um ETF pode buscar acompanhar seu desempenho.
+
+Confira a conta. Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.
+
+E se a alta de preços for de 8% no mesmo ano? Dê o retorno real líquido em % com duas casas decimais.
+
+Retorno real = (fator líquido ÷ fator de preços − 1) × 100.
+
+O retorno líquido real passa de 4%?
+
+R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos. Destinos. Saldo líquido, Retorno nominal líquido, Retorno real aproximado. Peças. 10%, 4,17%, R$ 880, 4,4%.
+
+Opção 1. O imposto foi descontado duas vezes. Opção 2. A divisão ajusta a base pelo novo nível de preços. Opção 3. A taxa real usa sempre o saldo bruto.
+
+Calcule o fator líquido e divida pelo fator de preços.
+
+Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.
+
+Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.
+
+Pense no número de cestas que o novo saldo consegue comprar.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos.
+
+Confira o quadro. Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.
+
+Por que subtrair 8 de 10 não produz a taxa exata?
+
+O retorno nominal líquido é 10%. Com preços 5,6% maiores, o real fica perto de 4,17%. Com 8% de alta, cai para 1,85%. A diferença simples de taxas é só uma aproximação.
+
+Confira a conta. A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.
+
+Se a segunda parcela subisse para R$ 399,30, qual seria a soma das parcelas em valor presente?
+
+Valor presente = fluxo 1 ÷ 1,10 + fluxo 2 ÷ 1,21.
+
+Qual alternativa tem maior valor presente?
+
+Hoje ou Depois ou Empate.
+
+Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco. Destinos. Fator de 2 anos, Valor de cada parcela hoje, Soma hoje. Peças. R$ 300, 1,21, R$ 600, R$ 330.
+
+Opção 1. Os pagamentos estão em datas diferentes e a taxa remunera o tempo. Opção 2. O segundo pagamento ocorre hoje. Opção 3. A taxa deve ser somada aos dois pagamentos futuros.
+
+Desconte cada pagamento pelo prazo correto.
+
+Divida R$ 330 por 1,10 e R$ 363 por 1,21.
+
+A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.
+
+Para comparar fluxos, escolha a mesma data focal.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco.
+
+Confira o quadro. Divida R$ 330 por 1,10 e R$ 363 por 1,21.
+
+Por que não comparar diretamente a soma futura com R$ 600?
+
+No início, cada parcela vale R$ 300 hoje. A segunda passa a valer R$ 330 no novo cenário. O valor presente total sobe para R$ 630. Outra taxa pode alterar a comparação.
+
+Confira a conta. O custo de A permanece em R$ 278. Use cinco cobranças em B.
+
+Se a assinatura de B durar cinco meses, quanto B custará a mais que A?
+
+Diferença = produto B + meses × mensalidade − (produto A + frete).
+
+Qual oferta confirmada custa menos?
+
+B ou A ou Empate.
+
+A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso. Valor inicial, 0 reais. Produto B, mais 240 reais. Mensalidade 1, mais 14 reais. Mensagem, menos 30 reais. Mensalidade 2, mais 14 reais. Mensalidade 3, mais 14 reais.
+
+Opção 1. Enviar só parte do código. Opção 2. Conferir renovação e cancelamento no canal oficial, sem enviar códigos. Opção 3. Confiar na urgência e ignorar as mensalidades.
+
+Monte o custo mínimo confirmado de B.
+
+Inclua as três cobranças obrigatórias e exclua o pedido de código.
+
+O custo de A permanece em R$ 278. Use cinco cobranças em B.
+
+Considere o custo recorrente e a origem verificável da oferta.
+
+Marque para incluir e desmarque para retirar. A cobra R$ 260 e R$ 18 de frete. B cobra R$ 240 com entrega, mas exige três mensalidades de R$ 14. Uma mensagem promete R$ 30 de desconto em troca de código de acesso.
+
+Confira o quadro. Inclua as três cobranças obrigatórias e exclua o pedido de código.
+
+Qual procedimento protege os dados e melhora a comparação?
+
+No mínimo, B custa R$ 282 e A, R$ 278. Em cinco meses, B chega a R$ 310. Um código de acesso pode autorizar ações na conta. Não o compartilhe.
+
+Confira a conta. Os dois acréscimos usam a mesma base inicial de R$ 500.
+
+Se a mesma taxa anual de 10% incidisse em regime simples por dois anos, qual seria o montante?
+
+Montante simples = capital × (1 + taxa decimal × anos).
+
+Qual taxa anual reproduz o saldo?
+
+21% ou 10,5% ou 10%.
+
+Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual. Destinos. Fator acumulado, Fator anual, Saldo após ano 1. Peças. R$ 550, 1,21, 1,10, R$ 552,50.
+
+Opção 1. Comparar fatores anuais. Opção 2. Dividir a alta total de 21% por dois, como no regime simples. Opção 3. Multiplicar 1,10 por 1,10.
+
+Teste qual fator repetido duas vezes produz o acumulado.
+
+Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.
+
+Os dois acréscimos usam a mesma base inicial de R$ 500.
+
+Confira se o modelo permite dividir a taxa acumulada pelo número de anos.
+
+Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um valor de R$ 500 passa a R$ 605 em dois anos completos, a uma taxa composta anual constante. Sem custos ou novos depósitos. A pergunta pede a taxa anual.
+
+Confira o quadro. Divida 605 por 500. Teste um fator cujo quadrado dê essa razão.
+
+Que erro explicaria marcar 10,5% como taxa composta anual?
+
+No composto, R$ 500 vezes 1,10 duas vezes dão R$ 605. No simples, os dois juros de R$ 50 levam a R$ 600. Reconstruir o saldo testa a unidade e o regime escolhidos.

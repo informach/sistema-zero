@@ -13,8 +13,8 @@ const { createRoot } = await import('react-dom/client')
 
 // Verifica o contrato entre o quadro desenhado e o motor. Os resultados pedagógicos
 // independentes da autoria ficam nos testes de aulas financeiras do core.
-for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto']) {
-  for (let aula = 1; aula <= (faixa === 'arquiteto' ? 14 : 13); aula++) {
+for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto', 'visionario']) {
+  for (let aula = 1; aula <= (faixa === 'arquiteto' || faixa === 'visionario' ? 14 : 13); aula++) {
     test(`${faixa} · dois quadros financeiros por toque na aula ${aula}`, async () => {
       const file =
         import.meta.dir +
@@ -101,7 +101,7 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto']) {
                 config.previsao!.opcoes[solution.previsao!]!,
               )
             } else expect([...marks]).toEqual(['etapa-2'])
-            if (config.revisao) {
+            if (config.revisao && 'opcoes' in config.revisao) {
               expect(el.querySelector('.ct-escolhas')).toBeNull()
               await toque('.ct-alternativas button', Number(!solution.revisao))
               expect([...marks]).toContain('ajustar')
@@ -110,6 +110,29 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto']) {
               expect(el.querySelector('.ct-revisao b')?.textContent).toContain(
                 config.revisao.opcoes[solution.revisao!]!,
               )
+            } else if (config.revisao && 'unidade' in config.revisao) {
+              expect(el.querySelector('.ct-escolhas')).toBeNull()
+              expect(el.querySelector<HTMLButtonElement>('.ct-resultado button')?.disabled).toBe(
+                true,
+              )
+              const teclas = [...el.querySelectorAll('[data-calculadora] button')].map(
+                (b) => b.textContent,
+              )
+              const digitar = async (valor: string) => {
+                await act(async () => {
+                  el.querySelector<HTMLDetailsElement>('.ct-calculo details')!.open = true
+                })
+                for (const tecla of 'C' + valor + '=')
+                  await toque('[data-calculadora] button', teclas.indexOf(tecla))
+                await toque('.ct-calculo details > button')
+                expect(el.querySelector<HTMLInputElement>('.ct-resultado input')?.value).toBe(valor)
+                await toque('.ct-resultado button')
+              }
+              await digitar('0')
+              expect([...marks]).toContain('ajustar')
+              await digitar(String(solution.revisao! / 100).replace('.', ','))
+              expect([...marks]).toContain('revisada')
+              expect(el.querySelector('.ct-resultado')).toBeNull()
             }
             await toque('.ct-escolhas button', Number(!solution.fim))
             expect([...marks]).toContain('ajustar')
@@ -143,7 +166,7 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto']) {
             await toque('.ex-opcoes button', solution.fim)
           } else throw Error(file)
           expect(results).toEqual([
-            ...Array(faixa === 'arquiteto' ? 4 : 2).fill('not_yet'),
+            ...Array(faixa === 'arquiteto' || faixa === 'visionario' ? 4 : 2).fill('not_yet'),
             'passed',
           ])
         } finally {

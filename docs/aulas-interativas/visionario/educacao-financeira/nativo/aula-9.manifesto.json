@@ -9,23 +9,136 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada contrato à sua regra.",
+                "hints": [
+                  "No híbrido, o fator de inflação multiplica o fator da taxa real.",
+                  "Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
+                  "Isole a variável que foi alterada entre as simulações."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Por que a ordem entre A e C se inverte?",
+                  "titulo": "Taxa híbrida",
+                  "consulta": "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["C · IPCA e taxa real", "A · 11%", "B · CDI"],
+                    "alvos": ["Prefixado", "Pós-fixado", "Híbrido"]
+                  },
+                  "respostas": [
+                    "A recebe a taxa DI.",
+                    "O componente de inflação de C mudou. A manteve a taxa fixa.",
+                    "A taxa real de C foi reduzida."
+                  ],
+                  "leituras": [
+                    "Três contratos para um ano até o vencimento. A paga 11% prefixados, B segue 100% do CDI e C combina a inflação de 6% do cenário com taxa real de 5%. Ignore custos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA e taxa real, A · 11%, B · CDI.",
+                    "Opção 1. A recebe a taxa DI. Opção 2. O componente de inflação de C mudou. A manteve a taxa fixa. Opção 3. A taxa real de C foi reduzida."
+                  ],
+                  "previsao": {
+                    "pergunta": "C supera A ao combinar os fatores?",
+                    "opcoes": ["Não", "Sim", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a inflação for de 4%? Qual será a taxa nominal de C em %?",
+                    "unidade": "%",
+                    "modelo": "Taxa combinada = (fator de inflação × fator real − 1) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 920,
+                  "variacao": "Confira a conta. Multiplique 1,04 por 1,05. Retire 1 antes de converter em percentual.",
+                  "ajuste": "Confira o quadro. No híbrido, o fator de inflação multiplica o fator da taxa real.",
+                  "tente": "Isole a variável que foi alterada entre as simulações.",
+                  "explanation": "Com inflação de 6%, C rende 11,30% no modelo. Com 4%, rende 9,20%. A mantém 11%. A regra é conhecida, mas o índice futuro e o risco do emissor precisam ser considerados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare as regras para o mesmo período.",
+                "hints": [
+                  "Multiplique a taxa de referência por 1,20.",
+                  "Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
+                  "Identifique as hipóteses que o exercício pediu para ignorar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Que limite impede usar o empate como promessa?",
+                  "titulo": "Ponto de empate",
+                  "consulta": "Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["12%", "1,2", "10,8%", "9%"],
+                    "alvos": ["Taxa de X", "Taxa de Y", "Vantagem em pontos percentuais"]
+                  },
+                  "respostas": [
+                    "O CDI sempre será 10%.",
+                    "O prefixado segue o CDI.",
+                    "O cálculo simplifica fatores diários e desconsidera custos e tributos."
+                  ],
+                  "leituras": [
+                    "Use um modelo proporcional de período único. X oferece 120% do CDI e Y, taxa fixa de 12%. No cenário inicial, o CDI acumulado é 9%. Sem custos ou tributos. Destinos. Taxa de X, Taxa de Y, Vantagem em pontos percentuais. Peças. 12%, 1,2, 10,8%, 9%.",
+                    "Opção 1. O CDI sempre será 10%. Opção 2. O prefixado segue o CDI. Opção 3. O cálculo simplifica fatores diários e desconsidera custos e tributos."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem lidera no cenário inicial?",
+                    "opcoes": ["X", "Y", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Qual CDI acumulado, em %, faria X e Y empatarem?",
+                    "unidade": "%",
+                    "modelo": "No empate, multiplicador de X × CDI = taxa de Y."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 1000,
+                  "variacao": "Confira a conta. Divida os 12% por 1,20. Não aplique o multiplicador ao capital.",
+                  "ajuste": "Confira o quadro. Multiplique a taxa de referência por 1,20.",
+                  "tente": "Identifique as hipóteses que o exercício pediu para ignorar.",
+                  "explanation": "No modelo, 1,20 vezes 10% dá 12%. Acima de 10%, X ultrapassa Y. Em um contrato real, o método de acumulação e o resultado líquido podem alterar a comparação."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +148,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +162,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +170,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar fatores de remuneração e identificar o ponto de empate entre regras distintas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

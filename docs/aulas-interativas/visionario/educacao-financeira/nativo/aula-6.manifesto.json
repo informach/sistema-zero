@@ -9,23 +9,140 @@
       "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique todas as saídas de dinheiro.",
+                "hints": [
+                  "A entrada e a tarifa ocorrem uma vez cada.",
+                  "Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+                  "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que dividir a diferença nominal pelo preço à vista não fornece a taxa mensal efetiva?",
+                  "titulo": "Parcela e custo efetivo",
+                  "consulta": "Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 840", "R$ 680", "R$ 60", "R$ 860"],
+                    "alvos": [
+                      "Soma das parcelas",
+                      "Total com entrada e tarifa",
+                      "Diferença nominal"
+                    ]
+                  },
+                  "respostas": [
+                    "A tarifa não tem custo.",
+                    "Há quatro parcelas iguais, então a taxa é zero.",
+                    "O cálculo precisa do valor financiado e das datas de cada pagamento."
+                  ],
+                  "leituras": [
+                    "Preço à vista de R$ 800. Outra opção exige entrada de R$ 160, quatro parcelas de R$ 170 e tarifa inicial de R$ 20. A primeira parcela vence em um mês. Destinos. Soma das parcelas, Total com entrada e tarifa, Diferença nominal. Peças. R$ 840, R$ 680, R$ 60, R$ 860.",
+                    "Opção 1. A tarifa não tem custo. Opção 2. Há quatro parcelas iguais, então a taxa é zero. Opção 3. O cálculo precisa do valor financiado e das datas de cada pagamento."
+                  ],
+                  "previsao": {
+                    "pergunta": "A diferença nominal supera R$ 50?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Dos R$ 640 financiados, o primeiro mês cobra 2% de juros. Quanto da primeira parcela de R$ 170 amortiza a dívida?",
+                    "unidade": "R$",
+                    "modelo": "Amortização = prestação − juros do mês. A tarifa já foi paga na entrada."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[1, 3, 2]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "revisao": 15720,
+                  "variacao": "Confira a conta. Calcule 2% de R$ 640 antes de retirar os juros da prestação.",
+                  "ajuste": "Confira o quadro. A entrada e a tarifa ocorrem uma vez cada.",
+                  "tente": "Compare o dinheiro disponibilizado no início com a sequência dos desembolsos.",
+                  "explanation": "As saídas nominais totalizam R$ 860. Na primeira parcela, R$ 12,80 são juros e R$ 157,20 amortizam a dívida. O custo efetivo considera o fluxo completo, com seus encargos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule cada componente pelo peso inicial.",
+                "hints": [
+                  "As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
+                  "Use metade de 10% e metade de menos 5%.",
+                  "Compare os pesos antes de comparar taxas e não generalize uma cesta local."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "O que explica a diferença em relação ao primeiro cenário?",
+                  "titulo": "Índice do projeto",
+                  "consulta": "Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 520", "R$ 190", "R$ 330", "R$ 525"],
+                    "alvos": ["Nova alimentação", "Novo transporte", "Nova cesta"]
+                  },
+                  "respostas": [
+                    "O grupo que mais encareceu perdeu peso inicial.",
+                    "O preço da passagem deixou de cair.",
+                    "O IPCA nacional passou a 2,5%."
+                  ],
+                  "leituras": [
+                    "Uma cesta fixa de R$ 500 tem 60% em alimentação e 40% em transporte. Alimentação sobe 10% e transporte cai 5%. Mantenha quantidades. Destinos. Nova alimentação, Novo transporte, Nova cesta. Peças. R$ 520, R$ 190, R$ 330, R$ 525.",
+                    "Opção 1. O grupo que mais encareceu perdeu peso inicial. Opção 2. O preço da passagem deixou de cair. Opção 3. O IPCA nacional passou a 2,5%."
+                  ],
+                  "previsao": {
+                    "pergunta": "A cesta sobe mais de 3%?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a cesta inicial tivesse pesos iguais, com as mesmas variações? Qual seria a alta em %?",
+                    "unidade": "%",
+                    "modelo": "Variação ponderada = soma de cada peso decimal × respectiva variação em %."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 250,
+                  "variacao": "Confira a conta. Use metade de 10% e metade de menos 5%.",
+                  "ajuste": "Confira o quadro. As bases são R$ 300 e R$ 200. Aplique 1,10 e 0,95.",
+                  "tente": "Compare os pesos antes de comparar taxas e não generalize uma cesta local.",
+                  "explanation": "A primeira cesta subiu 4%. Com pesos iguais subiria 2,5%. Um índice depende da cesta e dos pesos. Estes exemplos não medem a inflação nacional."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +152,7 @@
       "title": "Uma parcela faz parte de um compromisso",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +166,7 @@
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +174,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir o custo do crédito e comparar a composição de uma cesta com um índice.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

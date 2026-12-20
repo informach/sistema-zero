@@ -9,23 +9,136 @@
       "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a03-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe as faixas antes de comparar.",
+                "hints": [
+                  "Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
+                  "Calcule primeiro o número de folhas excedentes.",
+                  "Inclua os R$ 10 de B e compare com o novo total de A."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "Quem vence com 120 folhas?",
+                  "titulo": "Impressão por faixas",
+                  "consulta": "Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 25", "R$ 107,50", "R$ 80", "R$ 105"],
+                    "alvos": ["A até 100", "A excedente", "A total", "B total"]
+                  },
+                  "respostas": [
+                    "A, porque tudo custa R$ 0,50.",
+                    "Empatam, pois o frete é igual.",
+                    "B, pois o pedido fica em R$ 88."
+                  ],
+                  "leituras": [
+                    "Para 150 impressões, A cobra R$ 0,80 por folha até 100 e R$ 0,50 só nas excedentes. B cobra R$ 0,65 por folha mais R$ 10 por pedido. Destinos. A até 100, A excedente, A total, B total. Peças. R$ 25, R$ 107,50, R$ 80, R$ 105.",
+                    "Opção 1. A, porque tudo custa R$ 0,50. Opção 2. Empatam, pois o frete é igual. Opção 3. B, pois o pedido fica em R$ 88."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual gráfica tem o menor total?",
+                    "opcoes": ["A", "B", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a tiragem cair para 120 folhas, qual será o total em A?",
+                    "unidade": "R$",
+                    "modelo": "Acima de 100 folhas, custo de A = 80 + (quantidade − 100) × 0,50."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[2, 0, 3, 1]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "revisao": 9000,
+                  "variacao": "Confira a conta. Calcule primeiro o número de folhas excedentes.",
+                  "ajuste": "Confira o quadro. Só cinquenta folhas recebem o segundo preço em A. A taxa de B entra uma vez.",
+                  "tente": "Inclua os R$ 10 de B e compare com o novo total de A.",
+                  "explanation": "Com 150 folhas, A custa R$ 105 e B, R$ 107,50. Em 120 folhas, A passa a R$ 90 e B a R$ 88. A regra por faixas muda a vantagem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Complete o plano que chega exatamente à meta.",
+                "hints": [
+                  "Divida o que falta por seis e teste o acumulado no quarto mês.",
+                  "Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
+                  "Separe a conta matemática da capacidade real de guardar mais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "Qual hipótese sustenta o novo plano?",
+                  "titulo": "Cronograma de aportes",
+                  "consulta": "Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 710", "R$ 720", "R$ 120", "R$ 690"],
+                    "alvos": ["Falta inicial", "Aporte mensal exato", "Saldo após 4 aportes exatos"]
+                  },
+                  "respostas": [
+                    "O grupo consegue aumentar cada um dos três aportes em R$ 40.",
+                    "O mês sem aporte gera juros automaticamente.",
+                    "O saldo inicial aumenta por conta própria."
+                  ],
+                  "leituras": [
+                    "Meta de R$ 950 em seis meses. O grupo já tem R$ 230. Os depósitos iguais entram no fim de cada mês. Não há juros nem retiradas. Destinos. Falta inicial, Aporte mensal exato, Saldo após 4 aportes exatos. Peças. R$ 710, R$ 720, R$ 120, R$ 690.",
+                    "Opção 1. O grupo consegue aumentar cada um dos três aportes em R$ 40. Opção 2. O mês sem aporte gera juros automaticamente. Opção 3. O saldo inicial aumenta por conta própria."
+                  ],
+                  "previsao": {
+                    "pergunta": "R$ 115 por mês bastam?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Após dois aportes exatos, o terceiro mês fica sem depósito. Quanto guardar por mês nos três meses restantes?",
+                    "unidade": "R$",
+                    "modelo": "Novo aporte = (meta − saldo já formado) ÷ número de depósitos restantes."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 16000,
+                  "variacao": "Confira a conta. Depois de dois aportes o saldo é R$ 470. Os meses 4, 5 e 6 ainda estão disponíveis.",
+                  "ajuste": "Confira o quadro. Divida o que falta por seis e teste o acumulado no quarto mês.",
+                  "tente": "Separe a conta matemática da capacidade real de guardar mais.",
+                  "explanation": "Restam R$ 480, distribuídos em três depósitos de R$ 160. Se esse valor não couber, será preciso rever prazo, meta ou outras despesas."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +148,7 @@
       "title": "Comparar o que realmente se compra",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +162,7 @@
       "title": "Quanto falta e em quanto tempo?",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +170,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar uma tarifa por faixas e calcular um plano de aportes com uma interrupção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

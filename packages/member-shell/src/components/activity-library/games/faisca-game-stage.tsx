@@ -280,6 +280,20 @@ function GameStage({
       for (const mark of result?.marks ?? []) marks.add(mark)
     }
   }
+  // No quadro numérico, a conta e as ações podem ficar uma tela abaixo da pergunta.
+  // Repita a orientação junto aos controles, com uma única região de anúncio.
+  const retornoLocal =
+    config.mechanic === 'aula_ct_financas' &&
+    config.revisao &&
+    'unidade' in config.revisao &&
+    (passed || marks.has('ajustar') || said) &&
+    balloon !== asked
+      ? balloon
+      : null
+  const retornoRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (retornoLocal && !disabled) retornoRef.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [retornoLocal, disabled])
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
@@ -477,6 +491,20 @@ function GameStage({
           </div>
         ) : null}
       </div>
+      {retornoLocal && (
+        <p
+          ref={retornoRef}
+          aria-hidden="true"
+          className={cn(
+            'rounded-2xl border-l-4 p-3 text-base font-bold',
+            passed
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
+              : 'border-amber-500 bg-amber-50 text-amber-950',
+          )}
+        >
+          {retornoLocal}
+        </p>
+      )}
       {!readOnly && !passed ? (
         <div
           className={cn(
