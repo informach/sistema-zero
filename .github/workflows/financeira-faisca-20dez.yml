@@ -1,4 +1,4 @@
-name: Staging • PR 615 • Computação do Arquiteto
+name: Staging • PR 615 e 616 • Admin e Kids
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,11 +10,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '1acad6b8d4e7c5f6f58b30013bcc590976c2273d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '0300ea232b7f821f8895d6f176861e3ea8229912'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      SOURCE: 3d1eac485ba30d662db96c7f8531b70e895f5bf6
+      SOURCE: e4cee4b3dfc6bf506646517d1e673c2d5681a357
       RAILWAY_API: https://backboard.railway.com/graphql/v2
       RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
       STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
@@ -45,9 +45,10 @@ jobs:
         run: |
           test "$(git branch --show-current)" = staging
           test "$(git rev-parse HEAD)" = "$SOURCE"
-          test "$(git rev-parse HEAD^1)" = 0e2035acf699222a817ccd06f75ee596f38ce234
-          test "$(git rev-parse HEAD^2)" = 6012db0660f87b0228785185c9ae735dee84818e
-          git diff --exit-code HEAD^1 HEAD -- packages/auth packages/members .railway .github scripts
+          test "$(git rev-parse HEAD^1)" = 3d1eac485ba30d662db96c7f8531b70e895f5bf6
+          test "$(git rev-parse HEAD^2)" = bf1d99d26c3a052d9d4e161cb27aec888eaf7d30
+          git diff --exit-code HEAD^1 HEAD -- . ':(exclude)packages/community-kids/**' ':(exclude)docs/aulas-interativas/**'
+          git diff --exit-code HEAD^1 HEAD -- docs/aulas-interativas/arquiteto
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -55,14 +56,14 @@ jobs:
       - name: Verificar o PR e as experiências
         run: |
           git diff -z --name-only HEAD^1 HEAD | xargs -0 node_modules/.bin/biome ci --diagnostic-level=error --no-errors-on-unmatched
-          bun test --timeout 130000 ./packages/core/tests/aulas-arquiteto-computacao.test.ts ./packages/member-shell/tests/aulas-aq-computacao.test.ts ./packages/member-shell/tests/estacao-simulador.test.ts ./packages/core/tests/aulas-inventor-computacao.test.ts ./packages/member-shell/tests/aulas-iv-computacao.test.ts ./packages/member-shell/tests/aurora-simulador.test.ts ./packages/community-kids/tests/copy*.test.ts ./packages/core/tests/aulas-construtor-computacao.test.ts ./packages/member-shell/tests/aulas-ct-computacao.test.ts ./packages/core/tests/aulas-explorador-computacao.test.ts ./packages/member-shell/tests/aulas-exp-computacao.test.ts ./packages/core/tests/aulas-faisca-computacao.test.ts ./packages/core/tests/aulas-faisca-financas.test.ts ./packages/core/tests/learning-faisca-game.test.ts ./packages/member-shell/tests/aulas-computacao.test.ts
+          bun test --timeout 130000 ./packages/core/tests/aulas-arquiteto-computacao.test.ts ./packages/member-shell/tests/aulas-aq-computacao.test.ts ./packages/member-shell/tests/estacao-simulador.test.ts ./packages/community-kids/tests/copy*.test.ts
       - name: Provar CORS do R2 público
         working-directory: packages/admin
         env:
           R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
         run: bun run r2:cors:public:check
       - uses: ./.github/actions/setup-railway
-      - name: Verificar staging e atualizar a onda canônica e os dois leitores
+      - name: Verificar staging e validar serviços ativos e atualizar Admin e Kids
         env:
           GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
@@ -83,8 +84,7 @@ jobs:
           NODE
           }
           conferir_staging
-          node scripts/ci/kids-journey-rollout.mjs preflight "$SOURCE"
-          node scripts/ci/kids-journey-rollout.mjs deploy "$SOURCE"
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
           conferir_staging
           declare -A SVC_ID=(
             [admin]=e00eca0b-5323-4424-9b58-fdb073cfce82
