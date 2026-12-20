@@ -202,6 +202,8 @@
   }
   @container (max-width: 322px) {
     .ct-painel .ct-total:has(span:nth-child(3)) {
+      justify-content: stretch;
+      grid-template-columns: minmax(0, 1fr);
       display: grid;
       gap: 4px;
     }
