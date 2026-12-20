@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão. Confira sua proposta por este critério: A passagem de representação para expressão é ensinada e pode ser conferida. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** A passagem de representação para expressão é ensinada e pode ser conferida.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão.
+A turma dividiu igualmente 12 fichas entre 3 pessoas. Que passagem conecta a ação ao símbolo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** No desenho, cada pessoa tem quatro fichas. A pergunta é como registrar o que aconteceu.
+
+**Resposta e devolutiva.** Relacionar os três grupos e as quatro fichas ao registro 12 ÷ 3 = 4. Vincular cada número ao papel que desempenha permite ler e reconstruir a expressão.
+
+### Aplique em outro caso
+
+Em um mosaico, a turma conta os quadrados de um retângulo de 4 por 7, um a um. Qual representação favorece uma generalização?
+
+**Apoio.** As linhas têm sempre o mesmo número de quadrados.
+
+**Resposta e devolutiva.** Agrupar as unidades em quatro linhas de sete e explicar o produto. A organização em linhas explicita a estrutura multiplicativa da área.

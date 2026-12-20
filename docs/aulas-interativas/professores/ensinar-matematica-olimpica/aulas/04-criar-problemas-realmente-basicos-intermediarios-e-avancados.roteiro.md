@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Crie três problemas do mesmo tema com demandas distintas e justifique a diferença. Confira sua proposta por este critério: O avanço muda a decisão matemática e não apenas a extensão da conta. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Crie três problemas do mesmo tema com demandas distintas e justifique a diferença.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** O avanço muda a decisão matemática e não apenas a extensão da conta.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Crie três problemas do mesmo tema com demandas distintas e justifique a diferença.
+Em uma tarefa de contagem de combinações, qual extensão muda a demanda cognitiva?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** O problema inicial permite montar uma tabela com três cores e dois formatos.
+
+**Resposta e devolutiva.** Pedir que decidam como a resposta muda se certas combinações forem proibidas. A restrição pede distinguir os casos permitidos dos excluídos e justificar a contagem.
+
+### Aplique em outro caso
+
+Que entrada mantém o raciocínio combinatório para quem precisa de apoio?
+
+**Apoio.** A meta é organizar casos completos sem repetição.
+
+**Resposta e devolutiva.** Dar cartões e dois espaços de organização, deixando a turma descobrir como garantir cobertura. O suporte reduz a carga de registro e conserva a decisão matemática.

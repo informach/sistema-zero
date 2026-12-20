@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Distribua 6 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há? Pause para preparar sua ideia. Depois continue para conferir. Estrelas e duas barras: C(8,2) é igual a 28. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Distribua 6 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Estrelas e duas barras: C(8,2)=28.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Estrelas e separadores móveis; converter cada distribuição em uma única representação e voltar.
+Distribua 4 peças idênticas em três caixas diferentes. Caixas vazias são permitidas. Quantos arranjos há?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Represente as peças em fila com dois separadores que podem ficar juntos.
+
+**Resposta e devolutiva.** 15. Escolhem-se duas posições para os separadores entre seis: C(6,2) = 15.
+
+### Aplique em outro caso
+
+Agora use 6 peças idênticas nas mesmas três caixas, com pelo menos uma em cada. Quantos arranjos há?
+
+**Apoio.** Coloque uma peça obrigatória em cada caixa antes de contar o restante.
+
+**Resposta e devolutiva.** 10. Sobram três peças livres. Com duas divisórias em cinco posições há C(5,2) = 10.

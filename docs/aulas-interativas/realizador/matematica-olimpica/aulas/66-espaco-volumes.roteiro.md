@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique base, altura perpendicular e a grandeza pedida. Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume? Pause para preparar sua ideia. Depois continue para conferir. V é igual a Ab vezes h/3 é igual a 90 vezes 2 dividido por 3 é igual a 60. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** V=Ab×h/3=90×2/3=60.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Modelos com vistas fixas e corte descrito; comparar a razão prevista de áreas e volumes.
+Uma pirâmide tem base de área 90 e altura 2. Qual é o volume?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare com o prisma de mesma base e altura.
+
+**Resposta e devolutiva.** 60. Volume = 90 × 2 ÷ 3 = 60.
+
+### Aplique em outro caso
+
+Um cilindro tem raio 2, altura 5 e base circular. Qual expressão dá seu volume?
+
+**Apoio.** Primeiro calcule a área do círculo e depois multiplique pela altura.
+
+**Resposta e devolutiva.** 20π. Área da base = π × 2² = 4π. Cinco camadas dão 20π.

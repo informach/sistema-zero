@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada. Confira sua proposta por este critério: Nenhum item reservado foi usado para ensinar e há registro das ajudas. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** Nenhum item reservado foi usado para ensinar e há registro das ajudas.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada.
+Após uma aula sobre média, vários alunos somam os dados e esquecem de dividir. Qual retomada é mais informativa?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Distribuir fichas igualmente evidencia a diferença entre total e média.
+
+**Resposta e devolutiva.** Propor outra distribuição e pedir que expliquem total e quantidade por grupo. A retomada aponta para o significado da divisão e permite observar se a dificuldade persistiu.
+
+### Aplique em outro caso
+
+Qual item reservar para avaliar transferência sobre média?
+
+**Apoio.** Em aula já foi resolvido um problema com dados 3, 5 e 7.
+
+**Resposta e devolutiva.** Usar outra quantidade de dados e pedir justificativa sobre o efeito de acrescentar um valor. O novo conjunto e a mudança pedem que o estudante aplique a ideia em condições diferentes.

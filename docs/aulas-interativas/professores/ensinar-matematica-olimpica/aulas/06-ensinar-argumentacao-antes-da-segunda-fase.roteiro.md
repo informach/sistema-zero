@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Prepare uma rubrica com três evidências e exemplos de atendimento parcial. Confira sua proposta por este critério: A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Prepare uma rubrica com três evidências e exemplos de atendimento parcial.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Prepare uma rubrica com três evidências e exemplos de atendimento parcial.
+Um estudante escreve «é par porque 2, 4 e 6 são pares» para justificar que a soma de dois pares é par. O que a rubrica deve distinguir?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Três exemplos mostram observação de um padrão. O enunciado trata de quaisquer dois números pares.
+
+**Resposta e devolutiva.** Evidência por exemplos e justificativa para o caso geral. Um argumento geral pode agrupar ambos os números em pares e mostrar que a soma preserva esse agrupamento.
+
+### Aplique em outro caso
+
+Outro estudante escreve (2a + 2b) = 2(a + b) e afirma que o resultado é par, sem definir as letras. Qual devolutiva ajuda?
+
+**Apoio.** A ideia algébrica é pertinente, mas há uma hipótese implícita sobre a e b.
+
+**Resposta e devolutiva.** Pedir que explicite que a e b são inteiros e por que isso importa. A definição deixa claro por que a soma é múltipla de 2 para todos os casos do enunciado.

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Pause para preparar sua ideia. Depois continue para conferir. Retire 6: sobram 10; divida por duas peças: 5. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Retire 6: sobram 10; divida por duas peças: 5.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Trocas e balanças com símbolos identificáveis por forma e rótulo; registrar a regra antes de revelar um valor.
+Duas caixas iguais e mais 6 fichas somam 20. Quantas fichas há em cada caixa?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Retire as fichas soltas antes de repartir o restante.
+
+**Resposta e devolutiva.** 7. Sobram 14 fichas em caixas iguais. Cada uma recebe 7.
+
+### Aplique em outro caso
+
+Um código é obtido dobrando um número e somando 8. O código foi 24. Qual o número?
+
+**Apoio.** Desfaça as operações na ordem inversa.
+
+**Resposta e devolutiva.** 8. Primeiro tire 8 e depois divida o restante por 2.

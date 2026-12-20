@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar casos com interseção ou dividir por simetrias sem verificar se todas as configurações têm a mesma quantidade de representações. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 16 pares totais menos um proibido: 15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Árvore de decisões e tabela de estados; destacar restrições antes da execução e comparar dois métodos de contagem.
+Uma cantina oferece 2 bebidas quentes ou 3 frias. Se a pessoa escolhe uma bebida, quantas escolhas existem?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe as opções em casos exclusivos: quente ou fria.
+
+**Resposta e devolutiva.** 5. Os casos são disjuntos e as quantidades se somam.
+
+### Aplique em outro caso
+
+Escolha uma das duas refeições e uma das três bebidas. Quantos pedidos diferentes são possíveis?
+
+**Apoio.** Monte uma árvore que ramifica nas três bebidas para cada refeição.
+
+**Resposta e devolutiva.** 6. Cada refeição combina com três bebidas. Use 2 × 3.

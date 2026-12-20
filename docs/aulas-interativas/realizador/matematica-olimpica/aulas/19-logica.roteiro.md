@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Inverter uma implicação ou apresentar uma possibilidade como se fosse a única conclusão. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de pistas e tentativas: manter visíveis os casos eliminados e exigir a razão de cada eliminação.
+Se toda peça metálica é pesada e a peça observada é pesada, o que se conclui sobre o material?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Imagine um exemplo de objeto pesado feito de outro material.
+
+**Resposta e devolutiva.** Pode ser de outro material. A regra só vai de metálica para pesada, e não no sentido inverso.
+
+### Aplique em outro caso
+
+Se todo item frágil precisa de proteção e um item não precisa de proteção, então ele é frágil?
+
+**Apoio.** Pergunte se um item frágil poderia estar entre os desprotegidos sem contrariar a regra.
+
+**Resposta e devolutiva.** Não. Ser frágil obrigaria a proteção. Sem essa necessidade, a fragilidade contradiria a regra.

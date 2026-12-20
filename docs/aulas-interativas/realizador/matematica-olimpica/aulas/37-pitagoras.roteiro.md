@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta no ângulo reto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Outro lado²=(52)²−(20)²=2304; lado=48.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Quadrados sobre os lados e peças de área, seguidos de distância na malha; comparar demonstração visual e expressão.
+Um retângulo tem lados 6 e 8. Qual a diagonal?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Desenhe a diagonal como a hipotenusa de um triângulo retângulo.
+
+**Resposta e devolutiva.** 10. 6² + 8² = 100, então a diagonal mede 10.
+
+### Aplique em outro caso
+
+Uma escada de 13 m encosta numa parede a 12 m de altura. Qual é a distância do pé à parede?
+
+**Apoio.** A escada é a hipotenusa. Subtraia os quadrados para achar o cateto.
+
+**Resposta e devolutiva.** 5 m. 13² − 12² = 25. A distância é a raiz, 5.

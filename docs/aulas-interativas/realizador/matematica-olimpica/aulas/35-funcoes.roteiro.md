@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Confundir valor da função com entrada, comparar inclinações em escalas distintas ou aplicar uma regra fora de seu domínio. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-As regras f(x)=2x+4 e g(x)=x+8 têm a mesma saída para qual x?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 2x+4=x+8; x=4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela, regra e gráfico vinculados, com um parâmetro por vez e previsão registrada antes da atualização.
+Em f(x) = 2x + 3, qual valor aparece na tabela quando x = 4?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Substitua a entrada na expressão e acompanhe as duas operações.
+
+**Resposta e devolutiva.** 11. Dobre 4 para obter 8 e some 3, resultando em 11.
+
+### Aplique em outro caso
+
+Em g(x) = 3x + 2, o que acontece com a saída quando x aumenta 2?
+
+**Apoio.** Compare duas saídas tirando a parcela fixa comum.
+
+**Resposta e devolutiva.** Aumenta 6. A variação é 3 × 2. A parcela fixa cancela na diferença.

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Usando os números de 1 a 9 uma vez em um quadrado mágico 3 vezes 3, qual é a soma de cada linha? Pause para preparar sua ideia. Depois continue para conferir. A soma de todos é 45; as três linhas têm a mesma soma: 45 dividido por 3 é igual a 15. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Grade com totais de linhas, colunas e diagonais; revelar totais depois da previsão.
+Um quadrado mágico 3 por 3 usa os números de 1 a 9 só uma vez. Qual soma aparece em cada linha?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Some todos os valores e reparta entre as três linhas iguais.
+
+**Resposta e devolutiva.** 15. A soma total é 45. Cada linha tem 45 ÷ 3 = 15.
+
+### Aplique em outro caso
+
+Se somar 2 a cada número desse quadrado, qual será a nova soma de uma linha?
+
+**Apoio.** Conte quantos números da linha recebem o acréscimo.
+
+**Resposta e devolutiva.** 21. Cada linha tem três números. Ela ganha 3 × 2 = 6 e passa de 15 a 21.

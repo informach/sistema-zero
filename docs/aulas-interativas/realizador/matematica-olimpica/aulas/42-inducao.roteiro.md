@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar a conclusão para k mais 1 como premissa, omitir a base ou chamar substituição numa fórmula pronta de demonstração por indução. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k² e mostre a soma até k+1.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** O termo novo é 2k+1. A soma fica k²+2k+1=(k+1)².
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Construção visual por camadas com parte antiga e parte nova separadas; depois escrever base, hipótese, passo e conclusão.
+Se a soma até k dos ímpares é k², que termo é preciso somar para chegar ao próximo caso?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Compare o comprimento do lado de um quadrado k por k com o próximo.
+
+**Resposta e devolutiva.** 2k + 1. A diferença entre (k + 1)² e k² é 2k + 1, justamente o próximo ímpar.
+
+### Aplique em outro caso
+
+Uma prova mostrou que a afirmação passa de n para n + 1, mas pulou o primeiro valor. O que falta?
+
+**Apoio.** Imagine uma corrente em que cada elo depende do anterior.
+
+**Resposta e devolutiva.** Verificar um caso base. A implicação propaga uma afirmação verdadeira inicial. O caso base inicia a prova.

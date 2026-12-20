@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível como obrigatória. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Padrões com cartões: ocultar uma posição, registrar previsão e revelar; mudar o bloco e pedir outra previsão.
+Um painel repete azul, branco, verde. Qual é a cor na posição 14?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Agrupe a fila em trios e olhe a posição das sobras.
+
+**Resposta e devolutiva.** Branco. Quatro trios ocupam 12 lugares. A posição 14 é a segunda do próximo trio.
+
+### Aplique em outro caso
+
+A sequência começa 5, 8, 11 e cresce sempre 3. Qual é o sexto termo?
+
+**Apoio.** Conte os avanços a partir do primeiro termo.
+
+**Resposta e devolutiva.** 20. Do primeiro ao sexto há cinco avanços: 5 + 5 × 3 = 20.

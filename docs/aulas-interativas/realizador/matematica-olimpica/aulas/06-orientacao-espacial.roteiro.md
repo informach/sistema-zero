@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Malha com passos e referências estáveis; vistas discretas em 3D e comparação entre estado inicial e final.
+Você anda duas ruas para o leste e uma para o norte. Qual é o deslocamento horizontal?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe no mapa os eixos leste-oeste e norte-sul.
+
+**Resposta e devolutiva.** Duas ruas para o leste. A mudança vertical não altera o deslocamento horizontal.
+
+### Aplique em outro caso
+
+Uma pilha de caixas vista de cima ocupa quatro lugares. Acrescenta-se uma caixa em cima de outra. Quantos lugares aparecem na vista superior?
+
+**Apoio.** Marque no chão as bases ocupadas, sem contar a altura da pilha.
+
+**Resposta e devolutiva.** 4. Empilhar numa base ocupada aumenta a altura, mas não a quantidade de bases.

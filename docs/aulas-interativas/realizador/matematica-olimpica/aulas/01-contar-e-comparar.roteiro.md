@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença? Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** A maior ordem recebe 5, depois 4; zero fica na unidade.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.
+Qual é o maior número com 0, 3 e 8, usados uma vez cada?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Monte três colunas: centena, dezena, unidade. Compare primeiro a centena.
+
+**Resposta e devolutiva.** 830. 8 centenas superam 3 centenas. Depois, 3 dezenas superam zero dezenas.
+
+### Aplique em outro caso
+
+Dois estoques têm 508 e 580 unidades. Quanto falta ao menor para alcançar o maior?
+
+**Apoio.** Os dois têm 5 centenas. Compare dezenas e unidades juntas.
+
+**Resposta e devolutiva.** 72. Dentro da mesma centena, a diferença é 80 − 8 = 72.

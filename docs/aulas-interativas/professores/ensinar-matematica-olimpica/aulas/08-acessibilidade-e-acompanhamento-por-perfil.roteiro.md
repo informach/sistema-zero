@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação. Confira sua proposta por este critério: As alternativas mantêm uma decisão matemática significativa. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Ler a evidência de aprendizagem e justificar a próxima decisão didática.
 
-**Referência para quem acompanha:** As alternativas mantêm uma decisão matemática significativa.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação.
+A cena pede distinguir trajetos por cor e arrastar pontos. Qual revisão garante acesso ao mesmo objetivo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Cor e arraste são detalhes da interface. A evidência esperada é uma comparação de distâncias.
+
+**Resposta e devolutiva.** Identificar trajetos com texto e oferecer operação por teclado. Identificação textual e controle por teclado preservam a comparação com outras formas de interação.
+
+### Aplique em outro caso
+
+Um gráfico está nítido em tela grande, mas os valores somem no celular. Que alternativa mantém o problema?
+
+**Apoio.** A meta é comparar como duas séries mudam no mesmo intervalo.
+
+**Resposta e devolutiva.** Oferecer uma tabela rotulada com os valores de ambas as séries. A tabela torna os dados acessíveis e preserva a pergunta.

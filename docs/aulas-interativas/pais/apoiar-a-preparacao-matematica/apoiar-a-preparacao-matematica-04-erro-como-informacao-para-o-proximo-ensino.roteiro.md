@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Escolha um erro e planeje uma retomada com mudança de representação. Confira sua proposta por este critério: Relaciona a intervenção ao erro observado e usa um item novo para conferir. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Escolha um erro e planeje uma retomada com mudança de representação.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** Relaciona a intervenção ao erro observado e usa um item novo para conferir.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Escolha um erro e planeje uma retomada com mudança de representação.
+Ao comparar 1/3 e 1/5 do mesmo inteiro, a criança escolhe 1/5 por causa do 5. Qual é o próximo passo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** A justificativa mostra que ela está comparando os denominadores como números isolados.
+
+**Resposta e devolutiva.** Desenhar dois inteiros iguais e comparar uma parte de cada. O desenho torna visível que cinco partes iguais produzem partes menores que três.
+
+### Aplique em outro caso
+
+A criança corrigiu a resposta depois de ver duas barras iguais. Como saber o que ela entendeu?
+
+**Apoio.** O novo exemplo usa as mesmas unidades, mas pede comparar 1/4 e 1/6.
+
+**Resposta e devolutiva.** Ouvir a justificativa no novo exemplo. A explicação num caso novo ajuda a distinguir compreensão de imitação.
