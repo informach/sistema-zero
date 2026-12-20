@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '146cc25ee87934abde35cacd176844237d340f3b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'eb48a2fdae8d30cd8edb4f417004391366abe633'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -115,6 +115,85 @@ jobs:
            const agree=live.blocks.length===draft.blocks.length&&draft.blocks.filter(b=>b.content.kind!=='video').every(b=>live.blocks.some(x=>x.id===b.id&&same(x.content,b.content)))
            const row={aula:i+1,validOld,intact,media,allowed,agree,actions:diff.blocks.map(x=>x.action),idsIguais:videos.every(v=>orig.some(b=>b.id===v.id)),material:live.blocks.filter(b=>b.content.kind==='materials').length}
            summary.push(row)
+           const pratica=doc.blocks.find(x=>x.key==='faca-voce')?.content
+           if(!pratica?.required||pratica.activity.momentos.length!==2||pratica.activity.momentos.some(m=>m.interaction.config.mechanic!=='aula_financas'))throw Error('autoria')
+           const praticaOk=document=>document.blocks.filter(b=>b.content.kind==='interactive').length===1&&document.blocks.some(b=>same(b.content,pratica)&&document.sections.some(s=>s.intent==='application'&&s.completion?.blockIds.includes(b.id)))&&!document.blocks.some(b=>b.content.kind==='dialogue')
+           const atual=praticaOk(draft)&&diff.blocks.every(x=>x.action==='preserve')&&same(diff.sections,draft.sections)
+           if(atual&&praticaOk(live)&&media){row.situacao='confirmada';continue}
+           const qa=structuredClone(doc)
+           const chave=k=>k.startsWith('video-')?'qa-'+k:k
+           for(const b of qa.blocks.filter(b=>b.plannedVideo)){
+             b.key=chave(b.key)
+             b.plannedVideo='Homologação • '+b.plannedVideo
+           }
+           for(const s of qa.sections){
+             s.blockKeys=s.blockKeys.map(chave)
+             if(s.completion)s.completion.blockIds=s.completion.blockIds.map(chave)
+           }
+           const check=await preview(qa)
+           const midias=videos.map(v=>new URL(v.content.src).pathname.split('/').at(-1))
+           const preserva=videos.every(b=>check.blocks.some(x=>x.action==='create'&&x.id===b.id))&&midias.every(id=>/^\d+$/.test(id))
+           const unchanged=live.blocks.filter(b=>b.content.kind!=='video').every(b=>draft.blocks.some(x=>x.id===b.id&&same(x.content,b.content))||from.some(x=>same(x.content,b.content)))&&live.blocks.filter(b=>b.content.kind==='dialogue').length===2
+           row.preparado=preserva&&intact&&media&&unchanged&&((validOld&&allowed&&agree)||atual)
+           if(!aplicar)continue
+           if(!row.preparado){row.situacao='bloqueada';break}
+           let etapa='importação',changed=false
+           let ed=before
+           const current=()=>call(path+'/draft')
+           async function importar(document,pre){
+             if(pre.fingerprint!==ed.revision||pre.removedExamples.length||pre.removedSections.length)throw Error('prévia')
+             const saved=await call(path+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:ed.revision,operationId:crypto.randomUUID()})
+             ed=saved
+           }
+           try{
+             if(!atual)await importar(doc,diff)
+             const autoria=await current()
+             if(ed.revision!==autoria.revision||!same(draft.attachments,autoria.document.attachments)||!same(draft.plannedVideos,autoria.document.plannedVideos)||!same(diff.sections,autoria.document.sections)||!draft.blocks.filter(x=>x.content.kind!=='dialogue').every(b=>autoria.document.blocks.some(x=>same(x,b)))||!praticaOk(autoria.document))throw Error('releitura')
+             etapa='mídia de homologação'
+             const tmp=await preview(qa)
+             const compat=(pre,from,to)=>pre.blocks.filter(x=>x.action==='create').length===2&&pre.blocks.filter(x=>x.action==='remove').length===2&&pre.blocks.every(x=>x.action==='preserve'||(x.action==='remove'&&from.some(b=>b.id===x.id))||(x.action==='create'&&to.some(b=>b.id===x.id)))
+             if(!compat(tmp,orig,videos))throw Error('mídia')
+             const rota=path+'/draft'
+             try{
+               await importar(qa,tmp)
+               changed=true
+               const teste=await current()
+               if(teste.revision!==ed.revision||!praticaOk(teste.document)||!same(teste.document.attachments,draft.attachments))throw Error('integridade')
+               const plans=teste.document.plannedVideos
+               if(plans.length!==2||!plans.every((plan,i)=>plan.blockId===videos[i].id&&plan.videoId===null))throw Error('ordem')
+               async function patch(change){
+                 ed=await call(rota,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})
+               }
+               for(const b of videos)await patch({type:'block',block:b})
+               await patch({type:'planned-videos',plannedVideos:plans.map((v,i)=>({...v,videoId:midias[i]}))})
+               const ok=doc=>praticaOk(doc)&&videos.every(v=>doc.blocks.some(b=>b.id===v.id&&same(b.content,v.content)))&&same(live.attachments,doc.attachments)&&same(tmp.sections,doc.sections)&&live.blocks.filter(x=>x.content.kind==='materials').every(b=>doc.blocks.some(x=>same(b,x)))
+               etapa='validação'
+               const candidato=await current()
+               if(candidato.revision!==ed.revision||!ok(candidato.document))throw Error('candidato')
+               const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[...new Set(midias)]})
+               const issues=await call(rota+'/validate','POST',cmd())
+               if(issues.length){row.pendencias=issues.length;throw Error('incompleta')}
+               etapa='publicação de staging'
+               ed=await call(rota+'/publish','POST',cmd())
+               etapa='releitura'
+               if(!ok((await call(rota+'/published')).document))throw Error('publicado')
+               row.situacao='publicada'
+             }finally{
+               if(changed){
+                 row.restaurada=false
+                 const voltar=await preview(doc)
+                 if(!compat(voltar,videos,orig)||!same(voltar.sections,autoria.document.sections))throw Error('retorno')
+                 await importar(doc,voltar)
+                 const final=await current()
+                 if(final.revision!==ed.revision||!same(final.document,autoria.document))throw Error('autoria')
+                 row.restaurada=true
+               }
+             }
+           }catch(error){
+             row.falhou=etapa
+             row.motivo=/^[a-zãçíéó ]{1,40}$/.test(error.message)?error.message:'API'
+             break
+           }
            }
            return summary
           }
@@ -127,4 +206,5 @@ jobs:
           const {appendFileSync}=await import('node:fs')
           appendFileSync(process.env.GITHUB_STEP_SUMMARY,JSON.stringify(result))
           for(const row of result)console.log('::notice title=Faísca::'+JSON.stringify(row))
+          if(result.length!==6||result.some(r=>r.falhou||r.situacao==='bloqueada'||(!r.preparado&&r.situacao!=='confirmada')))process.exitCode=1
           NODE
