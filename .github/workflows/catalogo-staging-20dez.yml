@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '73b20ac82e151d9a4f2456849d3044a50a5e37cc'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'c73d007457111de36df86758e5ca4e8d1cee624a'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -44,7 +44,7 @@ jobs:
           bun install --frozen-lockfile --ignore-scripts
           bun build packages/admin/src/server/vimeo.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - uses: ./.github/actions/setup-railway
-      - name: videoPiloto
+      - name: videoAulas
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -346,7 +346,7 @@ jobs:
            const videos=docs.map((doc,i)=>doc.blocks.filter(b=>b.plannedVideo).map((_,k)=>c.slug==='tecnologia-para-aprender-a-vida-toda'?video('aula-0'+(i+start+1)+'-parte-0'+(k+1),true):common))
            const r=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,docs,videos})
            console.log('CATALOGO aulas '+JSON.stringify({...r,start}))
-           if(r.published+r.kept!==r.total||r.failures.length)throw Error('publicação incompleta')
+           if(r.failures.some(x=>x.rollback||x.phase==='releitura'))throw Error('verificar publicação');if(r.published+r.kept!==r.total||r.failures.length)process.exitCode=1
           }
           function withMaterials(document,first){
            if(!first)return document
@@ -355,5 +355,8 @@ jobs:
           }
 
           const common=video('comum',false)
-          editions(courses[0],0,1)
+          for(const course of courses.slice(0,19)){
+           const count=(course.lessons??course.modules.flatMap(m=>m.lessons)).length
+           for(let i=0;i<count;i+=12)editions(course,i,12)
+          }
           NODE
