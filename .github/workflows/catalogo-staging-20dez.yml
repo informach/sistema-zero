@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'db37559b32ed57e88772e34ec71b9678556368ab'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'efc80401f21e67d2170f6f9068db1be43779eab4'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -44,7 +44,7 @@ jobs:
           bun install --frozen-lockfile --ignore-scripts
           bun build packages/admin/src/server/vimeo.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
       - uses: ./.github/actions/setup-railway
-      - name: video596teste
+      - name: video596livre
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -302,5 +302,5 @@ jobs:
           }
 
           const common=video('comum',false)
-          editions(courses[7],1,1)
+          editions(courses[7],0,8);editions(courses[8],0,10);for(const n of [1,11,18,22,25,31,38,41,45,46])editions(courses[6],n,1)
           NODE
