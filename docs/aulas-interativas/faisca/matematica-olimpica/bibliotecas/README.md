@@ -64,3 +64,10 @@ O arquivo é gerado, não deve ser editado à mão. A fonte é o catálogo `pack
 As 17 atividades da versão 1 saem da composição. Elas não são apagadas, e tentativas e direitos continuam. O arquivo `matematica-faisca-avancado-01.json` fica como histórico, e o cadastro em staging lê só o 02. A oficina de peças continua avulsa.
 
 Importar e publicar continua sendo a etapa editorial no Admin: importar o manifesto, conferir a prévia, usar "Testar" em cada rodada e publicar.
+
+## Desafio final · A feira das brincadeiras
+
+A última etapa da trilha vem depois da biblioteca Avançada. São seis situações com desenhos e três escolhas por situação. A criança conta, compara, junta, continua um padrão, identifica o que está no meio e completa espaços vazios. Pode ouvir os enunciados, pedir pistas e tentar novamente. Um adulto pode ler e tocar na alternativa indicada pela criança. A prática é sem nota ou limite de tempo.
+
+O [manifesto de importação](../desafios/importacao/matematica-faisca-desafio-final.json) vem do [gerador](../desafios/gerar-desafio-final.ts). No Admin, a biblioteca tem o slug `matematica-faisca-desafio-final`.
+Em uma trilha já cadastrada, adicione a biblioteca do desafio após o Avançado na edição da trilha no Admin.

@@ -46,7 +46,7 @@ def prepare():
             'subtitle': COURSE_INTROS[course['band']],
             'description': course['provas'] + ' ' + COURSE_INTROS[course['band']] + ' Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.',
         })
-        for kind in ('bibliotecas', 'simulados'):
+        for kind in ('bibliotecas', 'simulados', 'desafios'):
             for file in sorted((folder / kind / 'importacao').glob('*.json')):
                 manifest = read(file)
                 slug = manifest['library']['slug']
@@ -75,6 +75,11 @@ def prepare():
                 slug = f'matematica-{profile}-{level}'
                 assert slug in libraries
                 items.append({'kind': 'library', 'slug': slug})
+            items.extend(
+                {'kind': 'library', 'slug': library['slug']}
+                for library in libraries.values()
+                if library['profile'] == profile and library['kind'] == 'desafios'
+            )
             for exam in read(ROOT / course['folder'] / 'simulados/percursos.json'):
                 slug = exams[exam['atividadeNativa']]
                 if libraries[slug]['profile'] != profile and f'{slug}-{profile}' in proprias:

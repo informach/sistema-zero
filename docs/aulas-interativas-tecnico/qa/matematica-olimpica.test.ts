@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
+import { evaluateActivityInteraction } from '../../../packages/core/src/activity-interactions/evaluate'
 import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
 import { toLearnerActivityContent } from '../../../packages/core/src/activity-library/learner'
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
@@ -220,6 +221,52 @@ test('matemática para adultos: as duas práticas de cada aula validam participa
   }
   expect(praticas).toBe(172)
   expect(aposentados).toBe(58)
+})
+
+test('Faísca encerra Matemática com seis desafios ilustrados de prática', () => {
+  const staging = read(resolve(common, 'producao/catalogo-staging.json'))
+  const slug = 'matematica-faisca-desafio-final'
+  const track = staging.tracks.find((entry: { ageBand: string }) => entry.ageBand === 'faisca')
+  expect(track?.items.slice(-2)).toEqual([
+    { kind: 'library', slug: 'matematica-faisca-avancado' },
+    { kind: 'library', slug },
+  ])
+  const library = staging.libraries.find((entry: { slug: string }) => entry.slug === slug)
+  expect(library).toMatchObject({ kind: 'desafios', profile: 'faisca', items: 1 })
+  expect(library.files).toHaveLength(1)
+  const manifest = parseActivityManifestJson(readFileSync(resolve(root, library.files[0]), 'utf8'))
+  if (manifest.kind !== 'library') throw Error('Desafio sem biblioteca')
+  expect(manifest.activities).toHaveLength(1)
+  const content = ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(manifest.activities[0]!.content, () => randomUUID()),
+  )
+  expect(content.record.ageBand).toBe('faisca')
+  expect(content.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])
+  for (const variant of content.variants) {
+    expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe('practice')
+    expect(variant.steps).toHaveLength(6)
+    const learner = toLearnerActivityContent(content, variant.id)
+    expect(learner).not.toBeNull()
+    for (const [index, step] of variant.steps.entries()) {
+      if (step.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== 'choice')
+        throw Error('Cada desafio pede uma escolha')
+      const interaction = step.workspace.interaction
+      expect(interaction.figure?.kind).toBe('illustration')
+      expect(interaction.hints).toHaveLength(1)
+      expect(interaction.config.choices).toHaveLength(3)
+      const workspace = learner?.steps[index]?.workspace
+      if (workspace?.kind !== 'interactive') throw Error('Desafio ausente na visão da criança')
+      expect(workspace.interaction).not.toHaveProperty('solution')
+      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Quadrado', 'Círculo', '3 fichas'][
+        index
+      ]
+      for (const option of interaction.config.choices) {
+        expect(
+          evaluateActivityInteraction(interaction, { kind: 'choice', choiceId: option.id }).result,
+        ).toBe(option.label === expected ? 'passed' : 'not_yet')
+      }
+    }
+  }
 })
 
 test('matemática: toda etapa publicada encontra atividades de sua própria faixa', () => {
