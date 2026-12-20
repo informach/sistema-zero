@@ -9,3 +9,7 @@ O preparatório de **matemática olímpica** reúne cursos, bibliotecas interati
 Posto de jogos de alvo em Python: Acerte o Alvo / Galeria de Alvos; missão Resgate dos Vagalumes. Conteúdo planejado na [Jornada do Criador](../../jornada-do-criador.md). Ainda sem cursos autorados nesta pasta.
 
 [Todos os postos](../README.md)
+
+## Curso de Computação · O clube das invenções
+
+As [12 aulas](computacao/nativo/modulos.md) têm dois momentos de prática cada. Consulte a [sequência de importação](computacao/nativo/curso.json), os [roteiros](computacao/roteiros/README.md) e as [evidências por habilidade da BNCC](computacao/roteiros/BNCC.md).

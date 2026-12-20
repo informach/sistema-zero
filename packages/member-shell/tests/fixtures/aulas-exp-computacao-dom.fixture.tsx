@@ -1,0 +1,145 @@
+import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import { createFaiscaGameState } from '@sistemazero/core/activity-games'
+import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { isInteractiveBlock } from '@sistemazero/core/learning'
+import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
+
+if (typeof document === 'undefined') GlobalRegistrator.register()
+;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
+const { act } = await import('react')
+const { createRoot } = await import('react-dom/client')
+
+for (let aula = 1; aula <= 12; aula++) {
+  test('Explorador · computação · duas cenas da aula ' + aula, async () => {
+    const file =
+      import.meta.dir +
+      '/../../../../docs/aulas-interativas/explorador/computacao/nativo/aula-' +
+      aula +
+      '.manifesto.json'
+    const bloco = JSON.parse(readFileSync(file, 'utf8')).blocks.at(-1).content
+    if (!isInteractiveBlock(bloco) || bloco.activity.type !== 'faisca-game') throw Error(file)
+    for (const momento of bloco.activity.momentos) {
+      const { config, solution } = momento.interaction
+      if (config.mechanic !== 'aula_exp_computacao' || solution?.mechanic !== 'aula_exp_computacao')
+        throw Error(file)
+      const el = document.createElement('div')
+      document.body.append(el)
+      const root = createRoot(el)
+      let state = createFaiscaGameState(config)
+      let marks = new Set<string>()
+      const results: string[] = []
+      function render() {
+        root.render(
+          <FaiscaGameFields
+            id="aula"
+            config={config}
+            state={state}
+            disabled={false}
+            marks={marks}
+            onChange={(v) => {
+              state = v
+              marks.clear()
+              render()
+            }}
+            onSay={() => {}}
+            onDecide={(v) => {
+              state = v
+              const r = evaluateFaiscaGame(config, solution!, v)
+              results.push(r.result)
+              marks = new Set(r.result === 'passed' ? ['concluida'] : (r.marks ?? []))
+              render()
+            }}
+          />,
+        )
+      }
+      async function toque(selector: string, i = 0) {
+        const b = el.querySelectorAll<HTMLButtonElement>(selector)[i]
+        if (!b || b.disabled) throw Error(selector)
+        await act(async () => b.click())
+      }
+      await act(async () => render())
+
+      try {
+        async function escolher(nome: string) {
+          const pos = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).findIndex(
+            (b) => !b.hasAttribute('data-fg-drop') && b.textContent?.trim() === nome,
+          )
+          if (pos < 0) throw Error(c + ': ' + nome)
+          await toque('button', pos)
+        }
+        const c = config.cena
+        if (config.depois) {
+          const acoes: Record<string, string[]> = {
+            dentro: ['Verdadeiro', 'Falso'],
+            fora: ['Falso', 'Verdadeiro'],
+            mar: ['Mar', 'Atravessar'],
+            ceu: ['Céu', 'Subir'],
+            pintar: ['Tablet', 'Pintura'],
+            gravar: ['Microfone', 'Gravador'],
+            letra: ['Tecla A', 'Tela'],
+            som: ['Apertar botão', 'Caixa de som'],
+            folhas: ['Número 3', 'Folhas'],
+            canto: ['Gravação', 'Sabiá'],
+            capa: ['Sol', 'Sol'],
+            edicao: ['Coração', 'Nova'],
+            busca: ['Coelho e comida', 'Guia de animais'],
+            sugestao: ['Coelhos', 'Livro • pelos'],
+            mural: ['Perguntar', 'Desenho'],
+            segredo: ['Parar', 'Adulto de confiança'],
+          }
+          if (c === 'capa') {
+            await escolher('Mudar cor')
+            await escolher('Mudar legenda')
+          }
+          if (c === 'letra') {
+            await escolher('Câmera')
+            expect(marks.has('ajustar')).toBe(true)
+          }
+          const par = acoes[c]!
+          await escolher(par[0]!)
+          expect(marks.has('etapa-2')).toBe(true)
+          await escolher(par[1]!)
+          if (c === 'capa')
+            expect(el.querySelector('.ix-convite')?.textContent).toContain('Vem brincar!')
+          if (c === 'sugestao')
+            expect(el.querySelector('.ix-livro')?.textContent).toContain('pelos')
+        } else {
+          let passos = 2
+          if (c === 'ponte' || c === 'flor') {
+            await escolher('Ponte')
+            await escolher(c === 'ponte' ? 'Barraca' : 'Flor')
+            const completo = JSON.stringify(state)
+            await toque('.ix-lugares button', 0)
+            await escolher('Desfazer')
+            expect(JSON.stringify(state)).toBe(completo)
+          } else if (c === 'obra' || c === 'entrega') {
+            if (c === 'obra') for (let i = 0; i < 3; i++) await toque('.ix-lugares button', i)
+            await escolher('Cima')
+            await escolher('Direita')
+            await escolher('Direita')
+            passos = 3
+          } else if (c === 'faixa' || c === 'selo') {
+            await toque('[data-grupo="0"]', c === 'faixa' ? 0 : 1)
+            passos = c === 'faixa' ? 3 : 2
+            await escolher(String(passos))
+          } else {
+            await escolher('Até a bandeira')
+            passos = c === 'partida' ? 0 : 2
+            await escolher(String(passos))
+          }
+          await escolher('Testar')
+          for (let i = 0; i <= passos; i++)
+            await act(async () => {
+              await Bun.sleep(i ? 625 : 355)
+            })
+        }
+        expect(results.at(-1)).toBe('passed')
+      } finally {
+        await act(async () => root.unmount())
+        el.remove()
+      }
+    }
+  }, 20000)
+}

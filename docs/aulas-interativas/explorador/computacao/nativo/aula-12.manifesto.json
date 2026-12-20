@@ -1,0 +1,130 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-12",
+  "title": "O mural é de todos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A foto da turma\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pedido inesperado\n\nPedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Pergunte antes de usar a foto de outra pessoa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sua colega aparece na foto. O que fazer antes do mural?",
+                "hints": [
+                  "Ouça sua colega primeiro.",
+                  "Respeite o não e escolha o desenho do clube."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mural",
+                  "historia": "Queremos colocar uma foto no mural da feira. Minha colega também aparece. A foto é de todos que estão nela. Antes de mostrar, vamos perguntar se ela quer participar e conversar com um adulto. Se ela disser que não, podemos usar o desenho do clube.",
+                  "titulo": "A foto da turma",
+                  "depois": "Ela disse que não quer. O que vai para o mural?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mural",
+                  "planos": [[0, 1]],
+                  "ajuste": "Ainda não sabemos se ela quer. Pergunte antes de mostrar.",
+                  "tente": "Ela não quer mostrar a foto. Use o desenho no mural.",
+                  "explanation": "Você respeitou a escolha da colega e usou o desenho do clube."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Você pode parar sem responder.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Uma mensagem pediu a senha. O que você faz?",
+                "hints": ["Deixe a senha em segredo.", "Peça ajuda a um adulto de confiança."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "segredo",
+                  "historia": "Uma mensagem pede a senha para ganhar uma surpresa. É só uma encenação. Não precisamos abrir o prêmio nem responder. Vamos parar e chamar um adulto de confiança. Conte o que apareceu na tela, sem contar sua senha.",
+                  "titulo": "Pedido inesperado",
+                  "depois": "Quem pode ajudar a cuidar desse pedido?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "segredo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Não envie a senha. Pare antes de responder.",
+                  "tente": "Um colega também pode precisar de ajuda. Chame um adulto.",
+                  "explanation": "Você parou e pediu ajuda sem revelar a senha."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A foto da turma",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pedido inesperado",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pedir permissão, respeitar a recusa e buscar um adulto diante de um pedido de dado pessoal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
