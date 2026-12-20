@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '47df8300d4221a398f42d4468987d0102f7eda1a'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2fd430371b55f01d17e75cfe14ac1ba7e85d628a'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -229,9 +229,16 @@ jobs:
            const preview={num,current,undo:draft.canUndoRestore,attachments:d.attachments.map(a=>[a.sizeBytes,a.url.startsWith('r2priv:')]),plans:d.plannedVideos.map(v=>{const b=d.blocks.find(x=>x.id===v.blockId);return [!!v.videoId,b.content.durationSeconds??0]}),blocks:diff.blocks.map(x=>[x.action,d.blocks.find(b=>b.id===x.id)?.content.kind]),changes:diff.removedSections.length,examples:diff.removedExamples.length,sections:d.sections.map(s=>s.blockIds.length),agree:d.blocks.map(b=>live.blocks.some(x=>x.id===b.id&&same(x.content,b.content))),match:d.attachments.every(a=>live.attachments.some(x=>x.url===a.url&&x.id===a.id))}
            if(mode==='check'){results.push({...preview,version:draft.revision,videoIds:d.plannedVideos.map(v=>v.videoId)});continue}
            if(!current||draft.canUndoRestore||!preview.match||!preview.agree.every(Boolean)||diff.fingerprint!==draft.revision||versions[num]!==draft.revision||diff.removedExamples.length||!d.plannedVideos.every(v=>v.videoId&&p.payload.ready.includes(v.videoId)))throw Error('revisao')
-           let change=async change=>{draft=await call(path+'/draft','PATCH',{change,expectedRevision:draft.revision,operationId:crypto.randomUUID()})}
+           let change=async change=>{
+           const saved=await call(path+'/draft','PATCH',{change,expectedRevision:draft.revision,operationId:crypto.randomUUID()})
+           draft=await call(path+'/draft')
+           if(saved.revision!==draft.revision)throw Error('concorrencia')
+           }
            const readyVideoIds=d.plannedVideos.map(x=>x.videoId)
            const command=()=>({operationId:crypto.randomUUID(),expectedRevision:draft.revision,readyVideoIds:[...new Set(readyVideoIds)]})
+           if(num===1&&d.attachments.length===1&&d.attachments[0].url==='r2priv:'+key&&d.attachments[0].sizeBytes===bytes&&d.blocks.some(b=>b.content.kind==='rich_text'&&b.content.markdown.startsWith('## O convite mudou de lugar'))&&d.plannedVideos.every(v=>live.blocks.some(b=>b.id===v.blockId&&new URL(b.content.src).pathname==='/video/'+v.videoId))){
+           results.push({num,published:true,kept:true,attachments:1});continue
+           }
            if(num===7){
            phase='encerramento'
            const old=d.plannedVideos.at(-1)
