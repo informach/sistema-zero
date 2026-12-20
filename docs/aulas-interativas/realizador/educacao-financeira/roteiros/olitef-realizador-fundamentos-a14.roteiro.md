@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula combina videoaulas e prática no player.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula combina videoaulas e prática no player.
 
 **Clipe:** `olitef-realizador-fundamentos-a14-p01`
 
-**Na tela:** No "Uma mensagem diz que uma oportunidade termina em poucos minutos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não precisamos fazer cadastro ou compra real para aprender", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Pressão de amigos também pode influenciar escolhas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A oferta com etiqueta menor exige assinatura", distribua os encargos pela primeira data e pelas três mensalidades e some cada coluna. No "Uma mensagem promete desconto em troca de um código de acesso", oculte os campos sensíveis da mensagem fictícia e mostre a consulta pelo aplicativo oficial sem abrir o link. No "A oferta continua atraente sem o desconto", retire o desconto sem confirmação e expanda o calendário da assinatura até o sexto mês.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma mensagem diz que uma oportunidade termina em poucos minutos. Outra promete um retorno alto, certo e sem risco. A urgência pode impedir que a gente confira informações. Aprender a parar e verificar é parte da decisão financeira, não sinal de que estamos atrasados.
+[curious] A oferta com etiqueta menor exige assinatura. Uma loja cobra trezentos e vinte reais com entrega. Outra cobra duzentos e setenta, doze de frete e três mensalidades obrigatórias de quinze. Some o compromisso mínimo antes de decidir.
 
-[engaging, conversational voice] Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor. Uma assinatura pode parecer um pagamento único. Um teste gratuito pode prever cobrança posterior. Um cupom só ajuda se o total e as condições forem melhores.
+[engaging, conversational voice] Uma mensagem promete desconto em troca de um código de acesso. Interrompa a conversa. Não compartilhe códigos nem siga o link. Procure o canal oficial de forma independente. Se já enviou um código, contate imediatamente a instituição por esse canal.
 
-[engaging, conversational voice] Não precisamos fazer cadastro ou compra real para aprender. Vamos usar páginas fictícias e dados inventados. Senhas, códigos de confirmação e dados financeiros não devem aparecer na atividade. Se houver uma situação desconhecida, o estudante pode interromper e procurar um responsável ou canal oficial.
-
-[engaging, conversational voice] Pressão de amigos também pode influenciar escolhas. Uma resposta possível é dizer que precisa comparar ou que aquela compra não está no plano. Pedir ajuda não reduz a autoria da decisão. Nas faixas mais novas, proteção e transações continuam mediadas pelo adulto. Nos estudos para a prova, o importante é reconhecer o sinal de alerta e explicar qual verificação está faltando.
-
-[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.
+[engaging, conversational voice] A oferta continua atraente sem o desconto? Verifique duração, renovação e cancelamento. Compare o total com três e com seis cobranças. Uma decisão segura considera tanto o compromisso financeiro quanto a origem da informação.
 ```
 
 ## Parte 2. Como pensar e conferir suas respostas
@@ -30,42 +26,14 @@ Fonte de produção. A aula combina videoaulas e prática no player.
 
 **Clipe:** `olitef-realizador-fundamentos-a14-p02`
 
-**Na tela:** No "Antes de calcular, diga com suas palavras qual resposta está sendo pedida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Separe os dados necessários e suas unidades", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Faça uma estimativa para perceber erros", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na prática das bibliotecas, você pode consultar explicações e tentar de novo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Volte ao que a pergunta pede", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Qual é a unidade da resposta", marque o período da taxa pedida e separe esse campo da variação acumulada. No "Qual fator, aplicado duas vezes, produz esse saldo", reconstrua os dois saldos em ordem e ligue cada multiplicação à taxa por período. No "Agora mantenha os valores e troque o regime para simples", coloque as duas sequências na mesma tabela e destaque a base que permanece fixa no regime simples.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.
+[curious] Qual é a unidade da resposta? Quatrocentos reais passam a quatrocentos e oitenta e quatro em dois períodos. A questão pede a taxa composta por período. Dividir o saldo final pelo inicial revela o fator acumulado de um vírgula vinte e um.
 
-[engaging, conversational voice] Separe os dados necessários e suas unidades. Escolha uma representação: grupos de objetos, tabela, linha do tempo ou expressão. Resolva e confira se o resultado responde à pergunta. Quando houver várias afirmativas, analise uma de cada vez antes de procurar a combinação nas alternativas.
+[engaging, conversational voice] Qual fator, aplicado duas vezes, produz esse saldo? Um vírgula dez multiplicado por ele mesmo. A taxa é dez por cento. Confira a primeira passagem por quatrocentos e quarenta e a segunda por quatrocentos e oitenta e quatro.
 
-[engaging, conversational voice] Faça uma estimativa para perceber erros. Um desconto não pode aumentar o preço nessa mesma etapa. Um prazo de quatro aportes não atende se ainda falta dinheiro. Num problema de rendimento, confira se novos depósitos foram contados como juros.
-
-[engaging, conversational voice] Na prática das bibliotecas, você pode consultar explicações e tentar de novo. Num simulado, primeiro responde sem ver a solução e depois revisa os erros por assunto. São momentos diferentes. Antes de uma avaliação, confira quais recursos podem ser usados e quais apoios de acesso estão combinados. Depois da tentativa, escolha um assunto para retomar e uma situação nova para aplicar. Registrar o que ajudou a compreender é mais útil do que apenas repetir uma pontuação.
-
-[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 1500 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 1520. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.
+[engaging, conversational voice] Agora mantenha os valores e troque o regime para simples. Nesse caso, a diferença total se reparte em dois juros iguais. Ao revisar uma prova, marque a unidade, aponte a regra que usou e teste uma alternativa antes de encerrar.
 ```
-
-## Faça você nas aulas
-
-Após a segunda videoaula, peça que o participante formule uma hipótese e compare as duas condições do primeiro caso. No Realizador, peça uma justificativa antes da variação. Com responsáveis, peça uma pergunta para apoiar a decisão em casa. Com educadores, peça uma evidência que mostraria compreensão.
-
-### Explore o caso
-
-Uma mensagem que parece vir do banco exige código de acesso em cinco minutos para liberar um saldo. Qual é a primeira ação adequada?
-
-**Apoio.** Separe a urgência alegada da possibilidade de verificar no canal oficial já conhecido.
-
-**Contato na mensagem.** O contato indicado pelo remetente pode fazer parte do próprio golpe e não confirma a origem.
-
-**Canal conhecido.** Um canal oficial que você já usa permite conferir a alegação sem seguir o contato da mensagem.
-
-**Resposta e devolutiva.** Não compartilhar o código e verificar pelo canal oficial. O código pode autorizar acesso. A confirmação deve ocorrer por um canal independente da mensagem.
-
-### Aplique em outro caso
-
-Uma oferta parece mais barata porque diz «R$ 79 por mês». A pergunta pede o custo em um ano com taxa inicial, sem reajuste. O que registrar antes de escolher?
-
-**Apoio.** Use uma linha para a taxa inicial e outra para o total das 12 mensalidades.
-
-**Resposta e devolutiva.** Taxa inicial mais 12 mensalidades. Ler o período e separar cobranças únicas de recorrentes evita responder outra pergunta.

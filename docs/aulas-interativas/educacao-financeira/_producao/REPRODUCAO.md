@@ -181,11 +181,12 @@ Teste a troca de duas notas de R$ 10 por uma de R$ 20 na demonstração da ativi
 
 ### Faça você no Realizador, em Pais e Responsáveis e em Educadores
 
-As 54 aulas usam duas práticas no player. Após os vídeos, o participante registra uma hipótese, consulta a representação e confirma a resposta. Em seguida, aplica a ideia a outro caso. Nas 14 aulas de fundamentos, a primeira prática também permite alternar entre duas condições de um exemplo. A abertura do apoio e a resposta correta nos dois blocos são critérios de conclusão. A hipótese é formativa.
+O Realizador usa um bloco nativo obrigatório com dois momentos por aula. Nos dois, o aluno prevê, testa, calcula uma mudança e justifica a decisão. A previsão é livre. O exemplo resolvido e a calculadora são opcionais. A autoria das 14 aulas fica em `realizador/educacao-financeira/roteiros/faca-voce.json`. Os manifestos substituem tanto os diálogos antigos quanto a versão em dois blocos HTML.
 
-Os fundamentos usam as mesmas videoaulas e os mesmos casos centrais nos três cursos. O roteiro e a mediação distinguem a justificativa no Realizador, a conversa em família e a evidência de aprendizagem que o educador procura. Os módulos específicos têm casos próprios com decisões de acompanhamento e de ensino. Para editar, altere os bancos em `praticas-adultos/` e execute na raiz depois de regenerar a base nativa.
+Em Pais e Responsáveis e em Educadores, cada uma das 40 aulas com vídeo mantém dois blocos HTML com hipótese, apoio e confirmação. A abertura do apoio e a resposta correta nos dois blocos são critérios de conclusão. As formações compartilham os vídeos de fundamentos com o Realizador e têm seus próprios casos de mediação e simulados finais. O gerador em `praticas-adultos/` cuida apenas dessas duas formações. Depois de regenerar a base nativa, execute na raiz.
 
 ```sh
+python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py --realizador --check
 bun docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts
 bun docs/aulas-interativas/educacao-financeira/_producao/praticas-adultos/gerar.ts --check
 bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts

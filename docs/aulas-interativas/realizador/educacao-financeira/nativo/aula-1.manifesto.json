@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
     },
     {
       "key": "consulta",
@@ -38,68 +22,135 @@
       }
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma feira tem três bancas. A primeira compra seu livro por R$ 20, e a terceira vende a bola por R$ 18. A terceira não quer o livro. Como conseguir a bola sem trocar diretamente?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Vender o livro à primeira banca e pagar a bola na terceira</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Oferecer o livro na terceira até ela aceitar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Entregar R$ 20 à primeira banca e buscar a bola na terceira</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Siga dois fluxos separados: objeto entregue e dinheiro recebido ou pago.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Troca direta</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>A banca pede uma bola em troca da mochila. Sem a bola, não há acordo.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Venda e compra</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Outra banca compra a bola por R$ 32. A mochila custa R$ 25, e a compra deixa R$ 7.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma feira tem três bancas. A primeira compra seu livro por R$ 20, e a terceira vende a bola por R$ 18. A terceira não quer o livro. Como conseguir a bola sem trocar diretamente?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Vender o livro à primeira banca e pagar a bola na terceira"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um orçamento com espaço e uma impressão, sem café.",
+                "hints": [
+                  "Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "Separe primeiro o dinheiro que deve sobrar.",
+                  "Compare cada proposta com o novo teto."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Qual decisão preserva a reserva após o reajuste?",
+                  "apoio": "Com R$ 200 em caixa e R$ 40 de reserva, o limite de gastos é R$ 160. Uma despesa de R$ 100 deixa espaço para mais R$ 60.",
+                  "titulo": "Uma mostra de fotografia",
+                  "consulta": "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 82000,
+                    "itens": ["Espaço", "Fosca", "Brilhante", "Café"],
+                    "valores": [-42000, -26000, -29500, -6000]
+                  },
+                  "respostas": [
+                    "Manter a brilhante porque o caixa é o mesmo.",
+                    "Usar a reserva no café.",
+                    "Escolher a fosca e manter R$ 105 no caixa."
+                  ],
+                  "leituras": [
+                    "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Valor inicial, 820 reais. Espaço, menos 420 reais. Fosca, menos 260 reais. Brilhante, menos 295 reais. Café, menos 60 reais.",
+                    "Opção 1. Manter a brilhante porque o caixa é o mesmo. Opção 2. Usar a reserva no café. Opção 3. Escolher a fosca e manter R$ 105 no caixa."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quais impressões cabem, uma de cada vez?",
+                    "opcoes": ["Só a fosca", "As duas", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o espaço passar a R$ 455, quanto poderá custar a impressão no máximo?",
+                    "unidade": "R$",
+                    "modelo": "Teto = caixa − reserva − novo aluguel."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 26500,
+                  "variacao": "Confira a conta. Separe primeiro o dinheiro que deve sobrar.",
+                  "ajuste": "Confira o quadro. Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "tente": "Compare cada proposta com o novo teto.",
+                  "explanation": "Antes sobravam R$ 140 ou R$ 105. Com o aluguel de R$ 455, o teto é R$ 265. A impressão fosca cabe e a brilhante ultrapassa o teto em R$ 30."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Oferecer o livro na terceira até ela aceitar"
-            },
-            {
-              "id": "c",
-              "label": "Entregar R$ 20 à primeira banca e buscar a bola na terceira"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque apenas os lançamentos já realizados.",
+                "hints": [
+                  "O limite é crédito e o vencimento ainda não chegou.",
+                  "Desconte a fatura uma vez. A comparação inicial era hipotética.",
+                  "Identifique quem fornece os recursos se o saldo próprio acabar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Por que o limite ficou fora das duas contas?",
+                  "apoio": "Uma conta com R$ 80 de saldo e R$ 50 de limite contém R$ 80 próprios. Se sair um débito de R$ 25, restarão R$ 55 próprios.",
+                  "titulo": "O que entrou na conta?",
+                  "consulta": "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 54000,
+                    "itens": ["Limite", "Pix recebido", "Fatura futura", "Débito"],
+                    "valores": [25000, 18500, -31000, -9000]
+                  },
+                  "respostas": [
+                    "É crédito disponível e seu uso pode gerar dívida.",
+                    "É um Pix em processamento.",
+                    "Será somado ao salário na sexta."
+                  ],
+                  "leituras": [
+                    "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta. Valor inicial, 540 reais. Limite, mais 250 reais. Pix recebido, mais 185 reais. Fatura futura, menos 310 reais. Débito, menos 90 reais.",
+                    "Opção 1. É crédito disponível e seu uso pode gerar dívida. Opção 2. É um Pix em processamento. Opção 3. Será somado ao salário na sexta."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo próprio de hoje cobre duas faturas iguais?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Na sexta serão pagos uma fatura e um boleto de R$ 208,50. Sem outras mudanças, qual será o saldo próprio?",
+                    "unidade": "R$",
+                    "modelo": "Saldo futuro = saldo atual − fatura − boleto."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 11650,
+                  "variacao": "Confira a conta. Desconte a fatura uma vez. A comparação inicial era hipotética.",
+                  "ajuste": "Confira o quadro. O limite é crédito e o vencimento ainda não chegou.",
+                  "tente": "Identifique quem fornece os recursos se o saldo próprio acabar.",
+                  "explanation": "R$ 635 cobririam até R$ 620. Na sexta saem R$ 310 e R$ 208,50. Restam R$ 116,50. Pix é um meio de transferir recursos, e o limite não é renda."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "O dinheiro permite que venda e compra aconteçam com pessoas diferentes e ainda sobrem R$ 2."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um saldo de R$ 72 aparece no aplicativo. Foram feitos um Pix de R$ 18 e uma compra a débito de R$ 24, ambos confirmados. Qual saldo resta sem outros movimentos?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 54</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 30</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 48</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Registre cada confirmação como uma saída da mesma conta.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um saldo de R$ 72 aparece no aplicativo. Foram feitos um Pix de R$ 18 e uma compra a débito de R$ 24, ambos confirmados. Qual saldo resta sem outros movimentos?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 54"
-            },
-            {
-              "id": "b",
-              "label": "R$ 30"
-            },
-            {
-              "id": "c",
-              "label": "R$ 48"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Pix e débito movimentaram o mesmo saldo: 72 − 18 − 24 = 30."
+          ]
         }
       }
     }
@@ -110,7 +161,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -124,7 +175,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -136,16 +187,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Distinguir valor disponível, limite de crédito e dinheiro reservado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

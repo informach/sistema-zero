@@ -9,88 +9,137 @@
       "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um produto custa R$ 540 à vista ou R$ 90 de entrada mais seis parcelas de R$ 80. Qual é o total parcelado?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 480</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 540</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 570</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Coloque a entrada na linha zero e as parcelas nas seis linhas seguintes.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Só as parcelas</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Quatro parcelas de R$ 70 aparecem em destaque. Somar só essas parcelas produz R$ 280.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Com entrada</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>A entrada de R$ 60 também sai do orçamento. O total do contrato chega a R$ 340.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um produto custa R$ 540 à vista ou R$ 90 de entrada mais seis parcelas de R$ 80. Qual é o total parcelado?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "R$ 480"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o total pago em todas as datas.",
+                "hints": [
+                  "Inclua tanto a entrada quanto a tarifa inicial.",
+                  "Calcule 2% de R$ 720. A tarifa já foi paga na entrada.",
+                  "Diferencie a soma das saídas da taxa por período."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que o acréscimo de 10% não é a taxa mensal do crédito?",
+                  "apoio": "Uma prestação de R$ 80 que inclui R$ 12 de juros e nenhum outro encargo reduz a dívida em R$ 68.",
+                  "titulo": "Orçamento de um conserto",
+                  "consulta": "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 990", "R$ 60", "R$ 780", "R$ 90"],
+                    "alvos": ["Soma das parcelas", "Saídas totais", "Acréscimo em reais"]
+                  },
+                  "respostas": [
+                    "A diferença é toda amortização.",
+                    "O custo efetivo depende dos valores, encargos e datas do fluxo.",
+                    "Seis parcelas eliminam juros."
+                  ],
+                  "leituras": [
+                    "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês. Destinos. Soma das parcelas, Saídas totais, Acréscimo em reais. Peças. R$ 990, R$ 60, R$ 780, R$ 90.",
+                    "Opção 1. A diferença é toda amortização. Opção 2. O custo efetivo depende dos valores, encargos e datas do fluxo. Opção 3. Seis parcelas eliminam juros."
+                  ],
+                  "previsao": {
+                    "pergunta": "O acréscimo nominal supera 8% do preço à vista?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "No primeiro mês, os juros são de 2% sobre os R$ 720 financiados. Quanto da prestação reduz a dívida, sem outros encargos?",
+                    "unidade": "R$",
+                    "modelo": "Amortização = prestação − juros do período."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[2, 0, 3]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 11560,
+                  "variacao": "Confira a conta. Calcule 2% de R$ 720. A tarifa já foi paga na entrada.",
+                  "ajuste": "Confira o quadro. Inclua tanto a entrada quanto a tarifa inicial.",
+                  "tente": "Diferencie a soma das saídas da taxa por período.",
+                  "explanation": "O total de R$ 990 excede o preço à vista em R$ 90, ou 10%. A prestação contém R$ 14,40 de juros e R$ 115,60 de amortização. Compare o CET para propostas equivalentes."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "R$ 540"
-            },
-            {
-              "id": "c",
-              "label": "R$ 570"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recalcule as duas partes da cesta.",
+                "hints": [
+                  "Aplique cada variação ao gasto do próprio grupo.",
+                  "Com pesos iguais, cada categoria começa com R$ 300.",
+                  "Compare os itens e a população de referência."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "Por que o resultado pode divergir do IPCA?",
+                  "apoio": "Se uma conta representa 20% das despesas e só ela sobe 10%, o gasto total aumenta 2%, mantidas as quantidades.",
+                  "titulo": "Uma cesta de serviços",
+                  "consulta": "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 144", "R$ 630", "R$ 486", "R$ 624"],
+                    "alvos": ["Novo transporte", "Nova comunicação", "Novo total"]
+                  },
+                  "respostas": [
+                    "A cesta e os pesos do exercício podem diferir dos usados pelo IBGE.",
+                    "Toda queda de preço zera a inflação.",
+                    "O IPCA só considera transporte."
+                  ],
+                  "leituras": [
+                    "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades. Destinos. Novo transporte, Nova comunicação, Novo total. Peças. R$ 144, R$ 630, R$ 486, R$ 624.",
+                    "Opção 1. A cesta e os pesos do exercício podem diferir dos usados pelo IBGE. Opção 2. Toda queda de preço zera a inflação. Opção 3. O IPCA só considera transporte."
+                  ],
+                  "previsao": {
+                    "pergunta": "A alta total supera 4%?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se metade do gasto inicial fosse para cada grupo, qual seria a alta total em % com as mesmas variações?",
+                    "unidade": "%",
+                    "modelo": "Variação em % = peso do transporte × 8 − peso da comunicação × 4."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 200,
+                  "variacao": "Confira a conta. Com pesos iguais, cada categoria começa com R$ 300.",
+                  "ajuste": "Confira o quadro. Aplique cada variação ao gasto do próprio grupo.",
+                  "tente": "Compare os itens e a população de referência.",
+                  "explanation": "Na primeira cesta, R$ 486 mais R$ 144 dão R$ 630, alta de 5%. Com pesos iguais, os R$ 24 extras de transporte e a economia de R$ 12 levam a R$ 612, alta de 2%."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A entrada também entra no compromisso: 90 + 6 × 80 = 570."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Com R$ 100 compravam-se dez unidades de um item. O preço unitário passa de R$ 10 para R$ 12,50. Quantas unidades completas os mesmos R$ 100 compram?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>12</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Mantenha o valor disponível e altere apenas o preço por unidade.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Com R$ 100 compravam-se dez unidades de um item. O preço unitário passa de R$ 10 para R$ 12,50. Quantas unidades completas os mesmos R$ 100 compram?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "8"
-            },
-            {
-              "id": "b",
-              "label": "10"
-            },
-            {
-              "id": "c",
-              "label": "12"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "R$ 100 divididos por R$ 12,50 compram oito unidades. O poder de compra caiu."
+          ]
         }
       }
     }
@@ -101,7 +150,7 @@
       "title": "Uma parcela faz parte de um compromisso",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +164,7 @@
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +176,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Separar os componentes do crédito e interpretar a variação ponderada de preços.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -164,7 +164,11 @@ test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formati
       const required = sections.flatMap((s) => s.completion?.blockIds ?? [])
       expect(required.sort(), file).toEqual(
         blocks
-          .filter((b) => ['video', 'interactive', 'certificate'].includes(b.content.kind))
+          .filter(
+            (b) =>
+              ['video', 'interactive', 'certificate'].includes(b.content.kind) ||
+              (m.lessonSlug.endsWith('-simulado-final') && b.content.kind === 'quiz'),
+          )
           .map((b) => b.id)
           .sort(),
       )
@@ -257,7 +261,7 @@ test('Faísca encerra Matemática com seis desafios ilustrados de prática', () 
       const workspace = learner?.steps[index]?.workspace
       if (workspace?.kind !== 'interactive') throw Error('Desafio ausente na visão da criança')
       expect(workspace.interaction).not.toHaveProperty('solution')
-      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Quadrado', 'Círculo', '3 fichas'][
+      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Círculo', 'Círculo', '3 fichas'][
         index
       ]
       for (const option of interaction.config.choices) {

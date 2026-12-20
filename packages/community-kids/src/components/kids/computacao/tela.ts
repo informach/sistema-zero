@@ -11,13 +11,15 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const explorador = nivel.startsWith('explorador-')
   const pasta =
-    nivel === 'explorador-intermediario'
-      ? '/computacao-explorador/intermediario/'
-      : explorador
-        ? '/computacao-explorador/'
-        : nivel === 'basico'
-          ? path
-          : path + nivel + '/'
+    nivel === 'explorador-avancado'
+      ? '/computacao-explorador/avancado/'
+      : nivel === 'explorador-intermediario'
+        ? '/computacao-explorador/intermediario/'
+        : explorador
+          ? '/computacao-explorador/'
+          : nivel === 'basico'
+            ? path
+            : path + nivel + '/'
   const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()

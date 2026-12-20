@@ -19,6 +19,7 @@ import {
   festas,
   type Item,
   intermediario,
+  parque,
   vila,
 } from './catalogo'
 
@@ -96,7 +97,28 @@ export async function conectar(
   const cartao: { event: keyof typeof festas; theme?: 'sky' | 'garden' | 'space' } = {
     event: 'ride',
   }
+  const criacao = { fruit: 'apple', light: 'pinklight', verb: '' }
   function recuperarEscolhas(view: View, item: Item) {
+    // O histórico pode vir em outra ordem. Use a etapa que criou cada escolha.
+    if (item.title === parque[2] || item.title === parque[5]) {
+      const escolhido = (round: number, position = 0) => {
+        const state = view.interactions?.find(
+          (i) => i.stepId === view.content.steps[round]?.id && i.result === 'passed',
+        )?.state
+        return state?.kind === 'ordering' ? state.order[position] : undefined
+      }
+      if (item.title === parque[2]) {
+        const fruit = escolhido(1)
+        const verb = escolhido(2, 2)
+        if (fruit === 'apple' || fruit === 'grape' || fruit === 'banana') criacao.fruit = fruit
+        if (verb === 'saw' || verb === 'picked') criacao.verb = verb
+      } else {
+        const light = escolhido(0)
+        if (light === 'pinklight' || light === 'bluelight' || light === 'sunlight')
+          criacao.light = light
+      }
+      return
+    }
     if (item.title === estacao[4]) {
       const variant = item.variants.find((v) => v.id === view.attempt.variantId)
       cartao.event = variant?.title === festas.dance ? 'dance' : 'ride'
@@ -144,7 +166,18 @@ export async function conectar(
   const stars = await Promise.all(
     items.map(async (item, game) => {
       const mine = cards.filter((c) => c.activityId === item.activityId)
-      if (mine.some((c) => c.state === 'completed')) return 3
+      const completed = mine.find((c) => c.state === 'completed')
+      if (completed) {
+        // Depois da conclusão, a área do adulto ainda oferece os arquivos criados.
+        if (item.title === parque[2]) {
+          const view = await api.get(completed.attemptId)
+          if (view.attempt.revisionId === item.revisionId && !view.revisionWithdrawn) {
+            validate(view, item)
+            recuperarEscolhas(view, item)
+          }
+        }
+        return 3
+      }
       for (const card of mine) {
         if (!active.has(card.state)) continue
         const view = await api.get(card.attemptId)
@@ -312,6 +345,7 @@ export async function conectar(
     stars,
     vila: memoria,
     estacao: cartao,
+    parque: criacao,
     signs,
     submit,
     get invite() {

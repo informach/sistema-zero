@@ -1,0 +1,319 @@
+/** bun docs/aulas-interativas/explorador/computacao/bibliotecas/avancado.ts */
+import { randomUUID } from 'node:crypto'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+  evidence,
+  games,
+  missions,
+  words,
+} from '../../../../../packages/community-kids/public/computacao-explorador/avancado/roteiro.json'
+import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
+import {
+  ActivityManifestSchema,
+  materializeActivityManifestContent,
+} from '../../../../../packages/core/src/activity-manifests'
+
+const key = 'computacao-explorador-avancado'
+const sourceNamespace = 'informach.computacao'
+const temas = [
+  ['sino', 'pc-repeticao', 'Testar uma condição de parada perto, longe e já na partida.'],
+  [
+    'dupla',
+    'pc-repeticao',
+    'Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.',
+  ],
+  [
+    'tucano',
+    'pc-codigos-maquinas',
+    'Representar uma história em som, imagem e texto e alterar apenas o texto.',
+  ],
+  [
+    'busca',
+    'pc-codigos-maquinas',
+    'Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.',
+  ],
+  [
+    'album',
+    'pc-logica-decisoes',
+    'Limitar o público de uma foto, respeitar a recusa do colega e prever o que um repasse revela.',
+  ],
+  [
+    'show',
+    'pc-repeticao',
+    'Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.',
+  ],
+] as const
+function interaction(i: number, j: number, row: string[]) {
+  const [title, prompt, hint, explanation] = row
+  const common = { version: 1, prompt: title + ' ' + prompt, hints: [hint] }
+  function choice(goal: string, labels: Record<string, string>, question = common.prompt) {
+    const choices = Object.entries(labels).map(([id, label]) => ({ id, label }))
+    return {
+      ...common,
+      prompt: question,
+      kind: 'choice',
+      config: { choices },
+      solution: {
+        answerId: goal,
+        explanation,
+        feedbackByChoiceId: Object.fromEntries(
+          choices.filter((o) => o.id !== goal).map((o) => [o.id, hint]),
+        ),
+      },
+    }
+  }
+  const order = (labels: Record<string, string>, solution: object, question = common.prompt) => ({
+    ...common,
+    kind: 'ordering',
+    prompt: question,
+    config: { steps: Object.entries(labels).map(([id, label]) => ({ id, label })) },
+    solution: { ...solution, explanation },
+  })
+  const exact = (labels: Record<string, string>, sequence: string[]) =>
+    order(labels, { mode: 'exact', order: sequence })
+  switch (i) {
+    case 0:
+      if (!j) return choice('bell', { bell: words.bell, flag: words.flag })
+      if (j === 1) return choice('bell', { two: words.two, bell: words.bell })
+      return choice('look', { walk: words.walk, look: words.look })
+    case 1: {
+      if (!j) return exact({ ring: words.ring, go: words.go }, ['go', 'ring'])
+      return choice(
+        j === 1 ? 'right-last' : 'left-last',
+        {
+          'left-each': 'Para a esquerda e tocar a cada passo',
+          'right-last': 'Para a direita e tocar na chegada',
+          'right-each': 'Para a direita e tocar a cada passo',
+          'left-last': 'Para a esquerda e tocar na chegada',
+        },
+        j === 1
+          ? 'O sino está à direita. Como chegar e tocar só uma vez?'
+          : 'O sino passou para a esquerda. Como chegar e tocar só uma vez?',
+      )
+    }
+    case 2: {
+      if (!j)
+        return choice('sound', { picture: words.picture, text: words.text, sound: words.sound })
+      if (j === 1)
+        return order(
+          {
+            apple: words.apple,
+            grape: words.grape,
+            banana: words.banana,
+            picture: 'Guardar a imagem',
+            sound: 'Guardar o som',
+            text: 'Guardar o texto',
+          },
+          {
+            mode: 'precedence',
+            constraints: ['apple', 'grape', 'banana'].flatMap((f) =>
+              ['picture', 'text', 'sound'].map((k) => [f, k]),
+            ),
+          },
+          'Coloque a fruta escolhida primeiro e depois as outras duas. Guarde a história nos três formatos, em qualquer ordem.',
+        )
+      return order(
+        {
+          picture: 'Ver a cor na imagem',
+          text: 'Abrir o texto',
+          saw: words.saw,
+          picked: words.picked,
+        },
+        {
+          mode: 'precedence',
+          constraints: [
+            ['picture', 'text'],
+            ['text', 'saw'],
+            ['text', 'picked'],
+          ],
+        },
+        'Abra a imagem e depois o texto. Coloque primeiro a palavra escolhida para substituir “encontrou” e por último a outra palavra.',
+      )
+    }
+    case 3:
+      if (j < 2)
+        return choice('toucan-food-fruit', {
+          'toucan-food-fish': 'Tucano · Comida · Peixes',
+          'toucan-food-fruit': 'Tucano · Comida · Frutas',
+          'macaw-food-fruit': 'Arara · Comida · Frutas',
+        })
+      return choice('macaw-nest-hollow', {
+        'macaw-nest-branch': 'Na árvore, num galho',
+        'macaw-nest-hollow': 'Na árvore, no oco',
+        'macaw-nest-sand': 'Na areia',
+      })
+    case 4:
+      if (!j)
+        return choice('classroom', { me: words.me, classroom: words.classroom, all: words.all })
+      if (j === 1)
+        return choice('crop-classroom', {
+          'restore-classroom': 'Mostrar o Leo à turma',
+          'crop-all': 'Tirar o Leo e mostrar a todos',
+          'crop-classroom': 'Tirar o Leo e mostrar à turma',
+        })
+      return choice('cover-family-drawing', {
+        'cover-family-drawing': 'Placa coberta, só família. No repasse ainda se vê o desenho.',
+        'cover-family-address': 'Placa coberta, só família. No repasse ainda se vê o endereço.',
+        'uncover-all-address': 'Placa visível para todos, com o endereço.',
+      })
+    case 5:
+      if (!j)
+        return order(
+          {
+            pinklight: words.pinklight,
+            star: 'Andar até a estrela',
+            bluelight: words.bluelight,
+            sunlight: words.sunlight,
+          },
+          {
+            mode: 'precedence',
+            constraints: [
+              ['pinklight', 'star'],
+              ['bluelight', 'star'],
+              ['sunlight', 'star'],
+            ],
+          },
+          'Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.',
+        )
+      if (j === 1)
+        return choice('right-star-last', {
+          'right-two-last': 'Andar duas casas e acender',
+          'right-star-each': 'Acender a cada passo até a estrela',
+          'right-star-last': 'Andar até a estrela e só então acender',
+        })
+      return choice('left-star-last', {
+        'right-star-last': 'Ir à direita e acender na estrela',
+        'left-star-each': 'Ir à esquerda e acender a cada passo',
+        'left-flag-last': 'Ir à esquerda e acender na bandeira',
+        'left-star-last': 'Ir à esquerda e acender só na estrela',
+      })
+    default:
+      throw Error('Missão desconhecida')
+  }
+}
+const manifest = ActivityManifestSchema.parse({
+  schemaVersion: 1,
+  kind: 'library',
+  sourceNamespace,
+  key,
+  contentVersion: 1,
+  library: {
+    slug: key,
+    title: 'Computação • Explorador • Avançado',
+    description:
+      'Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.',
+    curriculumFramework: 'BNCC',
+  },
+  activities: games.map((game, i) => {
+    const [slug, primaryArea, goal] = temas[i]!
+    const steps = game.rounds.map((row) => row[0]!)
+    const criteria = steps.map((_, j) => 'rodada-' + (j + 1))
+    const ask = missions[i]![1]
+    return {
+      sourceNamespace,
+      key: key + '-' + slug,
+      contentVersion: 1,
+      content: {
+        title: game.title,
+        description: goal,
+        objectives: [{ key: 'jogar', observableResult: goal, criterionKeys: criteria }],
+        criteria: steps.map((_, j) => ({
+          key: criteria[j],
+          statement: evidence[i]![j],
+          verification: 'interactive_check',
+          scope: 'creator_action',
+          requiresAuthorialChange: false,
+          ruleRef: 'interactive-response-v1',
+        })),
+        skillsPracticed: ['planejar', 'testar'],
+        curricularReferences: game.bncc.split(' · ').map((code) => ({
+          framework: 'BNCC',
+          code,
+          sourceDocument:
+            'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
+          practice: 'playing',
+        })),
+        startingInstructions: game.rounds[0]![1],
+        playtestProcedure: [],
+        homeGuide: null,
+        professionalGuide: null,
+        homeGuidance: [game.adult, ask],
+        professionalGuidance: [goal, game.adult, ask],
+        record: {
+          ageBand: 'explorador',
+          levels: { from: 2, to: 3 },
+          suggestedAges: { from: 7, to: 8 },
+          primaryArea,
+          secondaryAreas: [],
+          learningArea: 'computacao',
+          pedagogicalClassifications: [
+            {
+              ageBand: 'explorador',
+              topic: 'Computação',
+              difficulty: { from: 'advanced', to: 'advanced' },
+              status: 'reviewed',
+              rationale: game.adult,
+              objective: goal,
+              prerequisites: ['Apontar ou selecionar uma imagem com apoio, se necessário.'],
+              supports: ['Figuras, instruções faladas e dicas para testar outra vez.'],
+              rubricVersion: 1,
+            },
+          ],
+        },
+        variants: [
+          {
+            key: 'jogar',
+            title: 'Explorar o parque',
+            modality: 'interactive',
+            interactionPolicy: { mode: 'mastery' },
+            audience: 'home',
+            devices: ['desktop', 'tablet', 'phone'],
+            format: 'solve',
+            authorialContribution:
+              'Experimentar uma escolha, observar o efeito e revisar a solução.',
+            requiredChanges: [],
+            baseline: null,
+            solution: null,
+            estimatedMinutes: 6,
+            prerequisites: [],
+            supports: ['Figuras e voz do Zappy.'],
+            alternatives: ['Apontar e pedir que um adulto toque.'],
+            steps: game.rounds.map((row, j) => ({
+              key: criteria[j],
+              title: steps[j],
+              learnerDocument: null,
+              workspace: { kind: 'interactive', interaction: interaction(i, j, row) },
+              criterionKeys: [criteria[j]],
+              assets: [],
+            })),
+          },
+        ],
+      },
+    }
+  }),
+})
+if (manifest.kind !== 'library') throw Error()
+for (const item of manifest.activities) {
+  const { issues } = diagnoseActivityDraft(
+    materializeActivityManifestContent(item.content, randomUUID),
+    manifest.library,
+  )
+  if (issues.length) throw Error(JSON.stringify(issues))
+}
+function save(name: string, value: unknown) {
+  writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
+}
+save('avancado', manifest)
+save('mapa-avancado', {
+  biblioteca: key,
+  versao: 1,
+  paradas: games.map((game, i) => ({
+    numero: i + 1,
+    atividade: manifest.activities[i]?.key,
+    titulo: game.title,
+    bncc: game.bncc.split(' · '),
+    rodadas: game.rounds.map((row) => row[0]),
+    evidencias: evidence[i],
+  })),
+})

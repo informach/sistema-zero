@@ -101,9 +101,7 @@
   input,
   button,
   .home {
-    font:
-      800 1rem Nunito,
-      sans-serif;
+    font: 800 1rem Nunito, sans-serif;
     color: #182640;
     min-height: 46px;
     border: 1.5px solid #bccee0;
@@ -154,9 +152,7 @@
     border-color: var(--bd);
   }
   .stats b {
-    font:
-      800 1.7rem / 1.05 Baloo,
-      sans-serif;
+    font: 800 1.7rem / 1.05 Baloo2, sans-serif;
     display: block;
   }
   .stats span {
@@ -401,6 +397,54 @@
       box-shadow: none;
     }
   }
+  #busca {
+    scroll-margin: 16px;
+    background: #fff;
+    border: 2px solid #f1b6d2;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin: 14px auto;
+  }
+  #busca summary {
+    display: block;
+    color: #95144c;
+    padding: 5px;
+    cursor: pointer;
+    font-weight: 900;
+  }
+  #busca summary:before {
+    content: "＋ ";
+  }
+  #busca[open] summary:before {
+    content: "− ";
+  }
+  #busca label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    color: #172747;
+    background: #fff3f7;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  #busca input {
+    appearance: auto;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    min-height: 0;
+    accent-color: #ad1457;
+  }
+  #busca output {
+    display: block;
+    font-weight: 850;
+    margin-top: 12px;
+    color: #0f6b58;
+  }
   </style>
   <header>
     <div>
@@ -417,6 +461,41 @@
     </div>
     <div class="stats" id="stats"></div>
     <p id="scope"></p>
+    <details class="guide" id="busca">
+      <summary>EF03CO07 · Praticar em dois navegadores com a criança</summary>
+      <p>
+        <b>Onde a arara-canindé faz o ninho?</b>
+        A missão do parque permite ensaiar a pesquisa sem sair do jogo. Reserve um momento com
+        internet para observar a criança usando duas ferramentas reais. O navegador abre páginas. A
+        ferramenta de busca ajuda a encontrá-las.
+      </p>
+      <p>
+        Escolha antes duas ferramentas permitidas pela família ou pela escola. Ative a busca segura,
+        acompanhe cada acesso e evite anúncios, cadastros e informações pessoais. Ajude a ler e
+        deixe a criança conduzir as buscas.
+      </p>
+      <label
+        ><input type="checkbox">A criança abriu um navegador, por exemplo o Chrome, e pesquisou
+        “arara-canindé ninho” em um buscador autorizado.</label
+      >
+      <label
+        ><input type="checkbox">Ela abriu uma página sobre a ave, identificou quem a publicou e
+        mostrou um trecho ou uma imagem que ajuda a responder.</label
+      >
+      <label
+        ><input type="checkbox">Em outro navegador, como Firefox ou Safari, ela usou uma ferramenta
+        diferente, por exemplo a busca de um portal de aves, e abriu uma segunda fonte.</label
+      >
+      <label
+        ><input type="checkbox">Ela comparou as duas fontes, explicou onde procurou e mostrou como
+        encontrar a informação outra vez.</label
+      >
+      <output aria-live="polite" id="observado">0 de 4 etapas observadas</output>
+      <p>
+        Marque apenas o que observou. Se faltar o segundo navegador, retome a prática depois. As
+        marcações ficam nesta página até recarregar e não alteram as estrelas do jogo.
+      </p>
+    </details>
     <section class="panel">
       <div class="filters">
         <label
@@ -465,13 +544,11 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 30 atividades.
+        manifestos de 36 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
-    <div class="bar">
-      <b id="total" role="status"></b><button type="button" id="expand">Abrir fichas</button>
-    </div>
+    <div class="bar"><b id="total" role="status"></b><button type="button" id="expand">Abrir fichas</button></div>
     <section class="list" id="list"></section>
   </main>
   <script>
@@ -2980,7 +3057,7 @@
           'Intermediário',
           'O trem dos carimbos',
           ['Um par para o vagão', 'Três vagões, o mesmo par', 'Chegou mais um vagão!'],
-          'Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.',
+          'Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.',
           'Manifesto',
           [
             'Organiza a estrela e a lua na ordem do modelo.',
@@ -2992,7 +3069,7 @@
           'Intermediário',
           'O passo da dança',
           ['A dança do robô', 'O robô se atrapalhou!', 'Crie sua dança'],
-          'Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.',
+          'Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.',
           'Manifesto',
           [
             'Faz o robô bater palma e depois pular.',
@@ -3046,7 +3123,7 @@
           'Intermediário',
           'A caixa e a bola',
           ['Olhe dentro da caixa', 'Faça a frase contrária', 'A bola muda tudo?'],
-          'Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.',
+          'Comparar uma frase e sua negação antes e depois de guardar a bola.',
           'Manifesto',
           [
             'Julga a frase diante da caixa vazia.',
@@ -3060,7 +3137,7 @@
           'Intermediário',
           'A mesa dos sons',
           ['Uma tecla, uma nota', 'O assobio da estação', 'Cadê o som?'],
-          'Identifique a entrada e a saída. Experimente as ligações, observe as ondas e pergunte se o som ainda sairia com o alto-falante desligado.',
+          'Distinguir entrada e saída ao montar e reparar o caminho do som.',
           'Manifesto',
           [
             'Escolhe o teclado para produzir uma nota.',
@@ -3074,7 +3151,7 @@
           'Intermediário',
           'Um convite para todos',
           ['Escolha a festa', 'Dê seu toque ao convite', 'Convide também com a voz'],
-          'Deixe a criança escolher o evento e a decoração. Peça que mostre como o desenho, a frase e a voz anunciam a mesma festa. Nenhuma mensagem sai do jogo.',
+          'Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.',
           'Manifesto',
           [
             'Escolhe o evento e o representa com um carimbo.',
@@ -3088,7 +3165,7 @@
           'Intermediário',
           'O tablet da turma',
           ['É a vez de outra pessoa', 'Apareceu um aviso estranho', 'Um pedido estranho'],
-          'Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.',
+          'Proteger a conta e os dados de outra pessoa no tablet compartilhado.',
           'Manifesto',
           [
             'Distingue fechar uma janela de sair da conta.',
@@ -3097,11 +3174,124 @@
           ],
         ],
       ],
-      EF03CO02: [],
-      EF03CO03: [],
-      EF03CO05: [],
-      EF03CO07: [],
-      EF03CO09: [],
+      EF03CO02: [
+        [
+          'Avançado',
+          'Pare no sino',
+          ['Qual é a parada?', 'O sino mudou de lugar', 'E se já chegou?'],
+          'Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.',
+          'Manifesto',
+          [
+            'Escolhe a figura que interrompe a caminhada.',
+            'Substitui uma contagem fixa por uma condição que funciona em outra distância.',
+            'Verifica a condição na partida, dá zero passos e toca uma vez.',
+          ],
+        ],
+        [
+          'Avançado',
+          'Dupla em ação',
+          ['Duas partes, uma missão', 'Junte os dois planos', 'Troquem de papel'],
+          'Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.',
+          'Manifesto',
+          [
+            'Separa deslocamento e toque e ordena as partes.',
+            'Testa a direção separadamente e combina com a dupla o momento do toque.',
+            'Revê a direção e usa as duas partes em outra posição.',
+          ],
+        ],
+        [
+          'Avançado',
+          'O show das luzes',
+          ['Até a estrela', 'O caminho ficou maior', 'Grande final'],
+          'Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.',
+          'Manifesto',
+          [
+            'Transfere a regra de parada do sino para a estrela.',
+            'Combina a condição de parada com a iluminação final.',
+            'Reorienta o percurso e coordena três decisões sem ajuda obrigatória.',
+          ],
+        ],
+      ],
+      EF03CO03: [
+        [
+          'Avançado',
+          'Pare no sino',
+          ['Qual é a parada?', 'O sino mudou de lugar', 'E se já chegou?'],
+          'Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.',
+          'Manifesto',
+          [
+            'Escolhe a figura que interrompe a caminhada.',
+            'Substitui uma contagem fixa por uma condição que funciona em outra distância.',
+            'Verifica a condição na partida, dá zero passos e toca uma vez.',
+          ],
+        ],
+        [
+          'Avançado',
+          'Dupla em ação',
+          ['Duas partes, uma missão', 'Junte os dois planos', 'Troquem de papel'],
+          'Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.',
+          'Manifesto',
+          [
+            'Separa deslocamento e toque e ordena as partes.',
+            'Testa a direção separadamente e combina com a dupla o momento do toque.',
+            'Revê a direção e usa as duas partes em outra posição.',
+          ],
+        ],
+        [
+          'Avançado',
+          'O show das luzes',
+          ['Até a estrela', 'O caminho ficou maior', 'Grande final'],
+          'Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.',
+          'Manifesto',
+          [
+            'Transfere a regra de parada do sino para a estrela.',
+            'Combina a condição de parada com a iluminação final.',
+            'Reorienta o percurso e coordena três decisões sem ajuda obrigatória.',
+          ],
+        ],
+      ],
+      EF03CO05: [
+        [
+          'Avançado',
+          'A história do tucano',
+          ['Qual arquivo guarda a fala?', 'Crie três versões', 'Abra sua história'],
+          'Compare fala, imagem e texto da mesma cena. A criança escolhe a fruta e cria os três registros com recursos locais. Não há gravação do microfone.',
+          'Manifesto',
+          [
+            'Abre arquivos diferentes e identifica o que reproduz a fala.',
+            'Representa a cena escolhida em áudio, imagem e texto.',
+            'Abre a imagem para ver a cor, altera o verbo no texto e compara o resultado com a gravação original.',
+          ],
+        ],
+      ],
+      EF03CO07: [
+        [
+          'Avançado',
+          'Busca acompanhada',
+          ['O que o tucano come?', 'Outra ferramenta', 'Confirme em duas fontes'],
+          'Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.',
+          'Manifesto',
+          [
+            'Combina palavras-chave, abre uma página e localiza o dado.',
+            'Usa a navegação por assunto para obter a mesma informação.',
+            'Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores.',
+          ],
+        ],
+      ],
+      EF03CO09: [
+        [
+          'Avançado',
+          'Antes de compartilhar',
+          ['Quem vai ver a foto?', 'O Leo pediu para não aparecer', 'E se alguém repassar?'],
+          'Use apenas personagens fictícios. Peça uma previsão sobre o público e o efeito de repassar uma imagem. Explore consentimento e dados visíveis na foto.',
+          'Manifesto',
+          [
+            'Compara quem pode ver o álbum e limita o público.',
+            'Respeita a recusa de um colega e protege a foto do colega.',
+            'Protege o endereço e indica o que ainda pode ser visto se a foto sair da família.',
+          ],
+        ],
+      ],
       EF04CO01: [],
       EF04CO02: [],
       EF04CO03: [],
@@ -3261,20 +3451,21 @@
       EF03CO01:
         'A criança atribui valores às duas frases, coloca a bola na caixa e precisa rever as duas respostas. Retire uma bola de uma caixa real e peça a previsão inversa.',
       EF03CO02:
-        'Prever teste individual e em dupla. Incluir o sino já na partida, para exigir zero deslocamentos. Uma repetição com número fixo ainda não trabalha esta condição.',
+        'Mude o sino de lugar e peça uma previsão. Observe se a criança testa onde está antes de andar e consegue parar sem dar um passo. Na dupla, alterne quem monta o caminho e quem escolhe o momento de tocar.',
       EF03CO03:
-        'Verificar cada parte separadamente e depois reuni-las. Observar o plano completo funcionando com a dupla.',
+        'Em Dupla em ação, peça que cada participante explique sua parte. Troquem os papéis e executem o conjunto. No show, observem se é possível corrigir só a direção e preservar a regra de acender as luzes.',
       EF03CO04:
         'Apresente o mesmo número em duas situações. Observe se a criança usa o contexto e a unidade para explicar por que as informações são diferentes.',
-      EF03CO05: 'Permitir abrir as três versões e comparar o que pode ser recuperado de cada uma.',
+      EF03CO05:
+        'Peça para recuperar a voz, a aparência da fruta e uma palavra da história. Compare a gravação com o texto que a criança alterou. Observe qual representação a criança abre em cada caso e se reconhece a mesma história nos três formatos.',
       EF03CO06:
         'A criança seleciona teclado ou microfone, conecta a saída e investiga o silêncio. Peça que indique a entrada e a saída em um aparelho próximo.',
       EF03CO07:
-        'Exige prática acompanhada em navegadores e ferramentas de busca diferentes. Verificar a execução real com pesquisa segura e supervisionada.',
+        'A busca por palavras e a consulta ao guia são simulações locais. Elas não demonstram o uso de dois navegadores reais. Complete a observação com a prática acompanhada no início desta página.',
       EF03CO08:
-        'A criança escolhe o evento, cria a decoração e combina imagem, texto apoiado e narração do Zappy. Ela também pode comparar as transcrições. Para verificar escuta, convide-a a ouvir os recados. Peça que mostre o convite a alguém e confirme se a pessoa identificou a festa. A atividade não avalia gravação autônoma.',
+        'A criança escolhe o evento, cria a decoração e combina imagem, texto apoiado e voz pré-gravada. Ela também pode comparar as transcrições. Para verificar escuta, convide-a a ouvir os recados. Peça que mostre o convite a alguém e confirme se a pessoa identificou a festa. A atividade não avalia gravação autônoma.',
       EF03CO09:
-        'Pedir que antecipe quem poderá ver a foto de outra pessoa e o que pode acontecer depois de um compartilhamento. Usar apenas personagens fictícios.',
+        'Compare o alcance de uma foto na turma e em público. Pergunte o que aconteceria se alguém a repassasse, mesmo à família. Observe se a criança respeita a recusa de Leo e protege o endereço antes do envio simulado.',
     },
     bands = [
       'Faísca',
@@ -3322,7 +3513,7 @@
       items = rows
         .filter((r) => adult || r[6] === f)
         .map((r) => {
-          const lv = r[adult ? 12 : 7],
+          let lv = r[adult ? 12 : 7],
             links = adult ? [] : lessons[r[0]] || [],
             state = links.find((x) => x[0] === lv)?.[4] || 'Plano'
           return { r, lv, links, state }
@@ -3352,7 +3543,7 @@
       .join('')
     by('scope').textContent = [
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
-      'O básico introduz sequências. O intermediário trabalha repetição contada, negação, entrada e saída, expressão digital e segurança. Faltam cinco habilidades do avançado, incluindo pesquisa acompanhada.',
+      'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'Inclui as sínteses do 1º ao 5º ano. Observe a combinação de saberes de várias atividades em uma tarefa nova.',
       'Planejamento para o 6º e o 7º ano. Verifique a execução da tarefa e como a pessoa explica suas escolhas.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
@@ -3478,5 +3669,13 @@
     by('expand').textContent = show ? 'Fechar fichas' : 'Abrir fichas'
   }
   render()
+  const practice = by('busca')
+  practice.onchange = () =>
+    (by('observado').textContent =
+      practice.querySelectorAll('input:checked').length + ' de 4 etapas observadas')
+  if ('/*pratica*/' === 'true' || location.hash === '#busca') {
+    practice.open = true
+    practice.scrollIntoView()
+  }
   </script>
 </html>

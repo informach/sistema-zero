@@ -273,12 +273,19 @@ def courses(catalog):
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
                 sections[0]['blockKeys'].append('consulta')
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
-            if band in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario'): incluir_pratica(manifest,li,band)
+            if band in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'): incluir_pratica(manifest,li,band)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
         md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']
+        if c.get('foundationModule'):
+            final = folder/'nativo/simulado-final-formacao.manifesto.json'
+            avaliacao = read(final)
+            if avaliacao['courseSlug'] != slug:
+                raise ValueError(f'Simulado de outra formação: {final}')
+            native.append(final.relative_to(REPO).as_posix())
+            md += [f"### Aula {len(lessons) + 1}. {avaliacao['title']}", '']
         (folder/'nativo/modulos.md').write_text('\n'.join(md),encoding='utf-8');save(folder/'nativo/blocos.json',[])
         save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
         source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()

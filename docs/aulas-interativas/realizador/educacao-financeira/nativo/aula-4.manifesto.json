@@ -9,88 +9,137 @@
       "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma loja informa que R$ 45 correspondem a 15% do preço original. Qual era o preço original?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 300</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 67,50</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 255</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Se 15 partes de 100 valem R$ 45, encontre primeiro o valor de uma parte.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Base de R$ 120</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>10% valem R$ 12.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Base de R$ 240</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>10% valem R$ 24. O percentual é o mesmo, mas o desconto em reais dobra.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma loja informa que R$ 45 correspondem a 15% do preço original. Qual era o preço original?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "R$ 300"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um grupo arrecada R$ 960. Separa um quarto para manutenção e destina 40% do restante à formação. O saldo fica livre para outros usos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique cada fração à base correta.",
+                "hints": [
+                  "Um quarto é 25%. Retire essa parte antes de aplicar os 40%.",
+                  "Com 20% separados, ficam 80% para a segunda operação.",
+                  "Observe a diferença entre a regra de divisão e o dinheiro disponível."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "O que se manteve constante?",
+                  "apoio": "Metade de 60% equivale a 0,50 vezes 0,60. O produto é 0,30, ou 30% do total.",
+                  "titulo": "Divisão de um fundo",
+                  "consulta": "Um grupo arrecada R$ 960. Separa um quarto para manutenção e destina 40% do restante à formação. O saldo fica livre para outros usos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 288", "R$ 720", "R$ 240", "R$ 384"],
+                    "alvos": ["Manutenção", "Base da formação", "Formação"]
+                  },
+                  "respostas": [
+                    "O valor em reais da formação.",
+                    "A fração de 40% aplicada ao restante.",
+                    "O valor da manutenção."
+                  ],
+                  "leituras": [
+                    "Um grupo arrecada R$ 960. Separa um quarto para manutenção e destina 40% do restante à formação. O saldo fica livre para outros usos. Destinos. Manutenção, Base da formação, Formação. Peças. R$ 288, R$ 720, R$ 240, R$ 384.",
+                    "Opção 1. O valor em reais da formação. Opção 2. A fração de 40% aplicada ao restante. Opção 3. O valor da manutenção."
+                  ],
+                  "previsao": {
+                    "pergunta": "A formação recebe mais de um terço do total?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a manutenção passar para 20% e a regra da formação continuar, qual percentual do total irá à formação?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = fração restante × fração da formação × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 3200,
+                  "variacao": "Confira a conta. Com 20% separados, ficam 80% para a segunda operação.",
+                  "ajuste": "Confira o quadro. Um quarto é 25%. Retire essa parte antes de aplicar os 40%.",
+                  "tente": "Observe a diferença entre a regra de divisão e o dinheiro disponível.",
+                  "explanation": "A formação começa com R$ 288, ou 30% da arrecadação. Com a mudança, recebe 40% de 80%, ou 32% do total. A fração aplicada ao restante é a mesma."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "R$ 67,50"
-            },
-            {
-              "id": "c",
-              "label": "R$ 255"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um serviço de R$ 200 recebe aumento de 25%. No mês seguinte, a empresa oferece desconto de 20% sobre o preço reajustado. Não há taxas adicionais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recalcule a base a cada mudança.",
+                "hints": [
+                  "O desconto é uma parte do preço reajustado.",
+                  "Compare o aumento em reais com o preço já reajustado.",
+                  "Descreva a base de cada operação."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "Por que não basta descontar 60%?",
+                  "apoio": "Se R$ 50 viram R$ 60, a alta é R$ 10 sobre R$ 50. Para voltar, o desconto de R$ 10 é calculado sobre R$ 60.",
+                  "titulo": "Preço de renovação",
+                  "consulta": "Um serviço de R$ 200 recebe aumento de 25%. No mês seguinte, a empresa oferece desconto de 20% sobre o preço reajustado. Não há taxas adicionais.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 50", "R$ 200", "R$ 250", "R$ 210"],
+                    "alvos": ["Preço reajustado", "Desconto em reais", "Preço após desconto"]
+                  },
+                  "respostas": [
+                    "O desconto usa uma base maior que a do aumento.",
+                    "Um desconto sempre usa o preço original.",
+                    "O aumento depende do mês."
+                  ],
+                  "leituras": [
+                    "Um serviço de R$ 200 recebe aumento de 25%. No mês seguinte, a empresa oferece desconto de 20% sobre o preço reajustado. Não há taxas adicionais. Destinos. Preço reajustado, Desconto em reais, Preço após desconto. Peças. R$ 50, R$ 200, R$ 250, R$ 210.",
+                    "Opção 1. O desconto usa uma base maior que a do aumento. Opção 2. Um desconto sempre usa o preço original. Opção 3. O aumento depende do mês."
+                  ],
+                  "previsao": {
+                    "pergunta": "Como fica o preço final em relação ao inicial?",
+                    "opcoes": ["Acima", "Abaixo", "Igual"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o aumento inicial fosse de 60%, qual desconto percentual sobre o preço reajustado devolveria o preço original?",
+                    "unidade": "%",
+                    "modelo": "Desconto em % = (1 − preço inicial ÷ preço reajustado) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 3750,
+                  "variacao": "Confira a conta. Compare o aumento em reais com o preço já reajustado.",
+                  "ajuste": "Confira o quadro. O desconto é uma parte do preço reajustado.",
+                  "tente": "Descreva a base de cada operação.",
+                  "explanation": "O primeiro aumento leva a R$ 250 e o desconto de R$ 50 devolve R$ 200. Com alta de 60%, o preço seria R$ 320. Para retirar R$ 120 dessa base, o desconto é de 37,5%."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Cada 1% vale R$ 3. O preço original corresponde a 100 dessas partes."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um preço de R$ 250 cai 20% e depois sobe 20%. Qual é o preço final?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 250</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 240</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 200</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Monte duas etiquetas sucessivas. A segunda mudança usa a etiqueta já alterada.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um preço de R$ 250 cai 20% e depois sobe 20%. Qual é o preço final?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 250"
-            },
-            {
-              "id": "b",
-              "label": "R$ 240"
-            },
-            {
-              "id": "c",
-              "label": "R$ 200"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A queda leva o preço a R$ 200. O aumento de 20% sobre R$ 200 acrescenta R$ 40."
+          ]
         }
       }
     }
@@ -101,7 +150,7 @@
       "title": "Uma parte de qual total?",
       "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +164,7 @@
       "title": "Desconto, aumento e nova base",
       "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +176,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Identificar a base de um percentual e calcular o efeito de mudanças sucessivas.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

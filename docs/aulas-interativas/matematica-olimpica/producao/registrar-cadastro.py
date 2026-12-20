@@ -49,8 +49,11 @@ def main():
         registered = read(CACHE / f"courses/{course['slug']}.json")
         remote = next(c for c in audit['courses'] if c['id'] == registered['id'])
         assert remote['status'] == 'published' and remote['cover']
-        expected = sum(len(m['lessons']) for m in course['modules'])
-        assert len(remote['lessons']) == expected
+        expected = [read(ROOT / path) for module in course['modules'] for path in module['lessons']]
+        assert [lesson['slug'] for lesson in remote['lessons']] == [lesson['lessonSlug'] for lesson in expected], course['slug']
+        assert [lesson['plannedVideos'] for lesson in remote['lessons']] == [
+            sum('plannedVideo' in block for block in lesson['blocks']) for lesson in expected
+        ], course['slug']
         track = read(CACHE / f"tracks/{course['slug']}.json")
         assert remote_tracks[track['id']]['status'] == track['status'] == 'published' and len(track['items']) == len(next(t for t in catalog['tracks'] if t['key'] == course['slug'])['items'])
         record = {'environment': 'staging', 'checkedAt': now, 'state': 'published-for-staging-homologation', 'courseStatus': remote['status'], 'courseId': remote['id'], 'courseSlug': course['slug'], 'courseUrl': 'https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/' + remote['id'], 'audience': remote['audience'], 'learner': remote['learner'], 'profile': course['profile'], 'trackId': track['id'], 'trackStatus': track['status'], 'trackUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/' + track['id'], 'modules': remote['modules'], 'lessons': remote['lessons'], 'materials': read(CACHE / f"materials/{course['slug']}.json"), 'pending': ['Escolher o avatar docente.', 'Produzir os vídeos finais e associar às partes planejadas.', 'Produzir e revisar a voz definitiva do Zappy.', 'Revisão independente e ensaio com alunos antes de avaliar promoção para produção.']}
@@ -68,7 +71,7 @@ def main():
     summary = {'environment': 'staging', 'checkedAt': now, 'matrixUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz', 'courses': courses, 'counts': {'courses': 9, 'lessons': sum(len(c['lessons']) for c in audit['courses']), 'plannedVideoParts': sum(l['plannedVideos'] for c in audit['courses'] for l in c['lessons']), 'finalVideoParts': sum(l['readyVideos'] for c in audit['courses'] for l in c['lessons']), 'courseAttachments': sum(len(l['attachments']) for c in audit['courses'] for l in c['lessons']), 'libraries': len(libraries), 'practiceLibraries': sum(l['kind'] == 'bibliotecas' for l in libraries), 'assessmentLibraries': sum(l['kind'] == 'simulados' for l in libraries), 'practiceActivities': sum(len(l['items']) for l in libraries if l['kind'] == 'bibliotecas'), 'assessments': sum(len(l['items']) for l in libraries if l['kind'] == 'simulados'), 'readyEditorialPreviews': len(previews), 'studentTracks': 7, 'mediationTracks': 2}, 'manualBackend': read(CACHE / 'manual-backend.json'), 'manualFrontends': read(CACHE / 'manual-frontends.json'), 'adminTestDeployment': read(CACHE / 'manual-admin-test.json'), 'scope': 'Publicação para homologação em staging; vídeos em produção.'}
     summary['scope'] = 'Catálogos, bibliotecas, atividades e trilhas publicados em staging por autorização da titular. Aulas e vídeos permanecem em produção. Sem matrícula ou progresso de alunos nesta operação.'
     summary['counts'].update(publishedCourses=len(courses), publishedLibraries=len(libraries), publishedActivities=sum(len(l['items']) for l in libraries), publishedTracks=len(courses), publishedLessons=sum(l['published'] for c in audit['courses'] for l in c['lessons']), distinctAssessments=16, adaptedAssessmentEditions=19)
-    assert summary['counts']['lessons'] == 253 and summary['counts']['plannedVideoParts'] == 1214 and summary['counts']['courseAttachments'] == 32
+    assert summary['counts']['courseAttachments'] == 32
     save(COMMON / 'pesquisa/cadastro-staging.json', summary)
     print(json.dumps(summary['counts']))
 

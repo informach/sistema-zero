@@ -13,8 +13,19 @@ const { createRoot } = await import('react-dom/client')
 
 // Verifica o contrato entre o quadro desenhado e o motor. Os resultados pedagógicos
 // independentes da autoria ficam nos testes de aulas financeiras do core.
-for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto', 'visionario']) {
-  for (let aula = 1; aula <= (faixa === 'arquiteto' || faixa === 'visionario' ? 14 : 13); aula++) {
+for (const faixa of [
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]) {
+  for (
+    let aula = 1;
+    aula <= (['arquiteto', 'visionario', 'realizador'].includes(faixa) ? 14 : 13);
+    aula++
+  ) {
     test(`${faixa} · dois quadros financeiros por toque na aula ${aula}`, async () => {
       const file =
         import.meta.dir +
@@ -70,6 +81,10 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto', 'visio
         await act(async () => render())
         try {
           if (config.mechanic === 'aula_ct_financas' && solution.mechanic === 'aula_ct_financas') {
+            if (faixa === 'realizador') {
+              expect(el.querySelector('.ct-exemplo p')?.textContent).toBe(config.apoio!)
+              expect(el.querySelector('.ct-recursos details')?.hasAttribute('open')).toBe(false)
+            }
             if (config.previsao) {
               expect(el.querySelector('.ct-confirmar')).toBeNull()
               await toque('.ct-hipotese button', Number(!solution.previsao))
@@ -173,7 +188,9 @@ for (const faixa of ['explorador', 'construtor', 'inventor', 'arquiteto', 'visio
             await toque('.ex-opcoes button', solution.fim)
           } else throw Error(file)
           expect(results).toEqual([
-            ...Array(faixa === 'arquiteto' || faixa === 'visionario' ? 4 : 2).fill('not_yet'),
+            ...Array(['arquiteto', 'visionario', 'realizador'].includes(faixa) ? 4 : 2).fill(
+              'not_yet',
+            ),
             'passed',
           ])
         } finally {

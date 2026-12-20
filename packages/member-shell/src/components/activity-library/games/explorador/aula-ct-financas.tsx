@@ -2,6 +2,8 @@
 import {
   ArrowDownLeft,
   ArrowUpRight,
+  BookOpen,
+  Calculator,
   Check,
   ClipboardList,
   Layers,
@@ -12,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { CalculadoraDoRealizador } from '../../explorador-simulado/calculadora-realizador'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { CalculoFinancas } from './calculo-financas'
 import type { ExploradorGameProps } from './tipos'
@@ -30,6 +33,7 @@ export function AulaCtFinancas({
 }: ExploradorGameProps<'aula_ct_financas'>) {
   const t = config.painel
   const [item, selecionar] = useState<number | null>(null)
+  const [visor, digitar] = useState('')
   const [demo, mostrar] = useState(0)
   const treinoDuplo = !!config.revisao && 'unidade' in config.revisao && t.tipo !== 'extrato'
   const ultimoPasso = treinoDuplo ? 5 : 3
@@ -129,6 +133,7 @@ export function AulaCtFinancas({
       data-investigar={!!prev}
       data-revisao={!!mudanca}
       data-calculo={!!calculo}
+      data-apoio={!!config.apoio}
     >
       {prev && (
         <ol className="ct-plano" aria-label="Investigação">
@@ -174,9 +179,34 @@ export function AulaCtFinancas({
               : 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
             : config.consulta}
       </p>
+      {config.apoio && !exemplo && (
+        <div className="ct-recursos">
+          <details>
+            <summary>
+              <BookOpen aria-hidden size={18} /> Ver exemplo resolvido
+            </summary>
+            <div className="ct-exemplo">
+              <p>{config.apoio}</p>
+              <ZappyOuvirButton textos={[config.apoio]} rotulo="Ouvir o exemplo" compacto />
+            </div>
+          </details>
+          {!etapa && !antes && (
+            <details className="ct-rascunho">
+              <summary>
+                <Calculator aria-hidden size={18} /> Calculadora
+              </summary>
+              <CalculadoraDoRealizador retrato visor={visor} onVisor={digitar} />
+            </details>
+          )}
+        </div>
+      )}
       {prev && antes ? (
         <div className="ct-hipotese">
-          <p>Qual é sua hipótese? Você vai testá-la no quadro. A previsão não vale nota.</p>
+          <p>
+            {config.apoio
+              ? 'Registre uma hipótese sem nota. Use apenas os dados do caso.'
+              : 'Qual é sua hipótese? Você vai testá-la no quadro. A previsão não vale nota.'}
+          </p>
           <div className="ct-escolhas">
             {prev.opcoes.map((op, i) => (
               <button
@@ -328,6 +358,7 @@ export function AulaCtFinancas({
                     unidade={mudanca.unidade}
                     modelo={mudanca.modelo}
                     inicial={play.revisao}
+                    rascunho={visor}
                     disabled={!!disabled}
                     conferir={(revisao) => decide({ ...play, revisao, fim: null })}
                   />

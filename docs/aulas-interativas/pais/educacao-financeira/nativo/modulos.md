@@ -54,3 +54,5 @@
 ### Aula 19. Organizar uma rotina possível / Preparar a experiência de prova
 
 ### Aula 20. Lidar com expectativas de resultado / Montar o plano de acompanhamento
+
+### Aula 21. Simulado final de Educação financeira

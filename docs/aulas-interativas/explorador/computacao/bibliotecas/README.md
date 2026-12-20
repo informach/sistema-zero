@@ -28,9 +28,33 @@ Na **Estação dos Comandos**, a criança escolhe uma missão no mapa. Cada estr
 | Um convite para todos | Escolhe a festa, combina imagem e texto, decora o cartão e compara dois recados por áudio ou leitura. | EF03CO08 |
 | O tablet da turma | Diferencia fechar a janela de encerrar a sessão e pede ajuda para proteger os dados de outra pessoa. | EF02CO06 |
 
-A faixa reúne 15 habilidades principais do 2º e do 3º ano. Cinco ficam no básico e cinco no intermediário. A introdução a EF02CO02 na Vila é retomada na Estação com repetição contada. O avançado ainda precisa trabalhar EF03CO02, EF03CO03, EF03CO05, EF03CO07 e EF03CO09. Em **Para o adulto**, a [conferência da BNCC](../../../../../packages/community-kids/public/computacao-explorador/intermediario/bncc.html) separa as atividades implementadas das que seguem no plano e descreve a evidência por rodada. A prática de busca em navegadores diferentes exige acompanhamento.
+## Avançado
+
+O **Parque das Descobertas** reúne seis missões para crianças de 7 e 8 anos. A criança pode escolher uma missão no mapa. As três rodadas avançam em sequência e cada estrela depende da confirmação da tentativa.
+
+| Missão | O que observar | BNCC |
+| --- | --- | --- |
+| Pare no sino | Testa a regra com o sino perto, longe e na partida. Nesse último caso, o robô precisa tocar uma vez sem andar. | EF03CO02 e EF03CO03 |
+| Dupla em ação | Separa movimento e toque, testa a direção e passa a vez para combinar o som. É possível fazer os dois papéis. | EF03CO03 e EF03CO02 |
+| A história do tucano | Guarda a cena escolhida em três formatos, edita o verbo e compara o resultado com o áudio original. | EF03CO05 |
+| Busca acompanhada | Busca por palavras e por assunto, depois compara duas pistas para localizar o ninho. Completar a prática em dois navegadores reais. | EF03CO07 |
+| Antes de compartilhar | Respeita a recusa do colega, escolhe quem recebe a foto e prevê o que um repasse ainda revelaria. | EF03CO09 |
+| O show das luzes | Combina direção e condição de parada para acender as luzes uma vez na estrela. | EF03CO02 e EF03CO03 |
+
+### Cobertura da faixa
+
+Os três níveis trabalham as 15 habilidades principais da faixa, cinco em cada nível. A introdução a EF02CO02 na Vila é retomada na Estação com repetição contada. O Parque explora repetição com condição. A [conferência da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html) em **Para o adulto** distingue os manifestos das propostas ainda em planejamento.
+
+A busca do jogo usa um acervo local. Para observar a EF03CO07, abra **Para o adulto → Praticar em dois navegadores com a criança**. Acompanhe a busca da mesma informação em dois navegadores e duas ferramentas reais autorizadas. As quatro marcações da prática são temporárias. As estrelas da missão registram somente as ações no acervo do jogo.
 
 ## Cadastro e conferência em staging
+
+### Parque das Descobertas
+
+1. Importe [avancado.json](./avancado.json) pela chave `computacao-explorador-avancado`. Confira as seis atividades com a variante **Explorar o parque**. O [mapa](./mapa-avancado.json) documenta as rodadas e suas evidências.
+2. Revise e publique as atividades e a biblioteca. Vincule a biblioteca completa ao nível avançado da trilha de Computação do Explorador. Publique a trilha e confira o acesso com o perfil da faixa.
+3. No tucano, escolha uma fruta e guarde os três formatos. Retome em outra sessão e mude uma palavra. Confira o texto alterado, a imagem e o som original em **Para o adulto → A história do tucano**. Na tela, a frase original usa a narração do Zappy e a política de voz do Kids. Com a narração desativada, a frase aparece por escrito. Os três arquivos disponíveis para baixar são exemplos fixos e não capturam voz ou imagem da criança.
+4. No show, retome após a primeira rodada e confira a cor escolhida. Na dupla, confirme que testar só o caminho não concede uma estrela. Confira a repetição de um envio interrompido, as 18 estrelas ao reabrir o mapa e o retorno à trilha.
 
 ### Estação dos Comandos
 
@@ -51,13 +75,14 @@ O Kids confirma as estrelas pela API de tentativas. A rota e o carimbo da segund
 
 ## Manutenção
 
-O [roteiro da Estação](../../../../../packages/community-kids/public/computacao-explorador/intermediario/roteiro.json) alimenta o manifesto e o mapa intermediários. Ao mudar os objetivos ou as rodadas, atualize também as fichas do painel da BNCC. O [roteiro da Vila](../../../../../packages/community-kids/public/computacao-explorador/roteiro.json) reúne as falas, pistas e perguntas. O mapa usa [o componente de Computação](../../../../../packages/community-kids/src/components/kids/computacao/mapa.tsx) e a narração do Zappy. As fontes Baloo 2 e Nunito e os ícones Lucide seguem as [licenças usadas em Computação](../../../../../packages/community-kids/public/computacao-faisca/LICENCAS.txt).
+O [roteiro do Parque](../../../../../packages/community-kids/public/computacao-explorador/avancado/roteiro.json) alimenta o manifesto e o mapa avançados. Os arquivos PNG reproduzem as ilustrações da história e os MP3 para download pelo adulto usam a voz sintetizada pt_BR-faber-medium do Piper. O [roteiro da Estação](../../../../../packages/community-kids/public/computacao-explorador/intermediario/roteiro.json) alimenta o manifesto e o mapa intermediários. Ao mudar os objetivos ou as rodadas, atualize também as fichas do painel da BNCC. O [roteiro da Vila](../../../../../packages/community-kids/public/computacao-explorador/roteiro.json) reúne as falas, pistas e perguntas. O mapa usa [o componente de Computação](../../../../../packages/community-kids/src/components/kids/computacao/mapa.tsx) e a narração do Zappy. As fontes Baloo 2 e Nunito e os ícones Lucide seguem as [licenças usadas em Computação](../../../../../packages/community-kids/public/computacao-faisca/LICENCAS.txt).
 
 Para gerar, validar e testar na raiz do repositório, execute
 
 ```sh
 bun docs/aulas-interativas/explorador/computacao/bibliotecas/gerar.ts
 bun docs/aulas-interativas/explorador/computacao/bibliotecas/intermediario.ts
+bun docs/aulas-interativas/explorador/computacao/bibliotecas/avancado.ts
 bunx biome format --write docs/aulas-interativas/explorador/computacao/bibliotecas/*.json
-(cd packages/community-kids && bun test tests/computacao-estacao.test.ts tests/computacao-explorador.test.ts tests/computacao-faisca.test.ts)
+(cd packages/community-kids && bun test tests/computacao-parque.test.ts tests/computacao-estacao.test.ts tests/computacao-explorador.test.ts tests/computacao-faisca.test.ts)
 ```

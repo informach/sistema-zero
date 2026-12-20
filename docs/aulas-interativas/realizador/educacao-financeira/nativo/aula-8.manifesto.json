@@ -9,88 +9,138 @@
       "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma despesa conhecida vence semana que vem. Um produto só permite retirar o dinheiro em 90 dias. Que condição esse produto deixa de atender?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Existência de uma regra de remuneração</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Disponibilidade na data do pagamento</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Possibilidade de ler o contrato</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Compare o dia em que o dinheiro é necessário com o primeiro dia em que pode sair.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Retirada em 10 dias</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Uma despesa no dia 20 pode usar o recurso se o dinheiro estiver disponível a tempo e sem outras restrições.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Retirada em 30 dias</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>A mesma despesa no dia 20 vence antes de o dinheiro ficar disponível.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma despesa conhecida vence semana que vem. Um produto só permite retirar o dinheiro em 90 dias. Que condição esse produto deixa de atender?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Existência de uma regra de remuneração"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. O projeto começa com R$ 640. Ao fechar o mês, recebe R$ 32 de rendimento e paga R$ 8 em custos. Só depois há aporte de R$ 120 e saque de R$ 40.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione os movimentos realizados, inclusive os posteriores ao rendimento.",
+                "hints": [
+                  "A previsão futura fica de fora. Separe o resultado da aplicação dos depósitos e saques.",
+                  "O aporte e o saque aconteceram depois do rendimento. Use a base de R$ 640.",
+                  "Compare os créditos e débitos do titular com os ganhos da aplicação."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "Por que o saldo aumentou mais que o rendimento líquido?",
+                  "apoio": "Uma aplicação de R$ 200 rende R$ 10. Um depósito posterior de R$ 30 leva o saldo a R$ 240. A rentabilidade foi 5%, pois só R$ 10 vieram da aplicação.",
+                  "titulo": "O extrato de um projeto",
+                  "consulta": "O projeto começa com R$ 640. Ao fechar o mês, recebe R$ 32 de rendimento e paga R$ 8 em custos. Só depois há aporte de R$ 120 e saque de R$ 40.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 64000,
+                    "itens": ["Rendimento", "Custos", "Previsão futura", "Aporte", "Saque"],
+                    "valores": [3200, -800, 2500, 12000, -4000]
+                  },
+                  "respostas": [
+                    "O saque gerou novos juros.",
+                    "A entrada líquida do titular também elevou o saldo.",
+                    "Todo aporte é lucro."
+                  ],
+                  "leituras": [
+                    "O projeto começa com R$ 640. Ao fechar o mês, recebe R$ 32 de rendimento e paga R$ 8 em custos. Só depois há aporte de R$ 120 e saque de R$ 40. Valor inicial, 640 reais. Rendimento, mais 32 reais. Custos, menos 8 reais. Previsão futura, mais 25 reais. Aporte, mais 120 reais. Saque, menos 40 reais.",
+                    "Opção 1. O saque gerou novos juros. Opção 2. A entrada líquida do titular também elevou o saldo. Opção 3. Todo aporte é lucro."
+                  ],
+                  "previsao": {
+                    "pergunta": "O ganho líquido supera R$ 50?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os custos caírem de R$ 8 para R$ 4, qual será a rentabilidade líquida em %? Arredonde para duas casas.",
+                    "unidade": "%",
+                    "modelo": "Taxa líquida = (rendimento − custos) ÷ capital que rendeu × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[0, 1, 3, 4]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 438,
+                  "variacao": "Confira a conta. O aporte e o saque aconteceram depois do rendimento. Use a base de R$ 640.",
+                  "ajuste": "Confira o quadro. A previsão futura fica de fora. Separe o resultado da aplicação dos depósitos e saques.",
+                  "tente": "Compare os créditos e débitos do titular com os ganhos da aplicação.",
+                  "explanation": "O saldo foi a R$ 744. Dos R$ 104 de aumento, R$ 80 vieram do titular e R$ 24 do resultado líquido. Com custos de R$ 4, o ganho é R$ 28 e a taxa é 4,375%, arredondada para 4,38%."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Disponibilidade na data do pagamento"
-            },
-            {
-              "id": "c",
-              "label": "Possibilidade de ler o contrato"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma despesa de R$ 760 vence no dia 9. A libera R$ 765 no dia 8. B libera R$ 815 no dia 12. C pode ser vendida no mercado por cerca de R$ 800, com preço variável.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada obstáculo ao risco correspondente.",
+                "hints": [
+                  "Separe a capacidade do emissor, o preço de negociação e o tempo de acesso.",
+                  "O preço bruto precisa cobrir a tarifa e os R$ 760.",
+                  "Verifique a data de liquidação do negócio."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Qual hipótese pode invalidar o cálculo mesmo com o preço esperado?",
+                  "apoio": "Para pagar R$ 90 com uma tarifa de R$ 3, a venda precisa gerar R$ 93 antes dos custos. Confira quando esse valor estará disponível.",
+                  "titulo": "Disponibilidade para o dia 9",
+                  "consulta": "Uma despesa de R$ 760 vence no dia 9. A libera R$ 765 no dia 8. B libera R$ 815 no dia 12. C pode ser vendida no mercado por cerca de R$ 800, com preço variável.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Venda demora", "Emissor não paga", "Cotação cai"],
+                    "alvos": ["Risco de crédito", "Risco de mercado", "Risco de liquidez"]
+                  },
+                  "respostas": [
+                    "O dinheiro da venda só ficar disponível no dia 10.",
+                    "A cotação continuar em R$ 800.",
+                    "A despesa continuar em R$ 760."
+                  ],
+                  "leituras": [
+                    "Uma despesa de R$ 760 vence no dia 9. A libera R$ 765 no dia 8. B libera R$ 815 no dia 12. C pode ser vendida no mercado por cerca de R$ 800, com preço variável. Destinos. Risco de crédito, Risco de mercado, Risco de liquidez. Peças. Venda demora, Emissor não paga, Cotação cai.",
+                    "Opção 1. O dinheiro da venda só ficar disponível no dia 10. Opção 2. A cotação continuar em R$ 800. Opção 3. A despesa continuar em R$ 760."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual opção prevê valor suficiente a tempo sem venda antecipada?",
+                    "opcoes": ["B", "C", "A"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a venda de C for liquidada a tempo e houver tarifa de R$ 8, qual queda máxima em % sobre R$ 800 ainda permite pagar?",
+                    "unidade": "%",
+                    "modelo": "Queda em % = (cotação − tarifa − despesa) ÷ cotação × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 400,
+                  "variacao": "Confira a conta. O preço bruto precisa cobrir a tarifa e os R$ 760.",
+                  "ajuste": "Confira o quadro. Separe a capacidade do emissor, o preço de negociação e o tempo de acesso.",
+                  "tente": "Verifique a data de liquidação do negócio.",
+                  "explanation": "A chega antes do vencimento e B depois. Para C, o mínimo bruto é R$ 768, uma queda de R$ 32 ou 4%. Vender e ter o dinheiro liberado podem ocorrer em dias diferentes."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A liquidez precisa ser compatível com a data da despesa, mesmo que a remuneração esteja descrita."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois produtos permitem resgate na data desejada. Um promete taxa maior, mas o emissor tem risco de crédito maior. Qual comparação está faltando?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>A cor e a ordem das ofertas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A taxa bruta isolada</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Quem paga, quais riscos assume e quais proteções se aplicam</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O prazo resolve só uma parte. Compare a origem e as condições do pagamento.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois produtos permitem resgate na data desejada. Um promete taxa maior, mas o emissor tem risco de crédito maior. Qual comparação está faltando?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "A cor e a ordem das ofertas"
-            },
-            {
-              "id": "b",
-              "label": "A taxa bruta isolada"
-            },
-            {
-              "id": "c",
-              "label": "Quem paga, quais riscos assume e quais proteções se aplicam"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Rendimento esperado e possibilidade de receber o combinado são informações diferentes."
+          ]
         }
       }
     }
@@ -101,7 +151,7 @@
       "title": "Guardar, investir e ter um objetivo",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +165,7 @@
       "title": "Risco, retorno, prazo e liquidez",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +177,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Separar fluxos do titular de rendimentos e proteger uma obrigação com data marcada.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -443,6 +443,7 @@ for (const library of catalog.libraries) {
   assert.equal(activities - previous, library.activities, library.slug)
 }
 let praticasAdultos = 0
+let simuladosFormacao = 0
 for (const course of catalog.courses) {
   for (const path of course.lessons) {
     const aula = json(path)
@@ -453,7 +454,8 @@ for (const course of catalog.courses) {
       aula.courseSlug === 'educacao-financeira-construtor' ||
       aula.courseSlug === 'educacao-financeira-inventor' ||
       aula.courseSlug === 'educacao-financeira-arquiteto' ||
-      aula.courseSlug === 'educacao-financeira-visionario'
+      aula.courseSlug === 'educacao-financeira-visionario' ||
+      aula.courseSlug === 'educacao-financeira-realizador'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(
@@ -470,6 +472,14 @@ for (const course of catalog.courses) {
           isFaiscaGameActivityCompleta(atividade),
         path,
       )
+      if (aula.courseSlug === 'educacao-financeira-realizador') {
+        assert.equal(
+          aula.blocks.filter((b) => 'content' in b && b.content.kind === 'interactive').length,
+          1,
+          path,
+        )
+        praticasAdultos += atividade.momentos.length
+      }
       assert(
         aula.sections?.some(
           (s) => s.intent === 'application' && s.completion?.blockIds.includes('faca-voce'),
@@ -477,9 +487,18 @@ for (const course of catalog.courses) {
         path,
       )
     }
+    if (path.endsWith('/simulado-final-formacao.manifesto.json')) {
+      assert.equal(path, course.lessons.at(-1))
+      assert(
+        aula.blocks.some((b) => 'content' in b && b.content.kind === 'quiz'),
+        path,
+      )
+      simuladosFormacao++
+      lessons++
+      continue
+    }
     if (
       [
-        'educacao-financeira-realizador',
         'educacao-financeira-realizador-responsaveis',
         'educacao-financeira-realizador-educadores',
       ].includes(aula.courseSlug)
@@ -517,13 +536,15 @@ for (const course of catalog.courses) {
   }
 }
 assert.equal(catalog.courses.length, 9)
-assert.equal(lessons, 127)
+assert.equal(lessons, 129)
+assert.equal(simuladosFormacao, 2)
 assert.equal(praticasAdultos, 108)
 assert.equal(catalog.tracks.length, 9)
 const report = {
   courses: 9,
   lessonPlacements: lessons,
   adultLessonPractices: praticasAdultos,
+  adultCourseAssessments: simuladosFormacao,
   libraries: catalog.libraries.length,
   manifests,
   activities,
