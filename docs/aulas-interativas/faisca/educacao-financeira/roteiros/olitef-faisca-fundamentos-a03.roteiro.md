@@ -1,6 +1,6 @@
 # Olhar preços e esperar
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O mesmo item com dois preços
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a03-p01`
 
-**Na tela:** No "Veja estes dois lápis", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos aproximar os grupos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Isso não quer dizer que o menor número resolve toda compra", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Estas duas barracas vendem lápis", desenhar lápis idênticos, um em cada barraca, sem outros produtos. No "Vamos olhar os preços", alinhar os preços e ligar os pares um de cada vez. Deixar a terceira ficha à vista. No "A primeira barraca pede uma ficha a menos", destacar o preço de duas fichas. Virar a placa sem revelar os novos preços da prática.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Veja estes dois lápis. São iguais e servem para o mesmo desenho. Num lugar, o lápis pede duas fichas. No outro, pede três. Não há outro custo nesta primeira comparação.
+[curious] Estas duas barracas vendem lápis. Olhe bem. É o mesmo lápis nas duas, e a gente quer levar só um. Aqui só pagamos pelo lápis.
 
-[engaging, conversational voice] Vamos aproximar os grupos. Duas fichas são menos que três. Para levar um desses lápis iguais, a primeira escolha usa uma ficha a menos.
+[engaging, conversational voice] Vamos olhar os preços. Nesta barraca, duas fichas. Na outra, três. Faça um par com uma ficha de cada lado. Agora mais um par. Onde ficou uma ficha sem par?
 
-[engaging, conversational voice] Isso não quer dizer que o menor número resolve toda compra. Se aparecer outra quantidade ou um custo de entrega, precisamos olhar de novo. Aqui, com os mesmos lápis e sem outro custo, conseguimos comparar pelas fichas desenhadas.
+[engaging, conversational voice] A primeira barraca pede uma ficha a menos. Se o preço mudar, será que ela continua pedindo menos? Vamos olhar as fichas de novo quando a placa mudar.
 ```
 
 ## Parte 2. Um pouco de cada vez
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a03-p02`
 
-**Na tela:** No "Debinha quer completar este caminho com seis marcas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na próxima rodada, entram mais duas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Mostre onde o caminho ficou completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Debinha quer completar um caminho de seis lugares", mostrar seis espaços fixos com os dois primeiros preenchidos. No "Chegaram mais duas fichas", trazer duas fichas de fora, deslocar uma por vez e pausar com quatro preenchidos. No "Na rodada seguinte vieram mais duas", mover o último par até a meta. Mostrar os três pares e conservar as seis posições.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha quer completar este caminho com seis marcas. Duas já estão preenchidas. Elas fazem parte do que ela já guardou.
+[curious] Debinha quer completar um caminho de seis lugares. Veja as duas fichas que ela já guardou. Vamos deixar essas duas aí e olhar os espaços vazios.
 
-[engaging, conversational voice] Na próxima rodada, entram mais duas. Agora são quatro. Ainda há espaços vazios. Na rodada seguinte, entram outras duas. Chegamos a seis.
+[engaging, conversational voice] Chegaram mais duas fichas. Debinha coloca uma em cada espaço. Quantas temos agora? Uma, duas, três, quatro! Aponte os lugares que ainda estão vazios.
 
-[engaging, conversational voice] Mostre onde o caminho ficou completo. As novas fichas vieram de cada rodada, não apareceram porque a caixa queria crescer. Para saber o que falta, olhamos o que já existe e o alvo. Podemos acompanhar com marcas, sem precisar fazer uma conta de cabeça.
+[engaging, conversational voice] Na rodada seguinte vieram mais duas. Vamos completar o caminho? Cinco, seis! Cada ficha veio de uma rodada. Para saber quantas faltavam, bastava olhar os lugares vazios.
 ```

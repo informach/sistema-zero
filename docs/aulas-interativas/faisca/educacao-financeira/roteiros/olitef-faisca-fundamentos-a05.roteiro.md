@@ -1,6 +1,6 @@
 # Conhecer um combinado
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Conhecer o combinado
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p01`
 
-**Na tela:** No "Dedé pediu fichas emprestadas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja os dois acontecimentos no desenho", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Conhecer um combinado ajuda a entender o empréstimo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Dedé pediu uma ficha emprestada", mostrar uma ficha com Debinha, Dedé do outro lado e um sol no calendário. No "Hoje Debinha entrega a ficha a Dedé", mover a ficha até Dedé e fazer uma pausa. Avançar um dia. No "Dedé devolve a ficha a Debinha", inverter a seta e levar a mesma ficha de volta. Destacar a mão de Debinha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Dedé pediu fichas emprestadas. Ele não recebeu um presente. Num empréstimo existe um combinado de devolver. Antes de entregar, Debinha quer saber o que foi combinado e quando a devolução vai acontecer.
+[curious] Dedé pediu uma ficha emprestada. Debinha perguntou quando ele vai devolver. Os dois combinaram que a ficha volta amanhã. Vamos ver o caminho dela?
 
-[engaging, conversational voice] Veja os dois acontecimentos no desenho. Primeiro, Debinha entrega. Depois, Dedé precisa cumprir o combinado. Uma data perto e uma data muito longe podem servir a necessidades diferentes.
+[engaging, conversational voice] Hoje Debinha entrega a ficha a Dedé. Quem ficou com ela? Aponte. Agora vamos passar para o dia seguinte. Chegou a hora de cumprir o combinado.
 
-[engaging, conversational voice] Conhecer um combinado ajuda a entender o empréstimo. Isso não faz todos os problemas desaparecerem. Por isso, nas escolhas de verdade, um adulto precisa conferir as condições. Aqui vamos observar a história com cartões e fichas.
+[engaging, conversational voice] Dedé devolve a ficha a Debinha. Viu como a ficha voltou? Um empréstimo é diferente de um presente. Numa situação de verdade, um adulto ajuda a conferir o combinado.
 ```
 
 ## Parte 2. Quem recebeu o empréstimo?
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a05-p02`
 
-**Na tela:** No "Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O governo assume um compromisso de pagamento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Você pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Vamos conhecer outra história de empréstimo", apresentar cada figura na ordem da fala. Deixar a caixa visível. No "Siga a seta com o dedo", percorrer a seta com duas fichas. Pausar para a indicação antes de nomear o governo. No "Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo", manter as fichas no destino e mostrar o símbolo de compromisso junto ao prédio. Não sugerir que já houve pagamento.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão. Nesta história, quem recebe o empréstimo é o governo, que cuida de serviços públicos. O desenho do prédio ajuda a localizar quem recebeu.
+[curious] Vamos conhecer outra história de empréstimo. Aqui está Debinha, aqui está uma caixa e ali está o desenho de um prédio. O prédio representa o governo, que cuida de serviços públicos.
 
-[engaging, conversational voice] O governo assume um compromisso de pagamento. Isso é diferente de deixar fichas numa caixa de casa. Uma caixa não recebeu um empréstimo nem prometeu devolver.
+[engaging, conversational voice] Siga a seta com o dedo. As fichas saem de Debinha e chegam ao prédio. Quem recebeu o empréstimo nesta história? O governo.
 
-[engaging, conversational voice] Você pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história. Os nomes dos produtos e seus detalhes podem ser conhecidos depois, com o apoio de um adulto.
+[engaging, conversational voice] Quem combinou pagar de volta? Foi o governo, que recebeu o empréstimo. A caixa só guarda coisas. Ela não fez nenhum combinado com Debinha.
 ```

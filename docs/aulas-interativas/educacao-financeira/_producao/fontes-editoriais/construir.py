@@ -55,10 +55,12 @@ def derivatives():
         folder=BASE/'cursos'/c['profile']
         for lesson in c['lessons']:
             md=['# '+lesson['title'],'','Fonte de produção. A aula do aluno acontece em vídeo.',''];voice=[]
+            if c['profile']=='faisca':md[2]='Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.'
             for i,part in enumerate(lesson['parts'],1):
                 paragraphs=part['script'].split('\n\n')
                 anchors=[p.split('. ')[0].rstrip('.') for p in paragraphs]
-                part['screenDirection']=' '.join('No "'+a+'", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].' for a in anchors)
+                if c['profile'] != 'faisca':
+                    part['screenDirection']=' '.join('No "'+a+'", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].' for a in anchors)
                 part['audioScript']='\n\n'.join(('[curious] ' if n==0 else '[engaging, conversational voice] ')+p for n,p in enumerate(paragraphs))
                 if part.get('presentationPlan'):part['presentationPlan']['visualBeats']=anchors
                 md += ['## Parte '+str(i)+'. '+part['title'],'','**Objetivo:** '+part['objective'],'','**Clipe:** `'+part['key']+'`','','**Na tela:** '+part['screenDirection'],'','**Fala para ElevenLabs:**','','```text',part['audioScript'],'```','']

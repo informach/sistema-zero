@@ -1,6 +1,7 @@
 import { A1_CONFIGS, A1_LOGICA, A1_MECHANICS, A1_PLAYS, A1_SOLUTIONS } from './a1'
 import { A2_CONFIGS, A2_LOGICA, A2_MECHANICS, A2_PLAYS, A2_SOLUTIONS } from './a2'
 import { A3_CONFIGS, A3_LOGICA, A3_MECHANICS, A3_PLAYS, A3_SOLUTIONS } from './a3'
+import { finConfig, finLogica, finPlay, finSolution } from './aula-financas'
 import type { ExploradorLogica } from './base'
 import { I1_CONFIGS, I1_LOGICA, I1_MECHANICS, I1_PLAYS, I1_SOLUTIONS } from './i1'
 import { I2_CONFIGS, I2_LOGICA, I2_MECHANICS, I2_PLAYS, I2_SOLUTIONS } from './i2'
@@ -59,6 +60,7 @@ export const EXPLORADOR_MECHANICS = [
   ...A1_MECHANICS,
   ...A2_MECHANICS,
   ...A3_MECHANICS,
+  'aula_financas',
   ...X1_MECHANICS,
   ...X2_MECHANICS,
   ...X3_MECHANICS,
@@ -99,6 +101,7 @@ export const EXPLORADOR_CONFIGS = [
   ...A1_CONFIGS,
   ...A2_CONFIGS,
   ...A3_CONFIGS,
+  finConfig,
   ...X1_CONFIGS,
   ...X2_CONFIGS,
   ...X3_CONFIGS,
@@ -137,6 +140,7 @@ export const EXPLORADOR_PLAYS = [
   ...A1_PLAYS,
   ...A2_PLAYS,
   ...A3_PLAYS,
+  finPlay,
   ...X1_PLAYS,
   ...X2_PLAYS,
   ...X3_PLAYS,
@@ -175,6 +179,7 @@ export const EXPLORADOR_SOLUTIONS = [
   ...A1_SOLUTIONS,
   ...A2_SOLUTIONS,
   ...A3_SOLUTIONS,
+  finSolution,
   ...X1_SOLUTIONS,
   ...X2_SOLUTIONS,
   ...X3_SOLUTIONS,
@@ -217,6 +222,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   ...A1_LOGICA,
   ...A2_LOGICA,
   ...A3_LOGICA,
+  aula_financas: finLogica,
   ...X1_LOGICA,
   ...X2_LOGICA,
   ...X3_LOGICA,

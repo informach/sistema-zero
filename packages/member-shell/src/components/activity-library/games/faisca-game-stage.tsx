@@ -232,12 +232,14 @@ function GameStage({
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
   const toy = Boolean(card) && view === 'brinquedo'
-  const asked = toy && card ? card.toyPrompt : falaDaRodada(prompt)
+  const aulaFinanceira = config.mechanic === 'aula_financas'
+  const segundoGesto = aulaFinanceira && result?.marks?.includes('etapa-2')
+  const asked = toy && card ? card.toyPrompt : falaDaRodada(segundoGesto ? config.depois : prompt)
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
-    if (result) setSaid(null)
-  }, [result])
+    if (checked && result?.feedback) setSaid(null)
+  }, [checked, result?.feedback])
   const balloon =
     said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
   const palco = useRef<HTMLElement>(null)
@@ -255,6 +257,7 @@ function GameStage({
   const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
   const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
+  if (aulaFinanceira && passed) marks.add('concluida')
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
@@ -457,7 +460,11 @@ function GameStage({
               className={cn(CONTROLE, preencher && BAIXA.controle)}
               disabled={disabled}
               onClick={() => {
-                const index = Math.min(hintCount, hints.length - 1)
+                const index = aulaFinanceira
+                  ? segundoGesto
+                    ? 1
+                    : 0
+                  : Math.min(hintCount, hints.length - 1)
                 if (hintCount < hints.length) onHint()
                 setSaid(hints[index] ?? null)
               }}

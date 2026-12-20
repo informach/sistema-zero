@@ -1,6 +1,6 @@
 # Escolhas que cabem
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. O que a personagem precisa?
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a02-p01`
 
-**Na tela:** No "Debinha quer fazer um desenho", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Qual deles ajuda a fazer o desenho? O lápis", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora imagine que o desenho já ficou pronto e ela quer brincar de bola", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Debinha quer desenhar uma casa", deixar a casa incompleta. Mostrar o lápis quebrado e os dois itens da escolha. No "Qual ajuda a terminar a casa? Imagine uma linha no papel", esperar a indicação. Levar o lápis ao papel e completar o telhado. No "Agora Debinha vai brincar no quintal", manter o desenho pronto e trocar a cena para o quintal. A bola chega a Dedé.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha quer fazer um desenho. O lápis que ela usava quebrou. Na loja de brincadeira, aparecem um lápis e uma bola. Ela não tem fichas para escolher os dois agora.
+[curious] Debinha quer desenhar uma casa. Ih, a ponta do lápis quebrou! Na loja tem uma bola e um lápis novo. Hoje só dá para levar uma coisa.
 
-[engaging, conversational voice] Qual deles ajuda a fazer o desenho? O lápis. A bola pode servir para outra brincadeira, mas não faz a mesma coisa. Para escolher, Debinha olha o que precisa fazer nesta história.
+[engaging, conversational voice] Qual ajuda a terminar a casa? Imagine uma linha no papel. Com o lápis novo, Debinha faz o telhado. O desenho ficou pronto!
 
-[engaging, conversational voice] Agora imagine que o desenho já ficou pronto e ela quer brincar de bola. A situação mudou. Uma escolha pode mudar quando o objetivo muda. Não basta olhar qual objeto parece mais bonito.
+[engaging, conversational voice] Agora Debinha vai brincar no quintal. Ela quer chutar a bola para Dedé. E agora, o que ajuda? A bola! A escolha mudou porque a brincadeira mudou.
 ```
 
 ## Parte 2. O que saiu e o que ficou
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a02-p02`
 
-**Na tela:** No "Aqui estão cinco fichas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Você consegue mostrar o grupo que ficou? São duas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora pense numa nova rodada com cinco fichas, mas só duas usadas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Aqui estão cinco fichas de Debinha", mover apenas três fichas. Manter as posições da carteira e da cesta. No "Olhe a carteira outra vez", pausar, depois alinhar as duas fichas restantes e guardar uma imagem dessa carteira. No "Vamos tentar de outro jeito", abrir outra rodada com cinco fichas. Mostrar a carteira anterior em miniatura sem antecipar a resposta.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Aqui estão cinco fichas. Vamos acompanhar o que acontece com elas. Três vão para o espaço do que foi usado. As outras ficam no espaço do que ainda está disponível.
+[curious] Aqui estão cinco fichas de Debinha. Vamos separar as que ela usou? Passe uma para a cesta, depois outra e mais uma. Três fichas foram para a cesta.
 
-[engaging, conversational voice] Você consegue mostrar o grupo que ficou? São duas. A mesma ficha não pode estar no usado e no disponível ao mesmo tempo. Quando a gente separa os grupos, fica mais fácil enxergar isso.
+[engaging, conversational voice] Olhe a carteira outra vez. Mostre com os dedos quantas ficaram. Duas! As fichas da cesta já foram usadas. Elas não estão mais na carteira.
 
-[engaging, conversational voice] Agora pense numa nova rodada com cinco fichas, mas só duas usadas. Ficará mais ou menos do que antes? Podemos mover as fichas para conferir. As imagens ajudam a acompanhar o que saiu e o que ficou.
+[engaging, conversational voice] Vamos tentar de outro jeito. Comece de novo com cinco. Se Debinha usar só duas, vai sobrar mais ou menos do que antes? Guarde sua ideia para testar.
 ```
