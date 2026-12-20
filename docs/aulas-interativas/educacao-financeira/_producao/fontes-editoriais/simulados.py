@@ -18,37 +18,52 @@ CONCEITOS = {
 }
 
 
-def conceitos(contexto, keys):
-    return [dict(CONCEITOS[key], prompt=f"{contexto} {CONCEITOS[key]['prompt']}",
-                 options=list(CONCEITOS[key]['options'])) for key in keys.split()]
+def conceitos(keys):
+    return [dict(CONCEITOS[key], options=list(CONCEITOS[key]['options'])) for key in keys.split()]
 
 
-def inicial(construtor):
-    nome = 'Debinha' if construtor else 'Dedé'
-    a, b, c = (56, 18, 13) if construtor else (23, 8, 6)
-    meta, tem, por_vez = (63, 27, 9) if construtor else (28, 12, 4)
-    preco, desconto = (36, 7) if construtor else (17, 3)
-    caixa, quantidade, avulso = (30, 4, 9) if construtor else (12, 3, 5)
+def construtor():
+    return [
+        *conceitos('planejamento recibo'),
+        nq('O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?',
+           51, [25, 31, 38, 69], 'Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.'),
+        nq('Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?',
+           4, [2, 6, 9, 32], 'Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.'),
+        nq('Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?',
+           21, [7, 14, 29, 43], 'O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.'),
+        *conceitos('senha'),
+        nq('A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?',
+           5, [2, 3, 4, 7], 'Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.', 'semanas'),
+        nq('Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?',
+           7, [18, 25, 31, 38], 'Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.'),
+        *conceitos('titulo prazo comparar promessa protecao socio indice'),
+    ]
+
+
+def explorador():
+    nome = 'Dedé'
+    a, b, c = (23, 8, 6)
+    meta, tem, por_vez = (28, 12, 4)
+    preco, desconto = (17, 3)
+    caixa, quantidade, avulso = (12, 3, 5)
     saldo = a-b-c
     rodadas = (meta-tem)//por_vez
     diferenca = quantidade*avulso-caixa
-    context = 'No projeto da estante da turma.' if construtor else 'Na feira de brincadeira.'
     return [
-        *conceitos(context, 'troca recibo' if construtor else 'troca pix'),
+        *conceitos('troca pix'),
         nq(f'{nome} tinha {a} reais. Pagou {b} reais por papel e {c} reais por tinta. Quanto sobrou?',
            saldo, [a-b, a-c, b+c, a], f'Os dois pagamentos somam {b+c}. Sobram {saldo} reais.'),
         nq(f'{nome} precisa de {quantidade} cadernos iguais. O pacote com essa quantidade sai por {caixa} reais. Um caderno avulso custa {avulso} reais. Quanto o pacote economiza?',
            diferenca, [1, quantidade+1, avulso, caixa], f'Os avulsos custam {quantidade*avulso} reais. Tire os {caixa} reais do pacote para obter a economia.'),
         nq(f'Um jogo custa {preco} reais. No caixa, o preço baixa {desconto} reais. Quanto se paga?',
            preco-desconto, [preco, desconto, preco+desconto, preco-desconto-1], f'O desconto sai do preço: {preco} menos {desconto}.'),
-        *conceitos(context, 'seguranca'),
+        *conceitos('seguranca'),
         nq(f'{nome} quer juntar {meta} reais e já tem {tem}. Vai guardar {por_vez} reais por semana, sem rendimento. Quantas semanas faltam?',
            rodadas, [rodadas-1, rodadas+1, meta//por_vez, tem], f'Faltam {meta-tem} reais. Divida esse valor por {por_vez}.', 'semanas'),
-        nq(f'{nome} tem {a} reais. Antes de gastar {b+c} reais, quer separar {b} para um compromisso. Quanto falta para fazer as duas coisas?' if a < 2*b+c else
-           f'{nome} tem {a} reais. Quer separar {b} para um compromisso e gastar {b+c} em materiais. Quanto sobra ao fazer as duas coisas?',
+        nq(f'{nome} tem {a} reais. Quer separar {b} para um compromisso e gastar {b+c} em materiais. Quanto sobra ao fazer as duas coisas?',
            abs(a-2*b-c), [0, abs(a-2*b-c)+1, c, a-b],
            f'As duas partes somam {2*b+c} reais. Compare o total com os {a} reais disponíveis.'),
-        *conceitos(context, 'emissor cdb regra risco cobertura acoes b3'),
+        *conceitos('emissor cdb regra risco cobertura acoes b3'),
     ]
 
 
@@ -94,23 +109,35 @@ def escolar(indice):
                      10, [subida, subida+10, preco, preco+subida],
                      f'Some kit e entrega: {money(preco+subida)}. Depois tire esse valor do orçamento.')
     if indice >= 2:
-        calc[7] = nq(f'{context} Uma obrigação de {capital+juros} reais vence em um período. A taxa de desconto é de {taxa}% por período. Qual é seu valor presente?',
+        calc[7] = nq(f'{context} Uma aplicação rende {taxa}% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a {capital+juros} reais no fim desse período?',
                      capital, [capital+juros, capital-juros, juros, capital+2*juros],
                      f'Divida {money(capital+juros)} pelo fator correspondente a 100% + {taxa}%.')
     produto = [
-        'pos liquidez cdb debenture fgc poupanca risco cobertura',
-        'pos liquidez debenture fgc mercado poupanca educa risco',
-        'referencia liquidez debenture garantia prefixado fluxo imposto concentracao',
-        'referencia reserva concentracao garantia prefixado fluxo imposto mercado',
+        'pos liquidez banco debenture fgc poupanca atraso carencia',
+        'taxa resgate divida limite mercado aniversario educa calendario',
+        'referencia saida emissao garantia prefixado fluxo liquido concentracao',
+        'custo reserva grupo canal preco intervalo retencao perda',
     ][indice]
     if indice == 3:
+        calc[:5] = [
+            nq('Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?',
+               570, [685, 230, 115, 800], 'Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.'),
+            nq('Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?',
+               5, [8, 6, 10, 28], 'O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.', '%'),
+            nq('Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?',
+               20, [25, 40, 16, 10], 'A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.', '%'),
+            nq('Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?',
+               896, [96, 816, 880, 960], 'Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.'),
+            nq('Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?',
+               124, [40, 80, 120, 924], 'Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.'),
+        ]
         calc[5] = nq('Uma pessoa recebe R$ 3.200 líquidos no mês. Aluguel e contas somam R$ 1.460, comida e transporte somam R$ 920 e a reserva planejada é de R$ 400. Quanto fica livre depois das três separações?',
                      420, [820, 1740, 1340, 400], 'Some 1.460 + 920 + 400 = 2.780. Subtraia do rendimento de 3.200 reais.')
         calc[6] = nq('Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 360 e duas parcelas de R$ 350. Quanto a mais custa parcelar, considerando só esses pagamentos?',
                      70, [10, 60, 360, 700], 'O parcelamento soma 360 + 350 + 350 = 1.060 reais. A diferença é de 70 reais.')
-    contas = conceitos(context, 'renda-variavel recibo' if indice == 3 else 'credito real')
-    renda_variavel = 'carteira dividendo' if indice >= 2 else 'etf fii'
-    return [*contas, *calc, *conceitos(context, produto), *conceitos(context, renda_variavel)]
+    contas = ['credito real', 'fatura poder', 'minimo inflacao', 'renda-variavel nota'][indice]
+    renda_variavel = ['etf fii', 'cesta vacancia', 'carteira dividendo', 'peso provento'][indice]
+    return [*conceitos(contas), *calc, *conceitos(produto), *conceitos(renda_variavel)]
 
 
 LEVELS = {
@@ -141,7 +168,17 @@ def voice(title, questions):
 def generate():
     out = BASE/'avaliacoes'
     out.mkdir(parents=True, exist_ok=True)
-    banks = [inicial(False), inicial(True), *(escolar(i) for i in range(4))]
+    banks = [explorador(), construtor(), *(escolar(i) for i in range(4))]
+    # O sorteio das letras e a troca de cenário não tornam uma questão inédita.
+    used = set()
+    prompts = set()
+    for questions in banks:
+        for question in questions:
+            options = frozenset(question['options'])
+            assert options not in used, f"Alternativas repetidas: {question['prompt']}"
+            assert question['prompt'] not in prompts, question['prompt']
+            prompts.add(question['prompt'])
+            used.add(options)
     allsets = []
     for (band, level), questions in zip(LEVELS.items(), banks, strict=True):
         junior = band in ('explorador', 'construtor')
@@ -154,7 +191,7 @@ def generate():
         else:
             student_intro += ' Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.'
         dataset = dict(key=f'olitef-{band}-simulado-autoral', publicName=title, internalLevel=level,
-                       ageBand=band, state='autoria-local-nao-publicada', version=2,
+                       ageBand=band, state='autoria-local-nao-publicada', version=3,
                        durationMinutes=90 if junior else 100, questions=questions)
         student = [f'# {title} • {TITLES[band]}', '', student_intro, '']
         answer = ['# Respostas comentadas', '', f'Faixa {TITLES[band]}. Use depois da tentativa.', '']
@@ -169,7 +206,8 @@ def generate():
             rng.shuffle(positions)
         for i, (q, (macro, rating), position) in enumerate(zip(questions, labels, positions, strict=True), 1):
             grade, points = difficulty[rating]
-            q.update(key=f'{dataset["key"]}-v2-q{i:02d}', family=f'avaliacao-reservada-{band}-v2-{i}',
+            edition = f"v{dataset['version']}"
+            q.update(key=f'{dataset["key"]}-{edition}-q{i:02d}', family=f'avaliacao-reservada-{band}-{edition}-{i}',
                      reservedForAssessment=True, macro=macro, targetDifficulty=grade, points=points)
             assert len(q['options']) == len(set(q['options'])) == 5
             alternatives = [option for option in q['options'] if option != q['correctAnswer']]

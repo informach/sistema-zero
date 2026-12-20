@@ -4,7 +4,7 @@ Este é o simulado final do percurso adulto. Você pode deixar uma questão em b
 
 ## Questão 1
 
-No planejamento de um curso profissional. Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?
+Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?
 
 - A. Contar como recebido todo orçamento enviado a clientes.
 - B. Comprar tudo parcelado para neutralizar a variação.
@@ -14,63 +14,63 @@ No planejamento de um curso profissional. Recebimentos de um trabalho autônomo 
 
 ## Questão 2
 
-No planejamento de um curso profissional. O vendedor manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
+Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias. Como registrar o valor no controle de caixa de hoje?
 
-- A. O valor digitado pelo comprador no aplicativo dele.
-- B. O nome do banco escrito no comprovante.
-- C. O limite de crédito disponível para você.
-- D. A entrada registrada no extrato da sua conta.
-- E. A imagem do comprovante, mesmo sem entrada registrada.
+- A. Como limite de crédito sem juros.
+- B. Como desconto sobre os impostos já pagos.
+- C. Como despesa fixa do mês.
+- D. Como valor a receber, separado do saldo disponível.
+- E. Como dinheiro já recebido e pronto para gastar.
 
 ## Questão 3
 
-No planejamento de um curso profissional. A equipe recebeu 800 reais. Dos 230 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?
 
-- A. R$ 115,00
-- B. R$ 685,00
-- C. R$ 915,00
-- D. R$ 570,00
-- E. R$ 800,00
+- A. R$ 230,00
+- B. R$ 570,00
+- C. R$ 800,00
+- D. R$ 685,00
+- E. R$ 115,00
 
 ## Questão 4
 
-No planejamento de um curso profissional. Um fornecedor pede 160 reais à vista. Outro cobra 6 parcelas de 28 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?
 
-- A. R$ 28,00
-- B. R$ 162,00
-- C. R$ 166,00
-- D. R$ 160,00
-- E. R$ 168,00
+- A. 6%
+- B. 10%
+- C. 28%
+- D. 8%
+- E. 5%
 
 ## Questão 5
 
-No planejamento de um curso profissional. Uma cesta que custava 160 reais passou a custar 200 reais. Qual foi o aumento percentual dessa cesta?
+Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?
 
-- A. 24%
-- B. 12,5%
-- C. 25%
-- D. 30%
-- E. 50%
+- A. 16%
+- B. 25%
+- C. 20%
+- D. 10%
+- E. 40%
 
 ## Questão 6
 
-No planejamento de um curso profissional. Uma simulação aplica juros simples de 25% por período a 800 reais durante 6 períodos. Qual é só o total de juros?
+Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?
 
-- A. R$ 200,00
-- B. R$ 2.000,00
-- C. R$ 1.000,00
-- D. R$ 0,00
-- E. R$ 1.200,00
+- A. R$ 96,00
+- B. R$ 880,00
+- C. R$ 960,00
+- D. R$ 816,00
+- E. R$ 896,00
 
 ## Questão 7
 
-No planejamento de um curso profissional. Num modelo sem taxas ou aportes, 800 reais rendem 25% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?
 
-- A. R$ 1.250,00
-- B. R$ 800,00
-- C. R$ 1.000,00
-- D. R$ 1.200,00
-- E. R$ 1.450,00
+- A. R$ 124,00
+- B. R$ 120,00
+- C. R$ 80,00
+- D. R$ 40,00
+- E. R$ 924,00
 
 ## Questão 8
 
@@ -94,7 +94,7 @@ Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 
 
 ## Questão 10
 
-No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em um período. A taxa de desconto é de 25% por período. Qual é seu valor presente?
+No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?
 
 - A. R$ 800,00
 - B. R$ 200,00
@@ -104,17 +104,17 @@ No planejamento de um curso profissional. Uma obrigação de 1000 reais vence em
 
 ## Questão 11
 
-No planejamento de um curso profissional. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?
+Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal. Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?
 
-- A. Só o maior percentual destacado.
-- B. O último valor do CDI como se fosse o valor garantido para o próximo ano.
-- C. O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
-- D. A taxa com o custo somado ao rendimento.
-- E. Somente a duração em meses.
+- A. No maior saldo aplicado.
+- B. Só no saldo de prazo maior que um ano.
+- C. No menor saldo aplicado.
+- D. Só no saldo que superar o CDI.
+- E. Nos dois na mesma proporção.
 
 ## Questão 12
 
-No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?
+Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?
 
 - A. Se o anúncio menciona “reserva” em alguma parte.
 - B. Se o nome da segunda aplicação parece mais seguro.
@@ -124,80 +124,80 @@ No planejamento de um curso profissional. Uma pessoa precisa ter dinheiro dispon
 
 ## Questão 13
 
-No planejamento de um curso profissional. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?
+Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa. Qual cenário afeta as duas fontes ao mesmo tempo?
 
-- A. O risco desaparece porque os nomes são diferentes.
-- B. A dificuldade dessa empresa para honrar seus compromissos.
-- C. O único risco é perder o acesso ao celular.
-- D. Toda oscilação de preço passa a ser coberta pelo FGC.
-- E. O risco depende apenas da tela usada para comprar.
+- A. Uma troca de banco para receber o salário.
+- B. Uma crise na empresa que reduza empregos e o valor das ações.
+- C. A atualização do aplicativo da corretora.
+- D. Uma mudança na data de emissão do extrato.
+- E. O desdobramento das ações sem mudança de valor total.
 
 ## Questão 14
 
-No planejamento de um curso profissional. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?
+Um CDB do mesmo emissor foi comprado por duas corretoras. Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?
 
-- A. Os limites e critérios aplicáveis ao conjunto do conglomerado.
-- B. O limite de cada oferta como se os bancos fossem sempre independentes.
-- C. Se há ações do grupo na bolsa.
-- D. A quantidade de aplicativos que oferecem os CDBs.
-- E. Só o percentual do CDI.
+- A. Os créditos do mesmo emissor continuam somados para esse limite.
+- B. A segunda corretora cria um segundo limite para o emissor.
+- C. Toda a cobertura é perdida por haver duas compras.
+- D. O limite passa a ser definido pelo prazo dos títulos.
+- E. Apenas a compra de maior valor é considerada.
 
 ## Questão 15
 
-No planejamento de um curso profissional. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?
+Um título prefixado paga um único valor fixo daqui a três anos. Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?
 
-- A. O preço de venda naquele dia e os custos da operação.
-- B. A taxa da compra como se ainda fosse o preço de saída.
-- C. Só o valor prometido para o vencimento.
-- D. A nota de crédito como se fixasse qualquer preço de venda.
-- E. Só o dinheiro originalmente aplicado.
+- A. Cai para oferecer ao novo comprador uma taxa maior.
+- B. Fica igual ao valor a receber no vencimento.
+- C. Sobe na mesma proporção da taxa.
+- D. Passa a acompanhar diariamente a inflação.
+- E. Dobra porque o prazo é superior a um ano.
 
 ## Questão 16
 
-No planejamento de um curso profissional. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?
+Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero. O que o fluxo por data revela?
 
-- A. A palavra “educação” no nome do produto.
-- B. A soma de todas as entradas, sem considerar as datas.
-- C. O total das mensalidades dividido pelo número de investimentos.
-- D. As datas das despesas e das entradas previstas, mês a mês.
-- E. A idade dos participantes, mesmo se não mudar o fluxo.
+- A. Um crédito já disponível no dia 5.
+- B. Um saldo positivo em todos os dias do mês.
+- C. Uma perda anual inevitável.
+- D. Uma falta de caixa antes da entrada do dia 20.
+- E. Uma redução automática do aluguel.
 
 ## Questão 17
 
-No planejamento de um curso profissional. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?
+Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento. Quanto desse ganho ficou com a pessoa?
 
-- A. O valor maior que aparece no anúncio.
-- B. O valor do imposto somado ao retorno bruto.
-- C. O rendimento antes de qualquer desconto.
-- D. A quantidade de cobranças, sem olhar os valores.
-- E. O valor recebido após descontar as taxas e os impostos aplicáveis.
+- A. R$ 360,00
+- B. R$ 300,00
+- C. R$ 60,00
+- D. R$ 280,00
+- E. R$ 240,00
 
 ## Questão 18
 
-No planejamento de um curso profissional. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000. Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?
 
-- A. A venda muda quem emitiu o título.
-- B. Uma venda antecipada garante o valor previsto para o vencimento.
-- C. Toda queda de preço prova que o emissor deixou de pagar.
-- D. O prazo contratado deixa de existir para todos.
-- E. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+- A. Um ganho de R$ 940.
+- B. Uma perda de R$ 940.
+- C. Resultado zero por ser renda fixa.
+- D. Um ganho de R$ 60.
+- E. Uma perda de R$ 60.
 
 ## Questão 19
 
-No planejamento de um curso profissional. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?
+Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual. Sem outros movimentos, quanto a carteira perde em percentual?
 
-- A. A carteira necessariamente subiu o mesmo percentual.
-- B. Toda ação brasileira subiu naquele período.
-- C. O índice pagará a diferença se alguma ação cair.
-- D. Precisa conferir as ações da carteira, pois o índice mede outra composição.
-- E. As ações passaram a ter retorno fixo.
+- A. 10%
+- B. 20%
+- C. 50%
+- D. 5%
+- E. 0%
 
 ## Questão 20
 
-No planejamento de um curso profissional. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?
+Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado total por ação?
 
-- A. Só o preço da ação no dia da compra.
-- B. O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
-- C. Só a distribuição, pois ela compensa qualquer queda.
-- D. Só a venda, pois a distribuição não faz parte do investimento.
-- E. A alta de um índice que não contém a ação.
+- A. Perda de R$ 5.
+- B. Ganho de R$ 1.
+- C. Perda de R$ 2.
+- D. Ganho de R$ 3.
+- E. Resultado zero.

@@ -2,19 +2,19 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
+Questão 1. Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?
 
 Alternativa A. Pegar o que precisa sem combinar o pagamento.
 
 Alternativa B. Obrigar a outra banca a aceitar o objeto.
 
-Alternativa C. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+Alternativa C. Vender o brinquedo à colega e usar o dinheiro na banca de livros.
 
 Alternativa D. Criar dinheiro ao trocar de banca.
 
 Alternativa E. Fazer todas as bancas cobrarem o mesmo valor.
 
-Questão 2. Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
+Questão 2. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
 
 Alternativa A. Só a mensagem enviada pelo vendedor.
 
@@ -62,7 +62,7 @@ Alternativa D. R$ 20,00
 
 Alternativa E. R$ 17,00
 
-Questão 6. Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
+Questão 6. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
 Alternativa A. Abrir o link para ver se aparece um logotipo.
 
@@ -98,7 +98,7 @@ Alternativa D. R$ 0,00
 
 Alternativa E. R$ 1,00
 
-Questão 9. Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+Questão 9. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
 
 Alternativa A. O governo federal, por meio do Tesouro Nacional.
 
@@ -110,7 +110,7 @@ Alternativa D. A loja onde a pessoa faz compras.
 
 Alternativa E. O índice de preços.
 
-Questão 10. Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Questão 10. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
 
 Alternativa A. A loja na qual se usará o dinheiro.
 
@@ -122,7 +122,7 @@ Alternativa D. O índice de inflação.
 
 Alternativa E. O Tesouro Nacional.
 
-Questão 11. Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Questão 11. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
 
 Alternativa A. Qual número aparece primeiro no cartão.
 
@@ -134,7 +134,7 @@ Alternativa D. Qual é a banca mais visitada.
 
 Alternativa E. A cor do cartão.
 
-Questão 12. Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Questão 12. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
 
 Alternativa A. Qual é o tamanho da letra do anúncio?
 
@@ -146,7 +146,7 @@ Alternativa D. Será que toda aplicação paga a mesma coisa?
 
 Alternativa E. A taxa maior faz o dinheiro aparecer antes?
 
-Questão 13. Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Questão 13. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
 
 Alternativa A. Olhar a ordem em que os produtos aparecem.
 
@@ -158,7 +158,7 @@ Alternativa D. Ler o tipo de produto e as condições de cobertura.
 
 Alternativa E. Contar quantos botões há na página.
 
-Questão 14. Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+Questão 14. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
 
 Alternativa A. Um preço garantido para revenda.
 
@@ -170,7 +170,7 @@ Alternativa D. Um saldo em dinheiro igual ao lucro da empresa.
 
 Alternativa E. Um empréstimo ao governo federal.
 
-Questão 15. Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+Questão 15. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
 
 Alternativa A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
 

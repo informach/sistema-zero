@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.educacao-financeira",
   "key": "educacao-financeira-visionario-avaliacao",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "library": {
     "slug": "educacao-financeira-visionario-avaliacao",
     "title": "Educação financeira • visionario • revisão final",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.educacao-financeira",
       "key": "educacao-financeira-visionario-avaliacao",
-      "contentVersion": 3,
+      "contentVersion": 4,
       "content": {
         "title": "Simulado de educação financeira",
         "description": "Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.",
@@ -299,30 +299,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "A fatura fecha em R$ 800. Pagar apenas o mínimo deixa parte do saldo financiada. O que comparar antes de escolher como quitar o restante?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Como se fosse renda nova."
+                          "label": "Só o tamanho da primeira parcela."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "A data em que o cartão foi emitido."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "O custo efetivo total e as datas das parcelas de cada proposta."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "Só o limite que volta a ficar disponível."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "Somente os pontos oferecidos pelo cartão."
                         },
                         {
                           "id": "blank",
@@ -332,13 +332,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-2": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-3": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-4": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-5": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -348,10 +348,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -362,30 +362,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Um investimento rendeu 10% líquidos enquanto a cesta de referência encareceu 10% no mesmo intervalo. O que ocorreu com o poder de compra em relação à cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "Ficou igual, pois o saldo e os preços cresceram na mesma proporção."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Caiu pela metade."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "Aumentou 20%."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "Diminuiu 10%."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "Aumentou 10%."
                         },
                         {
                           "id": "blank",
@@ -395,13 +395,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-2": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-3": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-4": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-5": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -411,10 +411,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -474,10 +474,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -537,10 +537,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -600,10 +600,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -663,10 +663,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -726,10 +726,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -789,10 +789,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -852,10 +852,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -866,7 +866,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?",
+                    "prompt": "Na preparação de um festival. Uma aplicação rende 20% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 720 reais no fim desse período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -915,10 +915,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -929,7 +929,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
+                    "prompt": "Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -978,10 +978,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -992,30 +992,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Uma instituição recebe pedidos até as 14 horas para crédito no mesmo dia útil. Depois disso, credita no próximo dia útil. Um pedido feito às 16 horas de sexta chega quando, sem feriados?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Apenas na terça-feira."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "Na segunda-feira seguinte."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "No domingo à noite."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "No sábado de manhã."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Na sexta, às 16 horas."
                         },
                         {
                           "id": "blank",
@@ -1025,13 +1025,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-2": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-3": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-4": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-5": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1041,10 +1041,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -1055,30 +1055,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa quer captar recursos sem admitir novos sócios. Entre emitir ações e emitir debêntures simples sem conversão, que escolha atende a essa condição?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem comprou o papel."
+                          "label": "Emitir ações em número menor que o de funcionários."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A corretora em qualquer situação."
+                          "label": "Emitir ações e prometer recomprá-las algum dia."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Banco Central."
+                          "label": "Emitir ações e suspender os dividendos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O administrador do índice de ações."
+                          "label": "Emitir ações sem divulgar o preço aos novos investidores."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A empresa emissora da debênture."
+                          "label": "Emitir debêntures, assumindo uma obrigação de pagamento."
                         },
                         {
                           "id": "blank",
@@ -1088,13 +1088,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-2": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-3": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-4": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-5": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1104,10 +1104,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -1118,7 +1118,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
+                    "prompt": "Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1167,10 +1167,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -1181,7 +1181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
+                    "prompt": "Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1230,10 +1230,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -1244,7 +1244,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
+                    "prompt": "Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1293,10 +1293,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -1307,30 +1307,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
+                    "prompt": "Um CDB e um fundo anunciam a mesma rentabilidade bruta para um período. O que pode fazer o valor líquido resgatado ser diferente?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A quantidade de cobranças, sem olhar os valores."
+                          "label": "O nome dado à meta pelo investidor."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor do imposto somado ao retorno bruto."
+                          "label": "O número de dígitos da conta."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O valor maior que aparece no anúncio."
+                          "label": "O modelo do celular usado no resgate."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento antes de qualquer desconto."
+                          "label": "A ordem em que aparecem na pesquisa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                          "label": "A incidência de tributos e os custos de cada produto."
                         },
                         {
                           "id": "blank",
@@ -1340,13 +1340,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                      "explanation": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-1": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-2": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-3": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-4": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-5": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1356,10 +1356,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -1370,7 +1370,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
+                    "prompt": "Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1419,10 +1419,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -1433,7 +1433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
+                    "prompt": "Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1482,10 +1482,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -1496,7 +1496,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
+                    "prompt": "Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1545,10 +1545,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q20"
                 }
               }
             ]
@@ -1583,30 +1583,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
+                    "prompt": "A fatura fecha em R$ 800. Pagar apenas o mínimo deixa parte do saldo financiada. O que comparar antes de escolher como quitar o restante?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Como se fosse renda nova."
+                          "label": "Só o tamanho da primeira parcela."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "No orçamento da loja, sem registrar o do comprador."
+                          "label": "A data em que o cartão foi emitido."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Como compromisso com a data e o valor da fatura."
+                          "label": "O custo efetivo total e as datas das parcelas de cada proposta."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Só depois de pagar juros."
+                          "label": "Só o limite que volta a ficar disponível."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Só quando o limite do cartão acabar."
+                          "label": "Somente os pontos oferecidos pelo cartão."
                         },
                         {
                           "id": "blank",
@@ -1616,13 +1616,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                      "explanation": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-2": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-3": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-4": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
-                        "opcao-5": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+                        "opcao-1": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-2": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-3": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-4": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
+                        "opcao-5": "Juros, tributos e outros encargos podem mudar o custo. As datas também precisam caber no orçamento.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1632,10 +1632,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-1:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-1:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q01"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q01"
                 }
               },
               {
@@ -1646,30 +1646,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
+                    "prompt": "Um investimento rendeu 10% líquidos enquanto a cesta de referência encareceu 10% no mesmo intervalo. O que ocorreu com o poder de compra em relação à cesta?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar o rendimento líquido e a inflação do mesmo período."
+                          "label": "Ficou igual, pois o saldo e os preços cresceram na mesma proporção."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Comparar somente os nomes dos produtos."
+                          "label": "Caiu pela metade."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar apenas o rendimento anunciado antes dos custos."
+                          "label": "Aumentou 20%."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar a inflação ao saldo final como se fosse depósito."
+                          "label": "Diminuiu 10%."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Comparar qualquer taxa anual com a inflação de um dia."
+                          "label": "Aumentou 10%."
                         },
                         {
                           "id": "blank",
@@ -1679,13 +1679,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                      "explanation": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-2": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-3": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-4": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
-                        "opcao-5": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+                        "opcao-1": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-2": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-3": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-4": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
+                        "opcao-5": "Dividir o fator do saldo, 1,10, pelo dos preços, 1,10, dá 1. O mesmo dinheiro atualizado compra a mesma quantidade.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1695,10 +1695,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-2:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-2:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q02"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q02"
                 }
               },
               {
@@ -1758,10 +1758,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-3:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-3:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q03"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q03"
                 }
               },
               {
@@ -1821,10 +1821,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-4:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-4:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q04"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q04"
                 }
               },
               {
@@ -1884,10 +1884,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-5:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-5:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q05"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q05"
                 }
               },
               {
@@ -1947,10 +1947,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-6:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-6:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q06"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q06"
                 }
               },
               {
@@ -2010,10 +2010,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-7:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-7:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q07"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q07"
                 }
               },
               {
@@ -2073,10 +2073,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-8:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-8:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q08"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q08"
                 }
               },
               {
@@ -2136,10 +2136,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-9:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-9:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q09"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q09"
                 }
               },
               {
@@ -2150,7 +2150,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma obrigação de 720 reais vence em um período. A taxa de desconto é de 20% por período. Qual é seu valor presente?",
+                    "prompt": "Na preparação de um festival. Uma aplicação rende 20% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 720 reais no fim desse período?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2199,10 +2199,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-10:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-10:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q10"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q10"
                 }
               },
               {
@@ -2213,7 +2213,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
+                    "prompt": "Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2262,10 +2262,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-11:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-11:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q11"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q11"
                 }
               },
               {
@@ -2276,30 +2276,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
+                    "prompt": "Uma instituição recebe pedidos até as 14 horas para crédito no mesmo dia útil. Depois disso, credita no próximo dia útil. Um pedido feito às 16 horas de sexta chega quando, sem feriados?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A existência de inflação elimina a diferença de prazo."
+                          "label": "Apenas na terça-feira."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O dinheiro precisa estar disponível antes do vencimento da despesa."
+                          "label": "Na segunda-feira seguinte."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O nome do emissor substitui a data de acesso."
+                          "label": "No domingo à noite."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O vencimento da despesa muda quando se compra o título."
+                          "label": "No sábado de manhã."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A taxa mais alta antecipa a data de venda."
+                          "label": "Na sexta, às 16 horas."
                         },
                         {
                           "id": "blank",
@@ -2309,13 +2309,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                      "explanation": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-2": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-3": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-4": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
-                        "opcao-5": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+                        "opcao-1": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-2": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-3": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-4": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
+                        "opcao-5": "O pedido foi feito após o horário de corte. O dia útil seguinte é segunda-feira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2325,10 +2325,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-12:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-12:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q12"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q12"
                 }
               },
               {
@@ -2339,30 +2339,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+                    "prompt": "Uma empresa quer captar recursos sem admitir novos sócios. Entre emitir ações e emitir debêntures simples sem conversão, que escolha atende a essa condição?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Quem comprou o papel."
+                          "label": "Emitir ações em número menor que o de funcionários."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A corretora em qualquer situação."
+                          "label": "Emitir ações e prometer recomprá-las algum dia."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O Banco Central."
+                          "label": "Emitir ações e suspender os dividendos."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O administrador do índice de ações."
+                          "label": "Emitir ações sem divulgar o preço aos novos investidores."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "A empresa emissora da debênture."
+                          "label": "Emitir debêntures, assumindo uma obrigação de pagamento."
                         },
                         {
                           "id": "blank",
@@ -2372,13 +2372,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                      "explanation": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-2": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-3": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-4": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
-                        "opcao-5": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+                        "opcao-1": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-2": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-3": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-4": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
+                        "opcao-5": "Debêntures simples são títulos de dívida. Já a emissão de ações para novos investidores amplia o quadro de acionistas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2388,10 +2388,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-13:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-13:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q13"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q13"
                 }
               },
               {
@@ -2402,7 +2402,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
+                    "prompt": "Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2451,10 +2451,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-14:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-14:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q14"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q14"
                 }
               },
               {
@@ -2465,7 +2465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
+                    "prompt": "Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2514,10 +2514,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-15:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-15:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q15"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q15"
                 }
               },
               {
@@ -2528,7 +2528,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
+                    "prompt": "Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2577,10 +2577,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-16:peso-4",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-16:peso-4",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q16"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q16"
                 }
               },
               {
@@ -2591,30 +2591,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Duas aplicações rendem o mesmo valor bruto. Uma tem taxa explícita e a outra tem retenção de imposto. Qual comparação informa quanto se poderá gastar?",
+                    "prompt": "Um CDB e um fundo anunciam a mesma rentabilidade bruta para um período. O que pode fazer o valor líquido resgatado ser diferente?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A quantidade de cobranças, sem olhar os valores."
+                          "label": "O nome dado à meta pelo investidor."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor do imposto somado ao retorno bruto."
+                          "label": "O número de dígitos da conta."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O valor maior que aparece no anúncio."
+                          "label": "O modelo do celular usado no resgate."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O rendimento antes de qualquer desconto."
+                          "label": "A ordem em que aparecem na pesquisa."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor recebido após descontar as taxas e os impostos aplicáveis."
+                          "label": "A incidência de tributos e os custos de cada produto."
                         },
                         {
                           "id": "blank",
@@ -2624,13 +2624,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                      "explanation": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-2": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-3": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-4": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
-                        "opcao-5": "O dinheiro disponível é o líquido. Calcule quanto será efetivamente recebido de cada aplicação.",
+                        "opcao-1": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-2": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-3": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-4": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
+                        "opcao-5": "Compare o que sobra após taxas e impostos para o mesmo valor, prazo e condição de saída.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2640,10 +2640,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-17:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-17:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q17"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q17"
                 }
               },
               {
@@ -2654,7 +2654,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
+                    "prompt": "Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2703,10 +2703,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-18:peso-5",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-18:peso-5",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q18"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q18"
                 }
               },
               {
@@ -2717,7 +2717,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
+                    "prompt": "Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2766,10 +2766,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-19:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-19:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q19"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q19"
                 }
               },
               {
@@ -2780,7 +2780,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na preparação de um festival. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
+                    "prompt": "Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2829,10 +2829,10 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v2-20:peso-3",
+                  "problemFamilyKey": "simulado-visionario:educacao-financeira:avaliacao-reservada-visionario-v3-20:peso-3",
                   "purpose": "assessment",
                   "domain": "olitef",
-                  "sourceItemId": "olitef-visionario-simulado-autoral-v2-q20"
+                  "sourceItemId": "olitef-visionario-simulado-autoral-v3-q20"
                 }
               }
             ]

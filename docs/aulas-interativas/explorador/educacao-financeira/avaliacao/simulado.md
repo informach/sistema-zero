@@ -4,17 +4,17 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Na feira de brincadeira. Na feira de trocas, ninguém quer o objeto que você trouxe. Como usar dinheiro pode ajudar?
+Você quer um livro. A banca de livros não aceita seu brinquedo na troca, mas uma colega quer comprar o brinquedo. Como usar dinheiro pode ajudar?
 
 - A. Pegar o que precisa sem combinar o pagamento.
 - B. Obrigar a outra banca a aceitar o objeto.
-- C. Vender o objeto a quem quer comprá-lo e usar o dinheiro em outra banca.
+- C. Vender o brinquedo à colega e usar o dinheiro na banca de livros.
 - D. Criar dinheiro ao trocar de banca.
 - E. Fazer todas as bancas cobrarem o mesmo valor.
 
 ## Questão 2
 
-Na feira de brincadeira. A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
+A pessoa já fez um Pix e quer conferir se o pagamento saiu da conta. O que deve olhar?
 
 - A. Só a mensagem enviada pelo vendedor.
 - B. O valor na etiqueta do produto.
@@ -54,7 +54,7 @@ Um jogo custa 17 reais. No caixa, o preço baixa 3 reais. Quanto se paga?
 
 ## Questão 6
 
-Na feira de brincadeira. Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
+Uma mensagem pede seu código de acesso para liberar um prêmio. O que fazer primeiro?
 
 - A. Abrir o link para ver se aparece um logotipo.
 - B. Responder com o código, mas sem o nome.
@@ -84,7 +84,7 @@ Dedé tem 23 reais. Quer separar 8 para um compromisso e gastar 14 em materiais.
 
 ## Questão 9
 
-Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
+Uma ficha da aula diz que a pessoa emprestou ao governo federal ao comprar um título público. Quem deve pagar o combinado?
 
 - A. O governo federal, por meio do Tesouro Nacional.
 - B. Quem comprou o título.
@@ -94,7 +94,7 @@ Na feira de brincadeira. Uma ficha da aula diz que a pessoa emprestou ao governo
 
 ## Questão 10
 
-Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
+Um cartão diz: “CDB emitido pelo Banco A”. Quem tomou o dinheiro emprestado?
 
 - A. A loja na qual se usará o dinheiro.
 - B. O Banco A.
@@ -104,7 +104,7 @@ Na feira de brincadeira. Um cartão diz: “CDB emitido pelo Banco A”. Quem to
 
 ## Questão 11
 
-Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
+Um cartão do jogo diz quanto entra a cada rodada. Qual informação você ainda precisa para usar as fichas na data da feira?
 
 - A. Qual número aparece primeiro no cartão.
 - B. O nome de quem desenhou o tabuleiro.
@@ -114,7 +114,7 @@ Na feira de brincadeira. Um cartão do jogo diz quanto entra a cada rodada. Qual
 
 ## Questão 12
 
-Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
+Uma aplicação informa a regra de pagamento. Que pergunta ainda vale fazer?
 
 - A. Qual é o tamanho da letra do anúncio?
 - B. Quem se compromete a pagar e o que pode acontecer se não pagar?
@@ -124,7 +124,7 @@ Na feira de brincadeira. Uma aplicação informa a regra de pagamento. Que pergu
 
 ## Questão 13
 
-Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
+Dois produtos aparecem na mesma tela, com proteções diferentes. O que ajuda a descobrir a proteção de cada um?
 
 - A. Olhar a ordem em que os produtos aparecem.
 - B. Escolher pelo desenho da tela.
@@ -134,7 +134,7 @@ Na feira de brincadeira. Dois produtos aparecem na mesma tela, com proteções d
 
 ## Questão 14
 
-Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
+Uma pessoa compra uma ação de uma empresa. O que ela passa a ter?
 
 - A. Um preço garantido para revenda.
 - B. Uma pequena participação na empresa.
@@ -144,7 +144,7 @@ Na feira de brincadeira. Uma pessoa compra uma ação de uma empresa. O que ela 
 
 ## Questão 15
 
-Na feira de brincadeira. Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
+Num cartão aparece B3. Em outro aparece Ibovespa. Qual é a diferença?
 
 - A. A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
 - B. Os dois são taxas de juros de uma mesma conta.
