@@ -1,4 +1,4 @@
-name: Staging • PR 613 • Computação do Construtor
+name: Computação do Construtor • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,111 +10,235 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '82d1162bc4c0c747ed830265a77b6ea3f682f2f0'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '11e45c0d10dec604d95532ec39cf6864e1e952cc'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    env:
-      SOURCE: d8ae5c3e6c2c59047fb6268c026561ca8f72d0ea
-      RAILWAY_API: https://backboard.railway.com/graphql/v2
-      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
-      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
-      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
-      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
-      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
-      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
-      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
-      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
-      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
-      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
-      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: staging
-          fetch-depth: 30
+          ref: d8ae5c3e6c2c59047fb6268c026561ca8f72d0ea
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
-            .github/workflows
             .railway
-            scripts
-            docs/aulas-interativas
-            packages
-            patches
-      - name: Conferir origem e escopo, sem alterações de infraestrutura
-        run: |
-          test "$(git branch --show-current)" = staging
-          test "$(git rev-parse HEAD)" = "$SOURCE"
-          test "$(git rev-parse HEAD^1)" = 3855ae575fb42f9c0b3af4705a1ee4d036a703bb
-          test "$(git rev-parse HEAD^2)" = 25eb3b31b66c1736d672c24f650a88afdc24e006
-          git diff --exit-code HEAD^1 HEAD -- packages/auth packages/members .railway .github scripts
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - run: bun install --frozen-lockfile
-      - name: Verificar o PR e as experiências
-        run: |
-          git diff -z --name-only HEAD^1 HEAD | xargs -0 node_modules/.bin/biome ci --diagnostic-level=error --no-errors-on-unmatched
-          bun test --timeout 130000 ./packages/community-kids/tests/copy*.test.ts ./packages/core/tests/aulas-construtor-computacao.test.ts ./packages/member-shell/tests/aulas-ct-computacao.test.ts ./packages/core/tests/aulas-explorador-computacao.test.ts ./packages/member-shell/tests/aulas-exp-computacao.test.ts ./packages/core/tests/aulas-faisca-computacao.test.ts ./packages/core/tests/aulas-faisca-financas.test.ts ./packages/core/tests/learning-faisca-game.test.ts ./packages/member-shell/tests/aulas-computacao.test.ts
-      - name: Provar CORS do R2 público
-        working-directory: packages/admin
-        env:
-          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
-        run: bun run r2:cors:public:check
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/construtor/computacao/nativo
+            docs/aulas-interativas/matematica-olimpica/producao
       - uses: ./.github/actions/setup-railway
-      - name: Verificar staging e atualizar a onda canônica e os dois leitores
+      - name: Curso de Computação do Construtor
         env:
-          GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
-          set -euo pipefail
-          conferir_staging() {
-            test "$(git branch --show-current)" = staging
-            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
-            node --input-type=module <<'NODE'
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){output=String(e.stdout??'')}
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
           import {readFileSync} from 'node:fs'
-          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
-          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
-          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
-          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
-          console.log('Autodeploy conferido',check.checked)
+          import {gzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const math=dir+'matematica-olimpica/producao/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
+          async function lessons(p,call){
+           const aplicar=false
+           const slug='computacao-construtor'
+           const title='Computação • Construtor: Estação da Mata'
+           const subtitle='Explore a reserva, programe a rega e prepare um boletim para a turma.'
+           const description='Em quatorze aulas, a equipe planeja uma expedição, testa regras de programação, representa imagens e investiga informações antes de compartilhar o trabalho.'
+           const modulos=[{title:'Planejar e programar',summary:'Crie o mapa da reserva e teste programas para o viveiro e a rega.'},{title:'Representar, registrar e criar',summary:'Transmita desenhos, estude o caminho do som e crie o convite ilustrado.'},{title:'Investigar e compartilhar',summary:'Confira as fontes, proteja os dados e prepare o boletim da reserva.'}]
+           const limites=[0,5,9,14]
+           const docs=p.payload
+           const codigos=["EF04CO01", "EF04CO02", "EF04CO03", "EF04CO04", "EF04CO05", "EF04CO06", "EF04CO07", "EF04CO08", "EF05CO01", "EF05CO011", "EF05CO02", "EF05CO03", "EF05CO04", "EF05CO05", "EF05CO06", "EF05CO07", "EF05CO08", "EF05CO09", "EF05CO10"]
+           const report={sha:process.env.RAILWAY_GIT_COMMIT_SHA,aplicar,resumo:[]}
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           let etapa='escopo'
+           const assert=(x,code)=>{if(!x)throw Error('pc-'+code)}
+           try{
+           assert(report.sha==='d8ae5c3e6c2c59047fb6268c026561ca8f72d0ea','versao')
+           const tracks=(await call('/band-tracks')).tracks.filter(t=>!t.archived&&t.areaSlug==='computacao'&&t.ageBand==='construtor'&&t.audience==='kids')
+           assert(tracks.length===1,'trilha')
+           const rota='/band-tracks/'+tracks[0].id
+           const track=await call(rota)
+           const refs=d=>d.items.map(({kind,id,challenge,unitId})=>({kind,id,challenge,unit:unitId??null}))
+           const libs=refs(track).filter(x=>x.kind==='library')
+           assert(track.status==='published'&&track.name==='Computação · Construtor'&&libs.length>=2&&libs.length<=4&&libs.length===new Set(libs.map(l=>l.id)).size,'ordem')
+           assert((await call('/age-bands')).areas.some(x=>x.slug==='computacao'&&!x.archived),'area')
+           assert(docs.length===14&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+'-aula-'+(i+1)&&d.blocks.length===3&&d.sections.length===3&&d.blocks[2].content.required&&d.blocks[2].content.activity.momentos.length===2&&d.blocks[2].content.activity.momentos.every(m=>m.interaction.config.mechanic==='aula_ct_computacao')),'manifestos')
+           const modelo=(await call('/courses?q=educacao-financeira-faisca&limit=100&offset=0')).items.find(x=>x.slug==='educacao-financeira-faisca')
+           const ref=await call('/courses/'+modelo.id)
+           const midias=(await call('/lessons/'+ref.modules[0].lessons[0].id+'/draft/published')).document.blocks.filter(b=>b.content.kind==='video')
+           assert(midias.length===2&&midias.every(v=>v.content.durationSeconds===2&&same(v.content,midias[0].content)&&new URL(v.content.src).hostname==='player.vimeo.com'),'video')
+           const midia=new URL(midias[0].content.src).pathname.split('/').at(-1)
+           assert(/^\d+$/.test(midia),'vimeo')
+           const existente=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+           assert(existente.length<=1,'colisao')
+           let course=existente[0]
+           const itens=id=>[{kind:'course',id,challenge:false,unit:null},...libs]
+           assert(same(refs(track),libs)||(course&&same(refs(track),itens(course.id))),'referencias')
+           report.antes=[course?.status??'novo',libs.length,docs.length,midias.length]
+           if(!aplicar&&!course)return report
+           etapa='criar curso'
+           if(!course)course=await call('/courses','POST',{slug,title,subtitle,description,status:'draft',audience:'kids',learner:'child',modality:'recorded',sequentialLock:false,videoBeforeActivity:false})
+           const pathCurso='/courses/'+course.id
+           const get=()=>call(pathCurso)
+           let tree=await get()
+           const valido=t=>t.slug===slug&&t.title===title&&t.subtitle===subtitle&&t.description===description&&t.audience==='kids'&&t.learner==='child'&&t.modality==='recorded'&&!t.sequentialLock&&!t.videoBeforeActivity&&['draft','published'].includes(t.status)&&t.modules.length<=3&&t.modules.every((m,j)=>m.title===modulos[j].title&&m.lessons.length<=limites[j+1]-limites[j]&&m.lessons.every((l,i)=>l.slug===docs[limites[j]+i]?.lessonSlug&&l.title===docs[limites[j]+i]?.title))
+           assert(valido(tree),'curso')
+           const criar=aplicar&&tree.status==='draft'
+           if(criar){
+           etapa='modulo'
+           for(const m of modulos.slice(tree.modules.length))await call(pathCurso+'/modules','POST',m)
+           etapa='faixa'
+           await call(pathCurso+'/band-markings','PUT',{ageBand:'construtor',allAges:false,primaryArea:'computacao',supportCourseId:null,bnccCodes:codigos,socioSkills:[]})
+           tree=await get()
+           }
+           assert(valido(tree)&&tree.modules.length===3,'modulo')
+           for(const [i,doc] of docs.entries()){
+           etapa='criar aula '+(i+1)
+           const row={aula:i+1}
+           report.resumo.push(row)
+           const j=i<5?0:i<9?1:2
+           const mod=tree.modules[j]
+           let l=mod.lessons[i-limites[j]]
+           if(!l&&criar)l=await call('/modules/'+mod.id+'/lessons','POST',{slug:doc.lessonSlug,title:doc.title,isPublished:false})
+           assert(l&&l.slug===doc.lessonSlug,'aula')
+           const path='/lessons/'+l.id
+           const rota=path+'/draft'
+           const current=()=>call(rota)
+           const preview=document=>call(path+'/import-preview','POST',{document,mode:'preserve'})
+           let ed=await current()
+           const pratica=doc.blocks[2].content
+           const praticaOk=document=>document.blocks.length===3&&document.sections.length===3&&document.blocks.some(b=>same(b.content,pratica)&&document.sections.some(s=>s.intent==='application'&&s.completion?.blockIds.includes(b.id)))
+           const publicada=document=>praticaOk(document)&&document.blocks.filter(b=>b.content.kind==='video'&&same(b.content,midias[0].content)).length===2
+           const checkAutoria=d=>praticaOk(d)&&d.plannedVideos.length===2&&d.plannedVideos.every((v,i)=>v.videoId===null&&v.instructions===doc.blocks[i].plannedVideo)&&d.blocks.filter(b=>b.content.kind==='video'&&!b.content.src).length===2
+           async function importar(document,pre){
+             assert(criar&&pre.fingerprint===ed.revision&&!pre.removedExamples.length&&(!pre.removedSections.length||isEmptyInitialSection(l.id,ed,pre)),'previa')
+             ed=await call(path+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:ed.revision,operationId:crypto.randomUUID()})
+           }
+           etapa='manifesto'
+           const inicial=await preview(doc)
+           assert(ed.document.title===doc.title&&ed.document.slug===doc.lessonSlug&&!ed.canUndoRestore&&!ed.document.attachments.length,'rascunho')
+           if(!ed.document.blocks.length){
+           assert(!l.isPublished&&inicial.blocks.every(x=>x.action==='create'),'inicial')
+           await importar(doc,inicial)
+           }else assert(inicial.blocks.every(x=>x.action==='preserve')&&same(inicial.sections,ed.document.sections),'existente')
+           const autoria=await current()
+           assert(autoria.revision===ed.revision&&checkAutoria(autoria.document),'autoria')
+           if(l.isPublished){
+           assert(publicada((await call(rota+'/published')).document),'online')
+           row.ok=true;continue
+           }
+           assert(criar,'somente leitura')
+           const orig=autoria.document.blocks.filter(b=>b.content.kind==='video')
+           const qa=structuredClone(doc)
+           const chave=k=>k.startsWith('video-')?'qa-'+k:k
+           for(const b of qa.blocks.filter(b=>b.plannedVideo)){
+             b.key=chave(b.key)
+             b.plannedVideo='Homologação • '+b.plannedVideo
+           }
+           for(const s of qa.sections){
+             s.blockKeys=s.blockKeys.map(chave)
+             if(s.completion)s.completion.blockIds=s.completion.blockIds.map(chave)
+           }
+           etapa='midia de teste'
+           const tmp=await preview(qa)
+           const videos=tmp.blocks.filter(x=>x.action==='create').map(x=>({id:x.id,content:midias[0].content}))
+           const compat=(pre,from,to)=>pre.blocks.filter(x=>x.action==='create').length===2&&pre.blocks.filter(x=>x.action==='remove').length===2&&pre.blocks.every(x=>x.action==='preserve'||(x.action==='remove'&&from.some(b=>b.id===x.id))||(x.action==='create'&&to.some(b=>b.id===x.id)))
+           assert(compat(tmp,orig,videos),'planejamento')
+           await importar(qa,tmp)
+           try{
+           const teste=await current()
+           assert(teste.revision===ed.revision&&praticaOk(teste.document),'troca')
+           const plans=teste.document.plannedVideos
+           assert(plans.length===2&&plans.every(v=>!v.videoId&&videos.some(b=>v.blockId===b.id)),'identidade')
+           async function patch(change){
+           ed=await call(rota,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})
+           }
+           for(const b of videos)await patch({type:'block',block:b})
+           await patch({type:'planned-videos',plannedVideos:plans.map(v=>({...v,videoId:midia}))})
+           etapa='validacao'
+           const candidato=await current()
+           assert(candidato.revision===ed.revision&&publicada(candidato.document)&&same(tmp.sections,candidato.document.sections),'candidato')
+           const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[midia]})
+           const issues=await call(rota+'/validate','POST',cmd())
+           assert(!issues.length,'pendencias')
+           etapa='publicar aula'
+           ed=await call(rota+'/publish','POST',cmd())
+           assert(publicada((await call(rota+'/published')).document),'publicada')
+           row.ok=true
+           }finally{
+           const voltar=await preview(doc)
+           assert(compat(voltar,videos,orig)&&same(voltar.sections,autoria.document.sections),'retorno')
+           await importar(doc,voltar)
+           const final=await current()
+           assert(final.revision===ed.revision&&same(final.document,autoria.document),'releitura')
+           row.autoria=true
+           }
+           }
+           etapa='marcacoes curriculares'
+           const faixa=await call(pathCurso+'/band-markings')
+           report.bncc=faixa.bncc.map(x=>x.code).sort()
+           assert(faixa.ageBand==='construtor'&&faixa.primaryArea==='computacao'&&same(report.bncc,codigos),'bncc')
+           etapa='publicar curso'
+           tree=await get()
+           const completo=t=>valido(t)&&t.modules.length===3&&t.modules.every((m,j)=>m.lessons.length===limites[j+1]-limites[j]&&m.lessons.every(l=>l.isPublished))
+           assert(completo(tree),'publicacoes')
+           if(criar)await call(pathCurso,'PATCH',{slug,title,status:'published',audience:'kids',learner:'child',subtitle,description,coverImageUrl:tree.coverImageUrl,version:tree.version})
+           tree=await get()
+           assert(tree.status==='published'&&completo(tree),'curso-publicado')
+           etapa='trilha'
+           const items=itens(tree.id)
+           if(aplicar&&same(refs(track),libs))await call(rota,'PATCH',{version:track.version,items})
+           const fim=await call(rota)
+           assert(fim.status==='published'&&same(refs(fim),items),'ordem-final')
+           report.depois=[tree.status,tree.modules.map(m=>m.lessons.length),fim.status,fim.items.map(x=>x.kind),same(refs(fim).slice(1),libs)]
+           }catch(e){
+           report.falha=etapa
+           report.motivo=/^pc-[a-z -]+$/.test(e.message)?e.message:e.message.match(/: (\d{3}) /)?.[1]??'API'
+           }
+           return report
+          }
+          const docs=Array.from({length:14},(_,i)=>read(dir+'construtor/computacao/nativo/aula-'+(i+1)+'.manifesto.json'))
+          const recibo=request(source,async(p,payload)=>run({...p,payload}),docs)
+          console.log('CONFERENCIA '+JSON.stringify(recibo))
+          if(recibo.falha)throw Error('Conferir recibo')
           NODE
-          }
-          conferir_staging
-          node scripts/ci/kids-journey-rollout.mjs preflight "$SOURCE"
-          node scripts/ci/kids-journey-rollout.mjs deploy "$SOURCE"
-          conferir_staging
-          declare -A SVC_ID=(
-            [admin]=e00eca0b-5323-4424-9b58-fdb073cfce82
-            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
-          )
-          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
-
-          declare -A DEP=()
-          disparar() {
-            local s="$1"
-            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
-              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
-            RESP=$(gql "$BODY")
-            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
-            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
-            DEP[$s]="$ID"
-            echo "  $s → deployment $ID"
-          }
-
-          # Uma consulta readonly por round para toda a onda, com backoff da API.
-          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
-          esperar() {
-            local entries='[]' s
-            for s in "$@"; do
-              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
-                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
-            done
-            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
-          }
-
-          disparar community-kids
-          disparar admin
-          esperar community-kids admin
