@@ -1,0 +1,1261 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-realizador-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-simulado-final",
+    "title": "Computação · Realizador · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-realizador-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EM13CO02",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EM13CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EM13CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EM13CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EM13CO08",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EM13CO11",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EM13CO14",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EM13CO25",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EM13CO26",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO25",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma equipe precisa automatizar a organização de pedidos. Qual primeira especificação ajuda a conferir a solução antes de programar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Definir quais dados entram, as regras de organização e exemplos de saída"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escolher a linguagem antes de entender os pedidos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Importar todos os dados da empresa para testar"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Começar pela cor dos botões"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-3": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-4": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Um contrato com exemplos permite comparar o resultado com o esperado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO02",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma rotina compara cada um dos n registros com todos os demais. Outra percorre o arquivo duas vezes. Quando n dobra, como os trabalhos tendem a crescer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas fazem exatamente quatro vezes mais trabalho"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O trabalho não muda porque o arquivo tem o mesmo formato"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A primeira faz cerca de quatro vezes mais comparações e a segunda dobra o número de leituras"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A segunda cresce mais porque tem duas passagens"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-2": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-4": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO03",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma associação escolhe um sistema de inscrições. A ferramenta X é mais rápida e a Y permite retomar após a conexão cair. Qual comparação informa a escolha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Usar só a nota da loja de aplicativos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escolher a que tem mais opções de cores"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Medir tempo em uma máquina rápida e ignorar interrupções"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Testar as duas com pessoas e conexões representativas, medindo tempo e retomada"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-2": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-3": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O teste deve refletir tanto os objetivos quanto as condições reais de uso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO06",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cadastro de uma clínica falha quando todos os terminais acessam um único serviço. Que mudança reduz a dependência desse ponto único?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Duplicar o ícone do aplicativo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Preparar uma segunda instância e testar a continuidade com a primeira fora do ar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Aumentar a quantidade de terminais sem mudar o serviço"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a senha em todos os monitores"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-3": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-4": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Redundância só é útil quando a troca de serviço funciona na prática."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO07",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pedido de suporte por mensagem solicita um código de verificação temporário. Qual resposta protege a conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não enviar o código e verificar o pedido pelo canal oficial"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Enviar se o remetente conhecer seu nome"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar o código para confirmar se é real"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Repetir o código em outro grupo"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-3": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-4": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO08",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um modelo projeta a ocupação de uma sala supondo uma chegada constante. Em dias de evento as chegadas se concentram em poucos minutos. Como avaliar a previsão?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ignorar eventos porque o modelo já foi escrito"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Aumentar o número de casas decimais"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Usar só a saída mais otimista"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Simular também chegadas concentradas e comparar com dias reais de evento"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-2": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-3": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO11",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cadastro online oferece um curso e cita uma certificação oficial sem link. O que ajuda a verificar a promessa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Confiar porque a oferta acaba hoje"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pedir somente opiniões nos comentários do anúncio"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Consultar o órgão que emite a certificação e conferir a instituição e o curso"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar a quantidade de seguidores como comprovação"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-2": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-4": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A fonte que concede a certificação pode confirmar quem está autorizado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO14",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma reunião online, mensagens discriminatórias começam a circular. Qual resposta ajuda a proteger o grupo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Reenviar as mensagens para todos os canais"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Acionar a moderação, registrar o necessário e evitar repercutir as mensagens"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Revelar informações pessoais dos envolvidos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Incentivar uma sequência de ataques em resposta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-3": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-4": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO25",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um formulário para confirmar presença pede documento completo e histórico de saúde sem explicar a finalidade. Como aplicar o princípio da necessidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pedir somente os dados necessários para confirmar presença e informar o uso"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Guardar tudo para possíveis usos futuros"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar a lista completa de inscritos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar dados de outras atividades sem informar"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-3": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-4": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO26",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma equipe precisa automatizar a organização de pedidos. Qual primeira especificação ajuda a conferir a solução antes de programar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Definir quais dados entram, as regras de organização e exemplos de saída"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escolher a linguagem antes de entender os pedidos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Importar todos os dados da empresa para testar"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Começar pela cor dos botões"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-3": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-4": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Um contrato com exemplos permite comparar o resultado com o esperado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO02",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma rotina compara cada um dos n registros com todos os demais. Outra percorre o arquivo duas vezes. Quando n dobra, como os trabalhos tendem a crescer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas fazem exatamente quatro vezes mais trabalho"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O trabalho não muda porque o arquivo tem o mesmo formato"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A primeira faz cerca de quatro vezes mais comparações e a segunda dobra o número de leituras"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A segunda cresce mais porque tem duas passagens"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-2": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-4": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO03",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma associação escolhe um sistema de inscrições. A ferramenta X é mais rápida e a Y permite retomar após a conexão cair. Qual comparação informa a escolha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Usar só a nota da loja de aplicativos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escolher a que tem mais opções de cores"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Medir tempo em uma máquina rápida e ignorar interrupções"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Testar as duas com pessoas e conexões representativas, medindo tempo e retomada"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-2": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-3": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O teste deve refletir tanto os objetivos quanto as condições reais de uso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO06",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cadastro de uma clínica falha quando todos os terminais acessam um único serviço. Que mudança reduz a dependência desse ponto único?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Duplicar o ícone do aplicativo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Preparar uma segunda instância e testar a continuidade com a primeira fora do ar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Aumentar a quantidade de terminais sem mudar o serviço"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a senha em todos os monitores"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-3": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-4": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Redundância só é útil quando a troca de serviço funciona na prática."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO07",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pedido de suporte por mensagem solicita um código de verificação temporário. Qual resposta protege a conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não enviar o código e verificar o pedido pelo canal oficial"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Enviar se o remetente conhecer seu nome"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar o código para confirmar se é real"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Repetir o código em outro grupo"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-3": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-4": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO08",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um modelo projeta a ocupação de uma sala supondo uma chegada constante. Em dias de evento as chegadas se concentram em poucos minutos. Como avaliar a previsão?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ignorar eventos porque o modelo já foi escrito"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Aumentar o número de casas decimais"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Usar só a saída mais otimista"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Simular também chegadas concentradas e comparar com dias reais de evento"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-2": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-3": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO11",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cadastro online oferece um curso e cita uma certificação oficial sem link. O que ajuda a verificar a promessa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Confiar porque a oferta acaba hoje"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Pedir somente opiniões nos comentários do anúncio"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Consultar o órgão que emite a certificação e conferir a instituição e o curso"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar a quantidade de seguidores como comprovação"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-2": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-4": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A fonte que concede a certificação pode confirmar quem está autorizado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO14",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em uma reunião online, mensagens discriminatórias começam a circular. Qual resposta ajuda a proteger o grupo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Reenviar as mensagens para todos os canais"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Acionar a moderação, registrar o necessário e evitar repercutir as mensagens"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Revelar informações pessoais dos envolvidos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Incentivar uma sequência de ataques em resposta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-3": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-4": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO25",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um formulário para confirmar presença pede documento completo e histórico de saúde sem explicar a finalidade. Como aplicar o princípio da necessidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pedir somente os dados necessários para confirmar presença e informar o uso"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Guardar tudo para possíveis usos futuros"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Publicar a lista completa de inscritos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Usar dados de outras atividades sem informar"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-3": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-4": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EM13CO26",
+                  "problemFamilyKey": "simulado-realizador:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-realizador-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "realizador",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-realizador-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EM13CO02",
+            "EM13CO03",
+            "EM13CO06",
+            "EM13CO07",
+            "EM13CO08",
+            "EM13CO11",
+            "EM13CO14",
+            "EM13CO25",
+            "EM13CO26"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}

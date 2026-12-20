@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-explorador-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-explorador-simulado-final",
+    "title": "Computação · Explorador · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-explorador-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EF02CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EF02CO02",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EF03CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EF02CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EF03CO05",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EF03CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EF02CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EF03CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EF03CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ana desenha um mapa para encontrar a sala de leitura. Qual detalhe ela precisa manter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cor das meias de Ana"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O desenho de cada livro"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O corredor que liga a entrada à sala"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O dia em que Ana fez o mapa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "opcao-2": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "opcao-4": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O caminho entre entrada e destino é essencial ao objetivo do mapa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO01",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô repete duas vezes estes passos: avance, vire à direita. Qual sequência ele executa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Avance, vire, avance, vire"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Avance, avance, vire, vire"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Vire, avance, vire, avance"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Avance e vire uma vez"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "opcao-3": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "opcao-4": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada repetição executa o bloco inteiro na mesma ordem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO02",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A turma vai preparar uma história em áudio. Qual divisão ajuda a equipe a trabalhar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Gravar todos falando juntos sem roteiro"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar o título em cada etapa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escolher só a cor da capa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Escrever as falas, gravar os trechos e reunir as gravações"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "opcao-2": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "opcao-3": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO03",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O tablet tem uma tela sensível ao toque e um aplicativo de pintar. Qual é o programa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O vidro da tela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aplicativo de pintar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O botão lateral"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O alto-falante"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "opcao-3": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "opcao-4": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O aplicativo dá instruções. A tela e os botões são peças físicas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO04",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer guardar o som de um pássaro para ouvir amanhã. Qual formato atende ao objetivo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma gravação de áudio"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma foto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Um desenho"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma tabela de horários"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O áudio guarda o som para ser reproduzido.",
+                        "opcao-3": "O áudio guarda o som para ser reproduzido.",
+                        "opcao-4": "O áudio guarda o som para ser reproduzido.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O áudio guarda o som para ser reproduzido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO05",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma máquina pede que você fale seu nome e depois mostra o texto na tela. O que recebe a voz?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A tela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A bateria"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O microfone"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O alto-falante"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "opcao-2": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "opcao-4": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O microfone capta a voz como entrada. A tela mostra a saída."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO06",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma mensagem pede a senha do jogo, prometendo uma roupa para o personagem. Como agir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Enviar a senha só uma vez"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Mandar os primeiros caracteres"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pedir a senha da outra pessoa em troca"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a senha e pedir ajuda a um adulto de confiança"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A senha protege a conta e deve ficar reservada.",
+                        "opcao-2": "A senha protege a conta e deve ficar reservada.",
+                        "opcao-3": "A senha protege a conta e deve ficar reservada.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A senha protege a conta e deve ficar reservada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO06",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer pesquisar em que época as tartarugas põem ovos. O que escrever na busca?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Animais legais"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Época de postura de ovos das tartarugas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Eu queria saber uma coisa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O título do meu jogo"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "opcao-3": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "opcao-4": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO07",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho que você quer postar mostra o endereço de casa de um colega no canto. Qual escolha protege o colega?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Postar inteiro porque o endereço é pequeno"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar só a cor do endereço"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Enviar primeiro em um grupo grande"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Cobrir o endereço antes de compartilhar, com autorização"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "opcao-2": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "opcao-3": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O endereço continua sendo um dado pessoal mesmo no canto do desenho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO09",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ana desenha um mapa para encontrar a sala de leitura. Qual detalhe ela precisa manter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cor das meias de Ana"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O desenho de cada livro"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O corredor que liga a entrada à sala"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O dia em que Ana fez o mapa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "opcao-2": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "opcao-4": "O caminho entre entrada e destino é essencial ao objetivo do mapa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O caminho entre entrada e destino é essencial ao objetivo do mapa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO01",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô repete duas vezes estes passos: avance, vire à direita. Qual sequência ele executa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Avance, vire, avance, vire"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Avance, avance, vire, vire"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Vire, avance, vire, avance"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Avance e vire uma vez"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "opcao-3": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "opcao-4": "Cada repetição executa o bloco inteiro na mesma ordem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada repetição executa o bloco inteiro na mesma ordem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO02",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A turma vai preparar uma história em áudio. Qual divisão ajuda a equipe a trabalhar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Gravar todos falando juntos sem roteiro"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar o título em cada etapa"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escolher só a cor da capa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Escrever as falas, gravar os trechos e reunir as gravações"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "opcao-2": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "opcao-3": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Dividir em partes menores ajuda a combinar o resultado de cada tarefa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO03",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O tablet tem uma tela sensível ao toque e um aplicativo de pintar. Qual é o programa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O vidro da tela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aplicativo de pintar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O botão lateral"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O alto-falante"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "opcao-3": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "opcao-4": "O aplicativo dá instruções. A tela e os botões são peças físicas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O aplicativo dá instruções. A tela e os botões são peças físicas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO04",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer guardar o som de um pássaro para ouvir amanhã. Qual formato atende ao objetivo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma gravação de áudio"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma foto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Um desenho"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma tabela de horários"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O áudio guarda o som para ser reproduzido.",
+                        "opcao-3": "O áudio guarda o som para ser reproduzido.",
+                        "opcao-4": "O áudio guarda o som para ser reproduzido.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O áudio guarda o som para ser reproduzido."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO05",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma máquina pede que você fale seu nome e depois mostra o texto na tela. O que recebe a voz?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A tela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A bateria"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O microfone"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O alto-falante"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "opcao-2": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "opcao-4": "O microfone capta a voz como entrada. A tela mostra a saída.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O microfone capta a voz como entrada. A tela mostra a saída."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO06",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma mensagem pede a senha do jogo, prometendo uma roupa para o personagem. Como agir?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Enviar a senha só uma vez"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Mandar os primeiros caracteres"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Pedir a senha da outra pessoa em troca"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Guardar a senha e pedir ajuda a um adulto de confiança"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A senha protege a conta e deve ficar reservada.",
+                        "opcao-2": "A senha protege a conta e deve ficar reservada.",
+                        "opcao-3": "A senha protege a conta e deve ficar reservada.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A senha protege a conta e deve ficar reservada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF02CO06",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você quer pesquisar em que época as tartarugas põem ovos. O que escrever na busca?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Animais legais"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Época de postura de ovos das tartarugas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Eu queria saber uma coisa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O título do meu jogo"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "opcao-3": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "opcao-4": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Palavras ligadas à pergunta ajudam a encontrar resultados pertinentes."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO07",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho que você quer postar mostra o endereço de casa de um colega no canto. Qual escolha protege o colega?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Postar inteiro porque o endereço é pequeno"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Trocar só a cor do endereço"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Enviar primeiro em um grupo grande"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Cobrir o endereço antes de compartilhar, com autorização"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "opcao-2": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "opcao-3": "O endereço continua sendo um dado pessoal mesmo no canto do desenho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O endereço continua sendo um dado pessoal mesmo no canto do desenho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF03CO09",
+                  "problemFamilyKey": "simulado-explorador:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-explorador-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "explorador",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-explorador-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EF02CO01",
+            "EF02CO02",
+            "EF03CO03",
+            "EF02CO04",
+            "EF03CO05",
+            "EF03CO06",
+            "EF02CO06",
+            "EF03CO07",
+            "EF03CO09"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}

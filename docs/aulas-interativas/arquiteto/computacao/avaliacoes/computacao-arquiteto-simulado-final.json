@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-arquiteto-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-arquiteto-simulado-final",
+    "title": "Computação · Arquiteto · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-arquiteto-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EF08CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EF08CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EF09CO03",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EF08CO05",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EF08CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EF09CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EF08CO11",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EF09CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EF09CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma função retorna 0 quando n = 0. Nos outros casos, retorna n mais o resultado da função para n − 1. O que retorna para n = 3?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "0"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-3": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-4": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO01",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma lista ordenada contém 4, 9, 13, 21, 40. A busca binária procura 9. Após comparar com 13, qual trecho ainda pode conter 9?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4 e 9"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "21 e 40"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "13 e 21"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A lista inteira"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-3": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-4": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO03",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um portão tem estados fechado e aberto. No estado fechado, o botão muda para aberto. No aberto, o fim do tempo muda para fechado. O portão inicia fechado. Após botão e fim do tempo, em que estado fica?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Aberto"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nos dois estados"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fechado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sem estado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-2": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-4": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada evento aplica a transição que corresponde ao estado atual."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO03",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma planilha é dividida em duas metades. Dois computadores calculam as somas ao mesmo tempo e um terceiro soma os resultados. Que característica aparece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma única máquina fazendo as duas partes em sequência"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Armazenamento apenas local sem comunicação"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma conta que dispensa combinar os resultados"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Processamento em paralelo em equipamentos diferentes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-2": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-3": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As parcelas são processadas simultaneamente e reunidas para dar o total."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO05",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escola consegue abrir um site mesmo depois que um enlace falha. Que característica da internet pode explicar isso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cada site só admite um cabo fixo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O navegador sempre guarda cópia completa de todos os sites"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os roteadores podem encaminhar os dados por outro caminho disponível"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Os pacotes só podem viajar em linha reta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-2": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-4": "Redes interligadas podem oferecer rotas alternativas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Redes interligadas podem oferecer rotas alternativas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO06",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois de abrir um arquivo de origem desconhecida, um computador começa a executar tarefas não solicitadas. Qual é a leitura mais cuidadosa do ocorrido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pode haver um programa malicioso em execução e o caso deve ser verificado por quem cuida do equipamento"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O computador precisa apenas de um papel de parede novo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda atividade inesperada prova que o teclado está quebrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O nome do arquivo garante que suas ações são seguras"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-3": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-4": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO04",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma postagem afirma que toda a cidade apoia uma proposta, mas entrevistou apenas pessoas de um clube favorável. Qual problema existe?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O tema perde validade por estar em texto"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A amostra pode não representar a cidade"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda pesquisa deve ter respostas idênticas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O número de curtidas resolve o viés"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-3": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-4": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A seleção de um único grupo impede generalizar para toda a população."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO11",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em um vídeo público da escola, aparece uma pessoa identificável que autorizou apenas a versão interna. O que fazer antes de publicar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Publicar porque o som foi gravado na escola"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Colocar só o primeiro nome e manter o rosto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Remover a identificação ou pedir autorização para a versão pública"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Publicar e decidir sobre a autorização depois"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-2": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-4": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Divulgação pública exige respeitar o alcance da autorização de imagem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO09",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio imita uma reportagem sobre um produto. O que ajuda a identificar sua finalidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Contar quantas fotos aparecem"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confiar no texto por ter título formal"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Compartilhar para medir as reações"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Verificar quem publicou, se há patrocínio e se as afirmações têm fontes independentes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-2": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-3": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO10",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma função retorna 0 quando n = 0. Nos outros casos, retorna n mais o resultado da função para n − 1. O que retorna para n = 3?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "0"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-3": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-4": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO01",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma lista ordenada contém 4, 9, 13, 21, 40. A busca binária procura 9. Após comparar com 13, qual trecho ainda pode conter 9?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4 e 9"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "21 e 40"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "13 e 21"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A lista inteira"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-3": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-4": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO03",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um portão tem estados fechado e aberto. No estado fechado, o botão muda para aberto. No aberto, o fim do tempo muda para fechado. O portão inicia fechado. Após botão e fim do tempo, em que estado fica?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Aberto"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nos dois estados"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fechado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sem estado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-2": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-4": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada evento aplica a transição que corresponde ao estado atual."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO03",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma planilha é dividida em duas metades. Dois computadores calculam as somas ao mesmo tempo e um terceiro soma os resultados. Que característica aparece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma única máquina fazendo as duas partes em sequência"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Armazenamento apenas local sem comunicação"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma conta que dispensa combinar os resultados"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Processamento em paralelo em equipamentos diferentes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-2": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-3": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As parcelas são processadas simultaneamente e reunidas para dar o total."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO05",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escola consegue abrir um site mesmo depois que um enlace falha. Que característica da internet pode explicar isso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cada site só admite um cabo fixo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O navegador sempre guarda cópia completa de todos os sites"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os roteadores podem encaminhar os dados por outro caminho disponível"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Os pacotes só podem viajar em linha reta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-2": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-4": "Redes interligadas podem oferecer rotas alternativas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Redes interligadas podem oferecer rotas alternativas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO06",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois de abrir um arquivo de origem desconhecida, um computador começa a executar tarefas não solicitadas. Qual é a leitura mais cuidadosa do ocorrido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Pode haver um programa malicioso em execução e o caso deve ser verificado por quem cuida do equipamento"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O computador precisa apenas de um papel de parede novo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda atividade inesperada prova que o teclado está quebrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O nome do arquivo garante que suas ações são seguras"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-3": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-4": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO04",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma postagem afirma que toda a cidade apoia uma proposta, mas entrevistou apenas pessoas de um clube favorável. Qual problema existe?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O tema perde validade por estar em texto"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A amostra pode não representar a cidade"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda pesquisa deve ter respostas idênticas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O número de curtidas resolve o viés"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-3": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-4": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A seleção de um único grupo impede generalizar para toda a população."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF08CO11",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Em um vídeo público da escola, aparece uma pessoa identificável que autorizou apenas a versão interna. O que fazer antes de publicar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Publicar porque o som foi gravado na escola"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Colocar só o primeiro nome e manter o rosto"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Remover a identificação ou pedir autorização para a versão pública"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Publicar e decidir sobre a autorização depois"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-2": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "opcao-4": "Divulgação pública exige respeitar o alcance da autorização de imagem.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Divulgação pública exige respeitar o alcance da autorização de imagem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO09",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio imita uma reportagem sobre um produto. O que ajuda a identificar sua finalidade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Contar quantas fotos aparecem"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confiar no texto por ter título formal"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Compartilhar para medir as reações"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Verificar quem publicou, se há patrocínio e se as afirmações têm fontes independentes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-2": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-3": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF09CO10",
+                  "problemFamilyKey": "simulado-arquiteto:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-arquiteto-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "arquiteto",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-arquiteto-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EF08CO01",
+            "EF08CO03",
+            "EF09CO03",
+            "EF08CO05",
+            "EF08CO06",
+            "EF09CO04",
+            "EF08CO11",
+            "EF09CO09",
+            "EF09CO10"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.computacao.avaliacoes",
+  "key": "computacao-inventor-simulado-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-simulado-final",
+    "title": "Computação · Inventor · Simulado final",
+    "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.computacao.avaliacoes",
+      "key": "computacao-inventor-simulado-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado final de Computação",
+        "description": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
+            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "q-1",
+            "statement": "Pensamento Computacional · EF06CO02",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-2",
+            "statement": "Pensamento Computacional · EF07CO02",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-3",
+            "statement": "Pensamento Computacional · EF07CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-4",
+            "statement": "Mundo Digital · EF06CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-5",
+            "statement": "Mundo Digital · EF07CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-6",
+            "statement": "Mundo Digital · EF07CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-7",
+            "statement": "Cultura Digital · EF06CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-8",
+            "statement": "Cultura Digital · EF07CO09",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-9",
+            "statement": "Cultura Digital · EF07CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          }
+        ],
+        "startingInstructions": "Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+        "professionalGuidance": [
+          "A prova é uma amostra das referências curriculares. Observe também a execução, a criação e a colaboração em projetos."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa percorre 2, 7, 4 e 9. Sempre que o número é maior que 5, soma 1 ao contador, que inicia em 0. Qual é a saída?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "16"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-2": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-3": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Só 7 e 9 passam na condição. O contador registra duas ocorrências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO02",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa para listar os números de 1 a 5 começa em 1, imprime n e avança enquanto n < 5. Qual alteração inclui o 5 sem imprimir o 6?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Começar em 0 com a mesma condição"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Executar enquanto n ≤ 5"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Executar enquanto n < 4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somar 2 a cada volta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-3": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-4": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO02",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mapa, há ligações A–B, B–C e A–D. Cada ligação pode ser percorrida nos dois sentidos. Que caminho de D a C existe?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "D, A, B, C"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "D, B, C"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "D, C"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "D, A, C"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-3": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-4": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Esse caminho usa apenas ligações que aparecem no mapa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO04",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três pedaços numerados de uma mensagem chegam na ordem 2, 3, 1. Como o destino recupera a mensagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Usa sempre a ordem de chegada"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Descarta os dois primeiros"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Reúne os pedaços pela numeração"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Transforma cada pedaço em uma mensagem distinta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A numeração permite reconstruir a ordem original.",
+                        "opcao-2": "A numeração permite reconstruir a ordem original.",
+                        "opcao-4": "A numeração permite reconstruir a ordem original.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A numeração permite reconstruir a ordem original."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO07",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois dispositivos combinam que a resposta OK significa mensagem recebida. O que esse acordo ilustra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A quantidade de memória livre"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma regra de protocolo compartilhada"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma marca específica de cabo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um tipo de teclado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-3": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-4": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO06",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um site avisa que sua sessão foi acessada em um aparelho desconhecido. Pelo canal oficial, qual ação ajuda a proteger a conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Publicar o código de acesso no grupo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Reutilizar a mesma senha em todas as contas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Encerrar a sessão desconhecida e usar autenticação em duas etapas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ignorar o aviso e deixar a sessão aberta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-2": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-4": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO07",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colega publicou um resultado que você considera incorreto. Como responder com respeito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Zombar do colega em público"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Copiar o nome dele e chamar mais gente para reclamar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Repetir a mensagem em caixa alta sem explicar"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Indicar o trecho e explicar a dúvida com evidências"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-2": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-3": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Criticar a informação com evidências preserva o respeito pela pessoa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO09",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um grupo passa a enviar montagens humilhantes e repetidas sobre uma pessoa. Qual ação evita ampliar o dano?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não repassar, denunciar e procurar apoio de um adulto de confiança"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Compartilhar para ver o que outros dizem"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Guardar para postar em outro momento"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Responder divulgando os dados do autor"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-3": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-4": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO09",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A escola tem computadores quebrados com baterias. Qual destino reduz os riscos do descarte?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O lixo comum junto com alimentos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Um ponto de coleta de eletrônicos apropriado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Um terreno aberto"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma fogueira na escola"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-3": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-4": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Coleta apropriada encaminha peças e baterias a tratamento adequado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO10",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Simulado final de Computação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Interpretar a situação e tomar uma decisão própria.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 35,
+            "prerequisites": [],
+            "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "q-1",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa percorre 2, 7, 4 e 9. Sempre que o número é maior que 5, soma 1 ao contador, que inicia em 0. Qual é a saída?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "7"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "16"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-2": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-3": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Só 7 e 9 passam na condição. O contador registra duas ocorrências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO02",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-1"
+                },
+                "criterionKeys": ["q-1"],
+                "assets": []
+              },
+              {
+                "key": "q-2",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um programa para listar os números de 1 a 5 começa em 1, imprime n e avança enquanto n < 5. Qual alteração inclui o 5 sem imprimir o 6?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Começar em 0 com a mesma condição"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Executar enquanto n ≤ 5"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Executar enquanto n < 4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somar 2 a cada volta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-3": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-4": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO02",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-2"
+                },
+                "criterionKeys": ["q-2"],
+                "assets": []
+              },
+              {
+                "key": "q-3",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mapa, há ligações A–B, B–C e A–D. Cada ligação pode ser percorrida nos dois sentidos. Que caminho de D a C existe?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "D, A, B, C"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "D, B, C"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "D, C"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "D, A, C"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-3": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-4": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Esse caminho usa apenas ligações que aparecem no mapa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO04",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-3",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-3"
+                },
+                "criterionKeys": ["q-3"],
+                "assets": []
+              },
+              {
+                "key": "q-4",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três pedaços numerados de uma mensagem chegam na ordem 2, 3, 1. Como o destino recupera a mensagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Usa sempre a ordem de chegada"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Descarta os dois primeiros"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Reúne os pedaços pela numeração"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Transforma cada pedaço em uma mensagem distinta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A numeração permite reconstruir a ordem original.",
+                        "opcao-2": "A numeração permite reconstruir a ordem original.",
+                        "opcao-4": "A numeração permite reconstruir a ordem original.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "A numeração permite reconstruir a ordem original."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO07",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-4",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-4"
+                },
+                "criterionKeys": ["q-4"],
+                "assets": []
+              },
+              {
+                "key": "q-5",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois dispositivos combinam que a resposta OK significa mensagem recebida. O que esse acordo ilustra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A quantidade de memória livre"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma regra de protocolo compartilhada"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma marca específica de cabo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um tipo de teclado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-3": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-4": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO06",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-5",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-5"
+                },
+                "criterionKeys": ["q-5"],
+                "assets": []
+              },
+              {
+                "key": "q-6",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um site avisa que sua sessão foi acessada em um aparelho desconhecido. Pelo canal oficial, qual ação ajuda a proteger a conta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Publicar o código de acesso no grupo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Reutilizar a mesma senha em todas as contas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Encerrar a sessão desconhecida e usar autenticação em duas etapas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ignorar o aviso e deixar a sessão aberta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-2": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-4": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO07",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-6",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-6"
+                },
+                "criterionKeys": ["q-6"],
+                "assets": []
+              },
+              {
+                "key": "q-7",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colega publicou um resultado que você considera incorreto. Como responder com respeito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Zombar do colega em público"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Copiar o nome dele e chamar mais gente para reclamar"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Repetir a mensagem em caixa alta sem explicar"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Indicar o trecho e explicar a dúvida com evidências"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-2": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-3": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Criticar a informação com evidências preserva o respeito pela pessoa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF06CO09",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-7",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-7"
+                },
+                "criterionKeys": ["q-7"],
+                "assets": []
+              },
+              {
+                "key": "q-8",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um grupo passa a enviar montagens humilhantes e repetidas sobre uma pessoa. Qual ação evita ampliar o dano?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não repassar, denunciar e procurar apoio de um adulto de confiança"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Compartilhar para ver o que outros dizem"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Guardar para postar em outro momento"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Responder divulgando os dados do autor"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-3": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-4": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO09",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-8",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-8"
+                },
+                "criterionKeys": ["q-8"],
+                "assets": []
+              },
+              {
+                "key": "q-9",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A escola tem computadores quebrados com baterias. Qual destino reduz os riscos do descarte?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O lixo comum junto com alimentos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Um ponto de coleta de eletrônicos apropriado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Um terreno aberto"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Uma fogueira na escola"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-3": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-4": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Coleta apropriada encaminha peças e baterias a tratamento adequado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF07CO10",
+                  "problemFamilyKey": "simulado-inventor:computacao:q-9",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-inventor-simulado-final:q-9"
+                },
+                "criterionKeys": ["q-9"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["pc-logica-decisoes", "pc-dados-organizados"],
+          "ageBand": "inventor",
+          "learningArea": "computacao"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.computacao.avaliacoes",
+          "sourceKey": "computacao-inventor-simulado-final",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "EF06CO02",
+            "EF07CO02",
+            "EF07CO04",
+            "EF06CO07",
+            "EF07CO06",
+            "EF07CO07",
+            "EF06CO09",
+            "EF07CO09",
+            "EF07CO10"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment"
+        }
+      }
+    }
+  ]
+}
