@@ -2,7 +2,7 @@ name: Educação Financeira do Faísca • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
-    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+    paths: ['.github/workflows/financeira-faisca-20dez.yml']
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'ce44d50c8c807e6d84484298831894283252785d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '146cc25ee87934abde35cacd176844237d340f3b'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
