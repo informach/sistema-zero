@@ -9,23 +9,135 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada fato ao seu papel.",
+                "hints": [
+                  "Compare a tarefa que fica bloqueada com a vantagem estética.",
+                  "Pergunte se gravar exige ter a propriedade do cabo.",
+                  "Compare a tarefa urgente com a necessidade de ser dono do equipamento."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "O que mudou?",
+                  "titulo": "Um anúncio, duas equipes",
+                  "consulta": "A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Contagem regressiva", "Outra cor", "Gravar sem cabo reserva"],
+                    "alvos": ["Necessidade de uso", "Preferência", "Pressão comercial"]
+                  },
+                  "respostas": [
+                    "O contador comprovou a economia.",
+                    "O empréstimo atende ao uso imediato.",
+                    "M perdeu o cabo."
+                  ],
+                  "leituras": [
+                    "A equipe L precisa gravar hoje e perdeu o único cabo. M tem cabo e quer outra cor. Uma loja mostra um contador de dois minutos para o fim da oferta. Destinos. Necessidade de uso, Preferência, Pressão comercial. Peças. Contagem regressiva, Outra cor, Gravar sem cabo reserva.",
+                    "Opção 1. O contador comprovou a economia. Opção 2. O empréstimo atende ao uso imediato. Opção 3. M perdeu o cabo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem depende de conseguir um cabo hoje?",
+                    "opcoes": ["M", "L", "As duas"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se L conseguir um cabo emprestado a tempo? Quem precisa comprar hoje para gravar?",
+                    "opcoes": ["Ninguém", "L", "M"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Pergunte se gravar exige ter a propriedade do cabo.",
+                  "ajuste": "Confira o quadro. Compare a tarefa que fica bloqueada com a vantagem estética.",
+                  "tente": "Compare a tarefa urgente com a necessidade de ser dono do equipamento.",
+                  "explanation": "A urgência era conseguir gravar. O empréstimo atende à necessidade sem tornar errada uma compra futura por preferência."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o fechamento de caixa.",
+                "hints": [
+                  "Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.",
+                  "Retire o apoio e mantenha os R$ 80 iniciais.",
+                  "Separe o saldo que veio de março do resultado gerado em abril."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "Como o caixa ficaria positivo com déficit no mês?",
+                  "titulo": "Resultado do festival",
+                  "consulta": "O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": ["Bilhetes", "Apoio recebido", "Promessa", "Locação", "Transporte"],
+                    "valores": [26000, 9000, 5000, -21000, -10000]
+                  },
+                  "respostas": [
+                    "O saldo anterior absorveria os R$ 50 de déficit.",
+                    "A promessa já paga a locação.",
+                    "O saldo anterior é receita de bilhetes."
+                  ],
+                  "leituras": [
+                    "O caixa abre abril com R$ 80. Entram R$ 260 em bilhetes e R$ 90 de apoio. Saem R$ 210 de locação e R$ 100 de transporte. Uma promessa de R$ 50 ainda não foi paga. Valor inicial, 80 reais. Bilhetes, mais 260 reais. Apoio recebido, mais 90 reais. Promessa, mais 50 reais. Locação, menos 210 reais. Transporte, menos 100 reais.",
+                    "Opção 1. O saldo anterior absorveria os R$ 50 de déficit. Opção 2. A promessa já paga a locação. Opção 3. O saldo anterior é receita de bilhetes."
+                  ],
+                  "previsao": {
+                    "pergunta": "O mês gerou sobra ou falta?",
+                    "opcoes": ["Falta", "Empate", "Sobra"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o apoio de R$ 90 só chegasse no mês seguinte? Qual seria o saldo final agora?",
+                    "opcoes": ["R$ 120", "R$ 30", "Faltariam R$ 50"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[0, 1, 3, 4]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Retire o apoio e mantenha os R$ 80 iniciais.",
+                  "ajuste": "Confira o quadro. Marque o que entrou ou saiu. Mantenha a promessa fora do caixa.",
+                  "tente": "Separe o saldo que veio de março do resultado gerado em abril.",
+                  "explanation": "O primeiro fechamento dá R$ 120. Sem o apoio, o movimento mensal é de menos R$ 50. Ainda restam R$ 30 dos R$ 80 iniciais."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +147,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +161,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +169,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher prioridades em contexto e revisar o saldo diante de atrasos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

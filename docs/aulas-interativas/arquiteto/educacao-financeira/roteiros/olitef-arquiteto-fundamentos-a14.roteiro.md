@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a14-p01`
 
-**Na tela:** No "Uma mensagem diz que uma oportunidade termina em poucos minutos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não precisamos fazer cadastro ou compra real para aprender", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Pressão de amigos também pode influenciar escolhas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma loja anuncia desconto para quem enviar um código de acesso", cobrir a mensagem sem abrir o link e identificar o canal oficial. No "Compare o mesmo produto nas mesmas condições", compor o custo final por linhas e marcar a validade do cupom. No "Na simulação, uma loja cobra duzentos e cinquenta mais vinte e quatro de frete", alternar a validade do cupom mantendo o pedido suspeito fora do cálculo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma mensagem diz que uma oportunidade termina em poucos minutos. Outra promete um retorno alto, certo e sem risco. A urgência pode impedir que a gente confira informações. Aprender a parar e verificar é parte da decisão financeira, não sinal de que estamos atrasados.
+[curious] Uma loja anuncia desconto para quem enviar um código de acesso. Essa promessa deve ficar fora da comparação. Não envie senhas ou códigos. Para verificar uma promoção, vá ao canal oficial por conta própria e, se precisar, peça ajuda a um adulto de confiança.
 
-[engaging, conversational voice] Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor. Uma assinatura pode parecer um pagamento único. Um teste gratuito pode prever cobrança posterior. Um cupom só ajuda se o total e as condições forem melhores.
+[engaging, conversational voice] Compare o mesmo produto nas mesmas condições. Junte preço e frete. Desconte apenas o cupom confirmado e válido. Verifique prazo, devolução e identificação da loja. Uma contagem regressiva não substitui esses dados.
 
-[engaging, conversational voice] Não precisamos fazer cadastro ou compra real para aprender. Vamos usar páginas fictícias e dados inventados. Senhas, códigos de confirmação e dados financeiros não devem aparecer na atividade. Se houver uma situação desconhecida, o estudante pode interromper e procurar um responsável ou canal oficial.
-
-[engaging, conversational voice] Pressão de amigos também pode influenciar escolhas. Uma resposta possível é dizer que precisa comparar ou que aquela compra não está no plano. Pedir ajuda não reduz a autoria da decisão. Nas faixas mais novas, proteção e transações continuam mediadas pelo adulto. Nos estudos para a prova, o importante é reconhecer o sinal de alerta e explicar qual verificação está faltando.
-
-[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.
+[engaging, conversational voice] Na simulação, uma loja cobra duzentos e cinquenta mais vinte e quatro de frete. A outra entrega por duzentos e quarenta e nove. Teste a diferença com e sem o cupom de trinta reais. Qual dado realmente muda a decisão?
 ```
 
 ## Parte 2. Como pensar e conferir suas respostas
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a14-p02`
 
-**Na tela:** No "Antes de calcular, diga com suas palavras qual resposta está sendo pedida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Separe os dados necessários e suas unidades", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Faça uma estimativa para perceber erros", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na prática das bibliotecas, você pode consultar explicações e tentar de novo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Volte ao que a pergunta pede", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Antes de escolher uma alternativa, reescreva a pergunta com a unidade esperada", marcar a unidade do enunciado antes de exibir as alternativas. No "Uma equipe recebeu setecentos e cinquenta reais e devolveu oitocentos e quarenta reais após quatro meses", alinhar capital e pagamento e destacar a diferença sem revelar a taxa. No "Agora procure a taxa mensal no regime simples", voltar da taxa ao montante e conferir os quatro acréscimos na linha do tempo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.
+[curious] Antes de escolher uma alternativa, reescreva a pergunta com a unidade esperada. Uma taxa do período, uma taxa mensal e uma quantidade em reais respondem a perguntas diferentes. Uma opção pode conter uma conta correta na unidade errada.
 
-[engaging, conversational voice] Separe os dados necessários e suas unidades. Escolha uma representação: grupos de objetos, tabela, linha do tempo ou expressão. Resolva e confira se o resultado responde à pergunta. Quando houver várias afirmativas, analise uma de cada vez antes de procurar a combinação nas alternativas.
+[engaging, conversational voice] Uma equipe recebeu setecentos e cinquenta reais e devolveu oitocentos e quarenta reais após quatro meses. Houve um pagamento e nenhum custo extra. Tire a diferença e identifique o valor que serviu de base. Estime primeiro se o resultado ultrapassa dez por cento.
 
-[engaging, conversational voice] Faça uma estimativa para perceber erros. Um desconto não pode aumentar o preço nessa mesma etapa. Um prazo de quatro aportes não atende se ainda falta dinheiro. Num problema de rendimento, confira se novos depósitos foram contados como juros.
-
-[engaging, conversational voice] Na prática das bibliotecas, você pode consultar explicações e tentar de novo. Num simulado, primeiro responde sem ver a solução e depois revisa os erros por assunto. São momentos diferentes. Antes de uma avaliação, confira quais recursos podem ser usados e quais apoios de acesso estão combinados. Depois da tentativa, escolha um assunto para retomar e uma situação nova para aplicar. Registrar o que ajudou a compreender é mais útil do que apenas repetir uma pontuação.
-
-[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 500 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 520. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.
+[engaging, conversational voice] Agora procure a taxa mensal no regime simples. Para conferir, use a taxa encontrada para reconstruir os quatro acréscimos e o pagamento final. Se o resultado não fechar, reveja o período, a base e a operação antes de trocar de resposta.
 ```

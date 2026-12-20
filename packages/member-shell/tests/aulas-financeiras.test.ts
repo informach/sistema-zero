@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 
 // HappyDOM só no processo filho, como nos outros jogos da Faísca.
-test('Educação financeira do Explorador, Construtor e Inventor · 78 momentos por toque em DOM isolado', async () => {
+test('Educação financeira do Explorador, Construtor, Inventor e Arquiteto · 106 momentos por toque em DOM isolado', async () => {
   const child = Bun.spawn(
     [
       process.execPath,
@@ -21,7 +21,7 @@ test('Educação financeira do Explorador, Construtor e Inventor · 78 momentos 
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b39 pass\b/)
+    expect(output).toMatch(/\b53 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

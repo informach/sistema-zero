@@ -7,7 +7,7 @@ import { kMarcaPrevisao, kprevisao, kprevisaoCerta, kprevisaoEscolha } from './k
 // O Inventor registra uma hipótese antes de montar o mesmo tipo de quadro do Construtor.
 // A previsão não pontua. O servidor só compara depois de conferir os dados.
 const mechanic = z.literal('aula_ct_financas')
-const cena = xint(1, 26)
+const cena = xint(1, 28)
 const itens = z.array(xshortText).min(2).max(5).refine(xunique).readonly()
 const painel = z.discriminatedUnion('tipo', [
   z.strictObject({
@@ -24,6 +24,7 @@ const config = z
     cena,
     painel,
     previsao: kprevisao.optional(),
+    revisao: kprevisao.optional(),
     titulo: xshortText,
     consulta: xshortText,
     leituras: z.tuple([xexplanation, xexplanation]).readonly(),
@@ -39,10 +40,12 @@ const solution = z
     mechanic,
     cena,
     previsao: kprevisaoCerta.optional(),
+    revisao: kprevisaoCerta.optional(),
     inicio: z.array(resposta).min(1).max(4).refine(xunique).readonly(),
     fim,
     ajuste: xshortText,
     tente: xshortText,
+    variacao: xshortText.optional(),
     explanation: xexplanation,
     card: cardSolution.optional(),
   })
@@ -52,6 +55,7 @@ const play = z
     mechanic,
     cena,
     previsao: kprevisaoEscolha.optional(),
+    revisao: kprevisaoEscolha.optional(),
     pecas: z.array(xint(-1, 4)).max(5).readonly(),
     confirmou: z.boolean(),
     fim: fim.nullable(),
@@ -77,7 +81,8 @@ const logica = defineExplorador(
       skill: 'Selecionar dados, conferir um registro e justificar uma revisão.',
       home: 'Altere um preço ou prazo e peça para mostrar o que muda na conta.',
     },
-    configIssue({ card, painel: t, previsao, respostas }) {
+    configIssue({ card, painel: t, previsao, revisao, respostas }) {
+      if (revisao && !previsao) return [['revisao'], 'A mudança exige uma previsão inicial.']
       if (previsao && respostas.length !== 3) return [['respostas'], 'Ofereça três justificativas.']
       if (card) return [['card'], 'A prática não usa prova.']
       if (
@@ -92,6 +97,9 @@ const logica = defineExplorador(
         (c.previsao
           ? s.previsao === undefined || s.previsao >= c.previsao.opcoes.length
           : s.previsao !== undefined) ||
+        (c.revisao
+          ? s.revisao === undefined || s.revisao >= c.revisao.opcoes.length
+          : s.revisao !== undefined) ||
         s.inicio.some(
           (v, i) =>
             !cabe(c.painel, v, true) || s.inicio.slice(0, i).some((w) => confere(c.painel, v, w)),
@@ -100,7 +108,8 @@ const logica = defineExplorador(
         ? 'Solução inválida para o quadro.'
         : null
     },
-    initialPlay: ({ cena, painel: t, previsao }) => ({
+    initialPlay: ({ cena, painel: t, previsao, revisao }) => ({
+      ...(revisao ? { revisao: null } : {}),
       ...(previsao ? { previsao: null } : {}),
       mechanic: 'aula_ct_financas',
       cena,
@@ -108,7 +117,14 @@ const logica = defineExplorador(
       confirmou: false,
       fim: null,
     }),
-    playIssue({ cena, painel: t, respostas, previsao }, p) {
+    playIssue({ cena, painel: t, respostas, previsao, revisao }, p) {
+      if (revisao) {
+        if (
+          p.revisao === undefined ||
+          (p.revisao === null ? p.fim !== null : !p.confirmou || p.revisao >= revisao.opcoes.length)
+        )
+          return 'Revisão incompatível.'
+      } else if (p.revisao !== undefined) return 'Quadro sem mudança.'
       if (previsao) {
         if (
           p.previsao == null
@@ -129,8 +145,19 @@ const logica = defineExplorador(
       if (!p.confirmou) return xnotYet('Complete e confira seu registro.', 'Sem confirmação.')
       if (!s.inicio.some((v) => confere(c.painel, v, p.pecas)))
         return xnotYet(s.ajuste, 'Revise o registro.', ['ajustar'])
-      const marca = kMarcaPrevisao(c, s, p)
+      const marca = kMarcaPrevisao({ previsao: c.previsao }, { previsao: s.previsao }, p)
       const marcas = marca ? ['etapa-2', marca, `observado-${s.previsao}`] : ['etapa-2']
+      if (c.revisao) {
+        if (p.revisao == null)
+          return xnotYet(c.revisao.pergunta, 'Teste a nova condição.', [...marcas, 'revisar'])
+        if (p.revisao !== s.revisao)
+          return xnotYet(s.variacao ?? s.tente, 'Reveja a mudança.', [
+            ...marcas,
+            'revisar',
+            'ajustar',
+          ])
+        marcas.push('revisada')
+      }
       if (p.fim === null) return xnotYet(c.depois, 'Registro conferido.', marcas)
       if (p.fim !== s.fim)
         return xnotYet(s.tente, 'Compare a nova condição.', [...marcas, 'ajustar'])

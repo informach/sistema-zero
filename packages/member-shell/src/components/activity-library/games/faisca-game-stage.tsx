@@ -244,8 +244,14 @@ function GameStage({
     state.play.previsao == null
       ? config.previsao.pergunta
       : null
+  const mudar =
+    config.mechanic === 'aula_ct_financas' && result?.marks?.includes('revisar')
+      ? config.revisao?.pergunta
+      : undefined
   const asked =
-    toy && card ? card.toyPrompt : falaDaRodada(prever ?? (segundoGesto ? config.depois : prompt))
+    toy && card
+      ? card.toyPrompt
+      : falaDaRodada(prever ?? mudar ?? (segundoGesto ? config.depois : prompt))
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
@@ -487,7 +493,9 @@ function GameStage({
               onClick={() => {
                 const index = aulaFinanceira
                   ? segundoGesto
-                    ? 1
+                    ? result?.marks?.includes('revisada') && hints.length > 2
+                      ? 2
+                      : 1
                     : 0
                   : Math.min(hintCount, hints.length - 1)
                 if (hintCount < hints.length) onHint()

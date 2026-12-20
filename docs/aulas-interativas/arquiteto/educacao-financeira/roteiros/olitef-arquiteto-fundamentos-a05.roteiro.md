@@ -1,6 +1,6 @@
 # O tempo e os juros
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. O valor inicial como referência
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a05-p01`
 
-**Na tela:** No "Juros são uma remuneração pelo uso do dinheiro ao longo do tempo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No regime simples, a base de cálculo é sempre o capital inicial", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A expressão é juros iguais a capital vezes taxa vezes número de períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar os períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Em juros simples, cada período usa o capital inicial", mostrar o capital e uma ficha de dez reais separada dele. No "Se a taxa for mensal, meio ano tem seis períodos", alinhar seis fichas iguais e separar juros de montante. No "Troque apenas a palavra mensal por trimestral", agrupar o calendário de seis meses em blocos de três.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Juros são uma remuneração pelo uso do dinheiro ao longo do tempo. Quem toma um empréstimo pode pagá-los; quem empresta ou investe pode recebê-los. O valor inicial recebe o nome de capital. O montante é o capital somado aos juros acumulados.
+[curious] Em juros simples, cada período usa o capital inicial. Sobre quinhentos reais, dois por cento correspondem a dez reais. Essa é a remuneração de um período, e ainda precisamos descobrir quantos períodos cabem no contrato.
 
-[engaging, conversational voice] No regime simples, a base de cálculo é sempre o capital inicial. Vamos usar uma simulação com cem reais a dez por cento por mês. Os juros são dez reais em cada mês. Ao fim do primeiro mês, cento e dez. Ao fim do segundo, cento e vinte. Ao fim do terceiro, cento e trinta. O acréscimo é constante.
+[engaging, conversational voice] Se a taxa for mensal, meio ano tem seis períodos. Multiplique o capital pela taxa decimal e pelo número de meses. Esse produto dá os juros. Some o capital uma vez para obter o montante.
 
-[engaging, conversational voice] A expressão é juros iguais a capital vezes taxa vezes número de períodos. Para obter o montante, somamos o capital. Uma taxa de dez por cento entra na multiplicação como zero vírgula dez. Taxa mensal pede prazo em meses; taxa anual pede prazo em anos, salvo conversão ensinada.
-
-[engaging, conversational voice] Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas. Se qualquer um deles aparecer, precisamos acompanhar os movimentos. Não basta aplicar uma fórmula e ignorar o que entrou ou saiu. O exemplo serve para entender a regra, não para indicar uma taxa oferecida no mercado.
-
-[engaging, conversational voice] Vamos acompanhar os períodos. Uma aplicação hipotética de 500 reais rende dez por cento por período em regime simples. Cada período acrescenta 50. Em dois períodos, o total é 600. O segundo acréscimo não usa um capital novo: a referência continua sendo 500.
+[engaging, conversational voice] Troque apenas a palavra mensal por trimestral. A duração continua sendo meio ano. Quantas fichas entram agora? Antes de aplicar uma fórmula, faça prazo e taxa usarem a mesma unidade.
 ```
 
 ## Parte 2. Quando os juros entram na base
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a05-p02`
 
-**Na tela:** No "Nos juros compostos, o saldo de um período passa a ser a base do período seguinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O efeito também pode aumentar dívidas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o que muda em cada período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Compare dois saldos que começam em quatrocentos reais", fazer duas linhas chegarem juntas a quatrocentos e quarenta. No "No regime simples, dez por cento continuam incidindo sobre quatrocentos", manter uma base fixa e fazer a outra crescer, mostrando a multiplicação repetida. No "Calcule o segundo saldo composto", destacar o terceiro acréscimo e separar a parte devida ao capital original.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Nos juros compostos, o saldo de um período passa a ser a base do período seguinte. Numa simulação de cem reais a dez por cento ao mês, sem retiradas, o primeiro mês termina com cento e dez. No segundo, dez por cento são calculados sobre cento e dez: onze reais. O saldo passa a cento e vinte e um.
+[curious] Compare dois saldos que começam em quatrocentos reais. Com taxa de dez por cento, o primeiro acréscimo é de quarenta reais em ambos. O que muda é a base da próxima conta.
 
-[engaging, conversational voice] Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte. A diferença de um real aparece porque, no composto, o juro do primeiro período também recebeu juro.
+[engaging, conversational voice] No regime simples, dez por cento continuam incidindo sobre quatrocentos. No composto, o primeiro acréscimo também passa a render. Multiplicar o saldo por um vírgula um a cada período produz o mesmo efeito que elevar esse fator ao número de períodos.
 
-[engaging, conversational voice] Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos. A potência representa a repetição da multiplicação. Antes da fórmula, confira se entende qual número é atualizado.
-
-[engaging, conversational voice] O efeito também pode aumentar dívidas. Não é uma promessa de enriquecimento: depende da taxa, do tempo, das condições e dos riscos. E guardar dez reais novos a cada mês é um aporte, não um juro. Quando há aportes, cada depósito começa a render em sua própria data. Uma tabela de movimentos evita atribuir o mesmo tempo de rendimento a todos.
-
-[engaging, conversational voice] Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos. O caminho inverso usa a mesma regra, não uma subtração arbitrária.
-
-[engaging, conversational voice] Confira o que muda em cada período. Com os mesmos 500 reais e dez por cento por período, o primeiro saldo é 550. O segundo é 605. O acréscimo do segundo período é 55. Para explicar a diferença, apontamos o saldo que serviu de base em cada linha, em vez de apenas repetir o nome do regime.
+[engaging, conversational voice] Calcule o segundo saldo composto. Agora avance mais um período e descubra quanto veio só dos juros anteriores. Esse mecanismo também pode aumentar uma dívida quando há capitalização.
 ```

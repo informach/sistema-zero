@@ -9,23 +9,135 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dados fictícios do mesmo ano. A meta Selic passa de 8% para 10% ao ano. A taxa DI ligada ao CDI acumula 9% e o IPCA, 4%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue os números às medidas.",
+                "hints": [
+                  "Separe a meta definida pelo Copom dos dois dados acumulados.",
+                  "Divida a diferença pela taxa inicial de 8%.",
+                  "Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "O que esse cálculo autoriza a afirmar?",
+                  "titulo": "Leitura de um boletim",
+                  "consulta": "Dados fictícios do mesmo ano. A meta Selic passa de 8% para 10% ao ano. A taxa DI ligada ao CDI acumula 9% e o IPCA, 4%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["4%", "8%", "10%", "9%"],
+                    "alvos": ["Meta final do Copom", "Referência entre bancos", "Índice de preços"]
+                  },
+                  "respostas": [
+                    "A meta cresceu um quarto do valor inicial.",
+                    "Todo contrato subiu 25%.",
+                    "O IPCA vai cair exatamente 2 pontos."
+                  ],
+                  "leituras": [
+                    "Dados fictícios do mesmo ano. A meta Selic passa de 8% para 10% ao ano. A taxa DI ligada ao CDI acumula 9% e o IPCA, 4%. Destinos. Meta final do Copom, Referência entre bancos, Índice de preços. Peças. 4%, 8%, 10%, 9%.",
+                    "Opção 1. A meta cresceu um quarto do valor inicial. Opção 2. Todo contrato subiu 25%. Opção 3. O IPCA vai cair exatamente 2 pontos."
+                  ],
+                  "previsao": {
+                    "pergunta": "De quantos pontos percentuais foi a alta da meta?",
+                    "opcoes": ["2", "10", "25"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a pergunta pedir a alta relativa da meta inicial em vez de pontos percentuais?",
+                    "opcoes": ["2%", "20%", "25%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Divida a diferença pela taxa inicial de 8%.",
+                  "ajuste": "Confira o quadro. Separe a meta definida pelo Copom dos dois dados acumulados.",
+                  "tente": "Diferencie a mudança da meta do que pode ocorrer nos contratos de cada banco.",
+                  "explanation": "De 8% a 10% são dois pontos percentuais. A variação relativa é 2 dividido por 8. O efeito sobre o crédito depende também do contrato, do custo e do risco."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte cada bem ou serviço final novo uma vez.",
+                "hints": [
+                  "O valor das frutas já está nos sucos. A bicicleta já existia.",
+                  "Inclua apenas o novo serviço relacionado à bicicleta.",
+                  "Investigue se o total produzido informa quanto cada pessoa recebeu."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "A alta do PIB prova que todos ganharam renda?",
+                  "titulo": "Produção e distribuição",
+                  "consulta": "Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Frutas incorporadas", "Revenda", "Sucos", "Consertos"],
+                    "valores": [8000, 12000, 22000, 14000]
+                  },
+                  "respostas": [
+                    "Sim, cada pessoa recebeu R$ 15.",
+                    "Não, falta saber como a renda se distribuiu.",
+                    "Sim, todos têm a mesma parcela do PIB."
+                  ],
+                  "leituras": [
+                    "Numa ilha, frutas de R$ 80 viram sucos vendidos por R$ 220. Consertos novos valem R$ 140. Há revenda de uma bicicleta usada por R$ 120, sem comissão. Valor inicial, 0 reais. Frutas incorporadas, mais 80 reais. Revenda, mais 120 reais. Sucos, mais 220 reais. Consertos, mais 140 reais.",
+                    "Opção 1. Sim, cada pessoa recebeu R$ 15. Opção 2. Não, falta saber como a renda se distribuiu. Opção 3. Sim, todos têm a mesma parcela do PIB."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual o valor final produzido?",
+                    "opcoes": ["R$ 440", "R$ 360", "R$ 480"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a revenda gerar R$ 15 de serviço novo de intermediação na ilha?",
+                    "opcoes": ["R$ 375", "R$ 495", "R$ 360"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[2, 3]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. Inclua apenas o novo serviço relacionado à bicicleta.",
+                  "ajuste": "Confira o quadro. O valor das frutas já está nos sucos. A bicicleta já existia.",
+                  "tente": "Investigue se o total produzido informa quanto cada pessoa recebeu.",
+                  "explanation": "Os R$ 360 de produção passam a R$ 375 ao incluir a comissão. O PIB soma produção final no período. Não revela a renda individual nem todo o bem-estar."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +147,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +161,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +169,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Interpretar indicadores e testar limites de conclusões sobre crédito e bem-estar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

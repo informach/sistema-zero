@@ -344,4 +344,85 @@
       padding: 9px;
     }
   }
+
+  .ct-painel[data-revisao="true"] {
+    background: #f6f9ff;
+    border-color: #a1bcf9;
+    --ct-azul: #12419f;
+  }
+  .ct-painel[data-revisao="true"] header,
+  .ct-painel[data-revisao="true"] .ct-confirmar:enabled {
+    background: var(--ct-azul);
+    border-color: var(--ct-azul);
+    box-shadow: 0 3px #0b307b;
+  }
+  .ct-painel[data-revisao="true"] .ct-plano {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    color: #485a76;
+  }
+  .ct-painel[data-revisao="true"] .ct-plano li {
+    border-color: #c3d5ff;
+  }
+  .ct-painel[data-revisao="true"] .ct-plano [aria-current] {
+    color: var(--ct-azul);
+    border-color: #255ee9;
+  }
+  .ct-painel[data-revisao="true"] .ct-registro {
+    background: #e7efff;
+    border-color: #255ee9;
+    color: #173b78;
+  }
+  .ct-painel .ct-revisao {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    border-left: 4px solid #077369;
+    background: #dcf6f0;
+    color: #064e47;
+  }
+  .ct-revisao b,
+  .ct-alternativas {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .ct-revisao .ct-alternativas button {
+    flex: 1 1 108px;
+    border: 2px solid #208274;
+    color: #064e47;
+    background: white;
+    min-height: 48px;
+    padding: 9px;
+    border-radius: 12px;
+    font-weight: 800;
+    box-shadow: 0 3px #abd6cf;
+  }
+  .ct-revisao .ct-alternativas button:is(:hover, :focus-visible) {
+    background: #edfefa;
+  }
+  .ct-revisao .ct-alternativas button[data-erro="true"] {
+    background: #fff4e7;
+    color: #7c3508;
+    border-color: #b95312;
+  }
+  @container (max-width: 500px) {
+    .ct-painel[data-revisao="true"] .ct-plano li span {
+      display: none;
+    }
+    .ct-painel[data-revisao="true"] .ct-plano {
+      font-size: clamp(12px, 3.7cqw, 15px);
+      gap: 2px;
+    }
+  }
+
+  .ct-painel .ct-lembrete {
+    font-weight: 800;
+  }
+  @media (min-width: 1000px) and (min-height: 1000px) {
+    .ct-painel .ct-lembrete {
+      display: none;
+    }
+  }
 }

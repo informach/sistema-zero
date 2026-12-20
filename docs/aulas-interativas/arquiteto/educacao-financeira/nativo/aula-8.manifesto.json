@@ -9,23 +9,135 @@
       "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a08-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o saldo de fechamento.",
+                "hints": [
+                  "Inclua as entradas e saídas efetivas, inclusive a taxa.",
+                  "O novo aporte acrescenta R$ 20 à conta anterior.",
+                  "Separe o que a pessoa depositou do que a aplicação gerou depois da taxa."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "O que acontece com o resultado líquido?",
+                  "titulo": "Extrato do projeto",
+                  "consulta": "Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 32000,
+                    "itens": ["Rendimento", "Aporte", "Bônus futuro", "Saque", "Taxa"],
+                    "valores": [1600, 8000, 1000, -3500, -400]
+                  },
+                  "respostas": [
+                    "Aumenta R$ 20.",
+                    "Passa a R$ 77.",
+                    "Continua em R$ 12 porque o aporte não é rendimento."
+                  ],
+                  "leituras": [
+                    "Saldo inicial de R$ 320. Entram aporte de R$ 80 e rendimento de R$ 16. Saem R$ 35 de saque e R$ 4 de taxa. Há promessa de R$ 10 de bônus. Valor inicial, 320 reais. Rendimento, mais 16 reais. Aporte, mais 80 reais. Bônus futuro, mais 10 reais. Saque, menos 35 reais. Taxa, menos 4 reais.",
+                    "Opção 1. Aumenta R$ 20. Opção 2. Passa a R$ 77. Opção 3. Continua em R$ 12 porque o aporte não é rendimento."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto o resultado líquido acrescentou sem contar aporte e saque?",
+                    "opcoes": ["R$ 57", "R$ 16", "R$ 12"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o aporte fosse de R$ 100, mantendo o rendimento e as saídas?",
+                    "opcoes": ["R$ 377", "R$ 397", "R$ 401"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[0, 1, 3, 4]],
+                  "fim": 2,
+                  "previsao": 2,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. O novo aporte acrescenta R$ 20 à conta anterior.",
+                  "ajuste": "Confira o quadro. Inclua as entradas e saídas efetivas, inclusive a taxa.",
+                  "tente": "Separe o que a pessoa depositou do que a aplicação gerou depois da taxa.",
+                  "explanation": "O saldo de R$ 377 passaria a R$ 397. O ganho líquido continua em R$ 16 menos R$ 4. Aumentar o saldo e obter retorno são situações distintas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada risco a um evento.",
+                "hints": [
+                  "Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
+                  "Compare primeiro as datas e depois os valores nas duas opções elegíveis.",
+                  "Confira quais alternativas cumprem o prazo antes de comparar seus valores."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Por que a escolha muda?",
+                  "titulo": "Data sem folga",
+                  "consulta": "Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Preço de venda cai", "Resgate demora", "Emissor não paga"],
+                    "alvos": ["Risco de crédito", "Risco de mercado", "Risco de liquidez"]
+                  },
+                  "respostas": [
+                    "O risco desaparece.",
+                    "B passa a caber no prazo e paga R$ 15 a mais.",
+                    "C garante o preço anunciado."
+                  ],
+                  "leituras": [
+                    "Pagamento no dia 18. A libera R$ 410 no dia 17. B libera R$ 425 no dia 21. Em C é possível vender antes, a preço incerto. A prioridade é receber a tempo sem vender. Destinos. Risco de crédito, Risco de mercado, Risco de liquidez. Peças. Preço de venda cai, Resgate demora, Emissor não paga.",
+                    "Opção 1. O risco desaparece. Opção 2. B passa a caber no prazo e paga R$ 15 a mais. Opção 3. C garante o preço anunciado."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual resgate previsto atende ao prazo?",
+                    "opcoes": ["A", "B", "C"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o prazo mudar para o dia 23 e o risco de crédito for igual? Entre A e B, qual paga mais até lá?",
+                    "opcoes": ["A", "B", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Compare primeiro as datas e depois os valores nas duas opções elegíveis.",
+                  "ajuste": "Confira o quadro. Compare quem deve pagar, quanto vale a venda e quando o valor fica disponível.",
+                  "tente": "Confira quais alternativas cumprem o prazo antes de comparar seus valores.",
+                  "explanation": "O prazo excluía B no primeiro caso. O adiamento permite comparar os valores sob as hipóteses dadas. Recebimento previsto não é garantia contra inadimplência."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +147,7 @@
       "title": "Guardar, investir e ter um objetivo",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +161,7 @@
       "title": "Risco, retorno, prazo e liquidez",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +169,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Isolar o retorno da movimentação de recursos e rever o critério quando o prazo muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
