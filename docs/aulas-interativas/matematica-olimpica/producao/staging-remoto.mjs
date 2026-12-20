@@ -57,6 +57,33 @@ export async function runUsingAdmin(p, call) {
   return perform(p, call)
 }
 
+// O Members materializa defaultLessonSection até para uma aula sem blocos.
+// Só a seção inicial intacta pode dar lugar ao manifesto de encerramento.
+function isEmptyInitialSection(lessonId, draft, preview) {
+  const { blocks, sections, title } = draft.document
+  return (
+    !blocks.length &&
+    preview.removedSections.length === 1 &&
+    preview.removedSections[0].id === lessonId &&
+    Bun.deepEquals(
+      sections,
+      [
+        {
+          id: lessonId,
+          title,
+          objective: '',
+          intent: 'application',
+          blockIds: [],
+          externalTool: null,
+          workspaceBlockId: null,
+          pendingMedia: [],
+        },
+      ],
+      true,
+    )
+  )
+}
+
 async function perform(p, call) {
   const uuid = () => crypto.randomUUID()
   if (p.action === 'native-audit') {
@@ -214,14 +241,14 @@ async function perform(p, call) {
         final &&
         (draft.canUndoRestore ||
           preview.fingerprint !== draft.revision ||
-          preview.removedSections.length ||
+          (preview.removedSections.length && !isEmptyInitialSection(lesson.id, draft, preview)) ||
           preview.removedExamples.length ||
           draft.document.attachments.length ||
           draft.document.plannedVideos.length ||
           preview.blocks.some((b) => !['preserve', 'create'].includes(b.action)) ||
           (draft.document.blocks.length &&
             (preview.blocks.some((b) => b.action !== 'preserve') ||
-              JSON.stringify(preview.sections) !== JSON.stringify(draft.document.sections))))
+              !Bun.deepEquals(preview.sections, draft.document.sections, true))))
       )
         throw Error('Rascunho do simulado divergente')
       await call('/lessons/' + lesson.id + '/import-learning', 'POST', {
