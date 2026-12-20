@@ -9,23 +9,103 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada pista ao seu papel na decisão.",
+                "hints": [
+                  "Separe a frase do anúncio dos dois materiais.",
+                  "O objetivo da compra já foi atendido."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "A escola doou a cartolina. O que fazer antes de usar o dinheiro separado?",
+                  "titulo": "A feira da escola",
+                  "consulta": "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Faz falta hoje", "Já temos", "Cria pressão"],
+                    "itens": ["Última hora!", "Cartolina", "Lápis"]
+                  },
+                  "respostas": ["Rever o que falta", "Comprar porque há oferta"],
+                  "leituras": [
+                    "Para expor hoje, falta cartolina. Há lápis suficientes. O anúncio da loja termina em uma hora. Espaços. Faz falta hoje, Já temos, Cria pressão. Peças. Última hora!, Cartolina, Lápis.",
+                    "Rever o que falta ou Comprar porque há oferta."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "ajuste": "Confira o que falta para a exposição. A contagem do tempo pertence à propaganda.",
+                  "tente": "Verifique o material disponível antes de escolher outra compra.",
+                  "explanation": "O plano mudou porque chegou o material necessário. O fim da promoção não cria uma necessidade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre só as despesas desta semana.",
+                "hints": [
+                  "A entrada já está no saldo inicial.",
+                  "Quando um gasto diminui, o saldo cresce."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "O transporte ficou R$ 4 mais barato. Qual saldo substitui o anterior?",
+                  "titulo": "Caixa da semana",
+                  "consulta": "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": ["Materiais", "Lanche futuro", "Transporte"],
+                    "valores": [-3200, -1400, -2400]
+                  },
+                  "respostas": ["R$ 20", "R$ 28", "R$ 24"],
+                  "leituras": [
+                    "Entraram R$ 80. A equipe pagou materiais e transporte. O lanche é da próxima semana. Começo com 80 reais. Materiais, menos 32 reais. Lanche futuro, menos 14 reais. Transporte, menos 24 reais.",
+                    "R$ 20 ou R$ 28 ou R$ 24."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[0, 2]],
+                  "fim": 1,
+                  "ajuste": "O lanche pertence à próxima semana. Verifique as duas saídas pagas.",
+                  "tente": "O saldo era vinte e quatro. O desconto devolve quatro ao caixa.",
+                  "explanation": "As despesas caíram de cinquenta e seis para cinquenta e dois reais. O saldo passou de vinte e quatro para vinte e oito."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +115,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +129,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +137,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Diferencie prioridade e publicidade e revise o orçamento de um período.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

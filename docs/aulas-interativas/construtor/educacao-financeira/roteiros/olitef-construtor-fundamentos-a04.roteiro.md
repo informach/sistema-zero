@@ -1,6 +1,6 @@
 # Partes e mudanças de preço
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Uma parte de qual total?
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a04-p01`
 
-**Na tela:** No "Vamos dividir uma coleção em duas partes iguais", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em uma etiqueta, cinquenta por cento também quer dizer metade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe a parte e o todo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma faixa representa quarenta reais", animar duas dobras sucessivas e abrir a faixa mostrando quatro partes alinhadas. No "Um quarto dos quarenta vale dez reais", associar cada valor à fração e só depois ao percentual. Preservar a faixa inteira. No "Agora troque o total por oitenta reais", alinhar as faixas de quarenta e oitenta. Manter um quarto destacado em ambas e revelar os valores dez e vinte.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos dividir uma coleção em duas partes iguais. Uma parte é a metade. Se o total tem dez fichas, a metade tem cinco. Se o total tem vinte, a metade tem dez. O tamanho da metade depende do total que escolhemos.
+[curious] Uma faixa representa quarenta reais. Vamos dobrá-la ao meio. Cada lado representa vinte reais. Agora dobre mais uma vez e abra. Quantas partes iguais você vê? Quanto dinheiro cada uma representa?
 
-[engaging, conversational voice] Em uma etiqueta, cinquenta por cento também quer dizer metade. Para descobrir metade de oito reais, podemos formar dois grupos iguais: quatro em cada grupo. Antes de usar o símbolo de porcentagem, vamos conferir o que ele representa. As partes precisam ser iguais; só separar em dois montes diferentes não forma duas metades.
+[engaging, conversational voice] Um quarto dos quarenta vale dez reais. Na etiqueta, vinte e cinco por cento também indica um quarto. Metade é o mesmo que cinquenta por cento. As quatro partes juntas formam cem por cento.
 
-[engaging, conversational voice] Vamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro. Podemos comparar uma parte de cada vez, mantendo o mesmo todo à vista.
-
-[engaging, conversational voice] Olhe a parte e o todo. Use o total de 40 reais. A metade é 20; um quarto é 10. Podemos dividir o desenho em duas e depois em quatro partes iguais. Se dobrarmos o preço, essas partes também dobram. A fração fica igual; o valor que ela representa muda.
+[engaging, conversational voice] Agora troque o total por oitenta reais. O desenho continua dividido em quatro partes iguais. A fração de cada parte mudou? E o valor em reais? Compare os dois desenhos antes de registrar sua resposta.
 ```
 
 ## Parte 2. Desconto, aumento e nova base
@@ -28,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a04-p02`
 
-**Na tela:** No "Um brinquedo de dez fichas aparece pela metade do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em outro cartaz, o preço caiu de dez para oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O desconto é uma parte que sai do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare as duas etiquetas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar duas mudanças", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma etiqueta mostra quarenta reais", usar duas cópias independentes da etiqueta e separar desconto de preço final. Revelar vinte e trinta e seis. No "Vamos investigar dois descontos seguidos", reunir dez segmentos de dez e retirar um. Substituir a etiqueta por noventa. No "É sobre os noventa reais", repartir noventa em dez segmentos de nove. Retirar um e comparar oitenta e um com oitenta, sem somar as taxas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Um brinquedo de dez fichas aparece pela metade do preço. Metade de dez é cinco. Então a gente paga cinco e deixa de pagar cinco. Um número mostra o desconto; o outro mostra o que será pago. Neste exemplo eles são iguais porque dividimos o preço ao meio.
+[curious] Uma etiqueta mostra quarenta reais. Metade de desconto tira vinte. Já dez por cento tiram quatro, porque uma décima parte de quarenta é quatro. Qual seria o preço a pagar em cada caso?
 
-[engaging, conversational voice] Em outro cartaz, o preço caiu de dez para oito. O desconto foi de duas fichas, mas a compra custa oito. Olhar o antes e o depois ajuda a perceber qual número responde à pergunta. Vamos deixar as duas etiquetas visíveis para comparar.
+[engaging, conversational voice] Vamos investigar dois descontos seguidos. Em um produto de cem reais, o primeiro desconto de dez por cento tira dez. A nova etiqueta mostra noventa. Sobre qual valor a loja calcula o próximo desconto?
 
-[engaging, conversational voice] O desconto é uma parte que sai do preço. O preço final é o que permanece para pagar. Ao mudar o preço de novo, a base da nova mudança pode ser diferente. Use duas etiquetas antes de generalizar a regra.
-
-[engaging, conversational voice] Compare as duas etiquetas. O preço de 40 reais cai pela metade. O desconto é 20 e o preço final também é 20. Agora compare com retirar apenas dez por cento: o desconto seria 4, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.
-
-[engaging, conversational voice] Vamos acompanhar duas mudanças. A primeira etiqueta mostra cem reais. Dez por cento de cem são dez: depois do primeiro desconto, ficam noventa reais. Essa é a nova etiqueta. Outro desconto de dez por cento agora usa os noventa. Dividimos noventa em dez partes iguais: cada parte vale nove. Retiramos nove de noventa e chegamos a oitenta e um reais. Vamos apontar cada etiqueta: cem, noventa, oitenta e um. O total retirado foi dezenove, porque a segunda parte foi calculada sobre outro preço. Fazer dois descontos de dez por cento não é retirar vinte reais de cem.
+[engaging, conversational voice] É sobre os noventa reais. Agora uma décima parte vale nove. Tirando nove de noventa, chegamos a oitenta e um. Compare com tirar vinte de uma só vez. Consegue explicar por que os resultados são diferentes?
 ```

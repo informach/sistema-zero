@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
     },
     {
       "key": "consulta",
@@ -36,6 +20,103 @@
         "items": [],
         "bookPreview": true
       }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha papel e uma forma de colorir. Preserve a reserva.",
+                "hints": [
+                  "Compare o que sobra usando canetas ou giz.",
+                  "Troco é a diferença entre o que se entrega e o que se paga."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Se o grupo pagar R$ 40 com uma nota de R$ 50, qual será o troco?",
+                  "titulo": "Oficina de cartazes",
+                  "consulta": "O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": ["Papel", "Canetas", "Giz", "Adesivos"],
+                    "valores": [-2250, -1750, -1250, -800]
+                  },
+                  "respostas": ["R$ 40", "R$ 10", "R$ 30"],
+                  "leituras": [
+                    "O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40. Começo com 80 reais. Papel, menos 22 reais e 50 centavos. Canetas, menos 17 reais e 50 centavos. Giz, menos 12 reais e 50 centavos. Adesivos, menos 8 reais.",
+                    "R$ 40 ou R$ 10 ou R$ 30."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 1,
+                  "ajuste": "Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.",
+                  "tente": "O valor que ficou no orçamento é diferente do troco da nota.",
+                  "explanation": "Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque só os movimentos de hoje.",
+                "hints": [
+                  "Procure o que já entrou e o que já saiu.",
+                  "Use o saldo de hoje como ponto de partida."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "A cobrança de R$ 15 aconteceu amanhã. Sem outras entradas, qual será o novo saldo?",
+                  "titulo": "Conferência de Pix",
+                  "consulta": "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Depósito", "Limite do cartão", "Pix enviado", "Conta de amanhã"],
+                    "valores": [8000, 5000, -4000, -1500]
+                  },
+                  "respostas": ["R$ 65", "R$ 40", "R$ 25"],
+                  "leituras": [
+                    "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
+                    "R$ 65 ou R$ 40 ou R$ 25."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[0, 2]],
+                  "fim": 2,
+                  "ajuste": "O limite não entrou na conta. A cobrança agendada ainda não saiu.",
+                  "tente": "Retire quinze dos quarenta que ficaram após o Pix.",
+                  "explanation": "O depósito e o Pix deixam quarenta reais. Quando a cobrança sai, ficam vinte e cinco. Crédito disponível não aumenta o saldo."
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -44,7 +125,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -58,7 +139,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -66,6 +147,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Planeje uma compra, confira o troco e reconstrua o saldo da conta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

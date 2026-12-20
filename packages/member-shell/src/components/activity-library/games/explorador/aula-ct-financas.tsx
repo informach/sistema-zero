@@ -1,0 +1,234 @@
+'use client'
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  Check,
+  ClipboardList,
+  Layers,
+  Play,
+  RotateCcw,
+  Wallet,
+  X,
+} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { useFaiscaDrag } from '../faisca-game-kit'
+import type { ExploradorGameProps } from './tipos'
+
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+function reais(valor: number) {
+  return brl.format(valor / 100)
+}
+export function AulaCtFinancas({
+  play,
+  config,
+  marks,
+  disabled,
+  onPlay,
+  onDecide,
+}: ExploradorGameProps<'aula_ct_financas'>) {
+  const t = config.painel
+  const [item, selecionar] = useState<number | null>(null)
+  const [demo, mostrar] = useState(0)
+  useEffect(() => {
+    if (!demo) return
+    const timer = setTimeout(() => mostrar(demo === 3 ? 0 : demo + 1), demo === 2 ? 1600 : 950)
+    return () => clearTimeout(timer)
+  }, [demo])
+  const feito = marks.has('concluida')
+  const etapa = feito || marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
+  const locked = etapa || disabled || demo > 0
+  const decide = onDecide ?? onPlay
+  const vazio = play.pecas.every((v) => v === -1)
+  const pronto = play.pecas.length > 0 && !play.pecas.includes(-1)
+  const ativo = demo === 1 ? 0 : item
+  const pecas =
+    demo === 2
+      ? t.tipo === 'extrato'
+        ? [0]
+        : play.pecas.map((v, i) => (i === 0 ? 0 : v))
+      : play.pecas
+  function salvar(pecas: readonly number[]) {
+    if (locked) return
+    selecionar(null)
+    onPlay({ ...play, pecas, confirmou: false, fim: null })
+  }
+  function mover(i: number, d: number) {
+    if (t.tipo === 'extrato' || locked || !Number.isInteger(d) || d < 0 || d >= t.alvos.length)
+      return
+    const antes = play.pecas.indexOf(i)
+    const nova = play.pecas.slice()
+    if (antes !== -1) nova[antes] = nova[d] ?? -1
+    nova[d] = i
+    salvar(nova)
+  }
+  const drag = useFaiscaDrag((i, d) => mover(Number(i), Number(d)))
+  const saldo = t.tipo === 'extrato' ? pecas.reduce((v, i) => v + (t.valores[i] ?? 0), t.base) : 0
+  const exemplo = demo === 1 || demo === 2
+  const itens = exemplo && t.tipo !== 'extrato' ? ['R$ 6', 'R$ 10'] : t.itens
+  const Icon = t.tipo === 'extrato' ? Wallet : t.tipo === 'etapas' ? Layers : ClipboardList
+  return (
+    <div className="ct-painel" data-painel={t.tipo}>
+      <header>
+        <Icon aria-hidden />
+        <strong>{config.titulo}</strong>
+        <ZappyOuvirButton
+          textos={[config.leituras[etapa ? 1 : 0]]}
+          rotulo={etapa ? 'Ouvir as opções' : 'Ouvir os dados'}
+          compacto
+        />
+      </header>
+      <p>{config.consulta}</p>
+      {t.tipo === 'extrato' ? (
+        <>
+          <div className="ct-recibos">
+            {itens.map((nome, i) => {
+              const v = t.valores[i] ?? 0
+              const P = v < 0 ? ArrowUpRight : ArrowDownLeft
+              const inclui = pecas.includes(i)
+              if (etapa && !inclui) return null
+              return (
+                <button
+                  key={nome}
+                  type="button"
+                  disabled={locked}
+                  aria-pressed={inclui}
+                  aria-label={`${nome}, ${v < 0 ? 'menos' : 'mais'} ${reais(Math.abs(v))}`}
+                  data-exemplo={ativo === i}
+                  onClick={() => salvar(inclui ? pecas.filter((x) => x !== i) : [...pecas, i])}
+                >
+                  <P aria-hidden />
+                  <span>{nome}</span>
+                  <b>
+                    {v < 0 ? '−' : '+'} {reais(Math.abs(v))}
+                  </b>
+                  <span className="ct-tick">{inclui && <Check aria-hidden />}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="ct-total" data-falta={saldo < 0} aria-live="polite" aria-atomic="true">
+            <span>
+              Início <b>{reais(t.base)}</b>
+            </span>
+            <span>
+              {saldo < 0 ? 'Faltam' : 'Resultado'} <b key={saldo}>{reais(Math.abs(saldo))}</b>
+            </span>
+          </div>
+        </>
+      ) : (
+        <>
+          {!etapa && (
+            <div className="ct-itens">
+              {itens.map((nome, i) => (
+                <button
+                  type="button"
+                  key={nome}
+                  {...drag.bind(String(i), locked)}
+                  disabled={locked}
+                  aria-pressed={ativo === i}
+                  data-emuso={pecas.includes(i)}
+                  onClick={drag.tap(() => selecionar(item === i ? null : i))}
+                >
+                  {nome}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="ct-alvos" data-linha={t.tipo === 'etapas'}>
+            {(exemplo ? ['Metade de R$ 12', 'Metade de R$ 20'] : t.alvos).map((nome, d) => {
+              const i = pecas[d] ?? -1
+              const valor = itens[i]
+              return (
+                <button
+                  type="button"
+                  key={nome}
+                  disabled={locked}
+                  data-fg-drop={d}
+                  data-cheio={i !== -1}
+                  onClick={() => {
+                    if (item !== null) mover(item, d)
+                    else if (i !== -1) salvar(pecas.map((v, k) => (k === d ? -1 : v)))
+                  }}
+                >
+                  <span>
+                    {t.tipo === 'etapas' && <em>{d + 1}</em>}
+                    {nome}
+                  </span>
+                  <b key={valor} aria-live="polite">
+                    {valor ?? 'Colocar aqui'}
+                    {valor && !locked && <RotateCcw aria-hidden />}
+                  </b>
+                </button>
+              )
+            })}
+          </div>
+        </>
+      )}
+      {etapa ? (
+        <>
+          {marks.has('ajustar') && <p>{config.depois}</p>}
+          <div className="ct-escolhas">
+            {config.respostas.map((op, i) => (
+              <button
+                key={op}
+                type="button"
+                disabled={disabled}
+                aria-pressed={play.fim === i}
+                data-erro={marks.has('ajustar') && play.fim === i}
+                onClick={() => decide({ ...play, fim: i })}
+              >
+                {play.fim === i &&
+                  (feito ? <Check aria-hidden /> : marks.has('ajustar') ? <X aria-hidden /> : null)}
+                {op}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <small role="status">
+            {demo
+              ? demo === 3
+                ? 'Agora experimente.'
+                : t.tipo === 'extrato'
+                  ? 'Veja o total mudar e voltar.'
+                  : 'Exemplo com outras peças.'
+              : t.tipo === 'extrato'
+                ? 'Toque para incluir ou retirar um valor.'
+                : item !== null
+                  ? 'Escolha onde colocar a peça.'
+                  : 'Toque na peça e no espaço. Para soltar, toque no espaço de novo.'}
+          </small>
+          <div className="ct-acoes">
+            {vazio && (
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  selecionar(null)
+                  mostrar(demo ? 0 : 1)
+                }}
+              >
+                {demo ? <X aria-hidden /> : <Play aria-hidden />}
+                {demo ? 'Parar' : 'Ver como'}
+              </button>
+            )}
+            <button
+              type="button"
+              className="ct-confirmar"
+              disabled={!pronto || locked}
+              onClick={() => {
+                selecionar(null)
+                decide({ ...play, confirmou: true, fim: null })
+              }}
+            >
+              Conferir
+              <Check aria-hidden />
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

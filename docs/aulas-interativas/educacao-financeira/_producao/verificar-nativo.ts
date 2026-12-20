@@ -442,7 +442,8 @@ for (const course of catalog.courses) {
     assert(isLearningManifest(aula), `Manifesto de aula inválido: ${path}`)
     if (
       aula.courseSlug === 'educacao-financeira-faisca' ||
-      aula.courseSlug === 'educacao-financeira-explorador'
+      aula.courseSlug === 'educacao-financeira-explorador' ||
+      aula.courseSlug === 'educacao-financeira-construtor'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(

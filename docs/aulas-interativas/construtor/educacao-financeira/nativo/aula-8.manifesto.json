@@ -9,23 +9,103 @@
       "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a08-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua o saldo de hoje.",
+                "hints": [
+                  "Marque o que já entrou de verdade.",
+                  "Compare trinta e sete com o saldo de hoje."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "depois": "No mês seguinte o saldo chegou a R$ 37 sem depósitos ou saídas. Qual foi o rendimento?",
+                  "titulo": "Extrato comentado",
+                  "consulta": "Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 2000,
+                    "itens": ["Juros previstos", "Depósito feito", "Limite disponível"],
+                    "valores": [200, 1500, 3000]
+                  },
+                  "respostas": ["R$ 17", "R$ 2", "R$ 15"],
+                  "leituras": [
+                    "Havia R$ 20. Houve um aporte de R$ 15. O rendimento só foi anunciado para o mês seguinte. Começo com 20 reais. Juros previstos, mais 2 reais. Depósito feito, mais 15 reais. Limite disponível, mais 30 reais.",
+                    "R$ 17 ou R$ 2 ou R$ 15."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 15,
+                  "inicio": [[1]],
+                  "fim": 1,
+                  "ajuste": "Separe dinheiro depositado de limite e de promessa futura.",
+                  "tente": "Os quinze já faziam parte do saldo antes do rendimento.",
+                  "explanation": "Dos dezessete reais de crescimento total, quinze foram aporte e dois foram rendimento."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada risco à pista certa.",
+                "hints": [
+                  "Comece pelo prazo. Depois, veja quem deve.",
+                  "Verifique o dia em que o dinheiro já deve estar disponível."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "depois": "Hoje é dia 10. Você precisa do recurso amanhã. Qual prazo serve?",
+                  "titulo": "Três perguntas",
+                  "consulta": "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Liquidez", "Crédito", "Mercado"],
+                    "itens": ["Preço caiu", "Só libera no dia 30", "Emissor não pagou"]
+                  },
+                  "respostas": ["Resgate hoje", "Somente no dia 30"],
+                  "leituras": [
+                    "Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço. Espaços. Liquidez, Crédito, Mercado. Peças. Preço caiu, Só libera no dia 30, Emissor não pagou.",
+                    "Resgate hoje ou Somente no dia 30."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 16,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "ajuste": "Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.",
+                  "tente": "O dia trinta fica depois do prazo do dia onze.",
+                  "explanation": "Um valor maior no futuro não resolve uma necessidade de amanhã. O prazo também faz parte da escolha."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +115,7 @@
       "title": "Guardar, investir e ter um objetivo",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +129,7 @@
       "title": "Risco, retorno, prazo e liquidez",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +137,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Leia a origem do saldo e confronte um prazo com diferentes riscos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }
