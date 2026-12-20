@@ -134,7 +134,7 @@ test('festa e decoração voltam da tentativa ativa sem depender do navegador', 
   const item = items[4]!,
     g = games[4]!
   for (const event of ['ride', 'dance'] as const)
-    for (const theme of ['garden', 'sky', 'space']) {
+    for (const theme of ['garden', 'sky', 'space'] as const) {
       const variant = item.variants.find((v) => v.title === festas[event])!
       const home = toLearnerActivityContent(g, variant.id)!
       const template = playerView({ content: home })
