@@ -160,27 +160,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-37-conferir"],
+      "blockKeys": ["video-37-conferir", "verificacao"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
         "blockIds": ["video-37-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
       }
     }
   ]

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { AMBIENTES, noServico, variaveis } from '../../../../scripts/cursos/lib/railway'
+import { withMaterials } from './apoios'
 import { createAdminTransport } from './staging-admin'
 import { runUsingAdmin } from './staging-remoto.mjs'
 
@@ -41,32 +42,6 @@ const importKey = (file: string) => createHash('sha256').update(file).digest('he
 const selected = process.argv.find((x) => x.startsWith('--only='))?.slice(7)
 const courses = catalog.courses.filter((c: any) => !selected || c.profile === selected)
 const action = process.argv[2]
-
-function withMaterials(document: any, first: boolean) {
-  if (!first) return document
-  const key = 'apoios-opcionais-matematica'
-  return {
-    ...document,
-    blocks: [
-      ...document.blocks,
-      { key, content: { kind: 'materials', title: 'Apoios opcionais do curso', items: [] } },
-    ],
-    sections: [
-      ...document.sections,
-      {
-        key,
-        title: 'Consultar e relembrar',
-        objective: 'Consultar o apoio quando precisar; a prática principal é interativa.',
-        intent: 'explanation',
-        blockKeys: [key],
-        workspaceKey: null,
-        externalTool: null,
-        pendingMedia: [],
-        completion: { version: 1, blockIds: [] },
-      },
-    ],
-  }
-}
 
 if (action === 'probe' || action === 'area') {
   const result = await call({ action })
