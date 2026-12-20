@@ -47,7 +47,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 1,
-                  "depois": "Se o grupo pagar R$ 40 com uma nota de R$ 50, qual será o troco?",
+                  "depois": "Agora imagine o kit com canetas. Ele custa R$ 40. Quanto volta de uma nota de R$ 50?",
                   "titulo": "Oficina de cartazes",
                   "consulta": "O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
                   "painel": {
@@ -68,7 +68,7 @@
                   "inicio": [[0, 1], [0, 2]],
                   "fim": 1,
                   "ajuste": "Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.",
-                  "tente": "O valor que ficou no orçamento é diferente do troco da nota.",
+                  "tente": "O troco sai dos cinquenta reais entregues ao caixa. Desconte só o preço do kit com canetas.",
                   "explanation": "Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez."
                 }
               }
@@ -76,7 +76,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -88,9 +88,9 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 2,
-                  "depois": "A cobrança de R$ 15 aconteceu amanhã. Sem outras entradas, qual será o novo saldo?",
+                  "depois": "Amanhã serão cobrados R$ 15. Sem outros movimentos, quanto vai sobrar?",
                   "titulo": "Conferência de Pix",
-                  "consulta": "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+                  "consulta": "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
                   "painel": {
                     "tipo": "extrato",
                     "base": 0,
@@ -99,7 +99,7 @@
                   },
                   "respostas": ["R$ 65", "R$ 40", "R$ 25"],
                   "leituras": [
-                    "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
+                    "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
                     "R$ 65 ou R$ 40 ou R$ 25."
                   ]
                 },

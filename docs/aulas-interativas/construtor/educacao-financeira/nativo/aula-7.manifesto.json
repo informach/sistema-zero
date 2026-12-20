@@ -38,7 +38,7 @@
                 "config": {
                   "mechanic": "aula_ct_financas",
                   "cena": 13,
-                  "depois": "Uma loja precisa aumentar o preço do pão imediatamente?",
+                  "depois": "A mudança da Selic obriga a loja a aumentar o preço do pão imediatamente?",
                   "titulo": "Boletim da economia",
                   "consulta": "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
                   "painel": {

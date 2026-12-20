@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Registre o que entrou e saiu. Reserve a compra para o fim da conta.",
+                "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
                 "hints": [
                   "Inclua o pagamento, a venda e a compra.",
                   "Junte quarenta e seis e quatro. Compare com cinquenta."

@@ -63,6 +63,7 @@ export function AulaCtFinancas({
     salvar(nova)
   }
   const drag = useFaiscaDrag((i, d) => mover(Number(i), Number(d)))
+  const orcamento = t.tipo === 'extrato' && t.base > 0 && t.valores.every((v) => v < 0)
   const saldo = t.tipo === 'extrato' ? pecas.reduce((v, i) => v + (t.valores[i] ?? 0), t.base) : 0
   const exemplo = demo === 1 || demo === 2
   const itens = exemplo && t.tipo !== 'extrato' ? ['R$ 6', 'R$ 10'] : t.itens
@@ -78,7 +79,11 @@ export function AulaCtFinancas({
           compacto
         />
       </header>
-      <p>{config.consulta}</p>
+      <p>
+        {exemplo && t.tipo !== 'extrato'
+          ? 'Exemplo de treino. Veja como colocar uma peça e soltá-la de novo.'
+          : config.consulta}
+      </p>
       {t.tipo === 'extrato' ? (
         <>
           <div className="ct-recibos">
@@ -111,8 +116,14 @@ export function AulaCtFinancas({
             <span>
               Início <b>{reais(t.base)}</b>
             </span>
+            {orcamento && (
+              <span>
+                Usado <b>{reais(t.base - saldo)}</b>
+              </span>
+            )}
             <span>
-              {saldo < 0 ? 'Faltam' : 'Resultado'} <b key={saldo}>{reais(Math.abs(saldo))}</b>
+              {saldo < 0 ? 'Faltam' : orcamento ? 'Sobra' : 'Resultado'}{' '}
+              <b key={saldo}>{reais(Math.abs(saldo))}</b>
             </span>
           </div>
         </>
@@ -167,7 +178,7 @@ export function AulaCtFinancas({
       )}
       {etapa ? (
         <>
-          {marks.has('ajustar') && <p>{config.depois}</p>}
+          {play.fim !== null && !marks.has('etapa-2') && !feito && <p>{config.depois}</p>}
           <div className="ct-escolhas">
             {config.respostas.map((op, i) => (
               <button

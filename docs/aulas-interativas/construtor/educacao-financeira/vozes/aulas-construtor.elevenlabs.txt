@@ -12,13 +12,13 @@ Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. O 
 
 Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.
 
-Se o grupo pagar R$ 40 com uma nota de R$ 50, qual será o troco?
+Agora imagine o kit com canetas. Ele custa R$ 40. Quanto volta de uma nota de R$ 50?
 
-O valor que ficou no orçamento é diferente do troco da nota.
+O troco sai dos cinquenta reais entregues ao caixa. Desconte só o preço do kit com canetas.
 
 Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez.
 
-Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.
+Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.
 
 R$ 65 ou R$ 40 ou R$ 25.
 
@@ -28,11 +28,11 @@ Procure o que já entrou e o que já saiu.
 
 Use o saldo de hoje como ponto de partida.
 
-Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.
+Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.
 
 O limite não entrou na conta. A cobrança agendada ainda não saiu.
 
-A cobrança de R$ 15 aconteceu amanhã. Sem outras entradas, qual será o novo saldo?
+Amanhã serão cobrados R$ 15. Sem outros movimentos, quanto vai sobrar?
 
 Retire quinze dos quarenta que ficaram após o Pix.
 
@@ -252,7 +252,7 @@ Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-l
 
 Doze menos dez são dois pontos percentuais. A etiqueta pertence ao pão.
 
-Uma loja precisa aumentar o preço do pão imediatamente?
+A mudança da Selic obriga a loja a aumentar o preço do pão imediatamente?
 
 Confira o preço do pão na notícia depois da decisão.
 
@@ -312,7 +312,7 @@ Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-l
 
 Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.
 
-Hoje é dia 10. Você precisa do recurso amanhã. Qual prazo serve?
+Hoje é dia 10. O dinheiro precisa estar disponível antes do dia 11. Qual prazo serve?
 
 O dia trinta fica depois do prazo do dia onze.
 
@@ -332,13 +332,13 @@ Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-l
 
 O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.
 
-Qual regra combina inflação e taxa definida?
+Se a inflação mudar, qual regra ainda soma uma taxa fixa ao índice de preços?
 
 O CDI é referência de juros. A pergunta procura inflação.
 
 O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos.
 
-Selic e CDI são referências de juros. IPCA e IGP-M acompanham preços. TR significa Taxa Referencial. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.
+Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.
 
 Não, falta saber o CDI ou Sim, basta usar a inflação.
 
@@ -348,7 +348,7 @@ A taxa básica é a Selic. O índice amplo é o IPCA.
 
 Qual referência foi combinada?
 
-Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic e CDI são referências de juros. IPCA e IGP-M acompanham preços. TR significa Taxa Referencial.
+Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.
 
 Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.
 
@@ -442,7 +442,7 @@ Uma ação foi comprada por R$ 50, pagou R$ 4 de dividendo e foi vendida por R$ 
 
 Ganho de R$ 4 ou Perda de R$ 4 ou Empate.
 
-Registre o que entrou e saiu. Reserve a compra para o fim da conta.
+Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.
 
 Inclua o pagamento, a venda e a compra.
 

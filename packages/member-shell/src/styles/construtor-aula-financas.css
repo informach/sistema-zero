@@ -118,6 +118,7 @@
     padding: 10px 16px;
     border-radius: 14px;
     justify-content: space-between;
+    flex-wrap: wrap;
     text-align: left;
     font-size: 0.86em;
   }
@@ -198,6 +199,17 @@
   }
   .ct-painel .ct-total[data-falta="true"] span:last-child {
     color: #932e21;
+  }
+  @container (max-width: 322px) {
+    .ct-painel .ct-total:has(span:nth-child(3)) {
+      display: grid;
+      gap: 4px;
+    }
+    .ct-painel .ct-total:has(span:nth-child(3)) span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
   @container (max-width: 280px) {
     .ct-painel .ct-alvos button,

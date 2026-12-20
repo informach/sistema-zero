@@ -27,16 +27,16 @@
         "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. O grupo tem R$ 80. Precisa de papel e de um item para colorir. A reserva mínima é R$ 40.",
         "inicio": [[0, 1], [0, 2]],
         "ajuste": "Confira se há papel, uma forma de colorir e pelo menos quarenta reais. Deixe os enfeites para depois.",
-        "depois": "Se o grupo pagar R$ 40 com uma nota de R$ 50, qual será o troco?",
+        "depois": "Agora imagine o kit com canetas. Ele custa R$ 40. Quanto volta de uma nota de R$ 50?",
         "fim": 1,
-        "tente": "O valor que ficou no orçamento é diferente do troco da nota.",
+        "tente": "O troco sai dos cinquenta reais entregues ao caixa. Desconte só o preço do kit com canetas.",
         "explanation": "Os dois kits cabem no plano. O mais caro custa quarenta reais. De uma nota de cinquenta voltam dez."
       },
       {
         "cena": 2,
         "config": {
           "titulo": "Conferência de Pix",
-          "consulta": "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+          "consulta": "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
           "painel": {
             "tipo": "extrato",
             "base": 0,
@@ -45,7 +45,7 @@
           },
           "respostas": ["R$ 65", "R$ 40", "R$ 25"],
           "leituras": [
-            "Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
+            "Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã. Começo com 0 reais. Depósito, mais 80 reais. Limite do cartão, mais 50 reais. Pix enviado, menos 40 reais. Conta de amanhã, menos 15 reais.",
             "R$ 65 ou R$ 40 ou R$ 25."
           ]
         },
@@ -54,10 +54,10 @@
           "Procure o que já entrou e o que já saiu.",
           "Use o saldo de hoje como ponto de partida."
         ],
-        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. O cartão tem limite e uma cobrança agendada para amanhã.",
+        "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Hoje entrou um depósito e saiu um Pix. Há um limite no cartão e uma conta agendada para amanhã.",
         "inicio": [[0, 2]],
         "ajuste": "O limite não entrou na conta. A cobrança agendada ainda não saiu.",
-        "depois": "A cobrança de R$ 15 aconteceu amanhã. Sem outras entradas, qual será o novo saldo?",
+        "depois": "Amanhã serão cobrados R$ 15. Sem outros movimentos, quanto vai sobrar?",
         "fim": 2,
         "tente": "Retire quinze dos quarenta que ficaram após o Pix.",
         "explanation": "O depósito e o Pix deixam quarenta reais. Quando a cobrança sai, ficam vinte e cinco. Crédito disponível não aumenta o saldo."
@@ -403,7 +403,7 @@
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
         "inicio": [[2, 0, 1]],
         "ajuste": "Doze menos dez são dois pontos percentuais. A etiqueta pertence ao pão.",
-        "depois": "Uma loja precisa aumentar o preço do pão imediatamente?",
+        "depois": "A mudança da Selic obriga a loja a aumentar o preço do pão imediatamente?",
         "fim": 1,
         "tente": "Confira o preço do pão na notícia depois da decisão.",
         "explanation": "A meta foi alterada pelo Copom. O preço do pão pode permanecer igual. Os efeitos na economia não são automáticos."
@@ -502,7 +502,7 @@
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Liquidez trata do acesso a tempo. Crédito envolve quem deve pagar. Mercado envolve mudança de preço.",
         "inicio": [[1, 2, 0]],
         "ajuste": "Atraso de acesso, falta de pagamento e queda de preço são problemas diferentes.",
-        "depois": "Hoje é dia 10. Você precisa do recurso amanhã. Qual prazo serve?",
+        "depois": "Hoje é dia 10. O dinheiro precisa estar disponível antes do dia 11. Qual prazo serve?",
         "fim": 0,
         "tente": "O dia trinta fica depois do prazo do dia onze.",
         "explanation": "Um valor maior no futuro não resolve uma necessidade de amanhã. O prazo também faz parte da escolha."
@@ -536,7 +536,7 @@
         "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Prefixada tem taxa definida. Pós-fixada acompanha uma referência. Híbrida combina os dois elementos.",
         "inicio": [[1, 2, 0]],
         "ajuste": "O número cem no CDI indica quanto da referência se usa. O CDI ainda pode variar.",
-        "depois": "Qual regra combina inflação e taxa definida?",
+        "depois": "Se a inflação mudar, qual regra ainda soma uma taxa fixa ao índice de preços?",
         "fim": 2,
         "tente": "O CDI é referência de juros. A pergunta procura inflação.",
         "explanation": "O IPCA acompanha preços. A parte de quatro por cento foi combinada no início. Conhecer a regra não elimina os riscos."
@@ -545,7 +545,7 @@
         "cena": 18,
         "config": {
           "titulo": "Guia de indicadores",
-          "consulta": "Selic e CDI são referências de juros. IPCA e IGP-M acompanham preços. TR significa Taxa Referencial.",
+          "consulta": "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
           "painel": {
             "tipo": "ligar",
             "alvos": [
@@ -557,7 +557,7 @@
           },
           "respostas": ["Não, falta saber o CDI", "Sim, basta usar a inflação"],
           "leituras": [
-            "Selic e CDI são referências de juros. IPCA e IGP-M acompanham preços. TR significa Taxa Referencial. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
+            "Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços. Espaços. Taxa básica de juros, Preços ao consumidor · índice amplo, Referência de depósitos entre bancos. Peças. CDI, IPCA, Selic, IGP-M.",
             "Não, falta saber o CDI ou Sim, basta usar a inflação."
           ]
         },
@@ -566,7 +566,7 @@
           "A taxa básica é a Selic. O índice amplo é o IPCA.",
           "Qual referência foi combinada?"
         ],
-        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic e CDI são referências de juros. IPCA e IGP-M acompanham preços. TR significa Taxa Referencial.",
+        "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Selic é a taxa básica. CDI liga-se a depósitos entre bancos. IPCA mede preços ao consumidor. IGP-M é um índice geral de preços.",
         "inicio": [[2, 1, 0]],
         "ajuste": "Separe o IPCA do IGP-M. Os dois olham preços, mas medem conjuntos diferentes.",
         "depois": "Uma aplicação acompanha o CDI. A inflação aumentou. Dá para calcular o ganho só com essa notícia?",
@@ -723,7 +723,7 @@
             "Ganho de R$ 4 ou Perda de R$ 4 ou Empate."
           ]
         },
-        "prompt": "Registre o que entrou e saiu. Reserve a compra para o fim da conta.",
+        "prompt": "Registre a compra, a venda e o que a empresa pagou. Ignore preços de outros dias.",
         "hints": [
           "Inclua o pagamento, a venda e a compra.",
           "Junte quarenta e seis e quatro. Compare com cinquenta."

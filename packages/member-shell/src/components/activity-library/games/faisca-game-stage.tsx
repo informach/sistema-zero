@@ -277,7 +277,11 @@ function GameStage({
       <div className="flex items-start gap-3">
         <button
           type="button"
-          aria-label="Ouvir a pergunta de novo"
+          aria-label={
+            config.mechanic === 'aula_ct_financas'
+              ? 'Mostrar a pergunta de novo'
+              : 'Ouvir a pergunta de novo'
+          }
           onClick={() => setSaid(asked)}
           className="shrink-0 rounded-full"
         >
@@ -298,7 +302,12 @@ function GameStage({
             passed ? 'border-emerald-300' : checked ? 'border-amber-300' : 'border-sky-200',
           )}
         >
-          <p className="min-w-0 flex-1">{balloon}</p>
+          <p className="min-w-0 flex-1">
+            {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
+              <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
+            )}
+            {balloon}
+          </p>
           <ZappyOuvirButton
             key={balloon}
             textos={[balloon]}
