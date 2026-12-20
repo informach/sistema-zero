@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1dcb59be44258b117e91ec766ac66221d6f54617'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3d2c56758f73fde672adb2ddab8f41be25afe557'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -24,8 +24,18 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
+            docs/como-fazer
+            docs/como-fazer-adulto
+      - uses: actions/checkout@v5
+        with:
+          ref: fe632928515038e7b7abaa4fe496fc9b0a8ca797
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: |
+            docs/como-fazer
+            docs/como-fazer-adulto
       - uses: ./.github/actions/setup-railway
-      - name: percursos
+      - name: ajuda
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -70,70 +80,48 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const publication=readFileSync(math+'publicacao-remota.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return link(p,call)')+'\n'+publication+'\n'+link.toString()
-          async function link(p,call){
-           const libs=new Map()
-           let after=''
-           for(let n=0;n<80;n++){
-            const res=await call('/activity-libraries?limit=20'+after)
-            for(const l of res.items)libs.set(l.slug,l.id)
-            if(!res.nextCursor)break
-            after='&after='+encodeURIComponent(JSON.stringify(res.nextCursor))
+          const source=original.replace('return perform(p, call)','return help(p,call)')+'\n'+help.toString()
+          async function help(p,call){
+           const {adult,targets}=p.payload
+           const base=adult?'/adult/help/tutorials':'/help/tutorials'
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const {tutorials}=await call(base)
+           const summary={adult,total:targets.length,current:0,updated:0,pending:[]}
+           for(const {slug,before,draft} of targets){
+           const found=tutorials.filter(t=>t.slug===slug&&t.status==='published')
+           if(found.length!==1){summary.pending.push([slug,'ausente']);continue}
+           const path=base+'/'+found[0].id
+           const t=await call(path)
+           if(t.slug!==slug||t.status!=='published'||!t.published)throw Error('identidade')
+           if(same(t.published,draft)){summary.current++;continue}
+           if(same(before,draft)||(!same(t.draft,t.published)&&!same(t.draft,draft))||!same(before,t.published)){
+           summary.pending.push([slug,t.hasUnpublishedChanges?'rascunho':'outra edição',Object.keys(before).filter(k=>!same(t.published[k],before[k])).join(',')]);continue
            }
-           const {tracks,old}=p.payload
-           const result=[]
-           const matrix=await call('/band-tracks')
-           for(const expected of tracks){
-           const {ageBand,areaSlug,items}=expected
-           const out={ageBand,areaSlug}
-           try{
-           const found=matrix.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand===ageBand&&t.areaSlug===areaSlug)
-           if(found.length!==1)throw Error('identidade')
-           const path='/band-tracks/'+found[0].id
-           const track=await call(path)
-           if(track.status!=='published'||track.archived||track.ageBand!==ageBand||track.areaSlug!==areaSlug)throw Error('trilha')
-           const expectedIds=[]
-           for(const {kind,slug} of items){
-           if(kind==='library'){
-           if(!libs.has(slug))throw Error('biblioteca')
-           expectedIds.push(libs.get(slug))
-           }else if(kind==='course'){
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           const selected=list.items.filter(x=>x.slug===slug&&x.status==='published')
-           if(selected.length!==1)throw Error('curso')
-           expectedIds.push(selected[0].id)
-           }else throw Error('tipo')
+           const saved=same(t.draft,draft)?t:await call(path,'PATCH',{expectedRevision:t.revision,draft})
+           if(!same(saved.draft,draft)||saved.slug!==slug)throw Error('edicao')
+           await call(path+'/publish','POST',{expectedRevision:saved.revision})
+           const check=await call(path)
+           if(!same(check.published,draft)||!same(check.draft,draft)||check.status!=='published')throw Error('confirmacao')
+           summary.updated++
            }
-           const aligned=xs=>xs.length===items.length&&xs.every((x,i)=>x.id===expectedIds[i]&&x.kind===items[i].kind&&x.state==='live')
-           if(ageBand==='realizador'&&areaSlug==='matematica'&&track.name==='Matemática · Realizador'&&track.items.length===23){
-           const extra=track.items.filter(x=>!expectedIds.includes(x.id))
-           if(old.length!==13||extra.length!==13||!old.every(s=>s.startsWith('avaliacao-')&&s.endsWith('-realizador')&&extra.some(x=>x.kind==='library'&&x.id===libs.get(s)&&!x.challenge&&!x.unitId)))throw Error('extras')
-           const retained=expectedIds.map(id=>track.items.find(x=>x.id===id))
-           if(retained.some(x=>!x)||!aligned(retained)||retained.some(x=>x.unitId))throw Error('divergencia')
-           const next=retained.map(({kind,id,challenge})=>({kind,id,challenge,unit:null}))
-           await call(path,'PATCH',{version:track.version,status:'published',items:next})
-           out.detached=extra.length
-           }
-           const live=await call(path)
-           out.matches=aligned(live.items)
-           out.total=live.items.length
-           out.visible=live.items.filter(x=>x.state==='live').length
-           out.examCount=live.items.filter(x=>[...libs.entries()].some(([slug,id])=>slug.startsWith('avaliacao-')&&id===x.id)).length
-           if(!out.matches)out.order=live.items.map(x=>[...libs.entries()].find(([s,id])=>id===x.id)?.[0]??x.kind)
-           }catch(e){out.error=e.message.replace(/[0-9a-f-]{20,}/g,'*').slice(0,100)}
-           result.push(out)
-           }
-           return result
+           return summary
           }
-          const m=read(math+'catalogo-staging.json')
-          const f=read(dir+'educacao-financeira/_producao/catalogo-nativo.json')
-          const old=m.libraries.filter(l=>!m.tracks.some(t=>t.items.some(x=>x.slug===l.slug))).map(l=>l.slug)
-          const tracks=[...m.tracks,...f.tracks.map(t=>({...t,areaSlug:'educacao-financeira'}))].filter(x=>x.audience==='kids')
-          tracks.push({ageBand:'faisca',areaSlug:'computacao',items:comp.map(m=>({kind:'library',slug:m.library.slug}))})
-          const results=request(source,async(p,payload)=>run({...p,payload}),{tracks,old})
-          for(const row of results){console.log('CATALOGO percurso '+JSON.stringify(row));if(!row.matches)process.exitCode=1}
+          for(const adult of [false,true]){
+           const f='docs/como-fazer'+(adult?'-adulto':'')+'/como-fazer.json'
+           const a=read('anterior/'+f),b=read(f)
+           const targets=b.tutorials.map(t=>({slug:t.slug,before:a.tutorials.find(x=>x.slug===t.slug).draft,draft:t.draft}))
+           if(targets.filter(t=>JSON.stringify(t.before)!==JSON.stringify(t.draft)).length!==13)throw Error('escopo')
+           const r=request(source,async(p,payload)=>run({...p,payload}),{adult,targets})
+           const {pending,...summary}=r
+           console.log('CATALOGO ajuda '+JSON.stringify({...summary,blocked:pending.length}))
+           for(const [slug,reason,fields] of pending)console.log('CATALOGO pendencia '+JSON.stringify({adult,slug,reason,fields}))
+          }
           NODE
