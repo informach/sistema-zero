@@ -21,6 +21,29 @@ function runtimeFaisca() {
   )
 }
 
+for (const [band, start] of [
+  ['faisca', 'Criar um jogo'],
+  ['explorador', 'Novo jogo'],
+] as const) {
+  test(`${band}: mantém a faixa ao reabrir o palco e voltar à galeria`, async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.goto(`/?faixa=${band}`)
+    const create = page.getByRole('button', { name: start, exact: true })
+    await create.click()
+    await page
+      .getByRole('button', { name: /^No palco/ })
+      .first()
+      .click()
+    const back = page.locator('[title="Voltar à lista de projetos"]')
+    await back.waitFor()
+    expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
+    await page.reload()
+    await back.click()
+    await expect(create).toBeVisible({ timeout: 15_000 })
+    expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
+  })
+}
+
 test('a escolha do palco e da mesa tem fundo azul mesmo fora da galeria', async ({ page }) => {
   await page.goto('/?faixa=faisca')
   await page.getByRole('button', { name: 'Criar um jogo', exact: true }).click()

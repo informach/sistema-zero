@@ -7,6 +7,7 @@ import {
   PLAYGROUND_DEMO_MISSION,
   PLAYGROUND_LESSON,
   PLAYGROUND_PEDAGOGICAL_BAND,
+  playgroundBandUrl,
 } from './initialQuery'
 
 const EditorPlayground = lazy(async () => {
@@ -62,31 +63,45 @@ export function LandingApp(): JSX.Element {
           </div>
         }
       >
-        <EditorPlayground demoMission={PLAYGROUND_DEMO_MISSION} />
+        <EditorPlayground
+          demoMission={PLAYGROUND_DEMO_MISSION}
+          onExitBand={
+            PLAYGROUND_PEDAGOGICAL_BAND
+              ? () => {
+                  window.history.pushState(null, '', playgroundBandUrl('/'))
+                  setEditorRequested(false)
+                }
+              : undefined
+          }
+        />
       </Suspense>
     )
   }
 
+  const band = PLAYGROUND_PEDAGOGICAL_BAND
+  const repertoire = band ? studioEssentialPackage(band) : null
   const list = (
     <ProjectList
-      {...(PLAYGROUND_PEDAGOGICAL_BAND
+      {...(repertoire
         ? {
-            professional: false,
-            showExamples: false,
-            allowedExtensions: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
-            grantedBlockIds: studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.blocks,
+            allowedExtensions: [repertoire.extensionId],
+            grantedBlockIds: repertoire.blocks,
             extensionPresentation: {
-              offeredIds: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
-              initialIds: [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId],
+              offeredIds: [repertoire.extensionId],
+              initialIds: [repertoire.extensionId],
               detail: 'initial' as const,
             },
           }
         : {})}
-      cenaVivaCreation={PLAYGROUND_PEDAGOGICAL_BAND === 'faisca' ? 'faisca' : undefined}
+      cenaVivaCreation={band === 'faisca' || band === 'explorador' ? band : undefined}
       professional={!PLAYGROUND_PEDAGOGICAL_BAND}
       showExamples={!PLAYGROUND_PEDAGOGICAL_BAND}
       onOpenProject={(projectId) => {
-        window.history.pushState(null, '', `/editor/${encodeURIComponent(projectId)}`)
+        window.history.pushState(
+          null,
+          '',
+          playgroundBandUrl(`/editor/${encodeURIComponent(projectId)}`),
+        )
         setEditorRequested(true)
       }}
     />

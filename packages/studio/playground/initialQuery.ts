@@ -19,6 +19,14 @@ export const PLAYGROUND_DEMO_MISSION = initialQuery.get('missao')
 export const PLAYGROUND_ALL_BLOCKS = initialQuery.get('blocos') === 'todos'
 export const E2E_AUTOSAVE_MS = Number(initialQuery.get('autosave-ms'))
 
+/** Reabrir uma criação de teste deve manter a faixa e o repertório escolhido. */
+export function playgroundBandUrl(path: string): string {
+  if (!PLAYGROUND_PEDAGOGICAL_BAND) return path
+  const params = new URLSearchParams({ faixa: PLAYGROUND_PEDAGOGICAL_BAND })
+  if (PLAYGROUND_ALL_BLOCKS) params.set('blocos', 'todos')
+  return `${path}?${params}`
+}
+
 // `/aula?aula=<curso>/<aula>&bloco=<chave>`: monta o Estúdio de uma aula dos cursos gravados
 // (ver `lessonHarness.tsx`). Sem o parâmetro, nada muda.
 const aula = initialQuery.get('aula')

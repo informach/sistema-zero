@@ -583,7 +583,13 @@ function DualView(): JSX.Element {
   )
 }
 
-export function App({ demoMission }: { demoMission: string | null }): JSX.Element {
+export function App({
+  demoMission,
+  onExitBand,
+}: {
+  demoMission: string | null
+  onExitBand?: () => void
+}): JSX.Element {
   const [view, setView] = useState<View>(() => parseViewFromLocation())
 
   const navigate = (next: View) => {
@@ -607,7 +613,7 @@ export function App({ demoMission }: { demoMission: string | null }): JSX.Elemen
     view.name === 'editor' ? (
       <EditorScreen
         projectId={view.projectId}
-        onExit={() => navigate({ name: 'list' })}
+        onExit={onExitBand ?? (() => navigate({ name: 'list' }))}
         demoMission={demoMission}
       />
     ) : (
