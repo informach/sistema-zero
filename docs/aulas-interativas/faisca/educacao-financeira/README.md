@@ -12,6 +12,27 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
+## Prática nas seis aulas
+
+Cada aula preserva os dois clipes previstos e passa a ter uma terceira seção obrigatória, **Faça você**. A criança retoma o exemplo em “Como no vídeo” e experimenta uma variação em “Agora outro caso”. A apostila continua opcional. O servidor confere ambos os momentos, incluindo as duas etapas de cada um. As pontes repetidas são aposentadas pelas chaves do manifesto.
+
+| Aula | Como no vídeo | Agora outro caso |
+| --- | --- | --- |
+| 1 | Pagar três fichas e localizar as duas restantes | Enviar duas marcas pelo celular de brincadeira e mostrar o saldo |
+| 2 | Escolher o lápis e depois a bola conforme o objetivo | Usar duas e comparar a sobra com a da rodada anterior |
+| 3 | Comparar lápis iguais antes e depois de mudar o preço | Juntar duas às duas já guardadas e localizar as lacunas até seis |
+| 4 | Levar uma ficha à caixa e indicar sua origem | Verificar quais caixas abrem em cada data. Depois de três dias, ambas servem |
+| 5 | Acompanhar quem recebe e quem devolve a ficha | Identificar o governo como destinatário e responsável pelo pagamento |
+| 6 | Mostrar os caminhos de queda e alta do valor | Distinguir o cartão de participação da feira onde ele é negociado |
+
+Os gestos de transferência têm toque, arraste, devolução e demonstração reversível. Cada gesto tem pista própria. Um adulto pode ouvir a instrução e mover conforme a indicação da criança. Evite pedir dados de família ou fazer operações reais. O desafio final da faixa e as três bibliotecas seguem separados do curso.
+
+### Autoria e conferência
+
+- [Textos e direção de vídeo](roteiros/curso.json) e [prática das aulas](roteiros/faca-voce.json). O arquivo [de falas](vozes/aulas-faisca.elevenlabs.txt) é destinado à gravação de Zappy.
+- Na raiz, rode `python3 docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/faisca_pratica.py` depois de editar a prática. Use `--check` para verificar os seis manifestos e o lote de voz sem gravar alterações. O gerador comum também inclui a prática.
+- Rode `bun test ./packages/core/tests/aulas-faisca-financas.test.ts` e `bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts`. Na validação com conta de teste, confira também a retomada de uma tentativa anterior, a atualização das seções e o progresso no curso.
+
 ## Biblioteca de jogos: Básico (dezembro de 2026)
 
 A biblioteca básica de atividades passou a ser um mapa amarelo com 9 jogos em 5 ilhas, como na proposta do canvas "Educação financeira • Faísca • Básico". Cada jogo tem 3 rodadas.

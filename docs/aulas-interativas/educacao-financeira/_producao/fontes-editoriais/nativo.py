@@ -1,6 +1,7 @@
 """Manifestos privados para os importadores reais. Não são DTOs do aluno."""
 from pathlib import Path
 import json,copy,math,re,textwrap,os
+from faisca_pratica import incluir_pratica
 from projeto import REPO,COMMON,TARGETS
 
 NS='informach.educacao-financeira'
@@ -211,6 +212,7 @@ def courses(catalog):
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
                 sections[0]['blockKeys'].append('consulta')
             manifest=dict(version=5,courseSlug=slug,lessonSlug=slug+'-aula-'+str(li),title=l['title'],blocks=blocks,sections=sections)
+            if band=="faisca": incluir_pratica(manifest,li)
             path=folder/'nativo'/f'aula-{li}.manifesto.json';save(path,manifest);native.append(path.relative_to(REPO).as_posix())
         md=['# '+c['name'],'','**Título do curso:** '+c['name'],'','**Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.','','**Descrição longa:** '+('Base comum até o Ensino Médio e formação específica do papel.' if c.get('foundationModule') else 'Explicações, exemplos e retomadas adaptados ao perfil pedagógico. A apostila é consulta opcional. O estudo não promete uma pontuação na olimpíada.'),'','## Módulo 1 · Fundamentos de educação financeira','','**Resumo:** Conhecer as relações, observar exemplos e preparar a aplicação em situações novas.','']
         for li,l in enumerate(lessons,1):

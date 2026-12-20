@@ -1,13 +1,13 @@
-[curious] Debinha está na nossa loja de brincadeira. Ela tem cinco fichas. Aqui, cada ficha representa um real de faz de conta. O lápis custa três. Debinha entrega três fichas e recebe o lápis. Essa é uma troca usando dinheiro.
+[curious] Debinha abriu a carteira. Vamos contar juntos? Uma, duas, três, quatro, cinco fichas! Na nossa loja de brincadeira, cada ficha vale um real de faz de conta.
 
-[engaging, conversational voice] Olhe as fichas que saíram da mão dela. Agora olhe as que ficaram. Ficaram duas. As três que ela entregou não estão mais disponíveis para outra compra. Mudaram de mãos.
+[engaging, conversational voice] Olhe o lápis. Para levar o lápis, Debinha precisa entregar três fichas. Uma vai para a loja. Outra também. E mais uma! Agora o lápis vai para Debinha.
 
-[engaging, conversational voice] Você pode mostrar as duas que ficaram? Vamos acompanhar uma de cada vez. A imagem ajuda a lembrar: tinha cinco, usou três, ficou com duas.
+[engaging, conversational voice] Aponte as fichas que ficaram na carteira. Uma, duas! As outras três estão na loja. Debinha já usou essas três e não pode usá-las outra vez.
 
 [long pause]
 
-[curious] Veja esta conta desenhada. As cinco marcas mostram o dinheiro que está disponível. Debinha vai pagar duas usando o celular de brincadeira.
+[curious] Vamos começar outra história com cinco fichas. Desta vez, o dinheiro de brincadeira aparece na tela de um celular. Cada bolinha azul vale uma ficha. Conte comigo até cinco.
 
-[engaging, conversational voice] O pagamento saiu da conta dela. Duas marcas vão para quem recebeu. Na conta de Debinha, ficaram três. A tela ajudou a fazer o pagamento; ela não criou outras fichas.
+[engaging, conversational voice] Debinha vai pagar duas. Siga as bolinhas com o dedo. Uma sai da tela e chega à loja. A segunda faz o mesmo caminho.
 
-[engaging, conversational voice] Mostre onde estão as três marcas agora. Um pagamento muda o que continua disponível, mesmo quando não entregamos moedas com a mão. Esta é uma história desenhada; não precisamos abrir conta nem fazer um pagamento de verdade.
+[engaging, conversational voice] Quantas ficaram na tela? Vamos ver. Uma, duas, três! O celular ajudou a pagar. Ele não fez dinheiro novo. Estamos só brincando com um desenho.

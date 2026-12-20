@@ -9,23 +9,83 @@
       "plannedVideo": "Título: Guardar para depois\n\nReconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando vou precisar?\n\nRelacionar o momento da necessidade à possibilidade de acesso.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A caixa tinha duas fichas. Debinha colocou outra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a ficha de Debinha para a caixa.",
+                "hints": [
+                  "Olhe a ficha que está fora da caixa.",
+                  "Lembre onde a ficha estava antes de entrar."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "guardar",
+                  "depois": "Agora são três. De onde veio a ficha nova?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "guardar",
+                  "inicio": 1,
+                  "fim": [
+                    1
+                  ],
+                  "ajuste": "A ficha nova ainda está com Debinha.",
+                  "tente": "A caixa só guarda. Quem trouxe a terceira ficha?",
+                  "explanation": "Foi Debinha! A caixa guardou a ficha que ela trouxe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma caixa abre hoje. A outra só abre depois de vários dias.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Debinha precisa da ficha amanhã. Qual caixa abre a tempo?",
+                "hints": [
+                  "Procure o cadeado aberto.",
+                  "Os dias passaram. Confira os dois cadeados."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "prazo",
+                  "depois": "Agora se passaram três dias. Toque em uma caixa que já abre."
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "prazo",
+                  "inicio": 1,
+                  "fim": [
+                    1,
+                    2
+                  ],
+                  "ajuste": "Esta só abre em três dias. Amanhã ainda vai estar fechada.",
+                  "tente": "Olhe os dois cadeados agora.",
+                  "explanation": "Agora as duas abrem! Esperar mudou as opções de Debinha."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,13 +95,17 @@
       "title": "Guardar para depois",
       "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": [
+        "video-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -49,14 +113,40 @@
       "title": "Quando vou precisar?",
       "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": [
+        "video-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir uma ficha nova das guardadas e comparar quando é possível retirar.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "ponte-1",
+    "ponte-2"
   ]
 }

@@ -1,13 +1,13 @@
-[curious] Este cartão representa participar de um negócio de brincadeira. Antes, ele valia cinco fichas. Num caminho da história, passa a valer quatro. No outro, passa a valer seis.
+[curious] Imagine uma loja de brincadeira. Este cartão com uma estrela mostra que alguém tem uma pequena parte da loja. Hoje o cartão vale cinco fichas.
 
-[engaging, conversational voice] Mostre o caminho em que o valor ficou menor. Agora mostre o caminho em que ficou maior. Uma participação pode mudar de valor. Não é o mesmo combinado de devolver um empréstimo.
+[engaging, conversational voice] Vamos imaginar dois caminhos. Em um deles, o cartão passa a valer quatro fichas. No outro, passa a valer seis. Mostre onde o valor ficou menor. E onde ficou maior?
 
-[engaging, conversational voice] Se o cartão aumentou uma vez, podemos prometer que vai aumentar de novo? Não. Os dois caminhos mostram possibilidades diferentes. Vamos observar o que aconteceu, sem transformar uma mudança numa promessa.
+[engaging, conversational voice] O valor pode subir ou descer. Se ele subiu hoje, dá para prometer que vai subir amanhã? Não. Ninguém sabe qual desses caminhos vai acontecer depois.
 
 [long pause]
 
-[curious] Neste desenho há um lugar organizado para pessoas negociarem. Uma quer comprar o cartão de participação. Outra quer vender. O cartão é o que está sendo negociado. O lugar ajuda a organizar esse encontro.
+[curious] Vamos à nossa feira de brincadeira. Debinha trouxe o cartão com a estrela. Ele mostra que ela tem uma pequena parte da loja. Dedé quer comprar esse cartão.
 
-[engaging, conversational voice] Mostre o cartão. Agora mostre o lugar. Eles têm funções diferentes. É como distinguir uma feira do objeto que alguém oferece nela.
+[engaging, conversational voice] Aponte o que está à venda. É o cartão! Agora mostre onde os dois se encontraram. Foi na feira. Uma coisa é o que se vende. Outra é o lugar.
 
-[engaging, conversational voice] Organizar a negociação não promete que o cartão sempre ficará mais valioso. Ele pode mudar de preço. Por enquanto, vamos reconhecer o que é negociado e o ambiente onde as pessoas combinam a negociação.
+[engaging, conversational voice] A feira ajuda as pessoas a se encontrar para comprar e vender. Será que a feira faz o cartão valer sempre mais? Não. O preço ainda pode mudar.

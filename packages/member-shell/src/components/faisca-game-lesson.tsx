@@ -4,6 +4,7 @@ import type { ActivityInteractionView } from '@sistemazero/core/activity-attempt
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
+  parseFaiscaGameState,
 } from '@sistemazero/core/activity-games'
 import {
   FAISCA_GAME_ANSWER_MOMENTO,
@@ -30,6 +31,7 @@ function estadoDo(
   if (typeof raw === 'string')
     try {
       const state = JSON.parse(raw) as ActivityFaiscaGameState
+      if (config.mechanic === 'aula_financas') return parseFaiscaGameState(config, state)
       if (state?.kind === 'faisca_game' && state.play?.mechanic === config.mechanic) return state
     } catch {
       /* Começa de novo. */
@@ -46,7 +48,10 @@ function momentoInicial(
   const ultimo = activity.momentos.length - 1
   if (result?.passed) return ultimo
   const pedido = answers[FAISCA_GAME_ANSWER_MOMENTO]
-  const index = typeof pedido === 'number' && pedido >= 0 && pedido <= ultimo ? pedido : 0
+  const index =
+    typeof pedido === 'number' && Number.isInteger(pedido) && pedido >= 0 && pedido <= ultimo
+      ? pedido
+      : 0
   if (result?.momento?.index === index && result.momento.result === 'passed')
     return Math.min(index + 1, ultimo)
   return index
@@ -80,6 +85,7 @@ export function FaiscaGameMomentos({
   const [index, setIndex] = useState(() => momentoInicial(activity, answers, result))
   /** A tela mudou depois da última conferência: a fala dela não vale mais. */
   const [mexeu, setMexeu] = useState(false)
+  const [reinicios, reiniciar] = useState(0)
   const [dicas, setDicas] = useState(0)
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
@@ -179,7 +185,7 @@ export function FaiscaGameMomentos({
         </div>
       ) : null}
       <FaiscaGameStage
-        key={`${momento.key}:${index}`}
+        key={`${momento.key}:${index}:${reinicios}`}
         stepId={momento.key}
         prompt={momento.interaction.prompt}
         hints={momento.interaction.hints}
@@ -193,7 +199,14 @@ export function FaiscaGameMomentos({
         hintCount={dicas}
         onHint={() => setDicas((n) => n + 1)}
         onChange={(next) => guardar(next)}
-        onReset={() => guardar(createFaiscaGameState(momento.interaction.config))}
+        onReset={() => {
+          // Desmontar também cancela o temporizador da demonstração de transferência.
+          if (momento.interaction.config.mechanic === 'aula_financas') {
+            reiniciar((n) => n + 1)
+            setDicas(0)
+          }
+          guardar(createFaiscaGameState(momento.interaction.config))
+        }}
         onCheck={conferir}
         onDecide={(next) => {
           guardar(next)

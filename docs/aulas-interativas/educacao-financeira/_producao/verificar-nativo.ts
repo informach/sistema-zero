@@ -14,6 +14,8 @@ import {
 } from '../../../../packages/core/src/activity-manifests'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
 
+import { isFaiscaGameActivityCompleta } from '../../../../packages/core/src/learning/faisca-game-server'
+
 const root = resolve(import.meta.dir, '../../../..')
 const json = (path: string): unknown => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 type Catalog = {
@@ -84,7 +86,7 @@ for (const library of catalog.libraries) {
         assert.equal(variant.steps.length, 3, entry.key)
         for (const { workspace } of variant.steps) {
           assert(
-            workspace.kind === 'interactive' && workspace.interaction.kind === 'faisca_game',
+            workspace?.kind === 'interactive' && workspace.interaction.kind === 'faisca_game',
             entry.key,
           )
         }
@@ -101,6 +103,7 @@ for (const library of catalog.libraries) {
         'Requisito precisa de título legível',
       )
       for (const step of variant.steps) {
+        assert(step.workspace, entry.key)
         if (step.workspace.kind !== 'interactive') continue
         steps++
         const definition = step.workspace.interaction
@@ -123,7 +126,7 @@ for (const library of catalog.libraries) {
           )
           assert(solution.mechanic === config.mechanic)
           for (const values of solution.accepted) {
-            const play = {
+            const play: ReturnType<typeof initialArquitetoPlay> = {
               mechanic: solution.mechanic,
               ...((solution.mechanic === 'fin_visionario' ||
                 solution.mechanic === 'fin_realizador') &&
@@ -138,7 +141,7 @@ for (const library of catalog.libraries) {
               evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
               'passed',
             )
-            const wrong =
+            const wrong: ReturnType<typeof initialArquitetoPlay> =
               solution.reason >= 0
                 ? { ...play, reason: (play.reason + 1) % 3 }
                 : initialArquitetoPlay(config)
@@ -156,7 +159,7 @@ for (const library of catalog.libraries) {
           assert.equal(library.slug, 'educacao-financeira-inventor-' + (config.tier ?? 'basico'))
           assert(solution.mechanic === 'fin_inventor')
           for (const values of solution.accepted) {
-            const play = {
+            const play: ReturnType<typeof initialInventorPlay> = {
               mechanic: solution.mechanic,
               values,
               reason: solution.reason,
@@ -166,7 +169,7 @@ for (const library of catalog.libraries) {
               evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
               'passed',
             )
-            const wrong =
+            const wrong: ReturnType<typeof initialInventorPlay> =
               solution.reason >= 0
                 ? { ...play, reason: (play.reason + 1) % 3 }
                 : initialInventorPlay(config)
@@ -186,7 +189,7 @@ for (const library of catalog.libraries) {
           const twice = !config.tier && config.game === 1 && config.round === 3
           for (const values of solution.accepted) {
             const first = twice ? solution.accepted.find((x) => x !== values) : undefined
-            const play = {
+            const play: ReturnType<typeof initialConstructorPlay> = {
               mechanic: solution.mechanic,
               values,
               reason: solution.reason,
@@ -269,7 +272,31 @@ for (const library of catalog.libraries) {
 }
 for (const course of catalog.courses) {
   for (const path of course.lessons) {
-    assert(isLearningManifest(json(path)), `Manifesto de aula inválido: ${path}`)
+    const aula = json(path)
+    assert(isLearningManifest(aula), `Manifesto de aula inválido: ${path}`)
+    if (aula.courseSlug === 'educacao-financeira-faisca') {
+      const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
+      assert(
+        pratica &&
+          'content' in pratica &&
+          pratica.content?.kind === 'interactive' &&
+          pratica.content.required,
+        path,
+      )
+      const atividade = pratica.content.activity
+      assert(
+        atividade.type === 'faisca-game' &&
+          atividade.momentos.length === 2 &&
+          isFaiscaGameActivityCompleta(atividade),
+        path,
+      )
+      assert(
+        aula.sections?.some(
+          (s) => s.intent === 'application' && s.completion?.blockIds.includes('faca-voce'),
+        ),
+        path,
+      )
+    }
     lessons++
   }
 }
