@@ -12,9 +12,7 @@
           "Conte só as fichas que ficaram com Debinha."
         ],
         "inicio": 3,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "Ainda falta. Veja os círculos vazios na loja.",
         "tente": "Conte do lado da carteira. A loja já recebeu as outras.",
         "explanation": "Três foram para a loja. Duas ficaram com Debinha.",
@@ -30,9 +28,7 @@
           "Olhe o celular depois do pagamento. Quantas marcas ainda estão lá?"
         ],
         "inicio": 2,
-        "fim": [
-          3
-        ],
+        "fim": [3],
         "ajuste": "A loja precisa receber duas marcas. Mande mais uma.",
         "tente": "Você contou as que saíram? Procure as que ficaram na tela.",
         "explanation": "Ficaram três. O celular só passou duas marcas para a loja.",
@@ -48,14 +44,9 @@
         "prompt": "Debinha quer desenhar. O que ajuda agora?",
         "depois": "Desenho pronto! Agora ela quer jogar bola. E agora?",
         "rever": "O lápis quebrou. Para terminar o desenho, Debinha precisava de outro.",
-        "hints": [
-          "Imagine fazer um traço no papel.",
-          "Depois do desenho, a brincadeira mudou."
-        ],
+        "hints": ["Imagine fazer um traço no papel.", "Depois do desenho, a brincadeira mudou."],
         "inicio": 1,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "A bola rola. O que faz um risco no papel?",
         "tente": "O desenho já ficou pronto. Procure o que rola.",
         "explanation": "Cada coisa ajudou na sua hora. O plano mudou e a escolha também."
@@ -70,9 +61,7 @@
           "Compare as duas carteiras, ficha por ficha."
         ],
         "inicio": 2,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "Falta usar mais uma ficha.",
         "tente": "Junte os pares. Qual carteira tem uma ficha a mais?",
         "explanation": "Agora sobraram três. Usar uma a menos deixou uma a mais.",
@@ -93,9 +82,7 @@
           "Olhe os novos preços. Em que lado a fila termina antes?"
         ],
         "inicio": 1,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "Este pede três fichas. Compare com o outro lápis.",
         "tente": "A barraca mudou o preço. Conte as fichas de novo.",
         "explanation": "Desta vez, três é menos que quatro. Vale olhar de novo!"
@@ -110,9 +97,7 @@
           "Agora conte só os espaços que ficaram vazios."
         ],
         "inicio": 2,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "Ainda há uma ficha para guardar.",
         "tente": "As fichas cheias já estão guardadas. Quantos espaços estão vazios?",
         "explanation": "Faltavam duas. Com as duas da próxima rodada, chegamos a seis!"
@@ -132,9 +117,7 @@
           "Lembre onde a ficha estava antes de entrar."
         ],
         "inicio": 1,
-        "fim": [
-          1
-        ],
+        "fim": [1],
         "ajuste": "A ficha nova ainda está com Debinha.",
         "tente": "A caixa só guarda. Quem trouxe a terceira ficha?",
         "explanation": "Foi Debinha! A caixa guardou a ficha que ela trouxe."
@@ -144,15 +127,9 @@
         "prompt": "Debinha precisa da ficha amanhã. Qual caixa abre a tempo?",
         "depois": "Agora se passaram três dias. Toque em uma caixa que já abre.",
         "rever": "Uma caixa abre hoje. A outra só abre depois de vários dias.",
-        "hints": [
-          "Procure o cadeado aberto.",
-          "Os dias passaram. Confira os dois cadeados."
-        ],
+        "hints": ["Procure o cadeado aberto.", "Os dias passaram. Confira os dois cadeados."],
         "inicio": 1,
-        "fim": [
-          1,
-          2
-        ],
+        "fim": [1, 2],
         "ajuste": "Esta só abre em três dias. Amanhã ainda vai estar fechada.",
         "tente": "Olhe os dois cadeados agora.",
         "explanation": "Agora as duas abrem! Esperar mudou as opções de Debinha."
@@ -167,14 +144,9 @@
         "prompt": "Dedé pediu emprestado. Quem recebe a ficha de Debinha?",
         "depois": "Chegou o dia de devolver. Para quem vai a ficha?",
         "rever": "Debinha emprestou uma ficha a Dedé. Eles combinaram o dia de devolver.",
-        "hints": [
-          "Quem pediu a ficha foi Dedé.",
-          "Siga a ficha de volta a quem emprestou."
-        ],
+        "hints": ["Quem pediu a ficha foi Dedé.", "Siga a ficha de volta a quem emprestou."],
         "inicio": 2,
-        "fim": [
-          1
-        ],
+        "fim": [1],
         "ajuste": "Debinha já tem a ficha. Toque em quem pediu emprestado.",
         "tente": "Dedé recebeu emprestado. A ficha volta para quem entregou.",
         "explanation": "A ficha voltou para Debinha, como os dois combinaram."
@@ -189,9 +161,7 @@
           "Quem recebeu o empréstimo fez o combinado de pagar."
         ],
         "inicio": 2,
-        "fim": [
-          1
-        ],
+        "fim": [1],
         "ajuste": "A caixa guarda fichas. Olhe para a ponta da seta.",
         "tente": "Debinha emprestou. Quem recebeu as fichas?",
         "explanation": "O governo recebeu e combinou pagar de volta. A caixa só guarda."
@@ -211,9 +181,7 @@
           "Procure o grupo com uma ficha a mais que cinco."
         ],
         "inicio": 2,
-        "fim": [
-          1
-        ],
+        "fim": [1],
         "ajuste": "Seis é mais que cinco. Qual grupo ficou menor?",
         "tente": "Quatro é menos que cinco. Agora procure o grupo maior.",
         "explanation": "Pode subir ou descer. Ninguém pode prometer que sempre vai subir."
@@ -223,14 +191,9 @@
         "prompt": "Na feira de brincadeira, mostre o que está à venda.",
         "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas negociam.",
         "rever": "O cartão representa uma parte do negócio. A feira organiza o encontro.",
-        "hints": [
-          "Procure o cartão com a estrela.",
-          "Onde se encontram quem compra e quem vende?"
-        ],
+        "hints": ["Procure o cartão com a estrela.", "Onde se encontram quem compra e quem vende?"],
         "inicio": 1,
-        "fim": [
-          2
-        ],
+        "fim": [2],
         "ajuste": "A feira é o lugar. Procure o que alguém quer comprar.",
         "tente": "O cartão está à venda. Onde as pessoas se encontram?",
         "explanation": "O cartão é o que se negocia. A feira é o lugar do encontro."

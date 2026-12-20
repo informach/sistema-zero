@@ -44,9 +44,7 @@
                   "mechanic": "aula_financas",
                   "cena": "devolver",
                   "inicio": 2,
-                  "fim": [
-                    1
-                  ],
+                  "fim": [1],
                   "ajuste": "Debinha já tem a ficha. Toque em quem pediu emprestado.",
                   "tente": "Dedé recebeu emprestado. A ficha volta para quem entregou.",
                   "explanation": "A ficha voltou para Debinha, como os dois combinaram."
@@ -74,9 +72,7 @@
                   "mechanic": "aula_financas",
                   "cena": "governo",
                   "inicio": 2,
-                  "fim": [
-                    1
-                  ],
+                  "fim": [1],
                   "ajuste": "A caixa guarda fichas. Olhe para a ponta da seta.",
                   "tente": "Debinha emprestou. Quem recebeu as fichas?",
                   "explanation": "O governo recebeu e combinou pagar de volta. A caixa só guarda."
@@ -94,17 +90,13 @@
       "title": "Conhecer o combinado",
       "objective": "Reconhecer que um empréstimo tem um combinado a conhecer.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -112,17 +104,13 @@
       "title": "Quem recebeu o empréstimo?",
       "objective": "Identificar quem recebeu um empréstimo no desenho de um título público.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -130,22 +118,15 @@
       "title": "Faça você",
       "objective": "Acompanhar a entrega e a devolução de um empréstimo e identificar quem assumiu o compromisso.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "ponte-1",
-    "ponte-2"
-  ]
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

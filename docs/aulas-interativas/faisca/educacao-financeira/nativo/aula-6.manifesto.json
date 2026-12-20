@@ -44,9 +44,7 @@
                   "mechanic": "aula_financas",
                   "cena": "valor",
                   "inicio": 2,
-                  "fim": [
-                    1
-                  ],
+                  "fim": [1],
                   "ajuste": "Seis é mais que cinco. Qual grupo ficou menor?",
                   "tente": "Quatro é menos que cinco. Agora procure o grupo maior.",
                   "explanation": "Pode subir ou descer. Ninguém pode prometer que sempre vai subir."
@@ -74,9 +72,7 @@
                   "mechanic": "aula_financas",
                   "cena": "feira",
                   "inicio": 1,
-                  "fim": [
-                    2
-                  ],
+                  "fim": [2],
                   "ajuste": "A feira é o lugar. Procure o que alguém quer comprar.",
                   "tente": "O cartão está à venda. Onde as pessoas se encontram?",
                   "explanation": "O cartão é o que se negocia. A feira é o lugar do encontro."
@@ -94,17 +90,13 @@
       "title": "Um valor que pode mudar",
       "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -112,17 +104,13 @@
       "title": "O lugar da negociação",
       "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -130,22 +118,15 @@
       "title": "Faça você",
       "objective": "Distinguir as duas mudanças possíveis de valor e separar o cartão do lugar da negociação.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "ponte-1",
-    "ponte-2"
-  ]
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

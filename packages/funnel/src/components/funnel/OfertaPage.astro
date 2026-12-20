@@ -49,7 +49,9 @@ const corpo =
                 ? 'guia-pais'
                 : f.key === AUTISMO_FRUSTRACOES.key
                   ? 'curso-autismo'
-                  : f.parentsCourseSlug ? 'escola-pais' : null
+                  : f.parentsCourseSlug
+                    ? 'escola-pais'
+                    : null
 if (!corpo) throw new Error(`Funil sem corpo de oferta declarado: ${f.key}`)
 ---
 
