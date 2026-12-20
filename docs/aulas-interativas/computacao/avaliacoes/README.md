@@ -24,4 +24,5 @@ A fonte editorial com enunciados, respostas e comentários está em [questoes.ts
 bun docs/aulas-interativas/computacao/avaliacoes/gerar.ts
 bun docs/aulas-interativas/computacao/avaliacoes/gerar.ts --check
 bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
+(cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts)
 ```
