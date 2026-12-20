@@ -1553,6 +1553,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await current()
         .sql`update members.learning_conversations set title='Título copiado incorretamente' where id=${f.id}`
       await current().db.transaction(async (tx) => {
+        // O importador e o reconciliador serializam os horários em UTC, inclusive em bancos com fuso local.
+        await tx.execute(sql`set local time zone 'UTC'`)
         const hash = await readConversationHistoryTargetHash(tx, f.id)
         if (!hash) throw new Error('Destino ausente.')
         const [row] = await tx
