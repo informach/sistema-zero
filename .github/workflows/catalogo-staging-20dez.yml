@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '832753f57a5642efc5616cf8fe001938bbcfd61b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'fe26531eb751dfc1e1606697e7f5b2672b9ef469'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: final603
+      - name: diagnostic605
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -87,37 +87,18 @@ jobs:
            if(found.length!==1)throw Error('curso')
            const tree=await call('/courses/'+found[0].id)
            const rows=tree.modules.flatMap(m=>m.lessons)
-           if(tree.status!=='published'||tree.slug!==slug||tree.audience!=='adult'||![prior.length,prior.length+1].includes(rows.length)||!prior.every((x,i)=>rows[i].isPublished&&x===rows[i].slug)||rows.length>prior.length&&rows.at(-1).slug!==doc.lessonSlug)throw Error('ordem ou situação divergente '+rows.length)
-           const kept=rows.length>prior.length&&rows.at(-1).isPublished
-           phase='cadastro'
-           const [result]=kept?[rows.at(-1)]:await perform({...p,action:'final-lessons',ownedCourseSlugs:[slug],courseId:tree.id,moduleId:tree.modules.at(-1).id,documents:[doc]},call)
-           const path='/lessons/'+result.id+'/draft'
-           function check(d){
-           if(d.slug!==doc.lessonSlug||d.title!==doc.title||d.blocks.length!==2||d.blocks[0].content.kind!=='rich_text'||d.blocks[1].content.kind!=='quiz'||d.blocks[1].content.passingScore!==70||d.blocks[1].content.questions.length!==10||d.plannedVideos?.length||d.attachments.length||d.sections.length!==1||d.sections[0].completion.blockIds.join(',')!==d.blocks[1].id)throw Error('estrutura')
-           if(clean(d.blocks[1].content)!==clean(doc.blocks[1].content))throw Error('questoes')
-           }
-           if(!kept){
-           phase='validacao'
-           const draft=await call(path)
-           if(draft.revision!==result.revision)throw Error('versao')
-           check(draft.document)
-           const cmd=()=>({expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds:[]})
-           const issues=await call(path+'/validate','POST',cmd())
-           if(issues.length)throw Error(issues[0].message)
-           phase='publicacao'
-           await call(path+'/publish','POST',cmd())
-           }
-           phase='releitura'
-           check((await call(path+'/published')).document)
-           const end=(await call('/courses/'+tree.id)).modules.at(-1).lessons.at(-1)
-           if(end.id!==result.id||!end.isPublished)throw Error('ordem')
-           return {slug,published:true,kept,questions:10,score:70}
+           if(tree.status!=='published'||tree.slug!==slug||tree.audience!==p.payload.audience||tree.learner!==p.payload.learner||![prior.length,prior.length+1].includes(rows.length)||!prior.every((x,i)=>rows[i].isPublished&&x===rows[i].slug)||rows.length>prior.length&&rows.at(-1).slug!==doc.lessonSlug)throw Error('ordem ou situação divergente '+rows.length)
+           if(rows.length===prior.length)return {slug,published:true,eligible:prior.length}
+           const lesson=rows.at(-1)
+           const draft=await call('/lessons/'+lesson.id+'/draft')
+           const preview=await call('/lessons/'+lesson.id+'/import-preview','POST',{document:doc,mode:'preserve'})
+           return {slug,published:true,has:lesson.isPublished,undo:draft.canUndoRestore,match:preview.fingerprint===draft.revision,removed:preview.removedSections.length,examples:preview.removedExamples.length,attachments:draft.document.attachments.length,videos:draft.document.plannedVideos.length,blocks:draft.document.blocks.map(b=>b.content.kind),plan:preview.blocks.map(b=>[b.action,b.label]),section:draft.document.sections.length,sectionsEqual:JSON.stringify(preview.sections)===JSON.stringify(draft.document.sections)}
            }catch(e){return {slug,phase,reason:String(e.message).replace(/[a-f0-9-]{20,}/g,'*').slice(0,126)}}
           }
           for(const c of [...read(math+'catalogo-staging.json').courses,...read(dir+'educacao-financeira/_producao/catalogo-nativo.json').courses].filter((_,i)=>[7,8,16,17].includes(i))){
            const docs=(c.lessons??c.modules.flatMap(m=>m.lessons)).map(read)
            const doc=docs.pop(),prior=docs.map(d=>d.lessonSlug)
-           const res=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,doc,prior})
+           const res=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,doc,prior,audience:c.audience,learner:c.learner})
            console.log('CATALOGO final '+JSON.stringify(res))
            if(!res.published)process.exitCode=1
           }
