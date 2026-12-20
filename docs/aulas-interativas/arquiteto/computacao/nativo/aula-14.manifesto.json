@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-14",
+  "title": "Tecnologia em debate",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O painel da estação\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que muda no turno?\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha o painel nas 8 horas da feira e inclua grupos locais na decisão.",
+                "hints": [
+                  "Energia em Wh é potência em W vezes horas de uso.",
+                  "Quem pode propor avisos e questionar escolhas?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "historia": "Um painel automático de avisos substitui cartazes. Se ligado o dia todo, consome energia fora do horário de uso. Se a programação for controlada só por patrocinadores, grupos locais podem perder voz. Combine um horário eficiente com uma regra de participação.",
+                  "titulo": "O painel da estação",
+                  "quadro": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
+                  "grupos": [
+                    {
+                      "nome": "Funcionamento",
+                      "opcoes": ["24 horas", "8 horas"]
+                    },
+                    {
+                      "nome": "Decisão editorial",
+                      "opcoes": ["Conselho local com critérios públicos", "Somente patrocinadores"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto o painel gasta em 8 horas?",
+                    "opcoes": ["0,8 kWh", "2,4 kWh", "8 kWh"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "planos": [[1, 0]],
+                  "ajuste": "Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.",
+                  "tente": "Um horário eficiente não garante que a comunidade participe das decisões.",
+                  "explanation": "Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reduza a espera sem piorar as pausas. Preveja revisão humana.",
+                "hints": [
+                  "Compare os dois indicadores com a situação inicial.",
+                  "O que a equipe pode fazer se o plano falhar no turno real?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "historia": "O novo sistema sugere uma escala para os atendentes. Só reduzir o tempo de espera pode esconder sobrecarga ou excluir pessoas que precisam conversar. Um teste responsável inclui quem realiza o trabalho, um modo de contestar a escala e mais de uma medida.",
+                  "titulo": "O que muda no turno?",
+                  "quadro": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
+                  "grupos": [
+                    {
+                      "nome": "Escala",
+                      "opcoes": ["Plano A", "Plano B"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Equipe pode contestar", "Aplicar sem revisão"]
+                    },
+                    {
+                      "nome": "Monitorar",
+                      "opcoes": ["Só velocidade", "Fila e pausas"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A fila caiu, mas o primeiro plano eliminou três pausas.",
+                  "tente": "Permita contestação e acompanhe os dois indicadores ao longo dos turnos.",
+                  "explanation": "O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O painel da estação",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que muda no turno?",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

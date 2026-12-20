@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-9",
+  "title": "Do arquivo à mensagem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardado no dispositivo\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Em trânsito\n\nDistinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Modelo de aparelho bloqueado. O sistema oferece proteção de disco e perfis de acesso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Proteja a cópia guardada e restrinja quem pode abri-la.",
+                "hints": [
+                  "Renomear não muda a forma como o conteúdo é armazenado.",
+                  "Quem precisa consultar a lista depois que o aparelho é desbloqueado?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "historia": "Uma lista fictícia está em um aparelho da feira. A criptografia de armazenamento protege o conteúdo em repouso. O sistema usa uma chave para liberar a leitura autorizada. Um nome discreto não protege o arquivo. Compare o aparelho bloqueado com a sessão já aberta.",
+                  "titulo": "Guardado no dispositivo",
+                  "quadro": "Modelo de aparelho bloqueado. O sistema oferece proteção de disco e perfis de acesso.",
+                  "grupos": [
+                    {
+                      "nome": "No disco",
+                      "opcoes": ["Renomear arquivo", "Criptografia do sistema"]
+                    },
+                    {
+                      "nome": "Permissões",
+                      "opcoes": ["Apenas equipe autorizada", "Todos os perfis"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "Procure a opção que protege o conteúdo em repouso.",
+                  "tente": "Depois do desbloqueio, o controle de acesso ainda importa.",
+                  "explanation": "O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O relatório só pode chegar à equipe da escola. Nenhuma transmissão real será feita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Proteja a transmissão e limite o destino.",
+                "hints": [
+                  "Proteger uma cópia no disco não protege sozinho o trajeto.",
+                  "O cadeado do canal não escolhe quem recebe."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "historia": "A escola recebe o relatório por um serviço autorizado com conexão protegida por TLS. Esse protocolo protege o trajeto entre aparelho e serviço. O arquivo pode voltar a ser lido no destino. Por isso, ainda precisamos conferir o endereço e o público.",
+                  "titulo": "Em trânsito",
+                  "quadro": "O relatório só pode chegar à equipe da escola. Nenhuma transmissão real será feita.",
+                  "grupos": [
+                    {
+                      "nome": "Trajeto",
+                      "opcoes": ["Conexão sem proteção", "Serviço oficial com TLS"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Mural público", "Equipe autorizada"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "O destinatário autorizado pode ler o relatório?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "canal",
+                  "planos": [[1, 1]],
+                  "ajuste": "Use a conexão protegida oferecida pelo serviço oficial.",
+                  "tente": "Mesmo um canal protegido pode entregar o arquivo ao público errado.",
+                  "explanation": "O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardado no dispositivo",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em trânsito",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir proteção dos dados armazenados, proteção em trânsito e controle de acesso.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

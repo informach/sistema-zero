@@ -1,0 +1,168 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-11",
+  "title": "O que os dados sustentam",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma conclusão grande demais\n\nAvaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Reportagem ou anúncio?\n\nAvaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "IA • “80% da cidade apoiam a feira.” Registro • 8 de 10 membros do clube votaram a favor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Revise o resumo da IA sem extrapolar o grupo ouvido.",
+                "hints": [
+                  "A cada dez votos, quantos foram favoráveis?",
+                  "Examine quem teve acesso à pergunta."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "amostra",
+                  "historia": "Uma ferramenta de inteligência artificial resumiu a consulta do clube de robótica como se toda a cidade tivesse escolhido a feira. O formulário era aberto apenas aos membros do clube. Um cálculo pode estar exato e ainda assim não responder à pergunta que interessa.",
+                  "titulo": "Uma conclusão grande demais",
+                  "quadro": "IA • “80% da cidade apoiam a feira.” Registro • 8 de 10 membros do clube votaram a favor.",
+                  "grupos": [
+                    {
+                      "nome": "Oito de dez representam",
+                      "opcoes": ["8%", "80%", "100%"]
+                    },
+                    {
+                      "nome": "O resultado vale para",
+                      "opcoes": ["Quem respondeu", "A cidade inteira"]
+                    },
+                    {
+                      "nome": "Antes de generalizar",
+                      "opcoes": ["Repetir o resumo", "Ouvir outros grupos"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Esse registro representa toda a cidade?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "amostra",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Converta oito em dez para a escala de cem.",
+                  "tente": "A conta pode estar certa para a amostra e ser inadequada para a cidade. Amplie a escuta.",
+                  "explanation": "Oito de dez equivalem a oitenta por cento entre os respondentes. A seleção pelo clube limita a conclusão."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Vídeo • “Reduza filas em 50%. Compre hoje.” Patrocínio da fabricante. Não há método informado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a finalidade e escolha como verificar a promessa.",
+                "hints": [
+                  "Observe quem financia e o que o vídeo pede ao final.",
+                  "Popularidade não mede o tempo que as pessoas esperaram."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "fontes",
+                  "historia": "Um vídeo com aparência de notícia promete cortar a espera pela metade. Há um aviso de patrocínio da empresa que vende a catraca. Patrocínio não prova que a alegação é falsa. Compare o método de medição, o período e a origem antes de tomar uma decisão.",
+                  "titulo": "Reportagem ou anúncio?",
+                  "quadro": "Vídeo • “Reduza filas em 50%. Compre hoje.” Patrocínio da fabricante. Não há método informado.",
+                  "grupos": [
+                    {
+                      "nome": "Finalidade predominante",
+                      "opcoes": ["Vender", "Informar horários"]
+                    },
+                    {
+                      "nome": "Conferir com",
+                      "opcoes": [
+                        "Número de curtidas",
+                        "Medição independente em turnos equivalentes"
+                      ]
+                    },
+                    {
+                      "nome": "Conclusão agora",
+                      "opcoes": ["Promessa confirmada", "Evidência insuficiente"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "fontes",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "O pedido de compra e o patrocínio apontam um interesse comercial.",
+                  "tente": "Falta uma comparação independente. Deixe a promessa em aberto.",
+                  "explanation": "A fonte tem interesse na venda. Uma comparação justa exige condições semelhantes e dados verificáveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma conclusão grande demais",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Reportagem ou anúncio?",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Avaliar amostra, fonte, finalidade e limites de uma conclusão antes de repassá-la.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
