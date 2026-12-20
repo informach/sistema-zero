@@ -26,9 +26,11 @@ const message = (error: unknown) =>
  */
 export function FamilySubscribeSetup({
   viewerId,
+  trial = false,
   children,
 }: {
   viewerId: string
+  trial?: boolean
   children: ReactNode
 }) {
   const epoch = useRef({ viewerId })
@@ -36,7 +38,12 @@ export function FamilySubscribeSetup({
   const captured = epoch.current
   const isViewerCurrent = useCallback(() => epoch.current === captured, [captured])
   return (
-    <SetupSession key={viewerId} viewerId={viewerId} isViewerCurrent={isViewerCurrent}>
+    <SetupSession
+      trial={trial}
+      key={viewerId}
+      viewerId={viewerId}
+      isViewerCurrent={isViewerCurrent}
+    >
       {children}
     </SetupSession>
   )
@@ -44,10 +51,12 @@ export function FamilySubscribeSetup({
 
 function SetupSession({
   viewerId,
+  trial = false,
   isViewerCurrent,
   children,
 }: {
   viewerId: string
+  trial?: boolean
   isViewerCurrent(): boolean
   children: ReactNode
 }) {
@@ -135,6 +144,7 @@ function SetupSession({
     }
   }
   if (state.kind === 'ready' && state.view.state === 'present') return children
+  if (trial && state.kind === 'loading') return null
   return (
     <section className="sz-card flex flex-col gap-4 p-6" aria-live="polite">
       <h2 className="sz-h3">Preparar sua família</h2>
@@ -156,8 +166,9 @@ function SetupSession({
             <p role="alert">{state.message}</p>
           ) : (
             <p>
-              Antes de comprar, prepare o vínculo da sua família. Isso não assina nem cobra nada, e
-              não cadastra crianças.
+              {trial
+                ? 'Prepare o vínculo da sua família para conferir se vocês podem experimentar o Kids por 7 dias. Isso não inicia o prazo nem gera cobrança.'
+                : 'Antes de comprar, prepare o vínculo da sua família. Isso não assina nem cobra nada, e não cadastra crianças.'}
             </p>
           )}
           {(state.kind === 'ready' && state.view.state === 'absent') || attempted ? (

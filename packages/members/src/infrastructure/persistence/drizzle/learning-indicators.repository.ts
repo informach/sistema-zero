@@ -362,12 +362,12 @@ export class DrizzleLearningIndicatorsRepository {
         : db.execute<{ activated: number; used: number; subscribed: number }>(sql`
         with cohort as (
           select distinct t.family_id, t.started_at, t.ends_at, a.profile_id
-          from ${familyTrials} t join ${profileAllocations} a on a.beneficiary_id=t.family_id
+          from ${familyTrials} t left join ${profileAllocations} a on a.beneficiary_id=t.family_id
             and a.beneficiary_kind='family' and a.source_kind='manual'
-          where t.started_at between ${from} and ${to} and t.ends_at <= ${now}
           and exists(select 1 from ${accessGrants} g where g.source_kind=a.source_kind
              and g.source_id=a.source_id and g.policy_version=${TRIAL_POLICY})
-          ${withoutTestPeople(sql`a.profile_id`, ids)}
+          where t.started_at between ${from} and ${to} and t.ends_at <= ${now}
+          ${withoutTestPeople(sql`coalesce(a.profile_id, t.family_id)`, ids)}
         )
         select count(distinct family_id)::int as activated,
           count(distinct family_id) filter(where exists(

@@ -14,9 +14,16 @@ await runFamiliaComponentBrowser(
     async api(request, url, send) {
       if (url.pathname === '/api/familia/pendencias') return send({ count: 0, items: [] })
       if (url.pathname.includes('unread')) return send({ count: 0 })
+      if (url.pathname === '/api/familia/conta/assinatura/familia') {
+        if (request.method === 'GET') return send({ state: 'absent' })
+        let raw = ''
+        for await (const chunk of request) raw += chunk
+        return send({ state: 'present', requestId: JSON.parse(raw).requestId })
+      }
       if (url.pathname !== '/api/familia/experimentar') return send({}, 404)
       const popup = invite
       if (request.method === 'POST') {
+        assert.equal(request.headers['x-sz-viewer'], '66666666-aaaa-4666-8666-666666666666')
         let text = ''
         for await (const chunk of request) text += chunk
         const { action } = JSON.parse(text)
@@ -67,5 +74,16 @@ await runFamiliaComponentBrowser(
     await page.keyboard.press('Escape')
     await page.getByText('Abrir roteiro').click()
     assert.equal(count, 1)
+    started = false
+    invite = true
+    await page.goto(`${origin}/?variacao=primeira-vaga`)
+    await page.getByText('Preparar minha família', { exact: true }).click()
+    await page.getByText('Conhecer o presente').click()
+    assert.equal(started, false)
+    await page.getByText('Ativar meus 7 dias').click()
+    const first = page.getByRole('dialog').getByRole('link', { name: 'Adicionar uma criança' })
+    await first.waitFor()
+    assert.equal(await first.getAttribute('href'), '/minha-familia/criancas/nova')
+    assert.equal(started, true)
   },
 )

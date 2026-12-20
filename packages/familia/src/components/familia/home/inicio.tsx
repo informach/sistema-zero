@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
+import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { ComunidadeCard } from '@/components/familia/home/comunidade-card'
@@ -45,11 +46,13 @@ import { SemanaEmFamilia } from './semana-em-familia'
  */
 export function Inicio({
   home,
+  viewerId,
   now,
   apelido,
   playUrl,
 }: {
   home: HomeData
+  viewerId?: string
   now: Date
   /** O nome da saudação ("Boa tarde, Mariana"). */
   apelido: string | null | undefined
@@ -94,8 +97,13 @@ export function Inicio({
         ) : null}
       </PageBand>
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
-        {home.children.length ? (
+        {!home.temCrianca && viewerId && home.boasVindas === 'me_and_child_now' ? (
+          <FamilySubscribeSetup viewerId={viewerId} trial>
+            <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
+          </FamilySubscribeSetup>
+        ) : home.children.length ? (
           <SemanaEmFamilia
+            viewerId={viewerId}
             perfis={home.children.map(({ id, name, band }) => ({ id, name, band }))}
             convidar={resumo.decisions === 0}
           />

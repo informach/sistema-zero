@@ -1,9 +1,24 @@
+import { isSameOriginRequest } from '@sistemazero/member-shell/lib/csrf'
 import { NextResponse } from 'next/server'
 import { requireParentGateAccountOnly } from '@/server/parent-gate'
+import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
 const headers = { 'cache-control': 'private, no-store' }
 async function trial(request: Request) {
+  if (
+    request.method === 'POST' &&
+    (!isSameOriginRequest({
+      secFetchSite: request.headers.get('sec-fetch-site'),
+      origin: request.headers.get('origin'),
+      host:
+        request.headers.get('x-forwarded-host') ??
+        request.headers.get('host') ??
+        new URL(request.url).host,
+    }) ||
+      request.headers.get('x-sz-viewer') !== (await getSession())?.id)
+  )
+    return new Response(null, { status: 403, headers })
   const action =
     request.method === 'POST' ? (await request.json().catch(() => null))?.action : undefined
   if (

@@ -5,6 +5,7 @@ import { familyCourseSupplements } from '../../src/domain/access-rights/access-f
 import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { adultFamilyPackageUntilOn } from '../../src/infrastructure/persistence/drizzle/adult-family-package'
+import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { createFamilyTrial } from '../../src/infrastructure/persistence/drizzle/family-trial'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -14,8 +15,8 @@ test.skipIf(!accessRightsDatabaseUrl)(
     const store = await openAccessRightsDatabase()
     try {
       const { db } = store.connection
-      const familyId = randomUUID(),
-        profileIds = [randomUUID(), randomUUID()],
+      let familyId = randomUUID()
+      const profileIds = [randomUUID(), randomUUID()],
         accountId = randomUUID()
       const actor = { userId: accountId, sessionId: randomUUID() }
       let now = Date.now()
@@ -24,6 +25,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
         checkedAt: new Date(now).toISOString(),
         validUntil: new Date(now + 1200).toISOString(),
       })
+      let profiles = profileIds
       let selected = profileIds.slice(0, 1)
       const trial = createFamilyTrial(
         db,
@@ -31,7 +33,7 @@ test.skipIf(!accessRightsDatabaseUrl)(
           checkoutScope: async () => ({
             op: 'checkout_scope',
             ...proof(),
-            family: { familyId, familyVersion: 1, profileIds, legacyAccountIds: [] },
+            family: { familyId, familyVersion: 1, profileIds: profiles, legacyAccountIds: [] },
           }),
           selectionScope: async () => ({
             op: 'selection_scope',
@@ -103,6 +105,26 @@ test.skipIf(!accessRightsDatabaseUrl)(
       }
       now += TRIAL_MS
       expect(await trial(actor, 'activate')).toEqual({ state: 'expired' })
+      familyId = randomUUID()
+      profiles = []
+      selected = []
+      const list = () =>
+        new DrizzleFamilyProfileSourcesReader(db).list(familyId, new Date(now), () => {}, {
+          cursor: null,
+          limit: 10,
+        })
+      expect((await list()).sources).toHaveLength(0)
+      expect((await trial(actor, 'activate')).state).toBe('active')
+      const available = (await list()).sources
+      expect(available).toHaveLength(1)
+      expect(available[0]).toMatchObject({
+        profileCapacity: 1,
+        allocated: 0,
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      })
+      now += TRIAL_MS
+      expect((await list()).sources).toHaveLength(0)
+      expect((await trial(actor, 'activate')).state).toBe('expired')
     } finally {
       await store.close()
     }

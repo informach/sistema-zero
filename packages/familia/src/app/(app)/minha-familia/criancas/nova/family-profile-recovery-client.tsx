@@ -224,6 +224,7 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
   if (view.kind === 'workspace')
     return (
       <FamilyProfileWorkspace
+        parentId={parentId}
         key={view.profile?.profileId ?? 'new'}
         recovered={view.profile}
         onCommand={(input) => void execute(input)}

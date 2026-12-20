@@ -32,5 +32,7 @@ export default async function HomePage() {
     game?.playId && origin
       ? new URL(`/jogar/${encodeURIComponent(game.playId)}`, origin).toString()
       : null
-  return <Inicio home={home} now={now} apelido={user?.firstName} playUrl={playUrl} />
+  return (
+    <Inicio viewerId={user?.id} home={home} now={now} apelido={user?.firstName} playUrl={playUrl} />
+  )
 }
