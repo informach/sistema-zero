@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '096d1429455d4342be06180529fe5f4b8ac89dc7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'be3e302002c2988f1ecfbc7a269cbf7a457eb132'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: atualizar
+      - name: jogos
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -152,9 +152,10 @@ jobs:
            if(result.error)process.exitCode=1
            }catch{console.log('CATALOGO falha '+JSON.stringify({file:file.split('/').pop()}));process.exitCode=1}
           }
-          for(const slug of ['educacao-financeira-realizador-avancado','matematica-realizador-basico','avaliacao-canguru-s-realizador']){
-           const file=[...fin.libraries,...mt.libraries].find(l=>l.slug===slug).files[0]
-           publish(file)
-           if(process.exitCode)break
+          for(const l of fin.libraries.filter(b=>/^educacao-financeira-(faisca|construtor|inventor|arquiteto|visionario|realizador)-(basico|intermediario|avancado)$/.test(b.slug)&&b.slug!=='educacao-financeira-realizador-avancado')){
+           for(const file of l.files)publish(file)
+          }
+          for(const l of mt.libraries.filter(b=>/^matematica-realizador-/.test(b.slug))){
+           for(const file of l.files)if(!file.endsWith('matematica-realizador-basico-01.json'))publish(file)
           }
           NODE
