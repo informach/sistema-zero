@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '21e0460aeb03cfbcceb9e7921fc6ffa4bfa2a59b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '79cecd6a90167c2b6f06a85d347ec96e2bdca357'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -234,7 +234,8 @@ jobs:
            if(l.isPublished){
            const live=(await call(path+'/published')).document
            if(checkLive(live)){summary.kept++;summary.parts+=pending.length;continue}
-           if(!live.blocks.length||live.blocks.some(x=>!['coming_soon','materials'].includes(x.content.kind)))throw Error('publicacao diferente')
+           const replacedQuiz=slug==='matematica-olimpica-faisca'&&doc.retireBlockKeys?.includes('verificacao')&&initial.blocks.some(b=>b.content.kind==='interactive')
+           if(!live.blocks.some(b=>b.content.kind==='coming_soon')||live.blocks.some(x=>x.content.kind==='video'||!(x.content.kind==='coming_soon'||initial.blocks.some(b=>b.id===x.id&&b.content.kind===x.content.kind)||replacedQuiz&&x.content.kind==='quiz')))throw Error('publicacao diferente '+live.blocks.map(x=>x.content.kind).join(','))
            }
            phase='previa'
            const patch=async change=>{
