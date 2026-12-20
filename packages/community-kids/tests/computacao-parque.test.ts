@@ -238,3 +238,26 @@ test('o painel reúne os três níveis do Explorador com os 15 códigos e a prá
     }
   expect(panel).toContain('id="busca"')
 })
+
+test('a história original usa a mesma fila do Zappy e respeita a política de voz', () => {
+  for (const narracao of [true, false]) {
+    const sent: unknown[] = []
+    const play = runInNewContext(
+      js.slice(js.indexOf('function playStory('), js.indexOf('const btn =')) + ';playStory',
+      {
+        stories: roteiro.stories,
+        initial: { narracao },
+        phrases: [],
+        playing: 0,
+        finishVoice: null,
+        port: { postMessage: (m: unknown) => sent.push(m) },
+        endVoice() {},
+        showVoice() {},
+      },
+    ) as (fruit: string) => unknown
+    play('banana')
+    expect(sent).toEqual(
+      narracao ? [{ type: 'narrate', id: 1, texts: [roteiro.stories.banana] }] : [],
+    )
+  }
+})

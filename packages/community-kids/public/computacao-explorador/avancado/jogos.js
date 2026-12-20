@@ -573,21 +573,10 @@ function endVoice(completed) {
   highlight()
   showVoice(false)
 }
-const recording = new Audio()
 function playStory(fruit) {
-  stopVoice()
-  const current = playing
-  recording.src = sons[fruit]
-  recording.onended = () => {
-    if (current === playing) showVoice(false)
-  }
-  showVoice(true)
-  recording.play().catch(() => {
-    if (current === playing) speak(stories[fruit])
-  })
+  return speak(stories[fruit])
 }
 function stopVoice() {
-  recording.pause()
   if (phrases.length) port.postMessage({ type: 'stopNarration' })
   playing++
   endVoice(false)
@@ -1323,7 +1312,7 @@ function meadow(night = false) {
   ).replace('<svg ', '<svg preserveAspectRatio="none" ')
 }
 function field() {
-  const s = state,
+  let s = state,
     now = s.pos ?? startPos(),
     goal = dest(),
     show = id === 5,
@@ -1455,7 +1444,7 @@ function plans() {
 }
 const extension = { sound: 'MP3', picture: 'PNG', text: 'TXT' }
 function story() {
-  const s = state,
+  let s = state,
     fruit = r ? s.fruit : 'apple',
     file = s.file
   const edit = r === 2 && s.stage && file === 'text',
@@ -1480,7 +1469,9 @@ function story() {
           }),
           'waveform',
         ) +
-        btn('hear', words.play, icon('play'), 'btn sunny reset') +
+        (initial.narracao
+          ? btn('hear', words.play, icon('play'), 'btn sunny reset')
+          : '<strong>' + stories[fruit || 'apple'] + '</strong>') +
         '</div>'
       : file === 'text'
         ? '<div class="paper">' +
@@ -1496,7 +1487,9 @@ function story() {
             : sentenceText) +
           '</strong>' +
           (edit
-            ? btn('hear', words.original, icon('volume-2') + words.original, 'btn original')
+            ? initial.narracao
+              ? btn('hear', words.original, icon('volume-2') + words.original, 'btn original')
+              : '<span>' + stories[fruit || 'apple'] + '</span>'
             : '') +
           '</div>'
         : drawing
@@ -1582,7 +1575,7 @@ function fact() {
   ]
 }
 function search() {
-  const s = state,
+  let s = state,
     guideMode = tool(),
     a = s.animal,
     k = s.topic
@@ -1735,7 +1728,7 @@ const bia = avatar('#503242', '#c37d55', '#f95186', 1),
   friend = avatar('#31273f', '#995637', '#ffc632'),
   parentPic = avatar('#834c33', '#f0bb83', '#9372eb', 1)
 function album() {
-  const s = state,
+  let s = state,
     who =
       {
         me: [bia],
@@ -1909,7 +1902,7 @@ function move(cmd, k) {
     )
 }
 async function check(replay = false) {
-  const s = state,
+  let s = state,
     token = seq,
     wait = (n) => new Promise((ok) => setTimeout(ok, n * (slow ? 1.7 : 1)))
   if (id === 2) {
