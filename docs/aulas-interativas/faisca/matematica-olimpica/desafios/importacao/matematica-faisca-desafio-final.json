@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-desafio-final",
+  "contentVersion": 1,
+  "library": {
+    "slug": "matematica-faisca-desafio-final",
+    "title": "Matemática · Faísca · Desafio final",
+    "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "matematica-faisca-desafio-final",
+      "contentVersion": 1,
+      "content": {
+        "title": "A feira das brincadeiras",
+        "description": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+        "objectives": [
+          {
+            "key": "resolver",
+            "observableResult": "Usar o que você descobriu em Matemática para resolver seis brincadeiras da feira.",
+            "criterionKeys": ["contar", "comparar", "juntar", "padrao", "posicao", "completar"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "contar",
+            "statement": "Fichas para brincar",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "comparar",
+            "statement": "Bandejas de peças",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "juntar",
+            "statement": "Duas cestas",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "padrao",
+            "statement": "Bandeirinhas em fila",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "posicao",
+            "statement": "A fila dos brinquedos",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "completar",
+            "statement": "Lugares na mesa",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Vamos à feira das brincadeiras! Ouça uma história de cada vez. Olhe o desenho e mostre sua escolha. Você pode pedir uma pista e tentar de novo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+          "Usar fichas ou desenhar para pensar."
+        ],
+        "professionalGuidance": [
+          "Desafio de retomada sem nota nem limite de tempo. Convide a criança a mostrar como pensou, sem sugerir a alternativa."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "A feira das brincadeiras",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Mostrar a escolha e explicar com fala, desenho ou fichas.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+              "Usar fichas ou desenhar para pensar."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "contar",
+                "title": "Fichas para brincar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantas fichas há no tapete?",
+                    "hints": [
+                      "Aponte para uma ficha de cada vez. Continue a contar na segunda fila."
+                    ],
+                    "figure": {
+                      "title": "Fichas para brincar",
+                      "description": "Uma fila tem quatro fichas e a fila de baixo tem três.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [140, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [232, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [278, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [140, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [232, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "6 fichas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "7 fichas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "8 fichas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Aponte para uma ficha de cada vez. Continue a contar na segunda fila.",
+                        "opcao-3": "Aponte para uma ficha de cada vez. Continue a contar na segunda fila."
+                      },
+                      "explanation": "Depois de contar quatro na primeira fila, conte cinco, seis e sete na segunda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-contar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-contar"
+                },
+                "criterionKeys": ["contar"],
+                "assets": []
+              },
+              {
+                "key": "comparar",
+                "title": "Bandejas de peças",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual bandeja tem mais peças?",
+                    "hints": ["Imagine um par com uma peça de cada bandeja. Em qual sobra uma?"],
+                    "figure": {
+                      "title": "Bandejas de peças",
+                      "description": "A bandeja A tem cinco peças. A bandeja B tem quatro peças mais espaçadas.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [20, 59],
+                          "text": "A",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 20],
+                          "width": 350,
+                          "height": 64,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [151, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [197, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [243, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [289, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 140],
+                          "text": "B",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 101],
+                          "width": 350,
+                          "height": 64,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [267, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [348, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Bandeja A"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Bandeja B"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As duas têm a mesma quantidade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Imagine um par com uma peça de cada bandeja. Em qual sobra uma?",
+                        "opcao-3": "Imagine um par com uma peça de cada bandeja. Em qual sobra uma?"
+                      },
+                      "explanation": "A tem cinco e B tem quatro. Depois de formar os pares, sobra uma peça na bandeja A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-comparar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-comparar"
+                },
+                "criterionKeys": ["comparar"],
+                "assets": []
+              },
+              {
+                "key": "juntar",
+                "title": "Duas cestas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Vamos juntar as bolinhas das duas cestas. Quantas ficam juntas?",
+                    "hints": ["Conte as três da primeira cesta e continue com as da outra."],
+                    "figure": {
+                      "title": "Duas cestas",
+                      "description": "Uma cesta tem três bolinhas. A outra tem duas.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [36, 42],
+                          "width": 170,
+                          "height": 95,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [75, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [121, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [167, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [257, 42],
+                          "width": 130,
+                          "height": 95,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [298, 90],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [344, 90],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3 bolinhas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "4 bolinhas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5 bolinhas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Conte as três da primeira cesta e continue com as da outra.",
+                        "opcao-2": "Conte as três da primeira cesta e continue com as da outra."
+                      },
+                      "explanation": "Três bolinhas e mais duas fazem cinco bolinhas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-juntar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-juntar"
+                },
+                "criterionKeys": ["juntar"],
+                "assets": []
+              },
+              {
+                "key": "padrao",
+                "title": "Bandeirinhas em fila",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja as formas que se repetem. O que vem no espaço vazio?",
+                    "hints": [
+                      "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                    ],
+                    "figure": {
+                      "title": "Bandeirinhas em fila",
+                      "description": "Círculo, quadrado, quadrado, círculo, espaço vazio.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [64, 87],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [121, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [191, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [279, 87],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [328, 59],
+                          "width": 56,
+                          "height": 56,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [348, 96],
+                          "text": "?",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Triângulo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou.",
+                        "opcao-3": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                      },
+                      "explanation": "Depois de cada círculo vêm dois quadrados. O próximo é o primeiro quadrado do segundo grupo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-padrao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-padrao"
+                },
+                "criterionKeys": ["padrao"],
+                "assets": []
+              },
+              {
+                "key": "posicao",
+                "title": "A fila dos brinquedos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual forma está entre o triângulo e o quadrado?",
+                    "hints": [
+                      "Mostre as duas formas das pontas. Agora procure o que ficou no meio."
+                    ],
+                    "figure": {
+                      "title": "A fila dos brinquedos",
+                      "description": "Na fila, da esquerda para a direita, há triângulo, círculo e quadrado.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[74, 126], [101, 61], [128, 126]],
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [210, 92],
+                          "radius": 24,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [294, 66],
+                          "width": 52,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Mostre as duas formas das pontas. Agora procure o que ficou no meio.",
+                        "opcao-3": "Mostre as duas formas das pontas. Agora procure o que ficou no meio."
+                      },
+                      "explanation": "O círculo está no meio. Ele tem o triângulo de um lado e o quadrado do outro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-posicao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-posicao"
+                },
+                "criterionKeys": ["posicao"],
+                "assets": []
+              },
+              {
+                "key": "completar",
+                "title": "Lugares na mesa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há lugar para oito fichas. Já colocamos cinco. Quantas faltam para encher a mesa?",
+                    "hints": ["Passe o dedo só nos lugares que ainda estão vazios."],
+                    "figure": {
+                      "title": "Lugares na mesa",
+                      "description": "O tabuleiro tem duas filas com quatro lugares cada. A primeira fila está cheia e há uma ficha na segunda.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [54, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [216, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [297, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [54, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [216, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [297, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [80, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [161, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [242, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [323, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [80, 138],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "2 fichas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "4 fichas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "3 fichas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Passe o dedo só nos lugares que ainda estão vazios.",
+                        "opcao-2": "Passe o dedo só nos lugares que ainda estão vazios."
+                      },
+                      "explanation": "Há três lugares vazios. Colocando uma ficha em cada lugar, a mesa fica cheia."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-completar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-completar"
+                },
+                "criterionKeys": ["completar"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "A feira das brincadeiras",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Mostrar a escolha e explicar com fala, desenho ou fichas.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.",
+              "Usar fichas ou desenhar para pensar."
+            ],
+            "alternatives": ["Fazer uma pausa e voltar depois."],
+            "steps": [
+              {
+                "key": "contar",
+                "title": "Fichas para brincar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantas fichas há no tapete?",
+                    "hints": [
+                      "Aponte para uma ficha de cada vez. Continue a contar na segunda fila."
+                    ],
+                    "figure": {
+                      "title": "Fichas para brincar",
+                      "description": "Uma fila tem quatro fichas e a fila de baixo tem três.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [140, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [232, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [278, 62],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [140, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [232, 121],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "6 fichas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "7 fichas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "8 fichas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Aponte para uma ficha de cada vez. Continue a contar na segunda fila.",
+                        "opcao-3": "Aponte para uma ficha de cada vez. Continue a contar na segunda fila."
+                      },
+                      "explanation": "Depois de contar quatro na primeira fila, conte cinco, seis e sete na segunda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-contar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-contar"
+                },
+                "criterionKeys": ["contar"],
+                "assets": []
+              },
+              {
+                "key": "comparar",
+                "title": "Bandejas de peças",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual bandeja tem mais peças?",
+                    "hints": ["Imagine um par com uma peça de cada bandeja. Em qual sobra uma?"],
+                    "figure": {
+                      "title": "Bandejas de peças",
+                      "description": "A bandeja A tem cinco peças. A bandeja B tem quatro peças mais espaçadas.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [20, 59],
+                          "text": "A",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 20],
+                          "width": 350,
+                          "height": 64,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [151, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [197, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [243, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [289, 52],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 140],
+                          "text": "B",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 101],
+                          "width": 350,
+                          "height": 64,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [186, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [267, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [348, 133],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Bandeja A"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Bandeja B"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As duas têm a mesma quantidade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Imagine um par com uma peça de cada bandeja. Em qual sobra uma?",
+                        "opcao-3": "Imagine um par com uma peça de cada bandeja. Em qual sobra uma?"
+                      },
+                      "explanation": "A tem cinco e B tem quatro. Depois de formar os pares, sobra uma peça na bandeja A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-comparar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-comparar"
+                },
+                "criterionKeys": ["comparar"],
+                "assets": []
+              },
+              {
+                "key": "juntar",
+                "title": "Duas cestas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Vamos juntar as bolinhas das duas cestas. Quantas ficam juntas?",
+                    "hints": ["Conte as três da primeira cesta e continue com as da outra."],
+                    "figure": {
+                      "title": "Duas cestas",
+                      "description": "Uma cesta tem três bolinhas. A outra tem duas.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [36, 42],
+                          "width": 170,
+                          "height": 95,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [75, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [121, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [167, 90],
+                          "radius": 18,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [257, 42],
+                          "width": 130,
+                          "height": 95,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [298, 90],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [344, 90],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3 bolinhas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "4 bolinhas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5 bolinhas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Conte as três da primeira cesta e continue com as da outra.",
+                        "opcao-2": "Conte as três da primeira cesta e continue com as da outra."
+                      },
+                      "explanation": "Três bolinhas e mais duas fazem cinco bolinhas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-juntar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-juntar"
+                },
+                "criterionKeys": ["juntar"],
+                "assets": []
+              },
+              {
+                "key": "padrao",
+                "title": "Bandeirinhas em fila",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja as formas que se repetem. O que vem no espaço vazio?",
+                    "hints": [
+                      "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                    ],
+                    "figure": {
+                      "title": "Bandeirinhas em fila",
+                      "description": "Círculo, quadrado, quadrado, círculo, espaço vazio.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [64, 87],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [121, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [191, 69],
+                          "width": 36,
+                          "height": 36,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [279, 87],
+                          "radius": 18,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [328, 59],
+                          "width": 56,
+                          "height": 56,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [348, 96],
+                          "text": "?",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Triângulo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou.",
+                        "opcao-3": "Ache o primeiro grupo de três formas e veja como o segundo grupo começou."
+                      },
+                      "explanation": "Depois de cada círculo vêm dois quadrados. O próximo é o primeiro quadrado do segundo grupo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-padrao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-padrao"
+                },
+                "criterionKeys": ["padrao"],
+                "assets": []
+              },
+              {
+                "key": "posicao",
+                "title": "A fila dos brinquedos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual forma está entre o triângulo e o quadrado?",
+                    "hints": [
+                      "Mostre as duas formas das pontas. Agora procure o que ficou no meio."
+                    ],
+                    "figure": {
+                      "title": "A fila dos brinquedos",
+                      "description": "Na fila, da esquerda para a direita, há triângulo, círculo e quadrado.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[74, 126], [101, 61], [128, 126]],
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [210, 92],
+                          "radius": 24,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [294, 66],
+                          "width": 52,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Mostre as duas formas das pontas. Agora procure o que ficou no meio.",
+                        "opcao-3": "Mostre as duas formas das pontas. Agora procure o que ficou no meio."
+                      },
+                      "explanation": "O círculo está no meio. Ele tem o triângulo de um lado e o quadrado do outro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-posicao",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-posicao"
+                },
+                "criterionKeys": ["posicao"],
+                "assets": []
+              },
+              {
+                "key": "completar",
+                "title": "Lugares na mesa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há lugar para oito fichas. Já colocamos cinco. Quantas faltam para encher a mesa?",
+                    "hints": ["Passe o dedo só nos lugares que ainda estão vazios."],
+                    "figure": {
+                      "title": "Lugares na mesa",
+                      "description": "O tabuleiro tem duas filas com quatro lugares cada. A primeira fila está cheia e há uma ficha na segunda.",
+                      "kind": "illustration",
+                      "width": 420,
+                      "height": 180,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [54, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [216, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [297, 35],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [54, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [216, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [297, 112],
+                          "width": 52,
+                          "height": 52,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [80, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [161, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [242, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [323, 61],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [80, 138],
+                          "radius": 18,
+                          "color": "violet",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "2 fichas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "4 fichas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "3 fichas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Passe o dedo só nos lugares que ainda estão vazios.",
+                        "opcao-2": "Passe o dedo só nos lugares que ainda estão vazios."
+                      },
+                      "explanation": "Há três lugares vazios. Colocando uma ficha em cada lugar, a mesa fica cheia."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "matematica-faisca-desafio-final-completar",
+                  "purpose": "guided-practice",
+                  "domain": "common",
+                  "sourceItemId": "matematica-faisca-desafio-final-completar"
+                },
+                "criterionKeys": ["completar"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": ["ma-operacoes-calculo", "ma-padroes-igualdade"],
+          "ageBand": "faisca",
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "matematica-faisca-desafio-final",
+          "sourceKind": "mission",
+          "skillKeys": ["f-contar", "f-operar", "f-padrao", "f-caminho"],
+          "prerequisiteKeys": [],
+          "trackKeys": ["matematica-olimpica-faisca"],
+          "stage": "practice"
+        }
+      }
+    }
+  ]
+}

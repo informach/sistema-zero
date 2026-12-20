@@ -802,6 +802,16 @@
       "items": 13
     },
     {
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "profile": "faisca",
+      "kind": "desafios",
+      "files": [
+        "docs/aulas-interativas/faisca/matematica-olimpica/desafios/importacao/matematica-faisca-desafio-final.json"
+      ],
+      "items": 1
+    },
+    {
       "slug": "matematica-explorador-avancado",
       "title": "Matemática · Explorador · Avançado",
       "profile": "explorador",
@@ -1450,6 +1460,10 @@
         {
           "kind": "library",
           "slug": "matematica-faisca-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-desafio-final"
         }
       ]
     },
