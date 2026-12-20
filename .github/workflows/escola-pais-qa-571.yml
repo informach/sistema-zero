@@ -1,0 +1,88 @@
+name: Escola de Pais • homologação dos quatro cursos publicados
+on:
+  push:
+    branches: [ops/escola-pais-qa-571]
+    paths: [.github/workflows/escola-pais-qa-571.yml]
+permissions:
+  contents: read
+jobs:
+  homologacao:
+    if: github.repository == 'informach/sistema-zero' && github.actor_id == '25484941' && github.actor == github.triggering_actor && github.ref == 'refs/heads/ops/escola-pais-qa-571' && github.run_attempt == 1 && github.event.before == '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 46722d65227bd66c1161b672433c847ca99417f5
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+      - uses: ./.github/actions/setup-railway
+      - name: Ativar somente os rascunhos originais com os serviços do catálogo de staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {spawnSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          const command = `
+          import { inFamilyStaging } from './packages/catalog/src/infrastructure/persistence/drizzle/family-staging-activation'
+          import { createDbConnection } from './packages/catalog/src/infrastructure/persistence/drizzle/db'
+          import { DrizzleProductRepository } from './packages/catalog/src/infrastructure/persistence/drizzle/product.repository'
+          import { DrizzleOfferRepository } from './packages/catalog/src/infrastructure/persistence/drizzle/offer.repository'
+          import { UpdateProductService } from './packages/catalog/src/application/update-product/update-product.service'
+          import { UpdateOfferService } from './packages/catalog/src/application/update-offer/update-offer.service'
+          import { ResolveOfferEntitlementsService } from './packages/catalog/src/application/resolve-offer-entitlements/resolve-offer-entitlements.service'
+
+          const e = process.env
+          if (!inFamilyStaging(e) || e.RAILWAY_GIT_COMMIT_SHA !== '46722d65227bd66c1161b672433c847ca99417f5') throw Error('alvo')
+          const connection = createDbConnection(e.DATABASE_URL)
+          const logger = {info(){}}
+          const lot = [
+            ['pensar-tambem-se-treina',9700],
+            ['apoiar-a-preparacao-matematica',6700],
+            ['educacao-financeira-realizador-responsaveis',6700],
+            ['tecnologia-para-aprender-a-vida-toda',6700],
+          ]
+          try {
+            const receipt = await connection.db.transaction(async tx => {
+              const products = new DrizzleProductRepository(tx)
+              const offers = new DrizzleOfferRepository(tx)
+              const productService = new UpdateProductService(products,logger,offers)
+              const offerService = new UpdateOfferService(offers,products,new ResolveOfferEntitlementsService(products),logger)
+              const results=[]
+              for (const [sku,price] of lot) {
+                const product = await products.findBySku(sku)
+                if (!product || product.slug !== sku || product.kind !== 'course' || product.audience !== 'kids' || !product.sellable || product.fulfillment?.accessType !== 'course' || product.fulfillment.courseRef !== sku || !product.primaryOfferId || product.metadata || product.components.length) throw Error('produto')
+                const offer = await offers.findById(product.primaryOfferId)
+                if (!offer || offer.productId !== product.id || offer.slug !== sku+'-avulso' || offer.code !== 'pais-'+product.id.slice(0,12) || offer.priceCents !== price || offer.currency !== 'BRL' || offer.guaranteeDays !== 7 || offer.accessMode !== 'lifetime' || offer.pricingMode !== 'one_time' || offer.content || offer.metadata || offer.items.length) throw Error('oferta')
+                if (product.status !== 'draft' || product.version !== 1 || offer.status !== 'draft' || offer.version !== 0) throw Error('revisao')
+                await productService.execute({id:product.id,status:'active'})
+                await offerService.execute({id:offer.id,status:'active'})
+                if ((await products.findBySku(sku)).status !== 'active' || (await offers.findById(offer.id)).status !== 'active') throw Error('leitura')
+                results.push([sku,price,'active'])
+              }
+              return results
+            })
+            console.log('SZ_QA='+JSON.stringify(receipt))
+          } finally {
+            await connection.close()
+          }
+          `
+          const ssh=prepareSsh(process.env)
+          try {
+            const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+            const res=spawnSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','0e59f903-6bd8-4c3e-8792-34ea7479c13c','-i',ssh.identity,'--','bun','-e',command],{env,encoding:'utf8',timeout:90000})
+            const line=res.stdout?.split(/\r?\n/).find(l=>l.startsWith('SZ_QA='))
+            if (!line) throw Error((res.stderr+res.stdout).match(/error: (alvo|produto|oferta|revisao|leitura)\b/)?.[0] || 'Sem confirmação do lote')
+            const rows=JSON.parse(line.slice(6))
+            if (rows.length !== 4 || rows.some(([sku,cents,status])=>!(/^[a-z-]+$/.test(sku) && [6700,9700].includes(cents) && status==='active'))) throw Error('Lote divergente')
+            console.log(rows)
+          } finally {ssh.dispose()}
+          NODE
