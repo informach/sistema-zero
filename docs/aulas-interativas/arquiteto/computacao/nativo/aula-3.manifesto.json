@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-3",
+  "title": "O desenho que se repete",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Árvore de luz\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A volta das chamadas\n\nProgramar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A função começa em 3. Cada ramo gera duas chamadas. O simulador limita a exibição a quatro níveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Desenhe três níveis e encerre no zero.",
+                "hints": [
+                  "O último ramo visível ainda precisa ser desenhado no nível 1.",
+                  "A chamada seguinte deve chegar mais perto de zero sem pular etapas."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ramos",
+                  "historia": "Uma instalação de luz desenha um ramo. Se ainda há níveis, a função chama uma cópia de si para cada uma das duas pontas. A cópia recebe um nível a menos. No nível zero, nada é desenhado. Isso é recursão. Um limite de segurança interrompe testes que não avançam.",
+                  "titulo": "Árvore de luz",
+                  "quadro": "A função começa em 3. Cada ramo gera duas chamadas. O simulador limita a exibição a quatro níveis.",
+                  "grupos": [
+                    {
+                      "nome": "Parar quando",
+                      "opcoes": ["Nível = 1", "Nível = 0"]
+                    },
+                    {
+                      "nome": "Enviar para cada ponta",
+                      "opcoes": ["Mesmo nível", "Nível menos 1", "Nível menos 2"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantos segmentos vão aparecer?",
+                    "opcoes": ["3", "6", "7"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ramos",
+                  "planos": [[1, 1]],
+                  "ajuste": "Parar em um corta o último nível.",
+                  "tente": "Observe se o próximo nível diminui de um em um. O limite de exibição protege o simulador.",
+                  "explanation": "Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "soma(0) devolve 0. Some n ao resultado da chamada menor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some as quatro fileiras por recursão.",
+                "hints": [
+                  "A cada chamada retire apenas uma fileira.",
+                  "Na volta ainda faltam as cadeiras da fileira atual."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "soma",
+                  "historia": "O palco terá fileiras com quatro, três, duas e uma cadeira. Para calcular o total, defina soma de zero como zero. Para um número positivo, combine a fileira atual com a resposta do problema menor. Na volta, cada chamada devolve um subtotal.",
+                  "titulo": "A volta das chamadas",
+                  "quadro": "soma(0) devolve 0. Some n ao resultado da chamada menor.",
+                  "grupos": [
+                    {
+                      "nome": "Próxima chamada",
+                      "opcoes": ["soma(n − 1)", "soma(n)", "soma(n − 2)"]
+                    },
+                    {
+                      "nome": "Na volta",
+                      "opcoes": ["Devolver só n", "Adicionar n ao subtotal"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto vale soma(4)?",
+                    "opcoes": ["4", "6", "10"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "soma",
+                  "planos": [[0, 1]],
+                  "ajuste": "A chamada precisa diminuir e visitar todas as fileiras.",
+                  "tente": "Devolver só o tamanho da fileira perde os subtotais anteriores.",
+                  "explanation": "Ao voltar do zero, os subtotais foram um, três, seis e dez."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Árvore de luz",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A volta das chamadas",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

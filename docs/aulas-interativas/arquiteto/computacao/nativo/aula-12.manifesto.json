@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-12",
+  "title": "Um mural com autoria",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um aviso em circulação\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Imagem para a página\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o aviso no grupo de inscritos com uma fonte verificável.",
+                "hints": [
+                  "Procure autoria e data.",
+                  "Uma correção precisa alcançar quem recebeu o boato."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "historia": "Uma captura antiga afirma que a feira foi cancelada. A data está cortada. Antes de repetir o aviso, verifique a programação atual. Se houver correção, encaminhe a informação confirmada ao mesmo grupo sem reproduzir a imagem duvidosa. Um reenvio pode alcançar gente além do público inicial.",
+                  "titulo": "Um aviso em circulação",
+                  "quadro": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
+                  "grupos": [
+                    {
+                      "nome": "Referência",
+                      "opcoes": ["Captura sem data", "Boletim de hoje"]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": ["Feira mantida, citar escola e hora", "Repetir o boato"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Rede aberta", "Grupo de inscritos"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O recorte não permite confirmar a data. Prefira a fonte atual.",
+                  "tente": "Cite a origem e limite o reenvio ao grupo afetado.",
+                  "explanation": "O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. Ambos os desenhos têm uso público autorizado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma imagem para o site público e credite a autoria correta.",
+                "hints": [
+                  "Primeiro confira o público permitido.",
+                  "Use a ficha da imagem que você escolheu."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "historia": "A turma preparou um desenho original autorizado para a página pública. Uma fotografia de um visitante só tem autorização para uso interno. Uma ilustração licenciada exige crédito. Atribuir autoria não amplia o alcance de uma autorização de imagem.",
+                  "titulo": "Imagem para a página",
+                  "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. Ambos os desenhos têm uso público autorizado.",
+                  "grupos": [
+                    {
+                      "nome": "Imagem",
+                      "opcoes": ["Foto do visitante", "Desenho coletivo", "Ícone licenciado"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": [
+                        "Coletivo da turma",
+                        "Lia, obra, fonte e licença",
+                        "Sem identificação"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A foto está restrita ao uso interno. O pedido é para a página pública.",
+                  "tente": "Os dois desenhos são possíveis, mas cada um tem sua autoria e suas condições.",
+                  "explanation": "Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um aviso em circulação",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Imagem para a página",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-15",
+  "title": "Resgate na Estação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma rota para as baterias\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Sua versão jogável\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a bateria ao Palco com cinco unidades iniciais.",
+                "hints": [
+                  "A saída pode ser direta ou passar pela recarga.",
+                  "O portão precisa rejeitar uma chegada sem bateria, mesmo em um teste que passa com ela."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "resgate",
+                  "historia": "O palco precisa de uma bateria. O robô parte da Estação com cinco unidades de energia. Pode pegar a bateria na Oficina e chegar ao Palco com a carga exata. Outra rota passa pelo Solar, onde a recarga é automática, depois pela Oficina. O portão do Palco só abre com a bateria.",
+                  "titulo": "Uma rota para as baterias",
+                  "quadro": "Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Oficina", "Solar"]
+                    },
+                    {
+                      "nome": "Na Oficina",
+                      "opcoes": ["Retirar bateria", "Seguir sem bateria"]
+                    },
+                    {
+                      "nome": "Portão do Palco",
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto resta pela rota direta?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "resgate",
+                  "planos": [[0, 0, 1], [1, 0, 1]],
+                  "ajuste": "Confira a saída no mapa.",
+                  "tente": "Retire a bateria e programe uma regra que também funcione quando a bateria faltar.",
+                  "explanation": "As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie uma fase possível que bloqueie entregas sem bateria.",
+                "hints": [
+                  "Some a energia inicial à recarga. Há uma rota com pelo menos cinco?",
+                  "A energia resolve o deslocamento. A condição do portão resolve a entrega."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "projeto",
+                  "historia": "Agora você decide quanto de energia o robô tem e quanto o Solar devolve. Programe também a proteção do portão. O teste automático procura uma rota possível. Depois jogue, tente chegar sem a bateria e compare com outro projeto. Você pode guardar uma cópia do jogo com as regras para uma dupla testar.",
+                  "titulo": "Sua versão jogável",
+                  "quadro": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
+                  "grupos": [
+                    {
+                      "nome": "Energia inicial",
+                      "opcoes": ["3", "4", "5"]
+                    },
+                    {
+                      "nome": "Recarga solar",
+                      "opcoes": ["0", "1", "2"]
+                    },
+                    {
+                      "nome": "Portão",
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "projeto",
+                  "planos": [[0, 2, 1], [1, 1, 1], [1, 2, 1], [2, 0, 1], [2, 1, 1], [2, 2, 1]],
+                  "ajuste": "Tente uma energia inicial maior ou outra recarga.",
+                  "tente": "Verifique a soma da energia e da recarga. Exija a bateria para concluir.",
+                  "explanation": "O teste encontrou uma rota e o portão recusou uma entrega sem bateria. Agora jogue e peça que alguém teste outra estratégia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma rota para as baterias",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Sua versão jogável",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

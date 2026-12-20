@@ -218,6 +218,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   potes: Coins,
   aula_computacao: Bot,
   aula_exp_computacao: Bot,
+  aula_aq_computacao: Bot,
   aula_iv_computacao: Bot,
   aula_ct_computacao: Bot,
   aula_financas: Coins,

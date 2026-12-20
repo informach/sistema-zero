@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-4",
+  "title": "Uma pergunta ou um caminho?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Totem de orientação\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Rotas pela feira\n\nModelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Sem oficina • Pátio. Oficina sonora • Estúdio. Outra oficina • Bancada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe o totem para os três perfis.",
+                "hints": [
+                  "O primeiro ramo resolve o pedido de quem veio passear.",
+                  "Teste os dois casos que passam pela segunda pergunta."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arvore",
+                  "historia": "O totem pergunta se a pessoa veio para uma oficina. Quem responde não vai ao pátio. Para uma oficina, ele pergunta se a atividade envolve som. Se sim, indica o estúdio. Caso contrário, indica a bancada. Uma árvore representa decisões que abrem novos ramos.",
+                  "titulo": "Totem de orientação",
+                  "quadro": "Sem oficina • Pátio. Oficina sonora • Estúdio. Outra oficina • Bancada.",
+                  "grupos": [
+                    {
+                      "nome": "Sem oficina",
+                      "opcoes": ["Pátio", "Estúdio", "Bancada"]
+                    },
+                    {
+                      "nome": "Com oficina e som",
+                      "opcoes": ["Bancada", "Estúdio", "Pátio"]
+                    },
+                    {
+                      "nome": "Com oficina sem som",
+                      "opcoes": ["Estúdio", "Pátio", "Bancada"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "arvore",
+                  "planos": [[0, 1, 2]],
+                  "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
+                  "tente": "Siga o ramo destacado e confira se o som leva ao estúdio.",
+                  "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue a Entrada ao Palco em dois trechos.",
+                "hints": [
+                  "Toque em um vizinho direto da Entrada.",
+                  "O segundo trecho precisa terminar no destino pedido."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "grafo",
+                  "historia": "No mapa da estação, cada ponto é um lugar e cada linha é um caminho que vale nos dois sentidos. A equipe precisa ligar a entrada ao palco em dois trechos. Você pode passar por lugares diferentes. Se um caminho estiver fechado, teste a alternativa.",
+                  "titulo": "Rotas pela feira",
+                  "quadro": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro trecho",
+                      "opcoes": ["Jardim", "Café", "Praça"]
+                    },
+                    {
+                      "nome": "Segundo trecho",
+                      "opcoes": ["Café", "Palco", "Entrada"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantas rotas de dois trechos atendem?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "grafo",
+                  "planos": [[0, 1], [2, 1]],
+                  "ajuste": "O Café não tem ligação direta com a Entrada.",
+                  "tente": "Confira onde a segunda ligação termina. Há duas opções de parada intermediária.",
+                  "explanation": "A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Totem de orientação",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Rotas pela feira",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -3776,7 +3776,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     render()
     by('list')
       .querySelectorAll('details')
-      .forEach((d) => (d.open = true))
+      .forEach((d) => { d.open = true })
     by('expand').textContent = 'Fechar fichas'
     by('expand').focus()
     by('total').scrollIntoView({ block: 'center' })
