@@ -228,8 +228,12 @@ describe('o tempo', () => {
     expect(proximoEnvio('não é data')).toBeNull()
   })
 
-  test('a data curta dos aparelhos', () => {
-    expect(formatAccessShortDate('2026-12-20T12:00:00Z')).toBe('20 dez')
+  test('a data curta dos aparelhos usa o dia de São Paulo e o ano da referência', () => {
+    const agora = new Date('2026-12-22T12:00:00Z')
+    expect(formatAccessShortDate('2026-12-22T03:00:00Z', agora)).toBe('hoje')
+    expect(formatAccessShortDate('2026-12-22T02:59:59Z', agora)).toBe('ontem')
+    expect(formatAccessShortDate('2026-12-20T12:00:00Z', agora)).toBe('20 dez')
+    expect(formatAccessShortDate('2025-12-20T12:00:00Z', agora)).toBe('20 dez 2025')
   })
 })
 
