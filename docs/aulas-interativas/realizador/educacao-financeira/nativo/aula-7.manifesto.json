@@ -9,88 +9,141 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O Copom eleva a meta da Selic. Qual afirmação está de acordo com o papel dessa taxa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>É uma referência, e o efeito sobre o crédito depende do contrato e de outros fatores</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Todos os contratos passam automaticamente a cobrar a mesma taxa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>O Copom passou a fixar os preços das mercadorias</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Separe a referência da política monetária dos contratos de crédito oferecidos a clientes.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Taxa de referência varia</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>A meta da Selic sobe. Isso muda a referência da política monetária.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Contrato em curso</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Um contrato prefixado não troca de taxa só porque a referência mudou. Consulte o contrato para verificar sua regra.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "O Copom eleva a meta da Selic. Qual afirmação está de acordo com o papel dessa taxa?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "É uma referência, e o efeito sobre o crédito depende do contrato e de outros fatores"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada indicador à sua função.",
+                "hints": [
+                  "A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
+                  "Distinga uma referência econômica da regra contratual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "O que se pode concluir sobre um empréstimo já contratado a taxa fixa?",
+                  "apoio": "Quando uma taxa passa de 4% para 5%, a mudança é de um ponto percentual. Dividindo um por quatro, obtemos alta relativa de 25%.",
+                  "titulo": "Comparar dois boletins",
+                  "consulta": "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["IPCA · 4%", "Selic · 10%", "DI · 9%"],
+                    "alvos": [
+                      "Meta definida pelo Copom",
+                      "Referência interbancária",
+                      "Preços ao consumidor"
+                    ]
+                  },
+                  "respostas": [
+                    "Sua taxa cai automaticamente 15%.",
+                    "Sua prestação passa a seguir o IPCA.",
+                    "É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                  ],
+                  "leituras": [
+                    "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%. Destinos. Meta definida pelo Copom, Referência interbancária, Preços ao consumidor. Peças. IPCA · 4%, Selic · 10%, DI · 9%.",
+                    "Opção 1. Sua taxa cai automaticamente 15%. Opção 2. Sua prestação passa a seguir o IPCA. Opção 3. É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta aumentou 2% em termos relativos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a meta cair de 10% para 8,5%, qual será o tamanho da redução relativa em %? Informe o valor positivo.",
+                    "unidade": "%",
+                    "modelo": "Queda relativa = (taxa inicial − taxa final) ÷ taxa inicial × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 1500,
+                  "variacao": "Confira a conta. A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
+                  "ajuste": "Confira o quadro. A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "tente": "Distinga uma referência econômica da regra contratual.",
+                  "explanation": "A subida foi de dois pontos percentuais, ou 25% sobre 8%. A queda posterior foi de 1,5 ponto, ou 15% sobre 10%. A transmissão da política monetária depende de vários fatores."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Todos os contratos passam automaticamente a cobrar a mesma taxa"
-            },
-            {
-              "id": "c",
-              "label": "O Copom passou a fixar os preços das mercadorias"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe preços e volume antes de comparar por pessoa.",
+                "hints": [
+                  "Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
+                  "População constante significa fator 1.",
+                  "Distinga média de produção de renda individual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Por que não podemos inferir quanto cada morador recebeu?",
+                  "apoio": "Se um grupo produz 20% a mais com 20% mais pessoas, o fator por pessoa é 1,20 dividido por 1,20. O resultado 1 indica estabilidade.",
+                  "titulo": "Produção e população",
+                  "consulta": "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["1,05", "1,155", "1,10", "1,55"],
+                    "alvos": ["Fator do PIB nominal", "Fator dos preços", "Fator do volume total"]
+                  },
+                  "respostas": [
+                    "A produção média por pessoa não descreve a distribuição de renda.",
+                    "A população sempre recebe parcelas iguais.",
+                    "O PIB mede apenas salários."
+                  ],
+                  "leituras": [
+                    "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%. Destinos. Fator do PIB nominal, Fator dos preços, Fator do volume total. Peças. 1,05, 1,155, 1,10, 1,55.",
+                    "Opção 1. A produção média por pessoa não descreve a distribuição de renda. Opção 2. A população sempre recebe parcelas iguais. Opção 3. O PIB mede apenas salários."
+                  ],
+                  "previsao": {
+                    "pergunta": "O volume produzido por habitante cresceu?",
+                    "opcoes": ["Subiu", "Caiu", "Ficou igual"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a população tivesse ficado constante, qual seria a alta real por habitante em %?",
+                    "unidade": "%",
+                    "modelo": "Fator por pessoa = fator do volume ÷ fator da população. Para obter a taxa, retire 1 e multiplique por 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 500,
+                  "variacao": "Confira a conta. População constante significa fator 1.",
+                  "ajuste": "Confira o quadro. Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
+                  "tente": "Distinga média de produção de renda individual.",
+                  "explanation": "O fator nominal é 1,155. Dividindo por 1,10, o fator real é 1,05. Com 5% mais pessoas, a produção real por pessoa fica igual. Com população constante, cresce 5%."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A meta orienta a política monetária e influencia taxas. Cada contrato tem suas condições."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O PIB real cresceu, mas o desemprego aumentou em uma região no mesmo período. Há contradição?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>O PIB só cresce se o emprego crescer em toda região</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>As duas medidas podem variar em sentidos diferentes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>O desemprego regional determina sozinho o PIB</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O PIB resume produção de um território. O indicador de trabalho é regional.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "O PIB real cresceu, mas o desemprego aumentou em uma região no mesmo período. Há contradição?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "O PIB só cresce se o emprego crescer em toda região"
-            },
-            {
-              "id": "b",
-              "label": "As duas medidas podem variar em sentidos diferentes"
-            },
-            {
-              "id": "c",
-              "label": "O desemprego regional determina sozinho o PIB"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A produção total e a situação de trabalho de uma região medem aspectos diferentes."
+          ]
         }
       }
     }
@@ -101,7 +154,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +168,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +180,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Ler indicadores com atenção à unidade, à base e ao que o dado deixa de informar.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

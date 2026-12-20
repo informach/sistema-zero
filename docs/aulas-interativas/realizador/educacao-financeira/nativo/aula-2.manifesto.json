@@ -9,88 +9,137 @@
       "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a02-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma pessoa tem R$ 95 até amanhã. O transporte custa R$ 35, o almoço custa R$ 32 e o ingresso custa R$ 40. Se a prioridade é garantir os dois primeiros, qual plano cabe?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pagar os três usando o saldo atual</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Pagar transporte e almoço e adiar o ingresso</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Comprar o ingresso e pagar só o transporte</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Separe as prioridades antes de decidir se há espaço para o ingresso.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Com passeio</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Primeiro reserve R$ 28 para transporte e R$ 24 para alimentação. Com mais R$ 30 de passeio, o gasto fica R$ 82.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Sem passeio</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Ficam somente transporte e alimentação. Com R$ 76 disponíveis, o saldo após os dois é R$ 24.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma pessoa tem R$ 95 até amanhã. O transporte custa R$ 35, o almoço custa R$ 32 e o ingresso custa R$ 40. Se a prioridade é garantir os dois primeiros, qual plano cabe?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Pagar os três usando o saldo atual"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma bicicleta compartilhada custa R$ 8 por viagem. O passe de 30 dias custa R$ 96 e inclui até 20 viagens. A campanha termina hoje. Há 10 viagens previstas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare as opções dentro dos mesmos 30 dias.",
+                "hints": [
+                  "Divida o passe pelo preço unitário para descobrir quando os custos se igualam.",
+                  "As 16 viagens ficam dentro da franquia de 20.",
+                  "Verifique até onde vale o preço fixo anunciado."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "depois": "Que informação faz falta para aplicar a mesma conta a 24 viagens?",
+                  "apoio": "Se a entrada avulsa custa R$ 5 e o pacote custa R$ 20, quatro usos empatam. Confira quantos usos o pacote inclui antes de extrapolar.",
+                  "titulo": "Plano de mobilidade",
+                  "consulta": "Uma bicicleta compartilhada custa R$ 8 por viagem. O passe de 30 dias custa R$ 96 e inclui até 20 viagens. A campanha termina hoje. Há 10 viagens previstas.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["12", "R$ 16", "R$ 80", "R$ 8"],
+                    "alvos": ["Avulso em 10 viagens", "Diferença de custo", "Viagens para empatar"]
+                  },
+                  "respostas": [
+                    "O prazo da campanha.",
+                    "O preço das viagens além da franquia.",
+                    "A cor da bicicleta."
+                  ],
+                  "leituras": [
+                    "Uma bicicleta compartilhada custa R$ 8 por viagem. O passe de 30 dias custa R$ 96 e inclui até 20 viagens. A campanha termina hoje. Há 10 viagens previstas. Destinos. Avulso em 10 viagens, Diferença de custo, Viagens para empatar. Peças. 12, R$ 16, R$ 80, R$ 8.",
+                    "Opção 1. O prazo da campanha. Opção 2. O preço das viagens além da franquia. Opção 3. A cor da bicicleta."
+                  ],
+                  "previsao": {
+                    "pergunta": "O passe custa menos para o uso previsto?",
+                    "opcoes": ["Sim", "Não", "Empata"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o uso passar para 16 viagens, qual será a economia com o passe em reais?",
+                    "unidade": "R$",
+                    "modelo": "Economia = viagens × preço avulso − passe."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 3,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 3200,
+                  "variacao": "Confira a conta. As 16 viagens ficam dentro da franquia de 20.",
+                  "ajuste": "Confira o quadro. Divida o passe pelo preço unitário para descobrir quando os custos se igualam.",
+                  "tente": "Verifique até onde vale o preço fixo anunciado.",
+                  "explanation": "Com 10 viagens, o avulso custa R$ 80, abaixo de R$ 96. Com 16, custa R$ 128. A economia passa a R$ 32. Para 24 viagens, seria preciso conhecer o preço das quatro extras."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Pagar transporte e almoço e adiar o ingresso"
-            },
-            {
-              "id": "c",
-              "label": "Comprar o ingresso e pagar só o transporte"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Caixa inicial de R$ 80. No dia 2 entram R$ 360. No dia 6 saem R$ 400. No dia 15 entram R$ 280 e no dia 18 saem R$ 220.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ordene os saldos após cada lançamento.",
+                "hints": [
+                  "Comece pelos R$ 80. Cada saldo passa a ser o início da linha seguinte.",
+                  "O dinheiro do dia 8 não está disponível no dia 6.",
+                  "Reorganize o pagamento para depois da entrada."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "depois": "O que resolve a falta sem juros, se a outra parte concordar?",
+                  "apoio": "Com R$ 50 no início, despesa de R$ 70 hoje e entrada de R$ 100 amanhã, faltam R$ 20 hoje mesmo que o total previsto seja positivo.",
+                  "titulo": "Entre duas entradas",
+                  "consulta": "Caixa inicial de R$ 80. No dia 2 entram R$ 360. No dia 6 saem R$ 400. No dia 15 entram R$ 280 e no dia 18 saem R$ 220.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 100", "R$ 440", "R$ 40", "R$ 320"],
+                    "alvos": ["Dia 2", "Dia 6", "Dia 15", "Dia 18"]
+                  },
+                  "respostas": [
+                    "Contar a entrada futura como recebida.",
+                    "Mudar o vencimento do dia 6 para o dia 9 sem multa.",
+                    "Aumentar a despesa do dia 18."
+                  ],
+                  "leituras": [
+                    "Caixa inicial de R$ 80. No dia 2 entram R$ 360. No dia 6 saem R$ 400. No dia 15 entram R$ 280 e no dia 18 saem R$ 220. Destinos. Dia 2, Dia 6, Dia 15, Dia 18. Peças. R$ 100, R$ 440, R$ 40, R$ 320.",
+                    "Opção 1. Contar a entrada futura como recebida. Opção 2. Mudar o vencimento do dia 6 para o dia 9 sem multa. Opção 3. Aumentar a despesa do dia 18."
+                  ],
+                  "previsao": {
+                    "pergunta": "O caixa fica negativo em alguma dessas datas?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a primeira entrada atrasar para o dia 8, quanto faltará no dia 6 para pagar tudo?",
+                    "unidade": "R$",
+                    "modelo": "Falta na data = valor a pagar − caixa disponível na data."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 4,
+                  "inicio": [[1, 2, 3, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 32000,
+                  "variacao": "Confira a conta. O dinheiro do dia 8 não está disponível no dia 6.",
+                  "ajuste": "Confira o quadro. Comece pelos R$ 80. Cada saldo passa a ser o início da linha seguinte.",
+                  "tente": "Reorganize o pagamento para depois da entrada.",
+                  "explanation": "O saldo original mínimo após os lançamentos é R$ 40. Com o atraso, faltam R$ 320 no dia 6. Se houver acordo para pagar no dia 9, o saldo final continua em R$ 100."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Os dois gastos prioritários somam R$ 67. Sobram R$ 28, abaixo do preço do ingresso."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>No início do dia havia R$ 80. Entraram R$ 50 e saíram R$ 35 e R$ 60. Quanto resta?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 45</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 95</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 35</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Trace quatro linhas no extrato. Some a entrada, subtraia cada saída uma vez.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "No início do dia havia R$ 80. Entraram R$ 50 e saíram R$ 35 e R$ 60. Quanto resta?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 45"
-            },
-            {
-              "id": "b",
-              "label": "R$ 95"
-            },
-            {
-              "id": "c",
-              "label": "R$ 35"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "O saldo final é 80 + 50 − 35 − 60 = 35."
+          ]
         }
       }
     }
@@ -101,7 +150,7 @@
       "title": "O que importa nesta escolha?",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +164,7 @@
       "title": "Entradas, saídas e saldo",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +176,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Comparar alternativas de uso e verificar se o caixa cobre cada vencimento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

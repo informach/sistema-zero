@@ -9,88 +9,143 @@
       "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a12-p02"
     },
     {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
-      }
-    },
-    {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n[data-cenario][aria-pressed=true]{background:#d7e6ff;border-color:#235ac5}\n[data-cenario]{margin:.3rem .3rem .3rem 0}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma ação e um título de dívida foram emitidos pela mesma empresa. O que muda para quem compra?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Os dois produtos tornam o comprador sócio</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Os dois garantem a mesma renda periódica</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A ação representa participação e o título representa uma dívida da empresa</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<div id=\"apoio\" hidden><p>Separe a participação na empresa do direito contratual a um pagamento.</p><fieldset><legend>Compare as duas condições</legend>\n    <button type=\"button\" data-cenario=\"0\" aria-pressed=\"false\" aria-controls=\"resultado-0\">Papel de credor</button>\n    <div role=\"status\"><p id=\"resultado-0\" hidden>Um título de dívida dá direito ao pagamento previsto no contrato, sujeito aos riscos do título.</p></div>\n    <button type=\"button\" data-cenario=\"1\" aria-pressed=\"false\" aria-controls=\"resultado-1\">Papel de sócio</button>\n    <div role=\"status\"><p id=\"resultado-1\" hidden>Uma ação representa uma participação na empresa e pode ter ganhos ou perdas.</p></div></fieldset></div>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst cenarios = Array.from(document.querySelectorAll('[data-cenario]'))\nlet cenario = ''\nfunction selecionarCenario(id) {\n  cenario = cenarios.some((botao) => botao.dataset.cenario === id) ? id : ''\n  for (const botao of cenarios) {\n    const selecionado = botao.dataset.cenario === cenario\n    botao.setAttribute('aria-pressed', String(selecionado))\n    document.getElementById(botao.getAttribute('aria-controls')).hidden = !selecionado\n  }\n}\nfor (const botao of cenarios) botao.addEventListener('click', () => {\n  selecionarCenario(botao.dataset.cenario)\n  gravar()\n})\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden, cenario })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  selecionarCenario(evento.detail?.cenario)\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma ação e um título de dívida foram emitidos pela mesma empresa. O que muda para quem compra?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Os dois produtos tornam o comprador sócio"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. Compra de ações por R$ 640. A posição chegou a valer R$ 720, foi vendida por R$ 610 e gerou R$ 48 em dividendos. Os custos totais foram R$ 8. Ignore impostos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua os fluxos efetivos de caixa.",
+                "hints": [
+                  "Uma cotação sem venda não representa dinheiro recebido.",
+                  "O preço de venda continua em R$ 610. Só o dividendo mudou.",
+                  "Diferencie um resultado observado de uma promessa contratual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Por que o primeiro resultado não garante um ganho futuro?",
+                  "apoio": "Uma ação comprada por R$ 50 e vendida por R$ 48 gera perda de R$ 2 no preço. Com R$ 3 de dividendos, o ganho total antes de custos fica em R$ 1.",
+                  "titulo": "Extrato de uma posição",
+                  "consulta": "Compra de ações por R$ 640. A posição chegou a valer R$ 720, foi vendida por R$ 610 e gerou R$ 48 em dividendos. Os custos totais foram R$ 8. Ignore impostos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Compra", "Máxima", "Dividendos", "Custos", "Venda"],
+                    "valores": [-64000, 72000, 4800, -800, 61000]
+                  },
+                  "respostas": [
+                    "As cotações variam e a distribuição pode mudar.",
+                    "A máxima será paga de novo.",
+                    "Quem tem ação recebe juros fixos."
+                  ],
+                  "leituras": [
+                    "Compra de ações por R$ 640. A posição chegou a valer R$ 720, foi vendida por R$ 610 e gerou R$ 48 em dividendos. Os custos totais foram R$ 8. Ignore impostos. Valor inicial, 0 reais. Compra, menos 640 reais. Máxima, mais 720 reais. Dividendos, mais 48 reais. Custos, menos 8 reais. Venda, mais 610 reais.",
+                    "Opção 1. As cotações variam e a distribuição pode mudar. Opção 2. A máxima será paga de novo. Opção 3. Quem tem ação recebe juros fixos."
+                  ],
+                  "previsao": {
+                    "pergunta": "O resultado final foi positivo?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os dividendos tivessem sido de R$ 24, qual seria o prejuízo em reais? Informe o tamanho da perda como valor positivo.",
+                    "unidade": "R$",
+                    "modelo": "Perda = compra + custos − venda − dividendos."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 2, 3, 4]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 1400,
+                  "variacao": "Confira a conta. O preço de venda continua em R$ 610. Só o dividendo mudou.",
+                  "ajuste": "Confira o quadro. Uma cotação sem venda não representa dinheiro recebido.",
+                  "tente": "Diferencie um resultado observado de uma promessa contratual.",
+                  "explanation": "O ganho inicial é R$ 610 mais R$ 48 menos R$ 648, ou R$ 10. Com dividendos de R$ 24, o resultado é negativo em R$ 14. A máxima não entrou em nenhuma venda."
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Os dois garantem a mesma renda periódica"
-            },
-            {
-              "id": "c",
-              "label": "A ação representa participação e o título representa uma dívida da empresa"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira didática tem 60% em A e 40% em B. A sobe 10% e B cai 15%. Ignore custos e mudanças de peso durante o período. A B3 é a bolsa e o Ibovespa é um índice.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Distinga os instrumentos negociados na bolsa.",
+                "hints": [
+                  "Separe o certificado dos três fundos. Nos fundos, observe o objetivo de cada um.",
+                  "Some as contribuições com os sinais corretos.",
+                  "Compare as proporções investidas em cada ativo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "O que explica o resultado diferente se as taxas de A e B foram mantidas?",
+                  "apoio": "Se metade de uma carteira sobe 4% e metade cai 2%, as contribuições são mais dois e menos um ponto percentual. O resultado é alta de 1%.",
+                  "titulo": "O índice e a composição",
+                  "consulta": "Uma carteira didática tem 60% em A e 40% em B. A sobe 10% e B cai 15%. Ignore custos e mudanças de peso durante o período. A B3 é a bolsa e o Ibovespa é um índice.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["BDR", "Fiagro", "ETF de índice", "FII"],
+                    "alvos": [
+                      "Fundo que replica um índice",
+                      "Fundo imobiliário",
+                      "Cadeias do agronegócio",
+                      "Certificado de ativo exterior"
+                    ]
+                  },
+                  "respostas": [
+                    "A bolsa compensou a perda.",
+                    "O ativo em alta ganhou peso e o ativo em queda perdeu peso.",
+                    "O índice garante rentabilidade."
+                  ],
+                  "leituras": [
+                    "Uma carteira didática tem 60% em A e 40% em B. A sobe 10% e B cai 15%. Ignore custos e mudanças de peso durante o período. A B3 é a bolsa e o Ibovespa é um índice. Destinos. Fundo que replica um índice, Fundo imobiliário, Cadeias do agronegócio, Certificado de ativo exterior. Peças. BDR, Fiagro, ETF de índice, FII.",
+                    "Opção 1. A bolsa compensou a perda. Opção 2. O ativo em alta ganhou peso e o ativo em queda perdeu peso. Opção 3. O índice garante rentabilidade."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é o movimento da carteira?",
+                    "opcoes": ["Sobe", "Cai", "Fica estável"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se os pesos iniciais passarem a 80% em A e 20% em B, qual será o retorno da carteira em %?",
+                    "unidade": "%",
+                    "modelo": "Retorno em % = peso decimal de A × 10 − peso decimal de B × 15."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[2, 3, 1, 0]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 500,
+                  "variacao": "Confira a conta. Some as contribuições com os sinais corretos.",
+                  "ajuste": "Confira o quadro. Separe o certificado dos três fundos. Nos fundos, observe o objetivo de cada um.",
+                  "tente": "Compare as proporções investidas em cada ativo.",
+                  "explanation": "No primeiro cenário as contribuições são de mais seis e menos seis pontos percentuais. No segundo, oito menos três dão 5%. Um índice segue os pesos previstos em sua metodologia."
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "O papel de sócio é diferente do papel de credor, mesmo quando a empresa é a mesma."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um fundo que busca acompanhar um índice fica abaixo dele em certa semana. Qual dado vale examinar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Custos, composição e metodologia de acompanhamento</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Só a posição do fundo em uma lista de nomes</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Se o índice depositou dividendos diretamente na sua conta</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare fundo e índice no mesmo intervalo. Um fundo tem custos e sua própria carteira.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um fundo que busca acompanhar um índice fica abaixo dele em certa semana. Qual dado vale examinar?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Custos, composição e metodologia de acompanhamento"
-            },
-            {
-              "id": "b",
-              "label": "Só a posição do fundo em uma lista de nomes"
-            },
-            {
-              "id": "c",
-              "label": "Se o índice depositou dividendos diretamente na sua conta"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Um índice é uma referência. A carteira, os custos e a execução podem gerar diferenças."
+          ]
         }
       }
     }
@@ -101,7 +156,7 @@
       "title": "Emprestar e ser sócio são papéis diferentes",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -115,7 +170,7 @@
       "title": "Bolsa, índices e diferentes fundos",
       "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -127,16 +182,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.",
+      "objective": "Conferir o retorno de uma posição e analisar a contribuição de cada componente de um índice.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

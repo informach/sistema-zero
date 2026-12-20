@@ -14,8 +14,6 @@ const raiz = resolve(import.meta.dir, '../../../../..')
 const chaves = ['faca-voce-explorar', 'faca-voce-aplicar']
 const tituloRoteiro = '\n## Faça você nas aulas\n'
 const objetivos = {
-  realizador:
-    'Compare as condições, justifique a decisão com os dados e aplique o raciocínio a um novo caso.',
   'realizador-responsaveis':
     'Resolva os casos e escolha uma pergunta que ajude o jovem a explicitar a relação sem antecipar a resposta.',
   'realizador-educadores':
@@ -81,16 +79,11 @@ function roteiro(caminho: string, casos: Caso[], comum: boolean) {
 
 for (const curso of catalogo.courses) {
   const perfil = curso.profile
-  if (
-    perfil !== 'realizador' &&
-    perfil !== 'realizador-responsaveis' &&
-    perfil !== 'realizador-educadores'
-  )
-    continue
+  if (perfil !== 'realizador-responsaveis' && perfil !== 'realizador-educadores') continue
   const aulasComVideo = curso.lessons.filter(
     (arquivo) => !arquivo.endsWith('/simulado-final-formacao.manifesto.json'),
   )
-  assert.equal(aulasComVideo.length, perfil === 'realizador' ? 14 : 20)
+  assert.equal(aulasComVideo.length, 20)
   for (const [i, arquivo] of aulasComVideo.entries()) {
     const caminho = resolve(raiz, arquivo)
     const aula: unknown = JSON.parse(readFileSync(caminho, 'utf8'))
@@ -123,10 +116,7 @@ for (const curso of catalogo.courses) {
       : perfil === 'realizador-responsaveis'
         ? 'Escolha uma forma de acompanhar que ajude a criança a avançar com autonomia.'
         : 'Use a evidência do caso para escolher uma estratégia de ensino, mediação ou avaliação.'
-    const aplicacaoDoPapel =
-      comum && perfil !== 'realizador'
-        ? mediacao[i][perfil === 'realizador-responsaveis' ? 0 : 1]
-        : ''
+    const aplicacaoDoPapel = comum ? mediacao[i][perfil === 'realizador-responsaveis' ? 0 : 1] : ''
     aula.blocks = aula.blocks
       .filter((item) => !chaves.includes(item.key))
       .map((item) => {
@@ -162,7 +152,7 @@ for (const curso of catalogo.courses) {
     })
     assert(isLearningManifest(aula), arquivo)
     gravar(caminho, formatarJson(aula))
-    if (comum && perfil !== 'realizador') continue
+    if (comum) continue
     const clipe = curso.videoParts.find((parte) => parte.lessonSlug === aula.lessonSlug)
     assert(clipe?.partKey.endsWith('-p01'), arquivo)
     const pasta = curso.folder.replace(/\/nativo$/, '/roteiros')

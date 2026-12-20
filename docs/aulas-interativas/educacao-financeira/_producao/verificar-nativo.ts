@@ -454,7 +454,8 @@ for (const course of catalog.courses) {
       aula.courseSlug === 'educacao-financeira-construtor' ||
       aula.courseSlug === 'educacao-financeira-inventor' ||
       aula.courseSlug === 'educacao-financeira-arquiteto' ||
-      aula.courseSlug === 'educacao-financeira-visionario'
+      aula.courseSlug === 'educacao-financeira-visionario' ||
+      aula.courseSlug === 'educacao-financeira-realizador'
     ) {
       const pratica = aula.blocks.find((b) => b.key === 'faca-voce')
       assert(
@@ -471,6 +472,14 @@ for (const course of catalog.courses) {
           isFaiscaGameActivityCompleta(atividade),
         path,
       )
+      if (aula.courseSlug === 'educacao-financeira-realizador') {
+        assert.equal(
+          aula.blocks.filter((b) => 'content' in b && b.content.kind === 'interactive').length,
+          1,
+          path,
+        )
+        praticasAdultos += atividade.momentos.length
+      }
       assert(
         aula.sections?.some(
           (s) => s.intent === 'application' && s.completion?.blockIds.includes('faca-voce'),
@@ -490,7 +499,6 @@ for (const course of catalog.courses) {
     }
     if (
       [
-        'educacao-financeira-realizador',
         'educacao-financeira-realizador-responsaveis',
         'educacao-financeira-realizador-educadores',
       ].includes(aula.courseSlug)
