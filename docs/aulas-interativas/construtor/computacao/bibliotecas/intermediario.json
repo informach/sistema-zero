@@ -1,0 +1,2436 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-construtor-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-construtor-intermediario",
+    "title": "Computação • Construtor • Intermediário",
+    "description": "Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-esteira",
+      "contentVersion": 1,
+      "content": {
+        "title": "A esteira da oficina",
+        "description": "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue peso e fechamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Combina as condições e repete a seleção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Prevê qual caixa deve passar e usa a negação para testar as quatro combinações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Só caixas leves e fechadas seguem. Toque nas que passam. As demais vão para revisão.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
+          "Troque a ordem das caixas com um colega. A mesma regra ainda funciona? Por quê?"
+        ],
+        "professionalGuidance": [
+          "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
+          "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
+          "Troque a ordem das caixas com um colega. A mesma regra ainda funciona? Por quê?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem pode seguir?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem pode seguir? Só caixas leves e fechadas seguem. Toque nas que passam. As demais vão para revisão.",
+                    "hints": ["As duas estão fechadas. Compare o peso de cada uma."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "box-c",
+                          "label": "Só a pesada fechada"
+                        },
+                        {
+                          "id": "box-a",
+                          "label": "Só a leve fechada"
+                        },
+                        {
+                          "id": "box-ac",
+                          "label": "As duas fechadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "box-a",
+                      "feedbackByChoiceId": {
+                        "box-c": "As duas estão fechadas. Compare o peso de cada uma.",
+                        "box-ac": "As duas estão fechadas. Compare o peso de cada uma."
+                      },
+                      "explanation": "Só a leve seguiu. A pesada foi para revisão."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Programe a esteira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Programe a esteira Faça a esteira verificar a fila toda. A caixa precisa ser leve e estar fechada.",
+                    "hints": [
+                      "A caixa pesada também está fechada. Que palavra exige as duas condições em cada caixa?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "run-000",
+                          "label": "Só a primeira, leve E fechada segue"
+                        },
+                        {
+                          "id": "run-110",
+                          "label": "Cada caixa leve OU fechada segue"
+                        },
+                        {
+                          "id": "run-010",
+                          "label": "Cada caixa leve E fechada segue"
+                        },
+                        {
+                          "id": "run-011",
+                          "label": "Cada caixa leve E fechada vai para revisão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "run-010",
+                      "feedbackByChoiceId": {
+                        "run-000": "A caixa pesada também está fechada. Que palavra exige as duas condições em cada caixa?",
+                        "run-110": "A caixa pesada também está fechada. Que palavra exige as duas condições em cada caixa?",
+                        "run-011": "A caixa pesada também está fechada. Que palavra exige as duas condições em cada caixa?"
+                      },
+                      "explanation": "Sua rotina testou cada caixa. A regra com E exigiu as duas condições."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma fila surpresa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fila surpresa Toque na única caixa que deve passar. Programe o sensor para aceitar só caixas leves e fechadas.",
+                    "hints": [
+                      "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "sensor-00-1",
+                          "label": "Leve E aberta, passa B"
+                        },
+                        {
+                          "id": "sensor-01-0",
+                          "label": "Leve E NÃO aberta, passa A"
+                        },
+                        {
+                          "id": "sensor-11-0",
+                          "label": "Leve OU NÃO aberta, só A passa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "sensor-01-0",
+                      "feedbackByChoiceId": {
+                        "sensor-00-1": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições.",
+                        "sensor-11-0": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições."
+                      },
+                      "explanation": "A previsão bateu! Só a caixa A passou. Teste outra ordem com um colega."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
+              "objective": "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-portas",
+      "contentVersion": 1,
+      "content": {
+        "title": "Portas da feira",
+        "description": "Combinar E, OU e NÃO para aplicar três políticas de entrada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Combinar E, OU e NÃO para aplicar três políticas de entrada.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Aplica a conjunção às fichas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Localiza os casos que passam com OU.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Exclui fichas vencidas usando NÃO.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A oficina exige ingresso e pulseira. Monte a regra e toque em todas as fichas que passam.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Síntese de lógica. Peça exemplos com uma credencial, as duas e nenhuma. Repita com um ingresso vencido.",
+          "Qual ficha passa com OU e para com E? O que muda se estiver vencida?"
+        ],
+        "professionalGuidance": [
+          "Combinar E, OU e NÃO para aplicar três políticas de entrada.",
+          "Síntese de lógica. Peça exemplos com uma credencial, as duas e nenhuma. Repita com um ingresso vencido.",
+          "Qual ficha passa com OU e para com E? O que muda se estiver vencida?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Entrada da oficina",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entrada da oficina A oficina exige ingresso e pulseira. Monte a regra e toque em todas as fichas que passam.",
+                    "hints": ["A porta com E exige os dois símbolos na mesma ficha."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "gate-1-abc",
+                          "label": "OU, entram A, B e C"
+                        },
+                        {
+                          "id": "gate-0-a",
+                          "label": "E, entra A"
+                        },
+                        {
+                          "id": "gate-0-b",
+                          "label": "E, entra B"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "gate-0-a",
+                      "feedbackByChoiceId": {
+                        "gate-1-abc": "A porta com E exige os dois símbolos na mesma ficha.",
+                        "gate-0-b": "A porta com E exige os dois símbolos na mesma ficha."
+                      },
+                      "explanation": "Só a ficha com os dois símbolos passa pela porta E."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma porta mais aberta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma porta mais aberta No pátio basta ingresso ou pulseira. Escolha a regra e marque todas as fichas que entram.",
+                    "hints": ["OU aceita um dos símbolos e também aceita os dois juntos."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "gate-1-bc",
+                          "label": "OU, entram B e C"
+                        },
+                        {
+                          "id": "gate-0-a",
+                          "label": "E, entra A"
+                        },
+                        {
+                          "id": "gate-1-abc",
+                          "label": "OU, entram A, B e C"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "gate-1-abc",
+                      "feedbackByChoiceId": {
+                        "gate-1-bc": "OU aceita um dos símbolos e também aceita os dois juntos.",
+                        "gate-0-a": "OU aceita um dos símbolos e também aceita os dois juntos."
+                      },
+                      "explanation": "As fichas com um só símbolo mostram a diferença entre E e OU."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Confira a validade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Confira a validade Vale ingresso ou pulseira, mas a ficha precisa estar em dia. Monte a regra e marque quem entra.",
+                    "hints": [
+                      "Aplique NÃO a vencida. A ficha precisa ser válida e ter pelo menos um símbolo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "gate-11-bc",
+                          "label": "OU e NÃO vencida, entram B e C"
+                        },
+                        {
+                          "id": "gate-10-a",
+                          "label": "OU e vencida, entra A"
+                        },
+                        {
+                          "id": "gate-11-abc",
+                          "label": "OU e NÃO vencida, entram A, B e C"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "gate-11-bc",
+                      "feedbackByChoiceId": {
+                        "gate-10-a": "Aplique NÃO a vencida. A ficha precisa ser válida e ter pelo menos um símbolo.",
+                        "gate-11-abc": "Aplique NÃO a vencida. A ficha precisa ser válida e ter pelo menos um símbolo."
+                      },
+                      "explanation": "Você combinou OU, E e NÃO. Até uma ficha com os dois símbolos pode estar vencida."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Síntese de lógica. Peça exemplos com uma credencial, as duas e nenhuma. Repita com um ingresso vencido.",
+              "objective": "Combinar E, OU e NÃO para aplicar três políticas de entrada.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-pontes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pontes do bairro",
+        "description": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Liga pares de pontos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Remove uma ligação e traça outra rota.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Identifica os destinos alcançáveis.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Toque em dois lugares para criar cada ponte da lista. A primeira já está pronta.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
+        ],
+        "professionalGuidance": [
+          "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Construa a rede",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Construa a rede Toque em dois lugares para criar cada ponte da lista. A primeira já está pronta.",
+                    "hints": [
+                      "Use as letras do mapa. A ponte de B até D também serve para voltar de D até B."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "roads-abacbd",
+                          "label": "AB, AC, BD"
+                        },
+                        {
+                          "id": "roads-abacbdcd",
+                          "label": "AB, AC, BD, CD"
+                        },
+                        {
+                          "id": "roads-abadbdcd",
+                          "label": "AB, AD, BD, CD"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "roads-abacbdcd",
+                      "feedbackByChoiceId": {
+                        "roads-abacbd": "Use as letras do mapa. A ponte de B até D também serve para voltar de D até B.",
+                        "roads-abadbdcd": "Use as letras do mapa. A ponte de B até D também serve para voltar de D até B."
+                      },
+                      "explanation": "Você criou um grafo. Os lugares são os pontos e as pontes são as ligações entre eles."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Um caminho alternativo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um caminho alternativo Retire a ponte em obras. Depois trace um caminho da escola até a feira tocando nos lugares.",
+                    "hints": ["Parta de A. Procure a ligação que ainda leva até D passando por C."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "d",
+                          "label": "Feira"
+                        },
+                        {
+                          "id": "a",
+                          "label": "Escola"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Parque"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["a", "c", "d"],
+                      "explanation": "Sem a ponte B D, ainda dá para ir à feira pelo parque."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quem ficou isolado?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem ficou isolado? Agora retire a ponte do parque à feira. Marque todos os lugares que ainda dá para visitar saindo da escola.",
+                    "hints": [
+                      "Você pode voltar à escola pelo mesmo caminho. Procure uma ponte que chegue a D."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cut-bcd",
+                          "label": "Biblioteca, parque e feira"
+                        },
+                        {
+                          "id": "cut-b",
+                          "label": "Só biblioteca"
+                        },
+                        {
+                          "id": "cut-bc",
+                          "label": "Biblioteca e parque"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cut-bc",
+                      "feedbackByChoiceId": {
+                        "cut-bcd": "Você pode voltar à escola pelo mesmo caminho. Procure uma ponte que chegue a D.",
+                        "cut-b": "Você pode voltar à escola pelo mesmo caminho. Procure uma ponte que chegue a D."
+                      },
+                      "explanation": "A escola continua ligada à biblioteca e ao parque. A feira ficou isolada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+              "objective": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-sinais",
+      "contentVersion": 1,
+      "content": {
+        "title": "Desenho por sinais",
+        "description": "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Codifica e guarda o desenho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Edita um bit e envia uma cópia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Decodifica a versão recebida. No desafio em dupla, cria um desenho e testa a transmissão com outra pessoa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "No código, 1 pinta e 0 deixa em branco. Complete os sinais para guardar a imagem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.",
+          "Se o colega trocar o significado de 0 e 1, o que aparece?"
+        ],
+        "professionalGuidance": [
+          "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
+          "Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.",
+          "Se o colega trocar o significado de 0 e 1, o que aparece?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Guarde um desenho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Guarde um desenho No código, 1 pinta e 0 deixa em branco. Complete os sinais para guardar a imagem.",
+                    "hints": [
+                      "Leia uma linha por vez. Toque em um número para trocar zero por um ou um por zero."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bits-101010101",
+                          "label": "101 / 010 / 101"
+                        },
+                        {
+                          "id": "bits-101000101",
+                          "label": "101 / 000 / 101"
+                        },
+                        {
+                          "id": "bits-100000000",
+                          "label": "100 / 000 / 000"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bits-101000101",
+                      "feedbackByChoiceId": {
+                        "bits-101010101": "Leia uma linha por vez. Toque em um número para trocar zero por um ou um por zero.",
+                        "bits-100000000": "Leia uma linha por vez. Toque em um número para trocar zero por um ou um por zero."
+                      },
+                      "explanation": "Você guardou nove sinais. A legenda explica como transformar esses números em desenho."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Mude antes de enviar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mude antes de enviar Abra o arquivo, pinte o quadrado do meio mudando um sinal e envie a nova versão.",
+                    "hints": [
+                      "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bits-101000101",
+                          "label": "Quatro cantos"
+                        },
+                        {
+                          "id": "bits-111010111",
+                          "label": "Linhas de cima e de baixo, mais o centro"
+                        },
+                        {
+                          "id": "bits-101010101",
+                          "label": "Quatro cantos e centro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bits-101010101",
+                      "feedbackByChoiceId": {
+                        "bits-101000101": "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um.",
+                        "bits-111010111": "Procure o segundo número da segunda linha. Envie depois de trocar o zero por um."
+                      },
+                      "explanation": "Você alterou um único sinal e enviou o desenho novo. A primeira versão continua guardada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Do outro lado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Do outro lado Você recebeu os sinais. Toque no papel para reconstruir o desenho. Convide um colega para conferir.",
+                    "hints": [
+                      "Pinte apenas os lugares com um. Compare o centro com a versão antiga."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bits-101000101",
+                          "label": "Quatro cantos"
+                        },
+                        {
+                          "id": "bits-111010111",
+                          "label": "Linhas de cima e de baixo, mais o centro"
+                        },
+                        {
+                          "id": "bits-101010101",
+                          "label": "Quatro cantos e centro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bits-101010101",
+                      "feedbackByChoiceId": {
+                        "bits-101000101": "Pinte apenas os lugares com um. Compare o centro com a versão antiga.",
+                        "bits-111010111": "Pinte apenas os lugares com um. Compare o centro com a versão antiga."
+                      },
+                      "explanation": "Os mesmos sinais e a mesma legenda reconstruíram o desenho que foi enviado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.",
+              "objective": "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-paleta",
+      "contentVersion": 1,
+      "content": {
+        "title": "Paleta em números",
+        "description": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Decodifica uma imagem binária.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Seleciona um pixel por coordenadas e mistura luzes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Produz uma cor pelo código RGB.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "O que acontece com o desenho quando muda só um canal de um pixel?"
+        ],
+        "professionalGuidance": [
+          "Representar pixels com bits e misturar três canais de cor por coordenadas.",
+          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "O que acontece com o desenho quando muda só um canal de um pixel?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Leia os bits",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leia os bits Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+                    "hints": [
+                      "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bits-010111010",
+                          "label": "Cruz de cinco pixels"
+                        },
+                        {
+                          "id": "bits-101010101",
+                          "label": "Quatro cantos e centro"
+                        },
+                        {
+                          "id": "bits-010101010",
+                          "label": "Cruz sem o centro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bits-010111010",
+                      "feedbackByChoiceId": {
+                        "bits-101010101": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio.",
+                        "bits-010101010": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                      },
+                      "explanation": "O ícone apareceu. Cada quadrado da imagem é um pixel."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Acenda um pixel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Acenda um pixel Selecione o pixel na linha 1, coluna 2. Misture as luzes vermelha e verde para criar amarelo.",
+                    "hints": [
+                      "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "pixel-3-255-255-0",
+                          "label": "Linha 2, coluna 1, amarelo"
+                        },
+                        {
+                          "id": "pixel-1-255-255-0",
+                          "label": "Linha 1, coluna 2, vermelho e verde no máximo"
+                        },
+                        {
+                          "id": "pixel-1-255-0-0",
+                          "label": "Linha 1, coluna 2, só vermelho"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "pixel-1-255-255-0",
+                      "feedbackByChoiceId": {
+                        "pixel-3-255-255-0": "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero.",
+                        "pixel-1-255-0-0": "Em RGB, o máximo é 255. Use o máximo de vermelho e verde e deixe o azul em zero."
+                      },
+                      "explanation": "Amarelo é vermelho e verde no máximo, com azul em zero. Só o pixel escolhido mudou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Misture uma nova cor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Misture uma nova cor Pinte o centro de laranja. Comece com a mistura amarela e ajuste só um dos três canais.",
+                    "hints": [
+                      "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "pixel-4-255-255-0",
+                          "label": "Centro amarelo"
+                        },
+                        {
+                          "id": "pixel-1-255-128-0",
+                          "label": "Topo laranja"
+                        },
+                        {
+                          "id": "pixel-4-255-128-0",
+                          "label": "Centro laranja, RGB 255, 128, 0"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "pixel-4-255-128-0",
+                      "feedbackByChoiceId": {
+                        "pixel-4-255-255-0": "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado.",
+                        "pixel-1-255-128-0": "Mantenha o vermelho no máximo. Use o nível do meio para o verde e deixe o azul desligado."
+                      },
+                      "explanation": "Menos verde e o mesmo vermelho deram laranja. Só o centro mudou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+              "objective": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-pesquisa",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pesquisa com respeito",
+        "description": "Limitar a coleta de votos, a transferência, o acesso e o tempo de guarda dos dados.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Limitar a coleta de votos, a transferência, o acesso e o tempo de guarda dos dados.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Limita a coleta e oferece escolha.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Transfere as respostas para uma pasta protegida e restringe o acesso à equipe.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Divulga totais e descarta registros.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Queremos contar votos por oficina. Escolha o que perguntar e como convidar a turma.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pesquisa fictícia sobre a oficina preferida. Nenhum dado pessoal é coletado. Discuta a participação voluntária e o destino das respostas depois da feira.",
+          "Se a equipe quiser usar os votos para outra pesquisa, o que deve fazer antes?"
+        ],
+        "professionalGuidance": [
+          "Limitar a coleta de votos, a transferência, o acesso e o tempo de guarda dos dados.",
+          "Pesquisa fictícia sobre a oficina preferida. Nenhum dado pessoal é coletado. Discuta a participação voluntária e o destino das respostas depois da feira.",
+          "Se a equipe quiser usar os votos para outra pesquisa, o que deve fazer antes?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Pergunte só o necessário",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pergunte só o necessário Queremos contar votos por oficina. Escolha o que perguntar e como convidar a turma.",
+                    "hints": [
+                      "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plan-00",
+                          "label": "Nome e voto opcional"
+                        },
+                        {
+                          "id": "plan-10",
+                          "label": "Só voto opcional"
+                        },
+                        {
+                          "id": "plan-11",
+                          "label": "Só voto obrigatório"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plan-10",
+                      "feedbackByChoiceId": {
+                        "plan-00": "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar.",
+                        "plan-11": "É possível contar votos sem identificar colegas. Cada pessoa pode escolher participar."
+                      },
+                      "explanation": "Basta perguntar a oficina preferida de quem quiser participar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Com quem compartilhar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com quem compartilhar? A equipe vai receber os votos para fazer a contagem. Escolha a pasta e quem recebe o acesso.",
+                    "hints": ["Evite links públicos e restrinja o acesso a quem faz a contagem."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plan-11",
+                          "label": "Link público enviado à equipe"
+                        },
+                        {
+                          "id": "plan-00",
+                          "label": "Pasta protegida para a escola"
+                        },
+                        {
+                          "id": "plan-01",
+                          "label": "Pasta protegida para a equipe"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plan-01",
+                      "feedbackByChoiceId": {
+                        "plan-11": "Evite links públicos e restrinja o acesso a quem faz a contagem.",
+                        "plan-00": "Evite links públicos e restrinja o acesso a quem faz a contagem."
+                      },
+                      "explanation": "A equipe recebeu acesso limitado à pasta protegida."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Depois da contagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois da contagem Monte o aviso do resultado. Mostre só os totais e decida quando apagar as respostas individuais.",
+                    "hints": [
+                      "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plan-01",
+                          "label": "Totais e descarte após conferir"
+                        },
+                        {
+                          "id": "plan-00",
+                          "label": "Totais e guarda permanente"
+                        },
+                        {
+                          "id": "plan-11",
+                          "label": "Lista de votos e descarte após conferir"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plan-01",
+                      "feedbackByChoiceId": {
+                        "plan-00": "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas.",
+                        "plan-11": "Compartilhe a soma dos votos. Depois de conferir, a equipe já pode excluir as respostas."
+                      },
+                      "explanation": "A turma viu os totais. As respostas individuais foram descartadas após a conferência."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Pesquisa fictícia sobre a oficina preferida. Nenhum dado pessoal é coletado. Discuta a participação voluntária e o destino das respostas depois da feira.",
+              "objective": "Limitar a coleta de votos, a transferência, o acesso e o tempo de guarda dos dados.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-creditos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Créditos do mural",
+        "description": "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Confere a permissão de adaptação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Verifica o direito de execução pública.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Atribui autoria em duas mídias.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O mural vai recortar uma imagem e exibi-la em público. Escolha uma obra permitida e aplique o recorte.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+          "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?"
+        ],
+        "professionalGuidance": [
+          "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
+          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+          "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma imagem para recortar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma imagem para recortar O mural vai recortar uma imagem e exibi-la em público. Escolha uma obra permitida e aplique o recorte.",
+                    "hints": [
+                      "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "work-1",
+                          "label": "Maçã de Lia"
+                        },
+                        {
+                          "id": "work-0",
+                          "label": "Flor de Bia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "work-0",
+                      "feedbackByChoiceId": {
+                        "work-1": "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira."
+                      },
+                      "explanation": "A flor de Bia permite recorte e exibição com crédito."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Trilha sonora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Trilha sonora O mural também vai tocar um som em público. Escolha uma faixa autorizada e teste o som.",
+                    "hints": [
+                      "Uso em casa é diferente de apresentação pública. Confira a condição do autor."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "work-3",
+                          "label": "Batida de Caio"
+                        },
+                        {
+                          "id": "work-2",
+                          "label": "Sinos de Davi"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "work-3",
+                      "feedbackByChoiceId": {
+                        "work-2": "Uso em casa é diferente de apresentação pública. Confira a condição do autor."
+                      },
+                      "explanation": "A batida de Caio pode tocar na feira com crédito."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Assine o mural",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Assine o mural Use as fichas das duas obras. Complete o nome de cada autor para publicar o mural com os créditos.",
+                    "hints": [
+                      "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "credit-00",
+                          "label": "Lia e Caio"
+                        },
+                        {
+                          "id": "credit-11",
+                          "label": "Bia e Davi"
+                        },
+                        {
+                          "id": "credit-10",
+                          "label": "Bia e Caio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "credit-10",
+                      "feedbackByChoiceId": {
+                        "credit-00": "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte.",
+                        "credit-11": "Bia criou a flor. Caio fez a batida. O crédito da imagem também avisa que houve recorte."
+                      },
+                      "explanation": "O mural tem a origem, os autores, as permissões e o aviso do recorte. Você pode baixar a ficha."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+              "objective": "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-copias",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas cópias do cartaz",
+        "description": "Distinguir o armazenamento local do remoto e atualizar a cópia correta ao reconectar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir o armazenamento local do remoto e atualizar a cópia correta ao reconectar.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue dois locais de gravação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Edita sem rede e preserva o arquivo remoto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara versões e atualiza o destino.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Salve o cartaz neste computador. Depois envie uma cópia ao servidor remoto.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O computador e o servidor guardam arquivos separados. A sincronização aqui é manual. A simulação não envia arquivos para fora do navegador.",
+          "Se o computador quebrar, onde procurar o cartaz? E se faltar internet?"
+        ],
+        "professionalGuidance": [
+          "Distinguir o armazenamento local do remoto e atualizar a cópia correta ao reconectar.",
+          "O computador e o servidor guardam arquivos separados. A sincronização aqui é manual. A simulação não envia arquivos para fora do navegador.",
+          "Se o computador quebrar, onde procurar o cartaz? E se faltar internet?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Duas casas para o arquivo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas casas para o arquivo Salve o cartaz neste computador. Depois envie uma cópia ao servidor remoto.",
+                    "hints": [
+                      "Primeiro salve no computador. Com a rede ligada, copie o arquivo para o servidor."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "online-1-0",
+                          "label": "Só no computador"
+                        },
+                        {
+                          "id": "online-1-1",
+                          "label": "Versão 1 no computador e no servidor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "online-1-1",
+                      "feedbackByChoiceId": {
+                        "online-1-0": "Primeiro salve no computador. Com a rede ligada, copie o arquivo para o servidor."
+                      },
+                      "explanation": "Agora existem duas cópias da versão um em lugares diferentes."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Sem internet",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem internet Desligue a rede. Abra a cópia que continua acessível e acrescente uma estrela ao cartaz.",
+                    "hints": [
+                      "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "offline-2-1",
+                          "label": "Só a cópia local mudou"
+                        },
+                        {
+                          "id": "offline-1-2",
+                          "label": "Só a remota mudou"
+                        },
+                        {
+                          "id": "offline-1-1",
+                          "label": "Nenhuma mudou"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "offline-2-1",
+                      "feedbackByChoiceId": {
+                        "offline-1-2": "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada.",
+                        "offline-1-1": "Sem rede, o arquivo do computador continua disponível. A cópia remota não é apagada."
+                      },
+                      "explanation": "Você editou a cópia local sem internet. A versão do servidor ficou como estava."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Confira as versões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Confira as versões Reconecte a rede. Compare as versões e copie a mais nova para o lugar que ficou com a antiga.",
+                    "hints": ["A versão dois tem a estrela. Envie do computador para o servidor."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "online-1-1",
+                          "label": "Ambas sem estrela"
+                        },
+                        {
+                          "id": "online-2-2",
+                          "label": "Ambas com estrela"
+                        },
+                        {
+                          "id": "online-2-1",
+                          "label": "A estrela ficou só no computador"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "online-2-2",
+                      "feedbackByChoiceId": {
+                        "online-1-1": "A versão dois tem a estrela. Envie do computador para o servidor.",
+                        "online-2-1": "A versão dois tem a estrela. Envie do computador para o servidor."
+                      },
+                      "explanation": "As duas cópias mostram a versão dois. Só reconectar não atualizou o cartaz."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O computador e o servidor guardam arquivos separados. A sincronização aqui é manual. A simulação não envia arquivos para fora do navegador.",
+              "objective": "Distinguir o armazenamento local do remoto e atualizar a cópia correta ao reconectar.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-impressao",
+      "contentVersion": 1,
+      "content": {
+        "title": "A vez de imprimir",
+        "description": "Organizar os pedidos de dois aplicativos e retomar a impressão sem duplicar a fila.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organizar os pedidos de dois aplicativos e retomar a impressão sem duplicar a fila.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Identifica a mediação do sistema.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monta a fila e observa a impressão em sequência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolve a pausa sem duplicar o pedido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte o caminho de um pedido. Comece pelo aplicativo que desenha o cartaz.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os programas enviam pedidos ao sistema operacional, que organiza o uso da impressora. A fila segue a ordem dos pedidos nesta simulação.",
+          "Por que dois aplicativos precisam de ajuda para usar a mesma impressora?"
+        ],
+        "professionalGuidance": [
+          "Organizar os pedidos de dois aplicativos e retomar a impressão sem duplicar a fila.",
+          "Os programas enviam pedidos ao sistema operacional, que organiza o uso da impressora. A fila segue a ordem dos pedidos nesta simulação.",
+          "Por que dois aplicativos precisam de ajuda para usar a mesma impressora?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Por onde vai o pedido?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Por onde vai o pedido? Monte o caminho de um pedido. Comece pelo aplicativo que desenha o cartaz.",
+                    "hints": [
+                      "O aplicativo faz o pedido. O sistema operacional organiza o uso da impressora."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "printer",
+                          "label": "Impressora"
+                        },
+                        {
+                          "id": "os",
+                          "label": "Sistema operacional"
+                        },
+                        {
+                          "id": "app",
+                          "label": "Aplicativo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["app", "os", "printer"],
+                      "explanation": "O pedido passou pelo sistema operacional antes de chegar à impressora."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Dois pedidos, uma máquina",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois pedidos, uma máquina O app de desenho pediu o cartaz primeiro. Depois o de texto pediu o convite. Organize a fila.",
+                    "hints": [
+                      "Coloque o cartaz antes do convite. A impressora atende um trabalho por vez."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "invite",
+                          "label": "Convite"
+                        },
+                        {
+                          "id": "poster",
+                          "label": "Cartaz"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["poster", "invite"],
+                      "explanation": "O sistema operacional guardou o segundo pedido enquanto o primeiro era impresso."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O papel acabou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O papel acabou O convite ainda está na fila. Reponha o papel e use o sistema para retomar o pedido sem duplicá-lo.",
+                    "hints": [
+                      "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "empty",
+                          "label": "Retomar sem papel"
+                        },
+                        {
+                          "id": "resume",
+                          "label": "Repor e retomar o original"
+                        },
+                        {
+                          "id": "duplicate",
+                          "label": "Enviar um segundo pedido"
+                        },
+                        {
+                          "id": "paused",
+                          "label": "Apenas repor o papel"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "resume",
+                      "feedbackByChoiceId": {
+                        "empty": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar.",
+                        "duplicate": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar.",
+                        "paused": "O trabalho já está guardado na fila. Depois de repor o papel, use Retomar."
+                      },
+                      "explanation": "O sistema retomou o convite pendente. O aplicativo não precisou enviar outra cópia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Os programas enviam pedidos ao sistema operacional, que organiza o uso da impressora. A fila segue a ordem dos pedidos nesta simulação.",
+              "objective": "Organizar os pedidos de dois aplicativos e retomar a impressão sem duplicar a fila.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-cabine",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quem organiza a cabine?",
+        "description": "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona aplicativo e dispositivo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Organiza a transferência de uso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Diferencia criação e gestão do equipamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ligue cada aplicativo ao recurso que ele pede ao sistema. Toque no aplicativo e depois no recurso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Síntese sobre o sistema operacional. Compare a cabine com o celular. Mostre onde consultar permissões sem conceder acesso real a aplicativos.",
+          "Num celular, quem pede a câmera e quem controla a permissão para usá-la?"
+        ],
+        "professionalGuidance": [
+          "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
+          "Síntese sobre o sistema operacional. Compare a cabine com o celular. Mostre onde consultar permissões sem conceder acesso real a aplicativos.",
+          "Num celular, quem pede a câmera e quem controla a permissão para usá-la?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Pedidos da cabine",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pedidos da cabine Ligue cada aplicativo ao recurso que ele pede ao sistema. Toque no aplicativo e depois no recurso.",
+                    "hints": ["A foto vem da câmera. A voz vem do microfone."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "match-00",
+                          "label": "Ambos usam microfone"
+                        },
+                        {
+                          "id": "match-01",
+                          "label": "Foto usa microfone, gravador usa câmera"
+                        },
+                        {
+                          "id": "match-10",
+                          "label": "Foto usa câmera, gravador usa microfone"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "match-10",
+                      "feedbackByChoiceId": {
+                        "match-00": "A foto vem da câmera. A voz vem do microfone.",
+                        "match-01": "A foto vem da câmera. A voz vem do microfone."
+                      },
+                      "explanation": "O sistema ajuda cada aplicativo a usar o equipamento adequado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A câmera está ocupada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A câmera está ocupada O app Foto está usando a câmera. O app Vídeo também pediu. Faça o sistema organizar a troca.",
+                    "hints": [
+                      "Guarde o novo pedido, espere o primeiro liberar a câmera e só então dê a vez ao Vídeo."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "record",
+                          "label": "Vídeo usa"
+                        },
+                        {
+                          "id": "wait",
+                          "label": "Vídeo espera"
+                        },
+                        {
+                          "id": "release",
+                          "label": "Foto libera"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["wait", "release", "record"],
+                      "explanation": "O sistema controlou o uso da câmera. O segundo aplicativo esperou o primeiro terminar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Cada um com sua tarefa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada um com sua tarefa Separe as tarefas do aplicativo e do sistema operacional. Toque na tarefa e depois em quem a realiza.",
+                    "hints": [
+                      "Quem desenha a moldura? Quem decide se outro programa pode usar a câmera?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "match-001",
+                          "label": "Aplicativo permite a câmera"
+                        },
+                        {
+                          "id": "match-011",
+                          "label": "Aplicativo cria a moldura, sistema permite o acesso e organiza a fila"
+                        },
+                        {
+                          "id": "match-111",
+                          "label": "Sistema faz tudo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "match-011",
+                      "feedbackByChoiceId": {
+                        "match-001": "Quem desenha a moldura? Quem decide se outro programa pode usar a câmera?",
+                        "match-111": "Quem desenha a moldura? Quem decide se outro programa pode usar a câmera?"
+                      },
+                      "explanation": "O aplicativo faz a criação. O sistema operacional coordena os programas e os equipamentos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Síntese sobre o sistema operacional. Compare a cabine com o celular. Mostre onde consultar permissões sem conceder acesso real a aplicativos.",
+              "objective": "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

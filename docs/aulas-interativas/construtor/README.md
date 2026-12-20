@@ -2,6 +2,8 @@
 
 [Computação • Básico](computacao/bibliotecas/README.md) • Feira das Invenções para 9 e 10 anos, com seis atividades em três rodadas e sete habilidades da BNCC Computação.
 
+[Computação • Intermediário](computacao/bibliotecas/README.md#intermediário--oficina-da-feira) • Oficina da Feira para 9 e 10 anos, com dez atividades, 30 rodadas e onze habilidades nos três eixos.
+
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 9 a 10 anos, com relações entre imagens, tabelas e contas, três bibliotecas de prática e simulado.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).

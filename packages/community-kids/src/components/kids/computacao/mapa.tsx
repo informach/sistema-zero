@@ -4,10 +4,20 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { type Item, mapaDeComputacao } from './catalogo'
+import { type Item, mapaDeComputacao, type Nivel } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
+const nomes: Record<Nivel, string> = {
+  basico: 'Faísca · Básico',
+  intermediario: 'Faísca · Intermediário',
+  avancado: 'Faísca · Avançado',
+  'explorador-basico': 'Explorador · Básico',
+  'explorador-intermediario': 'Explorador · Intermediário',
+  'explorador-avancado': 'Explorador · Avançado',
+  'construtor-basico': 'Construtor · Básico',
+  'construtor-intermediario': 'Construtor · Intermediário',
+}
 export function MapaComputacao({
   items,
   library,
@@ -46,7 +56,7 @@ export function MapaComputacao({
     const controller = new AbortController()
     const { signal } = controller
     const channel = new MessageChannel()
-    const feira = nivel === 'construtor-basico'
+    const feira = nivel.startsWith('construtor-')
     const key = [
       feira
         ? 'sz.computacao.construtor.v1'
@@ -119,7 +129,8 @@ export function MapaComputacao({
           const link = document.createElement('a')
           const url = URL.createObjectURL(data.png)
           link.href = url
-          link.download = 'Manual-da-feira.png'
+          link.download =
+            nivel === 'construtor-intermediario' ? 'Creditos-do-mural.png' : 'Manual-da-feira.png'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -238,7 +249,7 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'construtor-basico'
+          nivel?.startsWith('construtor-')
             ? 'Não deu para abrir a feira agora.'
             : nivel === 'explorador-avancado'
               ? 'Não deu para abrir o parque agora.'
@@ -257,22 +268,8 @@ export function MapaComputacao({
     <iframe
       ref={frame}
       sandbox="allow-scripts"
-      title={
-        nivel === 'construtor-basico'
-          ? 'Computação · Construtor · Básico'
-          : nivel === 'explorador-avancado'
-            ? 'Computação · Explorador · Avançado'
-            : nivel === 'explorador-intermediario'
-              ? 'Computação · Explorador · Intermediário'
-              : nivel === 'explorador-basico'
-                ? 'Computação · Explorador · Básico'
-                : nivel === 'avancado'
-                  ? 'Computação · Faísca · Avançado'
-                  : nivel === 'intermediario'
-                    ? 'Computação · Faísca · Intermediário'
-                    : 'Computação · Faísca · Básico'
-      }
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'construtor-basico' || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }
