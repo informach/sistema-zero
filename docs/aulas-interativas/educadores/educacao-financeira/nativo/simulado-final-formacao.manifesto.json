@@ -27,7 +27,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Organizar os mesmos números em tabela rotulada e pedir a mesma comparação com justificativa"
+                "label": "Repetir a comparação com os dados em tabela e pedir justificativa"
               },
               {
                 "id": "opcao-3",
@@ -63,7 +63,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Mover fichas para dentro e para fora, registrar cada movimento e justificar o saldo final"
+                "label": "Mover fichas, anotar entradas e saídas e explicar o saldo"
               },
               {
                 "id": "blank",
@@ -87,7 +87,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Pedir duas linhas de cálculo com as respectivas bases e comparar o resultado à previsão"
+                "label": "Comparar a previsão com o cálculo que mostra a base de cada taxa"
               },
               {
                 "id": "opcao-4",
@@ -107,7 +107,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Comparar, em duas tabelas, as bases do segundo período em juros simples e compostos"
+                "label": "Comparar a base do segundo mês nos dois regimes de juros"
               },
               {
                 "id": "opcao-2",
@@ -135,7 +135,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Dobrar a entrada e manter a mesma pergunta de soma"
+                "label": "Dobrar o valor da entrada e comparar os totais antes e depois da mudança, mantendo as mesmas prestações"
               },
               {
                 "id": "opcao-2",
@@ -147,7 +147,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Apresentar dois planos com totais e calendários diferentes e pedir uma escolha compatível com um orçamento mensal"
+                "label": "Escolher entre dois planos de pagamento e justificar como as parcelas cabem no mês"
               },
               {
                 "id": "blank",
@@ -167,7 +167,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Comparar uma ficha de CDB e uma de fundo, identificando emissor, produto e regra de cobertura"
+                "label": "Comparar emissor e cobertura de um CDB e de um fundo do banco"
               },
               {
                 "id": "opcao-3",
@@ -191,7 +191,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Comparar quantas unidades da mesma cesta o saldo compra antes e depois"
+                "label": "Medir quantas cestas o saldo compra nas duas datas"
               },
               {
                 "id": "opcao-2",
@@ -227,7 +227,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Usar dados fictícios com salário variável e despesas rotuladas, permitindo justificar escolhas oralmente ou por escrito"
+                "label": "Usar um orçamento fictício com renda variável e aceitar justificativa oral ou escrita"
               },
               {
                 "id": "opcao-4",
@@ -251,7 +251,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Distinguir o resultado correto da justificativa sobre quais pagamentos compõem o total"
+                "label": "Registrar o acerto de ambos e quem justificou a composição do custo"
               },
               {
                 "id": "opcao-3",
@@ -283,11 +283,11 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Pedir que classifiquem as ofertas somente pelo preço anunciado"
+                "label": "Apresentar embalagens de pesos diferentes e pedir que ordenem os preços de etiqueta antes dos descontos"
               },
               {
                 "id": "opcao-4",
-                "label": "Dar duas ofertas com pesos e descontos diferentes, definir a quantidade necessária e pedir uma escolha dentro de um limite"
+                "label": "Escolher como comprar 2 kg com R$ 30 entre pacotes de pesos e descontos diferentes"
               },
               {
                 "id": "blank",

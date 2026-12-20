@@ -23,7 +23,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Depois de separar o transporte, que compras cabem e quanto sobra em cada plano?"
+                "label": "Após reservar o transporte, o que cabe e quanto sobra?"
               },
               {
                 "id": "opcao-2",
@@ -59,7 +59,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Quanto custa a mesma quantidade em cada opção, e quanto você realmente vai usar?"
+                "label": "Quanto custam 100 g em cada caixa? Quanto você vai usar?"
               },
               {
                 "id": "opcao-4",
@@ -119,7 +119,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Montar uma linha do tempo com a entrada e as quatro parcelas, deixando que ele some"
+                "label": "Montar uma linha do tempo com a entrada e as quatro parcelas e pedir que some os pagamentos"
               },
               {
                 "id": "blank",
@@ -163,7 +163,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Em qual dia cada opção libera as fichas e em qual dia você precisa delas?"
+                "label": "Quando as fichas ficam disponíveis em cada opção? E em que dia você precisa delas?"
               },
               {
                 "id": "opcao-2",
@@ -203,7 +203,7 @@
               },
               {
                 "id": "opcao-4",
-                "label": "Pausar, não enviar o código e verificar pelo canal oficial com um adulto de confiança"
+                "label": "Não enviar o código e conferir pelo canal oficial com um adulto de confiança"
               },
               {
                 "id": "blank",
@@ -223,7 +223,7 @@
               },
               {
                 "id": "opcao-2",
-                "label": "Usar personagens e valores fictícios para reconstruir um compromisso e explicar que as decisões reais cabem aos adultos"
+                "label": "Simular uma dívida fictícia e explicar que os adultos decidem em casa"
               },
               {
                 "id": "opcao-3",
@@ -247,7 +247,7 @@
             "choices": [
               {
                 "id": "opcao-1",
-                "label": "Retomar uma comparação com quantidades diferentes e pedir que explique a unidade usada"
+                "label": "Comparar novas embalagens e pedir que explique a unidade usada"
               },
               {
                 "id": "opcao-2",
@@ -283,7 +283,7 @@
               },
               {
                 "id": "opcao-3",
-                "label": "Combinar um caso curto por semana e registrar uma justificativa para revisar depois"
+                "label": "Resolver um caso curto por semana e rever com o jovem a justificativa que ele anotou"
               },
               {
                 "id": "opcao-4",
