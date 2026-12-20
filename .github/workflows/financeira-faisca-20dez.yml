@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '11e45c0d10dec604d95532ec39cf6864e1e952cc'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '588cb0d00b3ac2062e48fe4fe2d1946f11c41dac'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -78,7 +78,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=false
+           const aplicar=true
            const slug='computacao-construtor'
            const title='Computação • Construtor: Estação da Mata'
            const subtitle='Explore a reserva, programe a rega e prepare um boletim para a turma.'
