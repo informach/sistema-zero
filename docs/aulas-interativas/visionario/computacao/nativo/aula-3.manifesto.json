@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-3",
+  "title": "Uma máquina de programas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Código ou etiqueta?\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Onde ficou a terceira leitura?\n\nGerar instruções executáveis, distinguir dados de programa e testar uma alteração.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O robô sai da base. Cada par AVANÇAR e LER visita um canteiro. Uma etiqueta apenas armazena um valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Gere um programa que avance e leia dois canteiros.",
+                "hints": [
+                  "O cartão sozinho não movimenta o robô.",
+                  "Cada visita exige dois comandos."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "gerador",
+                  "historia": "Podemos escrever uma etiqueta com um número ou produzir um programa que move o robô. Um gerador recebe o número de canteiros e cria comandos de avanço e leitura. Isso é metaprogramação. Acompanhe o que foi produzido e depois o que o robô executa.",
+                  "titulo": "Código ou etiqueta?",
+                  "quadro": "O robô sai da base. Cada par AVANÇAR e LER visita um canteiro. Uma etiqueta apenas armazena um valor.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Etiqueta", "Programa"]
+                    },
+                    {
+                      "nome": "Canteiros",
+                      "opcoes": ["1", "2", "3"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Ao pedir três visitas, quantos comandos saem do gerador?",
+                    "opcoes": ["3", "4", "6"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "gerador",
+                  "planos": [[1, 1]],
+                  "ajuste": "Procure uma saída que contenha instruções.",
+                  "tente": "Compare o número de comandos LER com os dois canteiros pedidos.",
+                  "explanation": "O gerador produziu quatro comandos. O executor obteve duas leituras."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre 1, 2 e 3 uma vez cada, sem ler na base.",
+                "hints": [
+                  "Três canteiros exigem três avanços.",
+                  "Na primeira leitura, a posição deve ser 1."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "depurar",
+                  "historia": "Uma versão do gerador esqueceu a leitura no último canteiro. Outro ajuste possível troca a ordem dos comandos, mas aí a primeira leitura ocorre na base. Teste a lista de posições registradas, não apenas o tamanho do programa.",
+                  "titulo": "Onde ficou a terceira leitura?",
+                  "quadro": "Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.",
+                  "grupos": [
+                    {
+                      "nome": "Ciclos",
+                      "opcoes": ["2", "3"]
+                    },
+                    {
+                      "nome": "Corpo",
+                      "opcoes": ["Ler e avançar", "Avançar e ler"]
+                    },
+                    {
+                      "nome": "Última leitura",
+                      "opcoes": ["Manter", "Omitir"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "depurar",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "Falta uma visita.",
+                  "tente": "Confira onde ocorre a primeira leitura e se a última foi mantida.",
+                  "explanation": "A sequência 1, 2, 3 confirma a correção nos três canteiros."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Código ou etiqueta?",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Onde ficou a terceira leitura?",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Gerar instruções executáveis, distinguir dados de programa e testar uma alteração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

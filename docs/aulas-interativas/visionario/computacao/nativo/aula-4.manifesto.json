@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-4",
+  "title": "Previsão não é promessa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Três dias de reserva\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que o teste prova\n\nConstruir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Começo • 12 L. Reposição diária de até 1 L. Sem chuva e sem perdas adicionais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Garanta 3 L por dia e reserve ao menos 6 L no fim do terceiro dia.",
+                "hints": [
+                  "Calcule a diferença entre entrada e saída por dia.",
+                  "Preservar a reserva com rega insuficiente não atende ao pedido."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "tanque",
+                  "historia": "Um reservatório começa com doze litros. Em cada dia do modelo, primeiro entra a reposição, depois sai a água da rega. O plano deve entregar três litros por dia durante três dias e preservar pelo menos seis no fim. Um modelo representa essas hipóteses.",
+                  "titulo": "Três dias de reserva",
+                  "quadro": "Começo • 12 L. Reposição diária de até 1 L. Sem chuva e sem perdas adicionais.",
+                  "grupos": [
+                    {
+                      "nome": "Reposição diária",
+                      "opcoes": ["0 L", "1 L"]
+                    },
+                    {
+                      "nome": "Rega diária",
+                      "opcoes": ["2 L", "3 L", "4 L"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se apenas a segunda reposição faltar, qual será o saldo final?",
+                    "opcoes": ["5 L", "6 L", "7 L"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "tanque",
+                  "planos": [[1, 1]],
+                  "ajuste": "Sem reposição, três regas de três litros deixam só três.",
+                  "tente": "O pedido fixa a rega diária. Compare o saldo final com seis.",
+                  "explanation": "Com entrada de um e saída de três, o saldo passa por 10, 8 e 6 litros."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Classifique a interrupção e o alcance de um verificador de parada.",
+                "hints": [
+                  "Um passo a mais mudaria este teste?",
+                  "Uma rotina específica pode ser analisada mesmo sem uma solução universal."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limite",
+                  "historia": "Uma rotina pode demorar para terminar. Definir um limite de passos evita travar o painel, mas ultrapassar o limite não prova um ciclo infinito. Existe também um limite teórico. Nenhum algoritmo decide corretamente, para todos os programas e entradas, se eles vão parar.",
+                  "titulo": "O que o teste prova",
+                  "quadro": "O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.",
+                  "grupos": [
+                    {
+                      "nome": "Após 3 passos",
+                      "opcoes": ["Nunca termina", "Tempo esgotado"]
+                    },
+                    {
+                      "nome": "Verificador universal",
+                      "opcoes": ["Sempre possível", "Impossível em geral"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 1]],
+                  "ajuste": "O limite do teste chegou antes do quarto passo.",
+                  "tente": "Distingua a análise deste contador de uma decisão para qualquer programa.",
+                  "explanation": "Faltou tempo neste teste. A impossibilidade de um verificador universal é outra questão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Três dias de reserva",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que o teste prova",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um modelo de saldo e reconhecer limites de uma simulação e de uma decisão automática.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

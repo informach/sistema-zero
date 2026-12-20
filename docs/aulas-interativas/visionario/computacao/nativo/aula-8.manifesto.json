@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-8",
+  "title": "O que a planilha esconde",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma pergunta aos dados\n\nConsultar registros, excluir ausências e interpretar médias sem distorcer a amostra.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Tendência ou fotografia?\n\nConsultar registros, excluir ausências e interpretar médias sem distorcer a amostra.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Manhã • 20%, sem leitura, 40%. Tarde • 50%, 70%. Um campo vazio não é zero.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule a média da manhã a partir das medições válidas.",
+                "hints": [
+                  "Selecione as linhas da manhã.",
+                  "Divida a soma pela quantidade de medições que realmente ocorreram."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "consulta",
+                  "historia": "Há medições de manhã e à tarde. Um campo vazio indica que o sensor não respondeu. Escolha o turno e filtre as leituras válidas antes de resumir. Tratar ausência como zero criaria uma seca que ninguém observou.",
+                  "titulo": "Uma pergunta aos dados",
+                  "quadro": "Manhã • 20%, sem leitura, 40%. Tarde • 50%, 70%. Um campo vazio não é zero.",
+                  "grupos": [
+                    {
+                      "nome": "Turno",
+                      "opcoes": ["Tarde", "Manhã"]
+                    },
+                    {
+                      "nome": "Ausência",
+                      "opcoes": ["Excluir", "Preencher com 0"]
+                    },
+                    {
+                      "nome": "Resultado",
+                      "opcoes": ["20%", "30%", "60%"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto daria a média da manhã se o vazio virasse zero?",
+                    "opcoes": ["20%", "30%", "40%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "consulta",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O pedido é sobre o turno da manhã.",
+                  "tente": "Sem leitura, a célula não entra na soma nem na contagem.",
+                  "explanation": "A soma é 60 e há duas leituras. A média é 30%."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dados da tarde em ordem de chegada • quarta 45%, segunda 20%, terça 50%. Use pontos percentuais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mostre a evolução por dia e a mudança do primeiro ao último.",
+                "hints": [
+                  "Localize segunda e quarta antes de subtrair.",
+                  "As medições não são partes de um mesmo total."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "serie",
+                  "historia": "A umidade da tarde mudou ao longo de três dias. Um gráfico com datas em ordem permite ver essa trajetória. Uma tabela pode mostrar os valores exatos. Observe a diferença entre uma leitura isolada e uma variação em pontos percentuais.",
+                  "titulo": "Tendência ou fotografia?",
+                  "quadro": "Dados da tarde em ordem de chegada • quarta 45%, segunda 20%, terça 50%. Use pontos percentuais.",
+                  "grupos": [
+                    {
+                      "nome": "Ordem",
+                      "opcoes": ["Chegada", "Data"]
+                    },
+                    {
+                      "nome": "Representação",
+                      "opcoes": ["Linha no tempo", "Fatia do total"]
+                    },
+                    {
+                      "nome": "Mudança",
+                      "opcoes": ["+25 pontos", "+30 pontos", "−5 pontos"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "serie",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Organize o eixo pela data.",
+                  "tente": "Subtraia 20 de 45. A terça não é o fim da série.",
+                  "explanation": "De segunda a quarta houve aumento de 25 pontos, com uma queda no último intervalo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma pergunta aos dados",
+      "objective": "Consultar registros, excluir ausências e interpretar médias sem distorcer a amostra.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Tendência ou fotografia?",
+      "objective": "Consultar registros, excluir ausências e interpretar médias sem distorcer a amostra.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Consultar registros, excluir ausências e interpretar médias sem distorcer a amostra.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-12",
+  "title": "Uma equipe com voz",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Revisão em dupla\n\nConfigurar um espaço de colaboração e responder a abuso com acolhimento e proteção.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma resposta que protege\n\nConfigurar um espaço de colaboração e responder a abuso com acolhimento e proteção.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Permita revisão assíncrona e recuperação sem edição pública.",
+                "hints": [
+                  "Quem realmente precisa editar?",
+                  "Quem chega depois precisa de comentários e versões."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "equipe",
+                  "historia": "A equipe organiza um mural virtual. Qualquer pessoa com o endereço não precisa poder editar. Uma pessoa prepara, outra revisa. Guardar versões permite voltar atrás e explicar decisões. O espaço deve funcionar também para quem contribui em outro horário.",
+                  "titulo": "Revisão em dupla",
+                  "quadro": "Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.",
+                  "grupos": [
+                    {
+                      "nome": "Edição",
+                      "opcoes": ["Qualquer visitante", "Dupla autorizada"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Comentários com papéis", "Só reunião ao vivo"]
+                    },
+                    {
+                      "nome": "Histórico",
+                      "opcoes": ["Desativado", "Versões salvas"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "equipe",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Restrinja a edição às pessoas responsáveis.",
+                  "tente": "Uma reunião única exclui horários diferentes. Preserve a versão anterior.",
+                  "explanation": "A dupla pode propor, comentar e recuperar alterações. Visitantes não mudam o original."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acolha a pessoa e sinalize o abuso sem ampliar a exposição.",
+                "hints": [
+                  "Evite obrigar a pessoa a se expor.",
+                  "Use o canal de proteção e limite o registro."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "respeito",
+                  "historia": "No fórum da turma, uma contribuição recebe comentários ofensivos sobre o jeito de falar de um colega. A equipe pode acolher em particular, reduzir a exposição e usar a moderação da escola. Repetir a agressão em outro grupo amplia o dano, mesmo com boa intenção.",
+                  "titulo": "Uma resposta que protege",
+                  "quadro": "O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.",
+                  "grupos": [
+                    {
+                      "nome": "Apoio",
+                      "opcoes": ["Conversa reservada", "Exigir relato público"]
+                    },
+                    {
+                      "nome": "Encaminhar",
+                      "opcoes": ["Repostar no grupo", "Moderação e adulto de confiança"]
+                    },
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Só o necessário", "Divulgar o perfil"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "respeito",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "O apoio pode começar em particular.",
+                  "tente": "Busque ajuda pela moderação sem fazer a agressão circular.",
+                  "explanation": "O canal reservado permite apoio e encaminhamento sem exposição adicional."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Revisão em dupla",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma resposta que protege",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Configurar um espaço de colaboração e responder a abuso com acolhimento e proteção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-13",
+  "title": "Créditos de uma obra coletiva",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que podemos remixar?\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma publicação acessível\n\nEscolher material autorizado e compor uma publicação acessível em ambiente restrito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma trilha permitida e o crédito correspondente.",
+                "hints": [
+                  "Qual opção tem autorização conhecida?",
+                  "Atribua a autoria conforme a trilha escolhida."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "licenca",
+                  "historia": "O grupo quer uma trilha para o boletim audiovisual. Há uma gravação própria sem vozes identificáveis, uma faixa de Lia que permite adaptação com crédito e um áudio sem licença informada. A ficha deve indicar a escolha real e registrar a adaptação.",
+                  "titulo": "O que podemos remixar?",
+                  "quadro": "Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.",
+                  "grupos": [
+                    {
+                      "nome": "Trilha",
+                      "opcoes": ["Faixa sem licença", "Original da equipe", "Chuva de Lia"]
+                    },
+                    {
+                      "nome": "Ficha",
+                      "opcoes": [
+                        "Criação da equipe",
+                        "Chuva, Lia, fonte, CC BY 4.0, corte",
+                        "Omitir crédito"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "licenca",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A faixa sem autorização informada precisa de verificação.",
+                  "tente": "A ficha deve corresponder à obra usada e indicar alterações externas.",
+                  "explanation": "A trilha e os créditos coincidem. A licença da música não autoriza expor pessoas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Publique no mural simulado com alternativas ao som e à imagem.",
+                "hints": [
+                  "Imagine o som desligado.",
+                  "A descrição deve permitir recuperar o dado. Respeite o público combinado."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "midia",
+                  "historia": "O boletim inclui narração e um gráfico de consumo. Para funcionar sem som, precisa de transcrição. Para quem não vê a imagem, a descrição deve trazer números e tendência. O grupo recebeu permissão para compartilhar apenas com a turma.",
+                  "titulo": "Uma publicação acessível",
+                  "quadro": "A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.",
+                  "grupos": [
+                    {
+                      "nome": "Áudio",
+                      "opcoes": ["Com transcrição", "Sem texto"]
+                    },
+                    {
+                      "nome": "Descrição",
+                      "opcoes": ["Gráfico verde", "De 9 para 6 L"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Turma", "Aberto"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "midia",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Sem texto, a narração pode desaparecer para parte da turma.",
+                  "tente": "A cor não informa a variação. A autorização é restrita à sala.",
+                  "explanation": "O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que podemos remixar?",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma publicação acessível",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher material autorizado e compor uma publicação acessível em ambiente restrito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

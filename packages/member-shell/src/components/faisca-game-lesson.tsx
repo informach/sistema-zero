@@ -34,6 +34,7 @@ function estadoDo(
       if (
         config.mechanic === 'aula_computacao' ||
         config.mechanic === 'aula_exp_computacao' ||
+        config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
         config.mechanic === 'aula_ct_computacao' ||
@@ -105,6 +106,7 @@ export function FaiscaGameMomentos({
     const c = m.interaction.config
     return c.mechanic === 'aula_computacao' ||
       c.mechanic === 'aula_exp_computacao' ||
+      c.mechanic === 'aula_vs_computacao' ||
       c.mechanic === 'aula_aq_computacao' ||
       c.mechanic === 'aula_iv_computacao' ||
       c.mechanic === 'aula_ct_computacao'
@@ -249,6 +251,7 @@ export function FaiscaGameMomentos({
           if (
             momento.interaction.config.mechanic === 'aula_computacao' ||
             momento.interaction.config.mechanic === 'aula_exp_computacao' ||
+            momento.interaction.config.mechanic === 'aula_vs_computacao' ||
             momento.interaction.config.mechanic === 'aula_aq_computacao' ||
             momento.interaction.config.mechanic === 'aula_iv_computacao' ||
             momento.interaction.config.mechanic === 'aula_ct_computacao' ||

@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-15",
+  "title": "Pulso Verde em funcionamento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um dia de calor\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Sua entrega ao conselho\n\nCriar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. O limite é estrito. Preserve pelo menos 4 L.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Regue só abaixo de 30%, com 2 L por canteiro e reserva de 4 L.",
+                "hints": [
+                  "A e B precisam receber água.",
+                  "Divida o gasto permitido entre os dois canteiros."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "balanco",
+                  "historia": "A turma reuniu três leituras abaixo e acima do limite. O programa deve entregar dois litros a cada canteiro abaixo de trinta por cento. Começamos com oito litros e precisamos terminar com quatro ou mais. Compare o resultado do dia com o gráfico das leituras.",
+                  "titulo": "Um dia de calor",
+                  "quadro": "Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. O limite é estrito. Preserve pelo menos 4 L.",
+                  "grupos": [
+                    {
+                      "nome": "Limite",
+                      "opcoes": ["20%", "30%", "35%"]
+                    },
+                    {
+                      "nome": "Dose",
+                      "opcoes": ["1 L", "2 L", "3 L"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se B subisse a 30%, mantendo as regras da missão, quanto sobraria?",
+                    "opcoes": ["4 L", "6 L", "8 L"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "balanco",
+                  "planos": [[1, 1]],
+                  "ajuste": "Confirme quais leituras estão abaixo do limite combinado.",
+                  "tente": "O gasto planejado é quatro litros para dois canteiros.",
+                  "explanation": "A e B receberam dois litros cada. Quatro sobraram. Agora vamos testar outra condição."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie um painel viável para os dois dias, com fonte e ressalva.",
+                "hints": [
+                  "O dia quente exige duas doses. Some também os dois litros de reserva.",
+                  "Com seis litros, cada dose pode ter dois. Com oito, pode testar também três. Identifique a simulação."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "painel",
+                  "historia": "Gere um painel que a dupla possa experimentar sem internet. Escolha uma reserva inicial e uma dose. O dia quente exige duas regas e o dia úmido exige uma. Garanta pelo menos dois litros por canteiro seco e deixe pelo menos dois no tanque. Inclua o contexto junto dos números.",
+                  "titulo": "Sua entrega ao conselho",
+                  "quadro": "Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.",
+                  "grupos": [
+                    {
+                      "nome": "Início",
+                      "opcoes": ["5 L", "6 L", "8 L"]
+                    },
+                    {
+                      "nome": "Dose",
+                      "opcoes": ["1 L", "2 L", "3 L"]
+                    },
+                    {
+                      "nome": "Legenda",
+                      "opcoes": ["Só o resultado", "Dados simulados e limite do modelo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "painel",
+                  "planos": [[1, 1, 1], [2, 1, 1], [2, 2, 1]],
+                  "ajuste": "Mesmo a dose mínima deixaria menos de dois litros no dia quente.",
+                  "tente": "Calcule início menos duas doses. Não omita a origem e o limite da estimativa.",
+                  "explanation": "O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um dia de calor",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Sua entrega ao conselho",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar, testar e entregar um painel interativo com regras, gráfico, créditos e limites do modelo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
