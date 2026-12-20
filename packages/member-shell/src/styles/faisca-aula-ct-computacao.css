@@ -163,10 +163,22 @@
 }
 .mt-grupos button {
   flex: 1 1 85px;
+  position: relative;
+  min-width: min-content;
+  overflow-wrap: normal;
+  text-wrap: balance;
   font-size: 0.94em;
   line-height: 1.14;
 }
 .mt-grupos button svg {
+  position: absolute;
+  right: -4px;
+  top: -6px;
+  height: 19px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #08705e;
+  color: white;
   width: 19px;
 }
 .mt-estacao .mt-comandos {
