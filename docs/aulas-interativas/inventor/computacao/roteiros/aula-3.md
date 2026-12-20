@@ -24,7 +24,7 @@ Uma ferramenta de inteligência artificial sugeriu uma regra. Ela passa no teste
 
 **Na tela.** Executar a sugestão inicial sem editar e congelar no valor quatro. Comparar com uma entrada sem o limite.
 
-**Faça você.** Teste a sugestão e corrija o contador para incluir o limite.
+**Faça você.** Teste a regra com 4. Ajuste o contador para incluir o limite.
 
 **Pistas.** Repare na leitura do meio. Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
 

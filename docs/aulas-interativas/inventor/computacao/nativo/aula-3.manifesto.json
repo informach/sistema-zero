@@ -73,7 +73,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Teste a sugestão e corrija o contador para incluir o limite.",
+                "prompt": "Teste a regra com 4. Ajuste o contador para incluir o limite.",
                 "hints": [
                   "Repare na leitura do meio.",
                   "Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?"

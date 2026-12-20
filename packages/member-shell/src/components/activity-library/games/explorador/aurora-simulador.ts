@@ -40,7 +40,12 @@ export function ciclos(c: Cenario, p: Blocos) {
       return 2
     case 'jogo':
     case 'ajustar':
-      return pista.length
+      return p.includes(-1)
+        ? pista.length
+        : pontuar(
+            p,
+            pista.map(() => 0),
+          ).turno
     default:
       return valores(c).length || p.length
   }
@@ -112,10 +117,20 @@ export function simular(c: Cenario, p: Blocos, passo: number): string {
       }
       return ['', 'Posição encontrada', 'Amostra na garra', 'Depósito • 1 amostra'][etapa]!
     }
-    case 'reuso':
+    case 'reuso': {
+      const lotes = p.slice(0, passo)
+      const sul = lotes.includes(0) ? 2 : 0
+      const norte = lotes.includes(1) ? 3 : lotes.includes(2) ? 2 : 0
+      const repetiu = passo === 2 && (a === 0) === (b === 0)
       return (
-        'Entregas solicitadas • ' + p.slice(0, passo).reduce((s, x) => s + (x === 1 ? 3 : 2), 0)
+        'Sul • ' +
+        sul +
+        '/2   Norte • ' +
+        norte +
+        '/3' +
+        (repetiu ? ' • Base repetida' : ' • ' + (sul + norte) + ' viagens')
       )
+    }
     case 'pacotes':
       return (
         'Recebido • ' +

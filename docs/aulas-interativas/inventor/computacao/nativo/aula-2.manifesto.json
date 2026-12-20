@@ -65,7 +65,7 @@
                   "cena": "trilha",
                   "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
                   "ajuste": "Observe a borda escolhida.",
-                  "tente": "Veja o primeiro trecho em que o robô sai da borda ou ultrapassa a antena.",
+                  "tente": "Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.",
                   "explanation": "Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda."
                 }
               }

@@ -48,7 +48,7 @@ O robô segue a ordem dos blocos. O centro está bloqueado.
 
 Observe a borda escolhida.
 
-Veja o primeiro trecho em que o robô sai da borda ou ultrapassa a antena.
+Procure a cratera no centro. Se mudou de direção cedo demais, troque a segunda seta.
 
 Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda.
 
@@ -92,7 +92,7 @@ computacao-inventor-a03-p02
 
 Uma ferramenta de inteligência artificial sugeriu uma regra. Ela passa no teste com dois e seis. Quando o sensor marca quatro, uma leitura se perde. Execute a sugestão, formule uma hipótese e mude só o bloco necessário. Teste outra vez com a mesma entrada.
 
-Teste a sugestão e corrija o contador para incluir o limite.
+Teste a regra com 4. Ajuste o contador para incluir o limite.
 
 Repare na leitura do meio.
 
@@ -210,7 +210,7 @@ Uma chamada entrega o lote informado. Sul tem 2, Norte tem 3.
 
 A Base Norte tem três amostras. Ajuste o parâmetro.
 
-Observe o lote que falta. Não chame duas vezes a mesma base.
+Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.
 
 Dois mais três. A rotina entregou cinco amostras com duas chamadas.
 
@@ -444,7 +444,7 @@ Luz, sombra, luz, luz. Cada período iluminado rende 2.
 
 Compare os símbolos. A sombra deve contribuir com zero.
 
-Uma unidade por período contaria períodos. Queremos a energia gerada.
+Cada período iluminado rende duas unidades. Multiplique antes de somar.
 
 Três períodos iluminados renderam seis unidades no modelo simulado.
 

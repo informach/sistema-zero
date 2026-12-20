@@ -56,7 +56,8 @@ export function AulaIvComputacao({
   const fim = marks.has('concluida')
   const erro = Number([...marks].find((x) => x.startsWith('passo-'))?.slice(6) ?? -1)
   const [n, marcar] = useState(0)
-  const [demo, ensinar] = useState(false)
+  const [fase, ensinar] = useState(0)
+  const demo = fase > 0
   const [aberta, abrir] = useState(false)
   const [antes, lembrar] = useState<Blocos | null>(null)
   const [hist, historico] = useState<readonly Blocos[]>([])
@@ -94,40 +95,48 @@ export function AulaIvComputacao({
     }, 420)
     return () => clearTimeout(t)
   }, [n, total])
+  const visual = [...p]
+  if (demo) {
+    const slot = fila ? Math.max(0, ativo) : 0
+    if (fila && !seta) {
+      const disponivel = c.grupos[0]!.opcoes.findIndex((_, i) => !p.includes(i))
+      if (disponivel < 0) {
+        const outro = (slot + 1) % p.length
+        visual[slot] = p[outro]!
+        visual[outro] = p[slot]!
+      } else visual[slot] = disponivel
+    } else visual[slot] = p[slot] === 0 ? 1 : 0
+    if (fase >= 2) {
+      for (const [i, v] of visual.entries())
+        if (v === -1)
+          visual[i] =
+            fila && !seta ? c.grupos[i]!.opcoes.findIndex((_, k) => !visual.includes(k)) : 0
+    }
+  }
+  const duracao = ciclos(c, visual)
   useEffect(() => {
-    if (!demo) return
-    const t = setTimeout(() => ensinar(false), 2300)
-    return () => clearTimeout(t)
-  }, [demo])
-  const executando = n > 0
+    if (!fase) return
+    const timer = setTimeout(
+      () => ensinar(fase > duracao ? 0 : fase + 1),
+      fase === 1 ? 850 : fase > duracao ? 1450 : 520,
+    )
+    return () => clearTimeout(timer)
+  }, [fase, duracao])
+  const executando = n > 0 || fase > 1
   useEffect(() => {
     const el = quadro.current
     if (!el) return
     if (executando || demo) {
-      el.querySelector(demo ? '.au-montar, .au-blocos > div' : '.au-visor')?.scrollIntoView?.({
-        block: 'nearest',
-      })
-    } else if (erro >= 0 || fim) {
-      const retorno = el.closest('.fg-stage')?.querySelector('.fg-balloon')
-      retorno?.scrollIntoView?.({ block: 'nearest' })
-    }
+      el.querySelector(executando ? '.au-visor' : '.au-montar, .au-blocos > div')?.scrollIntoView?.(
+        { block: 'nearest' },
+      )
+    } else if (erro >= 0 || fim)
+      el.closest('.fg-stage')?.querySelector('.fg-balloon')?.scrollIntoView?.({ block: 'nearest' })
   }, [executando, demo, erro, fim])
-  const visual = [...p]
-  if (demo) {
-    const slot = fila ? Math.max(0, ativo) : 0
-    visual[slot] =
-      fila && !seta
-        ? p[slot] === -1
-          ? c.grupos[0]!.opcoes.findIndex((_, i) => !p.includes(i))
-          : -1
-        : p[slot] === 0
-          ? 1
-          : 0
-  }
   const q = {
     config: c,
     p: visual,
-    passo: demo ? 0 : n || (conferido ? total : 0),
+    passo: demo ? fase - 1 : n || (conferido ? total : 0),
     fim,
     erro: n || demo ? -1 : erro,
   }
@@ -167,9 +176,9 @@ export function AulaIvComputacao({
             {dicas[c.cena] ??
               'Escolha um bloco por linha. Troque uma escolha para testar outra ideia. Em seguida compare o resultado com o anterior.'}
           </span>
-          <button disabled={trava} type="button" onClick={() => ensinar(true)}>
+          <button disabled={trava && !demo} type="button" onClick={() => ensinar(demo ? 0 : 1)}>
             <WandSparkles />
-            {demo ? 'Demonstrando…' : 'Ver exemplo'}
+            {demo ? 'Parar exemplo' : 'Ver exemplo'}
           </button>
         </div>
       )}
@@ -189,7 +198,7 @@ export function AulaIvComputacao({
                   type="button"
                   key={s}
                   aria-pressed={play.palpite === i}
-                  disabled={trava || !!antes || conferido}
+                  disabled={trava || conferido}
                   onClick={() => onPlay({ ...play, palpite: play.palpite === i ? -1 : i })}
                 >
                   {s}
@@ -201,7 +210,7 @@ export function AulaIvComputacao({
           )}
         </details>
       )}
-      <Painel q={q} />
+      <Painel q={q} exemplo={fase > 1} />
       {!fim ? (
         <>
           {fila ? (

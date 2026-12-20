@@ -61,7 +61,7 @@
                   "cena": "medir",
                   "planos": [[1, 1]],
                   "ajuste": "Compare os símbolos. A sombra deve contribuir com zero.",
-                  "tente": "Uma unidade por período contaria períodos. Queremos a energia gerada.",
+                  "tente": "Cada período iluminado rende duas unidades. Multiplique antes de somar.",
                   "explanation": "Três períodos iluminados renderam seis unidades no modelo simulado."
                 }
               }

@@ -104,7 +104,7 @@
                   "cena": "reuso",
                   "planos": [[0, 1], [1, 0]],
                   "ajuste": "A Base Norte tem três amostras. Ajuste o parâmetro.",
-                  "tente": "Observe o lote que falta. Não chame duas vezes a mesma base.",
+                  "tente": "Confira o painel das bases. Cada uma precisa receber o lote completo uma única vez.",
                   "explanation": "Dois mais três. A rotina entregou cinco amostras com duas chamadas."
                 }
               }

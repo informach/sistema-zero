@@ -75,3 +75,14 @@ test('O jogo para ao atingir a meta ou esgotar a pista, mesmo com mais movimento
     terminou: true,
   })
 })
+
+test('A demonstração encerra ao atingir a meta e distingue duas bases da repetição da mesma', () => {
+  const jogo = cena(14, 0)
+  expect(ciclos(jogo, [0, 0, 1])).toBe(4)
+  expect(ciclos(jogo, [1, 0, 1])).toBe(1)
+  expect(ciclos(jogo, [0, 0, 2])).toBe(5)
+  const modulo = cena(6, 1)
+  expect(simular(modulo, [1, 0], 2)).toContain('5 viagens')
+  expect(simular(modulo, [1, 2], 2)).toContain('Base repetida')
+  expect(simular(modulo, [0, 2], 2)).toContain('Norte • 2/3')
+})

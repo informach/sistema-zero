@@ -391,7 +391,15 @@ function Mostrador(q: PainelAurora) {
           {['A', 'B'].map((t, i) => (
             <div key={t}>
               Série {t}
-              <div className="au-soles">
+              <div
+                className="au-soles"
+                role="img"
+                aria-label={
+                  i
+                    ? 'Dois períodos de luz e dois de sombra'
+                    : 'Três períodos de luz e um de sombra'
+                }
+              >
                 {[0, 1, 2, 3].map((j) => (j < 3 - i ? <Sun key={j} /> : <Moon key={j} />))}
               </div>
               <strong>{i ? l(0) : '6 unidades'}</strong>
@@ -412,12 +420,13 @@ function Mostrador(q: PainelAurora) {
       )
   }
 }
-export function Painel({ q }: { q: PainelAurora }) {
+export function Painel({ q, exemplo }: { q: PainelAurora; exemplo: boolean }) {
   const { config, p, passo, fim, erro } = q
   const fala = simular(config, p, passo)
   return (
     <div className="au-visor" data-cena={config.cena}>
       {!['forum', 'ajuda', 'sinal'].includes(config.cena) && <p>{config.quadro}</p>}
+      {exemplo && <strong className="au-amostra">Exemplo em execução • observe o resultado</strong>}
       <Mostrador {...q} />
       <div role="status" className="au-saida" data-ok={fim} data-alerta={erro >= 0}>
         {fim ? <Check /> : erro >= 0 ? <X /> : <RadioTower />}

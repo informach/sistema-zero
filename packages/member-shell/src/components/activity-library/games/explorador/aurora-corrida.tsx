@@ -54,25 +54,26 @@ function baixar(p: readonly number[]) {
   const titulo = p[0] === 0 ? 'Salto lunar' : 'Rota das estrelas'
   const cor = p[2] === 0 ? '#4f319c' : '#a93534'
   const meta = p[1] === 0 ? 2 : 3
-  const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title><style>*{box-sizing:border-box}body{font:18px/1.5 system-ui;background:#161939;color:white;text-align:center;padding:4vw}main{max-width:640px;margin:auto;padding:5%;border-radius:24px;background:${cor}}button{padding:12px 16px;color:#1d1940;background:white;border:none;border-radius:16px;font:inherit;font-weight:bold;cursor:pointer;margin:5px}button:disabled{opacity:.6}#mapa{display:grid;gap:8px;grid-template-columns:repeat(5,1fr)}#mapa b{padding:12px 0;background:#151737;border-radius:10px}b.atual{outline:4px solid #ffdb64}b.feita{opacity:.5}#placar{font-weight:bold;background:#191844;padding:12px;border-radius:16px}small{display:block;margin-top:22px}</style><main><small>MISSÃO AURORA • MINI JOGO</small><h1>${titulo}</h1><p>A cada turno, escolha a pista de cima ou de baixo na coluna marcada. Estrela ★ vale 1 ponto. Rocha ▲ vale zero. Faça ${meta} pontos em até cinco turnos.</p><div aria-hidden="true" id="mapa"></div><p id="placar" role="status"></p><button id="cima">↑ Cima</button><button id="baixo">↓ Baixo</button><button id="novo">Recomeçar</button><small>Título, meta e tema escolhidos pela equipe. Programação de base e ilustrações do Sistema Zero. Jogo local, sem coleta de dados.</small></main><script>
+  const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title><style>*{box-sizing:border-box}body{font:18px/1.5 system-ui;background:#161939;color:white;text-align:center;padding:4vw}main{max-width:640px;margin:auto;padding:5%;border-radius:24px;background:${cor}}button{padding:12px 16px;color:#1d1940;background:white;border:none;border-radius:16px;font:inherit;font-weight:bold;cursor:pointer;margin:5px}button:focus-visible{outline:4px solid #ffdb64}button:disabled{opacity:.6}#mapa{display:grid;gap:8px;grid-template-columns:repeat(5,1fr)}#mapa b{font-size:clamp(12px,4vw,21px);padding:12px 0;background:#151737;border-radius:10px}b.atual{outline:4px solid #ffdb64}b.feita{opacity:.5}#placar{font-weight:bold;background:#191844;padding:12px;border-radius:16px}small{display:block;margin-top:22px}</style><main><small>MISSÃO AURORA • MINIJOGO</small><h1>${titulo}</h1><p>A cada turno, escolha a pista de cima ou de baixo na coluna marcada. Estrela ★ vale 1 ponto. Rocha ▲ vale zero. Faça ${meta} pontos em até cinco turnos.</p><div aria-hidden="true" id="mapa"></div><p id="placar" role="status"></p><button id="cima">↑ Cima</button><button id="baixo">↓ Baixo</button><button id="novo">Recomeçar</button><small>Título, meta e tema escolhidos pela equipe. Programação de base e ilustrações do Sistema Zero. Jogo local, sem coleta de dados.</small></main><script>
  const pistas=${JSON.stringify(pista)},meta=${meta},get=id=>document.getElementById(id)
- let n=0,pontos=0
+ let n=0,pontos=0,percurso=[]
  function mostrar(){
  const fim=n===5||pontos>=meta
  get('mapa').replaceChildren()
  for(let y=0;y<2;y++)pistas.forEach((v,i)=>{let item=document.createElement('b')
- item.textContent=y===v?'★':'▲'
+ item.textContent=(percurso[i]===y?'✓':'')+(y===v?'★':'▲')
  item.className=i<n?'feita':i===n&&!fim?'atual':''
  get('mapa').append(item)})
  get('placar').textContent=pontos+' de '+meta+' pontos. '+(fim?pontos>=meta?'Você conseguiu!':'Fim da pista. Experimente outra rota.':'Coluna '+(n+1)+'. Estrela '+(pistas[n]?'embaixo.':'em cima.'))
  get('cima').disabled=get('baixo').disabled=fim}
  function jogar(v){if(n>=5||pontos>=meta)return
+ percurso.push(v)
  if(v===pistas[n])pontos++
  n++
  mostrar()}
  get('cima').onclick=()=>jogar(0)
  get('baixo').onclick=()=>jogar(1)
- get('novo').onclick=()=>{n=pontos=0
+ get('novo').onclick=()=>{n=pontos=0;percurso=[]
  mostrar()}
  mostrar()
  </script></html>`
