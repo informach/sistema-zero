@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-8",
+  "title": "Guarde e encontre",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Meu desenho\n\nRepresentar uma escolha, guardá-la e reencontrá-la por uma miniatura.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma marca para a caixa\n\nRepresentar uma escolha, guardá-la e reencontrá-la por uma miniatura.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A figura pequena ajuda a abrir o desenho guardado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque no desenho que quer guardar.",
+                "hints": [
+                  "Pode escolher qualquer desenho.",
+                  "Compare com a figura que ficou no álbum."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "cartao",
+                  "historia": "Fiz um desenho de uma flor e outro de uma abelha. Vou escolher um para guardar no meu álbum. Olhe, ele ficou pequenininho. É a mesma figura! Posso abrir de novo procurando essa imagem. Agora você pode escolher o desenho de que gostar.",
+                  "titulo": "Meu desenho",
+                  "depois": "Guardado! Encontre seu desenho entre as miniaturas."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "cartao",
+                  "planos": [[0, 0], [1, 1]],
+                  "ajuste": "Escolha uma figura.",
+                  "tente": "Essa é a outra figura. Veja qual ficou guardada.",
+                  "explanation": "Você abriu o mesmo desenho que guardou."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Quando a caixa muda de lugar, a marca continua nela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a marca da sua caixa.",
+                "hints": [
+                  "A lua ou a estrela pode ser a sua marca.",
+                  "Procure o desenho, mesmo que tenha mudado de lado."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "selo",
+                  "historia": "Para lembrar onde guardei os cartões, vou marcar uma caixa. Posso usar a lua ou a estrela. Veja a marca que escolhi. Se as caixas trocarem de lugar, minha marca vai junto. Como posso achar os cartões?",
+                  "titulo": "Uma marca para a caixa",
+                  "depois": "As caixas trocaram de lugar. Encontre a sua."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "selo",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Escolha sua marca.",
+                  "tente": "As caixas mudaram de lugar. Procure a mesma marca.",
+                  "explanation": "Você seguiu a marca e achou a caixa."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Meu desenho",
+      "objective": "Representar uma escolha, guardá-la e reencontrá-la por uma miniatura.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma marca para a caixa",
+      "objective": "Representar uma escolha, guardá-la e reencontrá-la por uma miniatura.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar uma escolha, guardá-la e reencontrá-la por uma miniatura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

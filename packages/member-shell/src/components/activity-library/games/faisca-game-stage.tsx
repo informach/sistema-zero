@@ -232,11 +232,12 @@ function GameStage({
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
   const toy = Boolean(card) && view === 'brinquedo'
-  const aulaFinanceira =
+  const aulaPorEtapas =
+    config.mechanic === 'aula_computacao' ||
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_ct_financas'
-  const segundoGesto = aulaFinanceira && result?.marks?.includes('etapa-2')
+  const segundoGesto = aulaPorEtapas && result?.marks?.includes('etapa-2')
   const prever =
     config.mechanic === 'aula_ct_financas' &&
     config.previsao &&
@@ -251,7 +252,7 @@ function GameStage({
   const asked =
     toy && card
       ? card.toyPrompt
-      : falaDaRodada(prever ?? mudar ?? (segundoGesto ? config.depois : prompt))
+      : falaDaRodada(prever ?? mudar ?? (segundoGesto ? (config.depois ?? prompt) : prompt))
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
@@ -274,7 +275,7 @@ function GameStage({
   const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
   const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
-  if (aulaFinanceira && passed) {
+  if (aulaPorEtapas && passed) {
     marks.add('concluida')
     if (config.mechanic === 'aula_ct_financas' && config.previsao) {
       for (const mark of result?.marks ?? []) marks.add(mark)
@@ -311,7 +312,7 @@ function GameStage({
         <button
           type="button"
           aria-label={
-            config.mechanic === 'aula_ct_financas'
+            config.mechanic === 'aula_ct_financas' || config.mechanic === 'aula_computacao'
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }
@@ -519,13 +520,14 @@ function GameStage({
               className={cn(CONTROLE, preencher && BAIXA.controle)}
               disabled={disabled}
               onClick={() => {
-                const index = aulaFinanceira
-                  ? segundoGesto
-                    ? result?.marks?.includes('revisada') && hints.length > 2
-                      ? 2
-                      : 1
-                    : 0
-                  : Math.min(hintCount, hints.length - 1)
+                const index =
+                  aulaPorEtapas && config.depois
+                    ? segundoGesto
+                      ? result?.marks?.includes('revisada') && hints.length > 2
+                        ? 2
+                        : 1
+                      : 0
+                    : Math.min(hintCount, hints.length - 1)
                 if (hintCount < hints.length) onHint()
                 setSaid(hints[index] ?? null)
               }}

@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-5",
+  "title": "Onde o plano parou?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma pedra no caminho\n\nExecutar uma tentativa, localizar um obstáculo e corrigir o plano.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Outro lugar para a pedra\n\nExecutar uma tentativa, localizar um obstáculo e corrigir o plano.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O primeiro plano esbarrou na pedra. Podemos trocar a ordem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste as setas. Mude o voo para desviar da pedra.",
+                "hints": [
+                  "Veja onde o voo para.",
+                  "Toque na seta que quer tirar. Suba antes da pedra."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "pedra",
+                  "historia": "Ih, apareceu uma pedra! Meu plano manda a abelha para o lado e depois para cima. Vou testar. Ela parou na pedra. Posso mudar o plano. E se eu subir primeiro? Vou tirar as setas e experimentar outra ordem.",
+                  "titulo": "Uma pedra no caminho"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "pedra",
+                  "planos": [[1, 0]],
+                  "ajuste": "A pedra está ao lado. Experimente subir primeiro.",
+                  "tente": "Você já subiu. Agora falta ir para o lado.",
+                  "explanation": "Subir primeiro deu espaço para passar!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Quando a pedra muda, muda também o começo do voo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste o plano e ajude a borboleta a passar.",
+                "hints": [
+                  "Olhe a casa acima da borboleta.",
+                  "Comece para o lado. Depois escolha onde subir."
+                ],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "desvio",
+                  "historia": "A borboleta encontrou a pedra em outro lugar. Será que o plano da abelha serve? Vamos fazer só o primeiro movimento. Parou? Então guarde os passos que ajudam e troque os outros. Você pode testar de novo quantas vezes quiser.",
+                  "titulo": "Outro lugar para a pedra"
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "desvio",
+                  "planos": [[0, 0, 1], [0, 1, 0]],
+                  "ajuste": "Em cima há uma pedra. Mude o primeiro passo.",
+                  "tente": "Veja as três setas. Use uma subida e dois passos para o lado.",
+                  "explanation": "A borboleta passou! Dá para subir no meio ou no fim."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma pedra no caminho",
+      "objective": "Executar uma tentativa, localizar um obstáculo e corrigir o plano.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Outro lugar para a pedra",
+      "objective": "Executar uma tentativa, localizar um obstáculo e corrigir o plano.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Executar uma tentativa, localizar um obstáculo e corrigir o plano.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

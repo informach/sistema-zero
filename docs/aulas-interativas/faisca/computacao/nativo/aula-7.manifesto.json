@@ -1,0 +1,127 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-faisca",
+  "lessonSlug": "computacao-faisca-aula-7",
+  "title": "O botão e a mudança",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um quarto iluminado\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O ventilador\n\nRelacionar controle, aparelho e efeito visível.\n\nVídeo ainda não gravado. Fala integral: computacao-faisca-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O mesmo botão pode ligar e desligar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acenda a luz no botão de ligar.",
+                "hints": ["Procure o círculo com um risquinho.", "Tente o mesmo botão outra vez."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "luz",
+                  "historia": "Está escuro aqui. Vejo um botão com um risquinho dentro de um círculo e outro com uma lua. Vou tocar no do risquinho. Acendeu! Se eu tocar no mesmo botão de novo, o que vai acontecer? Vamos ver a luz desaparecer.",
+                  "titulo": "Um quarto iluminado",
+                  "depois": "Acendeu! Agora apague a luz."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "luz",
+                  "planos": [[0, 0]],
+                  "ajuste": "A lua só enfeita o quarto. Procure o botão de ligar.",
+                  "tente": "A luz ainda está acesa. Toque de novo no botão de ligar.",
+                  "explanation": "Um toque acendeu. O próximo apagou."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um botão liga. Outra tecla aumenta o vento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue o ventilador.",
+                "hints": ["Veja o círculo com um risquinho.", "O sinal de mais aumenta o vento."],
+                "config": {
+                  "mechanic": "aula_computacao",
+                  "cena": "vento",
+                  "historia": "O ventilador está parado. Para ligar, uso o botão do círculo com um risquinho. Veja as pás rodarem. Para aumentar o vento, uso a tecla com um sinal de mais. Aparecem mais linhas de vento. Aponte onde você percebeu a mudança.",
+                  "titulo": "O ventilador",
+                  "depois": "Já está girando. Agora aumente o vento."
+                },
+                "solution": {
+                  "mechanic": "aula_computacao",
+                  "cena": "vento",
+                  "planos": [[1, 0]],
+                  "ajuste": "Primeiro ligue. O sinal de mais só funciona depois.",
+                  "tente": "O ventilador já está ligado. Procure o sinal de mais.",
+                  "explanation": "Você ligou e depois aumentou o vento!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um quarto iluminado",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O ventilador",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar controle, aparelho e efeito visível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
