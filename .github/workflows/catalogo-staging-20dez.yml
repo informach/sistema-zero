@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3a3497c15469fead12fc64939b48f06596a0bb67'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7239a0003ed4b37baeaf3c85b6979869fd978a2d'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: f6b493aa318ad72fd69a20a3d8d619c57679ebc4
+          ref: f254e816aa10a3d6ae1f869310fef3b0e1e213f3
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -24,16 +24,8 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
-      - uses: actions/checkout@v5
-        with:
-          ref: 10a99b3e1ed4029b1b2795e034771973597b61e2
-          path: anterior
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /docs/aulas-interativas/*/matematica-olimpica/aulas/*.manifesto.json
       - uses: ./.github/actions/setup-railway
-      - name: praticas
+      - name: familias
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -62,7 +54,7 @@ jobs:
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
-          const mail=execFileSync('git',['show','-s','--format=%ae','f6b493aa318ad72fd69a20a3d8d619c57679ebc4'],{encoding:'utf8'}).trim().toLowerCase()
+          const mail=execFileSync('git',['show','-s','--format=%ae','f254e816aa10a3d6ae1f869310fef3b0e1e213f3'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
           const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
@@ -85,62 +77,55 @@ jobs:
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return audit(p,call)')+'\n'+audit.toString()
-          async function audit(p,call){
-           const {slug,docs,apply}=p.payload
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const summary={slug,ok:0,updated:0,ready:0,blocked:{},details:[]}
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           const matching=list.items.filter(c=>c.slug===slug)
-           if(matching.length!==1)throw Error('curso')
-           const course=await call('/courses/'+matching[0].id)
-           const lessons=course.modules.flatMap(m=>m.lessons)
-           for(const {document,old} of docs){
+          const source=original.replace('return perform(p, call)','return register(p,call)')+'\n'+register.toString()
+          async function register(p,call){
+           const {course,groups}=p.payload,slug=course.slug
+           if(!['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].includes(slug)||course.learner!=='parents'||course.audience!=='kids')throw Error('alvo')
+           let phase='consulta'
            try{
-           const l=lessons.find(l=>l.slug===document.lessonSlug)
-           if(!l||old.lessonSlug!==l.slug||old.courseSlug!==slug||!document.blocks.some(b=>b.content?.kind==='interactive'))throw Error('aula')
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           if(list.items.some(x=>x.slug===slug))return {slug,skip:'existente'}
+           const ownedCourseSlugs=[slug]
+           phase='curso'
+           const c=await perform({...p,action:'course',ownedCourseSlugs,course},call)
+           if(c.modules.length!==groups.length)throw Error('modulos')
+           for(const [index,documents] of groups.entries()){
+           phase='modulo '+(index+1)
+           const tree=await call('/courses/'+c.id)
+           if(tree.status!=='draft'||tree.modules[index].id!==c.modules[index].id||tree.modules[index].lessons.length)throw Error('edicao')
+           await perform({...p,action:'lessons',ownedCourseSlugs,courseId:c.id,moduleId:c.modules[index].id,documents},call)
+           }
+           phase='conferencia'
+           const final=await call('/courses/'+c.id)
+           const lessons=final.modules.flatMap(m=>m.lessons)
+           if(lessons.length!==8||final.status!=='draft'||final.learner!=='parents')throw Error('divergencia')
+           let parts=0,quizzes=0,ready=0
+           for(const [i,l] of lessons.entries()){
+           const doc=groups.flat()[i]
+           if(l.slug!==doc.lessonSlug||l.isPublished)throw Error('ordem')
            const path='/lessons/'+l.id
-           const d=await call(path+'/draft'),before=d.document
-           if(before.title!==document.title||before.slug!==document.lessonSlug||document.courseSlug!==course.slug)throw Error('titulo')
-           const preview=doc=>call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
-           const diff=await preview(document)
-           if(diff.fingerprint!==d.revision||diff.removedExamples.length||!diff.blocks.every(b=>['preserve','create'].includes(b.action)||(b.action==='retire'&&b.label==='verificacao'&&before.blocks.find(x=>x.id===b.id)?.content.kind==='quiz')))throw Error('blocos')
-           const creates=diff.blocks.filter(b=>b.action==='create').length
-           const legacy=before.blocks.some(b=>b.content.kind==='quiz')
-           if(creates!==Number(!before.blocks.some(b=>b.content.kind==='interactive')))throw Error('criar')
-           if(creates||legacy){
-           const prior=await preview(old)
-           if(prior.fingerprint!==d.revision||prior.blocks.some(b=>b.action!=='preserve'&&!(b.action==='remove'&&before.blocks.find(x=>x.id===b.id)?.content.kind==='interactive'&&diff.blocks.some(x=>x.id===b.id&&x.action==='preserve')))||prior.removedExamples.length)throw Error('autoria anterior')
-           if(!same(document.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo),before.plannedVideos.map(v=>v.instructions)))throw Error('planejamento divergente')
-           const changed=before.sections.filter(s=>!prior.sections.some(x=>same(x,s))&&!diff.sections.some(x=>same(x,s)))
-           if(changed.length||diff.removedSections.some(s=>!before.sections.find(x=>x.id===s.id)?.blockIds.every(id=>diff.blocks.some(b=>b.id===id&&b.action==='retire'))))throw Error('secoes diferentes')
-           if(apply){
-           const saved=await call(path+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
-           const reread=await call(path+'/draft')
-           const after=reread.document
-           if(saved.revision!==reread.revision||!same(diff.sections,after.sections)||!same(before.attachments,after.attachments)||!same(before.plannedVideos,after.plannedVideos)||!after.blocks.some(b=>b.content.kind==='interactive')||!before.blocks.filter(b=>b.content.kind!=='quiz').every(b=>after.blocks.some(x=>same(x,b))))throw Error('releitura')
-           summary.updated++
-           const issues=await call(path+'/draft/validate','POST',{expectedRevision:reread.revision,operationId:crypto.randomUUID(),readyVideoIds:[]})
-           if(!issues.length)summary.ready++
+           const draft=await call(path+'/draft')
+           const preview=await call(path+'/import-preview','POST',{document:doc,mode:'preserve'})
+           if(preview.blocks.some(b=>b.action!=='preserve')||preview.removedSections.length)throw Error('conteudo')
+           const issues=await call(path+'/draft/validate','POST',{expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds:[]})
+           if(!issues.length)ready++
+           parts+=draft.document.plannedVideos.length
+           quizzes+=draft.document.blocks.filter(b=>b.content.kind==='quiz').length
            }
-           }
-           summary.ok++
-           }catch(e){const msg=e.message.replace(/[0-9a-f-]{20,}/g,'*').slice(0,100);summary.blocked[msg]=(summary.blocked[msg]||0)+1;if(summary.details.length<2)summary.details.push(document.lessonSlug);if(msg==='releitura')break}
-           }
-           return summary
+           return {slug,modules:c.modules.length,lessons:lessons.length,parts,quizzes,ready}
+           }catch(e){return {slug,phase,error:e.message.replace(/[0-9a-f-]{20,}/g,'*').slice(0,140)}}
           }
-          const finance=read(dir+'educacao-financeira/_producao/catalogo-nativo.json'),maths=read(math+'catalogo-staging.json')
-          const material=readFileSync(math+'cadastrar-staging.ts','utf8')
-          function withMaterials(document,first){
-           if(!first)return document
-           const key='apoios-opcionais-matematica'
-           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
-          }
-          for(const c of maths.courses.slice(0,6)){
-           const docs=c.modules.flatMap(m=>m.lessons).map((f,i)=>({document:withMaterials(read(f),i===0),old:withMaterials(read('anterior/'+f),i===0)}))
-           const result=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,docs,apply:true})
-           console.log('CATALOGO pratica '+JSON.stringify(result))
-           if(result.ok!==docs.length)process.exitCode=1
+          for(const slug of ['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda']){
+           const folder=dir+'pais/'+slug+'/'
+           const file=readFileSync(folder+'modulos.md','utf8')
+           const [metadata,...parts]=file.split(/^## Módulo \d+ · /m)
+           const field=label=>metadata.split('**'+label+':** ')[1].split('\n')[0].trim()
+           const modules=parts.map(s=>({title:s.split('\n')[0].trim(),summary:s.split('**Resumo:** ')[1].split('\n')[0].trim()}))
+           const groups=parts.map(s=>Array.from(s.matchAll(/\(([^()\s]+-aula-\d+)\.md\)/g),m=>read(folder+m[1]+'.manifesto.json')))
+           if(groups.flat().length!==8||groups.flat().some((d,i)=>d.courseSlug!==slug||d.lessonSlug!==slug+'-aula-'+(i+1)))throw Error('catalogo')
+           const course={slug,modules,audience:'kids',learner:'parents',title:field('Título do curso'),subtitle:field('Descrição curta'),description:field('Descrição longa')}
+           const result=request(source,async(p,payload)=>run({...p,payload}),{course,groups})
+           console.log('CATALOGO pais '+JSON.stringify(result))
+           if(result.error)process.exitCode=1
           }
           NODE
