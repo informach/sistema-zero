@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '79cecd6a90167c2b6f06a85d347ec96e2bdca357'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '73b20ac82e151d9a4f2456849d3044a50a5e37cc'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -209,14 +209,61 @@ jobs:
            if(!l||doc.courseSlug!==slug)throw Error('aula ausente')
            const path='/lessons/'+l.id+'/draft'
            let draft=await call(path)
-           const initial=structuredClone(draft.document)
+           let initial=structuredClone(draft.document)
            if(draft.canUndoRestore||initial.slug!==doc.lessonSlug||initial.title!==doc.title)throw Error('edicao divergente')
-           const pending=initial.plannedVideos,media=videos[index]
+           let pending=initial.plannedVideos,media=videos[index]
            const plans=doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)
            if(!plans.length||media.length!==plans.length||!same(plans,pending.map(x=>x.instructions))||pending.some(x=>x.videoId!==null)||initial.blocks.filter(b=>b.content.kind==='video').length!==plans.length)throw Error('plano')
-           const originals=pending.map(v=>initial.blocks.find(b=>b.id===v.blockId))
+           let originals=pending.map(v=>initial.blocks.find(b=>b.id===v.blockId))
            if(originals.some(b=>!b||b.content.kind!=='video'||b.content.src||b.content.provider!=='vimeo'))throw Error('vinculo existente')
            if(media.some(m=>new URL(m.src).hostname!=='player.vimeo.com'||new URL(m.src).pathname!=='/video/'+m.id))throw Error('video')
+           const original=initial
+           let changedIds=false
+           const preview=document=>call('/lessons/'+l.id+'/import-preview','POST',{document,mode:'preserve'})
+           async function replace(document,restore){
+           const previous=draft.document
+           const diff=await preview(document)
+           const actions=diff.blocks
+           if(diff.fingerprint!==draft.revision||diff.removedExamples.length||diff.removedSections.length||actions.filter(x=>x.action==='create').length!==plans.length||actions.filter(x=>x.action==='remove').length!==plans.length||actions.some(x=>!['preserve','create'].includes(x.action)&&!(x.action==='remove'&&previous.plannedVideos.some(v=>v.blockId===x.id))))throw Error('previa de troca '+actions.map(x=>x.action).join(','))
+           if(restore&&!same(diff.sections,original.sections))throw Error('restauracao de secoes')
+           const result=await call('/lessons/'+l.id+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
+           changedIds=!restore
+           draft=result
+           if(!draft.revision||!draft.document)draft=await call(path)
+           }
+           try{
+           if(l.isPublished){
+           phase='historico'
+           const live=(await call(path+'/published')).document
+           const replacedQuiz=slug==='matematica-olimpica-faisca'&&doc.retireBlockKeys?.includes('verificacao')&&initial.blocks.some(b=>b.content.kind==='interactive')
+           if(live.blocks.some(b=>b.content.kind==='coming_soon')){
+           if(live.blocks.some(x=>x.content.kind==='video'||!(x.content.kind==='coming_soon'||initial.blocks.some(b=>b.id===x.id&&b.content.kind===x.content.kind)||replacedQuiz&&x.content.kind==='quiz')))throw Error('publicacao diferente '+live.blocks.map(x=>x.content.kind).join(','))
+           const prior=await preview(doc)
+           if(prior.fingerprint!==draft.revision||prior.removedExamples.length||prior.removedSections.length||prior.blocks.some(x=>x.action!=='preserve')||!same(prior.sections,initial.sections))throw Error('autoria distinta '+prior.blocks.map(x=>x.action).join(',')+' '+same(prior.sections,initial.sections))
+           const tmp=structuredClone(doc),keys=new Map()
+           for(const item of tmp.blocks.filter(b=>b.plannedVideo)){
+           keys.set(item.key,'qa-'+item.key)
+           item.key=keys.get(item.key)
+           item.plannedVideo='Homologação • '+item.plannedVideo
+           }
+           const key=k=>keys.get(k)??k
+           for(const s of tmp.sections){
+           s.blockKeys=s.blockKeys.map(key)
+           if(s.completion)s.completion.blockIds=s.completion.blockIds.map(key)
+           }
+           phase='novo bloco'
+           await replace(tmp,false)
+           initial=draft.document
+           pending=initial.plannedVideos
+           originals=pending.map(v=>initial.blocks.find(b=>b.id===v.blockId))
+           if(!same(initial.attachments,original.attachments)||!same(initial.blocks.filter(b=>b.content.kind!=='video'),original.blocks.filter(b=>b.content.kind!=='video'))||pending.length!==plans.length||pending.some((x,i)=>x.videoId!==null||x.instructions!==tmp.blocks.filter(b=>b.plannedVideo)[i].plannedVideo))throw Error('troca divergente')
+           }else{
+           const ids=live.blocks.filter(b=>b.content.kind==='video').map(b=>b.id)
+           if(ids.length!==pending.length)throw Error('video publicado diferente')
+           initial=JSON.parse(JSON.stringify(initial,(_,v)=>typeof v==='string'&&pending.some(x=>x.blockId===v)?ids[pending.findIndex(x=>x.blockId===v)]:v))
+           pending=initial.plannedVideos
+           }
+           }
            const sections=structuredClone(initial.sections)
            for(const s of [...sections]){
            if(s.completion?.blockIds.length)continue
@@ -231,11 +278,10 @@ jobs:
            }
            const readyVideoIds=[...new Set(media.map(m=>m.id))]
            const checkLive=doc=>doc.blocks.length===initial.blocks.length&&initial.blocks.every(b=>doc.blocks.some(x=>b.id===x.id&&b.content.kind===x.content.kind))&&pending.every((v,i)=>doc.blocks.some(b=>b.id===v.blockId&&b.content.kind==='video'&&new URL(b.content.src).pathname==='/video/'+media[i].id))&&initial.attachments.length===doc.attachments.length&&same(sections.map(s=>s.completion),doc.sections.map(s=>s.completion))
-           if(l.isPublished){
+           if(l.isPublished&&!changedIds){
            const live=(await call(path+'/published')).document
-           if(checkLive(live)){summary.kept++;summary.parts+=pending.length;continue}
-           const replacedQuiz=slug==='matematica-olimpica-faisca'&&doc.retireBlockKeys?.includes('verificacao')&&initial.blocks.some(b=>b.content.kind==='interactive')
-           if(!live.blocks.some(b=>b.content.kind==='coming_soon')||live.blocks.some(x=>x.content.kind==='video'||!(x.content.kind==='coming_soon'||initial.blocks.some(b=>b.id===x.id&&b.content.kind===x.content.kind)||replacedQuiz&&x.content.kind==='quiz')))throw Error('publicacao diferente '+live.blocks.map(x=>x.content.kind).join(','))
+           if(!checkLive(live))throw Error('divergencia')
+           summary.kept++;summary.parts+=pending.length;continue
            }
            phase='previa'
            const patch=async change=>{
@@ -264,13 +310,23 @@ jobs:
            if(live.blocks.some(b=>b.content.kind==='interactive'))summary.interactive++
            if(live.blocks.some(b=>b.content.kind==='quiz'))summary.quiz++
            }finally{
-           if(edited){
+           if(edited&&!changedIds){
            rollback=true
            for(const b of originals)await patch({type:'block',block:b})
            await patch({type:'planned-videos',plannedVideos:pending})
            if(!same(initial.sections,sections))await patch({type:'structure',sections:initial.sections})
            const restored=await call(path)
            if(!same(restored.document,initial))throw Error('restauracao divergente')
+           summary.restored++
+           rollback=false
+           }
+           }
+           }finally{
+           if(changedIds){
+           rollback=true
+           await replace(doc,true)
+           const restored=await call(path)
+           if(!same(restored.document,original))throw Error('rascunho alterado '+Object.keys(original).filter(k=>!same(restored.document[k],original[k])).join(','))
            summary.restored++
            rollback=false
            }
@@ -286,11 +342,16 @@ jobs:
           const courses=[...maths.courses,...finance.courses,...['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].map(slug=>({slug,lessons:Array.from({length:8},(_,i)=>dir+'pais/'+slug+'/'+slug+'-aula-'+(i+1)+'.manifesto.json')}))]
           function editions(c,start=0,max=100){
            const refs=c.lessons??c.modules.flatMap(m=>m.lessons)
-           const docs=refs.slice(start,start+max).map(read)
+           const docs=refs.slice(start,start+max).map((file,i)=>withMaterials(read(file),i+start===0&&maths.courses.some(x=>x.slug===c.slug)))
            const videos=docs.map((doc,i)=>doc.blocks.filter(b=>b.plannedVideo).map((_,k)=>c.slug==='tecnologia-para-aprender-a-vida-toda'?video('aula-0'+(i+start+1)+'-parte-0'+(k+1),true):common))
            const r=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,docs,videos})
            console.log('CATALOGO aulas '+JSON.stringify({...r,start}))
            if(r.published+r.kept!==r.total||r.failures.length)throw Error('publicação incompleta')
+          }
+          function withMaterials(document,first){
+           if(!first)return document
+           const key='apoios-opcionais-matematica'
+           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
           }
 
           const common=video('comum',false)
