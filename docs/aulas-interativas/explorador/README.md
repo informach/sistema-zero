@@ -1,6 +1,6 @@
 # Explorador(a) de Mundos
 
-[Computação · Básico](computacao/bibliotecas/README.md) reúne seis missões e 18 rodadas na Vila dos Comandos para 7 e 8 anos.
+[Computação · Básico e Intermediário](computacao/bibliotecas/README.md) reúne a Vila dos Comandos e a Estação dos Comandos para 7 e 8 anos. Cada biblioteca tem seis missões com três rodadas em sequência.
 
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 7 a 8 anos, consulta ilustrada, três bibliotecas de prática e revisão final.
 

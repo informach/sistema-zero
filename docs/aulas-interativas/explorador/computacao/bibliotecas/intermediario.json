@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-explorador-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-explorador-intermediario",
+    "title": "Computação • Explorador • Intermediário",
+    "description": "Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites e segurança digital.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-trem",
+      "contentVersion": 1,
+      "content": {
+        "title": "O trem dos carimbos",
+        "description": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Organiza a estrela e a lua na ordem do modelo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Envolve o par em uma repetição de três voltas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Modifica de três para quatro voltas sem refazer o par.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Carimbe primeiro a estrela, depois a lua. Toque em Testar.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
+          "Se chegar outro vagão, o que muda?"
+        ],
+        "professionalGuidance": [
+          "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+          "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
+          "Se chegar outro vagão, o que muda?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a estação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um par para o vagão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um par para o vagão Carimbe primeiro a estrela, depois a lua. Toque em Testar.",
+                    "hints": ["Toque em cada figura uma vez. A primeira marca fica à esquerda."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "moon",
+                          "label": "Lua"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Estrela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["star", "moon"],
+                      "explanation": "Estrela e lua formaram um par. Cada marca ocupou um lugar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Três vagões, o mesmo par",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há três vagões. Quantas vezes repetir o par de carimbos para preencher todos?",
+                    "hints": [
+                      "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "voltas-1",
+                          "label": "Uma vez"
+                        },
+                        {
+                          "id": "voltas-2",
+                          "label": "Duas vezes"
+                        },
+                        {
+                          "id": "voltas-3",
+                          "label": "Três vezes"
+                        },
+                        {
+                          "id": "voltas-4",
+                          "label": "Quatro vezes"
+                        },
+                        {
+                          "id": "voltas-5",
+                          "label": "Cinco vezes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "voltas-3",
+                      "feedbackByChoiceId": {
+                        "voltas-1": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
+                        "voltas-2": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
+                        "voltas-4": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
+                        "voltas-5": "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas."
+                      },
+                      "explanation": "O par voltou três vezes. Um plano curto fez seis marcas!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Chegou mais um vagão!",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegou mais um vagão. Quantas voltas do par são necessárias agora para os quatro vagões?",
+                    "hints": ["Olhe o último vagão. Quantas voltas vão preencher todos?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "voltas-1",
+                          "label": "Uma vez"
+                        },
+                        {
+                          "id": "voltas-2",
+                          "label": "Duas vezes"
+                        },
+                        {
+                          "id": "voltas-3",
+                          "label": "Três vezes"
+                        },
+                        {
+                          "id": "voltas-4",
+                          "label": "Quatro vezes"
+                        },
+                        {
+                          "id": "voltas-5",
+                          "label": "Cinco vezes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "voltas-4",
+                      "feedbackByChoiceId": {
+                        "voltas-1": "Olhe o último vagão. Quantas voltas vão preencher todos?",
+                        "voltas-2": "Olhe o último vagão. Quantas voltas vão preencher todos?",
+                        "voltas-3": "Olhe o último vagão. Quantas voltas vão preencher todos?",
+                        "voltas-5": "Olhe o último vagão. Quantas voltas vão preencher todos?"
+                      },
+                      "explanation": "Você mudou de três para quatro. O par continuou igual!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
+              "objective": "Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-danca",
+      "contentVersion": 1,
+      "content": {
+        "title": "O passo da dança",
+        "description": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Faz o robô bater palma e depois pular.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Corrige a ordem invertida e confere as duas voltas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Cria um par diferente e o executa três vezes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte dois passos. Primeiro bata palmas, depois pule.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.",
+          "Como fazer a mesma dança com uma volta a menos?"
+        ],
+        "professionalGuidance": [
+          "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+          "Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.",
+          "Como fazer a mesma dança com uma volta a menos?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a estação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A dança do robô",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A dança do robô Monte dois passos. Primeiro bata palmas, depois pule.",
+                    "hints": ["Toque na palma e no pulo. Veja o robô fazer uma coisa de cada vez."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "jump",
+                          "label": "Pulo"
+                        },
+                        {
+                          "id": "clap",
+                          "label": "Palma"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["clap", "jump"],
+                      "explanation": "O robô seguiu a ordem do seu plano."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O robô se atrapalhou!",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O robô se atrapalhou! Uma palma e um pulo. O robô deve repetir esse par duas vezes. Arrume a ordem.",
+                    "hints": [
+                      "Compare o primeiro passo com o modelo. Use a troca para mudar a ordem."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "jump",
+                          "label": "Pulo"
+                        },
+                        {
+                          "id": "clap",
+                          "label": "Palma"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["clap", "jump"],
+                      "explanation": "Você corrigiu um par e as duas voltas ficaram certas!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Crie sua dança",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Coloque dois movimentos diferentes no começo. Deixe o movimento que sobrou em terceiro e o comando de repetir no fim.",
+                    "hints": [
+                      "Escolha dois movimentos e conte as bolinhas. Cada uma vale uma volta."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "jump",
+                          "label": "Pulo"
+                        },
+                        {
+                          "id": "voltas-3",
+                          "label": "Repetir os dois primeiros movimentos três vezes"
+                        },
+                        {
+                          "id": "clap",
+                          "label": "Palma"
+                        },
+                        {
+                          "id": "wave",
+                          "label": "Aceno"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["clap", "voltas-3"],
+                        ["jump", "voltas-3"],
+                        ["wave", "voltas-3"]
+                      ],
+                      "explanation": "Sua dança tem dois movimentos e três voltas. Você criou o plano do robô!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.",
+              "objective": "Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-caixa",
+      "contentVersion": 1,
+      "content": {
+        "title": "A caixa e a bola",
+        "description": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Julga a frase diante da caixa vazia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Inclui a negação e avalia a nova frase diante da bola.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara as duas frases antes e depois de guardar a bola.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A frase combina com o que você vê? Marque verdadeiro ou falso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
+          "O que acontece se você tirar a bola?"
+        ],
+        "professionalGuidance": [
+          "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+          "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
+          "O que acontece se você tirar a bola?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a estação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Olhe dentro da caixa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A bola está fora e não há mais nada na caixa. A frase “A caixa está vazia” é verdadeira ou falsa?",
+                    "hints": ["A caixa está sem brinquedos? Veja o fundo dela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "yes",
+                          "label": "Verdadeiro"
+                        },
+                        {
+                          "id": "no",
+                          "label": "Falso"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "yes",
+                      "feedbackByChoiceId": {
+                        "no": "A caixa está sem brinquedos? Veja o fundo dela."
+                      },
+                      "explanation": "Sem a bola, a frase “A caixa está vazia” é verdadeira."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Faça a frase contrária",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A bola está dentro da caixa. Qual frase nega “A caixa está vazia” e indica o valor correto?",
+                    "hints": ["O NÃO muda o sentido. Leia a frase inteira de novo."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "neg-no",
+                          "label": "A caixa não está vazia · falso"
+                        },
+                        {
+                          "id": "yes",
+                          "label": "A caixa está vazia · verdadeiro"
+                        },
+                        {
+                          "id": "neg-yes",
+                          "label": "A caixa não está vazia · verdadeiro"
+                        },
+                        {
+                          "id": "no",
+                          "label": "A caixa está vazia · falso"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "neg-yes",
+                      "feedbackByChoiceId": {
+                        "neg-no": "O NÃO muda o sentido. Leia a frase inteira de novo.",
+                        "yes": "O NÃO muda o sentido. Leia a frase inteira de novo.",
+                        "no": "O NÃO muda o sentido. Leia a frase inteira de novo."
+                      },
+                      "explanation": "Com a bola dentro, é verdade que a caixa não está vazia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A bola muda tudo?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois de guardar a bola, avalie na ordem “A caixa está vazia” e “A caixa não está vazia”.",
+                    "hints": [
+                      "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "yes-no",
+                          "label": "Verdadeiro e falso"
+                        },
+                        {
+                          "id": "no-yes",
+                          "label": "Falso e verdadeiro"
+                        },
+                        {
+                          "id": "yes-yes",
+                          "label": "As duas verdadeiras"
+                        },
+                        {
+                          "id": "no-no",
+                          "label": "As duas falsas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "no-yes",
+                      "feedbackByChoiceId": {
+                        "yes-no": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
+                        "yes-yes": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
+                        "no-no": "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora."
+                      },
+                      "explanation": "A bola entrou. A frase que era verdadeira ficou falsa, e a outra ficou verdadeira."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
+              "objective": "Comparar uma frase e sua negação antes e depois de guardar a bola.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-sons",
+      "contentVersion": 1,
+      "content": {
+        "title": "A mesa dos sons",
+        "description": "Distinguir entrada e saída ao montar e reparar o caminho do som.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir entrada e saída ao montar e reparar o caminho do som.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolhe o teclado para produzir uma nota.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Liga o microfone e o alto-falante para ouvir o assobio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Restabelece o som mantendo a entrada do teclado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Identifique a entrada e a saída. Experimente as ligações, observe as ondas e pergunte se o som ainda sairia com o alto-falante desligado.",
+          "Por onde entra um assobio? E por onde sai?"
+        ],
+        "professionalGuidance": [
+          "Distinguir entrada e saída ao montar e reparar o caminho do som.",
+          "Identifique a entrada e a saída. Experimente as ligações, observe as ondas e pergunte se o som ainda sairia com o alto-falante desligado.",
+          "Por onde entra um assobio? E por onde sai?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a estação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma tecla, uma nota",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma tecla, uma nota Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+                    "hints": ["Qual peça tem teclas? O alto-falante já está ligado na saída."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "mic",
+                          "label": "Microfone"
+                        },
+                        {
+                          "id": "key",
+                          "label": "Teclado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "key",
+                      "feedbackByChoiceId": {
+                        "mic": "Qual peça tem teclas? O alto-falante já está ligado na saída."
+                      },
+                      "explanation": "A tecla enviou o comando e o alto-falante tocou a nota."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O assobio da estação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O assobio da estação Ligue a entrada que capta o assobio e a saída que permite ouvi-lo.",
+                    "hints": [
+                      "O microfone capta sons. O alto-falante toca o que veio do computador."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "key-out",
+                          "label": "Teclado e alto-falante"
+                        },
+                        {
+                          "id": "mic-off",
+                          "label": "Microfone sem saída"
+                        },
+                        {
+                          "id": "mic-out",
+                          "label": "Microfone e alto-falante"
+                        },
+                        {
+                          "id": "key-off",
+                          "label": "Teclado sem saída"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "mic-out",
+                      "feedbackByChoiceId": {
+                        "key-out": "O microfone capta sons. O alto-falante toca o que veio do computador.",
+                        "mic-off": "O microfone capta sons. O alto-falante toca o que veio do computador.",
+                        "key-off": "O microfone capta sons. O alto-falante toca o que veio do computador."
+                      },
+                      "explanation": "O assobio entrou pelo microfone e saiu pelo alto-falante."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Cadê o som?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sinal da tecla chegou ao computador e o alto-falante está desligado. Como ouvir a nota?",
+                    "hints": [
+                      "A luz do computador acende quando a tecla funciona. Ligue a peça por onde o som sai."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "power",
+                          "label": "Ligar som"
+                        },
+                        {
+                          "id": "off",
+                          "label": "Manter o som desligado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "power",
+                      "feedbackByChoiceId": {
+                        "off": "A luz do computador acende quando a tecla funciona. Ligue a peça por onde o som sai."
+                      },
+                      "explanation": "Você manteve a entrada e religou a saída. A nota voltou!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Identifique a entrada e a saída. Experimente as ligações, observe as ondas e pergunte se o som ainda sairia com o alto-falante desligado.",
+              "objective": "Distinguir entrada e saída ao montar e reparar o caminho do som.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-convite",
+      "contentVersion": 1,
+      "content": {
+        "title": "Um convite para todos",
+        "description": "Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolhe o evento e o representa com um carimbo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Combina o desenho com uma frase e cria a decoração.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara dois recados, por áudio ou leitura, e escolhe a versão que anuncia o mesmo evento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Escolha a festa e um carimbo para o seu convite.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Deixe a criança escolher o evento e a decoração. Peça que mostre como o desenho, a frase e a voz anunciam a mesma festa. Nenhuma mensagem sai do jogo.",
+          "Como uma pessoa que ainda não lê pode entender o convite?"
+        ],
+        "professionalGuidance": [
+          "Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.",
+          "Deixe a criança escolher o evento e a decoração. Peça que mostre como o desenho, a frase e a voz anunciam a mesma festa. Nenhuma mensagem sai do jogo.",
+          "Como uma pessoa que ainda não lê pode entender o convite?"
+        ],
+        "variants": [
+          {
+            "key": "ride",
+            "title": "Passeio de trem",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escolha a festa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual carimbo anuncia a festa “Passeio de trem”?",
+                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ride",
+                          "label": "Carimbo de trem"
+                        },
+                        {
+                          "id": "dance",
+                          "label": "Carimbo de robô"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ride",
+                      "feedbackByChoiceId": {
+                        "dance": "O trem convida para o passeio. O robô convida para a dança."
+                      },
+                      "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Dê seu toque ao convite",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Coloque o enfeite preferido em primeiro lugar, depois os outros dois. Termine com o convite para a festa.",
+                    "hints": ["Olhe o carimbo que você escolheu. Para qual festa ele convida?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "sky",
+                          "label": "Céu"
+                        },
+                        {
+                          "id": "ride",
+                          "label": "Completar o convite de Passeio de trem"
+                        },
+                        {
+                          "id": "garden",
+                          "label": "Jardim"
+                        },
+                        {
+                          "id": "space",
+                          "label": "Espaço"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["sky", "ride"], ["garden", "ride"], ["space", "ride"]],
+                      "explanation": "Seu texto e seu desenho convidam para a mesma festa!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Convide também com a voz",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual recado convida para a festa “Passeio de trem”?",
+                    "hints": [
+                      "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "dance",
+                          "label": "Vamos dançar com o robô?"
+                        },
+                        {
+                          "id": "ride",
+                          "label": "Venha andar de trem comigo!"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ride",
+                      "feedbackByChoiceId": {
+                        "dance": "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa."
+                      },
+                      "explanation": "Seu convite tem desenho, texto e voz. Todos contam a mesma ideia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "dance",
+            "title": "Dança do robô",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escolha a festa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual carimbo anuncia a festa “Dança do robô”?",
+                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ride",
+                          "label": "Carimbo de trem"
+                        },
+                        {
+                          "id": "dance",
+                          "label": "Carimbo de robô"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "dance",
+                      "feedbackByChoiceId": {
+                        "ride": "O trem convida para o passeio. O robô convida para a dança."
+                      },
+                      "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Dê seu toque ao convite",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Coloque o enfeite preferido em primeiro lugar, depois os outros dois. Termine com o convite para a festa.",
+                    "hints": ["Olhe o carimbo que você escolheu. Para qual festa ele convida?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "sky",
+                          "label": "Céu"
+                        },
+                        {
+                          "id": "dance",
+                          "label": "Completar o convite de Dança do robô"
+                        },
+                        {
+                          "id": "garden",
+                          "label": "Jardim"
+                        },
+                        {
+                          "id": "space",
+                          "label": "Espaço"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["sky", "dance"], ["garden", "dance"], ["space", "dance"]],
+                      "explanation": "Seu texto e seu desenho convidam para a mesma festa!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Convide também com a voz",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual recado convida para a festa “Dança do robô”?",
+                    "hints": [
+                      "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "dance",
+                          "label": "Vamos dançar com o robô?"
+                        },
+                        {
+                          "id": "ride",
+                          "label": "Venha andar de trem comigo!"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "dance",
+                      "feedbackByChoiceId": {
+                        "ride": "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa."
+                      },
+                      "explanation": "Seu convite tem desenho, texto e voz. Todos contam a mesma ideia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Deixe a criança escolher o evento e a decoração. Peça que mostre como o desenho, a frase e a voz anunciam a mesma festa. Nenhuma mensagem sai do jogo.",
+              "objective": "Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-intermediario-tablet",
+      "contentVersion": 1,
+      "content": {
+        "title": "O tablet da turma",
+        "description": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue fechar uma janela de sair da conta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Pede ajuda diante de um prêmio inesperado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Protege o endereço de outra pessoa e encerra a sessão com segurança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A Bia terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
+          "A quem você pediria ajuda com um aviso estranho?"
+        ],
+        "professionalGuidance": [
+          "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+          "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
+          "A quem você pediria ajuda com um aviso estranho?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a estação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "É a vez de outra pessoa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "É a vez de outra pessoa A Bia terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
+                    "hints": [
+                      "Fechar a janela pode deixar a conta aberta. Procure a porta de saída."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "hide",
+                          "label": "Fechar janela"
+                        },
+                        {
+                          "id": "exit",
+                          "label": "Sair da conta"
+                        },
+                        {
+                          "id": "pass",
+                          "label": "Passar o tablet"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "exit",
+                      "feedbackByChoiceId": {
+                        "hide": "Fechar a janela pode deixar a conta aberta. Procure a porta de saída.",
+                        "pass": "Fechar a janela pode deixar a conta aberta. Procure a porta de saída."
+                      },
+                      "explanation": "Você saiu da conta. A próxima pessoa não verá as coisas da Bia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Apareceu um aviso estranho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Apareceu um aviso estranho Um prêmio surpresa pede um toque. Escolha uma ação segura.",
+                    "hints": ["Antes de responder a uma surpresa, procure um adulto de confiança."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "prize",
+                          "label": "Abrir prêmio"
+                        },
+                        {
+                          "id": "adult",
+                          "label": "Pedir ajuda"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "adult",
+                      "feedbackByChoiceId": {
+                        "prize": "Antes de responder a uma surpresa, procure um adulto de confiança."
+                      },
+                      "explanation": "Você parou e pediu ajuda sem abrir o prêmio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um pedido estranho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pedido estranho O jogo pediu o endereço da Bia. Proteja a Bia e deixe o tablet pronto para outra pessoa.",
+                    "hints": [
+                      "Não informe onde a Bia mora. Chame um adulto de confiança e depois encerre a conta."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "exit",
+                          "label": "Sair da conta"
+                        },
+                        {
+                          "id": "adult",
+                          "label": "Pedir ajuda"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["adult", "exit"],
+                      "explanation": "Você pediu ajuda e saiu da conta. Agora outra pessoa pode começar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
+              "objective": "Proteger a conta e os dados de outra pessoa no tablet compartilhado.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

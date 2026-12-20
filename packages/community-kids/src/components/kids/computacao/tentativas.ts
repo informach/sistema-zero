@@ -10,7 +10,16 @@ import {
   createActivityPlayerApi,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { avancado, type Convite, convites, type Item, intermediario, vila } from './catalogo'
+import {
+  avancado,
+  type Convite,
+  convites,
+  estacao,
+  festas,
+  type Item,
+  intermediario,
+  vila,
+} from './catalogo'
 
 type View = ActivityPlayerView
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -102,7 +111,23 @@ export async function conectar(
   // O primeiro cartão de cada etapa confirmada identifica o sinal escolhido.
   const signs: { gesture?: 'clap' | 'hand'; drawing?: 'leaf' | 'star' } = {}
   const memoria: { plan?: readonly string[]; stamp?: number } = {}
+  const cartao: { event: keyof typeof festas; theme?: 'sky' | 'garden' | 'space' } = {
+    event: 'ride',
+  }
   function recuperarEscolhas(view: View, item: Item) {
+    if (item.title === estacao[4]) {
+      const variant = item.variants.find((v) => v.id === view.attempt.variantId)
+      cartao.event = variant?.title === festas.dance ? 'dance' : 'ride'
+      const stepId = view.content.steps[1]?.id
+      const saved = view.interactions?.find(
+        (i) => i.stepId === stepId && i.result === 'passed',
+      )?.state
+      if (saved?.kind === 'ordering') {
+        const theme = saved.order[0]
+        if (theme === 'sky' || theme === 'garden' || theme === 'space') cartao.theme = theme
+      }
+      return
+    }
     // Tanto a rota quanto o carimbo são criações da segunda rodada, reutilizadas na terceira.
     if (item.title === vila[0] || item.title === vila[3]) {
       const step = view.content.steps[1]
@@ -184,13 +209,20 @@ export async function conectar(
     if ((stars[game] ?? 0) > round) return true
     if (stars[game] !== round) throw Error()
     const recado = item.title === intermediario[5]
+    const festa = item.title === estacao[4]
+    if (festa && round === 0) {
+      if (answer !== 'ride' && answer !== 'dance') throw Error()
+      cartao.event = answer
+    }
     if (recado && round === 0) {
       if (answer !== 'ball' && answer !== 'cake') throw Error()
       invite = answer
     }
-    const variant = recado
-      ? item.variants.find((v) => v.title === convites[invite])
-      : item.variants[0]
+    const variant = festa
+      ? item.variants.find((v) => v.title === festas[cartao.event])
+      : recado
+        ? item.variants.find((v) => v.title === convites[invite])
+        : item.variants[0]
     if (!variant) throw Error()
     let id = opened.get(game)
     if (!id) {
@@ -230,7 +262,12 @@ export async function conectar(
     // Uma queda entre abrir e registrar o convite pode deixar uma tentativa vazia.
     // Só nesse caso a criança ainda pode escolher a outra variante ao voltar.
     if (view.attempt.variantId !== variant.id) {
-      if (!recado || round !== 0 || feitas(view) !== 0 || !active.has(view.attempt.state))
+      if (
+        (!recado && !festa) ||
+        round !== 0 ||
+        feitas(view) !== 0 ||
+        !active.has(view.attempt.state)
+      )
         return false
       const changeKey = [id, view.attempt.version, variant.id].join(':')
       const operationId = changes.get(changeKey) ?? crypto.randomUUID()
@@ -293,6 +330,7 @@ export async function conectar(
   return {
     stars,
     vila: memoria,
+    estacao: cartao,
     signs,
     submit,
     get invite() {

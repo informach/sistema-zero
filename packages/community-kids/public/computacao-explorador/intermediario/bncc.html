@@ -1,0 +1,3482 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Computação • Conferência da BNCC</title>
+  <link rel="icon" href="data:,">
+  <style>
+  /*fontes*/ .proof {
+    margin-top: 6px;
+    font-weight: 620;
+    color: #365273;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: #fff7fa;
+    color: #182640;
+    margin: 0;
+    font:
+      620 16px / 1.45 Nunito,
+      sans-serif;
+  }
+  main,
+  header > div {
+    width: min(1060px, 94%);
+    margin: auto;
+  }
+  header {
+    background: #f9dfeb;
+    border-bottom: 2px solid #f3b7d2;
+    padding: 24px 0 20px;
+  }
+  header > div,
+  .bar,
+  .row,
+  .filters {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header > div {
+    justify-content: space-between;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font:
+      800 2.18rem / 1.16 Baloo,
+      sans-serif;
+    color: #74133e;
+  }
+  h2 {
+    font-size: 1.65rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  a,
+  button {
+    color: #97164e;
+    font-weight: 900;
+  }
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+  main {
+    padding: 22px 0 50px;
+  }
+  .row {
+    justify-content: space-between;
+  }
+  .panel,
+  details,
+  .stats > div {
+    background: white;
+    border: 1px solid #e9ccdd;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0;
+    box-shadow: 0 3px #efd9e4;
+  }
+  label {
+    font-weight: 850;
+    font-size: 0.89rem;
+    display: grid;
+    gap: 5px;
+    flex: 1;
+  }
+  .filters {
+    align-items: end;
+  }
+  select,
+  input,
+  button,
+  .home {
+    font:
+      800 1rem Nunito,
+      sans-serif;
+    color: #182640;
+    min-height: 46px;
+    border: 1.5px solid #bccee0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 8px 11px;
+    width: 100%;
+    min-width: 0;
+  }
+  button,
+  .home {
+    color: #fff;
+    background: #a71856;
+    box-shadow: 0 3px #76113f;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    width: auto;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible,
+  select:focus,
+  input:focus {
+    outline: 3px solid #367ed9;
+    outline-offset: 2px;
+  }
+  small,
+  header span {
+    color: #814262;
+    font-weight: 900;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .stats > div {
+    margin: 0;
+    padding: 12px 16px;
+    box-shadow: none;
+    background: var(--bg);
+    border-color: var(--bd);
+  }
+  .stats b {
+    font:
+      800 1.7rem / 1.05 Baloo,
+      sans-serif;
+    display: block;
+  }
+  .stats span {
+    font-weight: 850;
+  }
+  .stats small {
+    color: inherit;
+    font-weight: 700;
+    display: block;
+  }
+  .s0 {
+    --bg: #e6f8ee;
+    --bd: #a2d8bd;
+    color: #135540;
+  }
+  .s1 {
+    --bg: #e8f1ff;
+    --bd: #b2ccf3;
+    color: #1a4e99;
+  }
+  .s2 {
+    --bg: #fff3d9;
+    --bd: #ebce91;
+    color: #79420a;
+  }
+  .chip {
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    font-weight: 850;
+  }
+  .note {
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .bar {
+    margin: 19px 0 8px;
+    justify-content: space-between;
+  }
+  .bar button {
+    font-size: 0.9rem;
+    background: white;
+    color: #961952;
+    border: 1px solid #e69bbd;
+    box-shadow: none;
+    min-height: 40px;
+  }
+  .code {
+    color: #9d1750;
+    font-size: 1.03rem;
+  }
+  .list details {
+    padding: 0;
+    overflow: hidden;
+  }
+  .list summary {
+    display: grid;
+    grid-template-columns: 118px 1fr auto 15px;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+  }
+  .list summary:after {
+    content: "+";
+    font-size: 1.4em;
+    color: #a71957;
+  }
+  .list details[open] summary:after {
+    content: "−";
+  }
+  summary {
+    font-weight: 900;
+    cursor: pointer;
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+  summary small {
+    display: block;
+    font-weight: 730;
+    color: #53627d;
+  }
+  .inside {
+    border-top: 1px solid #e6dce3;
+    padding: 16px 20px;
+  }
+  .inside p {
+    margin: 0.38rem 0 0.8rem;
+  }
+  .source {
+    color: #53627d;
+    font-size: 0.9rem;
+  }
+  article {
+    margin: 12px 0;
+    border: 1px solid #ccdef3;
+    background: #f5faff;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  article h3 {
+    color: #1e477c;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
+    gap: 8px;
+    list-style: none;
+    counter-reset: i;
+  }
+  li {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    counter-increment: i;
+    font-weight: 800;
+  }
+  li:before {
+    content: counter(i);
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #265f9f;
+    color: white;
+    margin-right: 7px;
+  }
+  article p:last-child {
+    margin-bottom: 0;
+  }
+  .look {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff1f7;
+  }
+  .guide p {
+    margin: 10px 0;
+  }
+  .guide a {
+    display: inline-block;
+    margin-top: 6px;
+  }
+  #total {
+    font-size: 1.14rem;
+  }
+  #age {
+    font-size: 1rem;
+    margin-left: 8px;
+  }
+  .empty {
+    padding: 16px 0;
+  }
+  .tag {
+    font-weight: 800;
+    color: #596987;
+  }
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 1.75rem;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .filters label {
+      min-width: 0;
+    }
+    .filters label:last-of-type {
+      grid-column: 1 / -1;
+    }
+    .list summary {
+      grid-template-columns: 1fr auto 12px;
+      padding: 12px;
+      gap: 7px;
+    }
+    .list summary .topic {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .panel,
+    .inside {
+      padding: 14px;
+    }
+    .stats {
+      gap: 5px;
+    }
+    .stats > div {
+      padding: 9px 5px;
+      text-align: center;
+      border-radius: 12px;
+      font-size: 0.81rem;
+    }
+    .stats small {
+      display: none;
+    }
+    ol {
+      grid-template-columns: 1fr;
+    }
+    .stats b {
+      font-size: 1.45rem;
+    }
+    select,
+    input {
+      padding-inline: 6px;
+      font-size: 0.92rem;
+    }
+    #age {
+      display: block;
+      margin: 3px 0;
+    }
+    .row {
+      gap: 6px;
+    }
+    .chip {
+      padding: 3px 6px;
+    }
+    article {
+      padding: 10px;
+    }
+    .home {
+      font-size: 0.91rem;
+    }
+  }
+  @media print {
+    .home,
+    .filters,
+    button {
+      display: none;
+    }
+    .list details {
+      break-inside: avoid;
+    }
+    body {
+      font-size: 11pt;
+    }
+    .panel,
+    details {
+      box-shadow: none;
+    }
+  }
+  </style>
+  <header>
+    <div>
+      <section>
+        <span>Computação · Para o adulto</span>
+        <h1>Conferência da BNCC</h1>
+      </section>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <h2 id="heading"></h2>
+      <label style="flex:0 1 235px">Faixa<select id="band"></select></label>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p id="scope"></p>
+    <section class="panel">
+      <div class="filters">
+        <label
+          >Nível<select id="level">
+            <option value="">Todos</option>
+          </select></label
+        ><label
+          >Eixo<select id="axis">
+            <option value="">Todos</option>
+          </select></label
+        ><label
+          >Situação<select id="status">
+            <option value="">Todas</option>
+            <option>Manifesto</option>
+            <option>Plano</option>
+          </select></label
+        ><label>Buscar<input type="search" id="term" placeholder="Código ou tema"></label
+        ><button type="button" id="clear">Limpar</button>
+      </div>
+    </section>
+    <details class="guide">
+      <summary>Como conferir a cobertura das sete faixas</summary>
+      <p>
+        O anexo da BNCC Computação de 2022, o guia pedagógico e a matriz do projeto têm os mesmos
+        141 identificadores. São 11 objetivos da Educação Infantil, 83 habilidades por ano do Ensino
+        Fundamental, 21 sínteses de etapa e 26 habilidades do Ensino Médio. A grafia EF05CO011 segue
+        a página 32 do anexo.
+      </p>
+      <p>
+        O plano distribui as referências por ano e etapa entre seis faixas. O Realizador retoma os
+        141 códigos em contextos adultos. A divisão em níveis e a classificação dos eixos no Ensino
+        Médio são decisões do plano. Cada um dos 21 níveis previstos inclui os três eixos.
+      </p>
+      <p>
+        <b>Manifesto</b>
+        indica que a atividade consta na implementação revisada do Faísca ou do Explorador.
+        <b>Plano</b> indica o que ainda exige verificação em atividade implementada. A contagem usa
+        o nível principal do código. Retomadas aparecem dentro da mesma ficha.
+      </p>
+      <p>
+        Para cada código, confira o verbo do enunciado, experimente as rodadas e peça uma
+        demonstração em outra situação. Anote o que a criança fez sozinha e o que precisou de ajuda.
+        A revisão é documental e funcional. A publicação no catálogo e o acesso por turma dependem
+        da configuração da trilha. A aprendizagem precisa ser observada, inclusive em atividades
+        práticas, coletivas ou fora da tela.
+      </p>
+      <p>
+        Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
+        manifestos de 30 atividades.
+      </p>
+      Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
+    </details>
+    <div class="bar">
+      <b id="total" role="status"></b><button type="button" id="expand">Abrir fichas</button>
+    </div>
+    <section class="list" id="list"></section>
+  </main>
+  <script>
+  const rows = [
+      [
+        'EI03CO01',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '2',
+        'Reconhecer padrão de repetição em sequência de sons, movimentos, desenhos.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Intermediário',
+        'A batida que volta',
+        'Continue um ritmo de gestos e invente uma variação.',
+        'Mostra o trecho repetido e o mantém ao trocar o gesto.',
+        '',
+        'Básico',
+        'Reconhecer o ciclo de sinais de uma máquina.',
+      ],
+      [
+        'EI03CO02',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '2',
+        'Expressar as etapas para a realização de uma tarefa de forma clara e ordenada.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Básico',
+        'Acenda o farol',
+        'Ordene as imagens da montagem e conte com gestos o que vem depois.',
+        'Outra pessoa segue a ordem indicada sem adivinhar.',
+        '',
+        'Básico',
+        'Demonstrar uma sequência de preparo de equipamento.',
+      ],
+      [
+        'EI03CO03',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '2',
+        'Experienciar a execução de algoritmos brincando com objetos (des)plugados.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Básico',
+        'Acenda o farol',
+        'Faça a sequência com objetos de brinquedo e depois no palco.',
+        'Executa uma ação por vez e nota o efeito da inversão.',
+        '',
+        'Básico',
+        'Executar um procedimento ilustrado antes de operar.',
+      ],
+      [
+        'EI03CO04',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '4',
+        'Criar e representar algoritmos para resolver problemas.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Básico',
+        'Acenda o farol',
+        'Monte seu próprio plano quando a peça ausente mudar.',
+        'Seleciona e ordena os cartões que resolvem a nova cena.',
+        '',
+        'Básico',
+        'Produzir instruções visuais para repor um insumo.',
+      ],
+      [
+        'EI03CO05',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '4',
+        'Comparar soluções algorítmicas para resolver um mesmo problema.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Avançado',
+        'A ponte muda',
+        'Mostre dois caminhos para a outra margem.',
+        'Executa e compara as duas chegadas sem precisar contar passos.',
+        '',
+        'Básico',
+        'Comparar duas sequências de atendimento.',
+      ],
+      [
+        'EI03CO06',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '4',
+        'Compreender decisões em dois estados (verdadeiro ou falso).',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Avançado',
+        'A ponte muda',
+        'Troque a posição da ponte e escolha se pode atravessar.',
+        'Muda a decisão de acordo com o estado visível.',
+        '',
+        'Básico',
+        'Testar uma pré-condição de agendamento.',
+      ],
+      [
+        'EI03CO07',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '6',
+        'Reconhecer dispositivos eletrônicos (e não-eletrônicos), identificando quando estão ligados ou desligados (abertos ou fechados).',
+        'Mundo digital',
+        'Mundo digital',
+        'Faísca',
+        'Básico',
+        'Está ligado?',
+        'Compare objetos comuns e eletrônicos, ligados e desligados.',
+        'Separa tipo de objeto de estado e indica um sinal de funcionamento.',
+        '',
+        'Básico',
+        'Distinguir equipamento desligado de peça sem alimentação elétrica.',
+      ],
+      [
+        'EI03CO08',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '6',
+        'Compreender o conceito de interfaces para comunicação com objetos (des)plugados.',
+        'Mundo digital',
+        'Mundo digital',
+        'Faísca',
+        'Intermediário',
+        'A campainha',
+        'Use um botão de brinquedo e a figura na tela para chamar alguém.',
+        'Associa o ponto de contato ao efeito em duas representações.',
+        '',
+        'Básico',
+        'Comparar o comando do painel com o do aplicativo.',
+      ],
+      [
+        'EI03CO09',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '6',
+        'Identificar dispositivos computacionais e as diferentes formas de interação.',
+        'Mundo digital',
+        'Mundo digital',
+        'Faísca',
+        'Intermediário',
+        'Um som de dois jeitos',
+        'Experimente toque e tecla em dois aparelhos com mediação.',
+        'Escolhe um comando possível para cada dispositivo.',
+        '',
+        'Básico',
+        'Acionar uma função no celular e no computador.',
+      ],
+      [
+        'EI03CO10',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '8',
+        'Utilizar tecnologia digital de maneira segura, consciente e respeitosa.',
+        'Cultura digital',
+        'Cultura digital',
+        'Faísca',
+        'Básico',
+        'Posso mostrar?',
+        'Escolha o que fazer quando um personagem pede uma foto.',
+        'Interrompe, chama um adulto e respeita a recusa do colega.',
+        '',
+        'Básico',
+        'Recusar um pedido indevido de imagem e buscar orientação.',
+      ],
+      [
+        'EI03CO11',
+        'Educação Infantil • Grupo EI03; referência curricular de crianças pequenas',
+        '8',
+        'Adotar hábitos saudáveis de uso de artefatos computacionais, seguindo recomendações de órgãos de saúde competentes.',
+        'Cultura digital',
+        'Cultura digital',
+        'Faísca',
+        'Intermediário',
+        'Pausa combinada',
+        'Organize um lugar confortável e alterne tela e movimento com o grupo.',
+        'Realiza a pausa combinada e mostra um ajuste de postura.',
+        '',
+        'Básico',
+        'Planejar pausas e ajustar o posto de estudo.',
+      ],
+      [
+        'EF01CO01',
+        'Ensino Fundamental • 1º ano',
+        '12',
+        'Organizar objetos físicos ou digitais considerando diferentes características para esta organização, explicitando semelhanças (padrões) e diferenças.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Básico',
+        'Onde guardar?',
+        'Agrupe objetos por forma, depois por uso.',
+        'Mostra o que há em comum e inclui uma peça nova.',
+        '',
+        'Básico',
+        'Reorganizar documentos por tipo e depois por finalidade.',
+      ],
+      [
+        'EF01CO02',
+        'Ensino Fundamental • 1º ano',
+        '12',
+        'Identificar e seguir sequências de passos aplicados no dia a dia para resolver problemas.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Básico',
+        'Prepare a mesa',
+        'Siga imagens para preparar um lugar à mesa.',
+        'Retoma a partir do cartão onde parou.',
+        '',
+        'Básico',
+        'Seguir uma lista de preparação para uma reunião.',
+      ],
+      [
+        'EF01CO03',
+        'Ensino Fundamental • 1º ano',
+        '12',
+        'Reorganizar e criar sequências de passos em meios físicos ou digitais, relacionando essas sequências à palavra ‘Algoritmos’.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Faísca',
+        'Avançado',
+        'O sino da porta',
+        'Crie passos para uma dupla tocar, esperar e entrar. Nomeie esse plano como algoritmo após a brincadeira.',
+        'Reorganiza os passos quando o colega não consegue entrar.',
+        '',
+        'Básico',
+        'Escrever um procedimento de recepção que outra pessoa possa seguir.',
+      ],
+      [
+        'EF01CO04',
+        'Ensino Fundamental • 1º ano',
+        '12',
+        'Reconhecer o que é a informação, que ela pode ser armazenada, transmitida como mensagem por diversos meios e descrita em várias linguagens.',
+        'Mundo digital',
+        'Mundo digital',
+        'Faísca',
+        'Intermediário',
+        'O recado viajou',
+        'Guarde uma mensagem em figura e envie-a por um som combinado.',
+        'Reconhece a mesma ideia ao recuperar e ouvir o recado.',
+        '',
+        'Básico',
+        'Recuperar um aviso arquivado e transmiti-lo em outro meio.',
+      ],
+      [
+        'EF01CO05',
+        'Ensino Fundamental • 1º ano',
+        '12',
+        'Representar informação usando diferentes codificações.',
+        'Mundo digital',
+        'Mundo digital',
+        'Faísca',
+        'Avançado',
+        'O símbolo da saída',
+        'Crie gesto e desenho para avisar que é hora de sair.',
+        'Um colega decifra as duas representações com a legenda.',
+        '',
+        'Básico',
+        'Criar dois sinais de orientação para uma sala.',
+      ],
+      [
+        'EF01CO06',
+        'Ensino Fundamental • 1º ano',
+        '14',
+        'Reconhecer e explorar artefatos computacionais voltados a atender necessidades pessoais ou coletivas.',
+        'Cultura digital',
+        'Cultura digital',
+        'Faísca',
+        'Avançado',
+        'Quero avisar a turma',
+        'Experimente desenho digital e áudio para avisar o grupo.',
+        'Escolhe um recurso e demonstra como ele atende a necessidade.',
+        '',
+        'Básico',
+        'Escolher um canal acessível para avisar uma equipe.',
+      ],
+      [
+        'EF01CO07',
+        'Ensino Fundamental • 1º ano',
+        '14',
+        'Conhecer as possibilidades de uso seguro das tecnologias computacionais para proteção dos dados pessoais e para garantir a própria segurança.',
+        'Cultura digital',
+        'Cultura digital',
+        'Faísca',
+        'Avançado',
+        'Meu nome fica comigo',
+        'Em cena fictícia, separe o que pode mostrar do que pede ajuda.',
+        'Preserva nome e endereço e chama o adulto antes de responder.',
+        '',
+        'Básico',
+        'Reduzir os dados de um perfil público.',
+      ],
+      [
+        'EF02CO01',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Criar e comparar modelos (representações) de objetos, identificando padrões e atributos essenciais.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Explorador',
+        'Básico',
+        'O carteiro da praça',
+        'Crie dois mapas simplificados das casas e retire enfeites.',
+        'Preserva o sino como atributo decisivo e compara as duas representações.',
+        '',
+        'Básico',
+        'Representar locais de entrega por referências essenciais.',
+      ],
+      [
+        'EF02CO02',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, construídos como sequências com repetições simples (iterações definidas) com base em instruções preestabelecidas ou criadas, analisando como a precisão da instrução impacta na execução do algoritmo.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Explorador',
+        'Intermediário',
+        'O trem dos carimbos',
+        'Monte e repita um par de marcas em cada vagão.',
+        'O par inteiro volta na ordem certa quando muda o número de vagões.',
+        '',
+        'Básico',
+        'Gerar etiquetas em lotes com um trecho repetido.',
+      ],
+      [
+        'EF02CO03',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Identificar que máquinas diferentes executam conjuntos próprios de instruções e que podem ser usadas para definir algoritmos.',
+        'Mundo digital',
+        'Mundo digital',
+        'Explorador',
+        'Básico',
+        'Duas máquinas na oficina',
+        'Dê ordens a uma impressora e a um carrinho simulados.',
+        'Ajusta a sequência ao conjunto de comandos de cada máquina.',
+        '',
+        'Básico',
+        'Adaptar um procedimento aos controles de dois aparelhos.',
+      ],
+      [
+        'EF02CO04',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Diferenciar componentes físicos (hardware) e programas que fornecem as instruções (software) para o hardware.',
+        'Mundo digital',
+        'Mundo digital',
+        'Explorador',
+        'Básico',
+        'O que dá para tocar?',
+        'Associe teclado, tela e programa de desenho às suas funções.',
+        'Distingue trocar o programa de trocar uma peça.',
+        '',
+        'Básico',
+        'Diferenciar aplicativo de equipamento ao pedir ajuda.',
+      ],
+      [
+        'EF02CO05',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Reconhecer as características e usos das tecnologias computacionais no cotidiano dentro e fora da escola.',
+        'Cultura digital',
+        'Cultura digital',
+        'Explorador',
+        'Básico',
+        'A escola e a praça',
+        'Investigue onde um mesmo aparelho ajuda na escola e no bairro.',
+        'Compara finalidade e característica em dois usos.',
+        '',
+        'Básico',
+        'Relacionar recursos digitais de casa e do trabalho.',
+      ],
+      [
+        'EF02CO06',
+        'Ensino Fundamental • 2º ano',
+        '16',
+        'Reconhecer os cuidados com a segurança no uso de dispositivos computacionais.',
+        'Cultura digital',
+        'Cultura digital',
+        'Explorador',
+        'Intermediário',
+        'O aparelho é compartilhado',
+        'Simule o fim do uso de um aparelho com conta fictícia.',
+        'Encerra o acesso e pede ajuda diante de um aviso desconhecido.',
+        '',
+        'Básico',
+        'Fechar uma sessão em computador compartilhado.',
+      ],
+      [
+        'EF03CO01',
+        'Ensino Fundamental • 3º ano',
+        '18',
+        "Associar os valores 'verdadeiro' e 'falso' a sentenças lógicas que dizem respeito a situações do dia a dia, fazendo uso de termos que indicam negação.",
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Explorador',
+        'Intermediário',
+        'A caixa que não está vazia',
+        'Monte uma frase e sua negação ao mudar os objetos.',
+        'Indica o valor de cada frase antes e depois da troca.',
+        '',
+        'Básico',
+        'Negar uma condição de disponibilidade.',
+      ],
+      [
+        'EF03CO02',
+        'Ensino Fundamental • 3º ano',
+        '18',
+        'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências e repetições simples com condição (iterações indefinidas), para resolver problemas de forma independente e em colaboração.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Explorador',
+        'Avançado',
+        'Pare no sino',
+        'Crie e teste com uma dupla um laço que pare ao chegar ao sino.',
+        'Funciona com o sino perto, longe ou já na partida.',
+        '',
+        'Básico',
+        'Percorrer itens até encontrar um código de parada.',
+      ],
+      [
+        'EF03CO03',
+        'Ensino Fundamental • 3º ano',
+        '18',
+        'Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Explorador',
+        'Avançado',
+        'Pare no sino',
+        'Divida movimento e toque entre parceiros e una os planos.',
+        'Cada parte funciona e o sinal ocorre uma vez no destino.',
+        '',
+        'Básico',
+        'Integrar a busca de um registro à confirmação de recebimento.',
+      ],
+      [
+        'EF03CO04',
+        'Ensino Fundamental • 3º ano',
+        '20',
+        'Relacionar o conceito de informação com o de dado.',
+        'Mundo digital',
+        'Mundo digital',
+        'Explorador',
+        'Básico',
+        'O número sem legenda',
+        'Compare o mesmo número em cartões de idade e temperatura.',
+        'Indica qual contexto transforma o dado em informação.',
+        '',
+        'Básico',
+        'Interpretar um valor com unidade e origem.',
+      ],
+      [
+        'EF03CO05',
+        'Ensino Fundamental • 3º ano',
+        '20',
+        'Compreender que dados são estruturados em formatos específicos dependendo da informação armazenada.',
+        'Mundo digital',
+        'Mundo digital',
+        'Explorador',
+        'Avançado',
+        'Qual arquivo guarda a fala?',
+        'Registre a mesma história como som, desenho e texto.',
+        'Associa o formato ao que consegue recuperar em cada versão.',
+        '',
+        'Básico',
+        'Escolher um formato que preserve fala ou imagem.',
+      ],
+      [
+        'EF03CO06',
+        'Ensino Fundamental • 3º ano',
+        '20',
+        'Reconhecer que, para um computador realizar tarefas, ele se comunica com o mundo exterior com o uso de interfaces físicas (dispositivos de entrada e saída).',
+        'Mundo digital',
+        'Mundo digital',
+        'Explorador',
+        'Intermediário',
+        'A mesa dos sons',
+        'Ligue microfone, tecla e alto-falante a um palco de respostas.',
+        'Demonstra por onde o comando entra e o som sai.',
+        '',
+        'Básico',
+        'Conferir entradas e saídas de uma chamada.',
+      ],
+      [
+        'EF03CO07',
+        'Ensino Fundamental • 3º ano',
+        '22',
+        'Utilizar diferentes navegadores e ferramentas de busca para pesquisar e acessar informações.',
+        'Cultura digital',
+        'Cultura digital',
+        'Explorador',
+        'Avançado',
+        'Busca acompanhada',
+        'Com mediação, use dois navegadores e buscas autorizadas para achar a mesma informação.',
+        'Refaz a consulta e localiza o trecho em cada ferramenta.',
+        '',
+        'Intermediário',
+        'Comparar resultados de duas ferramentas de pesquisa.',
+      ],
+      [
+        'EF03CO08',
+        'Ensino Fundamental • 3º ano',
+        '22',
+        'Usar ferramentas computacionais em situações didáticas para se expressar em diferentes formatos digitais.',
+        'Cultura digital',
+        'Cultura digital',
+        'Explorador',
+        'Intermediário',
+        'Um convite para todos',
+        'Crie um convite com desenho e narração ou texto apoiado.',
+        'Comunica o mesmo evento em dois formatos digitais.',
+        '',
+        'Básico',
+        'Preparar aviso em texto e áudio.',
+      ],
+      [
+        'EF03CO09',
+        'Ensino Fundamental • 3º ano',
+        '22',
+        'Reconhecer o potencial impacto do compartilhamento de informações pessoais ou de seus pares em meio digital.',
+        'Cultura digital',
+        'Cultura digital',
+        'Explorador',
+        'Avançado',
+        'Antes de compartilhar',
+        'Compare públicos de um álbum fictício e revise o envio.',
+        'Prevê quem receberia a imagem e protege o colega antes de enviar.',
+        '',
+        'Básico',
+        'Revisar público e consentimento antes de compartilhar um arquivo.',
+      ],
+      [
+        'EF04CO01',
+        'Ensino Fundamental • 4º ano',
+        '24',
+        'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de matrizes que estabelecem uma organização na qual cada componente está em uma posição definida por coordenadas, fazendo manipulações simples sobre estas representações.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Básico',
+        'A planta da feira',
+        'Mova uma banca e atualize linha e coluna.',
+        'Localiza e altera a célula correta numa segunda planta.',
+        '',
+        'Básico',
+        'Localizar uma reserva na grade de salas.',
+      ],
+      [
+        'EF04CO02',
+        'Ensino Fundamental • 4º ano',
+        '24',
+        'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de registros que estabelecem uma organização na qual cada componente é identificado por um nome, fazendo manipulações sobre estas representações.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Básico',
+        'A planta da feira',
+        'Edite um campo da ficha de uma banca sem trocar a identidade.',
+        'A posição muda e os demais atributos continuam corretos.',
+        '',
+        'Básico',
+        'Corrigir um registro de atendimento sem alterar o titular.',
+      ],
+      [
+        'EF04CO03',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências e repetições simples e aninhadas (iterações definidas e indefinidas), para resolver problemas de forma independente e em colaboração.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Avançado',
+        'Um piso inteiro',
+        'Programe linhas dentro de linhas e repita até atingir a borda.',
+        'Altera dimensões e mostra o que encerra cada repetição.',
+        '',
+        'Intermediário',
+        'Repetir um processo por pasta e por arquivo até esvaziar a fila.',
+      ],
+      [
+        'EF04CO04',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Entender que para guardar, manipular e transmitir dados deve-se codificá-los de alguma forma que seja compreendida pela máquina (formato digital).',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Intermediário',
+        'Desenho por sinais',
+        'Converta uma imagem em sinais, guarde, altere e envie a um colega.',
+        'O colega reconstrói a imagem modificada com a convenção.',
+        '',
+        'Básico',
+        'Salvar e transportar um selo digital codificado.',
+      ],
+      [
+        'EF04CO05',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Codificar diferentes informações para representação em computador (binária, ASCII, atributos de pixel, como RGB etc.).',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Intermediário',
+        'Paleta em números',
+        'Codifique um ícone com bits e depois altere a cor de um pixel por RGB.',
+        'Decodifica o ícone e prevê qual pixel mudará.',
+        '',
+        'Intermediário',
+        'Transformar uma identidade visual em valores de cor.',
+      ],
+      [
+        'EF04CO06',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Usar diferentes ferramentas computacionais para criação de conteúdo (textos, apresentações, vídeos etc.).',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Básico',
+        'Manual da feira',
+        'Combine editor de texto e ferramenta de imagens em um guia.',
+        'Monta instruções legíveis usando as duas ferramentas.',
+        '',
+        'Básico',
+        'Produzir instruções com texto e imagem.',
+      ],
+      [
+        'EF04CO07',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Demonstrar postura ética nas atividades de coleta, transferência, guarda e uso de dados.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Intermediário',
+        'Pesquisa com respeito',
+        'Planeje coleta fictícia, guarda, acesso, uso e descarte das respostas.',
+        'Evita dado dispensável e define permissões e prazo coerentes.',
+        '',
+        'Básico',
+        'Revisar o ciclo de uma ficha de inscrição.',
+      ],
+      [
+        'EF04CO08',
+        'Ensino Fundamental • 4º ano',
+        '26',
+        'Reconhecer a importância de verificar a confiabilidade das fontes de informações obtidas na Internet.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Básico',
+        'Quem publicou?',
+        'Compare duas páginas sobre a mesma descoberta.',
+        'Localiza autoria e data e explica por que precisa de outra fonte.',
+        '',
+        'Básico',
+        'Conferir a origem de um aviso.',
+      ],
+      [
+        'EF05CO01',
+        'Ensino Fundamental • 5º ano',
+        '28',
+        'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de listas que estabelecem uma organização na qual há um número variável de itens dispostos em sequência, fazendo manipulações simples sobre estas representações.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Básico',
+        'A lista muda',
+        'Insira e retire itens numa fila de materiais.',
+        'Atualiza posições sem perder ou duplicar objetos.',
+        '',
+        'Básico',
+        'Ordenar uma lista variável de pendências.',
+      ],
+      [
+        'EF05CO02',
+        'Ensino Fundamental • 5º ano',
+        '28',
+        'Reconhecer objetos do mundo real e digital que podem ser representados através de grafos que estabelecem uma organização com uma quantidade variável de vértices conectados por arestas, fazendo manipulações simples sobre estas representações.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Intermediário',
+        'Pontes do bairro',
+        'Crie um mapa de pontos e ligações e retire uma ponte.',
+        'Indica quais destinos continuam conectados e por onde.',
+        '',
+        'Intermediário',
+        'Revisar rotas entre locais de serviço.',
+      ],
+      [
+        'EF05CO03',
+        'Ensino Fundamental • 5º ano',
+        '28',
+        "Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores 'verdadeiro' e 'falso'.",
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Intermediário',
+        'A esteira da oficina',
+        'Compare E, OU e NÃO ao liberar caixas de teste.',
+        'Mostra a caixa que distingue cada regra e prevê a negação.',
+        '',
+        'Básico',
+        'Combinar critérios de encaixe na agenda.',
+      ],
+      [
+        'EF05CO04',
+        'Ensino Fundamental • 5º ano',
+        '30',
+        'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências, repetições e seleções condicionais para resolver problemas de forma independente e em colaboração.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Intermediário',
+        'A esteira da oficina',
+        'Monte uma rotina para percorrer a fila e encaminhar cada caixa. Troque testes com um colega.',
+        'A rotina repete a seleção corretamente em uma segunda fila.',
+        '',
+        'Básico',
+        'Automatizar a triagem de pedidos com revisão.',
+      ],
+      [
+        'EF05CO05',
+        'Ensino Fundamental • 5º ano',
+        '30',
+        'Identificar os componentes principais de um computador (dispositivos de entrada/saída, processadores e armazenamento).',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Básico',
+        'Por dentro da cabine',
+        'Ligue as peças que capturam, processam, guardam e exibem uma imagem.',
+        'Explica qual etapa falha ao retirar uma peça.',
+        '',
+        'Básico',
+        'Diagnosticar onde uma gravação deixou de seguir o fluxo.',
+      ],
+      [
+        'EF05CO06',
+        'Ensino Fundamental • 5º ano',
+        '30',
+        'Reconhecer que os dados podem ser armazenados em um dispositivo local ou remoto.',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Intermediário',
+        'Duas cópias do cartaz',
+        'Salve uma versão local e outra remota. Simule ficar sem rede.',
+        'Localiza o que continua acessível e confere versões ao reconectar.',
+        '',
+        'Básico',
+        'Decidir onde guardar uma cópia de trabalho.',
+      ],
+      [
+        'EF05CO07',
+        'Ensino Fundamental • 5º ano',
+        '30',
+        'Reconhecer a necessidade de um sistema operacional para a execução de programas e gerenciamento do hardware.',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Intermediário',
+        'A vez de imprimir',
+        'Simule dois programas pedindo a mesma impressora.',
+        'Mostra como o sistema operacional coordena programa e dispositivo.',
+        '',
+        'Intermediário',
+        'Entender a fila de impressão e a escolha de aplicativo.',
+      ],
+      [
+        'EF05CO08',
+        'Ensino Fundamental • 5º ano',
+        '32',
+        'Acessar as informações na Internet de forma crítica para distinguir os conteúdos confiáveis de não confiáveis.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Avançado',
+        'O boato da feira',
+        'Compare uma postagem com fontes independentes em consulta mediada.',
+        'Distingue o que foi confirmado do que continua incerto.',
+        '',
+        'Intermediário',
+        'Verificar um comunicado antes de tomar uma decisão.',
+      ],
+      [
+        'EF05CO09',
+        'Ensino Fundamental • 5º ano',
+        '32',
+        'Usar informações considerando aplicações e limites dos direitos autorais em diferentes mídias digitais.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Intermediário',
+        'Créditos do mural',
+        'Escolha mídias autorizadas e monte os créditos conforme a licença.',
+        'Substitui obra incompatível e atribui as demais.',
+        '',
+        'Intermediário',
+        'Revisar licenças de uma apresentação.',
+      ],
+      [
+        'EF05CO10',
+        'Ensino Fundamental • 5º ano',
+        '32',
+        'Expressar-se crítica e criativamente na compreensão das mudanças tecnológicas no mundo do trabalho e sobre a evolução da sociedade.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Avançado',
+        'Um trabalho que mudou',
+        'Entreviste em cenário simulado e conte em quadrinhos como uma tecnologia alterou uma ocupação.',
+        'Apresenta ganho, perda e consequência para outra pessoa.',
+        '',
+        'Intermediário',
+        'Comparar uma rotina antes e depois de sua digitalização.',
+      ],
+      [
+        'EF05CO011',
+        'Ensino Fundamental • 5º ano',
+        '32',
+        'Identificar a adequação de diferentes tecnologias computacionais na resolução de problemas.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Avançado',
+        'Ferramenta certa',
+        'Experimente duas ferramentas para orientar visitantes sem conexão constante.',
+        'Justifica a escolha com uma limitação observada no teste.',
+        '',
+        'Básico',
+        'Selecionar aplicativo adequado às condições de acesso.',
+      ],
+      [
+        'EF15CO01',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '34',
+        'Identificar as principais formas de organizar e representar a informação de maneira estruturada (matrizes, registros, listas e grafos) ou não estruturada (números, palavras, valores verdade).',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Avançado',
+        'A feira em quatro vistas',
+        'Converta dados simples da feira em ficha, lista, grade e rede.',
+        'Distingue valores isolados e estruturas, indicando a pergunta que cada uma responde.',
+        'EF01CO01 EF02CO01 EF04CO01 EF04CO02 EF05CO01 EF05CO02',
+        'Básico',
+        'Reorganizar dados de um evento em formatos diferentes.',
+      ],
+      [
+        'EF15CO02',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '34',
+        'Construir e simular algoritmos, de forma independente ou em colaboração, que resolvam problemas simples e do cotidiano com uso de sequências, seleções condicionais e repetições de instruções.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Avançado',
+        'Atendimento da feira',
+        'Junte passos, repetição e decisão numa recepção criada a dois e depois alterada individualmente.',
+        'Simula duas filas e explica o caminho de uma exceção.',
+        'EF01CO03 EF02CO02 EF03CO02 EF04CO03 EF05CO04',
+        'Intermediário',
+        'Simular um fluxo de recepção.',
+      ],
+      [
+        'EF15CO03',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '34',
+        "Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores 'verdadeiro' e 'falso'.",
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Intermediário',
+        'Portas da feira',
+        'Crie duas políticas de entrada com negação, conjunção e disjunção.',
+        'Encontra um caso que diferencia as políticas e mostra os três operadores.',
+        'EI03CO06 EF03CO01 EF05CO03',
+        'Básico',
+        'Testar variações de uma regra de agenda.',
+      ],
+      [
+        'EF15CO04',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '34',
+        'Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Construtor',
+        'Avançado',
+        'Montagem em equipe',
+        'Divida montagem, confirmação e aviso em partes e combine as soluções.',
+        'O plano completo respeita as dependências após uma mudança.',
+        'EF01CO02 EF03CO03 EF05CO04',
+        'Intermediário',
+        'Distribuir e reunir etapas de uma entrega.',
+      ],
+      [
+        'EF15CO05',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '36',
+        'Codificar a informação de diferentes formas, entendendo a importância desta codificação para o armazenamento, manipulação e transmissão em dispositivos computacionais.',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Avançado',
+        'O mapa em trânsito',
+        'Codifique e recupere um mapa em duas representações antes e depois da transmissão.',
+        'Explica o que cada convenção preservou na edição e na leitura.',
+        'EF01CO05 EF03CO05 EF04CO04 EF04CO05',
+        'Intermediário',
+        'Checar a integridade de uma planta após exportação.',
+      ],
+      [
+        'EF15CO06',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '36',
+        'Conhecer os componentes básicos de dispositivos computacionais, entendendo os princípios de seu funcionamento.',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Básico',
+        'Cabine em teste',
+        'Monte o caminho do dado da captura até a exibição.',
+        'Prevê o efeito de retirar armazenamento ou processamento e confere na simulação.',
+        'EI03CO09 EF02CO04 EF03CO06 EF05CO05',
+        'Básico',
+        'Explicar a função de cada componente em uma videoconferência.',
+      ],
+      [
+        'EF15CO07',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '36',
+        'Conhecer o conceito de Sistema Operacional e sua importância na integração entre software e hardware.',
+        'Mundo digital',
+        'Mundo digital',
+        'Construtor',
+        'Intermediário',
+        'Quem organiza a cabine?',
+        'Associe pedidos de programas aos recursos geridos pelo sistema operacional.',
+        'Diferencia o pedido de um aplicativo da gestão do equipamento.',
+        'EF02CO04 EF05CO07',
+        'Intermediário',
+        'Revisar como o sistema coordena som e câmera.',
+      ],
+      [
+        'EF15CO08',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '36',
+        'Reconhecer e utilizar tecnologias computacionais para pesquisar e acessar informações, expressar-se crítica e criativamente e resolver problemas.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Avançado',
+        'Guia do visitante',
+        'Pesquise informações, confira fontes e crie um guia digital que resolva uma dúvida real.',
+        'Mostra como a consulta alterou a solução e a comunica com autoria.',
+        'EF01CO06 EF03CO07 EF03CO08 EF04CO06 EF05CO08',
+        'Intermediário',
+        'Publicar para um grupo autorizado um guia de atendimento.',
+      ],
+      [
+        'EF15CO09',
+        'Ensino Fundamental • Síntese por etapa, 1º ao 5º ano',
+        '36',
+        'Entender que as tecnologias devem ser utilizadas de maneira segura, ética e responsável, respeitando direitos autorais, de imagem e as leis vigentes.',
+        'Cultura digital',
+        'Cultura digital',
+        'Construtor',
+        'Avançado',
+        'Revisão antes da mostra',
+        'Audite créditos, imagem, autorização e público do guia.',
+        'Corrige uma violação simulada e justifica o que pode circular.',
+        'EI03CO10 EF02CO06 EF03CO09 EF04CO07 EF05CO09',
+        'Básico',
+        'Aplicar uma lista de revisão ética antes de distribuir um documento.',
+      ],
+      [
+        'EF06CO01',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dados’',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Básico',
+        'Um placar confiável',
+        'Classifique os valores da partida por tipo e associe cada coleção à operação permitida.',
+        'Distingue rótulo, número e valor lógico ao receber novos dados.',
+        '',
+        'Básico',
+        'Separar texto, horários, números e confirmações de uma agenda.',
+      ],
+      [
+        'EF06CO02',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Básico',
+        'Um placar confiável',
+        'Programe em blocos o início, a leitura repetida das jogadas e a decisão de bônus.',
+        'Executa casos com e sem bônus e reinicia corretamente.',
+        '',
+        'Básico',
+        'Programar a leitura de uma fila de horários com seleção.',
+      ],
+      [
+        'EF06CO03',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Descrever com precisão a solução de um problema, construindo o programa que implementa a solução descrita.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Intermediário',
+        'Uma moeda só',
+        'Descreva a regra de pontuação e construa o programa correspondente.',
+        'O resultado coincide com a descrição em dois percursos distintos.',
+        '',
+        'Intermediário',
+        'Descrever e implementar a soma de pedidos sem repetição.',
+      ],
+      [
+        'EF06CO04',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Construir soluções de problemas usando a técnica de decomposição e automatizar tais soluções usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Avançado',
+        'A chuva muda de fase',
+        'Programe criação, movimento e descarte de gotas em partes integradas.',
+        'Testa cada parte e a execução conjunta em duas fases.',
+        '',
+        'Intermediário',
+        'Dividir a conferência de um lote em rotinas executáveis.',
+      ],
+      [
+        'EF06CO05',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Identificar os recursos ou insumos necessários (entradas) para a resolução de problemas, bem como os resultados esperados (saídas), determinando os respectivos tipos de dados, e estabelecendo a definição de problema como uma relação entre entrada e saída.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Básico',
+        'Um placar confiável',
+        'Defina entradas, saídas e tipos esperados em uma rodada.',
+        'Relaciona exemplos de entrada a resultados e identifica um tipo incompatível.',
+        '',
+        'Básico',
+        'Especificar dados de um agendamento e a resposta esperada.',
+      ],
+      [
+        'EF06CO06',
+        'Ensino Fundamental • 6º ano',
+        '38',
+        'Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Avançado',
+        'A chuva muda de fase',
+        'Compare duas fases e programe uma solução parametrizada.',
+        'Usa o mesmo programa para um terceiro intervalo sem duplicar a rotina.',
+        '',
+        'Intermediário',
+        'Parametrizar prazos de atendimentos diferentes.',
+      ],
+      [
+        'EF06CO07',
+        'Ensino Fundamental • 6º ano',
+        '40',
+        'Entender o processo de transmissão de dados, como a informação é quebrada em pedaços, transmitida em pacotes através de múltiplos equipamentos, e reconstruída no destino.',
+        'Mundo digital',
+        'Mundo digital',
+        'Inventor',
+        'Básico',
+        'A foto em pacotes',
+        'Divida uma imagem, envie por equipamentos simulados e reordene na chegada.',
+        'Reconstrói os dados fora de ordem e indica o pacote ausente.',
+        '',
+        'Básico',
+        'Diagnosticar por que uma transferência simulada ficou incompleta.',
+      ],
+      [
+        'EF06CO08',
+        'Ensino Fundamental • 6º ano',
+        '40',
+        'Compreender e utilizar diferentes formas de armazenar, manipular, compactar e recuperar arquivos, documentos e metadados.',
+        'Mundo digital',
+        'Mundo digital',
+        'Inventor',
+        'Intermediário',
+        'Pasta de produção',
+        'Organize arquivos e metadados, compacte, recupere e confira a versão.',
+        'Restaura o documento pretendido e localiza o autor ou a data.',
+        '',
+        'Básico',
+        'Arquivar e restaurar um lote de comprovantes fictícios.',
+      ],
+      [
+        'EF06CO09',
+        'Ensino Fundamental • 6º ano',
+        '40',
+        'Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Básico',
+        'Revisão entre colegas',
+        'Reescreva uma mensagem ambígua e responda ao comentário de um colega.',
+        'Descreve o problema com respeito e combina uma ação concreta.',
+        '',
+        'Básico',
+        'Redigir uma solicitação de correção respeitosa.',
+      ],
+      [
+        'EF06CO10',
+        'Ensino Fundamental • 6º ano',
+        '40',
+        'Analisar o consumo de tecnologia na sociedade, compreendendo criticamente o caminho da produção dos recursos bem como aspectos ligados à obsolescência e a sustentabilidade.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Avançado',
+        'O caminho do aparelho',
+        'Monte uma linha de produção, uso, reparo e substituição de um dispositivo.',
+        'Compara vida útil e consequências ambientais de duas decisões.',
+        '',
+        'Intermediário',
+        'Avaliar manutenção e troca de equipamentos.',
+      ],
+      [
+        'EF07CO01',
+        'Ensino Fundamental • 7º ano',
+        '42',
+        'Criar soluções de problemas para os quais seja adequado o uso de registros e matrizes unidimensionais para descrever suas informações e automatizá-las usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Intermediário',
+        'Fichas de missão',
+        'Crie registros de itens e programe a consulta a um vetor de fichas.',
+        'Atualiza o registro correto e trata a busca sem resultado.',
+        '',
+        'Intermediário',
+        'Programar uma busca em pedidos com campos e identificadores.',
+      ],
+      [
+        'EF07CO02',
+        'Ensino Fundamental • 7º ano',
+        '42',
+        'Analisar programas para detectar e remover erros, ampliando a confiança na sua correção.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Intermediário',
+        'Uma moeda só',
+        'Reproduza o erro, formule uma hipótese e corrija a regra de coleta.',
+        'O teste que falhava passa e uma segunda moeda ainda pontua.',
+        '',
+        'Intermediário',
+        'Corrigir a duplicação de pedidos e repetir o teste anterior.',
+      ],
+      [
+        'EF07CO03',
+        'Ensino Fundamental • 7º ano',
+        '42',
+        'Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Avançado',
+        'O sensor da horta',
+        'Escolha uma estrutura e programe uma solução de irrigação. Compare seu projeto com o de uma dupla e integrem as ideias.',
+        'Justifica a estrutura com dados de ciências e demonstra a contribuição feita em grupo.',
+        '',
+        'Avançado',
+        'Criar e revisar em equipe um controle de consumo de água.',
+      ],
+      [
+        'EF07CO04',
+        'Ensino Fundamental • 7º ano',
+        '42',
+        'Explorar propriedades básicas de grafos.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Intermediário',
+        'Conexões da turma',
+        'Construa uma rede fictícia e explore graus, caminhos e componentes.',
+        'Prevê a alteração ao retirar uma ligação e confere no grafo.',
+        '',
+        'Intermediário',
+        'Avaliar dependências entre etapas de serviço.',
+      ],
+      [
+        'EF07CO05',
+        'Ensino Fundamental • 7º ano',
+        '44',
+        'Criar algoritmos fazendo uso da decomposição e do reúso no processo de solução de forma colaborativa e cooperativa e automatizá-los usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Inventor',
+        'Avançado',
+        'A chuva muda de fase',
+        'Em dupla, construam rotinas reutilizáveis e programem a integração em blocos.',
+        'Cada pessoa demonstra sua parte e como a outra a reutilizou.',
+        '',
+        'Avançado',
+        'Integrar rotinas produzidas por dois colaboradores.',
+      ],
+      [
+        'EF07CO06',
+        'Ensino Fundamental • 7º ano',
+        '44',
+        'Compreender o papel de protocolos para a transmissão de dados.',
+        'Mundo digital',
+        'Mundo digital',
+        'Inventor',
+        'Avançado',
+        'A mensagem chegou?',
+        'Combine identificação, ordem e confirmação de entrega em uma rede simulada.',
+        'Explica como uma regra comum permite identificar uma parte ausente.',
+        '',
+        'Básico',
+        'Testar confirmação de entrega em uma transmissão fictícia.',
+      ],
+      [
+        'EF07CO07',
+        'Ensino Fundamental • 7º ano',
+        '44',
+        'Identificar problemas de segurança cibernética e experimentar formas de proteção.',
+        'Mundo digital',
+        'Mundo digital',
+        'Inventor',
+        'Intermediário',
+        'Conta protegida',
+        'Reconheça no simulador um aviso suspeito e experimente controles de proteção.',
+        'Escolhe um canal oficial de ajuda e ativa a proteção demonstrada com dados fictícios.',
+        '',
+        'Básico',
+        'Revisar as opções de segurança de uma conta de demonstração.',
+      ],
+      [
+        'EF07CO08',
+        'Ensino Fundamental • 7º ano',
+        '46',
+        'Demonstrar empatia sobre opiniões divergentes na web.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Básico',
+        'Duas opiniões',
+        'Leia a posição de outra pessoa sobre uma criação e responda na sala mediada.',
+        'Reconstitui o argumento alheio com fidelidade e discorda sem ataque.',
+        '',
+        'Básico',
+        'Responder a uma crítica em um grupo de trabalho.',
+      ],
+      [
+        'EF07CO09',
+        'Ensino Fundamental • 7º ano',
+        '46',
+        'Reconhecer e debater sobre cyberbullying.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Intermediário',
+        'A conversa saiu do rumo',
+        'Discuta com mediação uma cena inventada de humilhação recorrente.',
+        'Reconhece o padrão, propõe apoio, evita ampliar a exposição e conhece o canal de ajuda.',
+        '',
+        'Básico',
+        'Combinar uma resposta protetora a assédio em um grupo.',
+      ],
+      [
+        'EF07CO10',
+        'Ensino Fundamental • 7º ano',
+        '46',
+        'Identificar os impactos ambientais do descarte de peças de computadores e eletrônicos, bem como sua relação com a sustentabilidade.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Avançado',
+        'Destino das peças',
+        'Investigue opções locais para um conjunto de eletrônicos sem uso.',
+        'Compara impactos e aponta um destino apropriado com fonte verificável.',
+        '',
+        'Intermediário',
+        'Planejar descarte responsável de equipamento de escritório.',
+      ],
+      [
+        'EF07CO11',
+        'Ensino Fundamental • 7º ano',
+        '46',
+        'Criar, documentar e publicar, de forma individual ou colaborativa, produtos (vídeos, podcasts, web sites) usando recursos de tecnologia.',
+        'Cultura digital',
+        'Cultura digital',
+        'Inventor',
+        'Avançado',
+        'Boletim da horta',
+        'Crie, documente e publique um boletim multimídia no mural fechado e autorizado.',
+        'Entrega versão acessível, registro de fontes e comprovante de circulação no grupo.',
+        '',
+        'Intermediário',
+        'Documentar e publicar um tutorial de trabalho em ambiente restrito.',
+      ],
+      [
+        'EF08CO01',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Construir soluções de problemas usando a técnica de recursão e automatizar tais soluções usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'Pasta dentro de pasta',
+        'Programe uma função recursiva que percorra uma árvore de pastas simulada.',
+        'Mostra o caso de parada e testa pasta vazia e subpastas em mais de um nível.',
+        '',
+        'Avançado',
+        'Automatizar a contagem de documentos por subpasta.',
+      ],
+      [
+        'EF08CO02',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Criar soluções de problemas para os quais seja adequado o uso de listas para descrever suas informações e automatizá-las usando uma linguagem de programação, empregando ou não a recursão como uma técnica de resolver o problema.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Básico',
+        'A fila do festival',
+        'Programe uma lista de reservas com inserção e retirada por código.',
+        'Preserva os demais elementos e trata a lista vazia.',
+        '',
+        'Intermediário',
+        'Gerenciar pedidos sem sobrescrever registros de nomes iguais.',
+      ],
+      [
+        'EF08CO03',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Utilizar algoritmos clássicos de manipulação sobre listas.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Intermediário',
+        'A fila do festival',
+        'Implemente busca sequencial e ordenação por inserção na lista.',
+        'Localiza ou informa ausência e ordena sem perder reservas.',
+        '',
+        'Intermediário',
+        'Ordenar e consultar uma lista de pedidos.',
+      ],
+      [
+        'EF08CO04',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'Painel da qualidade do ar',
+        'Escolha estruturas para dados ambientais, crie um módulo e integre-o ao painel da dupla.',
+        'Justifica a escolha, testa lacunas e explica o dado científico sem exagerar a conclusão.',
+        '',
+        'Avançado',
+        'Construir um painel compartilhado de consumo de energia.',
+      ],
+      [
+        'EF08CO05',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Compreender os conceitos de paralelismo, concorrência e armazenamento/ processamento distribuídos.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Avançado',
+        'A rede da mostra',
+        'Compare tarefas paralelas, acesso concorrente e duas cópias distribuídas de uma reserva.',
+        'Distingue execução simultânea, disputa pela passagem e cópias desatualizadas.',
+        '',
+        'Intermediário',
+        'Examinar duas edições simultâneas da agenda em dispositivos distintos.',
+      ],
+      [
+        'EF08CO06',
+        'Ensino Fundamental • 8º ano',
+        '48',
+        'Entender como é a estrutura e funcionamento da internet.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Intermediário',
+        'Da sala ao servidor',
+        'Trace um pedido entre redes locais, provedor e servidor em um diagrama interativo.',
+        'Distingue rede local e internet e explica o papel de uma rota alternativa.',
+        '',
+        'Básico',
+        'Localizar dependências de rede ao acessar um serviço.',
+      ],
+      [
+        'EF08CO07',
+        'Ensino Fundamental • 8º ano',
+        '50',
+        'Compartilhar informações por meio de redes sociais, compreendendo a sua dinâmica de funcionamento, de forma responsável e avaliando sua confiabilidade, considerando o respeito e a ética.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Intermediário',
+        'Uma notícia corre',
+        'Compare alcance e contexto em dois públicos e compartilhe uma versão conferida em rede pedagógica fechada.',
+        'Justifica a fonte, a autorização e a escolha do público antes de compartilhar.',
+        '',
+        'Intermediário',
+        'Escolher um canal adequado para uma informação de trabalho.',
+      ],
+      [
+        'EF08CO08',
+        'Ensino Fundamental • 8º ano',
+        '50',
+        'Distinguir os tipos de dados pessoais que são solicitados em espaços digitais e os riscos associados.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Básico',
+        'Para que esse dado?',
+        'Classifique campos de um cadastro fictício por necessidade e risco.',
+        'Explica por que um campo pessoal ou sensível merece tratamento diferente.',
+        '',
+        'Básico',
+        'Revisar a coleta de dados de clientes simulados.',
+      ],
+      [
+        'EF08CO09',
+        'Ensino Fundamental • 8º ano',
+        '50',
+        'Analisar criticamente as políticas de termos de uso das redes sociais e demais plataformas.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Intermediário',
+        'Antes de aceitar',
+        'Compare trechos de políticas de uso e destaque o efeito de cada permissão.',
+        'Relaciona uma cláusula à consequência para o usuário e propõe uma alternativa.',
+        '',
+        'Intermediário',
+        'Analisar termos de duas ferramentas de colaboração.',
+      ],
+      [
+        'EF08CO10',
+        'Ensino Fundamental • 8º ano',
+        '50',
+        'Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Intermediário',
+        'Uma sala mais segura',
+        'Discuta perfis de acesso e negocie uma regra de privacidade para uma equipe.',
+        'Defende a regra e revê uma permissão diante de uma objeção válida.',
+        '',
+        'Básico',
+        'Definir papéis de leitura e edição de pastas.',
+      ],
+      [
+        'EF08CO11',
+        'Ensino Fundamental • 8º ano',
+        '50',
+        'Avaliar a precisão, relevância, adequação, abrangência e vieses que ocorrem em fontes de informação eletrônica.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Avançado',
+        'O gráfico convence?',
+        'Audite precisão, recorte, público, relevância e viés em duas fontes.',
+        'Aponta uma omissão concreta e mostra como ela muda a interpretação.',
+        '',
+        'Intermediário',
+        'Avaliar a qualidade de um relatório recebido.',
+      ],
+      [
+        'EF09CO01',
+        'Ensino Fundamental • 9º ano',
+        '52',
+        'Criar soluções de problemas para os quais seja adequado o uso de árvores e grafos para descrever suas informações e automatizá-las usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'A rede da mostra',
+        'Programe uma busca em grafo e represente rotas em árvore de exploração.',
+        'Testa conexão removida, alternativa e destino inacessível.',
+        '',
+        'Avançado',
+        'Automatizar consultas a uma rede de entregas.',
+      ],
+      [
+        'EF09CO02',
+        'Ensino Fundamental • 9º ano',
+        '52',
+        'Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'Mapa de acessibilidade',
+        'Modele rotas de mobilidade, programe um trecho e integre versões em equipe.',
+        'Demonstra uma decisão própria e uma revisão coletiva apoiada por dados de geografia.',
+        '',
+        'Avançado',
+        'Projetar em equipe rotas acessíveis para uma unidade de serviço.',
+      ],
+      [
+        'EF09CO03',
+        'Ensino Fundamental • 9º ano',
+        '52',
+        'Usar autômatos para descrever comportamentos de forma abstrata automatizando-os através de uma linguagem de programação baseada em eventos.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Intermediário',
+        'A porta do estúdio',
+        'Implemente em blocos de eventos um autômato de três estados.',
+        'A tabela de transições corresponde à execução até com eventos repetidos.',
+        '',
+        'Intermediário',
+        'Controlar as transições entre pedido, aprovação e fechamento.',
+      ],
+      [
+        'EF09CO04',
+        'Ensino Fundamental • 9º ano',
+        '52',
+        'Compreender o funcionamento de malwares e outros ataques cibernéticos.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Básico',
+        'Um alerta inesperado',
+        'Ordene relatos fictícios de software malicioso e engano por mensagem. Relacione causa, efeito e proteção.',
+        'Distingue os mecanismos em nível conceitual e mostra quando interromper e pedir ajuda.',
+        '',
+        'Básico',
+        'Interpretar um alerta e acionar suporte sem executar arquivos.',
+      ],
+      [
+        'EF09CO05',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Analisar técnicas de criptografia para armazenamento e transmissão de dados.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Intermediário',
+        'Dados guardados e enviados',
+        'Compare diagramas de proteção de uma cópia salva e de uma transmissão com criptografia.',
+        'Explica onde cada técnica protege o conteúdo e por que ainda são necessárias permissões.',
+        '',
+        'Intermediário',
+        'Distinguir proteção da cópia e do envio de documentos.',
+      ],
+      [
+        'EF09CO06',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Analisar problemas sociais de sua cidade e estado a partir de ambientes digitais, propondo soluções.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Avançado',
+        'O problema do bairro',
+        'Consulte dados públicos agregados do município e do estado e desenhe uma intervenção.',
+        'Vincula o diagnóstico a uma fonte e indica quem seria afetado pela proposta.',
+        '',
+        'Intermediário',
+        'Planejar uma melhoria de serviço com dados públicos.',
+      ],
+      [
+        'EF09CO07',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Avaliar aplicações e implicações políticas, socioambientais e culturais das tecnologias digitais para propor alternativas aos desafios do mundo contemporâneo, incluindo aqueles relativos ao mundo do trabalho.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Avançado',
+        'Tecnologia e trabalho',
+        'Compare a implantação de uma tecnologia em dois cenários e debata efeitos coletivos.',
+        'Pondera efeitos políticos, ambientais, culturais e de trabalho e propõe alternativa.',
+        '',
+        'Avançado',
+        'Propor condições de adoção de uma automação.',
+      ],
+      [
+        'EF09CO08',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Discutir como a distribuição desigual de recursos de computação em uma economia global levanta questões de equidade, acesso e poder.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Avançado',
+        'Quem consegue acessar?',
+        'Compare custo, acesso e controle dos recursos em regiões distintas.',
+        'Relaciona infraestrutura e poder de decisão e propõe opção inclusiva.',
+        '',
+        'Intermediário',
+        'Prever alternativas para usuários com baixa conectividade.',
+      ],
+      [
+        'EF09CO09',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Criar ou utilizar conteúdo em meio digital, compreendendo questões éticas relacionadas a direitos autorais e de uso de imagem.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Intermediário',
+        'A imagem da campanha',
+        'Crie uma peça com autorização, atribuição e revisão de imagens.',
+        'Documenta os direitos de uso e substitui um material sem autorização.',
+        '',
+        'Básico',
+        'Preparar uma comunicação respeitando autoria e imagem.',
+      ],
+      [
+        'EF09CO10',
+        'Ensino Fundamental • 9º ano',
+        '54',
+        'Avaliar a veracidade, credibilidade e relevância da informação em seus diferentes formatos, sendo capaz de identificar o propósito pelo qual foi disseminada.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Intermediário',
+        'Uma manchete em três meios',
+        'Investigue um vídeo, um texto e um gráfico sobre o mesmo fato.',
+        'Separa evidência de intenção, confere origem e avalia relevância.',
+        '',
+        'Intermediário',
+        'Verificar um comunicado antes de retransmiti-lo.',
+      ],
+      [
+        'EF69CO01',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dado’.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Básico',
+        'Cadastro do evento',
+        'Agrupe campos por tipos antes de importar as inscrições.',
+        'Rejeita uma operação imprópria para o tipo e explica a escolha.',
+        'EF06CO01 EF07CO01',
+        'Básico',
+        'Tipar os campos de entrada da agenda.',
+      ],
+      [
+        'EF69CO02',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Intermediário',
+        'Recepção programada',
+        'Programe a leitura de uma fila com sequência, repetição e escolha.',
+        'Trata as duas decisões e encerra na fila vazia.',
+        'EF06CO02 EF07CO05 EF08CO02',
+        'Intermediário',
+        'Automatizar a triagem de solicitações.',
+      ],
+      [
+        'EF69CO03',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Descrever com precisão a solução de um problema, construindo o programa que implementa a solução descrita.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Intermediário',
+        'Contrato de entrada',
+        'Descreva a regra e entregue um programa para outra dupla testar.',
+        'A execução responde aos casos descritos, inclusive uma exceção.',
+        'EF06CO03 EF07CO02 EF09CO03',
+        'Intermediário',
+        'Conferir a especificação de um cadastro contra a rotina implementada.',
+      ],
+      [
+        'EF69CO04',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Construir soluções de problemas usando a técnica de decomposição e automatizar tais soluções usando uma linguagem de programação.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'Módulos da mostra',
+        'Divida inscrição, validação e aviso em partes e automatize o fluxo integrado.',
+        'Demonstra as partes isoladas e o resultado conjunto para novos dados.',
+        'EF06CO04 EF07CO05 EF08CO04',
+        'Avançado',
+        'Organizar uma automação em componentes testáveis.',
+      ],
+      [
+        'EF69CO05',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Identificar os recursos ou insumos necessários (entradas) para a resolução de problemas, bem como os resultados esperados (saídas), determinando os respectivos tipos de dados, e estabelecendo a definição de problema como uma relação entre entrada e saída.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Básico',
+        'Entrada e retorno',
+        'Especifique entradas e saídas tipadas para confirmar uma vaga.',
+        'Explica como um caso válido e um inválido levam a respostas diferentes.',
+        'EF06CO05 EF07CO01',
+        'Básico',
+        'Definir o contrato de uma rotina de agendamento.',
+      ],
+      [
+        'EF69CO06',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '56',
+        'Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica.',
+        'Pensamento computacional',
+        'Pensamento computacional',
+        'Arquiteto',
+        'Avançado',
+        'Vagas variáveis',
+        'Generalize o controle para salas com capacidades diferentes usando parâmetros.',
+        'Muda capacidade e lista sem reescrever o algoritmo.',
+        'EF06CO06 EF07CO05 EF08CO03',
+        'Avançado',
+        'Reutilizar uma rotina para equipes de tamanhos diferentes.',
+      ],
+      [
+        'EF69CO07',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Entender o processo de transmissão de dados, como a informação é quebrada em pedaços, transmitida em pacotes através de múltiplos equipamentos, e reconstruída no destino.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Intermediário',
+        'Cartaz em viagem',
+        'Simule fragmentação, passagem por equipamentos e recomposição de uma imagem.',
+        'Detecta um pacote faltante e recompõe a ordem em novo trajeto.',
+        'EF06CO07 EF07CO06',
+        'Básico',
+        'Explicar a recomposição de um documento transferido.',
+      ],
+      [
+        'EF69CO08',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Compreender e utilizar diferentes formas de armazenar, manipular, compactar e recuperar arquivos, documentos e metadados.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Intermediário',
+        'Arquivo do evento',
+        'Nomeie, comprima, transfira e restaure materiais e metadados.',
+        'Recupera a versão pedida e preserva a informação de autoria.',
+        'EF06CO08',
+        'Intermediário',
+        'Restaurar um pacote de documentos com histórico.',
+      ],
+      [
+        'EF69CO09',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Compreender os conceitos de paralelismo, concorrência e armazenamento/ processamento distribuídos.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Avançado',
+        'Duas bilheterias',
+        'Modele atendimento paralelo, recurso disputado e registros distribuídos.',
+        'Demonstra a diferença entre trabalhar ao mesmo tempo e disputar a última vaga.',
+        'EF08CO05',
+        'Avançado',
+        'Revisar como duas unidades compartilham disponibilidade.',
+      ],
+      [
+        'EF69CO10',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Entender como é a estrutura e funcionamento da internet.',
+        'Mundo digital',
+        'Mundo digital',
+        'Arquiteto',
+        'Intermediário',
+        'Caminho do ingresso',
+        'Modele o trajeto entre duas redes e um serviço web.',
+        'Explica a dependência de cada etapa e o que continua local sem conexão.',
+        'EF07CO06 EF08CO06',
+        'Intermediário',
+        'Mapear dependências de um serviço de reservas.',
+      ],
+      [
+        'EF69CO11',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Básico',
+        'Debate do evento',
+        'Participe de uma conversa digital mediada com desacordo de prioridades.',
+        'Reformula uma crítica específica sem expor ou atacar ninguém.',
+        'EF06CO09 EF07CO08 EF07CO09 EF08CO10',
+        'Básico',
+        'Negociar uma mudança de processo com respeito.',
+      ],
+      [
+        'EF69CO12',
+        'Ensino Fundamental • Síntese por etapa, 6º ao 9º ano',
+        '58',
+        'Analisar o consumo de tecnologia na sociedade, compreendendo criticamente o caminho da produção dos recursos bem como aspectos ligados à obsolescência e a sustentabilidade.',
+        'Cultura digital',
+        'Cultura digital',
+        'Arquiteto',
+        'Avançado',
+        'Destino da estrutura',
+        'Examine produção, desgaste, reuso e descarte dos dispositivos da mostra.',
+        'Compara impacto e vida útil e defende uma decisão de compra ou reparo.',
+        'EF06CO10 EF07CO10 EF09CO07',
+        'Intermediário',
+        'Planejar o ciclo de vida de equipamento compartilhado.',
+      ],
+      [
+        'EM13CO01',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Básico',
+        'Uma peça reaproveitável',
+        'Integre um módulo conhecido de contagem a um painel com requisitos diferentes.',
+        'Mostra o que conservou, o que adaptou e os testes de compatibilidade.',
+        '',
+        'Intermediário',
+        'Adaptar um módulo de validação para outro cadastro.',
+      ],
+      [
+        'EM13CO02',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Do pedido ao serviço',
+        'Refine um objetivo em modelo, etapas e implementação progressiva.',
+        'Relaciona cada detalhe a uma necessidade e testa a mudança entre versões.',
+        '',
+        'Intermediário',
+        'Refinar uma rotina de conferência até obter uma prévia confiável.',
+      ],
+      [
+        'EM13CO03',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Identificar o comportamento dos algoritmos no que diz respeito ao consumo de recursos como tempo de execução, espaço de memória e energia, entre outros.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Buscar sem desperdiçar',
+        'Compare estratégias de busca com custos de preparação, consultas, memória e estimativa de energia explicitada.',
+        'Apresenta medições comparáveis e uma condição em que a escolha muda.',
+        '',
+        'Avançado',
+        'Avaliar custo de consulta e atualização de registros em lotes.',
+      ],
+      [
+        'EM13CO04',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Reconhecer o conceito de metaprogramação como uma forma de generalização na construção de programas, permitindo que algoritmos sejam entrada ou saída para outros algoritmos.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Avançado',
+        'Um gerador de formulários',
+        'Monte um gerador que transforme descrições de campos em blocos de validação.',
+        'Mostra a diferença entre mudar um dado e gerar outro programa a partir da descrição.',
+        '',
+        'Avançado',
+        'Gerar rotinas de checagem para formulários com estruturas distintas.',
+      ],
+      [
+        'EM13CO05',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Identificar os limites da Computação para diferenciar o que pode ou não ser automatizado, buscando uma compreensão mais ampla dos limites dos processos mentais envolvidos na resolução de problemas.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Avançado',
+        'Quando o modelo deve parar',
+        'Separe o que uma rotina consegue decidir do que exige contexto ou julgamento.',
+        'Fornece um contraexemplo e delimita quais decisões permanecem humanas.',
+        '',
+        'Avançado',
+        'Estabelecer limites de uma classificação automática de documentos.',
+      ],
+      [
+        'EM13CO06',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '62',
+        'Avaliar software levando em consideração diferentes características e métricas associadas.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Buscar sem desperdiçar',
+        'Avalie duas implementações por correção, custo e facilidade de manutenção.',
+        'Recomenda uma opção com métricas e justifica um critério preterido.',
+        '',
+        'Avançado',
+        'Escolher entre duas ferramentas de organização de dados.',
+      ],
+      [
+        'EM13CO07',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '64',
+        'Compreender as diferentes tecnologias, bem como equipamentos, protocolos e serviços envolvidos no funcionamento de redes de computadores, identificando suas possibilidades de escala e confiabilidade.',
+        'Ensino Médio • articulação por competências',
+        'Mundo digital',
+        'Visionário',
+        'Intermediário',
+        'Serviço em dia de pico',
+        'Simule equipamentos, protocolos e serviços de rede, variando demanda e disponibilidade.',
+        'Localiza uma dependência, mede o efeito na confiabilidade e explica um limite de escala.',
+        '',
+        'Avançado',
+        'Planejar continuidade de um serviço durante instabilidade.',
+      ],
+      [
+        'EM13CO08',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '64',
+        'Entender como mudanças na tecnologia afetam a segurança, incluindo novas maneiras de preservar sua privacidade e dados pessoais on-line, reportando suspeitas e buscando ajuda em situações de risco.',
+        'Ensino Médio • articulação por competências',
+        'Mundo digital',
+        'Visionário',
+        'Básico',
+        'Um recurso novo no aplicativo',
+        'Compare versões de uma função de compartilhamento e revise proteções no simulador.',
+        'Prevê o risco novo, ajusta privacidade e demonstra onde reportar uma suspeita.',
+        '',
+        'Básico',
+        'Revisar permissões após uma atualização.',
+      ],
+      [
+        'EM13CO09',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '64',
+        'Identificar tecnologias digitais, sua presença e formas de uso, nas diferentes atividades no mundo do trabalho.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Básico',
+        'Profissões em transformação',
+        'Investigue duas rotinas de trabalho e identifique tecnologias e tarefas associadas.',
+        'Distingue uma mudança de ferramenta de uma mudança na responsabilidade da pessoa.',
+        '',
+        'Básico',
+        'Mapear a parte digital de uma ocupação escolhida.',
+      ],
+      [
+        'EM13CO10',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '64',
+        'Conhecer os fundamentos da Inteligência Artificial, comparando-a com a inteligência humana, analisando suas potencialidades, riscos e limites.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Como a sugestão foi feita?',
+        'Compare classificação por exemplos com decisão humana em dados fictícios. Varie o conjunto de exemplos.',
+        'Relaciona dados, padrões e previsão e explica um erro, um uso possível e um limite da IA.',
+        '',
+        'Intermediário',
+        'Auditar sugestões automatizadas sem enviar dados reais.',
+      ],
+      [
+        'EM13CO11',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '64',
+        'Criar e explorar modelos computacionais simples para simular e fazer previsões, identificando sua importância no desenvolvimento científico.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Básico',
+        'A previsão da fila',
+        'Construa uma simulação por turnos e confronte a previsão com outro conjunto de observações.',
+        'Revisa uma hipótese após o teste e explica o papel do modelo numa investigação.',
+        '',
+        'Intermediário',
+        'Prever demanda de atendimento com hipóteses explícitas.',
+      ],
+      [
+        'EM13CO12',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Produzir, analisar, gerir e compartilhar informações a partir de dados, utilizando princípios de ciência de dados.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Dados da mobilidade',
+        'Colete em fonte aberta, limpe, analise e compartilhe um conjunto agregado.',
+        'Entrega uma visualização reproduzível com origem, transformação e limites.',
+        '',
+        'Intermediário',
+        'Publicar um resumo agregado de demanda em espaço autorizado.',
+      ],
+      [
+        'EM13CO13',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Analisar e utilizar as diferentes formas de representação e consulta a dados em formato digital para pesquisas científicas.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Básico',
+        'A previsão da fila',
+        'Compare tabela, gráfico e consulta de dados ao investigar uma pergunta sobre tempo de espera.',
+        'Justifica qual representação responde à pergunta e reproduz a consulta.',
+        '',
+        'Intermediário',
+        'Consultar registros e conferir uma estimativa de duração.',
+      ],
+      [
+        'EM13CO14',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Avaliar a confiabilidade das informações encontradas em meio digital, investigando seus modos de construção e considerando a autoria, a estrutura e o propósito da mensagem.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Básico',
+        'Segunda fonte',
+        'Reconstrua o percurso de uma afirmação até a fonte de origem.',
+        'Avalia autoria, construção, propósito e consistência antes de usar a informação.',
+        '',
+        'Básico',
+        'Verificar evidências por trás de uma recomendação de compra.',
+      ],
+      [
+        'EM13CO15',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Analisar a interação entre usuários e artefatos computacionais, abordando aspectos da experiência do usuário e promovendo reflexão sobre a qualidade do uso dos artefatos nas esferas do trabalho, do lazer e do estudo.',
+        'Ensino Médio • articulação por competências',
+        'Pensamento computacional',
+        'Visionário',
+        'Intermediário',
+        'Um botão que exclui',
+        'Observe a execução de uma tarefa com teclado e toque em contextos de estudo, lazer e trabalho.',
+        'Documenta uma barreira e compara a qualidade de uso antes e depois de uma revisão.',
+        '',
+        'Básico',
+        'Redesenhar uma etapa de atendimento com alternativa acessível.',
+      ],
+      [
+        'EM13CO16',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Desenvolver projetos com robótica, utilizando artefatos físicos ou simuladores.',
+        'Ensino Médio • articulação por competências',
+        'Mundo digital',
+        'Visionário',
+        'Avançado',
+        'Robô de irrigação',
+        'Projete e programe no simulador um sensor e um atuador com desligamento seguro.',
+        'Demonstra o ciclo de controle em limiares distintos e com leitura ausente.',
+        '',
+        'Avançado',
+        'Simular um controlador de recursos com revisão humana.',
+      ],
+      [
+        'EM13CO17',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Construir redes virtuais de interação e colaboração, favorecendo o desenvolvimento de projetos de forma segura, legal e ética.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Intermediário',
+        'Rede do projeto',
+        'Crie um espaço virtual fechado com funções, autorizações e acordos de colaboração.',
+        'Demonstra a entrada de um colaborador, uma revisão e uma restrição de acesso.',
+        '',
+        'Intermediário',
+        'Organizar uma equipe autorizada com papéis definidos.',
+      ],
+      [
+        'EM13CO18',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '66',
+        'Planejar e gerenciar projetos integrados às áreas de conhecimento de forma colaborativa, solucionando problemas, usando diversos artefatos computacionais.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Avançado',
+        'A mostra sustentável',
+        'Planeje com colegas uma investigação interdisciplinar usando quadro de tarefas, dados e protótipo.',
+        'Conserva versões, autoria e um ajuste coletivo de prazo ou escopo apoiado por evidências.',
+        '',
+        'Avançado',
+        'Gerir uma melhoria de processo com responsáveis e pontos de controle.',
+      ],
+      [
+        'EM13CO19',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '68',
+        'Expor, argumentar e negociar propostas, produtos e serviços, utilizando diferentes mídias e ferramentas digitais.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Avançado',
+        'Defesa de proposta',
+        'Apresente um protótipo e uma síntese visual a outra equipe e negocie uma mudança.',
+        'Registra uma objeção, a resposta apoiada em dados e o acordo feito.',
+        '',
+        'Intermediário',
+        'Negociar uma entrega por apresentação e demonstração.',
+      ],
+      [
+        'EM13CO20',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '68',
+        'Criar conteúdos, disponibilizando-os em ambientes virtuais para publicação e compartilhamento, avaliando a confiabilidade e as consequências da disseminação dessas informações.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Intermediário',
+        'O alcance da divulgação',
+        'Prepare um aviso, verifique a fonte e disponibilize no canal restrito adequado.',
+        'Avalia consequências da circulação e mostra como retificar o conteúdo.',
+        '',
+        'Intermediário',
+        'Planejar a comunicação responsável de uma mudança.',
+      ],
+      [
+        'EM13CO21',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '68',
+        'Comunicar ideias complexas de forma clara por meio de objetos digitais como mapas conceituais, infográficos, hipertextos e outros.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Básico',
+        'O sistema em uma página',
+        'Transforme um processo complexo em infográfico ou mapa navegável.',
+        'Outro leitor reconstitui a solução e identifica um limite com o material.',
+        '',
+        'Básico',
+        'Explicar uma rotina em um guia visual de uma página.',
+      ],
+      [
+        'EM13CO22',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '68',
+        'Produzir e publicar conteúdo como textos, imagens, áudios, vídeos e suas associações, bem como ferramentas para sua integração, organização e apresentação, utilizando diferentes mídias digitais.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Avançado',
+        'Exposição digital',
+        'Produza, integre e publique mídias em uma mostra autorizada, com créditos e alternativas acessíveis.',
+        'Entrega versão publicada em espaço fechado com navegação, autoria e acesso conferidos.',
+        '',
+        'Intermediário',
+        'Organizar e disponibilizar um manual multimídia para uma equipe.',
+      ],
+      [
+        'EM13CO23',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '70',
+        'Analisar criticamente as experiências em comunidades virtuais e as relações advindas da interação e comunicação com outras pessoas, bem como seus impactos na sociedade.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Intermediário',
+        'Quem participa da conversa?',
+        'Analise interações fictícias numa comunidade e compare dois modelos de moderação.',
+        'Mostra o efeito de uma regra nos vínculos, na participação e na comunidade.',
+        '',
+        'Intermediário',
+        'Revisar práticas de convivência em um grupo profissional.',
+      ],
+      [
+        'EM13CO24',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '70',
+        'Identificar e reconhecer como as redes sociais e artefatos computacionais em geral interferem na saúde física e mental de seus usuários.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Básico',
+        'Atenção e bem-estar',
+        'Altere alertas e pausas em dois cenários de uso e analise impactos físicos e mentais.',
+        'Relaciona uma configuração concreta ao uso e propõe um ajuste sem diagnóstico.',
+        '',
+        'Básico',
+        'Ajustar o ambiente de trabalho para pausas e concentração.',
+      ],
+      [
+        'EM13CO25',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '70',
+        'Dialogar em ambientes virtuais com segurança e respeito às diferenças culturais e pessoais, reconhecendo e denunciando atitudes abusivas.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Intermediário',
+        'O debate precisa de ajuda',
+        'Participe de discussão mediada e simule a comunicação de abuso sem reproduzir a agressão.',
+        'Argumenta com respeito a diferenças, interrompe a exposição e aciona o canal correto.',
+        '',
+        'Básico',
+        'Responder a uma ocorrência em grupo e encaminhá-la com privacidade.',
+      ],
+      [
+        'EM13CO26',
+        'Ensino Médio • 1º ao 3º ano; organização conjunta da etapa',
+        '70',
+        'Aplicar os conceitos e pressupostos do direito digital em sua conduta e experiências com o cotidiano da cultura digital, bem como na produção e uso de artefatos computacionais.',
+        'Ensino Médio • articulação por competências',
+        'Cultura digital',
+        'Visionário',
+        'Avançado',
+        'Direitos na entrega',
+        'Audite propriedade intelectual, imagem, dados e termos de distribuição de um projeto.',
+        'Documenta permissões, corrige um uso indevido e explica um direito e um dever na entrega.',
+        '',
+        'Avançado',
+        'Revisar a autorização de uso e distribuição de um produto.',
+      ],
+    ],
+    lessons = {
+      EI03CO05: [
+        [
+          'Avançado',
+          'A ponte muda',
+          ['Olhe a ponte', 'Teste dois caminhos', 'Troque um passo'],
+          'Comparar caminhos e rever uma decisão quando a ponte muda de posição.',
+          'Manifesto',
+        ],
+        [
+          'Avançado',
+          'Saídas do jardim',
+          ['Olhe o céu', 'Desvie da poça', 'Teste os portões'],
+          'Usar pistas do ambiente para escolher o que levar e por onde sair.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO06: [
+        [
+          'Avançado',
+          'A ponte muda',
+          ['Olhe a ponte', 'Teste dois caminhos', 'Troque um passo'],
+          'Comparar caminhos e rever uma decisão quando a ponte muda de posição.',
+          'Manifesto',
+        ],
+        [
+          'Avançado',
+          'Saídas do jardim',
+          ['Olhe o céu', 'Desvie da poça', 'Teste os portões'],
+          'Usar pistas do ambiente para escolher o que levar e por onde sair.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO03: [
+        [
+          'Avançado',
+          'O sino da porta',
+          ['Chame a Bia', 'Monte um plano', 'Arrume a ordem'],
+          'Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO05: [
+        [
+          'Avançado',
+          'Sinal de saída',
+          ['Combine um gesto', 'Monte uma placa', 'Leia os sinais'],
+          'Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO06: [
+        [
+          'Avançado',
+          'Aviso à turma',
+          ['Faça um desenho', 'Ouça um recado', 'Escolha como avisar'],
+          'Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO07: [
+        [
+          'Avançado',
+          'Meu nome fica comigo',
+          ['Mostre só a arte', 'Guarde o que é seu', 'Chame um adulto'],
+          'Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO02: [
+        [
+          'Básico',
+          'Acenda o farol',
+          ['Descobrir o que falta', 'Montar o plano', 'Trocar uma peça'],
+          'Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO03: [
+        [
+          'Básico',
+          'Acenda o farol',
+          ['Descobrir o que falta', 'Montar o plano', 'Trocar uma peça'],
+          'Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO04: [
+        [
+          'Básico',
+          'Acenda o farol',
+          ['Descobrir o que falta', 'Montar o plano', 'Trocar uma peça'],
+          'Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.',
+          'Manifesto',
+        ],
+        [
+          'Intermediário',
+          'A batida que volta',
+          ['Monte a batida', 'Repita duas vezes', 'Mude o primeiro som'],
+          'Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO02: [
+        [
+          'Básico',
+          'Prepare a mesa',
+          ['Começar a mesa', 'Continuar de onde parou', 'Seguir outro plano'],
+          'Seguir uma sequência de ações do cotidiano e retomar um plano já começado.',
+          'Manifesto',
+        ],
+        [
+          'Básico',
+          'A festa do farol',
+          ['Preparar a festa', 'Acertar a música', 'Escolher a lembrança'],
+          'Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO01: [
+        [
+          'Básico',
+          'Onde guardar?',
+          ['Olhar a forma', 'Pensar no uso', 'Guardar outra peça'],
+          'Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO07: [
+        [
+          'Básico',
+          'Está ligado?',
+          ['Achar o aparelho', 'Ligar o rádio', 'Mudar duas coisas'],
+          'Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.',
+          'Manifesto',
+        ],
+        [
+          'Básico',
+          'A festa do farol',
+          ['Preparar a festa', 'Acertar a música', 'Escolher a lembrança'],
+          'Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO10: [
+        [
+          'Básico',
+          'Posso mostrar?',
+          ['Pedir ajuda', 'Perguntar primeiro', 'Respeitar a resposta'],
+          'Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.',
+          'Manifesto',
+        ],
+        [
+          'Básico',
+          'A festa do farol',
+          ['Preparar a festa', 'Acertar a música', 'Escolher a lembrança'],
+          'Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO01: [
+        [
+          'Intermediário',
+          'A batida que volta',
+          ['Monte a batida', 'Repita duas vezes', 'Mude o primeiro som'],
+          'Reconhecer o trecho que se repete e alterar uma instrução que vale para as duas voltas.',
+          'Manifesto',
+        ],
+        [
+          'Intermediário',
+          'Luzes da festa',
+          ['Complete a fila', 'Descubra a luz que falta', 'Monte as luzes da festa'],
+          'Reconhecer a mesma ideia de repetição em desenhos, passos e luzes.',
+          'Manifesto',
+        ],
+        [
+          'Intermediário',
+          'O recado viajou',
+          ['Guarde o desenho', 'Ache o recado', 'Envie com sons'],
+          'Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO08: [
+        [
+          'Intermediário',
+          'A campainha',
+          ['Toque na porta', 'Chame pela tela', 'Encontre o botão novo'],
+          'Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO09: [
+        [
+          'Intermediário',
+          'Um som de dois jeitos',
+          ['Toque na tela', 'Aperte uma tecla', 'Troque de aparelho'],
+          'Experimentar toque em uma tela e tecla em um computador para produzir um som.',
+          'Manifesto',
+        ],
+      ],
+      EI03CO11: [
+        [
+          'Intermediário',
+          'Pausa combinada',
+          ['Apoie os pés', 'Arrume a tela', 'Faça uma pausa'],
+          'Ajustar o espaço ao corpo e experimentar uma pausa em companhia.',
+          'Manifesto',
+        ],
+      ],
+      EF01CO04: [
+        [
+          'Intermediário',
+          'O recado viajou',
+          ['Guarde o desenho', 'Ache o recado', 'Envie com sons'],
+          'Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.',
+          'Manifesto',
+        ],
+      ],
+      EF02CO01: [
+        [
+          'Básico',
+          'O carteiro da praça',
+          ['Testar uma seta', 'Combinar três movimentos', 'Rever o caminho após a pintura'],
+          'Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.',
+          'Manifesto',
+        ],
+        [
+          'Básico',
+          'O mapa sem enfeites',
+          ['Retirar as flores', 'Preservar só o sino', 'Comparar os dois mapas'],
+          'Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.',
+          'Manifesto',
+        ],
+      ],
+      EF02CO02: [
+        [
+          'Básico',
+          'O carteiro da praça',
+          ['Testar uma seta', 'Combinar três movimentos', 'Rever o caminho após a pintura'],
+          'Conduzir a carta com setas na tela e reconhecer o sino mesmo depois da mudança de cor.',
+          'Manifesto',
+        ],
+        [
+          'Intermediário',
+          'O trem dos carimbos',
+          ['Um par para o vagão', 'Três vagões, o mesmo par', 'Chegou mais um vagão!'],
+          'Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.',
+          'Manifesto',
+          [
+            'Organiza a estrela e a lua na ordem do modelo.',
+            'Envolve o par em uma repetição de três voltas.',
+            'Modifica de três para quatro voltas sem refazer o par.',
+          ],
+        ],
+        [
+          'Intermediário',
+          'O passo da dança',
+          ['A dança do robô', 'O robô se atrapalhou!', 'Crie sua dança'],
+          'Leve a repetição do trem para os movimentos. A criança pode inventar uma dupla de passos, executar e comparar com outra combinação.',
+          'Manifesto',
+          [
+            'Faz o robô bater palma e depois pular.',
+            'Corrige a ordem invertida e confere as duas voltas.',
+            'Cria um par diferente e o executa três vezes.',
+          ],
+        ],
+      ],
+      EF02CO03: [
+        [
+          'Básico',
+          'Duas máquinas na oficina',
+          ['Preparar a impressora', 'Frear na bandeira', 'Corrigir a ordem trocada'],
+          'Montar, executar e corrigir uma sequência com os comandos de cada máquina.',
+          'Manifesto',
+        ],
+      ],
+      EF02CO04: [
+        [
+          'Básico',
+          'O que dá para tocar?',
+          [
+            'Escrever com o teclado',
+            'Carimbar no programa de desenho',
+            'Trocar a tela e recuperar a figura',
+          ],
+          'Distinguir um programa de uma peça ao criar e recuperar um desenho.',
+          'Manifesto',
+        ],
+      ],
+      EF02CO05: [
+        [
+          'Básico',
+          'A escola e a praça',
+          ['Fotografar as flores', 'Gravar o canto do pássaro', 'Combinar imagem e som'],
+          'Escolher recursos do mesmo tablet para registrar cores e sons em diferentes lugares.',
+          'Manifesto',
+        ],
+      ],
+      EF03CO04: [
+        [
+          'Básico',
+          'O número sem legenda',
+          ['Completar a idade', 'Ler a temperatura', 'Comparar duas informações'],
+          'Relacionar um número à origem e à unidade para distinguir idade de temperatura.',
+          'Manifesto',
+        ],
+      ],
+      EF03CO01: [
+        [
+          'Intermediário',
+          'A caixa e a bola',
+          ['Olhe dentro da caixa', 'Faça a frase contrária', 'A bola muda tudo?'],
+          'Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.',
+          'Manifesto',
+          [
+            'Julga a frase diante da caixa vazia.',
+            'Inclui a negação e avalia a nova frase diante da bola.',
+            'Compara as duas frases antes e depois de guardar a bola.',
+          ],
+        ],
+      ],
+      EF03CO06: [
+        [
+          'Intermediário',
+          'A mesa dos sons',
+          ['Uma tecla, uma nota', 'O assobio da estação', 'Cadê o som?'],
+          'Identifique a entrada e a saída. Experimente as ligações, observe as ondas e pergunte se o som ainda sairia com o alto-falante desligado.',
+          'Manifesto',
+          [
+            'Escolhe o teclado para produzir uma nota.',
+            'Liga o microfone e o alto-falante para ouvir o assobio.',
+            'Restabelece o som mantendo a entrada do teclado.',
+          ],
+        ],
+      ],
+      EF03CO08: [
+        [
+          'Intermediário',
+          'Um convite para todos',
+          ['Escolha a festa', 'Dê seu toque ao convite', 'Convide também com a voz'],
+          'Deixe a criança escolher o evento e a decoração. Peça que mostre como o desenho, a frase e a voz anunciam a mesma festa. Nenhuma mensagem sai do jogo.',
+          'Manifesto',
+          [
+            'Escolhe o evento e o representa com um carimbo.',
+            'Combina o desenho com uma frase e cria a decoração.',
+            'Compara dois recados, por áudio ou leitura, e escolhe a versão que anuncia o mesmo evento.',
+          ],
+        ],
+      ],
+      EF02CO06: [
+        [
+          'Intermediário',
+          'O tablet da turma',
+          ['É a vez de outra pessoa', 'Apareceu um aviso estranho', 'Um pedido estranho'],
+          'Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.',
+          'Manifesto',
+          [
+            'Distingue fechar uma janela de sair da conta.',
+            'Pede ajuda diante de um prêmio inesperado.',
+            'Protege o endereço de outra pessoa e encerra a sessão com segurança.',
+          ],
+        ],
+      ],
+      EF03CO02: [],
+      EF03CO03: [],
+      EF03CO05: [],
+      EF03CO07: [],
+      EF03CO09: [],
+      EF04CO01: [],
+      EF04CO02: [],
+      EF04CO03: [],
+      EF04CO04: [],
+      EF04CO05: [],
+      EF04CO06: [],
+      EF04CO07: [],
+      EF04CO08: [],
+      EF05CO01: [],
+      EF05CO02: [],
+      EF05CO03: [],
+      EF05CO04: [],
+      EF05CO05: [],
+      EF05CO06: [],
+      EF05CO07: [],
+      EF05CO08: [],
+      EF05CO09: [],
+      EF05CO10: [],
+      EF05CO011: [],
+      EF15CO01: [],
+      EF15CO02: [],
+      EF15CO03: [],
+      EF15CO04: [],
+      EF15CO05: [],
+      EF15CO06: [],
+      EF15CO07: [],
+      EF15CO08: [],
+      EF15CO09: [],
+      EF06CO01: [],
+      EF06CO02: [],
+      EF06CO03: [],
+      EF06CO04: [],
+      EF06CO05: [],
+      EF06CO06: [],
+      EF06CO07: [],
+      EF06CO08: [],
+      EF06CO09: [],
+      EF06CO10: [],
+      EF07CO01: [],
+      EF07CO02: [],
+      EF07CO03: [],
+      EF07CO04: [],
+      EF07CO05: [],
+      EF07CO06: [],
+      EF07CO07: [],
+      EF07CO08: [],
+      EF07CO09: [],
+      EF07CO10: [],
+      EF07CO11: [],
+      EF08CO01: [],
+      EF08CO02: [],
+      EF08CO03: [],
+      EF08CO04: [],
+      EF08CO05: [],
+      EF08CO06: [],
+      EF08CO07: [],
+      EF08CO08: [],
+      EF08CO09: [],
+      EF08CO10: [],
+      EF08CO11: [],
+      EF09CO01: [],
+      EF09CO02: [],
+      EF09CO03: [],
+      EF09CO04: [],
+      EF09CO05: [],
+      EF09CO06: [],
+      EF09CO07: [],
+      EF09CO08: [],
+      EF09CO09: [],
+      EF09CO10: [],
+      EF69CO01: [],
+      EF69CO02: [],
+      EF69CO03: [],
+      EF69CO04: [],
+      EF69CO05: [],
+      EF69CO06: [],
+      EF69CO07: [],
+      EF69CO08: [],
+      EF69CO09: [],
+      EF69CO10: [],
+      EF69CO11: [],
+      EF69CO12: [],
+      EM13CO01: [],
+      EM13CO02: [],
+      EM13CO03: [],
+      EM13CO04: [],
+      EM13CO05: [],
+      EM13CO06: [],
+      EM13CO07: [],
+      EM13CO08: [],
+      EM13CO09: [],
+      EM13CO10: [],
+      EM13CO11: [],
+      EM13CO12: [],
+      EM13CO13: [],
+      EM13CO14: [],
+      EM13CO15: [],
+      EM13CO16: [],
+      EM13CO17: [],
+      EM13CO18: [],
+      EM13CO19: [],
+      EM13CO20: [],
+      EM13CO21: [],
+      EM13CO22: [],
+      EM13CO23: [],
+      EM13CO24: [],
+      EM13CO25: [],
+      EM13CO26: [],
+    },
+    review = {
+      EI03CO01:
+        'Peça que a criança repita o grupo de sons com um movimento. Observe se ela conserva o ritmo ao mudar o gesto.',
+      EI03CO02:
+        'Convide outra pessoa a montar o farol seguindo os gestos da criança. Observe se ela deixa clara a ordem das peças.',
+      EI03CO03:
+        'Complete a experiência fora da tela. Separe objetos seguros, combine dois passos e execute o plano com a criança. Inverta os papéis.',
+      EI03CO04:
+        'Deixe a criança propor outra ordem de montagem e prever se funcionará antes de testar.',
+      EI03CO05:
+        'Peça que mostre dois caminhos até o mesmo lugar e indique o que mudou entre as soluções.',
+      EI03CO06:
+        'Faça uma pergunta com duas respostas possíveis. “A ponte está aberta?” Troque a cena e observe se a resposta e o caminho mudam juntos.',
+      EI03CO07:
+        'Compare o rádio ligado, o mesmo rádio desligado e um objeto que não usa energia. Peça uma pista para cada escolha.',
+      EI03CO08:
+        'Peça que a criança mostre como chamaria alguém se o botão mudasse de lugar ou aparecesse na tela.',
+      EI03CO09:
+        'Se houver dois aparelhos disponíveis, repita o som com toque e com tecla. Observe se a criança reconhece qual parte usar.',
+      EI03CO10:
+        'Encene um pedido para mostrar uma foto. Observe se a criança espera a autorização e aceita uma recusa.',
+      EI03CO11:
+        'Pratique a pausa fora do jogo e ajuste a postura com a criança. Volte a observar em outro dia para verificar a formação do hábito.',
+      EF01CO01:
+        'Peça que a criança aponte o que duas peças têm em comum e por que uma delas muda de grupo quando a regra muda.',
+      EF01CO02: 'Interrompa o preparo da mesa e pergunte qual passo falta para continuar.',
+      EF01CO03:
+        'Depois da execução, peça que mostre qual é o algoritmo e como uma troca de ordem afeta a entrada.',
+      EF01CO04: 'Peça para reencontrar o recado e demonstrar como enviá-lo por um meio diferente.',
+      EF01CO05:
+        'Use um gesto e uma placa para a mesma mensagem. Peça a um colega que interprete os dois sinais.',
+      EF01CO06:
+        'Pergunte qual forma de aviso atenderia melhor um colega que ainda não lê e peça uma demonstração.',
+      EF01CO07:
+        'Em uma cena fictícia, observe se a criança protege os dados e procura ajuda. Evite pedir dados reais.',
+      EF02CO01:
+        'Mude a cor e a posição da casa. Observe se a criança mantém no mapa o atributo essencial para fazer a entrega.',
+      EF02CO02:
+        'No básico, a criança dá instruções em sequência. No intermediário, ela executa o par, muda a contagem de três para quatro sem perder a ordem, corrige uma inversão e inventa outra dança. Pergunte por que mudar a contagem tem efeito diferente de trocar os passos.',
+      EF02CO03:
+        'Observe se a criança usa comandos próprios de cada máquina e corrige a ordem ao ver o resultado.',
+      EF02CO04:
+        'Pergunte o que foi trocado no conserto da tela e onde a criança pode voltar a desenhar.',
+      EF02CO05:
+        'Peça que escolha uma ferramenta para registrar algo na escola e outra para registrar um som na praça.',
+      EF02CO06:
+        'Teste fechar só a janela e compare o estado da conta. Na situação final, observe se a criança pede ajuda e depois encerra o acesso.',
+      EF03CO01:
+        'A criança atribui valores às duas frases, coloca a bola na caixa e precisa rever as duas respostas. Retire uma bola de uma caixa real e peça a previsão inversa.',
+      EF03CO02:
+        'Prever teste individual e em dupla. Incluir o sino já na partida, para exigir zero deslocamentos. Uma repetição com número fixo ainda não trabalha esta condição.',
+      EF03CO03:
+        'Verificar cada parte separadamente e depois reuni-las. Observar o plano completo funcionando com a dupla.',
+      EF03CO04:
+        'Apresente o mesmo número em duas situações. Observe se a criança usa o contexto e a unidade para explicar por que as informações são diferentes.',
+      EF03CO05: 'Permitir abrir as três versões e comparar o que pode ser recuperado de cada uma.',
+      EF03CO06:
+        'A criança seleciona teclado ou microfone, conecta a saída e investiga o silêncio. Peça que indique a entrada e a saída em um aparelho próximo.',
+      EF03CO07:
+        'Exige prática acompanhada em navegadores e ferramentas de busca diferentes. Verificar a execução real com pesquisa segura e supervisionada.',
+      EF03CO08:
+        'A criança escolhe o evento, cria a decoração e combina imagem, texto apoiado e narração do Zappy. Ela também pode comparar as transcrições. Para verificar escuta, convide-a a ouvir os recados. Peça que mostre o convite a alguém e confirme se a pessoa identificou a festa. A atividade não avalia gravação autônoma.',
+      EF03CO09:
+        'Pedir que antecipe quem poderá ver a foto de outra pessoa e o que pode acontecer depois de um compartilhamento. Usar apenas personagens fictícios.',
+    },
+    bands = [
+      'Faísca',
+      'Explorador',
+      'Construtor',
+      'Inventor',
+      'Arquiteto',
+      'Visionário',
+      'Realizador',
+    ],
+    levels = ['Básico', 'Intermediário', 'Avançado']
+  const ages = [
+    '5 e 6 anos',
+    '7 e 8 anos',
+    '9 e 10 anos',
+    '11 e 12 anos',
+    '13 e 14 anos',
+    '15 a 17 anos',
+    '18 anos ou mais',
+  ]
+  const by = (id) => document.getElementById(id),
+    band = by('band'),
+    level = by('level'),
+    axis = by('axis'),
+    statusEl = by('status'),
+    term = by('term')
+
+  for (const [el, arr] of [
+    [band, bands],
+    [level, levels],
+    [axis, ['Pensamento computacional', 'Mundo digital', 'Cultura digital']],
+  ])
+    for (const v of arr) el.add(new Option(v, v))
+  band.selectedIndex = 1
+  const norm = (v) =>
+    v
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+  const states = ['Manifesto', 'Plano']
+  function render() {
+    const f = band.value,
+      adult = f === 'Realizador',
+      q = norm(term.value.trim()),
+      items = rows
+        .filter((r) => adult || r[6] === f)
+        .map((r) => {
+          const lv = r[adult ? 12 : 7],
+            links = adult ? [] : lessons[r[0]] || [],
+            state = links.find((x) => x[0] === lv)?.[4] || 'Plano'
+          return { r, lv, links, state }
+        })
+        .sort((a, b) => levels.indexOf(a.lv) - levels.indexOf(b.lv))
+    by('heading').innerHTML =
+      f +
+      ' · ' +
+      items.length +
+      (adult ? ' aplicações' : ' códigos') +
+      ' <small id="age">' +
+      ages[band.selectedIndex] +
+      '</small>'
+    by('stats').innerHTML = states
+      .map(
+        (s, i) =>
+          '<div class="s' +
+          i +
+          '"><b>' +
+          items.filter((v) => v.state === s).length +
+          '</b><span>' +
+          s +
+          '</span><small>' +
+          ['No código revisado', 'A verificar'][i] +
+          '</small></div>',
+      )
+      .join('')
+    by('scope').textContent = [
+      'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
+      'O básico introduz sequências. O intermediário trabalha repetição contada, negação, entrada e saída, expressão digital e segurança. Faltam cinco habilidades do avançado, incluindo pesquisa acompanhada.',
+      'Inclui as sínteses do 1º ao 5º ano. Observe a combinação de saberes de várias atividades em uma tarefa nova.',
+      'Planejamento para o 6º e o 7º ano. Verifique a execução da tarefa e como a pessoa explica suas escolhas.',
+      'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
+      'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
+      'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
+    ][band.selectedIndex]
+    const visible = items.filter(
+      ({ lv, r, state, links }) =>
+        (!level.value || lv === level.value) &&
+        (!axis.value || r[5] === axis.value) &&
+        (!statusEl.value || state === statusEl.value) &&
+        (!q ||
+          norm(
+            [
+              r[0],
+              r[3],
+              r[5],
+              ...(adult ? [r[13]] : [r[8], r[9], r[10], ...links.flat(3), review[r[0]]]),
+            ].join(' '),
+          ).includes(q)),
+    )
+    by('total').textContent =
+      visible.length + ' de ' + items.length + ' ' + (adult ? 'aplicações' : 'códigos')
+    by('expand').textContent = 'Abrir fichas'
+    by('expand').disabled = !visible.length
+    by('list').innerHTML =
+      visible
+        .map(({ r, lv, state, links }) => {
+          let k = r[0],
+            title = adult
+              ? r[13]
+              : links
+                  .filter((x) => x[0] === lv && x[5])
+                  .map((x) => x[1])
+                  .join(' · ') || r[8],
+            body = adult
+              ? '<h3>Aplicação no Realizador</h3><p>' +
+                r[13] +
+                '</p><p>Referência de origem · ' +
+                r[6] +
+                ' · ' +
+                r[7] +
+                '</p>'
+              : '<h3>O que observar</h3><p>' +
+                r[10] +
+                '</p><p><b>' +
+                r[8] +
+                '</b> · ' +
+                r[9] +
+                '</p>'
+          body += links
+            .map(
+              ([l, name, steps, goal, source, proof]) =>
+                '<article><small>' +
+                source +
+                ' · ' +
+                l +
+                (l === lv ? '' : ' · Outra etapa da prática') +
+                '</small><h3>' +
+                name +
+                '</h3><ol>' +
+                steps
+                  .map(
+                    (t, i) =>
+                      '<li>' +
+                      t +
+                      (proof ? '<div class="proof">' + proof[i] + '</div>' : '') +
+                      '</li>',
+                  )
+                  .join('') +
+                '</ol><p>' +
+                goal +
+                '</p></article>',
+            )
+            .join('')
+          if (!adult && review[k])
+            body +=
+              '<div class="look"><b>' +
+              (state === 'Plano' ? 'Na próxima implementação' : 'Como verificar na prática') +
+              '</b><br>' +
+              review[k] +
+              '</div>'
+          if (r[11]) body += '<p>Relações para síntese · ' + r[11] + '</p>'
+          return (
+            '<details><summary><b class="code">' +
+            k +
+            '</b><span class="topic">' +
+            title +
+            '<small>' +
+            lv +
+            ' · ' +
+            r[5] +
+            '</small></span><span class="chip s' +
+            states.indexOf(state) +
+            '">' +
+            state +
+            '</span></summary><div class="inside"><div class="source">' +
+            r[1].split(';')[0] +
+            ' · Anexo, p. ' +
+            r[2] +
+            '</div><p>' +
+            r[3] +
+            '</p>' +
+            body +
+            '</div></details>'
+          )
+        })
+        .join('') ||
+      '<p class="empty">Nenhuma ficha com esses filtros. Use Limpar para ver a faixa inteira.</p>'
+  }
+  function clearFilters() {
+    level.value = axis.value = statusEl.value = term.value = ''
+    render()
+  }
+  band.onchange = clearFilters
+  by('clear').onclick = clearFilters
+  level.onchange = axis.onchange = statusEl.onchange = term.oninput = render
+  by('expand').onclick = () => {
+    const show = !!document.querySelector('#list details:not([open])')
+    document.querySelectorAll('#list details').forEach((x) => {
+      x.open = show
+    })
+    by('expand').textContent = show ? 'Fechar fichas' : 'Abrir fichas'
+  }
+  render()
+  </script>
+</html>
