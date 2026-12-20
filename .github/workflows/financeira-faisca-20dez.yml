@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'ec74877dc3a789cd7ba9482ebea3a1ab31657ffc'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '8c89efe83375af8fc53046e4e0573960ba34e359'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -43,7 +43,7 @@ jobs:
             let output=''
             try{
              output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'');console.log('status de conexão',e.status,output.length,/timeout|timed out/i.test(String(e.stderr)),/handshake|ssh|connect/i.test(String(e.stderr)))}
+            }catch(e){output=String(e.stdout??'')}
             const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
             if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
             return JSON.parse(result.slice(12))
@@ -78,7 +78,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=true
+           const aplicar=false
            const slug='computacao-construtor'
            const title='Computação • Construtor: Estação da Mata'
            const subtitle='Explore a reserva, programe a rega e prepare um boletim para a turma.'
