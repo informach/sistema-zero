@@ -234,6 +234,7 @@ function GameStage({
   const toy = Boolean(card) && view === 'brinquedo'
   const aulaPorEtapas =
     config.mechanic === 'aula_computacao' ||
+    config.mechanic === 'aula_exp_computacao' ||
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_ct_financas'
@@ -312,7 +313,9 @@ function GameStage({
         <button
           type="button"
           aria-label={
-            config.mechanic === 'aula_ct_financas' || config.mechanic === 'aula_computacao'
+            config.mechanic === 'aula_ct_financas' ||
+            config.mechanic === 'aula_computacao' ||
+            config.mechanic === 'aula_exp_computacao'
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }

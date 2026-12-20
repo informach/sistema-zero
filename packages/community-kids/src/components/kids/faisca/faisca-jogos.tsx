@@ -217,6 +217,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   cofrinho: PiggyBank,
   potes: Coins,
   aula_computacao: Bot,
+  aula_exp_computacao: Bot,
   aula_financas: Coins,
   aula_exp_financas: Coins,
   aula_ct_financas: Coins,

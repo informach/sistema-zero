@@ -1,0 +1,664 @@
+.ix-clube {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  font:
+    800 clamp(16px, 2vw, 20px) / 1.25 var(--font-nunito),
+    sans-serif;
+  color: #162747;
+  text-align: center;
+  container-type: inline-size;
+}
+.ix-clube :is(.ix-lab, .ix-oficina) {
+  display: grid;
+  gap: 15px;
+  justify-items: center;
+}
+.ix-clube :is(button, .ix-trilha span, .ix-lugares span, .ix-feito) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.ix-clube button {
+  position: relative;
+  cursor: pointer;
+  min-height: 52px;
+  border: 2px solid #92b7ed;
+  background: #fff;
+  color: #173460;
+  box-shadow: 0 4px #accbf2;
+  border-radius: 19px;
+  padding: 9px 15px;
+  font-weight: 900;
+  line-height: 1.23;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  overflow-wrap: anywhere;
+}
+.ix-clube button:disabled {
+  cursor: default;
+}
+.ix-clube button:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.ix-clube button:focus-visible {
+  outline: 4px solid #6243bb;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .ix-clube button:hover:not(:disabled) {
+    background: #e7f2ff;
+    transform: translateY(-2px);
+  }
+}
+.ix-clube svg {
+  flex: none;
+  stroke-width: 2.4;
+}
+.ix-clube
+  :is(
+    .ix-par,
+    .ix-pecas,
+    .ix-controles,
+    .ix-lugares,
+    .ix-trilha,
+    .ix-regras > div > div,
+    .ix-pares,
+    .ix-prensa
+  ) {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+.ix-clube :is(.ix-pecas, .ix-lugares, .ix-par, .ix-regras > div > div) button {
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+}
+.ix-clube :is(.ix-pecas button, .ix-lugares span, .ix-par button) {
+  flex-direction: column;
+}
+.ix-clube :is(.ix-pecas, .ix-lugares, .ix-par) svg {
+  width: clamp(29px, 6cqw, 44px);
+  height: auto;
+  color: #235bbc;
+}
+.ix-clube .ix-par button {
+  min-height: 104px;
+  background: #f1f6ff;
+}
+.ix-clube .ix-par button + button {
+  background: #f6f1ff;
+  border-color: #bdacef;
+  box-shadow: 0 4px #c6b5ef;
+}
+.ix-clube .ix-par button + button svg {
+  color: #6941a6;
+}
+.ix-clube .ix-praca {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  box-shadow: 0 3px #69ac6b;
+}
+.ix-clube .ix-lugares button {
+  background: #e8f4ff;
+  box-shadow: none;
+  min-height: 81px;
+  border-style: dashed;
+}
+.ix-clube .ix-lugares button:has(span) {
+  border-style: solid;
+  background: #fff7d7;
+  border-color: #d5a345;
+}
+.ix-clube .ix-lugares strong {
+  font:
+    800 26px var(--font-baloo),
+    sans-serif;
+  color: #456698;
+}
+.ix-clube .ix-pecas button {
+  touch-action: none;
+  user-select: none;
+}
+.ix-clube button[data-usada="true"] {
+  opacity: 0.42;
+  box-shadow: none;
+}
+.ix-clube button:is([data-destaque="true"], [aria-pressed="true"]) {
+  background: #fff0b1;
+  border-color: #ad7000;
+  box-shadow: 0 3px #d9a93c;
+}
+.ix-clube [data-erro="true"] {
+  outline: 3px dashed #ba3e24;
+  outline-offset: 1px;
+}
+.ix-clube .ix-mao {
+  position: absolute;
+  bottom: 0;
+  right: 4px;
+  fill: #fbcf80;
+  transform: rotate(-20deg);
+}
+.ix-clube .ix-aviso {
+  font-size: 0.9em;
+}
+.ix-clube .ix-play {
+  background: #195ec3;
+  color: white;
+  border-color: #195ec3;
+  box-shadow: 0 4px #0c4395;
+}
+.ix-clube .ix-play:hover:not(:disabled) {
+  background: #184f99;
+}
+.ix-clube .ix-controles button:disabled {
+  background: #e4ecf6;
+  color: #506079;
+  border-color: #cbd7e3;
+  box-shadow: none;
+}
+.ix-clube .ix-mapa {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #8bd9bd;
+  border-radius: 23px;
+  padding: 8px;
+  gap: 6px;
+  width: min(100%, 390px);
+}
+.ix-mapa > div,
+.ix-trem span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  height: clamp(63px, 11cqw, 88px);
+  background: #efffe1;
+}
+.ix-mapa > div[data-visitado="true"] {
+  background: #ffedaa;
+}
+.ix-mapa > div[data-bateu="true"] {
+  background: #ffb19b;
+}
+.ix-clube .ix-mapa > div > svg,
+.ix-clube .ix-trem svg {
+  height: 44px;
+  width: 44px;
+  fill: #ffbf65;
+  color: #a4532a;
+}
+.ix-clube .ix-mapa > div:nth-child(5) > svg {
+  fill: #a1aabd;
+  color: #425379;
+}
+.ix-bot {
+  background: #ffdb53;
+  border: 3px solid #193452;
+  border-radius: 42%;
+  color: #193452;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  z-index: 1;
+  animation: ix-aparece 0.25s both;
+}
+.ix-bot svg {
+  width: 36px;
+  height: 36px;
+}
+.ix-mapa > div:has(span) > svg,
+.ix-clube .ix-trem span:has(svg + svg) svg:first-child {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  z-index: 2;
+}
+.ix-clube .ix-trem {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: #c6edff;
+  padding: 12px 8px;
+  border-radius: 20px;
+}
+.ix-clube .ix-trem span {
+  background: #f8fdff;
+  border-bottom: 6px double #507aa7;
+}
+.ix-clube .ix-trem svg:last-child.lucide-train-front {
+  color: #2b5199;
+  fill: #97bfff;
+  animation: ix-aparece 0.3s both;
+}
+.ix-clube .ix-prensa {
+  background: #edf5ff;
+  border-radius: 20px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+.ix-prensa > div {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+}
+.ix-clube .ix-pares {
+  gap: 4px;
+  align-items: center;
+}
+.ix-clube .ix-pares span {
+  display: inline-flex;
+  gap: 1px;
+  padding: 5px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #a7c6ed;
+  animation: ix-aparece 0.35s both;
+}
+.ix-pares span[data-inverter="true"] {
+  flex-direction: row-reverse;
+}
+.ix-pares svg {
+  height: clamp(18px, 3.8cqw, 27px);
+  width: auto;
+}
+.ix-pares svg:first-child {
+  fill: #ffd14e;
+  color: #a45b0d;
+}
+.ix-pares svg:last-child {
+  fill: #ff859c;
+  color: #b01951;
+}
+.ix-papel {
+  display: block;
+  width: 100%;
+  min-width: 128px;
+  height: 38px;
+  border: 2px dashed #8faed6;
+  border-radius: 10px;
+  background: white;
+}
+.ix-regras {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.ix-regras > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #e5f8f1;
+  padding: 10px 10px 14px;
+  border-radius: 20px;
+}
+.ix-regras b {
+  width: 40%;
+}
+.ix-clube .ix-regras button {
+  padding: 6px;
+}
+.ix-clube .ix-paisagem {
+  width: 100%;
+  background: linear-gradient(#c6ebff, #e3f8ff);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  border-radius: 24px;
+  font-size: 1.15em;
+  overflow: hidden;
+}
+.ix-paisagem mark {
+  background: #ffe16a;
+  color: #642a12;
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+.ix-clube .ix-desenho {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2cqw, 18px);
+  min-height: 130px;
+  animation: ix-aparece 0.35s both;
+}
+.ix-desenho > svg,
+.ix-arquivo svg,
+.ix-monitor svg,
+.ix-ramo svg {
+  width: clamp(36px, 10cqw, 75px);
+  height: auto;
+  color: #195290;
+  fill: #fff7d1;
+}
+.ix-clube .ix-desenho > svg.lucide-arrow-right {
+  width: clamp(18px, 5cqw, 32px);
+  color: #498190;
+  fill: none;
+}
+.ix-monitor,
+.ix-arquivo,
+.ix-livro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 4px solid #395383;
+  background: white;
+  border-radius: 18px;
+  padding: 10px;
+  min-height: 70px;
+}
+.ix-monitor {
+  font-size: 1.55em;
+  width: 26%;
+  box-shadow: 0 6px #58729b;
+}
+.ix-monitor svg {
+  max-width: 100%;
+}
+.ix-arquivo svg + svg {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 38px;
+  fill: #ffdb44;
+}
+.ix-livro {
+  border-color: #b4722d;
+  background: #fff9df;
+  max-width: 360px;
+}
+.ix-ramo {
+  display: flex;
+}
+.ix-ramo svg {
+  fill: #81da93;
+  color: #19785f;
+}
+.ix-caixa {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+}
+.ix-caixa > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 5px solid #8e4f24;
+  width: 122px;
+  height: 95px;
+  border-radius: 15px;
+  background: #f8bf71;
+}
+.ix-caixa > div:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 32%;
+  background: #e8923d;
+  border-top: 4px solid #8e4f24;
+  z-index: 2;
+}
+.ix-clube .ix-trilha {
+  align-items: center;
+}
+.ix-trilha span {
+  flex: 1;
+  padding: 8px;
+  color: #3c5681;
+  border-radius: 15px;
+  background: #eaf3ff;
+  min-height: 48px;
+  font-size: 0.9em;
+}
+.ix-trilha span[data-ok="true"],
+.ix-feito {
+  background: #dcfae9;
+  color: #10604a;
+}
+.ix-trilha span[data-erro="true"] {
+  background: #ffefdf;
+  color: #983421;
+}
+.ix-feito {
+  padding: 12px;
+  border-radius: 14px;
+}
+.ix-palco {
+  position: relative;
+  width: 100%;
+  height: 158px;
+}
+.ix-paisagem:is([data-cena="mar"], [data-cena="ceu"]) {
+  padding: 0;
+}
+.ix-palco[data-fundo="mar"] {
+  background: linear-gradient(#ace4fc 74%, #4daed7 74%);
+}
+.ix-palco[data-fundo="vazio"] {
+  background: #dde8f7;
+}
+.ix-palco svg,
+.ix-balao {
+  position: absolute;
+}
+.ix-sol {
+  right: 10%;
+  top: 16%;
+  width: 48px;
+  height: 48px;
+  fill: #ffdd59;
+  color: #b96c18;
+}
+.ix-nuvem {
+  left: 22%;
+  top: 16%;
+  fill: white;
+  color: #5296c2;
+  width: 80px;
+  height: 50px;
+}
+.ix-navio {
+  left: 10%;
+  bottom: 14%;
+  height: 62px;
+  width: 62px;
+  color: #173460;
+  fill: #ff9862;
+}
+.ix-balao {
+  left: 46%;
+  bottom: 17%;
+  background: #ff7189;
+  border: 4px solid #822e4c;
+  border-radius: 55% 55% 50% 50%;
+  width: 49px;
+  height: 55px;
+}
+.ix-balao:after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: -19px;
+  width: 24px;
+  height: 16px;
+  background: #ffbe6c;
+  border: 3px solid #86451d;
+}
+[data-fim="true"] .ix-navio {
+  animation: ix-navegar 2s ease-in-out both;
+}
+[data-fim="true"] .ix-balao {
+  animation: ix-subir 1.6s ease-out both;
+}
+@keyframes ix-navegar {
+  to {
+    left: 68%;
+  }
+}
+@keyframes ix-subir {
+  to {
+    bottom: 59%;
+  }
+}
+@keyframes ix-aparece {
+  from {
+    opacity: 0.5;
+    transform: scale(0.88);
+  }
+}
+@container (max-width: 470px) {
+  .ix-clube :is(.ix-pecas, .ix-lugares, .ix-controles, .ix-trilha, .ix-par) {
+    gap: 7px;
+  }
+  .ix-clube button {
+    padding: 8px 4px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+  .ix-clube .ix-lugares button {
+    min-height: 73px;
+  }
+  .ix-clube .ix-controles button {
+    flex: 1;
+  }
+  .ix-clube .ix-regras > div {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ix-regras b {
+    width: auto;
+  }
+  .ix-clube .ix-desenho {
+    min-height: 102px;
+  }
+  .ix-clube .ix-paisagem {
+    font-size: 1.05em;
+  }
+  .ix-clube .ix-trilha span {
+    padding: 6px 3px;
+    font-size: 14px;
+    gap: 2px;
+  }
+  .ix-trilha svg,
+  .ix-controles svg {
+    width: 19px;
+  }
+  .ix-clube .ix-prensa {
+    flex-direction: column;
+  }
+  .ix-pecas button,
+  .ix-lugares button {
+    font-size: clamp(12px, 5.5cqw, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ix-clube * {
+    animation-duration: 1ms !important;
+    transition: none !important;
+  }
+}
+/* Depois da conclusão, só a reprodução do exemplo continua disponível. */
+.ix-clube .ix-ouvir {
+  pointer-events: auto;
+}
+.pc-ler > summary {
+  padding: 12px 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pc-ler > span {
+  display: block;
+  max-width: 64ch;
+  line-height: 1.52;
+  font-weight: 650;
+}
+.ix-extra,
+.ix-dupla {
+  width: 100%;
+  padding: 12px;
+  background: #eff9f7;
+  color: #144a43;
+  border-radius: 16px;
+  font-size: 0.91em;
+}
+.ix-extra summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px;
+}
+.ix-extra > div {
+  display: flex;
+  gap: 10px;
+  margin: 14px auto;
+  justify-content: center;
+  align-items: center;
+}
+.ix-extra .ix-maquina {
+  width: 160px;
+  min-height: 57px;
+  background: white;
+  border-radius: 14px;
+}
+.ix-maquina .ix-bot {
+  transform: translateX(-34px);
+  transition: transform 0.4s;
+}
+.ix-maquina[data-andou="true"] .ix-bot {
+  transform: translateX(34px);
+}
+.ix-livro {
+  font-size: 0.88em;
+  gap: 9px;
+  line-height: 1.31;
+}
+.ix-livro > * + * {
+  border-top: 1px solid #c79757;
+  padding-top: 8px;
+}
+.ix-convite {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: #ffe0ab;
+  border: 3px dashed #985212;
+  padding: 14px 20px;
+  border-radius: 14px;
+}
+.ix-convite[data-cor="1"] {
+  background: #e2dcff;
+  border-color: #6435a1;
+}
+.ix-clube .ix-editor button {
+  min-height: 52px;
+  font-size: 0.88em;
+}
+.ix-versao {
+  position: relative;
+}
+.ix-clube .ix-versao svg + svg {
+  position: absolute;
+  right: -12px;
+  top: -7px;
+  fill: #ffcc4e;
+  width: 23px;
+}

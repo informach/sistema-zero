@@ -1,0 +1,127 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-7",
+  "title": "Aparelho ou programa?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O ateliê do clube\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma voz para a feira\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha um aparelho com tela de toque.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pegue o aparelho para desenhar com o dedo.",
+                "hints": ["A caixa de som não tem tela.", "Veja qual programa tem um pincel."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "pintar",
+                  "historia": "Quero pintar um cartaz. Tenho um tablet e uma caixa de som. Posso segurar os dois. Preciso de uma tela para desenhar com o dedo. Depois de pegar o aparelho, vou abrir um programa de pintura. Ele traz as cores para a tela.",
+                  "titulo": "O ateliê do clube",
+                  "depois": "Agora abra o programa para pintar o cartaz."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "pintar",
+                  "planos": [[0, 0]],
+                  "ajuste": "A caixa toca sons. Para desenhar, procure a tela.",
+                  "tente": "O gravador guarda sons. Procure o pincel.",
+                  "explanation": "O tablet é o aparelho. O programa de pintura criou o desenho."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O microfone recebe a voz.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pegue a peça que recebe a voz.",
+                "hints": ["O teclado recebe letras.", "Procure o programa que guarda sons."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "gravar",
+                  "historia": "Agora queremos gravar um convite falado. Um programa sozinho não capta minha voz. O microfone faz essa parte. Depois o programa de gravação guarda o som. Vamos montar esse estúdio de brincadeira, sem usar sua voz de verdade.",
+                  "titulo": "Uma voz para a feira",
+                  "depois": "Escolha o programa para gravar o convite."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "gravar",
+                  "planos": [[1, 1]],
+                  "ajuste": "As teclas enviam letras. Procure a peça que recebe a voz.",
+                  "tente": "O pincel é para desenhos. Escolha o gravador.",
+                  "explanation": "O microfone recebe a voz e o gravador guarda o som."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O ateliê do clube",
+      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma voz para a feira",
+      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

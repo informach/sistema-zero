@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-11",
+  "title": "Detetives da pesquisa",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O almoço do coelho\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O palpite da máquina\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Combine o animal e a pergunta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com a professora, pesquise o que o coelho come.",
+                "hints": [
+                  "Procure as palavras coelho e comida juntas.",
+                  "A professora escolheu o guia de animais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "busca",
+                  "historia": "Com uma professora, vamos descobrir o que um coelho come. Ela escolheu um guia de animais para nossa brincadeira. Procurar só a palavra comida pode trazer receitas para pessoas. Junte o nome do bicho e o que queremos saber. Depois confira a fonte combinada.",
+                  "titulo": "O almoço do coelho",
+                  "depois": "Escolha a ficha do guia que responde à pergunta."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "busca",
+                  "planos": [[1, 1]],
+                  "ajuste": "Só comida pode trazer receitas. Inclua o coelho.",
+                  "tente": "A receita é de bolo. Consulte o guia de animais combinado.",
+                  "explanation": "No guia, o feno aparece na alimentação do coelho. Você conferiu a fonte."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Compare o palpite com o livro escolhido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra o livro na parte sobre o corpo do coelho.",
+                "hints": [
+                  "Veja o nome do animal no índice.",
+                  "Leia com a professora a palavra pelos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sugestao",
+                  "historia": "Agora a professora trouxe um livro de animais. Queremos saber o que cobre o corpo do coelho. Uma ferramenta de inteligência artificial sugeriu penas. Será que o palpite serve? Abra a parte certa do livro, compare e use a pista que encontrar.",
+                  "titulo": "O palpite da máquina",
+                  "depois": "Compare o livro e o palpite. Qual pista tem apoio no texto?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "sugestao",
+                  "planos": [[0, 0]],
+                  "ajuste": "Aves têm penas. Procure o coelho no índice.",
+                  "tente": "O palpite diz penas, mas o livro mostra pelos.",
+                  "explanation": "O palpite não servia. O livro ajudou a conferir a resposta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O almoço do coelho",
+      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O palpite da máquina",
+      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

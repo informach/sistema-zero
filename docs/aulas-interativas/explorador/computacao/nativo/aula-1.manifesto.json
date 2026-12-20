@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-1",
+  "title": "O mapa do clube",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma praça em duas pistas\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um novo destino\n\nEscolher quais pistas precisam aparecer em um mapa.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O bilhete precisa mostrar a travessia e a chegada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde duas pistas para cruzar a ponte e chegar à barraca.",
+                "hints": [
+                  "A flor enfeita a praça. Você precisa dela para atravessar?",
+                  "Procure a ponte e o lugar da feira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "ponte",
+                  "historia": "O clube vai montar uma feira de invenções! Para chegar, Dedé precisa atravessar a ponte e encontrar a barraca. Será que dá para desenhar a praça toda num bilhete pequeno? Vou guardar só o que ajuda a chegar. Experimente apontar o que pode ficar de fora.",
+                  "titulo": "Uma praça em duas pistas"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "ponte",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "A flor é bonita, mas não ajuda a chegar. Troque essa pista.",
+                  "tente": "Troque a flor pela pista que faltou.",
+                  "explanation": "Ponte e barraca! O mapa mostra o que importa para a visita."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A flor virou o lugar da visita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atravesse a ponte para regar a flor. Quais pistas ficam?",
+                "hints": [
+                  "A barraca ficou para outra visita.",
+                  "Guarde a passagem e o lugar da rega."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "flor",
+                  "historia": "A praça é a mesma. Mas a visita mudou! Debinha quer levar água à flor do outro lado da ponte. Antes a flor era enfeite. E agora? Use o mapa para contar a alguém onde passar e onde parar.",
+                  "titulo": "Um novo destino"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "flor",
+                  "planos": [[0, 2], [2, 0]],
+                  "ajuste": "Hoje não vamos à barraca. Troque essa pista.",
+                  "tente": "A barraca pode sair. Que pista ainda falta?",
+                  "explanation": "A ponte ficou. A flor entrou no mapa porque o destino mudou."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma praça em duas pistas",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um novo destino",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher quais pistas precisam aparecer em um mapa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

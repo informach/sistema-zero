@@ -33,6 +33,7 @@ function estadoDo(
       const state = JSON.parse(raw) as ActivityFaiscaGameState
       if (
         config.mechanic === 'aula_computacao' ||
+        config.mechanic === 'aula_exp_computacao' ||
         config.mechanic === 'aula_financas' ||
         config.mechanic === 'aula_exp_financas' ||
         config.mechanic === 'aula_ct_financas'
@@ -99,7 +100,7 @@ export function FaiscaGameMomentos({
   if (!momento) return null
   const narrativas = activity.momentos.flatMap((m) => {
     const c = m.interaction.config
-    return c.mechanic === 'aula_computacao'
+    return c.mechanic === 'aula_computacao' || c.mechanic === 'aula_exp_computacao'
       ? [{ key: m.key, titulo: c.titulo, texto: c.historia }]
       : []
   })
@@ -158,13 +159,18 @@ export function FaiscaGameMomentos({
           key={momento.key}
           onToggle={(e) => abrirHistoria(e.currentTarget.open)}
         >
-          <summary>Ouvir a história</summary>
+          <summary>Ouvir ou ler a história</summary>
           {historiaAberta &&
             narrativas.map((item, i) => (
               <div key={item.key}>
-                <span>
-                  {i + 1} · {item.titulo}
-                </span>
+                <div>
+                  <details className="pc-ler">
+                    <summary>
+                      {i + 1} · {item.titulo}
+                    </summary>
+                    <span>{item.texto}</span>
+                  </details>
+                </div>
                 <ZappyOuvirButton textos={[item.texto]} rotulo={'Ouvir ' + item.titulo} compacto />
               </div>
             ))}
@@ -235,6 +241,7 @@ export function FaiscaGameMomentos({
           // Desmontar também cancela o temporizador da demonstração de transferência.
           if (
             momento.interaction.config.mechanic === 'aula_computacao' ||
+            momento.interaction.config.mechanic === 'aula_exp_computacao' ||
             momento.interaction.config.mechanic === 'aula_financas' ||
             momento.interaction.config.mechanic === 'aula_exp_financas' ||
             momento.interaction.config.mechanic === 'aula_ct_financas'

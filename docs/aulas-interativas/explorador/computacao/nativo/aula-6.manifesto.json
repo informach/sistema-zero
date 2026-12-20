@@ -1,0 +1,127 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-6",
+  "title": "Teatro de bolso",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Estreia no mar\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O balão da feira\n\nSeparar cenário e movimento e testar a montagem das duas partes.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha o lugar antes de animar o barco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a peça. Onde o barco pode navegar?",
+                "hints": ["Busque a água.", "O barco vai pelo mar, de um lado ao outro."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mar",
+                  "historia": "Para a peça do clube precisamos de um lugar e um movimento. Vamos por partes. Primeiro, procure um cenário com água para o barco. Agora pense no que o barco faz. Quando juntarmos as duas partes, nossa cena vai ganhar vida.",
+                  "titulo": "Estreia no mar",
+                  "depois": "Monte a ação. Faça o barco atravessar o mar."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "mar",
+                  "planos": [[1, 0]],
+                  "ajuste": "Na montanha falta água para navegar.",
+                  "tente": "Em vez de subir pelo céu, atravesse as ondas.",
+                  "explanation": "Você juntou o mar e o movimento. O barco atravessou o palco."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Agora queremos um balão entre as nuvens.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o céu para a viagem do balão.",
+                "hints": ["Procure as nuvens.", "O balão sai de baixo e vai para o alto."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "ceu",
+                  "historia": "Para a próxima cena, trocamos o barco por um balão. Ele vai subir entre as nuvens. O que precisamos trocar no fundo? E na ação? Monte uma parte, olhe o resultado e complete o espetáculo.",
+                  "titulo": "O balão da feira",
+                  "depois": "Agora faça o balão subir."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "ceu",
+                  "planos": [[0, 1]],
+                  "ajuste": "Esse fundo mostra o mar. Procure as nuvens.",
+                  "tente": "O balão precisa ganhar altura. Mude o movimento.",
+                  "explanation": "Você combinou céu e subida para contar outra história."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Estreia no mar",
+      "objective": "Separar cenário e movimento e testar a montagem das duas partes.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O balão da feira",
+      "objective": "Separar cenário e movimento e testar a montagem das duas partes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar cenário e movimento e testar a montagem das duas partes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
