@@ -1,5 +1,6 @@
 import { afterEach, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import {
   ADMISSION_REQUEST_TTL_MS,
   INVITATION_IDLE_MS,
@@ -467,5 +468,87 @@ dbTest(
     expect(await store.transferHost(room.roomId, room.generation, second.subjectId, [])).toEqual({
       kind: 'none',
     })
+  },
+)
+
+dbTest(
+  'sem anfitrião (5.5): a reserva recusa gente nova; quem tem lugar e quem hospedava voltam',
+  async () => {
+    const ctx = await setup()
+    const { rig, invitations, host, room, store, rooms } = ctx
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const seatedChild = childOf(host, 'Sentada')
+    const newcomer = childOf(host, 'Chegando')
+    await seated(ctx, seatedChild, invitation.code)
+    const asked = await invitations.request(newcomer, invitation.code)
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    const hostlessOf = async () => {
+      const [row] = await rig.db.sql<{ since: string | null }[]>`
+        select hostless_since::text as since from multiplayer.rooms where id=${room.roomId}`
+      return row?.since === null || row?.since === undefined ? null : new Date(row.since).getTime()
+    }
+    const since = rig.clock.now()
+    // Só quem hospeda, nesta geração e neste processo, grava o estado.
+    expect(
+      await store.markHostless(room.roomId, room.generation, seatedChild.subjectId, since),
+    ).toBe(false)
+    expect(await store.markHostless(room.roomId, room.generation + 1, host.subjectId, since)).toBe(
+      false,
+    )
+    const other = new RoomRuntimeStore({
+      db: rig.db.orm,
+      clock: rig.clock.now,
+      processId: randomUUID(),
+    })
+    expect(await other.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(
+      false,
+    )
+    expect(await hostlessOf()).toBeNull()
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(true)
+    // O começo gravado não anda para a frente (o prazo de fechamento não se estende).
+    const later = new Date(since.getTime() + 5_000)
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, later)).toBe(true)
+    expect(await hostlessOf()).toBe(since.getTime())
+    const seat = (person: MultiplayerActor) =>
+      rooms.reserveSeat(person, { roomId: room.roomId, generation: room.generation })
+    // Gente nova não recebe reserva, mesmo com o pedido aprovado.
+    expect(await refusalCode(seat(newcomer))).toBe('INVITE_INVALID')
+    expect(await seatsOf(rig, newcomer.subjectId)).toBe(0)
+    // Quem já tem lugar volta (reconexão), e quem hospedava também.
+    const back = await seat(seatedChild)
+    expect(back.playerSlot).toBeGreaterThan(0)
+    const hostBack = await seat(host)
+    expect(hostBack.playerSlot).toBeGreaterThan(0)
+    // Apagar (quem hospedava voltou): gente nova entra de novo.
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, null)).toBe(true)
+    expect(await hostlessOf()).toBeNull()
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(true)
+    // Quem hospedava saiu de vez: a vez passa e a troca apaga o estado na mesma transação.
+    await rig.db.sql`
+      update multiplayer.room_participants set status='left', reservation_id=null,
+        reservation_until=null where room_id=${room.roomId} and profile_id=${host.subjectId}`
+    expect(
+      await store.transferHost(room.roomId, room.generation, host.subjectId, [
+        seatedChild.subjectId,
+      ]),
+    ).toEqual({ kind: 'transferred', profileId: seatedChild.subjectId })
+    expect(await hostlessOf()).toBeNull()
+    // A gravação atrasada em nome de quem hospedava não vale mais.
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(
+      false,
+    )
+    expect(await hostlessOf()).toBeNull()
+    const entered = await seat(newcomer)
+    expect(entered.playerSlot).toBeGreaterThan(0)
+    // A sala retomada por outro processo recebe o mesmo começo (o prazo continua).
+    expect(
+      await store.markHostless(room.roomId, room.generation, seatedChild.subjectId, since),
+    ).toBe(true)
+    rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+    const claim = await other.claimRecovery(room.roomId, room.generation)
+    expect(claim.kind).toBe('claimed')
+    if (claim.kind !== 'claimed') return
+    expect(claim.opened.hostlessSince?.getTime()).toBe(since.getTime())
+    expect(claim.opened.hostProfileId).toBe(seatedChild.subjectId)
   },
 )

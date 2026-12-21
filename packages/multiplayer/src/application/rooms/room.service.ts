@@ -391,6 +391,10 @@ export class RoomService {
           })
           return grantView(row.slot, reservationId, reservationUntil, room.generation)
         }
+        // Sem anfitrião (5.5): ninguém novo entra; só volta quem hospedava (e pode receber a vez de
+        // volta). A sala recusaria a conexão de qualquer forma; aqui nem a reserva sai.
+        if (room.hostlessSince !== null && profileId !== room.hostProfileId)
+          return refuse('INVITE_INVALID')
         if (active.length >= MULTIPLAYER_LIMITS_V1.playersPerRoom) return refuse('PLAYER_LIMIT')
         const taken = new Set(active.map((p) => p.slot))
         const slot = [1, 2, 3, 4].find((n) => !taken.has(n))

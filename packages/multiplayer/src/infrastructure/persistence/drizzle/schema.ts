@@ -64,6 +64,12 @@ export const rooms = multiplayer.table(
     accessEnd: instant('access_end'),
     /** Próxima reconferência dos direitos (Etapa 5.1); a sala retomada herda. */
     rightsRecheckAt: instant('rights_recheck_at'),
+    /**
+     * Desde quando a sala está sem anfitrião e sem ninguém para receber a vez (5.5): a reserva
+     * recusa gente nova enquanto isso, e a sala retomada continua o mesmo prazo de fechamento.
+     * `null`: a sala tem anfitrião. Só o processo dono grava; a troca de anfitrião apaga.
+     */
+    hostlessSince: instant('hostless_since'),
     rightsEpoch: bigint('rights_epoch', { mode: 'number' }).notNull(),
     policyVersion: bigint('policy_version', { mode: 'number' }).notNull(),
     rulesHash: text('rules_hash').notNull(),

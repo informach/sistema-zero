@@ -27,6 +27,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - **Sala só reservada vence em 30 s** sem processo dono: fecha na criação seguinte do mesmo autor,
   na criação do mesmo anfitrião ou na varredura (5 s). Uma sala que falha na varredura não para as
   outras.
+- **Sala sem anfitrião (5.5, `rooms.hostless_since`).** Quem hospeda saiu e ninguém conectado pode
+  receber a vez: a sala grava o começo (`markHostless`, só o processo dono, só para o anfitrião
+  atual, o começo não anda para a frente) e fecha 60 s depois. Enquanto isso, `reserveSeat` recusa
+  gente nova com `INVITE_INVALID`; quem já tem lugar e quem hospedava voltam. A troca de anfitrião
+  apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
+  prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a
   equipe, falando por si mesma). Não espalhe regra de direito pelos serviços.
 - **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,

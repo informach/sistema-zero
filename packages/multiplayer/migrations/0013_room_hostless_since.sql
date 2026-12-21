@@ -1,0 +1,1 @@
+ALTER TABLE "multiplayer"."rooms" ADD COLUMN "hostless_since" timestamp with time zone;

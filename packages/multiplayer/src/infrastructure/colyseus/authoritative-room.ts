@@ -186,6 +186,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     readonly #seatRights = new Map<string, RightsWatch>()
     /** Desde quando a sala está sem anfitrião e sem ninguém para a vez (`null`: tem anfitrião). */
     #hostlessSince: number | null = null
+    /**
+     * O mesmo começo no relógio de parede, como o banco guarda (5.5: a reserva recusa gente nova e a
+     * sala retomada continua o prazo). `#hostlessStored`: o banco já tem o estado atual.
+     */
+    #hostlessWall: number | null = null
+    #hostlessStored = true
+    #storingHostless = false
     #handingOver = false
     /** Quem hospedava e saiu de vez, esperando a vez passar (a varredura tenta de novo). */
     #hostGone: string | null = null
@@ -222,6 +229,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (runtime.recovered) {
         this.#waiting = true
         this.#hostSeen = true
+        // A sala já estava sem anfitrião antes da queda: o prazo continua de onde parou.
+        const hostless = runtime.opened.hostlessSince
+        if (hostless !== null) {
+          this.#hostGone = runtime.opened.hostProfileId
+          this.#hostlessWall = hostless.getTime()
+          this.#hostlessSince = now() - Math.max(0, wallClock() - hostless.getTime())
+        }
       }
       this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
@@ -353,9 +367,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       // Quem hospedava voltou no prazo: a sala tem anfitrião de novo.
       if (seat.profileId === runtime.opened.hostProfileId) {
+        const wasHostless = this.#hostlessSince !== null
         this.#hostlessSince = null
         this.#hostGone = null
         this.#hostSeen = true
+        if (wasHostless) this.#setHostless(null)
       }
       this.#emptySince = null
       this.#broadcastInfo()
@@ -855,6 +871,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         return this.#end('host-left', ROOM_CLOSE_CODES.ended, true)
       // A vez ainda não passou (erro do banco, ninguém conectado ou alguém voltando): tenta de novo.
       if (this.#hostGone !== null) void this.#handOver()
+      // O banco ainda não tem o estado "sem anfitrião" atual (erro na gravação): tenta de novo.
+      if (!this.#hostlessStored) void this.#storeHostless()
       for (const [profileId, watch] of this.#seatRights) {
         const seatVerdict = watch.next(wall)
         if (seatVerdict === 'expired') {
@@ -1003,6 +1021,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         if (result.kind === 'transferred') {
           runtime.opened.hostProfileId = result.profileId
           this.#hostlessSince = null
+          // A troca já apagou o estado no banco, na mesma transação.
+          this.#hostlessWall = null
+          this.#hostlessStored = true
           // Quem recebeu a vez saiu enquanto a troca rodava: a vez segue adiante.
           this.#hostGone = this.#present().includes(result.profileId) ? null : result.profileId
           changed = true
@@ -1013,6 +1034,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           this.#hostlessSince === null
         ) {
           this.#hostlessSince = now()
+          this.#setHostless(wallClock())
           changed = true
           log('room.hostless', { roomId: this.roomId })
         }
@@ -1024,6 +1046,45 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } finally {
         this.#handingOver = false
         if (changed) this.#broadcastInfo()
+      }
+    }
+
+    /** Muda o estado "sem anfitrião" que o banco deve ter (`null`: tem anfitrião) e grava. */
+    #setHostless(wall: number | null) {
+      this.#hostlessWall = wall
+      this.#hostlessStored = false
+      void this.#storeHostless()
+    }
+
+    /**
+     * Grava no banco o estado "sem anfitrião" atual, na fila das gravações (depois de uma troca de
+     * anfitrião já enfileirada, a gravação de quem hospedava não vale mais e nada muda). Erro: fica
+     * pendente e a limpeza tenta de novo a cada segundo.
+     */
+    async #storeHostless() {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending || this.#hostlessStored || this.#storingHostless) return
+      this.#storingHostless = true
+      const wall = this.#hostlessWall
+      const host = runtime.opened.hostProfileId
+      try {
+        await this.#write(() =>
+          deps.store.markHostless(
+            runtime.opened.roomId,
+            runtime.opened.generation,
+            host,
+            wall === null ? null : new Date(wall),
+          ),
+        )
+        // O estado mudou enquanto gravava: a próxima volta grava o novo.
+        if (this.#hostlessWall === wall) this.#hostlessStored = true
+      } catch (error) {
+        log('room.hostless_write_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      } finally {
+        this.#storingHostless = false
       }
     }
 

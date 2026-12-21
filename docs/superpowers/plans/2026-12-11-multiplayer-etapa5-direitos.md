@@ -228,8 +228,9 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
 - **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse
-  estado no banco, e a reserva de lugar passa a recusar gente nova enquanto ele durar. Hoje o estado
-  vive só na memória da sala, e a reserva é emitida para depois ser recusada na conexão.
+  estado no banco, e a reserva de lugar passa a recusar gente nova enquanto ele durar. **Feito na
+  5.5a (21/12):** coluna `rooms.hostless_since` (migration 0013); a reserva recusa com
+  `INVITE_INVALID`; a troca e a volta de quem hospedava apagam; a sala retomada continua o prazo.
 - **A extensão no editor continua só para admin** até as telas (MP-45 a MP-48).
 
 ### MP-16 · Aparelho `studio-play`: retirada

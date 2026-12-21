@@ -92,6 +92,13 @@
       "when": 1797029048844,
       "tag": "0012_admission_participant_team",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797875798524,
+      "tag": "0013_room_hostless_since",
+      "breakpoints": true
     }
   ]
 }

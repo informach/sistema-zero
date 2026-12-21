@@ -387,3 +387,47 @@ dbTest(
   },
   60_000,
 )
+
+async function hostlessOf(harness: RoomsHarness, roomId: string) {
+  const [row] = await harness.rig.db.sql<{ since: string | null }[]>`
+    select hostless_since::text as since from multiplayer.rooms where id=${roomId}`
+  return row?.since ?? null
+}
+
+dbTest(
+  '5.5: sem anfitrião, o banco guarda o estado e a reserva recusa gente nova; quem hospedava volta',
+  async () => {
+    // A primeira gravação falha (banco fora do ar): a sala tenta de novo, sem fechar.
+    let failures = 1
+    const harness = await rooms({
+      wrapRuntimeStore: wrapping('markHostless', async (original, args) => {
+        if (failures-- > 0) throw new Error('banco fora do ar')
+        return original(...args)
+      }),
+    })
+    const { host, roomId, generation } = await openRoom(harness)
+    const dropped = new Player(harness)
+    for (const player of [host, dropped]) await player.join(roomId, generation)
+    await dropped.room!.leave(false)
+    await untilAsync(
+      async () =>
+        (await participant(harness, roomId, dropped.actor.subjectId))?.status === 'reconnecting',
+      'queda gravada',
+    )
+    await host.room!.leave(true)
+    await untilAsync(async () => (await hostlessOf(harness, roomId)) !== null, 'estado gravado')
+    expect(failures).toBeLessThan(0)
+    // Gente nova não recebe nem a reserva.
+    const newcomer = new Player(harness)
+    const refused = await newcomer.reserve(roomId, generation)
+    expect(refused.status).toBe(404)
+    expect((refused.body as { error?: { code?: string } }).error?.code).toBe('INVITE_INVALID')
+    // Quem hospedava volta: a sala tem anfitrião de novo, o banco apaga e gente nova entra.
+    await host.join(roomId, generation)
+    await untilAsync(async () => (await hostlessOf(harness, roomId)) === null, 'estado apagado')
+    expect(await hostOf(harness, roomId)).toBe(host.actor.subjectId)
+    await newcomer.join(roomId, generation)
+    expect(newcomer.closedWith).toBeNull()
+  },
+  60_000,
+)

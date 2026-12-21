@@ -100,6 +100,8 @@ export interface OpenedRoom {
   accessEnd: Date | null
   /** Próxima reconferência guardada (`null` = não reconfere). */
   recheckAt: Date | null
+  /** Desde quando a sala está sem anfitrião (5.5); a retomada continua o mesmo prazo. */
+  hostlessSince: Date | null
 }
 
 export interface ConsumedSeat {
@@ -206,6 +208,7 @@ export class RoomRuntimeStore implements JournalStore {
         kernelHash: room.kernelHash,
         accessEnd: room.accessEnd,
         recheckAt: room.rightsRecheckAt,
+        hostlessSince: room.hostlessSince,
       }
     })
   }
@@ -558,6 +561,7 @@ export class RoomRuntimeStore implements JournalStore {
           kernelHash: claimed.kernelHash,
           accessEnd: claimed.accessEnd,
           recheckAt: claimed.rightsRecheckAt,
+          hostlessSince: claimed.hostlessSince,
         },
         durableSeq: claimed.durableTick,
         durableCursor: claimed.durableCursor,
@@ -791,7 +795,7 @@ export class RoomRuntimeStore implements JournalStore {
           if (seat?.status !== 'connected' || blocked || hosting) return 'skip' as const
           await context.db
             .update(rooms)
-            .set({ hostProfileId: profileId, updatedAt: this.deps.clock() })
+            .set({ hostProfileId: profileId, hostlessSince: null, updatedAt: this.deps.clock() })
             .where(and(eq(rooms.id, room.id), eq(rooms.generation, generation)))
           return profileId
         },
@@ -800,6 +804,38 @@ export class RoomRuntimeStore implements JournalStore {
       if (next !== 'skip') return { kind: 'transferred', profileId: next }
     }
     return { kind: 'none' }
+  }
+
+  /**
+   * Grava (ou apaga, com `null`) desde quando a sala está sem anfitrião (5.5). Vale só para quem
+   * hospeda (`hostProfileId`) nesta geração e processo; o começo gravado não anda para a frente.
+   * `false`: a sala mudou (outro anfitrião, geração ou dono) e nada foi gravado.
+   */
+  markHostless(
+    roomId: string,
+    generation: number,
+    hostProfileId: string,
+    since: Date | null,
+  ): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      if (
+        room.generation !== generation ||
+        room.processId !== this.deps.processId ||
+        room.hostProfileId !== hostProfileId.toLowerCase() ||
+        (room.status !== 'lobby' && room.status !== 'running')
+      )
+        return false
+      const next =
+        since === null || room.hostlessSince === null || since < room.hostlessSince
+          ? since
+          : room.hostlessSince
+      if (next?.getTime() === room.hostlessSince?.getTime()) return true
+      await context.db
+        .update(rooms)
+        .set({ hostlessSince: next, updatedAt: this.deps.clock() })
+        .where(and(eq(rooms.id, room.id), eq(rooms.generation, generation)))
+      return true
+    })
   }
 
   /**
