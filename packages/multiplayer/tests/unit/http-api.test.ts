@@ -329,6 +329,7 @@ describe('HTTP das salas', () => {
       ['/v1/rooms/:roomId/admissions', 'GET'],
       ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
       ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+      ['/v1/rooms/:roomId/reports', 'POST'],
       ['/v1/invitations/resolve', 'POST'],
       ['/v1/invitations/request', 'POST'],
       ['/v1/admissions/:requestId', 'GET'],
@@ -598,6 +599,37 @@ describe('HTTP dos convites (5.3a)', () => {
     expect(calls).toEqual([])
     const off = api({})
     expect((await send(off, 'POST', '/v1/invitations/resolve', { code: 'abc' })).status).toBe(503)
+  })
+})
+
+describe('HTTP da denúncia (5.3c)', () => {
+  test('a denúncia leva só o motivo do corpo e a identidade da borda', async () => {
+    const calls: unknown[] = []
+    const handle = api(
+      {},
+      {
+        invitations: {
+          report: async (actor: { subjectId: string }, roomId: string, reason: unknown) => {
+            calls.push([actor.subjectId, roomId, reason])
+            return { reported: true }
+          },
+        } as unknown as NonNullable<HttpApiDeps['invitations']>,
+      },
+    )
+    const ROOM = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
+    const report = (body: unknown) =>
+      handle(
+        new Request(`http://mp/v1/rooms/${ROOM}/reports`, {
+          method: 'POST',
+          headers: gateway(),
+          body: JSON.stringify(body),
+        }),
+      )
+    expect((await report({ reason: 'other', reporterProfileId: 'outra' })).status).toBe(422)
+    expect((await report({ reason: 'texto livre' })).status).toBe(422)
+    expect(calls).toEqual([])
+    expect((await report({ reason: 'other' })).status).toBe(201)
+    expect(calls).toEqual([[USER, ROOM, 'other']])
   })
 })
 

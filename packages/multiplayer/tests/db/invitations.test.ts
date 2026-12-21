@@ -92,8 +92,9 @@ async function setup() {
   })
   // A sala aberta (saguão): adiantar o relógio não a fecha por reserva vencida, então os prazos
   // do convite e do pedido são provados por si.
-  await new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId }).open(room.roomId)
-  return { rig, rooms, invitations, host, room, participation }
+  const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
+  await store.open(room.roomId)
+  return { rig, rooms, invitations, host, room, participation, store, publications, processId }
 }
 
 async function seatsOf(rig: MultiplayerRig, profileId: string) {
@@ -319,5 +320,84 @@ dbTest(
     expect((await invitations.request(childOf(host), fresh.invitation.code)).request.status).toBe(
       'pending',
     )
+  },
+)
+
+dbTest('denunciar: só quem esteve na sala, motivo pronto e limite por pessoa', async () => {
+  const { rig, rooms, invitations, host, room } = await setup()
+  // Quem nunca esteve na sala recebe o mesmo que uma sala inexistente; motivo fora da lista, não.
+  expect(await refusalCode(invitations.report(childOf(host), room.roomId, 'other'))).toBe(
+    'INVITE_INVALID',
+  )
+  expect(await refusalCode(invitations.report(host, room.roomId, 'xingou'))).toBe('RULES_INVALID')
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const child = childOf(host)
+  const asked = await invitations.request(child, invitation.code)
+  await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+  await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+  const simultaneous = await Promise.allSettled(
+    ['unsafe-content', 'unexpected-player', 'other', 'other'].map((reason) =>
+      invitations.report(child, room.roomId, reason),
+    ),
+  )
+  expect(simultaneous.filter((result) => result.status === 'fulfilled')).toHaveLength(3)
+  expect(simultaneous.find((result) => result.status === 'rejected')?.reason.code).toBe(
+    'RATE_LIMITED',
+  )
+  // A janela diária se encerrou, mas as três denúncias continuam abertas.
+  await rig.db
+    .sql`update multiplayer.reports set created_at=created_at-interval '25 hours' where room_id=${room.roomId}`
+  expect(await refusalCode(invitations.report(child, room.roomId, 'other'))).toBe('RATE_LIMITED')
+  expect(await invitations.report(host, room.roomId, 'unsafe-content')).toEqual({ reported: true })
+  const rows = await rig.db.sql<{ reporter_profile_id: string; status: string }[]>`
+    select reporter_profile_id, status from multiplayer.reports where room_id=${room.roomId}`
+  expect(rows).toHaveLength(4)
+  expect(rows.every((row) => row.status === 'open')).toBe(true)
+})
+
+/** Entra na sala por pedido aprovado e fica conectada (como o socket faria). */
+async function seated(
+  ctx: Awaited<ReturnType<typeof setup>>,
+  person: MultiplayerActor,
+  code: string,
+) {
+  const asked = await ctx.invitations.request(person, code)
+  await ctx.invitations.decide(ctx.host, ctx.room.roomId, asked.request.id, 'approve')
+  await ctx.rooms.reserveSeat(person, { roomId: ctx.room.roomId, generation: ctx.room.generation })
+  await ctx.rig.db.sql`
+    update multiplayer.room_participants set status='connected', reservation_id=null,
+      reservation_until=null where room_id=${ctx.room.roomId} and profile_id=${person.subjectId}`
+}
+
+dbTest(
+  'a vez de anfitrião passa a quem está há mais tempo, sem expulso nem quem já hospeda',
+  async () => {
+    const ctx = await setup()
+    const { rig, invitations, host, room, store } = ctx
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const first = childOf(host, 'Primeira')
+    const second = childOf(host, 'Segunda')
+    await seated(ctx, first, invitation.code)
+    rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+    await seated(ctx, second, invitation.code)
+    // Quem não é o anfitrião atual não troca nada.
+    expect(await store.transferHost(room.roomId, room.generation, second.subjectId)).toBeNull()
+    // A primeira foi expulsa: a vez pula para a segunda.
+    await invitations.kick(host, room.roomId, first.subjectId)
+    expect(await store.transferHost(room.roomId, room.generation, host.subjectId)).toBe(
+      second.subjectId,
+    )
+    const [row] = await rig.db.sql<{ host_profile_id: string }[]>`
+    select host_profile_id from multiplayer.rooms where id=${room.roomId}`
+    expect(row?.host_profile_id).toBe(second.subjectId)
+    // A vaga de anfitrião acompanhou a sala; autor e slot não mudaram.
+    const leases = await rig.db.sql<{ host_profile_id: string }[]>`
+    select host_profile_id from multiplayer.host_room_leases where room_id=${room.roomId}`
+    expect(leases.map((lease) => lease.host_profile_id)).toEqual([second.subjectId])
+    const [author] = await rig.db.sql<{ author_profile_id: string }[]>`
+    select author_profile_id from multiplayer.rooms where id=${room.roomId}`
+    expect(author?.author_profile_id).toBe(host.subjectId)
+    // Sem mais ninguém conectado: não troca.
+    expect(await store.transferHost(room.roomId, room.generation, second.subjectId)).toBeNull()
   },
 )

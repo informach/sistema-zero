@@ -42,8 +42,7 @@ export class RoomRightsService {
     }
     // Expulsa desta sala: sai mesmo que o aviso da expulsão não tenha chegado à sala.
     if (standing.state === 'removed') return { kind: 'denied', code: 'SPACE_FORBIDDEN' }
-    if (standing.state === 'exempt' || profileId.toLowerCase() === opened.hostProfileId)
-      return { kind: 'exempt' }
+    if (standing.state === 'exempt') return { kind: 'exempt' }
     const participant = standing.participant
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeParticipationContinuation']>>

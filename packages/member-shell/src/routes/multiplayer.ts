@@ -3,6 +3,7 @@ import {
   STUDIO_SEALED_STORAGE_READER,
   StudioSealedReceiptSchema,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -591,6 +592,21 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         if (!parsed.success) return json({ error: { code: 'INVITE_INVALID' } }, 404)
         return passthrough(
           await deps.gateway.gatewayFetch('/multiplayer/v1/invitations/request', {
+            method: 'POST',
+            body: parsed.data,
+          }),
+        )
+      },
+    },
+    reportRoom: {
+      async POST(request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        const parsed = RoomReportSchema.safeParse(await readJson(request))
+        if (!roomId || !parsed.success) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'reports'), {
             method: 'POST',
             body: parsed.data,
           }),

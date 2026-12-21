@@ -202,7 +202,11 @@ export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
     admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
-    if (input.actor.subjectId.toLowerCase() === input.room.hostProfileId.toLowerCase())
+    // Quem ganhou a vez por transferência continua sujeito à permissão de participar.
+    if (
+      !input.admitted &&
+      input.actor.subjectId.toLowerCase() === input.room.hostProfileId.toLowerCase()
+    )
       return {
         allowed: true,
         policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,

@@ -300,6 +300,21 @@ describe('participar (5.3a)', () => {
     })
   })
 
+  test('a transferência de anfitrião não libera a reconexão sem a permissão dos pais', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }),
+    )
+    expect(
+      await policy.authorizeSeat({
+        actor: child,
+        room: { ...room, hostProfileId: PROFILE },
+        admitted: true,
+        now: NOW,
+      }),
+    ).toMatchObject({ allowed: false })
+    expect(seen[0]?.body).toMatchObject({ purpose: 'participate' })
+  })
+
   test('sem pedido aprovado, a criança de fora não entra (nem pergunta ao Members)', async () => {
     const { policy, seen } = policyWith(() => json({ allowed: true }))
     expect(await policy.authorizeSeat({ actor: child, room, admitted: false, now: NOW })).toEqual({
@@ -390,6 +405,15 @@ describe('reconferência por lugar (5.3c)', () => {
         recheckAt: later,
       }).recheckSeat(opened, PROFILE),
     ).toEqual({ kind: 'allowed', accessEnd: later, recheckAt: later })
+  })
+
+  test('o novo anfitrião continua sujeito aos limites da participação', async () => {
+    expect(
+      await seats({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }).recheckSeat(
+        { ...opened, hostProfileId: PROFILE },
+        PROFILE,
+      ),
+    ).toEqual({ kind: 'denied', code: 'PARENT_PERMISSION_REQUIRED' })
   })
 
   test('sem pedido aprovado (anfitrião, equipe) o lugar fica fora da reconferência', async () => {

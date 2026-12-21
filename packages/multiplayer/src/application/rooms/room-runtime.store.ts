@@ -1,10 +1,12 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
-import { and, asc, desc, eq, gt, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, ne } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
+  hostRoomLeases,
+  roomBlocks,
   roomCheckpoints,
   roomCommands,
   roomInputBatches,
@@ -710,6 +712,76 @@ export class RoomRuntimeStore implements JournalStore {
       await closeLockedRoom(context, room, 'recovery-expired', now)
       return true
     })
+  }
+
+  /**
+   * Passa a vez de anfitrião (5.3c) quando quem hospeda sai de vez: a pessoa conectada há mais
+   * tempo (`joinedAt`, depois `profileId`), que não foi expulsa e não hospeda outra sala (a vaga de
+   * anfitrião acompanha a sala em cascata; a chave primária barra quem já hospeda). Autor, slot e
+   * cota não mudam. `null`: ninguém elegível (a sala fica sem anfitrião e fecha no prazo).
+   */
+  async transferHost(
+    roomId: string,
+    generation: number,
+    departing: string,
+  ): Promise<string | null> {
+    const known = await this.scope(roomId)
+    if (!known || known.hostProfileId !== departing.toLowerCase()) return null
+    const candidates = await this.deps.db
+      .select({ profileId: roomParticipants.profileId })
+      .from(roomParticipants)
+      .where(
+        and(
+          eq(roomParticipants.roomId, roomId.toLowerCase()),
+          eq(roomParticipants.status, 'connected'),
+          ne(roomParticipants.profileId, departing.toLowerCase()),
+        ),
+      )
+      .orderBy(asc(roomParticipants.joinedAt), asc(roomParticipants.profileId))
+      .limit(4)
+    for (const { profileId } of candidates) {
+      const next = await withRoomTransaction(
+        this.deps.db,
+        {
+          authorProfileId: known.authorProfileId,
+          hostProfileIds: [known.hostProfileId, profileId],
+        },
+        async (context) => {
+          const room = await context.lockRoom(roomId.toLowerCase())
+          if (
+            !room ||
+            room.hostProfileId !== departing.toLowerCase() ||
+            room.generation !== generation ||
+            room.processId !== this.deps.processId ||
+            (room.status !== 'lobby' && room.status !== 'running')
+          )
+            return 'stop' as const
+          const [seat] = await context.db
+            .select({ status: roomParticipants.status })
+            .from(roomParticipants)
+            .where(
+              and(eq(roomParticipants.roomId, room.id), eq(roomParticipants.profileId, profileId)),
+            )
+          const [blocked] = await context.db
+            .select({ profileId: roomBlocks.profileId })
+            .from(roomBlocks)
+            .where(and(eq(roomBlocks.roomId, room.id), eq(roomBlocks.profileId, profileId)))
+          const [hosting] = await context.db
+            .select({ roomId: hostRoomLeases.roomId })
+            .from(hostRoomLeases)
+            .where(eq(hostRoomLeases.hostProfileId, profileId))
+          if (seat?.status !== 'connected' || blocked || hosting) return 'skip' as const
+          await context.db
+            .update(rooms)
+            .set({ hostProfileId: profileId, updatedAt: this.deps.clock() })
+            .where(and(eq(rooms.id, room.id), eq(rooms.generation, generation)))
+          return profileId
+        },
+      )
+      if (next === 'stop') return null
+      if (next !== 'skip') return next
+    }
+    return null
   }
 
   /**
