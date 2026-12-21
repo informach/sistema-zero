@@ -258,6 +258,16 @@
             "body": "Volte a **Aprender** e abra **Seu percurso** para consultar seu progresso. Para acompanhar outro perfil, abra **Minha família** e escolha quem quer acompanhar."
           },
           {
+            "id": "formacao-computacao",
+            "title": "Experimente uma aula de Computação",
+            "body": "Se a formação para responsáveis estiver disponível, abra **Pensamento computacional em família**. Resolva a prática e escolha como ajudar. O simulado final avalia o que você aprendeu. Ao acompanhar alguém, peça que mostre o que testou."
+          },
+          {
+            "id": "privacidade-computacao",
+            "title": "Antes de compartilhar um projeto",
+            "body": "Na Horta em Rede do Inventor, abra o boletim com a turma e confira o título e a observação. Retirem nomes e dados pessoais. Combinem com quem o arquivo pode circular antes de enviá-lo."
+          },
+          {
             "id": "acompanhar-jogos",
             "title": "Converse sobre uma atividade disponível",
             "body": "Nas ilhas de Computação da Faísca, deixe quem joga apontar e mova as peças se houver um pedido de ajuda. As estrelas contam rodadas concluídas. Na mostra de cinema do Realizador, pergunte qual plano suporta mais desistências e como pagar o aluguel se o dinheiro entrar depois."
